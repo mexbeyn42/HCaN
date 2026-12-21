@@ -108,7 +108,7 @@ function giris(sek) {
       if (v.sifre !== v.sifre2) throw new Hata("İki şifre aynı değil.");
       const d = await yetki(SB.auth.signUp({ email, password: v.sifre, options: { emailRedirectTo: GERI, data: { ad: v.ad.trim() + " " + v.soyad.trim(), rol: v.rol } } }));
       if (d.user?.identities && !d.user.identities.length) throw new Hata('Bu e-posta adresi zaten kayıtlı. Giriş yapmayı veya "Şifremi unuttum"u dene.');
-      if (d.session) await cikisYap();
+      if (d.session) { await cikisYap(); bildirim = ["Kaydın alındı. Yönetici onaylayınca e-posta adresin ve şifrenle giriş yapabilirsin."]; giris(); return; }
       $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(email)} adresine doğrulama bağlantısı gönderdik.</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return;
     }
     try { await yetki(SB.auth.signInWithPassword({ email, password: v.sifre })); iceri(await uyeAl()); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
