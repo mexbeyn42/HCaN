@@ -12,3 +12,6 @@
 3. Uygulama `https://siteadresin/ders/` adresinde açılır. Site HTTPS olmalıdır.
 
 Güncellemede `TBD_SURUM` değerini artır; yoksa telefonlar eski dosyaları önbellekten açar.
+
+## Herkese açık link (GitHub Pages, üyeliksiz)
+`arac/yayinla.sh` `uygulama/` klasörünü `gh-pages` dalına gönderir. GitHub'da **Settings > Pages > Deploy from a branch > gh-pages / (root)** seçilince adres `https://mexbeyn42.github.io/Site/` olur. Ücretsiz hesapta depo herkese açık (public) olmalıdır.

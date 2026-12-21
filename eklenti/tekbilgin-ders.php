@@ -2,13 +2,13 @@
 /**
  * Plugin Name: EMİR (4. Sınıf Ders)
  * Description: 4. sınıf ders uygulaması. /ders/ adresinde çalışır; üyelik, çevrim içi takip ve Android/iPhone kurulumu içerir.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Tek Bilgin
  */
 if (!defined('ABSPATH')) exit;
-define('TBD_SURUM', '1.1.0');
+define('TBD_SURUM', '1.1.1');
 define('TBD_DB', '1');
 require __DIR__ . '/api.php';
 

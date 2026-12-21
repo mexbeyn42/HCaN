@@ -18,7 +18,7 @@ const zaman = s => { const f = Date.now() / 1e3 - s; return !+s ? "hiç girmedi"
 // ---- Oturum
 function menuCiz() {
   const u = App.uye; $("#ust").hidden = !!API && !u;
-  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(!API ? [["gorunum", "Görünüm"]] : u ? [...(u.rol === "ogrenci" ? [] : [["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
+  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(!API ? [["gorunum", "Ayarlar"]] : u ? [...(u.rol === "ogrenci" ? [] : [["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
 }
 function iceri(j) {
   App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
@@ -133,7 +133,7 @@ async function uyeS(id) {
   form($("#ys"), async v => { await api("uye-sifre", { id, ...v }); return "Yeni şifre kaydedildi."; }); form($("#yx"), async () => { await api("uye-sil", { id }); location.hash = "uyeler"; });
 }
 
-App.sayfa = API ? { hesap: () => hesap(), uyeler: () => uyeler() } : {};
+App.sayfa = API ? { hesap: () => hesap(), uyeler: () => uyeler() } : { gorunum: () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1><h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}<h2>Görünüm</h2>${App.gorunumKutu()}</div>`; } };
 App.kapi = h => {
   clearInterval(sayan); if (!API) return false; if (h === "gizlilik") { gizlilik(); return true; }
   if (!App.uye) { giris(); return true; }
@@ -146,5 +146,6 @@ App.kapi = h => {
   catch (e) { const u = al("sinif4-uye"); if (e.ag && u) { App.uye = u; App.bagla(u.id, null); menuCiz(); addEventListener("online", async () => { try { const j = await api("ben"); j.uye ? iceri(j) : disari(); } catch {} }, { once: true }); } }
   App.basla();
 })();
-navigator.serviceWorker?.register && API && navigator.serviceWorker.register(API.replace(/\?.*/, "") + "?d=sw").catch(() => {});
+// Korumalı çerçevelerde serviceWorker'a erişmek hata verebilir; uygulama onsuz da çalışır.
+try { if (API || document.querySelector("link[rel=manifest]")) navigator.serviceWorker?.register(API ? API.replace(/\?.*/, "") + "?d=sw" : "sw.js").catch(() => {}); } catch {}
 }
