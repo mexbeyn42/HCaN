@@ -57,6 +57,39 @@ async function profil(id) {
   form($("#pf"), async v => { await rpc("emir_profil", "kaydet", { ...v, foto }); await yukle(); return "Profilin kaydedildi."; });
 }
 
+// ---- Bağlantı: yönetici isimle arayıp anne, baba ya da öğretmeni öğrenciye bağlar.
+const duz = s => String(s).toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g, c => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" })[c]).trim();
+const YAKIN = ["Anne", "Baba", "Öğretmen", "Diğer yakını"];
+async function bagKutu(el, u) {
+  const ogr = u.rol === "ogrenci"; // öğrenci sayfasında büyük aranır, büyük sayfasında öğrenci
+  el.innerHTML = `<h2>${ogr ? "Anne, baba veya öğretmen bağla" : "Öğrenci bağla"}</h2><div id="bl"><p>Yükleniyor...</p></div>
+  <label class="al" for="ba">${ogr ? "Kişinin adını yazmaya başla" : "Öğrencinin adını yazmaya başla"}<input id="ba" type="search" autocomplete="off" placeholder="Örneğin: Can Navruz"></label><div id="bs"></div><div id="bc"></div><p class="fb" aria-live="polite" id="bm"></p>`;
+  let L = [], baglar = [];
+  const mesaj = (m, h) => { const f = el.querySelector("#bm"); f.className = "fb " + (h ? "b" : "g"); f.textContent = m; };
+  const yukle2 = async () => {
+    baglar = (await rpc("emir_bag", "liste", { id: u.id })).l;
+    el.querySelector("#bl").innerHTML = baglar.map((b, i) => { const id = ogr ? b.takipci : b.ogrenci; return `<div class="cl row" style="margin-top:0">${avatar(id, ogr ? b.tad : b.oad)}<span style="flex:1"><a href="#uye-${esc(id)}">${isim(id, ogr ? b.tad : b.oad, ogr ? b.trol : "ogrenci")}</a><br><small>${esc(b.iliski || (ogr ? ROL[b.trol] : "Bağlantı"))}</small></span><button data-k="${i}">Bağı kaldır</button></div>`; }).join("") || "<p>Henüz bağlantı yok.</p>";
+  };
+  try { L = (await rpc("emir", "uyeler")).l.filter(x => x.id !== u.id); await yukle2(); }
+  catch (x) { el.querySelector("#bl").innerHTML = `<p class="tip">${esc(x.message)}${/kurulmadı/.test(x.message) ? " supabase/bag.sql dosyasını çalıştır." : ""}</p>`; return; }
+  el.querySelector("#bl").onclick = async e => { const b = e.target.closest("[data-k]"); if (!b) return; b.disabled = true; const x = baglar[b.dataset.k]; try { await rpc("emir_bag", "kaldir", { takipci: x.takipci, ogrenci: x.ogrenci }); await yukle2(); mesaj("Bağ kaldırıldı."); } catch (y) { mesaj(y.message, 1); b.disabled = false; } };
+  el.querySelector("#ba").oninput = e => {
+    const q = duz(e.target.value).split(/\s+/).filter(Boolean); el.querySelector("#bc").innerHTML = ""; mesaj("");
+    const S = q.join("").length < 2 ? [] : L.filter(x => (ogr ? x.rol !== "ogrenci" : x.rol === "ogrenci") && q.every(k => duz(x.ad + " " + (profiller[x.id]?.nick || "")).includes(k))).slice(0, 8);
+    el.querySelector("#bs").innerHTML = S.map(x => `<button type="button" class="cl row" style="width:100%;margin-top:6px;text-align:left" data-s="${esc(x.id)}">${avatar(x.id, x.ad)}<span style="flex:1">${isim(x.id, x.ad, x.rol)}<br><small>${ROL[x.rol]}, ${esc(x.kad)}${x.durum === "etkin" ? "" : ", onaylı değil"}</small></span></button>`).join("") || (q.join("").length < 2 ? "" : `<p>Bu adda ${ogr ? "veli, öğretmen ya da yönetici" : "öğrenci"} üye yok. Kişi üye değilse önce kayıt olmalı; öğrenci olarak kayıt olduysa üyelik türünü değiştir.</p>`);
+  };
+  el.querySelector("#bs").onclick = e => {
+    const b = e.target.closest("[data-s]"); if (!b) return; const x = L.find(x => x.id === b.dataset.s), buyuk = ogr ? x : u;
+    el.querySelector("#bs").innerHTML = "";
+    el.querySelector("#bc").innerHTML = `<div class="cl"><p><b>${esc(x.ad)}</b> seçildi. ${esc(buyuk.ad)} bu öğrencinin nesi?</p><div class="row">${YAKIN.map(a => `<button type="button" data-y="${a}" aria-pressed="${a === "Öğretmen" && buyuk.rol === "ogretmen"}">${a}</button>`).join("")}</div></div>`;
+    el.querySelector("#bc").onclick = async e => {
+      const d = e.target.closest("[data-y]"); if (!d) return; d.disabled = true;
+      try { await rpc("emir_bag", "ekle", { takipci: buyuk.id, ogrenci: ogr ? u.id : x.id, iliski: d.dataset.y }); el.querySelector("#bc").innerHTML = ""; el.querySelector("#ba").value = ""; await yukle2(); mesaj(`${x.ad} bağlandı (${d.dataset.y}).`); }
+      catch (y) { mesaj(y.message, 1); d.disabled = false; }
+    };
+  };
+}
+
 // ---- Yönetici paneli
 const tarih = z => new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const kutu = l => `<div class="say">${l.map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("")}</div>`;
@@ -94,7 +127,7 @@ async function panel() {
   };
 }
 
-App.kisi = { avatar, isim, yukle, ust, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
+App.kisi = { avatar, isim, yukle, ust, bagKutu, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
 Object.assign(App.sayfa, { profil: () => profil(), panel: () => App.uye.rol === "yonetici" ? panel() : (location.hash = "") });
 const kapi = App.kapi;
 App.kapi = h => {
