@@ -4,7 +4,9 @@ const { $, app, esc } = App;
 // E-postadaki bağlantıdan gelindiyse türünü, istemci adres çubuğunu temizlemeden önce oku.
 const GELEN = new URLSearchParams(location.hash.slice(1)), GERI = location.origin + location.pathname;
 const SB = AYAR.url && AYAR.anahtar && window.supabase ? window.supabase.createClient(AYAR.url, AYAR.anahtar) : null;
-$("#gz").hidden = false;
+// ayar.js boşken uygulama üyeliksiz açılır; bilgiler girilince giriş zorunlu olur.
+const ACIK = !AYAR.url || !AYAR.anahtar;
+$("#gz").hidden = ACIK;
 const KOK = new URL("../", $("#ust img").src).href, KAPAK = `<img class="kapak" src="${esc(KOK)}kapak.svg" alt="" width="800" height="420">`;
 const ROL = { ogrenci: "Öğrenci", ebeveyn: "Ebeveyn", ogretmen: "Öğretmen", yonetici: "Yönetici" }, DRM = { dogrulama: "E-posta doğrulanmadı", etkin: "Etkin", bekliyor: "Onay bekliyor", askida: "Askıda" };
 const ayarla = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }, al = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -41,8 +43,8 @@ const zaman = s => { const f = Date.now() / 1e3 - s; return !+s ? "hiç girmedi"
 
 // ---- Oturum
 function menuCiz() {
-  const u = App.uye; $("#ust").hidden = !u;
-  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(u ? [...(u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
+  const u = App.uye; $("#ust").hidden = !u && !ACIK;
+  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(ACIK ? [["gorunum", "Ayarlar"]] : u ? [...(u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
@@ -198,9 +200,9 @@ async function cevrimS() {
   await yukle(); if ($("#cl")) sayan = setInterval(yukle, 20e3);
 }
 
-App.sayfa = { hesap: () => hesap(), uyeler: () => uyeler(), cevrim: () => cevrimS() };
+App.sayfa = ACIK ? { gorunum: () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1><h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}<h2>Görünüm</h2>${App.gorunumKutu()}</div>`; } } : { hesap: () => hesap(), uyeler: () => uyeler(), cevrim: () => cevrimS() };
 App.kapi = h => {
-  clearInterval(sayan); if (yenileme) { yeniSifre(); return true; } if (h === "gizlilik") { gizlilik(); return true; }
+  clearInterval(sayan); if (ACIK) return false; if (yenileme) { yeniSifre(); return true; } if (h === "gizlilik") { gizlilik(); return true; }
   if (!App.uye) { SB ? giris() : kapali(); return true; }
   if (/^(cevrim|uye(ler|-[0-9a-f-]{36}))$/.test(h) && App.uye.rol === "ogrenci") { location.hash = ""; return true; }
   if (/^uye-[0-9a-f-]{36}$/.test(h)) { uyeS(h.slice(4)); return true; } return false;

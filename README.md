@@ -3,6 +3,8 @@
 Android, iPhone ve bilgisayar tarayıcısında çalışan web uygulaması. Telefona "ana ekrana ekle" ile kurulur.
 Adres: https://mexbeyn42.github.io/HCaN/
 
+`uygulama/ayar.js` boşken uygulama üyeliksiz açılır; Supabase bilgileri girilince giriş zorunlu olur.
+
 - `uygulama/` : uygulamanın kendisi (GitHub Pages'te yayınlanır)
 - `supabase/` : üyelik ve kayıtlar için veritabanı kurulumu
 - `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
