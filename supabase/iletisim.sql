@@ -1,20 +1,14 @@
--- İletişim (mesajlaşma) ve yapay zekâ soru hakkı. kurulum.sql'den SONRA, SQL Editor'de bir kez çalıştır.
+-- İletişim (mesajlaşma). kurulum.sql'den SONRA, SQL Editor'de bir kez çalıştır.
 -- Tekrar çalıştırmak güvenlidir.
 create table if not exists public.mesaj (id bigint generated always as identity primary key, uye uuid not null references public.uye(id) on delete cascade, yonetimden boolean not null, metin text not null, zaman bigint not null, okundu boolean not null default false);
 create index if not exists mesaj_uye on public.mesaj (uye, id);
-create table if not exists public.ai_hak (uye uuid not null references public.uye(id) on delete cascade, gun date not null, sayi int not null default 0, primary key (uye, gun));
 alter table public.mesaj enable row level security;
-alter table public.ai_hak enable row level security;
-revoke all on public.mesaj, public.ai_hak from anon, authenticated;
+revoke all on public.mesaj from anon, authenticated;
 
 create or replace function public.emir_ek(i text, v jsonb default '{}'::jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
-  u public.uye; yon boolean; hedef uuid := nullif(v->>'id', '')::uuid; x text; n int;
+  u public.uye; yon boolean; hedef uuid := nullif(v->>'id', '')::uuid; x text;
   simdi bigint := extract(epoch from now())::bigint;
-  bugun date := (now() at time zone 'Europe/Istanbul')::date;
-  -- Günlük soru sınırları (maliyeti bunlar belirler).
-  kisi_siniri constant int := 20;
-  toplam_sinir constant int := 300;
   hata constant text := 'P0001';
 begin
   select * into u from public.uye where id = auth.uid();
@@ -46,12 +40,6 @@ begin
     update public.mesaj set okundu = true where uye = hedef and yonetimden <> yon and not okundu;
     return jsonb_build_object('ad', (select ad from public.uye where id = hedef),
       'l', coalesce((select jsonb_agg(to_jsonb(m) order by m.id) from (select id, yonetimden, metin, zaman from public.mesaj where uye = hedef order by id desc limit 100) m), '[]'::jsonb));
-  when 'ai-hak' then
-    if (select coalesce(sum(sayi), 0) from public.ai_hak where gun = bugun) >= toplam_sinir then raise exception 'Bugün yapay zekâ çok kullanıldı. Yarın yeniden dene.' using errcode = hata; end if;
-    insert into public.ai_hak as a (uye, gun, sayi) values (u.id, bugun, 1)
-      on conflict (uye, gun) do update set sayi = a.sayi + 1 where a.sayi < kisi_siniri returning sayi into n;
-    if n is null then raise exception 'Bugünlük soru hakkın bitti. Yarın yine sorabilirsin.' using errcode = hata; end if;
-    return jsonb_build_object('kalan', kisi_siniri - n);
   else raise exception 'Bilinmeyen işlem.' using errcode = hata;
   end case;
 end $$;

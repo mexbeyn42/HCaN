@@ -1,4 +1,4 @@
-// Sözlük, yapay zekâya soru ve iletişim sayfaları.
+// Sözlük, Sor EMİR ve iletişim sayfaları.
 {
 const { $, app, esc } = App, { SB, form } = App.parca;
 const sade = s => s.toLocaleLowerCase("tr").replace(/[âîû]/g, c => ({ "â": "a", "î": "i", "û": "u" })[c]).trim();
@@ -17,7 +17,7 @@ function sozluk() {
     const a = sade(aranan), en = tur === "ingilizce";
     const S = !a ? L : L.filter(([k, v]) => sade(k).includes(a) || (en && sade(v).includes(a))).sort((p, q) => sade(q[0]).startsWith(a) - sade(p[0]).startsWith(a));
     $("#sn").textContent = !S.length ? "" : a ? S.length + " sonuç" : L.length + " madde. İlk 40 tanesi gösteriliyor, aramak için yaz.";
-    $("#sl").innerHTML = S.slice(0, 40).map(([k, v]) => `<div class="cl row" style="margin-top:8px"><span style="flex:1"><b>${esc(k)}</b><br>${esc(v)}</span><button data-o="${esc(k)}" data-a="${esc(v)}" aria-label="${esc(k)} sözünü dinle">Dinle</button></div>`).join("") || `<p>Bu sözlükte bulunamadı. <a href="#sor">Yapay zekâya sorabilirsin.</a></p>`;
+    $("#sl").innerHTML = S.slice(0, 40).map(([k, v]) => `<div class="cl row" style="margin-top:8px"><span style="flex:1"><b>${esc(k)}</b><br>${esc(v)}</span><button data-o="${esc(k)}" data-a="${esc(v)}" aria-label="${esc(k)} sözünü dinle">Dinle</button></div>`).join("") || `<p>Bu sözlükte bulunamadı. <a href="#sor">Sor EMİR'e yazabilirsin.</a></p>`;
     if (!Ses.var()) $("#sl").querySelectorAll("button").forEach(b => b.remove());
   };
   ciz();
@@ -26,29 +26,20 @@ function sozluk() {
   $("#sl").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; if (tur === "ingilizce") oku(b, [b.dataset.o], true); else oku(b, [b.dataset.o + ". " + b.dataset.a]); };
 }
 
-// ---- Yapay zekâya sor. Konuşma yalnızca bu cihazda, sayfa açık kaldığı sürece durur.
-let sohbet = [], sahibi = null, bekliyor = false;
+// ---- Sor EMİR (cevaplar yardimci.js'te). Konuşma yalnızca bu cihazda, sayfa açık kaldığı sürece durur.
+let sohbet = [], sahibi = null;
 function sor() {
   if (sahibi !== App.uye.id) { sohbet = []; sahibi = App.uye.id; }
-  app.innerHTML = baslik("Sor EMİR", "Derslerle ilgili merak ettiğini yaz. Cevabı yapay zekâ verir; yanlış olabilir, emin değilsen öğretmenine sor. Adını, adresini ve telefonunu yazma.") +
-    `<div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="3" maxlength="500" required></textarea></label><button class="pri">Sor</button><p id="sk" class="not"></p></form></div>`;
-  const ciz = () => {
-    if (!$("#so")) return;
-    $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "EMİR" : "Sen"}</b><p>${esc(x.m)}</p>${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join("") + (bekliyor ? `<div class="msj"><p>Düşünüyorum...</p></div>` : "");
-  };
+  app.innerHTML = baslik("Sor EMİR", "Bir ders sorusu, bir işlem ya da anlamını merak ettiğin sözcüğü yaz. Örnek: kesir nedir, 12 x 8, cömert ne demek, elma ingilizcesi.") +
+    `<div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="2" maxlength="200" required></textarea></label><button class="pri">Sor</button></form></div>`;
+  const ciz = () => { $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "EMİR" : "Sen"}</b><p>${esc(x.m)}</p>${x.konu ? `<p><a href="#${x.konu}">Konuyu aç: ${esc(KONU[x.konu].ad)}</a></p>` : ""}${x.bulunamadi ? `<p><a href="#iletisim">İletişim bölümüne git</a></p>` : ""}${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join(""); };
   ciz();
   $("#so").onclick = e => { const b = e.target.closest("[data-i]"); if (b) oku(b, [sohbet[b.dataset.i].m]); };
-  $("#sf").onsubmit = async e => {
-    e.preventDefault(); const t = $("#soru-m"), m = t.value.trim(); if (!m || bekliyor) return;
-    const kim = sahibi, l = sohbet; l.push({ r: "u", m }); t.value = ""; bekliyor = true; ciz();
-    const { data, error } = await SB.functions.invoke("sor", { body: { gecmis: l.slice(-9) } });
-    bekliyor = false; if (kim !== sahibi) return;
-    if (error) {
-      let msg = error.context?.status === 404 ? "Yapay zekâ henüz açılmadı." : "Cevap alınamadı. Yapay zekâ henüz açılmamış ya da internet yok olabilir.";
-      try { msg = (await error.context.json()).hata || msg; } catch {}
-      l.pop(); if ($("#soru-m")) { $("#soru-m").value = m; $("#sk").textContent = msg; }
-    } else { l.push({ r: "a", m: data.cevap }); App.cevap?.(); if ($("#sk")) $("#sk").textContent = "Bugün kalan soru hakkın: " + data.kalan; }
-    ciz();
+  $("#soru-m").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#sf").requestSubmit(); } };
+  $("#sf").onsubmit = e => {
+    e.preventDefault(); const t = $("#soru-m"), m = t.value.trim(); if (!m) return;
+    sohbet.push({ r: "u", m }, { r: "a", ...App.cevapla(m) }); t.value = ""; ciz();
+    $("#so").lastElementChild.scrollIntoView({ block: "nearest" });
   };
 }
 
