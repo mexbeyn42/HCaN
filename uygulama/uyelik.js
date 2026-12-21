@@ -19,7 +19,7 @@ async function api(i, v) {
   const e = new Hata(/^(P0001|PT4)/.test(error.code) ? error.message : "Sunucuda bir sorun oldu. Biraz sonra yeniden dene."); e.kod = error.code === "PT401" ? 401 : error.code === "P0001" ? 400 : status; if (e.kod >= 500) e.ag = 1; throw e;
 }
 // Supabase hata kodlarının Türkçesi
-const TR = { invalid_credentials: "E-posta adresi veya şifre yanlış.", email_not_confirmed: "Önce e-posta adresini doğrula. Gelen kutuna bak.", user_already_exists: "Bu e-posta adresi zaten kayıtlı.", weak_password: "Şifre çok zayıf. Daha uzun bir şifre seç.", over_email_send_rate_limit: "Kısa sürede çok e-posta istendi. Biraz sonra yeniden dene.", over_request_rate_limit: "Çok fazla deneme yapıldı. Biraz sonra yeniden dene.", same_password: "Yeni şifre eskisinden farklı olmalı.", email_address_invalid: "Geçerli bir e-posta adresi yaz." };
+const TR = { email_address_not_authorized: "Doğrulama e-postası şu an gönderilemiyor. Yöneticiye haber ver.", invalid_credentials: "E-posta adresi veya şifre yanlış.", email_not_confirmed: "Önce e-posta adresini doğrula. Gelen kutuna bak.", user_already_exists: "Bu e-posta adresi zaten kayıtlı.", weak_password: "Şifre çok zayıf. Daha uzun bir şifre seç.", over_email_send_rate_limit: "Kısa sürede çok e-posta istendi. Biraz sonra yeniden dene.", over_request_rate_limit: "Çok fazla deneme yapıldı. Biraz sonra yeniden dene.", same_password: "Yeni şifre eskisinden farklı olmalı.", email_address_invalid: "Geçerli bir e-posta adresi yaz." };
 async function yetki(islem) {
   const { data, error } = await islem;
   if (!error) return data;
