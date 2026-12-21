@@ -60,7 +60,7 @@ const sk = () => "sinif4-sayac-" + App.uye.id, sayac = () => ({ d: 0, s: 0, ...a
 App.cevap = () => ekle(0, 1);
 setInterval(() => { if (Ses.durum === "oku") ekle(1, 0); }, 1000);
 async function nabiz() {
-  if (!App.uye || document.hidden) return;
+  if (!SB || !App.uye || document.hidden) return;
   try { const x = sayac(), g = { d: Math.min(x.d, 90), s: Math.min(x.s, 200) }; const j = await api("nabiz", { c: App.ders() && (Date.now() - hareket < 18e4 || Ses.durum === "oku") ? 1 : 0, ...g }); ekle(-g.d, -g.s); if (App.uye && (j.rol !== App.uye.rol || j.durum !== App.uye.durum)) { iceri(await api("ben")); App.git(false); } } catch (e) { if (e.kod === 401) { cikisYap(); disari(); } }
 }
 setInterval(nabiz, 60e3); document.addEventListener("visibilitychange", nabiz);
@@ -214,7 +214,7 @@ function yeniSifre() {
 }
 const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f.className = "fb " + (hata ? "b" : "g"); } };
 (async () => {
-  menuCiz(); if (!SB) return App.basla();
+  menuCiz(); if (ACIK) return; /* yerel.js başlatır */ if (!SB) return App.basla();
   const tur = GELEN.get("type"); let mesaj = "", hata = 0;
   if (GELEN.get("error")) { mesaj = "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1; }
   const session = (await SB.auth.getSession()).data.session;
@@ -229,6 +229,8 @@ const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f
   if (mesaj) bildirim = [mesaj, hata];
   App.basla();
 })();
+// yerel.js aynı ekran parçalarını kullanır.
+App.parca = { form, ikAlan, tanitim, kurKutu, kutular, dkYaz, Hata };
 // Korumalı çerçevelerde serviceWorker'a erişmek hata verebilir; uygulama onsuz da çalışır.
 try { if (document.querySelector("link[rel=manifest]")) navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
 }
