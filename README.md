@@ -40,3 +40,6 @@ Adres: https://mexbeyn42.github.io/HCaN/
 
 ## Anne, baba, öğretmen bağlama (bir kez)
 **SQL Editor** > `supabase/bag.sql` dosyasının tamamını yapıştır > **Run**.
+
+## Üye şifresi, hesap bilgileri ve duyuru (bir kez)
+**SQL Editor** > `supabase/panel.sql` dosyasının tamamını yapıştır > **Run**.

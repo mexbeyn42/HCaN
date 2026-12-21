@@ -87,3 +87,6 @@ textarea{font:700 17px Nunito,sans-serif;padding:10px 12px;border-radius:10px;bo
 .pk{display:flex;gap:18px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
 #ben{display:flex;align-items:center;gap:8px;margin-left:auto;text-decoration:none;line-height:1.15;font-size:15px}#ben small{display:block;color:var(--soft);font-size:12px}#ben~#menu{width:100%;margin:0}
 input[type=file]{width:100%}
+.harf button { min-width: 44px; padding-left: 8px; padding-right: 8px; }
+.sec { display: flex; gap: 8px; align-items: center; }
+.sec input[type=checkbox] { width: 24px; height: 24px; flex: none; }

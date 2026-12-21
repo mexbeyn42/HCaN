@@ -35,7 +35,8 @@ async function kare(dosya) {
 
 async function profil(id) {
   const benim = !id || id === App.uye.id;
-  app.innerHTML = `<div class="w nar"><h1>${benim ? "Profilim" : "Profil"}</h1><div id="pr"><p>Yükleniyor...</p></div></div>`;
+  app.innerHTML = `<div class="w nar"><h1>${benim ? "Profilim" : "Profil"}</h1><div id="pr"><p>Yükleniyor...</p></div>${benim ? `<h2 id="hsb">Hesap ayarları</h2><div id="hs"></div>` : ""}</div>`;
+  if (benim) App.parca.hesap($("#hs"));
   let p; try { p = await rpc("emir_profil", "al", { id }); } catch (x) { if ($("#pr")) $("#pr").textContent = x.message; return; }
   if (!$("#pr")) return;
   profiller[p.id] = { nick: p.nick, foto: p.foto, rol: p.rol };
@@ -48,7 +49,7 @@ async function profil(id) {
       <label class="al" for="ders">En sevdiğim ders<select id="ders" name="ders"><option value="">Seç</option>${DERS.map(d => `<option ${d.ad === p.ders ? "selected" : ""}>${d.ad}</option>`).join("")}</select></label>
       <label class="al" for="hedef">Hedefim<input id="hedef" name="hedef" maxlength="120" value="${esc(p.hedef)}"></label>
       <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Profilini sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
-      <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form><p><a href="#hesap">Hesap ayarları (şifre, görünüm, çıkış)</a></p>`);
+      <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form>`);
   if (!benim) { if ($("#tm")) $("#tm").onclick = async e => { e.target.disabled = true; try { await rpc("emir_profil", "temizle", { id: p.id }); delete profiller[p.id]; profil(id); } catch (x) { e.target.textContent = x.message; } }; return; }
   let foto = p.foto || "";
   const goster = () => { profiller[p.id] = { ...profiller[p.id], foto }; $("#pa").innerHTML = avatar(p.id, p.ad, "buyuk"); $("#rk").hidden = !foto; };
@@ -91,34 +92,110 @@ async function bagKutu(el, u) {
 }
 
 // ---- Yönetici paneli
-const tarih = z => new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const tarih = z => z ? new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "hiç";
 const kutu = l => `<div class="say">${l.map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("")}</div>`;
+const rastgele = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
+
+// Üye sayfasında: hesap bilgileri, yeni şifre belirleme ve oturum kapatma.
+async function hesapKutu(el, u, yet) {
+  el.innerHTML = `<h2>Hesap bilgileri</h2><div id="hb"><p>Yükleniyor...</p></div>${yet ? `<h2>Şifre belirle</h2><form id="yp2"><label class="al" for="yeni">Yeni şifre<input id="yeni" name="yeni" type="text" minlength="8" maxlength="72" required autocomplete="off" autocapitalize="off" spellcheck="false"><small>Eski şifre görülemez; yenisini sen belirlersin. Kaydedince üyenin açık oturumları kapanır. Şifreyi yalnızca üyeye ya da velisine söyle.</small></label><div class="row"><button type="button" id="ru">Rastgele üret</button><button class="pri">Şifreyi değiştir</button></div><div class="fb" aria-live="polite"></div></form><div class="row"><button id="oc">Oturumlarını kapat</button></div><p class="fb" id="ocm" aria-live="polite"></p>` : ""}`;
+  if (yet) {
+    el.querySelector("#ru").onclick = () => { el.querySelector("#yeni").value = rastgele(); };
+    form(el.querySelector("#yp2"), async v => { await rpc("emir_yonet", "sifre", { id: u.id, yeni: v.yeni }); return "Şifre değişti. Yeni şifre: " + v.yeni; });
+    el.querySelector("#oc").onclick = async () => { const m = el.querySelector("#ocm"); try { await rpc("emir_yonet", "cikis", { id: u.id }); m.className = "fb g"; m.textContent = "Üyenin oturumları kapatıldı."; } catch (x) { m.className = "fb b"; m.textContent = x.message; } };
+  }
+  const hb = el.querySelector("#hb");
+  try { const j = await rpc("emir_yonet", "bilgi", { id: u.id }); hb.innerHTML = `<ul class="les"><li><b>E-posta:</b> ${esc(u.kad)}</li><li><b>Kayıt tarihi:</b> ${tarih(j.kayit)}</li><li><b>Son giriş:</b> ${tarih(j.giris)}</li><li><b>E-posta doğrulaması:</b> ${j.dogrulandi ? "yapılmış" : "yapılmamış"}</li></ul>`; }
+  catch (x) { hb.innerHTML = `<p class="tip">${esc(x.message)}${/kurulmadı/.test(x.message) ? " supabase/panel.sql dosyasını çalıştır." : ""}</p>`; }
+}
+
+let sekme = "uye", pAra = "", secili = new Set();
 async function panel() {
-  app.innerHTML = `<div class="w"><h1>Yönetici paneli</h1><div id="yp"><p>Yükleniyor...</p></div></div>`;
-  let u, j = null, hata = "";
-  try { u = await rpc("emir", "uyeler"); } catch (x) { if ($("#yp")) $("#yp").textContent = x.message; return; }
-  try { await yukle(); j = await rpc("emir_profil", "panel"); } catch (x) { hata = x.message; }
-  if (!$("#yp")) return;
+  app.innerHTML = `<div class="w"><h1>Yönetici paneli</h1><div class="row" id="ps">${[["uye", "Üyeler"], ["ayar", "Ayarlar"], ["ist", "İstatistik"]].map(([k, a]) => `<button data-s="${k}" aria-pressed="${k === sekme}">${a}</button>`).join("")}</div><div id="yp"><p>Yükleniyor...</p></div></div>`;
+  $("#ps").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; sekme = b.dataset.s; panel(); };
+  const yp = $("#yp");
+  let u; try { u = await rpc("emir", "uyeler"); await yukle(); } catch (x) { yp.textContent = x.message; return; }
+  if (!yp.isConnected) return;
+  if (sekme === "uye") uyeSekme(yp, u); else if (sekme === "ayar") ayarSekme(yp, u); else istSekme(yp, u);
+}
+
+function uyeSekme(yp, u) {
+  const L = u.l, bek = L.filter(x => x.durum === "bekliyor").length, ben = App.uye;
+  const yetki = x => x.id !== ben.id && !x.sahip && (ben.sahip || x.rol !== "yonetici");
+  secili = new Set([...secili].filter(id => L.some(x => x.id === id && yetki(x))));
+  yp.innerHTML = `${kutu([["Toplam", L.length], ["Çevrim içi", L.filter(x => u.simdi - x.son < 150).length], ["Onay bekleyen", bek]])}
+  <div class="row"><input id="pa2" type="search" aria-label="Üye ara" placeholder="Ad veya e-posta ara" value="${esc(pAra)}" style="width:min(100%,420px)"></div>
+  <div class="row"><button id="ts">Listedekileri seç</button><button id="tk">Seçimi temizle</button></div>
+  <div id="pl"></div>
+  <div class="kut"><h3 style="margin-top:0">Seçilenlerle (<span id="sn2">0</span>)</h3><div class="row"><button class="pri" data-t="etkin">Onayla / etkinleştir</button><button data-t="askida">Askıya al</button><button data-t="ogrenci">Öğrenci yap</button><button data-t="ebeveyn">Veli yap</button><button data-t="ogretmen">Öğretmen yap</button><button class="teh" data-t="sil">Sil</button></div><p class="fb" id="tm2" aria-live="polite"></p></div>
+  <details><summary style="min-height:44px;font-weight:800;cursor:pointer">Yeni üye ekle</summary><form id="ue"><label class="al" for="uad">Ad soyad<input id="uad" name="ad" required maxlength="80" autocomplete="off"></label><label class="al" for="uep">E-posta<input id="uep" name="eposta" type="email" required maxlength="100" autocomplete="off"></label><label class="al" for="usf">Şifre<input id="usf" name="sifre" type="text" required minlength="8" maxlength="72" autocomplete="off" value="${rastgele()}"></label><label class="al" for="urol">Üyelik türü<select id="urol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Veli</option><option value="ogretmen">Öğretmen</option></select></label><button class="pri">Üyeyi ekle</button><div class="fb" aria-live="polite"></div></form></details>`;
+  const gorunen = () => { const q = duz(pAra); return L.filter(x => !q || duz(x.ad + " " + x.kad + " " + (profiller[x.id]?.nick || "")).includes(q)).sort((a, b) => (b.durum === "bekliyor") - (a.durum === "bekliyor") || a.ad.localeCompare(b.ad, "tr")).slice(0, 200); };
+  const ciz = () => {
+    yp.querySelector("#pl").innerHTML = gorunen().map(x => `<div class="cl sec" style="margin-top:8px"><input type="checkbox" data-c="${esc(x.id)}" aria-label="${esc(x.ad)} seç" ${secili.has(x.id) ? "checked" : ""} ${yetki(x) ? "" : "disabled"}>${avatar(x.id, x.ad)}<span style="flex:1;min-width:0;overflow-wrap:anywhere">${isim(x.id, x.ad, x.rol)}<br><small>${ROL[x.rol]}, ${x.durum === "etkin" ? "etkin" : x.durum === "askida" ? "askıda" : x.durum === "bekliyor" ? "onay bekliyor" : "doğrulanmamış"}. ${esc(x.kad)}<br>${dkYaz(x.sn)} çalışma, ${+x.cevap} soru</small></span><a class="btn" href="#uye-${esc(x.id)}">Düzenle</a></div>`).join("") || "<p>Üye bulunamadı.</p>";
+    yp.querySelector("#sn2").textContent = secili.size;
+  };
+  ciz();
+  yp.querySelector("#pa2").oninput = e => { pAra = e.target.value; ciz(); };
+  yp.querySelector("#pl").onchange = e => { const c = e.target.dataset.c; if (!c) return; e.target.checked ? secili.add(c) : secili.delete(c); yp.querySelector("#sn2").textContent = secili.size; };
+  yp.querySelector("#ts").onclick = () => { gorunen().filter(yetki).forEach(x => secili.add(x.id)); ciz(); };
+  yp.querySelector("#tk").onclick = () => { secili.clear(); ciz(); };
+  yp.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => {
+    const t = b.dataset.t, S = L.filter(x => secili.has(x.id)), m = yp.querySelector("#tm2");
+    if (!S.length) { m.className = "fb b"; m.textContent = "Önce üye seç."; return; }
+    const rol = ["ogrenci", "ebeveyn", "ogretmen"].includes(t);
+    if (!confirm(t === "sil" ? `${S.length} üye ve bütün kayıtları kalıcı olarak silinsin mi?` : rol ? `${S.length} üyenin türü değişsin mi? Takip bağlantıları kaldırılır.` : `${S.length} üyeye uygulansın mı?`)) return;
+    yp.querySelectorAll("[data-t]").forEach(x => { x.disabled = true; }); let tamam = 0, son = "";
+    for (const x of S) {
+      try {
+        if (t === "sil") await rpc("emir", "uye-sil", { id: x.id });
+        else { const r = await rpc("emir", "uye-duzenle", { id: x.id, ad: x.ad, rol: rol ? t : x.rol, durum: rol ? (x.durum === "dogrulama" ? "bekliyor" : x.durum) : t }); if (r.eposta) await SB.auth.signInWithOtp({ email: r.eposta, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } }); }
+        tamam++; secili.delete(x.id);
+      } catch (y) { son = y.message; }
+    }
+    await panel(); const f = $("#tm2"); if (f) { f.className = "fb " + (son ? "b" : "g"); f.textContent = `${tamam} üye için yapıldı.` + (son ? " Yapılamayan: " + son : ""); }
+  });
+  form(yp.querySelector("#ue"), async v => {
+    const email = v.eposta.trim().toLowerCase(), ad = v.ad.trim();
+    const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, rol: v.rol } } });
+    if (error) throw new Error(/already/i.test(error.message) ? "Bu e-posta zaten kayıtlı." : /database/i.test(error.message) ? "Eklenemedi. Ayarlar sekmesinden kayıtları aç." : "Eklenemedi: " + error.message);
+    if (!data.user || (data.user.identities && !data.user.identities.length)) throw new Error("Bu e-posta zaten kayıtlı.");
+    await rpc("emir", "uye-duzenle", { id: data.user.id, ad, rol: v.rol, durum: "etkin" });
+    const bilgi = `${ad} eklendi. E-posta: ${email}, şifre: ${v.sifre}`;
+    L.push({ id: data.user.id, ad, kad: email, rol: v.rol, durum: "etkin", son: 0, sn: 0, cevap: 0, dinle: 0, bugun: 0, test: 0, soru: 0, dogru: 0 }); ciz(); yp.querySelector("#ue").reset();
+    return bilgi;
+  });
+}
+
+async function ayarSekme(yp, u) {
+  yp.innerHTML = `<h2>Duyuru</h2><form id="du"><label class="al" for="dm">Ana sayfada herkesin göreceği yazı (boş bırakırsan görünmez)<textarea id="dm" name="m" rows="3" maxlength="500"></textarea></label><button class="pri">Duyuruyu kaydet</button><div class="fb" aria-live="polite"></div></form>
+  <h2>Yeni kayıt</h2><p>Yeni üyelik şu an <b>${u.acik ? "açık" : "kapalı"}</b>.</p><div class="row"><button id="ka">${u.acik ? "Kayıtları kapat" : "Kayıtları aç"}</button></div>
+  <h2>Senin ayarların</h2><p><a class="btn" href="#profil">Profil, şifre ve görünüm</a></p>
+  <h2>Grup renkleri</h2><p>${Object.entries(ROL).map(([k, a]) => `<span class="nk nk-${k}">${a}</span>`).join(" · ")}</p>`;
+  form(yp.querySelector("#du"), async v => { await rpc("emir_yonet", "duyuru-yaz", { m: v.m || "" }); return v.m.trim() ? "Duyuru yayında." : "Duyuru kaldırıldı."; });
+  yp.querySelector("#ka").onclick = async e => { e.target.disabled = true; try { await rpc("emir", "kayit-ayar", { acik: u.acik ? 0 : 1 }); panel(); } catch (x) { e.target.textContent = x.message; } };
+  try { const j = await rpc("emir_yonet", "duyuru"); const t = yp.querySelector("#dm"); if (t && !t.value) t.value = j.duyuru; }
+  catch (x) { const f = yp.querySelector("#du .fb"); if (f) { f.className = "fb b"; f.textContent = x.message + (/kurulmadı/.test(x.message) ? " supabase/panel.sql dosyasını çalıştır." : ""); } }
+}
+
+async function istSekme(yp, u) {
+  let j = null, hata = "";
+  try { j = await rpc("emir_profil", "panel"); } catch (x) { hata = x.message; }
+  if (!yp.isConnected) return;
   const L = u.l, acik = L.filter(x => u.simdi - x.son < 150), say = f => L.filter(f).length, top = k => L.reduce((n, x) => n + +x[k], 0);
   const sira = (k, yaz) => L.filter(x => x.rol === "ogrenci" && +x[k]).sort((a, b) => b[k] - a[k]).slice(0, 10).map(x => `<li><a href="#uye-${esc(x.id)}">${isim(x.id, x.ad, x.rol)}</a>: <b>${yaz(x[k])}</b></li>`).join("") || "<li>Henüz veri yok.</li>";
   const bek = L.filter(x => x.durum === "bekliyor"), T = Object.values(KONU), enc = j ? Math.max(1, ...j.gunler.map(g => +g.sn)) : 1;
   const sozSay = Object.values(SOZLUK).reduce((n, t) => n + t.trim().split("\n").length, 0);
   $("#yp").innerHTML = (hata ? `<p class="tip">${esc(hata)} Ayrıntılı bölümler için supabase/profil.sql dosyasını çalıştır.</p>` : "") +
-    `<div class="row"><a class="btn pri" href="#uyeler">Üyeleri yönet</a><a class="btn" href="#iletisim">Mesajlar${j && +j.mesaj ? ` <b class="rozet">${+j.mesaj}</b>` : ""}</a><a class="btn" href="#cevrim">Çevrim içi</a><button id="csv">Üye listesini indir</button><button id="yn">Yenile</button></div>
+    `<div class="row"><a class="btn" href="#iletisim">Mesajlar${j && +j.mesaj ? ` <b class="rozet">${+j.mesaj}</b>` : ""}</a><a class="btn" href="#cevrim">Çevrim içi</a><button id="csv">Üye listesini indir</button><button id="yn">Yenile</button></div>
     <h2>Üyeler</h2>${kutu([["Toplam", L.length], ["Çevrim içi", acik.length], ["Onay bekleyen", bek.length], ["Askıda", say(x => x.durum === "askida")], ...Object.entries(ROL).map(([k, a]) => [a, say(x => x.rol === k)])])}
     <h2>Çalışmalar (toplam)</h2>${kutu([["Çalışma", dkYaz(top("sn"))], ["Bugün", dkYaz(top("bugun"))], ["Ders dinleme", dkYaz(top("dinle"))], ["Cevaplanan soru", top("cevap")], ["Çözülen test", top("test")], ["Başarı", top("soru") ? "%" + Math.round(top("dogru") / top("soru") * 100) : "-"]])}
-    <h2>Onay bekleyenler</h2>${bek.map(x => `<div class="cl row" style="margin-top:0"><span style="flex:1">${isim(x.id, x.ad, x.rol)}<br><small>${esc(x.kad)}, ${ROL[x.rol]}</small></span><a class="btn" href="#uye-${esc(x.id)}">İncele</a><button class="pri" data-on="${esc(x.id)}">Onayla</button></div>`).join("") || "<p>Bekleyen üyelik yok.</p>"}
     <h2>Şu an çevrim içi</h2><p>${acik.map(x => `<a href="#uye-${esc(x.id)}">${isim(x.id, x.ad, x.rol)}</a>`).join(", ") || "Kimse yok."}</p>
     ${j ? `<h2>Son 14 gün</h2>${j.gunler.map(g => `<div style="margin:8px 0"><b>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { weekday: "short", day: "numeric", month: "long" })}</b> ${+g.kisi} kişi, ${dkYaz(g.sn)} çalışma, ${dkYaz(g.dinle)} dinleme, ${+g.soru} soru${App.cubuk(g.sn / enc * 100, "#8b0000")}</div>`).join("")}` : ""}
     <h2>En çok çalışanlar</h2><ol class="les">${sira("sn", dkYaz)}</ol><h2>En çok soru çözenler</h2><ol class="les">${sira("cevap", x => +x + " soru")}</ol><h2>En çok ders dinleyenler</h2><ol class="les">${sira("dinle", dkYaz)}</ol>
     ${j ? `<h2>Son testler</h2><ul class="les">${j.testler.map(t => `<li><a href="#uye-${esc(t.id)}">${isim(t.id, t.kisi, t.rol)}</a>: <b>${+t.dogru} / ${+t.soru}</b> ${esc(t.ad)}, ${tarih(t.zaman)}</li>`).join("") || "<li>Henüz test yok.</li>"}</ul>
-    <h2>Takip bağlantıları</h2><ul class="les">${j.baglar.map(b => `<li>${esc(b.takipci)} (${ROL[b.trol]}) → ${esc(b.ogrenci)}</li>`).join("") || "<li>Henüz bağlantı yok.</li>"}</ul>
-    <h2>Yeni kayıt</h2><p>Şu an <b>${j.kayit ? "açık" : "kapalı"}</b>.</p><button id="ka">${j.kayit ? "Kayıtları kapat" : "Kayıtları aç"}</button>` : ""}
-    <h2>Uygulama içeriği</h2>${kutu([["Ders", DERS.length], ["Konu", T.length], ["Soru", T.reduce((n, t) => n + t.s.length, 0)], ["Sözlük maddesi", sozSay]])}
-    <h2>Grup renkleri</h2><p>${Object.entries(ROL).map(([k, a]) => `<span class="nk nk-${k}">${a}</span>`).join(" · ")}</p>`;
+    <h2>Takip bağlantıları</h2><ul class="les">${j.baglar.map(b => `<li>${esc(b.takipci)} (${ROL[b.trol]}) → ${esc(b.ogrenci)}</li>`).join("") || "<li>Henüz bağlantı yok.</li>"}</ul>` : ""}
+    <h2>Uygulama içeriği</h2>${kutu([["Ders", DERS.length], ["Konu", T.length], ["Soru", T.reduce((n, t) => n + t.s.length, 0)], ["Sözlük maddesi", sozSay]])}`;
   $("#yn").onclick = panel;
-  if ($("#ka")) $("#ka").onclick = async e => { e.target.disabled = true; try { await rpc("emir", "kayit-ayar", { acik: j.kayit ? 0 : 1 }); panel(); } catch (x) { e.target.textContent = x.message; } };
-  app.querySelectorAll("[data-on]").forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await rpc("emir", "onay", { id: b.dataset.on }); await SB.auth.signInWithOtp({ email: r.eposta, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } }); panel(); } catch (x) { b.textContent = x.message; } });
   $("#csv").onclick = () => {
     // Formül gibi başlayan hücreler tablo programında çalışmasın.
     const h = s => { s = String(s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
@@ -127,8 +204,16 @@ async function panel() {
   };
 }
 
-App.kisi = { avatar, isim, yukle, ust, bagKutu, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
-Object.assign(App.sayfa, { profil: () => profil(), panel: () => App.uye.rol === "yonetici" ? panel() : (location.hash = "") });
+// Ana sayfaya duyuru ve "tarihte bugün" kartı
+function anaEk() {
+  const raf = app.querySelector(".shelf"); if (!raf || !App.uye || $("#anaek")) return;
+  const b = new Date(), k = String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0"), o = [...App.tarih("turkiye"), ...App.tarih("dunya")].find(o => o[0] === k);
+  app.insertAdjacentHTML("afterbegin", `<div id="anaek" class="w" style="padding-bottom:0"><div id="dyr"></div><a class="cl" href="#tarih" style="display:block;text-decoration:none"><b>Tarihte bugün</b><br>${o ? esc(o[1] + ": " + o[2]) : "Türkiye ve dünya tarihinden olaylar"}</a></div>`);
+  rpc("emir_yonet", "duyuru").then(j => { if ($("#dyr") && j.duyuru) $("#dyr").innerHTML = `<p class="tip"><b>Duyuru:</b> ${esc(j.duyuru)}</p>`; }).catch(() => {});
+}
+new MutationObserver(anaEk).observe(app, { childList: true });
+App.kisi = { avatar, isim, yukle, ust, bagKutu, hesapKutu, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
+Object.assign(App.sayfa, { profil: () => profil(), hesap: () => { profil(); $("#hsb")?.scrollIntoView(); }, panel: () => App.uye.rol === "yonetici" ? panel() : (location.hash = "") });
 const kapi = App.kapi;
 App.kapi = h => {
   if (kapi(h)) return true;

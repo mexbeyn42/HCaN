@@ -85,15 +85,15 @@ function soruSor(s) {
   return { m: `${KONU[q.t].ad}\n${q.q}`, soru: q.k, sik: [...q.o].sort(() => Math.random() - 0.5) };
 }
 const YARDIM = [
-  [/şifre/, "Şifreni Hesabım sayfasındaki \"Şifre değiştir\" bölümünden değiştirebilirsin. Unuttuysan yöneticiye haber ver.", [["hesap", "Hesabım"]]],
+  [/şifre/, "Şifreni Profilim sayfasındaki \"Şifre değiştir\" bölümünden değiştirebilirsin. Unuttuysan yöneticiye haber ver.", [["profil", "Profilim"]]],
   [/profil|takma ad|nick|resim.*(ekle|koy|değiş)|fotoğraf/, "Profilim sayfasından kare profil resmi, takma ad, şube, sevdiğin ders, hedefin ve hakkında yazını ekleyebilirsin.", [["profil", "Profilim"]]],
-  [/koyu tema|açık tema|karanlık|yazı boyu|yazıyı büyüt|görünüm/, "Tema ve yazı boyunu Hesabım sayfasındaki Görünüm bölümünden seçebilirsin.", [["hesap", "Hesabım"]]],
+  [/koyu tema|açık tema|karanlık|yazı boyu|yazıyı büyüt|görünüm/, "Tema ve yazı boyunu Profilim sayfasındaki Görünüm bölümünden seçebilirsin.", [["profil", "Profilim"]]],
   [/yanlış(larım| yaptığım)/, "Yanlış yaptığın sorular Yanlışlarım sayfasında toplanır. Doğru çözünce listeden çıkar.", [["yanlislar", "Yanlışlarım"]]],
   [/deneme/, "Deneme sayfasında hazır genel denemeler, ders denemeleri ve kendi hazırlayacağın denemeler var.", [["deneme", "Deneme"]]],
-  [/sözlük|sözlükte/, "Sözlükte Türkçe, deyim ve atasözü, İngilizce, eş anlamlı, zıt anlamlı ve ders terimleri var. Sözcük testi de çözebilirsin.", [["sozluk", "Sözlük"]]],
+  [/sözlük|sözlükte/, "Sözlükte Türkçe, deyim ve atasözü, İngilizce, teknoloji terimleri, eş anlamlı, zıt anlamlı ve ders terimleri var. Sözcük testi de çözebilirsin.", [["sozluk", "Sözlük"]]],
   [/yönetici(ye|yle)|iletişim|mesaj|şikayet|öneri/, "Yöneticiye İletişim bölümünden mesaj yazabilirsin.", [["iletisim", "İletişim"]]],
-  [/takip kodu|velim|annem.*gör|öğretmenim.*gör/, "Öğretmeninin ya da velinin verdiği takip kodunu Hesabım sayfasına yazarsan çalışmalarını görebilir.", [["hesap", "Hesabım"]]],
-  [/yükle|ana ekran|telefona (kur|indir)/, "Android'de Chrome menüsünden \"Ana ekrana ekle\", iPhone'da Safari'de Paylaş > \"Ana Ekrana Ekle\" seç.", [["hesap", "Hesabım"]]],
+  [/takip kodu|velim|annem.*gör|öğretmenim.*gör/, "Öğretmeninin ya da velinin verdiği takip kodunu Profilim sayfasına yazarsan çalışmalarını görebilir.", [["profil", "Profilim"]]],
+  [/yükle|ana ekran|telefona (kur|indir)/, "Android'de Chrome menüsünden \"Ana ekrana ekle\", iPhone'da Safari'de Paylaş > \"Ana Ekrana Ekle\" seç.", [["profil", "Profilim"]]],
   [/sesli|seslendir|dinle(mek|yebilir)|okusun/, "Her konunun başında \"Sesli dinle\" düğmesi var; ders notunu Türkçe okur.", []],
   [/neler (sorabilirim|yapabilirsin)|ne yapabilirsin|yardım|kimsin/, "Ben EMİR'in yardımcısıyım. Ders sorusu, işlem, birim çevirme, çevre ve alan, sözcük anlamı, eş ve zıt anlam sorabilirsin. \"Matematik testi\", \"fen konuları\", \"ne kadar çalıştım\" da yazabilirsin.", []]
 ];
@@ -143,6 +143,11 @@ async function kayit(s) {
   } catch { return { m: "Kayıtlara şu an ulaşılamadı." }; }
 }
 function uygulama(s) {
+  if (/tarihte bugün/.test(s)) {
+    const b = new Date(), k = String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0");
+    const L = [...App.tarih("turkiye"), ...App.tarih("dunya")].filter(o => o[0] === k);
+    return { m: L.length ? L.map(o => o[1] + ": " + o[2]).join("\n") : "Bugün için kayıtlı bir olay yok. Yakın günlerdekilere sayfadan bakabilirsin.", baglar: [["tarih", "Tarihte bugün sayfası"]] };
+  }
   if (/^(devam|daha( fazla)?|başka( bir şey)?)( anlat| bilgi)?[.!?]?$/.test(s)) {
     if (!kalan.length) return { m: "Bu konuda başka bilgi kalmadı. Yeni bir şey sorabilirsin." };
     const l = kalan.splice(0, 2); return { m: l.map(n => n.m).join("\n\n"), baglar: l.map(n => [n.t.id, "Konuyu aç: " + n.t.ad]) };
@@ -164,6 +169,7 @@ function bankadan(s) {
 }
 
 const TEHLIKE = /kendime zarar|kendimi öldür|intihar|ölmek isti|yaşamak istemi|dövüyor|dövdü|bana vur|zorbalı|korkuyorum|dokunuyor|dokundu|tehdit/;
+App.tarih = k => TARIH[k].trim().split("\n").map(l => l.split("|"));
 App.cevapla = async m => {
   const s = sade(m).trim();
   if (TEHLIKE.test(s)) return { m: "Bunu yazman çok iyi oldu. Yalnız değilsin ve bu senin suçun değil. Hemen güvendiğin bir büyüğüne (annene, babana ya da öğretmenine) anlat. Acil bir tehlike varsa 112'yi ara." };
