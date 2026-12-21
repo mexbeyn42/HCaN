@@ -1,16 +1,39 @@
-// Giriş, kayıt, hesap ve üye takibi. Yalnızca eklenti sunucusu varken (body data-api) çalışır; yoksa uygulama üyeliksiz açılır.
+// Giriş, kayıt, hesap ve üye takibi. Veriler Supabase'de durur (supabase/kurulum.sql); bağlantı ayar.js içindedir.
 {
-const API = document.body.dataset.api, { $, app, esc } = App;
+const { $, app, esc } = App;
+// E-postadaki bağlantıdan gelindiyse türünü, istemci adres çubuğunu temizlemeden önce oku.
+const GELEN = new URLSearchParams(location.hash.slice(1)), GERI = location.origin + location.pathname;
+const SB = AYAR.url && AYAR.anahtar && window.supabase ? window.supabase.createClient(AYAR.url, AYAR.anahtar) : null;
 $("#gz").hidden = false;
-const KOK = new URL("../", $("#ust img").src).href, KAPAK = `<img class="kapak" src="${esc(KOK)}kapak.svg" alt="" width="800" height="420">`, ADRES = "https://www.tkbilgin.com/ders/";
+const KOK = new URL("../", $("#ust img").src).href, KAPAK = `<img class="kapak" src="${esc(KOK)}kapak.svg" alt="" width="800" height="420">`;
 const ROL = { ogrenci: "Öğrenci", ebeveyn: "Ebeveyn", ogretmen: "Öğretmen", yonetici: "Yönetici" }, DRM = { dogrulama: "E-posta doğrulanmadı", etkin: "Etkin", bekliyor: "Onay bekliyor", askida: "Askıda" };
 const ayarla = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }, al = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 class Hata extends Error {}
+const AG = () => Object.assign(new Hata("İnternet bağlantısı yok. Bağlanınca yeniden dene."), { ag: 1 });
 async function api(i, v) {
-  let r; try { r = await fetch(API + i, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Ders": "1" }, body: JSON.stringify(v || {}) }); } catch { const e = new Hata("İnternet bağlantısı yok. Bağlanınca yeniden dene."); e.ag = 1; throw e; }
-  let j; try { j = await r.json(); } catch { const e = new Hata("Sunucudan geçerli yanıt gelmedi. Biraz sonra yeniden dene."); e.ag = 1; throw e; }
-  if (!j.ok) { const e = new Hata(j.hata || "İşlem yapılamadı."); e.kod = r.status; e.dogrula = j.dogrula; throw e; } return j;
+  const { data, error, status } = await SB.rpc("emir", { i, v: v || {} });
+  if (!error) return data;
+  if (!status) throw AG();
+  const e = new Hata(/^(P0001|PT4)/.test(error.code) ? error.message : "Sunucuda bir sorun oldu. Biraz sonra yeniden dene."); e.kod = error.code === "PT401" ? 401 : error.code === "P0001" ? 400 : status; if (e.kod >= 500) e.ag = 1; throw e;
 }
+// Supabase hata kodlarının Türkçesi
+const TR = { invalid_credentials: "E-posta adresi veya şifre yanlış.", email_not_confirmed: "Önce e-posta adresini doğrula. Gelen kutuna bak.", user_already_exists: "Bu e-posta adresi zaten kayıtlı.", weak_password: "Şifre çok zayıf. Daha uzun bir şifre seç.", over_email_send_rate_limit: "Kısa sürede çok e-posta istendi. Biraz sonra yeniden dene.", over_request_rate_limit: "Çok fazla deneme yapıldı. Biraz sonra yeniden dene.", same_password: "Yeni şifre eskisinden farklı olmalı.", email_address_invalid: "Geçerli bir e-posta adresi yaz." };
+async function yetki(islem) {
+  const { data, error } = await islem;
+  if (!error) return data;
+  if (!error.status) throw AG();
+  const e = new Hata(TR[error.code] || "İşlem yapılamadı: " + error.message); e.dogrula = error.code === "email_not_confirmed"; throw e;
+}
+const cikisYap = () => SB.auth.signOut({ scope: "local" }).catch(() => {});
+/** Oturum açık; üyelik onaylı değilse kapatır ve nedenini söyler. */
+async function uyeAl() {
+  const j = await api("ben"); if (j.uye.durum === "etkin") return j;
+  await cikisYap(); throw new Hata(j.uye.durum === "askida" ? "Bu hesap askıya alınmış. Yöneticiyle görüş." : "Üyeliğin yönetici onayı bekliyor. Onaylanınca sana e-posta göndereceğiz.");
+}
+// Onay bildirimi: onaylanan üyeye giriş bağlantılı e-posta gider (metni Supabase'deki "Magic Link" şablonunda).
+const onayPostasi = async email => !(await SB.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: GERI } })).error;
+// Bağlantıdan gelen mesaj ve şifre yenileme ekranı, sonradan gelen sayfa değişiminde kaybolmasın.
+let yenileme = false, bildirim = null;
 let acik = true, sayan = 0;
 const dkYaz = sn => { const d = Math.floor((+sn || 0) / 60); return d < 60 ? d + " dk" : Math.floor(d / 60) + " sa " + d % 60 + " dk"; };
 const yz = (d, n) => +n ? "%" + Math.round(d / n * 100) : "-";
@@ -22,7 +45,7 @@ function menuCiz() {
   App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(u ? [...(u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
 }
 function iceri(j) {
-  App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
+  bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
   menuCiz(); App.esle().then(() => { if (["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder();
 }
@@ -36,7 +59,7 @@ App.cevap = () => ekle(0, 1);
 setInterval(() => { if (Ses.durum === "oku") ekle(1, 0); }, 1000);
 async function nabiz() {
   if (!App.uye || document.hidden) return;
-  try { const x = sayac(), g = { d: Math.min(x.d, 90), s: Math.min(x.s, 200) }; const j = await api("nabiz", { c: App.ders() && (Date.now() - hareket < 18e4 || Ses.durum === "oku") ? 1 : 0, ...g }); ekle(-g.d, -g.s); if (App.uye && (j.rol !== App.uye.rol || j.durum !== App.uye.durum)) { iceri(await api("ben")); App.git(false); } } catch (e) { if (e.kod === 401) disari(); }
+  try { const x = sayac(), g = { d: Math.min(x.d, 90), s: Math.min(x.s, 200) }; const j = await api("nabiz", { c: App.ders() && (Date.now() - hareket < 18e4 || Ses.durum === "oku") ? 1 : 0, ...g }); ekle(-g.d, -g.s); if (App.uye && (j.rol !== App.uye.rol || j.durum !== App.uye.durum)) { iceri(await api("ben")); App.git(false); } } catch (e) { if (e.kod === 401) { cikisYap(); disari(); } }
 }
 setInterval(nabiz, 60e3); document.addEventListener("visibilitychange", nabiz);
 
@@ -72,27 +95,35 @@ function giris(sek) {
   app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}
   <form id="gf"><div class="row" style="margin-top:0"><button type="button" id="sg" aria-pressed="${!kayit && !unut}">Giriş yap</button><button type="button" id="sk" aria-pressed="${kayit}">Kayıt ol</button></div>${icerik}<div class="fb" aria-live="polite"></div></form></div></div>
   <div class="w" style="max-width:1020px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">${kurKutu()}<div class="kut"><h3>Görünüm</h3>${App.gorunumKutu()}</div></div>`;
+  if (bildirim && !sek) not(...bildirim);
   $("#sg").onclick = () => giris(); $("#sk").onclick = () => giris("kayit"); if ($("#su")) $("#su").onclick = () => giris("unut");
   if ($("#rol")) { const n = () => { const o = $("#rol").value; $("#rn").textContent = o === "ogrenci" ? "Öğrencinin kendi e-postası yoksa velisinin e-postası yazılabilir." : ""; $("#it").innerHTML = (o === "ogrenci" ? "Annem, babam veya velim bu kaydı biliyor ve izin veriyor. " : "18 yaşından büyüğüm. ") + `<a href="#gizlilik">Gizlilik metnini</a> okudum.`; }; $("#rol").onchange = n; n(); }
-  if ($("#sd")) $("#sd").onclick = async () => { const f = $("#gf .fb"); try { f.textContent = (await api("tekrar", { eposta: $("#eposta").value })).m; f.className = "fb g"; } catch (x) { f.textContent = x.message; f.className = "fb b"; } };
+  if ($("#sd")) $("#sd").onclick = async () => { const f = $("#gf .fb"); try { await yetki(SB.auth.resend({ type: "signup", email: $("#eposta").value.trim(), options: { emailRedirectTo: GERI } })); f.textContent = "Doğrulama e-postası yeniden gönderildi."; f.className = "fb g"; } catch (x) { f.textContent = x.message; f.className = "fb b"; } };
   if (!kayit || acik) form($("#gf"), async v => {
-    if (unut) return (await api("unuttum", v)).m;
-    if (kayit) { if (v.sifre !== v.sifre2) throw new Hata("İki şifre aynı değil."); const j = await api("kayit", v); $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(j.m)}</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return; }
-    try { iceri(await api("giris", v)); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
+    const email = (v.eposta || "").trim().toLowerCase();
+    if (unut) { await yetki(SB.auth.resetPasswordForEmail(email, { redirectTo: GERI })); return "Bu adres kayıtlıysa birkaç dakika içinde e-posta gelecek. İstenmeyen klasörüne de bak."; }
+    if (kayit) {
+      if (v.sifre !== v.sifre2) throw new Hata("İki şifre aynı değil.");
+      const d = await yetki(SB.auth.signUp({ email, password: v.sifre, options: { emailRedirectTo: GERI, data: { ad: v.ad.trim() + " " + v.soyad.trim(), rol: v.rol } } }));
+      if (d.user?.identities && !d.user.identities.length) throw new Hata('Bu e-posta adresi zaten kayıtlı. Giriş yapmayı veya "Şifremi unuttum"u dene.');
+      if (d.session) await cikisYap();
+      $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(email)} adresine doğrulama bağlantısı gönderdik.</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return;
+    }
+    try { await yetki(SB.auth.signInWithPassword({ email, password: v.sifre })); iceri(await uyeAl()); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
     location.hash = ""; App.git();
   });
 }
-// Üyelik sunucusu olmayan yayında (GitHub Pages) uygulama açılmaz; üyelik adresine yönlendirir.
+// Supabase bilgileri girilmemişse uygulama açılmaz.
 function kapali() {
-  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<div class="kut"><h2 style="margin-top:0">Üyelik gerekli</h2><p>EMİR'i kullanmak için üye olup giriş yapmalısın. Kayıt ve giriş tkbilgin.com adresindedir.</p><div class="row"><a class="btn pri" href="${ADRES}">Giriş yap veya kayıt ol</a></div></div></div></div>`;
+  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<div class="kut"><h2 style="margin-top:0">Kurulum sürüyor</h2><p>Üyelik sistemi henüz bağlanmadı. Lütfen daha sonra yeniden dene.</p></div></div></div>`;
 }
 function gizlilik() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px">
   <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
   <li><b>Neden tutulur?</b> Hesabı açmak, kaldığın yerden devam etmek ve ilerlemeyi göstermek için.</li>
   <li><b>Kim görür?</b> Sen ve yönetici. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Hesabım sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler seni göremez.</li>
-  <li><b>Paylaşılır mı?</b> Bilgiler bu sitenin sunucusunda durur, reklam için kullanılmaz ve satılmaz.</li>
-  <li><b>Çerez:</b> Yalnızca oturumunu açık tutan zorunlu bir çerez kullanılır.</li>
+  <li><b>Paylaşılır mı?</b> Bilgiler uygulamanın Supabase veritabanında durur, reklam için kullanılmaz ve satılmaz.</li>
+  <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>
   <li><b>Nasıl silinir?</b> Hesabım sayfasındaki "Hesabımı sil" bütün kayıtlarını hemen siler. Yedeklerden silinmesi sitenin yedekleme süresine bağlıdır.</li>
   <li><b>Çocuklar için:</b> Kayıt, velinin bilgisi ve izniyle yapılmalıdır. Veli, çocuğunun hesabının silinmesini yöneticiden isteyebilir.</li></ul></div>`;
 }
@@ -102,16 +133,16 @@ function hesap() {
   const u = App.uye, takip = u.rol === "ogretmen" || u.rol === "ebeveyn";
   app.innerHTML = `<div class="w nar"><h1>${esc(u.ad)}</h1><p>${ROL[u.rol]}, ${esc(u.kad)}</p><div class="say" id="oz"></div>
   ${takip ? `<h2>Takip kodun</h2>${u.durum === "etkin" ? `<p>${u.rol === "ogretmen" ? "Öğrencilerin" : "Çocuğun"} bu kodu kendi Hesabım sayfasına yazsın. Sonra çalışmalarını görebilirsin.</p><div class="row"><span class="big" style="font-size:44px;letter-spacing:3px">${esc(u.kod)}</span><button id="kp">Kopyala</button></div>` : `<p class="tip">Hesabın yönetici onayı bekliyor. Bu sırada dersleri kullanabilirsin.</p>`}` : ""}
-  ${u.rol === "ogrenci" ? `<h2>Öğretmenim ve ailem</h2><div id="bg">${u.baglar.map(b => `<div class="cl row" style="margin-top:0"><b style="flex:1">${esc(b.ad)} (${ROL[b.rol]})</b><button data-b="${+b.id}">Bağı kaldır</button></div>`).join("") || "<p>Henüz kimse seni takip etmiyor.</p>"}</div><form id="kf">${alan("kod", "Takip kodu", 'maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"', "Yalnızca tanıdığın öğretmeninin veya ailenin verdiği kodu yaz. O kişi çalışma süreni ve test sonuçlarını görür.")}<button>Kodu ekle</button><div class="fb" aria-live="polite"></div></form>` : ""}
+  ${u.rol === "ogrenci" ? `<h2>Öğretmenim ve ailem</h2><div id="bg">${u.baglar.map(b => `<div class="cl row" style="margin-top:0"><b style="flex:1">${esc(b.ad)} (${ROL[b.rol]})</b><button data-b="${esc(b.id)}">Bağı kaldır</button></div>`).join("") || "<p>Henüz kimse seni takip etmiyor.</p>"}</div><form id="kf">${alan("kod", "Takip kodu", 'maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"', "Yalnızca tanıdığın öğretmeninin veya ailenin verdiği kodu yaz. O kişi çalışma süreni ve test sonuçlarını görür.")}<button>Kodu ekle</button><div class="fb" aria-live="polite"></div></form>` : ""}
   <h2>Görünüm</h2>${App.gorunumKutu()}<h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}
   <h2>Şifre değiştir</h2><form id="sf">${alan("eski", "Şimdiki şifren", 'type="password" autocomplete="current-password"')}${alan("yeni", "Yeni şifren", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"')}<button>Şifreyi değiştir</button><div class="fb" aria-live="polite"></div></form>
   <h2>Oturum</h2><div class="row"><button id="ck">Çıkış yap</button></div>${u.sahip ? "" : `<details><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Hesabımı sil</summary><form id="df"><p>Bütün ilerlemen ve test sonuçların silinir, geri getirilemez.</p>${alan("onay", "Onaylamak için şifreni yaz", 'type="password" autocomplete="current-password"')}<button class="teh">Hesabımı kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>`}</div>`;
   api("ozet").then(j => { if ($("#oz")) $("#oz").innerHTML = kutular(j.o); }).catch(() => {});
   if ($("#kp")) $("#kp").onclick = () => navigator.clipboard?.writeText(u.kod).then(() => { $("#kp").textContent = "Kopyalandı"; }, () => {});
-  if ($("#kf")) { form($("#kf"), async v => { iceri(await api("bagla", v)); hesap(); }); $("#bg").onclick = async e => { const b = e.target.closest("[data-b]"); if (!b) return; b.disabled = true; try { iceri(await api("bag-kaldir", { id: +b.dataset.b })); hesap(); } catch (x) { b.disabled = false; b.textContent = x.message; } }; }
-  form($("#sf"), async v => { await api("sifre", v); $("#sf").reset(); return "Şifren değişti. Diğer cihazlardaki oturumların kapandı."; });
-  $("#ck").onclick = async () => { $("#ck").disabled = true; try { await App.esle(); await kuyrukGonder(); await api("cikis"); disari(); } catch (x) { $("#ck").disabled = false; $("#ck").textContent = "Çıkılamadı: " + x.message; } };
-  if ($("#df")) form($("#df"), async v => { await api("hesap-sil", v); disari(); });
+  if ($("#kf")) { form($("#kf"), async v => { iceri(await api("bagla", v)); hesap(); }); $("#bg").onclick = async e => { const b = e.target.closest("[data-b]"); if (!b) return; b.disabled = true; try { iceri(await api("bag-kaldir", { id: b.dataset.b })); hesap(); } catch (x) { b.disabled = false; b.textContent = x.message; } }; }
+  form($("#sf"), async v => { await yetki(SB.auth.signInWithPassword({ email: u.kad, password: v.eski })); await yetki(SB.auth.updateUser({ password: v.yeni })); await SB.auth.signOut({ scope: "others" }); $("#sf").reset(); return "Şifren değişti. Diğer cihazlardaki oturumların kapandı."; });
+  $("#ck").onclick = async () => { $("#ck").disabled = true; try { await App.esle(); await kuyrukGonder(); await cikisYap(); disari(); } catch (x) { $("#ck").disabled = false; $("#ck").textContent = "Çıkılamadı: " + x.message; } };
+  if ($("#df")) form($("#df"), async v => { await yetki(SB.auth.signInWithPassword({ email: u.kad, password: v.onay })); await api("hesap-sil"); await cikisYap(); disari(); });
 }
 const kutular = o => [["Bugün çalışma", dkYaz(o.bugun)], ["Toplam çalışma", dkYaz(o.sn)], ["Ders dinleme", dkYaz(o.dinle)], ["Cevaplanan soru", +o.cevap], ["Çözülen test", +o.test], ["Başarı", yz(o.dogru, o.soru)]].map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("");
 
@@ -128,9 +159,9 @@ async function uyeler() {
     if (!liste || !$("#ul")) return; const L = liste.l, a = ara.toLocaleLowerCase("tr").trim();
     $("#us").innerHTML = [["Çevrim içi", L.filter(cevrim).length], [y ? "Üye" : "Öğrenci", L.length], ["Bugünkü çalışma", dkYaz(L.reduce((n, u) => n + +u.bugun, 0))], ...(y ? [["Onay bekleyen", L.filter(u => u.durum === "bekliyor").length]] : [])].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join("");
     const S = L.filter(u => (suz === "hepsi" || (suz === "acik" ? cevrim(u) : u.rol === suz || u.durum === suz)) && (!a || (u.ad + " " + u.kad).toLocaleLowerCase("tr").includes(a))).sort((p, q) => q.son - p.son);
-    $("#ul").innerHTML = S.slice(0, 200).map(u => `<button class="uy" data-u="${+u.id}"><span><span class="${cevrim(u) ? "on" : ""}">${esc(u.ad)}</span><small>${ROL[u.rol]}${u.durum === "etkin" ? "" : ", " + DRM[u.durum].toLocaleLowerCase("tr")}. ${cevrim(u) ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</small></span><span>${dkYaz(u.bugun)}<small>bugün</small></span><span>${dkYaz(u.sn)}<small>toplam</small></span><span>${dkYaz(u.dinle)}<small>dinleme</small></span><span>${+u.cevap}<small>soru</small></span><span>${+u.test}<small>test</small></span><span>${yz(u.dogru, u.soru)}<small>başarı</small></span></button>${y && u.durum === "bekliyor" ? `<div class="row" style="margin:-2px 0 16px"><button class="pri" data-on="${+u.id}">${esc(u.ad)} üyeliğini onayla</button><small>${esc(u.kad)}</small></div>` : ""}`).join("") + (S.length > 200 ? `<p>İlk 200 üye gösteriliyor. Kalan ${S.length - 200} üye için arama yap.</p>` : "") || (L.length ? "<p>Bu seçime uyan üye yok.</p>" : y ? "<p>Henüz üye yok.</p>" : App.uye.durum === "etkin" ? `<p>Henüz bağlı öğrenci yok. Takip kodun <b>${esc(App.uye.kod)}</b>. Öğrenci bu kodu Hesabım sayfasına yazınca burada görünür.</p>` : "<p>Hesabın yönetici onayı bekliyor.</p>");
+    $("#ul").innerHTML = S.slice(0, 200).map(u => `<button class="uy" data-u="${esc(u.id)}"><span><span class="${cevrim(u) ? "on" : ""}">${esc(u.ad)}</span><small>${ROL[u.rol]}${u.durum === "etkin" ? "" : ", " + DRM[u.durum].toLocaleLowerCase("tr")}. ${cevrim(u) ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</small></span><span>${dkYaz(u.bugun)}<small>bugün</small></span><span>${dkYaz(u.sn)}<small>toplam</small></span><span>${dkYaz(u.dinle)}<small>dinleme</small></span><span>${+u.cevap}<small>soru</small></span><span>${+u.test}<small>test</small></span><span>${yz(u.dogru, u.soru)}<small>başarı</small></span></button>${y && u.durum === "bekliyor" ? `<div class="row" style="margin:-2px 0 16px"><button class="pri" data-on="${esc(u.id)}">${esc(u.ad)} üyeliğini onayla</button><small>${esc(u.kad)}</small></div>` : ""}`).join("") + (S.length > 200 ? `<p>İlk 200 üye gösteriliyor. Kalan ${S.length - 200} üye için arama yap.</p>` : "") || (L.length ? "<p>Bu seçime uyan üye yok.</p>" : y ? "<p>Henüz üye yok.</p>" : App.uye.durum === "etkin" ? `<p>Henüz bağlı öğrenci yok. Takip kodun <b>${esc(App.uye.kod)}</b>. Öğrenci bu kodu Hesabım sayfasına yazınca burada görünür.</p>` : "<p>Hesabın yönetici onayı bekliyor.</p>");
   }
-  $("#ul").onclick = async e => { const o = e.target.closest("[data-on]"); if (o) { o.disabled = true; try { const j = await api("onay", { id: +o.dataset.on }); await al(); if (!j.posta && $("#ay")) alert("Üyelik onaylandı ama bildirim e-postası gönderilemedi."); } catch (x) { o.disabled = false; o.textContent = x.message; } return; } const b = e.target.closest("[data-u]"); if (b) location.hash = "uye-" + b.dataset.u; };
+  $("#ul").onclick = async e => { const o = e.target.closest("[data-on]"); if (o) { o.disabled = true; try { const j = await api("onay", { id: o.dataset.on }), posta = await onayPostasi(j.eposta); await al(); if (!posta) alert("Üyelik onaylandı ama bildirim e-postası gönderilemedi."); } catch (x) { o.disabled = false; o.textContent = x.message; } return; } const b = e.target.closest("[data-u]"); if (b) location.hash = "uye-" + b.dataset.u; };
   const al = async () => { if (!$("#ul")) return clearInterval(sayan); if (document.hidden) return; try { liste = await api("uyeler"); ciz(); } catch (x) { if (!liste) $("#ul").textContent = x.message; } };
   await al(); if (!$("#ul")) return; sayan = setInterval(al, 30e3);
   if (y && liste) { const k = () => { $("#ay").innerHTML = `<h2>Kayıt ayarı</h2><p>Yeni üye kaydı şu an <b>${liste.acik ? "açık" : "kapalı"}</b>.</p><button>${liste.acik ? "Kayıtları kapat" : "Kayıtları aç"}</button>`; $("#ay button").onclick = async () => { try { liste.acik = (await api("kayit-ayar", { acik: liste.acik ? 0 : 1 })).acik; k(); } catch (x) { $("#ay p").textContent = x.message; } }; }; k(); }
@@ -146,12 +177,12 @@ async function uyeS(id) {
   ${j.baglar.length ? `<h2>Takip edenler</h2><ul class="les">${j.baglar.map(b => `<li>${esc(b.ad)} (${ROL[b.rol]})</li>`).join("")}</ul>` : ""}
   ${yet ? `<h2>Yönetim</h2><form id="yf"><label class="al" for="yr">Üyelik türü<select id="yr" name="rol">${Object.entries(ROL).filter(([k]) => sp || k !== "yonetici").map(([k, a]) => `<option value="${k}" ${k === u.rol ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="yd">Durum<select id="yd" name="durum">${Object.entries(DRM).map(([k, a]) => `<option value="${k}" ${k === u.durum ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="ya">Görünen ad<input id="ya" name="ad" maxlength="90" required value="${esc(u.ad)}"></label><button class="pri">Değişiklikleri kaydet</button><div class="fb" aria-live="polite"></div></form>
   ${u.rol === "ogrenci" ? `<form id="yb" style="margin-top:20px">${alan("kod", "Öğretmene veya ebeveyne bağla", 'maxlength="6" autocomplete="off"', "Takip edecek kişinin kodunu yaz.")}<button>Bağla</button><div class="fb" aria-live="polite"></div></form>` : ""}
-  <form id="ys" style="margin-top:20px">${alan("yeni", "Yeni şifre ver", 'minlength="8" maxlength="100" autocomplete="off"', "Üye şifresini unuttuysa buradan yenisini ver. Açık oturumları kapanır.")}<button>Şifreyi yenile</button><div class="fb" aria-live="polite"></div></form>
+  <form id="ys" style="margin-top:20px"><button>Şifre yenileme e-postası gönder</button><div class="fb" aria-live="polite"></div></form>
   <details style="margin-top:20px"><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Üyeyi sil</summary><form id="yx"><p>${esc(u.ad)} adlı üyenin bütün kayıtları silinir, geri getirilemez.</p><button class="teh">Üyeyi kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>` : ""}</div>`;
   if (!yet) return;
-  form($("#yf"), async v => { const j = await api("uye-duzenle", { id, ...v }); return j.posta === false ? "Kaydedildi ama onay e-postası gönderilemedi." : j.posta ? "Kaydedildi, üyeye onay e-postası gönderildi." : "Kaydedildi."; });
+  form($("#yf"), async v => { const j = await api("uye-duzenle", { id, ...v }); if (!j.eposta) return "Kaydedildi."; return await onayPostasi(j.eposta) ? "Kaydedildi, üyeye onay e-postası gönderildi." : "Kaydedildi ama onay e-postası gönderilemedi."; });
   if ($("#yb")) form($("#yb"), async v => { await api("bagla", { ...v, id }); uyeS(id); });
-  form($("#ys"), async v => { await api("uye-sifre", { id, ...v }); return "Yeni şifre kaydedildi."; }); form($("#yx"), async () => { await api("uye-sil", { id }); location.hash = "uyeler"; });
+  form($("#ys"), async () => { await yetki(SB.auth.resetPasswordForEmail(u.kad, { redirectTo: GERI })); return "E-posta gönderildi."; }); form($("#yx"), async () => { await api("uye-sil", { id }); location.hash = "uyeler"; });
 }
 
 // ---- Çevrim içi olanlar
@@ -161,25 +192,41 @@ async function cevrimS() {
     if (!$("#cl")) return clearInterval(sayan); if (document.hidden) return;
     try { const j = await api("uyeler"); if (!$("#cl")) return; const L = j.l.filter(u => j.simdi - u.son < 150 && u.id !== App.uye.id);
       $("#cl").innerHTML = [["Öğrenciler", "ogrenci"], ["Veliler", "ebeveyn"], ["Öğretmenler", "ogretmen"], ["Yöneticiler", "yonetici"]].map(([a, r]) => { const S = L.filter(u => u.rol === r); if (App.uye.rol !== "yonetici" && r !== "ogrenci") return "";
-        return `<h2>${a} <span class="say0">(${S.length})</span></h2>${S.length ? `<ul class="les">${S.map(u => `<li><a href="#uye-${+u.id}" class="on">${esc(u.ad)}</a><br><small>Bugün ${dkYaz(u.bugun)} çalışma, toplam ${+u.cevap} soru</small></li>`).join("")}</ul>` : "<p>Şu an kimse yok.</p>"}`; }).join("");
+        return `<h2>${a} <span class="say0">(${S.length})</span></h2>${S.length ? `<ul class="les">${S.map(u => `<li><a href="#uye-${esc(u.id)}" class="on">${esc(u.ad)}</a><br><small>Bugün ${dkYaz(u.bugun)} çalışma, toplam ${+u.cevap} soru</small></li>`).join("")}</ul>` : "<p>Şu an kimse yok.</p>"}`; }).join("");
     } catch (x) { if ($("#cl")) $("#cl").textContent = x.message; }
   };
   await yukle(); if ($("#cl")) sayan = setInterval(yukle, 20e3);
 }
 
-App.sayfa = API ? { hesap: () => hesap(), uyeler: () => uyeler(), cevrim: () => cevrimS() } : {};
+App.sayfa = { hesap: () => hesap(), uyeler: () => uyeler(), cevrim: () => cevrimS() };
 App.kapi = h => {
-  clearInterval(sayan); if (h === "gizlilik") { gizlilik(); return true; }
-  if (!App.uye) { API ? giris() : kapali(); return true; }
-  if (/^(cevrim|uye(ler|-\d+))$/.test(h) && App.uye.rol === "ogrenci") { location.hash = ""; return true; }
-  if (/^uye-\d+$/.test(h)) { uyeS(+h.slice(4)); return true; } return false;
+  clearInterval(sayan); if (yenileme) { yeniSifre(); return true; } if (h === "gizlilik") { gizlilik(); return true; }
+  if (!App.uye) { SB ? giris() : kapali(); return true; }
+  if (/^(cevrim|uye(ler|-[0-9a-f-]{36}))$/.test(h) && App.uye.rol === "ogrenci") { location.hash = ""; return true; }
+  if (/^uye-[0-9a-f-]{36}$/.test(h)) { uyeS(h.slice(4)); return true; } return false;
 };
+// E-postadaki "şifremi unuttum" bağlantısından gelinince
+function yeniSifre() {
+  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<form id="yeni"><h2 style="margin-top:0">Yeni şifre belirle</h2>${ikAlan("kilit", "sifre", "Yeni şifre", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"')}<button class="pri">Kaydet</button><div class="fb" aria-live="polite"></div></form></div></div>`;
+  form($("#yeni"), async v => { await yetki(SB.auth.updateUser({ password: v.sifre })); await cikisYap(); yenileme = false; bildirim = ["Şifren değişti. Yeni şifrenle giriş yapabilirsin."]; giris(); });
+}
+const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f.className = "fb " + (hata ? "b" : "g"); } };
 (async () => {
-  menuCiz(); if (!API) return App.basla();
-  try { const j = await api("ben"); acik = j.acik; if (j.uye) iceri(j); else ayarla("sinif4-uye", null); }
-  catch (e) { const u = al("sinif4-uye"); if (e.ag && u) { App.uye = u; App.bagla(u.id, null); menuCiz(); addEventListener("online", async () => { try { const j = await api("ben"); j.uye ? iceri(j) : disari(); } catch {} }, { once: true }); } }
+  menuCiz(); if (!SB) return App.basla();
+  const tur = GELEN.get("type"); let mesaj = "", hata = 0;
+  if (GELEN.get("error")) { mesaj = "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1; }
+  const session = (await SB.auth.getSession()).data.session;
+  if (GELEN.get("access_token") || GELEN.get("error")) history.replaceState(null, "", GERI);
+  if (session && tur === "recovery") { yenileme = true; return App.basla(); }
+  const eski = al("sinif4-uye");
+  if (session) {
+    try { acik = (await api("ben")).acik; iceri(await uyeAl()); }
+    catch (x) { if (x.ag && eski) { App.uye = eski; App.bagla(eski.id, null); menuCiz(); addEventListener("online", async () => { try { iceri(await uyeAl()); } catch (y) { if (!y.ag) disari(); } }, { once: true }); } else { await cikisYap(); ayarla("sinif4-uye", null); mesaj = tur === "signup" ? "E-posta adresin doğrulandı. " + x.message : x.message; hata = tur !== "signup"; } }
+  } else if (eski && !navigator.onLine) { App.uye = eski; App.bagla(eski.id, null); menuCiz(); }
+  else { ayarla("sinif4-uye", null); try { acik = (await api("acik")).acik; } catch {} }
+  if (mesaj) bildirim = [mesaj, hata];
   App.basla();
 })();
 // Korumalı çerçevelerde serviceWorker'a erişmek hata verebilir; uygulama onsuz da çalışır.
-try { if (API || document.querySelector("link[rel=manifest]")) navigator.serviceWorker?.register(API ? API.replace(/\?.*/, "") + "?d=sw" : "sw.js").catch(() => {}); } catch {}
+try { if (document.querySelector("link[rel=manifest]")) navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
 }

@@ -1,21 +1,29 @@
 # EMİR (4. sınıf ders uygulaması)
 
-- `uygulama/` : ders uygulaması (dersler, sorular, sesli okuma, giriş ekranı)
-- `eklenti/` : WordPress eklentisi (üyelik, takip, telefona kurulum)
-- `arac/paketle.sh` : WordPress'e yüklenecek `tekbilgin-ders.zip` dosyasını üretir
-- `arac/ikon.py` : uygulama ikonlarını logodan üretir
-- `arac/uret.js` : resim setini ve sabit matematik sorularını yeniden üretir
+Android, iPhone ve bilgisayar tarayıcısında çalışan web uygulaması. Telefona "ana ekrana ekle" ile kurulur.
+Adres: https://mexbeyn42.github.io/HCaN/
 
-## Kurulum
-1. WordPress > Eklentiler > Yeni eklenti ekle > Eklenti yükle > `tekbilgin-ders.zip` > Etkinleştir.
-2. Soldaki **EMİR** menüsünden yönetici hesabını e-posta adresinle oluştur.
-   Aynı sayfadaki **Deneme e-postası gönder** ile e-postanın ulaştığını kontrol et (ulaşmıyorsa bir SMTP eklentisi kur).
+- `uygulama/` : uygulamanın kendisi (GitHub Pages'te yayınlanır)
+- `supabase/` : üyelik ve kayıtlar için veritabanı kurulumu
+- `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
+- `arac/ikon.py`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
+
+## Üyelik kurulumu (bir kez)
+1. https://supabase.com adresinde ücretsiz hesap aç, **New project** de.
+2. **SQL Editor** > `supabase/kurulum.sql` dosyasının tamamını yapıştır > **Run**.
+3. **Authentication > URL Configuration**: *Site URL* ve *Redirect URLs* alanına `https://mexbeyn42.github.io/HCaN/` yaz.
+4. **Authentication > Sign In / Providers > Email**: *Confirm email* açık olsun.
+5. **Authentication > Emails > SMTP Settings**: kendi e-posta sunucunu gir (ör. Gmail uygulama şifresi veya Brevo).
+   Bu yapılmazsa Supabase üyelerine e-posta göndermez.
+6. **Authentication > Emails > Templates**:
+   - *Confirm signup*, konu: `EMİR: Hesabını doğrula`
+     `<p>EMİR hesabını doğrulamak için dokun:</p><p><a href="{{ .ConfirmationURL }}">Hesabımı doğrula</a></p>`
+   - *Magic Link* (onay bildirimi olarak kullanılır), konu: `EMİR: Üyeliğin onaylandı`
+     `<p>Üyeliğin onaylandı.</p><p><a href="{{ .ConfirmationURL }}">Uygulamaya giriş yap</a></p>`
+   - *Reset Password*, konu: `EMİR: Şifre yenileme`
+     `<p><a href="{{ .ConfirmationURL }}">Yeni şifre belirle</a></p>`
+7. **Project Settings > API**: *Project URL* ve *anon / publishable* anahtarını `uygulama/ayar.js` içine yaz.
+8. `arac/yayinla.sh` ile yayınla.
+9. Uygulamada kendi e-postanla kayıt ol, doğrula, sonra `supabase/yonetici.sql` içindeki adresi değiştirip SQL Editor'de çalıştır.
 
 Üyelik akışı: kayıt → e-posta doğrulama → yönetici onayı (Üyeler sayfası) → onay e-postası → giriş.
-3. Uygulama `https://siteadresin/ders/` adresinde açılır. Site HTTPS olmalıdır.
-
-Güncellemede `TBD_SURUM` değerini artır; yoksa telefonlar eski dosyaları önbellekten açar.
-
-## Herkese açık link (GitHub Pages)
-Bu adres dersleri açmaz; kapak sayfasını gösterir ve üyelik için `tkbilgin.com/ders` adresine yönlendirir.
-`arac/yayinla.sh` `uygulama/` klasörünü `gh-pages` dalına gönderir. GitHub'da **Settings > Pages > Deploy from a branch > gh-pages / (root)** seçilince adres `https://mexbeyn42.github.io/HCaN/` olur. Ücretsiz hesapta depo herkese açık (public) olmalıdır.
