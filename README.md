@@ -34,3 +34,6 @@ Adres: https://mexbeyn42.github.io/HCaN/
 **SQL Editor** > `supabase/iletisim.sql` dosyasının tamamını yapıştır > **Run**.
 
 "Sor EMİR" kurulum istemez: cevapları `uygulama/yardimci.js` cihazda, ders notlarından ve sözlükten bulur.
+
+## Profil ve yönetici paneli (bir kez)
+**SQL Editor** > `supabase/profil.sql` dosyasının tamamını yapıştır > **Run**.

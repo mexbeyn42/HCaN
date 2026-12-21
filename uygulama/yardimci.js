@@ -32,14 +32,21 @@ function sozluktenBul(m) {
   const s = sade(m).replace(/[?!"“”.]/g, "").trim(), ing = /ingilizce/.test(s), turkce = /türkçe/.test(s);
   const ara = s.replace(/\b(ne demek(tir)?|ne anlama gelir|anlamı( ne(dir)?)?|ingilizce(si)?( ne(dir)?| nasıl (denir|söylenir))?|türkçe(si)?( ne(dir)?)?|sözcüğü(nün)?|kelimesi(nin)?|deyimi(nin)?|atasözü(nün)?|nedir|ne)\b/gu, " ").replace(/(?<![\p{L}])(ingilizcesi?|türkçesi?|anlamı|sözcüğünün|kelimesinin)(?![\p{L}])/gu, " ").replace(/['’]\p{L}+/gu, "").replace(/\s+/g, " ").trim();
   if (!ara) return;
+  const es = /eş anlam/.test(s), zit = /(zıt|karşıt) anlam/.test(s);
+  if (es || zit) {
+    const k = s.replace(/(eş|zıt|karşıt) anlam\p{L}*|sözcüğünün|kelimesinin|nedir|ne\b|['’]\p{L}+/gu, " ").replace(/\s+/g, " ").trim(), tur = es ? "esanlam" : "zit";
+    const x = sozler.find(x => x.tur === tur && (sade(x.k) === k || sade(x.v) === k));
+    if (x) return { m: `"${k}" sözcüğünün ${es ? "eş" : "zıt"} anlamlısı: ${sade(x.k) === k ? x.v : x.k}`, baglar: [["sozluk", "Sözlüğü aç"]] };
+    return;
+  }
   const sonsuz = x => sade(x).replace(/\.$/, "");
   const bul = ing ? sozler.find(x => x.tur === "ingilizce" && sonsuz(x.v).split(", ").includes(ara)) || sozler.find(x => x.tur === "ingilizce" && sonsuz(x.k) === ara)
-    : sozler.find(x => sonsuz(x.k) === ara && (turkce ? x.tur === "ingilizce" : true));
+    : sozler.find(x => x.tur !== "esanlam" && x.tur !== "zit" && sonsuz(x.k) === ara && (turkce ? x.tur === "ingilizce" : true));
   if (bul) return { m: bul.tur === "ingilizce" ? `İngilizce "${bul.k}" = Türkçe "${bul.v}"` : `${bul.k}: ${bul.v}` };
 }
 
 // ---- Ders notları
-let notlar, agirlik;
+let notlar, agirlik, kalan = [];
 function hazirla() {
   notlar = [];
   for (const t of Object.values(KONU)) {
@@ -56,16 +63,115 @@ function dersBul(m) {
   const sira = notlar.map(n => { let kapsam = 0, puan = 0; for (const k of q) { const ic = n.k.has(k), ust = n.ad.has(k); if (ic || ust) kapsam += agirlik(k); puan += agirlik(k) * ((ic ? 1 : 0) + (ust ? 0.6 : 0)); } puan *= 1 + (n.bas.some(k => q.includes(k)) ? 0.5 : 0) + (n.tanim && /nedir|ne demek/.test(sade(m)) ? 0.3 : 0); return { n, kapsam: kapsam / tum, puan: puan / (1 + n.k.size / 60) }; })
     .filter(x => x.kapsam >= 0.6).sort((a, b) => b.kapsam - a.kapsam || b.puan - a.puan);
   if (!sira.length) return;
-  const t = sira[0].n.t;
-  return { m: sira.filter(x => x.n.t === t).slice(0, 2).map(x => x.n.m).join("\n\n"), konu: t.id };
+  const t = sira[0].n.t, sec = sira.filter(x => x.n.t === t).slice(0, 2);
+  kalan = sira.filter(x => !sec.includes(x)).slice(0, 12).map(x => x.n);
+  const diger = [...new Set(kalan.map(n => n.t).filter(x => x !== t))].slice(0, 3);
+  return { m: sec.map(x => x.n.m).join("\n\n"), baglar: [[t.id, "Konuyu aç: " + t.ad], ...diger.map(x => [x.id, "İlgili: " + x.ad])] };
+}
+
+// ---- Konular, testler ve uygulama yardımı
+const ADLAR = { turkce: /türkçe/, matematik: /matematik/, fen: /\bfen\b|fen bilim/, sosyal: /sosyal/, ingilizce: /ingilizce/, din: /\bdin\b|din kültür/, insan: /insan hak/, trafik: /trafik/, sanat: /sanat|spor/ };
+const dersSec = s => DERS.find(d => ADLAR[d.id]?.test(s));
+const sec = l => l[Math.random() * l.length | 0];
+function konuBul(s) {
+  const q = kokler(s.replace(/konusu\p{L}*|konu|testi?\b|soru sor\p{L}*|bana|anlat\p{L}*|aç\b|çalışmak|istiyorum|beni|sına|et\b/gu, " ")); if (!q.length) return [];
+  return Object.values(KONU).map(t => { const k = kokler(t.ad); return { t, n: q.filter(x => k.includes(x)).length / q.length }; }).filter(x => x.n >= 0.6).sort((a, b) => b.n - a.n || a.t.ad.length - b.t.ad.length).map(x => x.t);
+}
+function soruSor(s) {
+  const t = konuBul(s)[0], d = dersSec(s), havuz = t ? t.s : (d ? d.u.flatMap(u => u.k) : Object.values(KONU)).flatMap(k => k.s);
+  const uygun = havuz.filter(q => !q.q.includes("[["));
+  if (!uygun.length) return;
+  const q = sec(uygun);
+  return { m: `${KONU[q.t].ad}\n${q.q}`, soru: q.k, sik: [...q.o].sort(() => Math.random() - 0.5) };
+}
+const YARDIM = [
+  [/şifre/, "Şifreni Hesabım sayfasındaki \"Şifre değiştir\" bölümünden değiştirebilirsin. Unuttuysan yöneticiye haber ver.", [["hesap", "Hesabım"]]],
+  [/profil|takma ad|nick|resim.*(ekle|koy|değiş)|fotoğraf/, "Profilim sayfasından kare profil resmi, takma ad, şube, sevdiğin ders, hedefin ve hakkında yazını ekleyebilirsin.", [["profil", "Profilim"]]],
+  [/koyu tema|açık tema|karanlık|yazı boyu|yazıyı büyüt|görünüm/, "Tema ve yazı boyunu Hesabım sayfasındaki Görünüm bölümünden seçebilirsin.", [["hesap", "Hesabım"]]],
+  [/yanlış(larım| yaptığım)/, "Yanlış yaptığın sorular Yanlışlarım sayfasında toplanır. Doğru çözünce listeden çıkar.", [["yanlislar", "Yanlışlarım"]]],
+  [/deneme/, "Deneme sayfasında hazır genel denemeler, ders denemeleri ve kendi hazırlayacağın denemeler var.", [["deneme", "Deneme"]]],
+  [/sözlük|sözlükte/, "Sözlükte Türkçe, deyim ve atasözü, İngilizce, eş anlamlı, zıt anlamlı ve ders terimleri var. Sözcük testi de çözebilirsin.", [["sozluk", "Sözlük"]]],
+  [/yönetici(ye|yle)|iletişim|mesaj|şikayet|öneri/, "Yöneticiye İletişim bölümünden mesaj yazabilirsin.", [["iletisim", "İletişim"]]],
+  [/takip kodu|velim|annem.*gör|öğretmenim.*gör/, "Öğretmeninin ya da velinin verdiği takip kodunu Hesabım sayfasına yazarsan çalışmalarını görebilir.", [["hesap", "Hesabım"]]],
+  [/yükle|ana ekran|telefona (kur|indir)/, "Android'de Chrome menüsünden \"Ana ekrana ekle\", iPhone'da Safari'de Paylaş > \"Ana Ekrana Ekle\" seç.", [["hesap", "Hesabım"]]],
+  [/sesli|seslendir|dinle(mek|yebilir)|okusun/, "Her konunun başında \"Sesli dinle\" düğmesi var; ders notunu Türkçe okur.", []],
+  [/neler (sorabilirim|yapabilirsin)|ne yapabilirsin|yardım|kimsin/, "Ben EMİR'in yardımcısıyım. Ders sorusu, işlem, birim çevirme, çevre ve alan, sözcük anlamı, eş ve zıt anlam sorabilirsin. \"Matematik testi\", \"fen konuları\", \"ne kadar çalıştım\" da yazabilirsin.", []]
+];
+const BIRIM = { mm: ["u", 1], milimetre: ["u", 1], cm: ["u", 10], santimetre: ["u", 10], m: ["u", 1000], metre: ["u", 1000], km: ["u", 1e6], kilometre: ["u", 1e6], g: ["k", 1], gram: ["k", 1], kg: ["k", 1000], kilogram: ["k", 1000], kilo: ["k", 1000], ton: ["k", 1e6], ml: ["s", 1], mililitre: ["s", 1], l: ["s", 1000], litre: ["s", 1000], saniye: ["z", 1], dakika: ["z", 60], saat: ["z", 3600], gün: ["z", 86400], hafta: ["z", 604800], kuruş: ["p", 1], lira: ["p", 100], tl: ["p", 100] };
+const sayi = x => x.toLocaleString("tr-TR", { maximumFractionDigits: 3 });
+const YAZI1 = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"], YAZI10 = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"];
+const uclu = n => [n > 99 ? (n > 199 ? YAZI1[n / 100 | 0] + " " : "") + "yüz" : "", YAZI10[n / 10 % 10 | 0], YAZI1[n % 10]].filter(Boolean).join(" ");
+const okunus = n => !n ? "sıfır" : [n >= 1e6 ? uclu(n / 1e6 | 0) + " milyon" : "", n >= 1000 ? ((n / 1000 % 1000 | 0) === 1 ? "bin" : (n / 1000 % 1000 | 0) ? uclu(n / 1000 % 1000 | 0) + " bin" : "") : "", uclu(n % 1000)].filter(Boolean).join(" ");
+function pratik(s) {
+  let m;
+  s = s.replace(/(\d)\.(?=\d{3}\b)/g, "$1");
+  if ((m = s.match(/^(\d+(?:[.,]\d+)?) ?(\p{L}+) kaç (\p{L}+)(?:dir|tır|dır| eder| yapar)?\??$/u))) {
+    const a = BIRIM[m[2]], b = BIRIM[m[3]]; if (a && b && a[0] === b[0]) return { m: `${sayi(+m[1].replace(",", "."))} ${m[2]} = ${sayi(+m[1].replace(",", ".") * a[1] / b[1])} ${m[3]}` };
+  }
+  if (/(kare|dikdörtgen)/.test(s) && /(çevre|alan)/.test(s)) {
+    const n = (s.match(/\d+/g) || []).map(Number), kare = /kare/.test(s), a = n[0], b = kare ? n[0] : n[1];
+    if (a && b) return { m: (/çevre/.test(s) ? `Çevre = ${kare ? `4 × ${a}` : `2 × (${a} + ${b})`} = ${sayi(2 * (a + b))} birim` : `Alan = ${a} × ${b} = ${sayi(a * b)} birimkare`) };
+  }
+  if ((m = s.match(/(\d+) ?(?:'?l[ea]r)? çarpım tablosu|(\d+)['’]?(?:ler|lar) çarpım/))) { const n = +(m[1] || m[2]); if (n <= 100) return { m: Array.from({ length: 10 }, (_, i) => `${n} × ${i + 1} = ${n * (i + 1)}`).join("\n") }; }
+  if ((m = s.match(/^(\d{1,9}) .*(tek mi|çift mi)/))) return { m: `${m[1]} ${+m[1] % 2 ? "tek" : "çift"} sayıdır. Birler basamağı ${m[1].slice(-1)}.` };
+  if ((m = s.match(/(\d{1,9}).*en yakın (onluğa|yüzlüğe|binliğe)/))) { const k = { onluğa: 10, yüzlüğe: 100, binliğe: 1000 }[m[2]]; return { m: `${sayi(+m[1])} sayısı en yakın ${m[2]} ${sayi(Math.round(+m[1] / k) * k)} olarak yuvarlanır.` }; }
+  if ((m = s.match(/^(\d{1,9}) ?(sayısı)?.*(nasıl okunur|okunuşu|yazıyla|yazılışı)/))) return { m: `${sayi(+m[1])}: ${okunus(+m[1])}` };
+  if ((m = s.match(/(\d+)['’]?\p{L}* (yarısı|çeyreği|iki katı|üç katı)/u))) { const k = { yarısı: 0.5, çeyreği: 0.25, "iki katı": 2, "üç katı": 3 }[m[2]]; return { m: `${m[1]} sayısının ${m[2]} ${sayi(+m[1] * k)}` }; }
+  if (/saat kaç\??$/.test(s) && !/\d/.test(s)) return { m: "Şu an saat " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }) };
+  if (/bugün (günlerden|hangi gün|ayın kaçı|tarih)/.test(s)) return { m: "Bugün " + new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }) };
+}
+// Kişinin kendi kayıtları; yöneticide üyelerle ilgili sorular da cevaplanır.
+async function kayit(s) {
+  const u = App.uye, { SB, dkYaz } = App.parca || {}; if (!u || !SB) return;
+  const rpc = async i => { const { data, error } = await SB.rpc("emir", { i, v: {} }); if (error) throw error; return data; };
+  try {
+    if (/(kaç soru çözdüm|ne kadar (ders )?(çalıştım|dinledim)|kaç test çözdüm|başarım|durumum|istatistik)/.test(s)) {
+      const o = (await rpc("ozet")).o;
+      return { m: `Bugün çalışma: ${dkYaz(o.bugun)}\nToplam çalışma: ${dkYaz(o.sn)}\nDers dinleme: ${dkYaz(o.dinle)}\nCevaplanan soru: ${+o.cevap}\nÇözülen test: ${+o.test}\nBaşarı: ${+o.soru ? "%" + Math.round(o.dogru / o.soru * 100) : "henüz yok"}`, baglar: [["ilerleme", "İlerlemem"]] };
+    }
+    if (u.rol !== "yonetici") return;
+    const sayim = /kaç (üye|öğrenci|veli|öğretmen)|üye sayısı|çevrim ?içi|onay bekle/.test(s), adli = /ne kadar|kaç (soru|test)|çalış|durum|başarı|kimdir|hakkında/.test(s);
+    if (!sayim && !adli) return;
+    const j = await rpc("uyeler"), L = j.l, acik = L.filter(x => j.simdi - x.son < 150);
+    if (adli) {
+      const x = L.filter(x => x.ad.length > 2 && s.includes(sade(x.ad).split(" ")[0])).sort((a, b) => s.includes(sade(b.ad)) - s.includes(sade(a.ad)));
+      if (x.length) return { m: x.slice(0, 3).map(x => `${x.ad} (${x.rol}): bugün ${dkYaz(x.bugun)}, toplam ${dkYaz(x.sn)} çalışma, ${+x.cevap} soru, ${+x.test} test`).join("\n"), baglar: x.slice(0, 3).map(x => ["uye-" + x.id, x.ad + " ayrıntıları"]) };
+    }
+    if (/çevrim ?içi/.test(s)) return { m: acik.length ? `Şu an ${acik.length} kişi çevrim içi: ${acik.map(x => x.ad).join(", ")}` : "Şu an kimse çevrim içi değil.", baglar: [["cevrim", "Çevrim içi"]] };
+    if (/onay bekle/.test(s)) { const b = L.filter(x => x.durum === "bekliyor"); return { m: b.length ? `${b.length} kişi onay bekliyor: ${b.map(x => x.ad).join(", ")}` : "Onay bekleyen yok.", baglar: [["panel", "Panel"]] }; }
+    if (sayim) return { m: `Toplam ${L.length} üye: ${["ogrenci", "ebeveyn", "ogretmen", "yonetici"].map(r => `${L.filter(x => x.rol === r).length} ${{ ogrenci: "öğrenci", ebeveyn: "veli", ogretmen: "öğretmen", yonetici: "yönetici" }[r]}`).join(", ")}.`, baglar: [["panel", "Panel"]] };
+  } catch { return { m: "Kayıtlara şu an ulaşılamadı." }; }
+}
+function uygulama(s) {
+  if (/^(devam|daha( fazla)?|başka( bir şey)?)( anlat| bilgi)?[.!?]?$/.test(s)) {
+    if (!kalan.length) return { m: "Bu konuda başka bilgi kalmadı. Yeni bir şey sorabilirsin." };
+    const l = kalan.splice(0, 2); return { m: l.map(n => n.m).join("\n\n"), baglar: l.map(n => [n.t.id, "Konuyu aç: " + n.t.ad]) };
+  }
+  if (/(beni (test et|sına)|soru sor|testi? çöz|testi?\??$|quiz)/.test(s)) return soruSor(s);
+  if (/kaç (konu|soru|ders) var/.test(s)) { const T = Object.values(KONU); return { m: `Uygulamada ${DERS.length} ders, ${T.length} konu ve ${T.reduce((n, t) => n + t.s.length, 0)} soru var.` }; }
+  const d = dersSec(s);
+  if (d && /(konu(lar)?ı?\b|üniteler|neler)/.test(s)) return { m: `${d.ad} dersinde ${d.u.flatMap(u => u.k).length} konu var:`, baglar: d.u.flatMap(u => u.k).map(t => [t.id, t.ad]) };
+  if (/^dersler( neler)?\??$|hangi dersler/.test(s)) return { m: "Dersler:", baglar: DERS.map(d => [d.id, d.ad]) };
+  if (/(konusu(nu)?|konu anlat|anlatır mısın|anlat$)/.test(s)) { const t = konuBul(s)[0]; if (t) return { m: t.a.slice(0, 4).join("\n").replace(/\[\[.*?\]\]/g, ""), baglar: [[t.id, "Konunun tamamı: " + t.ad]] }; }
+}
+// Soru bankasında neredeyse aynı soru varsa doğru cevabını verir.
+function bankadan(s) {
+  const q = kokler(s); if (q.length < 2) return;
+  for (const t of Object.values(KONU)) for (const x of t.s) {
+    if (/hangi|aşağıda|\[\[|___/i.test(x.q)) continue;
+    const k = kokler(x.q); if (q.filter(a => k.includes(a)).length >= Math.max(2, q.length, k.length * 0.75)) return { m: `${x.q}\nCevap: ${x.o[0]}${x.y ? "\n" + x.y : ""}`, baglar: [[t.id, "Konuyu aç: " + t.ad]] };
+  }
 }
 
 const TEHLIKE = /kendime zarar|kendimi öldür|intihar|ölmek isti|yaşamak istemi|dövüyor|dövdü|bana vur|zorbalı|korkuyorum|dokunuyor|dokundu|tehdit/;
-App.cevapla = m => {
+App.cevapla = async m => {
   const s = sade(m).trim();
   if (TEHLIKE.test(s)) return { m: "Bunu yazman çok iyi oldu. Yalnız değilsin ve bu senin suçun değil. Hemen güvendiğin bir büyüğüne (annene, babana ya da öğretmenine) anlat. Acil bir tehlike varsa 112'yi ara." };
-  if (/^(merhaba|selam|günaydın|iyi günler|iyi akşamlar)[\s!.,]*(emir)?[\s!.]*$/.test(s)) return { m: "Merhaba! Derslerinden bir şey sorabilir, bir işlem yazabilir ya da bir sözcüğün anlamını öğrenebilirsin." };
+  if (/^(merhaba|selam|günaydın|iyi günler|iyi akşamlar)[\s!.,]*(emir)?[\s!.]*$/.test(s)) return { m: "Merhaba! Ders sorusu, işlem ya da sözcük sorabilirsin. \"Neler sorabilirim\" yazarsan anlatırım." };
   if (/^(teşekkür|sağ ?ol)/.test(s)) return { m: "Rica ederim. Başka sorun olursa buradayım." };
-  return hesapla(m) || sozluktenBul(m) || dersBul(m) || { bulunamadi: 1, m: "Bunun cevabını ders notlarında bulamadım. Daha kısa yazmayı dene (örnek: \"kesir nedir\"). İstersen İletişim bölümünden sorabilirsin." };
+  const yardim = () => { const y = /(nasıl|nerede|nereden|unuttum|değiş|ekle|neler|kimsin|yardım|nedir bu|yapabilir)/.test(s) && YARDIM.find(x => x[0].test(s)); return y ? { m: y[1], baglar: y[2] } : null; };
+  return await kayit(s) || pratik(s) || hesapla(m) || yardim() || uygulama(s) || sozluktenBul(m) || bankadan(s) || dersBul(m) ||
+    (t => t.length ? { m: "Bununla ilgili konular:", baglar: t.slice(0, 5).map(t => [t.id, t.ad]) } : null)(konuBul(s)) ||
+    { bulunamadi: 1, m: "Bunu uygulamada bulamadım. Daha kısa yazmayı dene (örnek: \"kesir nedir\"). İstersen İletişim bölümünden sorabilirsin.", baglar: [["iletisim", "İletişim"]] };
 };
 }

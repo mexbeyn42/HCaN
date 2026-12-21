@@ -9,9 +9,9 @@ const oku = (dugme, parcalar, en) => { Ses.degis = null; Ses.baslat(parcalar.map
 const SOZLER = k => SOZLUK[k].trim().split("\n").map(l => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
 let tur = "turkce", aranan = "";
 function sozluk() {
-  const T = { turkce: "Türkçe", deyim: "Deyim ve atasözü", ingilizce: "İngilizce" };
+  const T = { turkce: "Türkçe", deyim: "Deyim ve atasözü", ingilizce: "İngilizce", esanlam: "Eş anlamlı", zit: "Zıt anlamlı", terim: "Ders terimleri" };
   app.innerHTML = baslik("Sözlük") + `<div class="row">${Object.entries(T).map(([k, a]) => `<button data-t="${k}" aria-pressed="${k === tur}">${a}</button>`).join("")}</div>
-  <div class="row"><input id="sa" type="search" aria-label="Sözlükte ara" placeholder="${tur === "ingilizce" ? "Türkçe veya İngilizce yaz" : "Aradığın sözcüğü yaz"}" value="${esc(aranan)}" style="width:min(100%,420px)"></div><p id="sn"></p><div id="sl"></div></div>`;
+  <div class="row"><input id="sa" type="search" aria-label="Sözlükte ara" placeholder="${tur === "ingilizce" ? "Türkçe veya İngilizce yaz" : "Aradığın sözcüğü yaz"}" value="${esc(aranan)}" style="width:min(100%,420px)"></div><div class="row"><button class="pri" id="st">Bu sözlükten test çöz (10 soru)</button></div><p id="sn"></p><div id="sl"></div></div>`;
   const L = SOZLER(tur).sort((a, b) => a[0].localeCompare(b[0], tur === "ingilizce" ? "en" : "tr"));
   const ciz = () => {
     const a = sade(aranan), en = tur === "ingilizce";
@@ -20,27 +20,63 @@ function sozluk() {
     $("#sl").innerHTML = S.slice(0, 40).map(([k, v]) => `<div class="cl row" style="margin-top:8px"><span style="flex:1"><b>${esc(k)}</b><br>${esc(v)}</span><button data-o="${esc(k)}" data-a="${esc(v)}" aria-label="${esc(k)} sözünü dinle">Dinle</button></div>`).join("") || `<p>Bu sözlükte bulunamadı. <a href="#sor">Sor EMİR'e yazabilirsin.</a></p>`;
     if (!Ses.var()) $("#sl").querySelectorAll("button").forEach(b => b.remove());
   };
+  $("#st").onclick = () => sozTest(T[tur] + " testi", SOZLER(tur));
   ciz();
   $("#sa").oninput = e => { aranan = e.target.value; ciz(); };
   app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tur = b.dataset.t; aranan = ""; sozluk(); });
   $("#sl").onclick = e => { const b = e.target.closest("[data-o]"); if (!b) return; if (tur === "ingilizce") oku(b, [b.dataset.o], true); else oku(b, [b.dataset.o + ". " + b.dataset.a]); };
 }
 
+// Sözlükten çoktan seçmeli test
+function sozTest(ad, L) {
+  const kar = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const S = kar(L).slice(0, 10), soru = tur === "esanlam" ? "Eş anlamlısı hangisi?" : tur === "zit" ? "Zıt anlamlısı hangisi?" : "Anlamı hangisi?";
+  let i = 0, dogru = 0; const adres = location.hash;
+  const ciz = () => {
+    if (location.hash !== adres) return;
+    if (i === S.length) { App.test?.({ ad, d: dogru, n: S.length }); app.innerHTML = baslik(ad) + `<div class="big">${dogru} / ${S.length}</div><div class="row"><button class="pri" id="y">Yeniden çöz</button><button id="g">Sözlüğe dön</button></div></div>`; $("#y").onclick = () => sozTest(ad, L); $("#g").onclick = sozluk; return; }
+    const [k, v] = S[i], o = kar([v, ...kar([...new Set(L.map(x => x[1]))].filter(x => x !== v)).slice(0, 3)]);
+    app.innerHTML = baslik(ad) + `<div class="row" style="justify-content:space-between"><b>${i + 1} / ${S.length}</b><button id="g">Bitir</button></div><p>${soru}</p><div class="q">${esc(k)}</div><div class="opts">${o.map((x, j) => `<button data-j="${j}"><b>${"ABCD"[j]})</b><span>${esc(x)}</span></button>`).join("")}</div><div class="fb" aria-live="polite"></div><div id="ile"></div></div>`;
+    $("#g").onclick = sozluk;
+    app.querySelector(".opts").onclick = e => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      const d = o[b.dataset.j] === v; dogru += d; App.cevap?.();
+      app.querySelectorAll(".opts button").forEach((x, j) => { x.disabled = true; if (o[j] === v) x.className = "g"; else if (x === b) x.className = "b"; });
+      const f = $(".fb"); f.className = "fb " + (d ? "g" : "b"); f.textContent = d ? "Doğru!" : "Olmadı. Doğrusu: " + v;
+      $("#ile").innerHTML = `<button class="pri" id="s">${i + 1 < S.length ? "Sonraki" : "Sonucu gör"}</button>`; $("#s").onclick = () => { i++; ciz(); };
+    };
+  };
+  ciz();
+}
+
 // ---- Sor EMİR (cevaplar yardimci.js'te). Konuşma yalnızca bu cihazda, sayfa açık kaldığı sürece durur.
 let sohbet = [], sahibi = null;
 function sor() {
   if (sahibi !== App.uye.id) { sohbet = []; sahibi = App.uye.id; }
-  app.innerHTML = baslik("Sor EMİR", "Bir ders sorusu, bir işlem ya da anlamını merak ettiğin sözcüğü yaz. Örnek: kesir nedir, 12 x 8, cömert ne demek, elma ingilizcesi.") +
-    `<div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="2" maxlength="200" required></textarea></label><button class="pri">Sor</button></form></div>`;
-  const ciz = () => { $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "EMİR" : "Sen"}</b><p>${esc(x.m)}</p>${x.konu ? `<p><a href="#${x.konu}">Konuyu aç: ${esc(KONU[x.konu].ad)}</a></p>` : ""}${x.bulunamadi ? `<p><a href="#iletisim">İletişim bölümüne git</a></p>` : ""}${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join(""); };
-  ciz();
-  $("#so").onclick = e => { const b = e.target.closest("[data-i]"); if (b) oku(b, [sohbet[b.dataset.i].m]); };
-  $("#soru-m").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#sf").requestSubmit(); } };
-  $("#sf").onsubmit = e => {
-    e.preventDefault(); const t = $("#soru-m"), m = t.value.trim(); if (!m) return;
-    sohbet.push({ r: "u", m }, { r: "a", ...App.cevapla(m) }); t.value = ""; ciz();
-    $("#so").lastElementChild.scrollIntoView({ block: "nearest" });
+  app.innerHTML = baslik("Sor EMİR", "Derslerden, sözlükten ya da uygulamadan merak ettiğini yaz.") +
+    `<div class="row">${["Neler sorabilirim?", "Matematik testi", "Fen konuları", "Ne kadar çalıştım?", ...(App.uye.rol === "yonetici" ? ["Kimler çevrim içi?"] : [])].map(x => `<button type="button" class="hz">${x}</button>`).join("")}</div>
+    <div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="2" maxlength="200" required></textarea></label><button class="pri">Sor</button></form></div>`;
+  const ciz = () => {
+    if (!$("#so")) return;
+    $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "EMİR" : "Sen"}</b><p>${esc(x.m)}</p>${x.sik ? `<div class="opts">${x.sik.map((o, j) => `<button type="button" data-s="${i}" data-j="${j}" ${x.secim === undefined ? "" : `disabled class="${o === x.dogru ? "g" : j === x.secim ? "b" : ""}"`}><b>${"ABCD"[j]})</b><span>${esc(o)}</span></button>`).join("")}</div>${x.secim === undefined ? "" : `<p><b>${x.sik[x.secim] === x.dogru ? "Doğru!" : "Olmadı."}</b> ${esc(x.acik || "")}</p><button type="button" data-yeni="${esc(x.istek)}">Bir soru daha</button>`}` : ""}${x.baglar?.length ? `<p>${x.baglar.map(([h, a]) => `<a href="#${esc(h)}">${esc(a)}</a>`).join("<br>")}</p>` : ""}${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join("");
   };
+  const gonder = async m => {
+    const kim = sahibi, l = sohbet; l.push({ r: "u", m }); ciz();
+    const c = await App.cevapla(m); if (kim !== sahibi) return;
+    const q = c.soru && Object.values(KONU).flatMap(t => t.s).find(q => q.k === c.soru);
+    l.push({ r: "a", ...c, ...(q ? { dogru: q.o[0], acik: q.y, istek: m } : {}) }); if (l.length > 60) l.splice(0, l.length - 60); ciz();
+    $("#so")?.lastElementChild?.scrollIntoView({ block: "nearest" });
+  };
+  ciz();
+  $("#so").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.i !== undefined) oku(b, [sohbet[b.dataset.i].m]);
+    else if (b.dataset.s !== undefined) { const x = sohbet[b.dataset.s]; if (x.secim !== undefined) return; x.secim = +b.dataset.j; App.cevap?.(); ciz(); }
+    else if (b.dataset.yeni) gonder(b.dataset.yeni);
+  };
+  app.querySelectorAll(".hz").forEach(b => b.onclick = () => gonder(b.textContent));
+  $("#soru-m").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#sf").requestSubmit(); } };
+  $("#sf").onsubmit = e => { e.preventDefault(); const t = $("#soru-m"), m = t.value.trim(); if (!m) return; t.value = ""; gonder(m); };
 }
 
 // ---- İletişim: üye yöneticiye yazar, yönetici cevaplar.
@@ -55,7 +91,7 @@ async function iletisim(id) {
   clearInterval(zam); const y = App.uye.rol === "yonetici", site = `<p class="not">Web sitemiz: <a href="https://www.tkbilgin.com" target="_blank" rel="noopener">www.tkbilgin.com</a></p>`;
   if (y && !id) {
     app.innerHTML = baslik("İletişim", "Üyelerden gelen mesajlar. Yeni mesaj başlatmak için aşağıdan üye seç.") + `<div id="kl"><p>Yükleniyor...</p></div><div class="row"><a class="btn" href="#uyeler">Üyelerden birine yaz</a></div>${site}</div>`;
-    try { const j = await api2("konusmalar"); if ($("#kl")) $("#kl").innerHTML = j.l.map(k => `<a class="cl" style="display:block;text-decoration:none" href="#iletisim-${esc(k.id)}"><b>${esc(k.ad)}</b>${+k.yeni ? ` <span class="rozet">${+k.yeni} yeni</span>` : ""}<br>${esc(k.metin.slice(0, 120))}<br><small>${tarih(k.zaman)}</small></a>`).join("") || "<p>Henüz mesaj yok.</p>"; }
+    try { const j = await api2("konusmalar"); if ($("#kl")) $("#kl").innerHTML = j.l.map(k => `<a class="cl" style="display:block;text-decoration:none" href="#iletisim-${esc(k.id)}"><b>${App.kisi?.isim(k.id, k.ad, k.rol) || esc(k.ad)}</b>${+k.yeni ? ` <span class="rozet">${+k.yeni} yeni</span>` : ""}<br>${esc(k.metin.slice(0, 120))}<br><small>${tarih(k.zaman)}</small></a>`).join("") || "<p>Henüz mesaj yok.</p>"; }
     catch (x) { if ($("#kl")) $("#kl").textContent = x.message; }
     return;
   }
@@ -64,7 +100,7 @@ async function iletisim(id) {
   const yukle = async () => {
     if (!ml.isConnected) return clearInterval(zam); if (document.hidden) return;
     try {
-      const j = await api2("mesajlar", { id }), h = j.l.map(m => `<div class="msj ${m.yonetimden === y ? "ben" : ""}"><b>${m.yonetimden === y ? "Sen" : m.yonetimden ? "Yönetici" : esc(j.ad)}</b><p>${esc(m.metin)}</p><small>${tarih(m.zaman)}</small></div>`).join("") || "<p>Henüz mesaj yok.</p>";
+      const j = await api2("mesajlar", { id }), h = j.l.map(m => `<div class="msj ${m.yonetimden === y ? "ben" : ""}"><b class="nk ${m.yonetimden ? "nk-yonetici" : "nk-ogrenci"}">${m.yonetimden === y ? "Sen" : m.yonetimden ? "Yönetici" : esc(j.ad)}</b><p>${esc(m.metin)}</p><small>${tarih(m.zaman)}</small></div>`).join("") || "<p>Henüz mesaj yok.</p>";
       if (ml.isConnected && h !== son) { ml.innerHTML = son = h; if (y) $("#kim").textContent = j.ad; }
       sayiYenile();
     } catch (x) { if (ml.isConnected && !son) ml.textContent = x.message; }
