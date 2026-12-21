@@ -11,6 +11,56 @@ async function ozetle(sifre, tuz) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(sifre), "PBKDF2", false, ["deriveBits"]);
   return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(tuz), iterations: 100000 }, k, 256));
 }
+// ---- Mesajla onay: üye isteğini yöneticiye gönderir, yönetici imzalı bir onay koduyla yanıtlar. Sunucu gerekmez.
+const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const coz = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const yazi = s => new TextEncoder().encode(s), EC = { name: "ECDSA", namedCurve: "P-256" }, IMZA = { name: "ECDSA", hash: "SHA-256" };
+const jwk = d => ({ kty: "EC", crv: "P-256", ...AYAR.yonetici, ...(d ? { d } : {}) });
+const imzaVeri = u => yazi("emir|" + u.id + "|" + u.eposta);
+async function imzala(u, d) { return "EMIRO." + b64(await crypto.subtle.sign(IMZA, await crypto.subtle.importKey("jwk", jwk(d), EC, false, ["sign"]), imzaVeri(u))); }
+async function gecerli(u, kod) {
+  try { return await crypto.subtle.verify(IMZA, await crypto.subtle.importKey("jwk", jwk(), EC, false, ["verify"]), coz(kod.slice(6)), imzaVeri(u)); } catch { return false; }
+}
+const istekKodu = u => "EMIRI." + b64(yazi(JSON.stringify({ i: u.id, a: u.ad, e: u.eposta })));
+const yoneticiMi = () => !!oku("emir-yonetici", null);
+let bekleyen = null;
+function paylas(el, metin) {
+  el.innerHTML = `<div class="row">${navigator.share ? '<button type="button" class="pri" data-p="share">Gönder</button>' : ""}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(metin)}">WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent("EMİR üyelik")}&body=${encodeURIComponent(metin)}">E-posta</a><button type="button" data-p="copy">Kopyala</button></div>`;
+  el.onclick = async e => { const t = e.target.dataset.p; if (!t) return; try { if (t === "share") await navigator.share({ text: metin }); else { await navigator.clipboard.writeText(metin); e.target.textContent = "Kopyalandı"; } } catch {} };
+}
+function bekle() {
+  const u = bekleyen;
+  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<div class="kut"><h2 style="margin-top:0">Onay bekleniyor</h2><p>Merhaba ${esc(u.ad)}. Uygulamanın açılması için yöneticinin onayı gerekiyor.</p>
+  <h3>1. İsteğini yöneticiye gönder</h3><div id="pay"></div><h3>2. Gelen onay kodunu yapıştır</h3><form id="of"><label class="al" for="kod">Onay kodu (mesajın tamamını yapıştırabilirsin)<input id="kod" name="kod" required autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="pri">Uygulamayı aç</button><div class="fb" aria-live="polite"></div></form>
+  <div class="row"><button id="vaz">Başka hesapla giriş</button></div><details><summary style="min-height:44px;font-weight:700;cursor:pointer">Yöneticiyim</summary><form id="yf">${ikAlan("kilit", "anahtar", "Yönetici anahtarı", 'type="password" autocomplete="off"')}<button>Yönetici olarak aç</button><div class="fb" aria-live="polite"></div></form></details></div></div></div>`;
+  paylas($("#pay"), "EMİR üyelik onayı istiyorum.\nAd: " + u.ad + "\nE-posta: " + u.eposta + "\n\n" + istekKodu(u));
+  $("#vaz").onclick = cik;
+  form($("#of"), async v => { const kod = v.kod.match(/EMIRO\.[\w-]+/)?.[0]; if (!kod || !await gecerli(u, kod)) throw new Hata("Bu kod geçerli değil. Kendi isteğine gelen kodu eksiksiz yapıştır."); await onayla(u, kod); });
+  form($("#yf"), async v => {
+    const d = v.anahtar.match(/EMIRY\.([\w-]+)/)?.[1]; let kod = "";
+    try { kod = await imzala(u, d); } catch {}
+    if (!d || !await gecerli(u, kod)) throw new Hata("Yönetici anahtarı yanlış.");
+    yaz("emir-yonetici", d); await onayla(u, kod);
+  });
+}
+async function onayla(u, kod) { yaz("emir-uyeler", uyeler().map(x => x.id === u.id ? { ...x, onay: kod } : x)); await gir({ ...u, onay: kod }); location.hash = ""; App.git(); }
+function onayS() {
+  const liste = () => { const L = oku("emir-onaylanan", []); $("#onl").innerHTML = L.length ? `<ul class="les">${L.slice().reverse().map(x => `<li><b>${esc(x.a)}</b><br><small>${esc(x.e)}, ${new Date(x.z).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })}</small></li>`).join("")}</ul>` : "<p>Henüz kimseyi onaylamadın.</p>"; };
+  app.innerHTML = `<div class="w nar"><h1>Üyelik onayı</h1><p>Sana gelen isteği (mesajın tamamını) aşağıya yapıştır.</p><form id="if"><label class="al" for="istek">Gelen istek<input id="istek" name="istek" required autocomplete="off" spellcheck="false"></label><button class="pri">İsteği göster</button><div class="fb" aria-live="polite"></div></form><div id="kim"></div><h2>Onayladıkların</h2><div id="onl"></div></div>`;
+  liste();
+  form($("#if"), async v => {
+    $("#kim").innerHTML = ""; let r; try { r = JSON.parse(new TextDecoder().decode(coz(v.istek.match(/EMIRI\.([\w-]+)/)[1]))); } catch {}
+    if (!r || typeof r.i !== "string" || typeof r.a !== "string" || typeof r.e !== "string") throw new Hata("Bu metinde geçerli bir istek yok. Mesajın tamamını yapıştır.");
+    $("#kim").innerHTML = `<div class="cl"><h3>${esc(r.a)}</h3><p>${esc(r.e)}</p><div class="row"><button class="pri" id="ony">Onayla</button></div><div id="sonuc"></div></div>`;
+    $("#ony").onclick = async () => {
+      const kod = await imzala({ id: r.i, eposta: r.e }, oku("emir-yonetici", ""));
+      yaz("emir-onaylanan", [...oku("emir-onaylanan", []).filter(x => x.e !== r.e), { a: r.a, e: r.e, z: Date.now() }]); liste();
+      $("#ony").disabled = true; $("#sonuc").innerHTML = `<p class="tip">Onaylandı. Bu kodu ${esc(r.a)} adlı üyeye gönder.</p><div id="pay"></div>`;
+      paylas($("#pay"), "EMİR üyeliğin onaylandı. Bu mesajın tamamını kopyalayıp uygulamadaki onay kodu kutusuna yapıştır:\n\n" + kod);
+    };
+    return "";
+  });
+}
 // ---- Kayıt tutma
 function ekle(alan, n) { if (!App.uye || !n) return; const k = kayitlar(App.uye.id), g = k.gun[bugun()] ||= { sn: 0, dinle: 0, soru: 0 }; g[alan] += n; yaz("emir-kayit-" + App.uye.id, k); }
 let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });
@@ -22,13 +72,16 @@ function toplam(id) {
   return { bugun: k.gun[bugun()]?.sn || 0, sn: top(G, "sn"), dinle: top(G, "dinle"), cevap: top(G, "soru"), test: k.test.length, dogru: top(k.test, "d"), soru: top(k.test, "n") };
 }
 // ---- Oturum
-function menu() { $("#ust").hidden = !App.uye; App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["uyeler", "Üyeler"], ["hesap", "Hesabım"]]); }
-function gir(u) {
+function menu() { $("#ust").hidden = !App.uye; App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(yoneticiMi() ? [["onay", "Onay"]] : []), ["uyeler", "Üyeler"], ["hesap", "Hesabım"]]); }
+async function gir(u) {
+  yaz("emir-oturum", u.id);
+  if (!await gecerli(u, u.onay || "")) { bekleyen = u; App.uye = null; menu(); return; }
+  bekleyen = null;
   // Üyelikten önce bu cihazda biriken ilerleme ilk üyeye geçer.
   try { const eski = localStorage.getItem("sinif4-v1"); if (eski && !localStorage.getItem("sinif4-v1-" + u.id)) { localStorage.setItem("sinif4-v1-" + u.id, eski); localStorage.removeItem("sinif4-v1"); } } catch {}
-  App.uye = { id: u.id, ad: u.ad, rol: "ogrenci" }; yaz("emir-oturum", u.id); App.bagla(u.id, null); menu();
+  App.uye = { id: u.id, ad: u.ad, rol: "ogrenci" }; App.bagla(u.id, null); menu();
 }
-function cik() { App.uye = null; yaz("emir-oturum", null); App.bagla(null, null); menu(); location.hash = ""; App.git(); }
+function cik() { bekleyen = null; App.uye = null; yaz("emir-oturum", null); App.bagla(null, null); menu(); location.hash = ""; App.git(); }
 // ---- Ekranlar
 function giris(sek) {
   const kayit = sek === "kayit" || !uyeler().length;
@@ -46,7 +99,7 @@ function giris(sek) {
       u = { id: "y" + tuz.slice(0, 12), ad: (v.ad.trim() + " " + v.soyad.trim()).trim(), eposta: email, tuz, ozet: await ozetle(v.sifre, tuz), kayit: Date.now() };
       if (!yaz("emir-uyeler", [...L, u])) throw new Hata("Cihaz kayda izin vermiyor. Gizli sekmede olmadığından emin ol.");
     } else if (!u || u.ozet !== await ozetle(v.sifre, u.tuz)) throw new Hata("E-posta adresi veya şifre yanlış.");
-    gir(u); location.hash = ""; App.git();
+    await gir(u); location.hash = ""; App.git();
   });
 }
 function hesap() {
@@ -64,13 +117,12 @@ function uyelerS() {
   app.innerHTML = `<div class="w"><h1>Üyeler</h1><p>Bu cihazda kayıtlı üyeler.</p>${uyeler().map(u => { const o = toplam(u.id); return `<div class="uy"><span><span class="${u.id === App.uye.id ? "on" : ""}">${esc(u.ad)}</span><small>${u.id === App.uye.id ? "Şu an açık" : "Kayıt: " + new Date(u.kayit).toLocaleDateString("tr-TR")}</small></span><span>${dkYaz(o.bugun)}<small>bugün</small></span><span>${dkYaz(o.sn)}<small>toplam</small></span><span>${dkYaz(o.dinle)}<small>dinleme</small></span><span>${o.cevap}<small>soru</small></span><span>${o.test}<small>test</small></span><span>${o.soru ? "%" + Math.round(o.dogru / o.soru * 100) : "-"}<small>başarı</small></span></div>`; }).join("")}</div>`;
 }
 function gizlilik() {
-  app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px"><li>Ad, soyad, e-posta, şifre özeti ve çalışma kayıtların yalnızca bu cihazın tarayıcısında saklanır; hiçbir sunucuya gönderilmez.</li><li>Bu cihazı kullanan diğer kişiler Üyeler sayfasında adını ve çalışma özetini görebilir.</li><li>Tarayıcı verilerini silersen hesabın ve kayıtların da silinir.</li></ul></div>`;
+  app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px"><li>Ad, soyad, e-posta, şifre özeti ve çalışma kayıtların yalnızca bu cihazın tarayıcısında saklanır; hiçbir sunucuya gönderilmez. Onay isteğini gönderdiğinde adın ve e-posta adresin, seçtiğin mesaj uygulamasıyla yöneticiye iletilir.</li><li>Bu cihazı kullanan diğer kişiler Üyeler sayfasında adını ve çalışma özetini görebilir.</li><li>Tarayıcı verilerini silersen hesabın ve kayıtların da silinir.</li></ul></div>`;
 }
 $("#gz").hidden = false;
-App.sayfa = { hesap, uyeler: uyelerS };
-App.kapi = h => { if (h === "gizlilik") { gizlilik(); return true; } if (!App.uye) { giris(); return true; } return false; };
+App.sayfa = { hesap, uyeler: uyelerS, ...(AYAR.yonetici ? { onay: () => yoneticiMi() ? onayS() : hesap() } : {}) };
+App.kapi = h => { if (h === "gizlilik") { gizlilik(); return true; } if (!App.uye) { bekleyen ? bekle() : giris(); return true; } return false; };
 const acik = uyeler().find(x => x.id === oku("emir-oturum"));
-if (acik) gir(acik); else menu();
-App.basla();
+(async () => { if (acik) await gir(acik); else menu(); App.basla(); })();
 }
 }
