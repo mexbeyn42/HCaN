@@ -204,12 +204,14 @@ async function istSekme(yp, u) {
   };
 }
 
-// Ana sayfaya duyuru ve "tarihte bugün" kartı
+// Ana sayfada üstte duyuru, en altta bugünün tarihi ve o gün olanlar
 function anaEk() {
-  const raf = app.querySelector(".shelf"); if (!raf || !App.uye || $("#anaek")) return;
-  const b = new Date(), k = String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0"), o = [...App.tarih("turkiye"), ...App.tarih("dunya")].find(o => o[0] === k);
-  app.insertAdjacentHTML("afterbegin", `<div id="anaek" class="w" style="padding-bottom:0"><div id="dyr"></div><a class="cl" href="#tarih" style="display:block;text-decoration:none"><b>Tarihte bugün</b><br>${o ? esc(o[1] + ": " + o[2]) : "Türkiye ve dünya tarihinden olaylar"}</a></div>`);
-  rpc("emir_yonet", "duyuru").then(j => { if ($("#dyr") && j.duyuru) $("#dyr").innerHTML = `<p class="tip"><b>Duyuru:</b> ${esc(j.duyuru)}</p>`; }).catch(() => {});
+  if (!app.querySelector(".shelf") || !App.uye || $("#anaek")) return;
+  const b = new Date(), k = String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0");
+  const olay = [["turkiye", "Türkiye"], ["dunya", "Dünya"]].flatMap(([t, ad]) => App.tarih(t).filter(o => o[0] === k).map(o => `<li><b>${ad}, ${esc(o[1])}:</b> ${esc(o[2])}</li>`)).join("");
+  app.insertAdjacentHTML("afterbegin", `<div id="anaek" class="w" style="padding-block:0" hidden></div>`);
+  app.insertAdjacentHTML("beforeend", `<div class="w"><h2 style="margin-top:0">Tarihte bugün</h2><p><b>${b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" })}</b></p>${olay ? `<ul class="les">${olay}</ul>` : "<p>Bugün için kayıtlı bir olay yok.</p>"}<p><a href="#tarih">Diğer günlere bak</a></p></div>`);
+  rpc("emir_yonet", "duyuru").then(j => { const d = $("#anaek"); if (d && j.duyuru) { d.innerHTML = `<p class="tip"><b>Duyuru:</b> ${esc(j.duyuru)}</p>`; d.hidden = false; } }).catch(() => {});
 }
 new MutationObserver(anaEk).observe(app, { childList: true });
 App.kisi = { avatar, isim, yukle, ust, bagKutu, hesapKutu, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };

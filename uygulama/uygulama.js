@@ -200,13 +200,26 @@ function ilerleme() {
 }
 function git(kaydir = true) {
   clearInterval(sayac); Ses.dur(); Ses.degis = null; sinav = null; const h = location.hash.slice(1), s = DERS.find(x => x.id === h);
+  menuIsaret(); menuAc(false);
   if (App.kapi?.(h)) { if (kaydir) scrollTo(0, 0); return; }
-  document.querySelectorAll("#menu a").forEach(a => a.hash === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (s) dersS(s); else if (Object.hasOwn(KONU, h)) konuS(KONU[h]); else ({ deneme, yanlislar, ilerleme, gorunum: gorunumS, ...App.sayfa }[h] || ana)();
   if (kaydir) scrollTo(0, 0);
 }
 const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Görünüm</h1>${gorunumKutu()}</div>`; };
-const menu = l => { $("#menu").innerHTML = l.map(([h, a]) => `<a href="#${h}">${simge(h)}<span>${a}</span></a>`).join(""); };
+// Üst şeritte az sayıda ana bağlantı; kalanlar "Menü" düğmesinin altında.
+const menu = (l, diger) => {
+  const bag = ([h, a]) => `<a href="#${h}">${simge(h)}<span>${a}</span></a>`;
+  $("#menu").innerHTML = l.map(bag).join("") + (diger?.length ? `<button type="button" id="md" aria-expanded="false" aria-controls="dig">${simge("menu")}<span>Menü</span></button><div id="dig" hidden>${diger.map(bag).join("")}</div>` : "");
+  menuIsaret();
+};
+const menuAc = ac => { const d = $("#dig"); if (!d) return; d.hidden = !ac; $("#md").setAttribute("aria-expanded", ac); };
+const menuIsaret = () => {
+  const h = "#" + (location.hash.slice(1) || "ana");
+  document.querySelectorAll("#menu a").forEach(a => a.hash === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  $("#md")?.classList.toggle("secili", !!$("#dig [aria-current]"));
+};
+document.addEventListener("click", e => { if (e.target.closest?.("#md")) menuAc($("#dig").hidden); else menuAc(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
 // uyelik.js bu nesneyi kullanır; sunucu yoksa uygulama üyeliksiz çalışır.
 window.App = { $, app, esc, git, menu, ikon, cubuk, gorunumKutu, uye: null, sayfa: {}, birles, bos, esle,
   oku: () => S, ders: () => /^(?!ana$|$)/.test(location.hash.slice(1)) && (!!sinav || Object.hasOwn(KONU, location.hash.slice(1))),

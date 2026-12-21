@@ -44,7 +44,11 @@ const zaman = s => { const f = Date.now() / 1e3 - s; return !+s ? "hiç girmedi"
 // ---- Oturum
 function menuCiz() {
   const u = App.uye; $("#ust").hidden = !u && !ACIK;
-  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ...(ACIK ? [] : [["sor", "Sor EMİR"], ["iletisim", "İletişim"], ["tarih", "Tarihte Bugün"], ["profil", "Profilim"]]), ...(ACIK ? [["gorunum", "Ayarlar"]] : u ? [...(u.rol === "yonetici" ? [["panel", "Panel"]] : u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]])] : [])]);
+  if (ACIK) return App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ["gorunum", "Ayarlar"]]);
+  if (!u) return App.menu([]);
+  const y = u.rol === "yonetici";
+  App.menu([["ana", "Dersler"], ["deneme", "Deneme"], ["sozluk", "Sözlük"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
+    [["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["profil", "Profilim"]]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
