@@ -1,12 +1,12 @@
 <?php
 if (!defined('ABSPATH')) exit;
 const TBD_ROL = ['ogrenci', 'ebeveyn', 'ogretmen', 'yonetici'];
-const TBD_DURUM = ['etkin', 'bekliyor', 'askida'];
+const TBD_DURUM = ['dogrulama', 'bekliyor', 'etkin', 'askida'];
 
 function tbd_ver($v) { header('Content-Type: application/json; charset=utf-8'); echo wp_json_encode(['ok' => 1] + $v); exit; }
 function tbd_hata($m, $k = 400) { status_header($k); header('Content-Type: application/json; charset=utf-8'); echo wp_json_encode(['ok' => 0, 'hata' => $m]); exit; }
-function tbd_kad_ok($k) { return (bool) preg_match('/^[a-z0-9._]{3,20}$/D', $k); }
-function tbd_ad($a) { return is_string($a) ? mb_substr(trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($a))), 0, 40) : ''; }
+function tbd_eposta($v) { $e = strtolower(trim(tbd_metin($v, 'eposta', 101))); return strlen($e) <= 100 && is_email($e) ? $e : ''; }
+function tbd_ad($a, $en = 40) { return is_string($a) ? mb_substr(trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags($a))), 0, $en) : ''; }
 function tbd_kod() {
     global $wpdb; $h = 'ABCDEFGHJKLMNPRSTUVYZ23456789';
     do { $k = ''; for ($i = 0; $i < 6; $i++) $k .= $h[random_int(0, strlen($h) - 1)]; } while ($wpdb->get_var($wpdb->prepare('SELECT id FROM ' . tbd_t('uye') . ' WHERE kod=%s', $k))); return $k;
@@ -25,7 +25,7 @@ function tbd_anahtar() { return isset($_COOKIE['tbd_oturum']) && is_string($_COO
 function tbd_ben() {
     global $wpdb; $a = tbd_anahtar(); if (!$a) return null;
     $u = $wpdb->get_row($wpdb->prepare('SELECT u.id,u.kad,u.ad,u.sifre,u.rol,u.durum,u.sahip,u.kod,u.son FROM ' . tbd_t('oturum') . ' o JOIN ' . tbd_t('uye') . ' u ON u.id=o.uye WHERE o.anahtar=%s AND o.bitis>%d', $a, time()));
-    return $u && $u->durum !== 'askida' ? $u : null;
+    return $u && $u->durum === 'etkin' ? $u : null;
 }
 function tbd_uye($id) { global $wpdb; return $wpdb->get_row($wpdb->prepare('SELECT id,kad,ad,sifre,rol,durum,sahip,kod,son FROM ' . tbd_t('uye') . ' WHERE id=%d', $id)); }
 function tbd_baglar($id) { global $wpdb; return $wpdb->get_results($wpdb->prepare('SELECT u.id,u.ad,u.rol FROM ' . tbd_t('bag') . ' b JOIN ' . tbd_t('uye') . ' u ON u.id=b.takipci WHERE b.ogrenci=%d ORDER BY u.ad', $id)); }
@@ -33,8 +33,8 @@ function tbd_benim($u) { return ['uye' => ['id' => (int) $u->id, 'kad' => $u->ka
 /** Üye satırı + toplamlar. $sart önceden hazırlanmış güvenli SQL olmalı. */
 function tbd_ozet($sart) {
     global $wpdb; $g = tbd_t('gun'); $t = tbd_t('test');
-    $r = $wpdb->get_results($wpdb->prepare("SELECT u.id,u.kad,u.ad,u.rol,u.durum,u.sahip,u.son,COALESCE(g.sn,0) sn,COALESCE(b.sn,0) bugun,COALESCE(t.test,0) test,COALESCE(t.soru,0) soru,COALESCE(t.dogru,0) dogru FROM " . tbd_t('uye') . " u LEFT JOIN (SELECT uye,SUM(sn) sn FROM $g GROUP BY uye) g ON g.uye=u.id LEFT JOIN $g b ON b.uye=u.id AND b.gun=%s LEFT JOIN (SELECT uye,COUNT(*) test,SUM(soru) soru,SUM(dogru) dogru FROM $t GROUP BY uye) t ON t.uye=u.id WHERE ", current_time('Y-m-d')) . $sart);
-    foreach ($r as $x) foreach (['id', 'sahip', 'son', 'sn', 'bugun', 'test', 'soru', 'dogru'] as $k) $x->$k = (int) $x->$k; return $r;
+    $r = $wpdb->get_results($wpdb->prepare("SELECT u.id,u.kad,u.ad,u.rol,u.durum,u.sahip,u.son,COALESCE(g.sn,0) sn,COALESCE(g.dinle,0) dinle,COALESCE(g.cevap,0) cevap,COALESCE(b.sn,0) bugun,COALESCE(t.test,0) test,COALESCE(t.soru,0) soru,COALESCE(t.dogru,0) dogru FROM " . tbd_t('uye') . " u LEFT JOIN (SELECT uye,SUM(sn) sn,SUM(dinle) dinle,SUM(soru) cevap FROM $g GROUP BY uye) g ON g.uye=u.id LEFT JOIN $g b ON b.uye=u.id AND b.gun=%s LEFT JOIN (SELECT uye,COUNT(*) test,SUM(soru) soru,SUM(dogru) dogru FROM $t GROUP BY uye) t ON t.uye=u.id WHERE ", current_time('Y-m-d')) . $sart);
+    foreach ($r as $x) foreach (['id', 'sahip', 'son', 'sn', 'bugun', 'dinle', 'cevap', 'test', 'soru', 'dogru'] as $k) $x->$k = (int) $x->$k; return $r;
 }
 function tbd_gorebilir($u, $id) {
     global $wpdb; if ($u->rol === 'yonetici' && $u->durum === 'etkin') return true;
@@ -53,23 +53,36 @@ function tbd_api() {
     if ($i === 'ben') tbd_ver(($u ? tbd_benim($u) : ['uye' => null]) + ['acik' => $acik]);
 
     if ($i === 'giris') {
-        $k = strtolower(trim(tbd_metin($v, 'kad', 40))); $s = tbd_metin($v, 'sifre');
+        $k = tbd_eposta($v); $s = tbd_metin($v, 'sifre');
         if (tbd_sinir('g' . $k . $ip, 10, 900, false) || tbd_sinir('gk' . $k, 40, 900, false) || tbd_sinir('gi' . $ip, 200, 900, false)) tbd_hata('Çok fazla yanlış deneme yapıldı. 15 dakika sonra yeniden dene.', 429);
-        $x = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . tbd_t('uye') . ' WHERE kad=%s', $k));
-        if (!password_verify($s, $x ? $x->sifre : '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG')) { tbd_sinir('g' . $k . $ip, 10, 900); tbd_sinir('gk' . $k, 40, 900); tbd_sinir('gi' . $ip, 200, 900); tbd_hata('Kullanıcı adı veya şifre yanlış.', 403); }
-        if (!$x || $x->durum === 'askida') tbd_hata('Bu hesap askıya alınmış. Yöneticiyle görüş.', 403);
+        $x = $k ? $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . tbd_t('uye') . ' WHERE kad=%s', $k)) : null;
+        if (!password_verify($s, $x ? $x->sifre : '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG') || !$x) { tbd_sinir('g' . $k . $ip, 10, 900); tbd_sinir('gk' . $k, 40, 900); tbd_sinir('gi' . $ip, 200, 900); tbd_hata('E-posta adresi veya şifre yanlış.', 403); }
+        if ($x->durum === 'dogrulama') { status_header(403); header('Content-Type: application/json; charset=utf-8'); echo wp_json_encode(['ok' => 0, 'dogrula' => 1, 'hata' => 'Önce e-posta adresini doğrula. Gelen kutuna bak.']); exit; }
+        if ($x->durum === 'bekliyor') tbd_hata('Üyeliğin yönetici onayı bekliyor. Onaylanınca sana e-posta göndereceğiz.', 403);
+        if ($x->durum !== 'etkin') tbd_hata('Bu hesap askıya alınmış. Yöneticiyle görüş.', 403);
         tbd_oturum_ac($x->id); tbd_ver(tbd_benim($x));
     }
     if ($i === 'kayit') {
         if (!$acik) tbd_hata('Yeni üye kaydı şu an kapalı.', 403);
-        $k = strtolower(trim(tbd_metin($v, 'kad', 40))); $a = tbd_ad(isset($v['ad']) ? $v['ad'] : ''); $r = tbd_metin($v, 'rol');
+        $a = tbd_ad(isset($v['ad']) ? $v['ad'] : ''); $sa = tbd_ad(isset($v['soyad']) ? $v['soyad'] : ''); $k = tbd_eposta($v); $r = tbd_metin($v, 'rol');
         if (mb_strlen($a) < 2) tbd_hata('Adını yaz.');
-        if (!tbd_kad_ok($k)) tbd_hata('Kullanıcı adı 3-20 karakter olmalı. Türkçe harf ve boşluk kullanma; a-z, rakam, nokta ve alt çizgi olur.');
+        if (mb_strlen($sa) < 2) tbd_hata('Soyadını yaz.');
+        if (!$k) tbd_hata('Geçerli bir e-posta adresi yaz.');
         $s = tbd_sifre_ok(tbd_metin($v, 'sifre', 500)); if (!in_array($r, ['ogrenci', 'ebeveyn', 'ogretmen'], true)) tbd_hata('Üyelik türünü seç.'); if (empty($v['izin'])) tbd_hata('Devam etmek için onay kutusunu işaretle.');
-        if ($wpdb->get_var($wpdb->prepare('SELECT id FROM ' . tbd_t('uye') . ' WHERE kad=%s', $k))) tbd_hata('Bu kullanıcı adı alınmış. Başka bir tane dene.', 409);
-        if (tbd_sinir('k' . $ip, 60, HOUR_IN_SECONDS)) tbd_hata('Bu bağlantıdan çok fazla kayıt yapıldı. Bir saat sonra yeniden dene.', 429);
-        if (!$wpdb->insert(tbd_t('uye'), ['kad' => $k, 'ad' => $a, 'sifre' => password_hash($s, PASSWORD_DEFAULT), 'rol' => $r, 'durum' => $r === 'ogretmen' ? 'bekliyor' : 'etkin', 'kod' => tbd_kod(), 'kayit' => time()])) tbd_hata('Kayıt yapılamadı. Yeniden dene.', 500);
-        $id = $wpdb->insert_id; tbd_oturum_ac($id); tbd_ver(tbd_benim(tbd_uye($id)));
+        if ($wpdb->get_var($wpdb->prepare('SELECT id FROM ' . tbd_t('uye') . ' WHERE kad=%s', $k))) tbd_hata('Bu e-posta adresi zaten kayıtlı. Giriş yapmayı veya "Şifremi unuttum"u dene.', 409);
+        if (tbd_sinir('k' . $ip, 30, HOUR_IN_SECONDS)) tbd_hata('Bu bağlantıdan çok fazla kayıt yapıldı. Bir saat sonra yeniden dene.', 429);
+        if (!$wpdb->insert(tbd_t('uye'), ['kad' => $k, 'ad' => $a . ' ' . $sa, 'sifre' => password_hash($s, PASSWORD_DEFAULT), 'rol' => $r, 'durum' => 'dogrulama', 'kod' => tbd_kod(), 'kayit' => time()])) tbd_hata('Kayıt yapılamadı. Yeniden dene.', 500);
+        $gitti = tbd_posta_dogrula(tbd_uye($wpdb->insert_id));
+        tbd_ver(['m' => $gitti ? $k . ' adresine doğrulama bağlantısı gönderdik.' : 'Kaydın alındı ama doğrulama e-postası şu an gönderilemedi. Yöneticiye haber ver.']);
+    }
+    if ($i === 'tekrar' || $i === 'unuttum') {
+        $k = tbd_eposta($v); if (!$k) tbd_hata('Geçerli bir e-posta adresi yaz.');
+        if (tbd_sinir('p' . $k, 3, HOUR_IN_SECONDS) || tbd_sinir('pi' . $ip, 20, HOUR_IN_SECONDS)) tbd_hata('Çok fazla istek yapıldı. Bir saat sonra yeniden dene.', 429);
+        $x = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . tbd_t('uye') . ' WHERE kad=%s', $k));
+        // Yanıt hep aynı: hangi adreslerin kayıtlı olduğu buradan öğrenilemez.
+        if ($x && $i === 'tekrar' && $x->durum === 'dogrulama') tbd_posta_dogrula($x);
+        if ($x && $i === 'unuttum' && $x->durum !== 'askida' && $x->durum !== 'dogrulama') tbd_posta($x->kad, 'Şifre yenileme', "Merhaba {$x->ad},\n\nYeni şifre belirlemek için aşağıdaki düğmeye dokun. Bağlantı 1 saat geçerlidir. Bunu sen istemediysen iletiyi yok say.", tbd_adres('?d=sifre&j=' . tbd_jeton($x->id, 's', HOUR_IN_SECONDS)), 'Yeni şifre belirle');
+        tbd_ver(['m' => 'Bu adres kayıtlıysa birkaç dakika içinde e-posta gelecek. İstenmeyen klasörüne de bak.']);
     }
 
     if (!$u) tbd_hata('Oturumun kapanmış. Yeniden giriş yap.', 401);
@@ -78,9 +91,10 @@ function tbd_api() {
         case 'cikis': $wpdb->delete(tbd_t('oturum'), ['anahtar' => tbd_anahtar()]); tbd_cerez('', 1); tbd_ver([]);
         case 'nabiz':
             // Son nabızdan bu yana geçen süreyi atomik olarak ekle; iki cihaz aynı anda açıksa süre iki kez sayılmaz.
-            $n = time(); $f = $n - (int) $u->son;
-            if ($f > 0 && $wpdb->query($wpdb->prepare('UPDATE ' . tbd_t('uye') . ' SET son=%d WHERE id=%d AND son=%d', $n, $u->id, $u->son)) && !empty($v['c']) && $f <= 90)
-                $wpdb->query($wpdb->prepare('INSERT INTO ' . tbd_t('gun') . ' (uye,gun,sn) VALUES (%d,%s,%d) ON DUPLICATE KEY UPDATE sn=sn+%d', $u->id, current_time('Y-m-d'), $f, $f));
+            $n = time(); $f = $n - (int) $u->son; $gun = current_time('Y-m-d');
+            $sure = $f > 0 && $wpdb->query($wpdb->prepare('UPDATE ' . tbd_t('uye') . ' SET son=%d WHERE id=%d AND son=%d', $n, $u->id, $u->son)) && !empty($v['c']) && $f <= 90 ? $f : 0;
+            $dinle = max(0, min(90, (int) ($v['d'] ?? 0))); $cevap = max(0, min(200, (int) ($v['s'] ?? 0)));
+            if ($sure || $dinle || $cevap) $wpdb->query($wpdb->prepare('INSERT INTO ' . tbd_t('gun') . ' (uye,gun,sn,dinle,soru) VALUES (%d,%s,%d,%d,%d) ON DUPLICATE KEY UPDATE sn=sn+%d,dinle=dinle+%d,soru=soru+%d', $u->id, $gun, $sure, $dinle, $cevap, $sure, $dinle, $cevap));
             tbd_ver(['rol' => $u->rol, 'durum' => $u->durum]);
         case 'test':
             $k = tbd_metin($v, 'k'); $d = isset($v['d']) ? (int) $v['d'] : -1; $n = isset($v['n']) ? (int) $v['n'] : 0;
@@ -114,20 +128,25 @@ function tbd_api() {
             tbd_ver(['l' => $l, 'simdi' => time(), 'acik' => $acik]);
         case 'uye':
             if (!tbd_gorebilir($u, $id)) tbd_hata('Bu üyeyi görme yetkin yok.', 403); $o = tbd_ozet($wpdb->prepare('u.id=%d', $id)); if (!$o) tbd_hata('Üye bulunamadı.', 404); if (!$yon) $o[0]->kad = '';
-            $g = $wpdb->get_results($wpdb->prepare('SELECT gun,sn FROM ' . tbd_t('gun') . ' WHERE uye=%d ORDER BY gun DESC LIMIT 7', $id), OBJECT_K); $gun = []; $b = strtotime(current_time('Y-m-d') . ' 12:00');
-            for ($k = 0; $k < 7; $k++) { $t = date('Y-m-d', $b - $k * DAY_IN_SECONDS); $gun[] = ['gun' => $t, 'sn' => isset($g[$t]) ? (int) $g[$t]->sn : 0]; }
+            $g = $wpdb->get_results($wpdb->prepare('SELECT gun,sn,dinle,soru FROM ' . tbd_t('gun') . ' WHERE uye=%d ORDER BY gun DESC LIMIT 7', $id), OBJECT_K); $gun = []; $b = strtotime(current_time('Y-m-d') . ' 12:00');
+            for ($k = 0; $k < 7; $k++) { $t = date('Y-m-d', $b - $k * DAY_IN_SECONDS); $gun[] = ['gun' => $t, 'sn' => isset($g[$t]) ? (int) $g[$t]->sn : 0, 'dinle' => isset($g[$t]) ? (int) $g[$t]->dinle : 0, 'soru' => isset($g[$t]) ? (int) $g[$t]->soru : 0]; }
             tbd_ver(['uye' => $o[0], 'gunler' => $gun, 'simdi' => time(), 'ilerleme' => $wpdb->get_var($wpdb->prepare('SELECT ilerleme FROM ' . tbd_t('uye') . ' WHERE id=%d', $id)), 'testler' => $wpdb->get_results($wpdb->prepare('SELECT ad,dogru,soru,zaman FROM ' . tbd_t('test') . ' WHERE uye=%d ORDER BY id DESC LIMIT 20', $id)), 'baglar' => $yon ? tbd_baglar($id) : []]);
         case 'kayit-ayar': if (!$yon) tbd_hata('Yetkin yok.', 403); update_option('tbd_kayit', empty($v['acik']) ? '0' : '1'); tbd_ver(['acik' => !empty($v['acik'])]);
-        case 'uye-duzenle': case 'uye-sifre': case 'uye-sil':
+        case 'onay': case 'uye-duzenle': case 'uye-sifre': case 'uye-sil':
             if (!$yon) tbd_hata('Yetkin yok.', 403); $h = tbd_uye($id); if (!$h) tbd_hata('Üye bulunamadı.', 404);
             // Sahip hesabına kimse, yönetici hesaplarına yalnızca sahip dokunabilir.
             if ($h->sahip || $h->id === $u->id || ($h->rol === 'yonetici' && !$u->sahip)) tbd_hata('Bu hesabı değiştirme yetkin yok.', 403);
             if ($i === 'uye-sil') { tbd_sil($id); tbd_ver([]); }
+            if ($i === 'onay') {
+                if ($h->durum !== 'bekliyor') tbd_hata('Bu üye onay beklemiyor.', 409);
+                $wpdb->update(tbd_t('uye'), ['durum' => 'etkin'], ['id' => $id]); tbd_ver(['posta' => tbd_posta_onay($h)]);
+            }
             if ($i === 'uye-sifre') { $wpdb->update(tbd_t('uye'), ['sifre' => password_hash(tbd_sifre_ok(tbd_metin($v, 'yeni', 500)), PASSWORD_DEFAULT)], ['id' => $id]); $wpdb->delete(tbd_t('oturum'), ['uye' => $id]); tbd_ver([]); }
-            $r = tbd_metin($v, 'rol'); $d = tbd_metin($v, 'durum'); $a = tbd_ad(isset($v['ad']) ? $v['ad'] : ''); if (!in_array($r, TBD_ROL, true) || !in_array($d, TBD_DURUM, true) || $a === '') tbd_hata('Geçersiz bilgi.');
+            $r = tbd_metin($v, 'rol'); $d = tbd_metin($v, 'durum'); $a = tbd_ad(isset($v['ad']) ? $v['ad'] : '', 90); if (!in_array($r, TBD_ROL, true) || !in_array($d, TBD_DURUM, true) || $a === '') tbd_hata('Geçersiz bilgi.');
             if ($r === 'yonetici' && !$u->sahip) tbd_hata('Yönetici atama yetkisi yalnızca ana yöneticide.', 403);
             $wpdb->update(tbd_t('uye'), ['rol' => $r, 'durum' => $d, 'ad' => $a], ['id' => $id]); if ($d === 'askida') $wpdb->delete(tbd_t('oturum'), ['uye' => $id]);
-            if ($r !== $h->rol) { $wpdb->delete(tbd_t('bag'), ['takipci' => $id]); $wpdb->delete(tbd_t('bag'), ['ogrenci' => $id]); } tbd_ver([]);
+            if ($r !== $h->rol) { $wpdb->delete(tbd_t('bag'), ['takipci' => $id]); $wpdb->delete(tbd_t('bag'), ['ogrenci' => $id]); }
+            tbd_ver($d === 'etkin' && in_array($h->durum, ['bekliyor', 'dogrulama'], true) ? ['posta' => tbd_posta_onay($h)] : []);
     }
     tbd_hata('Bilinmeyen işlem.', 404);
 }

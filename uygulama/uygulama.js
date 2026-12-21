@@ -26,10 +26,10 @@ const resim = r => r.c ? `<figure class="res">${met(r.c)}</figure>` : `<figure c
 
 // ---- Görünüm: tema ve yazı boyu
 const ayar = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === "" ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-function gorunum() { const t = ayar.get("sinif4-tema"), k = document.documentElement; if (t) k.dataset.theme = t; else if (k.dataset.bizim) delete k.dataset.theme; if (t) k.dataset.bizim = 1; else delete k.dataset.bizim; k.style.setProperty("--fs", ({ k: 16, b: 21, c: 24 }[ayar.get("sinif4-yazi")] || 18) + "px"); }
+function gorunum() { const t = ayar.get("sinif4-tema") || "light", k = document.documentElement; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; k.style.setProperty("--fs", ({ k: 16, b: 21, c: 24 }[ayar.get("sinif4-yazi")] || 18) + "px"); }
 gorunum();
 const gorunumKutu = () => { const t = ayar.get("sinif4-tema") || "", y = ayar.get("sinif4-yazi") || ""; const d = (ad, s, v, l) => `<h3 style="margin-top:18px">${ad}</h3><div class="row">${l.map(([k, a]) => `<button data-g="${s}" data-v="${k}" aria-pressed="${k === v}">${a}</button>`).join("")}</div>`;
-  return d("Tema", "sinif4-tema", t, [["light", "Açık"], ["dark", "Koyu"], ["", "Cihazla aynı"]]) + d("Yazı boyu", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]); };
+  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["auto", "Cihazla aynı"]]) + d("Yazı boyu", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]); };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-g]"); if (!b) return; ayar.set(b.dataset.g, b.dataset.v); gorunum(); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
 
 // ---- Kayıt: cihazda hemen, hesapta arkadan. Birleştirme hiçbir ilerlemeyi geri almaz.
@@ -93,7 +93,7 @@ function sinavCiz() {
     const b = e.target.closest("button"); if (!b || b.disabled) return;
     const o = m.o[b.dataset.i], d = o === q.o[0]; x.c[x.i] = o;
     if (!d) S.w[q.k] = [Date.now(), 1]; else if (S.w[q.k]?.[1]) S.w[q.k] = [Date.now(), 0];
-    kaydet(); goster(o); $("#son").focus({ preventScroll: true });
+    App.cevap?.(); kaydet(); goster(o); $("#son").focus({ preventScroll: true });
   };
   $("#cik").onclick = () => { x.i = x.l.length; sonuc(); };
   if (x.dk) { const say = () => { const k = Math.max(0, x.z + x.dk * 6e4 - Date.now()); $("#sure") && ($("#sure").textContent = `Kalan ${k / 6e4 | 0}:${String((k / 1e3 | 0) % 60).padStart(2, "0")}`); if (!k) { x.i = x.l.length; sonuc(); } }; say(); sayac = setInterval(say, 1000); }
@@ -119,14 +119,14 @@ function ana() {
   const y = [74, 88, 80, 94, 72, 84, 97, 76, 90], son = KONU[S.son[0]];
   app.innerHTML = `<div class="hero"><div><h1>${App.uye ? `Merhaba ${esc(App.uye.ad.split(" ")[0])}, ` : ""}${App.uye ? "b" : "B"}ugün hangi kitabı açalım?</h1>
   <div class="row">${son ? `<a class="btn pri" href="#${son.id}">Kaldığın yer: ${esc(son.ad)}</a>` : `<a class="btn pri" href="#${DERS[0].u[0].k[0].id}">İlk konuyla başla</a>`}<a class="btn" href="#deneme">Deneme çöz</a></div>
-  <div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%">${s.ad}</a>`).join("")}</div></div></div>
+  <div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
   <div class="w"><h2 style="margin-top:0">Konu ara</h2><input id="ara" type="search" placeholder="Örneğin: kesirler" aria-label="Konu ara" style="width:min(100%,420px)"><div class="list" id="bul"></div>
-  <h2>Dersler</h2><div class="list">${DERS.map(s => { const p = yuzde(s); return `<a href="#${s.id}"><span class="sub"><b>${s.ad}</b>${cubuk(p, s.renk)}</span><small>${s.u.reduce((n, u) => n + u.k.length, 0)} konu, %${p}</small></a>`; }).join("")}</div></div>`;
+  <h2>Dersler</h2><div class="list">${DERS.map(s => { const p = yuzde(s); return `<a href="#${s.id}">${rozet(s)}<span class="sub"><b>${s.ad}</b>${cubuk(p, s.renk)}</span><small>${s.u.reduce((n, u) => n + u.k.length, 0)} konu, %${p}</small></a>`; }).join("")}</div></div>`;
   $("#ara").oninput = e => { const a = kucuk(e.target.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
     $("#bul").innerHTML = r.map(t => `<a href="#${t.id}"><span>${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("") || (a.length > 1 ? "<p>Bu sözcükle bir konu bulunamadı.</p>" : ""); };
 }
 function dersS(s) {
-  app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>`, s.ad, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">Ders testi (20 soru)</button></div>${s.u.map((u, i) => `<h2>${i + 1}. ${esc(u.ad)}</h2><div class="list">${u.k.map(t => { const x = S.t[t.id]; return `<a href="#${t.id}"><span>${esc(t.ad)}</span>${x?.b >= 0 ? `<small class="${x.b >= 60 ? "ok" : ""}">Test %${x.b}</small>` : `<small>${x?.o ? "Okundu" : "Yeni"}</small>`}</a>`; }).join("")}</div>${u.k.length > 1 ? `<div class="row"><button data-u="${i}">Ünite testi</button></div>` : ""}`).join("")}</div>`;
+  app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>${rozet(s)}`, s.ad, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">Ders testi (20 soru)</button></div>${s.u.map((u, i) => `<h2>${i + 1}. ${esc(u.ad)}</h2><div class="list">${u.k.map(t => { const x = S.t[t.id]; return `<a href="#${t.id}"><span>${esc(t.ad)}</span>${x?.b >= 0 ? `<small class="${x.b >= 60 ? "ok" : ""}">Test %${x.b}</small>` : `<small>${x?.o ? "Okundu" : "Yeni"}</small>`}</a>`; }).join("")}</div>${u.k.length > 1 ? `<div class="row"><button data-u="${i}">Ünite testi</button></div>` : ""}`).join("")}</div>`;
   const h = u => u.flatMap(v => v.k.flatMap(t => t.s));
   $("#dt").onclick = () => basla(h(s.u), { ad: s.ad + " testi", don: s.id, den: 1, n: 20, havuz: [s.id] });
   app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => basla(h([s.u[b.dataset.u]]), { ad: s.u[b.dataset.u].ad, don: s.id, den: 1, n: 15 }));
@@ -154,7 +154,7 @@ function konuS(t, sek = "anlat") {
     const yeni = odak => {
       const g = URET[t.id](); let c = 0;
       u.innerHTML = `<form><label class="q" for="uc" style="display:block">${met(g.q)}</label>${g.w ? `<div class="opts">${kar([g.a, ...g.w]).map(o => `<button type="button" data-o="${esc(o)}">${met(o)}</button>`).join("")}</div>` : `<div class="row"><input id="uc" autocomplete="off" inputmode="${/\D/.test(g.a) ? "text" : "numeric"}"><button>Kontrol et</button></div>`}<div class="fb" aria-live="polite"></div><div class="row"><button type="button" id="yn">${"Başka soru"}</button><b>Doğru sayısı: ${n}</b></div></form>`;
-      const bak = v => { if (c) return; c = 1; const d = String(v).replace(/[\s.]/g, "") === String(g.a).replace(/[\s.]/g, ""); if (d && ++n === 5) bitti(); geri(u.querySelector(".fb"), d, (d ? "Doğru! " : `Olmadı. Doğru cevap: ${g.a}. `) + (g.y || "")); u.querySelector("b:last-child").textContent = "Doğru sayısı: " + n; $("#yn").textContent = "Sıradaki soru"; $("#yn").focus(); };
+      const bak = v => { if (c) return; c = 1; App.cevap?.(); const d = String(v).replace(/[\s.]/g, "") === String(g.a).replace(/[\s.]/g, ""); if (d && ++n === 5) bitti(); geri(u.querySelector(".fb"), d, (d ? "Doğru! " : `Olmadı. Doğru cevap: ${g.a}. `) + (g.y || "")); u.querySelector("b:last-child").textContent = "Doğru sayısı: " + n; $("#yn").textContent = "Sıradaki soru"; $("#yn").focus(); };
       u.firstChild.onsubmit = e => { e.preventDefault(); if ($("#uc")?.value.trim()) bak($("#uc").value); };
       u.querySelectorAll("[data-o]").forEach(b => b.onclick = () => bak(b.dataset.o)); $("#yn").onclick = () => yeni(true);
       if (odak) $("#uc")?.focus();
@@ -166,16 +166,21 @@ function konuS(t, sek = "anlat") {
       if (b.dataset.l !== undefined) { l?.classList.remove("s"); app.querySelectorAll(".mt .b").forEach(x => x.classList.remove("b")); l = b; b.classList.add("s"); return; }
       if (!l) return; if (t.e.some(p => p[0] === l.dataset.l && p[1] === b.dataset.r)) { for (const x of [l, b]) { x.disabled = true; x.className = "g"; } l = null; if (++n === t.e.length) bitti(); } else { app.querySelectorAll(".mt .b").forEach(x => x.classList.remove("b")); b.classList.add("b"); } };
   }
-  ic.querySelectorAll("[data-b]").forEach(f => { kalan++; f.onsubmit = e => { e.preventDefault(); const [, a] = t.b[f.dataset.b], i = f.querySelector("input"), v = kucuk(i.value); if (!v || i.disabled) return; const d = a.some(x => kucuk(x) === v); f.n = (f.n || 0) + 1; geri(f.querySelector(".fb"), d, d ? "Doğru!" : f.n > 1 ? "Cevap: " + a[0] + ". Şimdi sen yaz." : "Bir daha dene."); if (d) { i.disabled = true; f.querySelector("button").disabled = true; bitti(); } }; });
-  ic.querySelectorAll("[data-d]").forEach(f => { kalan++; f.onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; const c = t.d[f.dataset.d][1], d = !!+b.dataset.v === c; f.querySelectorAll("button").forEach(x => x.disabled = true); geri(f.querySelector(".fb"), d, d ? "Bildin!" : `Olmadı. Bu ifade ${c ? "doğru" : "yanlış"}.`); bitti(); }; });
+  ic.querySelectorAll("[data-b]").forEach(f => { kalan++; f.onsubmit = e => { e.preventDefault(); const [, a] = t.b[f.dataset.b], i = f.querySelector("input"), v = kucuk(i.value); if (!v || i.disabled) return; const d = a.some(x => kucuk(x) === v); App.cevap?.(); f.n = (f.n || 0) + 1; geri(f.querySelector(".fb"), d, d ? "Doğru!" : f.n > 1 ? "Cevap: " + a[0] + ". Şimdi sen yaz." : "Bir daha dene."); if (d) { i.disabled = true; f.querySelector("button").disabled = true; bitti(); } }; });
+  ic.querySelectorAll("[data-d]").forEach(f => { kalan++; f.onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; const c = t.d[f.dataset.d][1], d = !!+b.dataset.v === c; App.cevap?.(); f.querySelectorAll("button").forEach(x => x.disabled = true); geri(f.querySelector(".fb"), d, d ? "Bildin!" : `Olmadı. Bu ifade ${c ? "doğru" : "yanlış"}.`); bitti(); }; });
 }
+const GENEL = 14, ANA = ["turkce", "matematik", "fen", "sosyal", "ingilizce", "din"];
+// Her dersin soruları sabit sırayla karışır; n. deneme her dersten 5 ardışık soru alır.
+const genel = n => ANA.flatMap(id => { const l = DERS.find(s => s.id === id).u.flatMap(u => u.k.flatMap(t => t.s)).map(q => [i32("g" + q.k), q]).sort((a, b) => a[0] < b[0] ? -1 : 1); return Array.from({ length: 5 }, (_, i) => l[(n * 5 + i) % l.length][1]); });
 let sec = new Set(["turkce", "matematik", "fen", "sosyal", "ingilizce", "din"]), adet = 20, sur = 0;
 function deneme() {
-  app.innerHTML = `<div class="w nar"><h1>Deneme hazırla</h1><h2>Dersler</h2><div class="row">${DERS.map(s => `<button class="chip" data-d="${s.id}" aria-pressed="${sec.has(s.id)}">${s.ad}</button>`).join("")}</div>
-  <h2>Soru sayısı</h2><div class="row">${[10, 20, 40].map(n => `<button class="chip" data-n="${n}" aria-pressed="${n === adet}">${n} soru</button>`).join("")}</div>
+  app.innerHTML = `<div class="w nar"><h1>Denemeler</h1><h2>Hazır genel denemeler</h2><p>Her denemede 6 temel dersten 30 soru vardır. Aynı deneme hep aynı soruları sorar.</p><div class="list">${Array.from({ length: GENEL }, (_, i) => { const x = S.d.filter(d => d.ad === "Genel deneme " + (i + 1)).at(-1); return `<button class="uy gd" data-gd="${i}"><b>Genel deneme ${i + 1}</b><small>${x ? "Son sonuç: " + x.d + " / " + x.n : "Henüz çözülmedi"}</small></button>`; }).join("")}</div>
+  <h2>Kendin hazırla: dersler</h2><div class="row">${DERS.map(s => `<button class="chip" data-d="${s.id}" aria-pressed="${sec.has(s.id)}">${s.ad}</button>`).join("")}</div>
+  <h2>Soru sayısı</h2><div class="row">${[10, 20, 40, 60, 90].map(n => `<button class="chip" data-n="${n}" aria-pressed="${n === adet}">${n} soru</button>`).join("")}</div>
   <h2>Süre</h2><div class="row">${[[0, "Süresiz"], [1, "Süreli (soru başına 1,5 dk)"]].map(([v, a]) => `<button class="chip" data-z="${v}" aria-pressed="${v === sur}">${a}</button>`).join("")}</div>
   <div class="row" style="margin-top:28px"><button class="pri" id="bas" ${sec.size ? "" : "disabled"}>Denemeyi başlat</button>${sec.size ? "" : "<span>Önce en az bir ders seç.</span>"}</div></div>`;
   app.onclick = null;
+  app.querySelectorAll("[data-gd]").forEach(b => b.onclick = () => basla(genel(+b.dataset.gd), { ad: "Genel deneme " + (+b.dataset.gd + 1), don: "deneme", den: 1, dk: 45 }));
   app.querySelectorAll(".chip").forEach(b => b.onclick = () => { const q = b.dataset; if (q.d) sec.has(q.d) ? sec.delete(q.d) : sec.add(q.d); if (q.n) adet = +q.n; if (q.z) sur = +q.z; deneme(); app.querySelector(q.d ? `[data-d=${q.d}]` : q.n ? `[data-n="${q.n}"]` : `[data-z="${q.z}"]`).focus(); });
   $("#bas").onclick = () => { const L = DERS.filter(s => sec.has(s.id)).map(s => kar(s.u.flatMap(u => u.k.flatMap(t => t.s)))), l = []; for (let i = 0; l.length < adet; i++) { const p = L[i % L.length]; if (p.length) l.push(p.pop()); else if (!L.some(x => x.length)) break; }
     basla(l, { ad: "Deneme", don: "deneme", den: 1, n: adet, dk: sur ? adet * 1.5 : 0, havuz: sec.size === 1 ? [...sec] : undefined }); };
@@ -198,7 +203,7 @@ function git(kaydir = true) {
   if (kaydir) scrollTo(0, 0);
 }
 const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Görünüm</h1>${gorunumKutu()}</div>`; };
-const menu = l => { $("#menu").innerHTML = l.map(([h, a]) => `<a href="#${h}">${a}</a>`).join(""); };
+const menu = l => { $("#menu").innerHTML = l.map(([h, a]) => `<a href="#${h}">${simge(h)}<span>${a}</span></a>`).join(""); };
 // uyelik.js bu nesneyi kullanır; sunucu yoksa uygulama üyeliksiz çalışır.
 window.App = { $, app, esc, git, menu, ikon, cubuk, gorunumKutu, uye: null, sayfa: {}, birles, bos, esle,
   oku: () => S, ders: () => /^(?!ana$|$)/.test(location.hash.slice(1)) && (!!sinav || Object.hasOwn(KONU, location.hash.slice(1))),

@@ -18,7 +18,7 @@ const n = x => String(x).replace(/\B(?=(\d{3})+$)/g, "."), rnd = a => a[(s = (s 
 let m = "// arac/uret.js ile üretildi, elle değiştirme\nek(`\n";
 for (const id in URET) {
   m += "## " + id + "\n"; const g = new Set(KONU[id].s.map(q => q.q)); let k = 0, dene = 0;
-  while (k < 8 && dene++ < 3000) {
+  while (k < 18 && dene++ < 6000) {
     const q = URET[id](); if (g.has(q.q) || (q.w && q.w.length < 2)) continue;
     let w = q.w;
     if (!w) {
