@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name: Tek Bilgin Ders (4. Sınıf)
+ * Plugin Name: EMİR (4. Sınıf Ders)
  * Description: 4. sınıf ders uygulaması. /ders/ adresinde çalışır; üyelik, çevrim içi takip ve Android/iPhone kurulumu içerir.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Tek Bilgin
  */
 if (!defined('ABSPATH')) exit;
-define('TBD_SURUM', '1.0.0');
+define('TBD_SURUM', '1.1.0');
 define('TBD_DB', '1');
 require __DIR__ . '/api.php';
 
@@ -92,20 +92,20 @@ function tbd_dosyalar() { preg_match_all('/(?:src|href)="([\w\/.-]+\.(?:js|css|p
 function tbd_sayfa() {
     header('Content-Type: text/html; charset=utf-8'); header('X-Frame-Options: DENY'); header('Referrer-Policy: same-origin');
     header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
-    $h = preg_replace('/<meta name="claude:search"[^>]*>\s*/', '', tbd_html());
+    $h = preg_replace(['/<meta name="claude:search"[^>]*>\s*/', '/<!--STATIK-->.*?<!--\/STATIK-->\s*/s'], '', tbd_html());
     foreach (tbd_dosyalar() as $f) $h = str_replace('"' . $f . '"', '"' . esc_url(tbd_kaynak($f) . '?v=' . TBD_SURUM) . '"', $h);
     $y = esc_attr(tbd_yol());
     $ek = '<meta name="description" content="İlkokul 4. sınıf ders uygulaması: konu anlatımı, sesli okuma, çalışmalar, testler.">'
         . '<link rel="manifest" href="' . $y . '?d=manifest"><meta name="theme-color" content="#e3f4ff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1b3042" media="(prefers-color-scheme: dark)">'
-        . '<link rel="icon" type="image/png" href="' . esc_url(tbd_kaynak('ikon/192.png')) . '"><link rel="apple-touch-icon" href="' . esc_url(tbd_kaynak('ikon/apple-180.png')) . '">'
-        . '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="4. Sınıf Ders">';
+        . '<link rel="icon" type="image/png" href="' . esc_url(tbd_kaynak('ikon/192.png') . '?v=' . TBD_SURUM) . '"><link rel="apple-touch-icon" href="' . esc_url(tbd_kaynak('ikon/apple-180.png') . '?v=' . TBD_SURUM) . '">'
+        . '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EMİR">';
     echo str_replace(['<!--EK-->', '<body>'], [$ek, '<body data-api="' . $y . '?d=api&amp;i=">'], $h);
 }
 
 function tbd_manifest() {
     header('Content-Type: application/manifest+json; charset=utf-8'); $y = tbd_yol();
-    $i = function ($f, $b, $a) { return ['src' => tbd_kaynak('ikon/' . $f), 'sizes' => $b, 'type' => 'image/png', 'purpose' => $a]; };
-    echo wp_json_encode(['id' => $y, 'name' => 'Tek Bilgin 4. Sınıf Ders', 'short_name' => '4. Sınıf Ders', 'lang' => 'tr', 'start_url' => $y, 'scope' => $y, 'display' => 'standalone', 'background_color' => '#e3f4ff', 'theme_color' => '#e3f4ff', 'categories' => ['education', 'kids'],
+    $i = function ($f, $b, $a) { return ['src' => tbd_kaynak('ikon/' . $f) . '?v=' . TBD_SURUM, 'sizes' => $b, 'type' => 'image/png', 'purpose' => $a]; };
+    echo wp_json_encode(['id' => $y, 'name' => 'EMİR', 'short_name' => 'EMİR', 'lang' => 'tr', 'start_url' => $y, 'scope' => $y, 'display' => 'standalone', 'background_color' => '#e3f4ff', 'theme_color' => '#e3f4ff', 'categories' => ['education', 'kids'],
         'icons' => [$i('192.png', '192x192', 'any'), $i('512.png', '512x512', 'any'), $i('maske-512.png', '512x512', 'maskable')]]);
 }
 
@@ -124,7 +124,7 @@ JS;
 }
 
 // ---- WordPress yönetim sayfası: sahip hesabı yalnızca buradan açılır
-add_action('admin_menu', function () { add_menu_page('4. Sınıf Ders', '4. Sınıf Ders', 'manage_options', 'tbd', 'tbd_yonetim', 'dashicons-welcome-learn-more', 58); });
+add_action('admin_menu', function () { add_menu_page('EMİR', 'EMİR', 'manage_options', 'tbd', 'tbd_yonetim', 'dashicons-welcome-learn-more', 58); });
 function tbd_yonetim() {
     if (!current_user_can('manage_options')) return; global $wpdb; $m = ''; $s = $wpdb->get_row('SELECT * FROM ' . tbd_t('uye') . ' WHERE sahip=1');
     if (isset($_POST['tbd_kad'], $_POST['tbd_sifre'], $_POST['tbd_ad'])) {
@@ -141,6 +141,6 @@ function tbd_yonetim() {
         }
     }
     $u = home_url('/ders/');
-    echo '<div class="wrap"><h1>4. Sınıf Ders</h1>' . ($m ? '<div class="notice notice-info"><p>' . esc_html($m) . '</p></div>' : '') . '<p>Uygulama adresi: <a href="' . esc_url($u) . '" target="_blank" rel="noopener">' . esc_html($u) . '</a></p><h2>' . ($s ? 'Yönetici hesabını değiştir' : 'Önce yönetici hesabını oluştur') . '</h2><p>Bu hesap bütün yetkilere sahiptir. Başka yönetici atamayı yalnızca bu hesap yapabilir; kimse bu hesabı silemez.</p><form method="post"><table class="form-table"><tr><th><label for="tbd_ad">Görünen ad</label></th><td><input class="regular-text" id="tbd_ad" name="tbd_ad" required value="' . esc_attr($s ? $s->ad : '') . '"></td></tr><tr><th><label for="tbd_kad">Kullanıcı adı</label></th><td><input class="regular-text" id="tbd_kad" name="tbd_kad" required value="' . esc_attr($s ? $s->kad : '') . '"></td></tr><tr><th><label for="tbd_sifre">Şifre</label></th><td><input class="regular-text" type="password" id="tbd_sifre" name="tbd_sifre" minlength="10" required autocomplete="new-password"><p class="description">WordPress şifrenden farklı bir şifre seç.</p></td></tr></table>';
+    echo '<div class="wrap"><h1>EMİR</h1>' . ($m ? '<div class="notice notice-info"><p>' . esc_html($m) . '</p></div>' : '') . '<p>Uygulama adresi: <a href="' . esc_url($u) . '" target="_blank" rel="noopener">' . esc_html($u) . '</a></p><h2>' . ($s ? 'Yönetici hesabını değiştir' : 'Önce yönetici hesabını oluştur') . '</h2><p>Bu hesap bütün yetkilere sahiptir. Başka yönetici atamayı yalnızca bu hesap yapabilir; kimse bu hesabı silemez.</p><form method="post"><table class="form-table"><tr><th><label for="tbd_ad">Görünen ad</label></th><td><input class="regular-text" id="tbd_ad" name="tbd_ad" required value="' . esc_attr($s ? $s->ad : '') . '"></td></tr><tr><th><label for="tbd_kad">Kullanıcı adı</label></th><td><input class="regular-text" id="tbd_kad" name="tbd_kad" required value="' . esc_attr($s ? $s->kad : '') . '"></td></tr><tr><th><label for="tbd_sifre">Şifre</label></th><td><input class="regular-text" type="password" id="tbd_sifre" name="tbd_sifre" minlength="10" required autocomplete="new-password"><p class="description">WordPress şifrenden farklı bir şifre seç.</p></td></tr></table>';
     wp_nonce_field('tbd_sahip'); submit_button('Kaydet'); echo '</form></div>';
 }
