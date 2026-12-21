@@ -44,12 +44,12 @@ const zaman = s => { const f = Date.now() / 1e3 - s; return !+s ? "hiç girmedi"
 // ---- Oturum
 function menuCiz() {
   const u = App.uye; $("#ust").hidden = !u && !ACIK;
-  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(ACIK ? [["gorunum", "Ayarlar"]] : u ? [...(u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
+  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ...(ACIK ? [] : [["sor", "Sor EMİR"], ["iletisim", "İletişim"]]), ...(ACIK ? [["gorunum", "Ayarlar"]] : u ? [...(u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
-  menuCiz(); App.esle().then(() => { if (["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder();
+  menuCiz(); App.esle().then(() => { if (["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet();
 }
 function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); location.hash = ""; App.git(); }
 
@@ -121,10 +121,11 @@ function kapali() {
 }
 function gizlilik() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px">
-  <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
+  <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Yöneticiye yazdığın mesajlar ve günlük yapay zekâ soru sayın da tutulur. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
   <li><b>Neden tutulur?</b> Hesabı açmak, kaldığın yerden devam etmek ve ilerlemeyi göstermek için.</li>
   <li><b>Kim görür?</b> Sen ve yönetici. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Hesabım sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler seni göremez.</li>
   <li><b>Paylaşılır mı?</b> Bilgiler uygulamanın Supabase veritabanında durur, reklam için kullanılmaz ve satılmaz.</li>
+  <li><b>Yapay zekâ (Sor EMİR):</b> Yazdığın soru, cevaplanması için Anthropic şirketinin Claude yapay zekâsına gönderilir; adın ve e-postan gönderilmez. Uygulama bu konuşmaları veritabanında saklamaz. Soruya kişisel bilgi yazma.</li>
   <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>
   <li><b>Nasıl silinir?</b> Hesabım sayfasındaki "Hesabımı sil" bütün kayıtlarını hemen siler. Yedeklerden silinmesi sitenin yedekleme süresine bağlıdır.</li>
   <li><b>Çocuklar için:</b> Kayıt, velinin bilgisi ve izniyle yapılmalıdır. Veli, çocuğunun hesabının silinmesini yöneticiden isteyebilir.</li></ul></div>`;
@@ -179,6 +180,7 @@ async function uyeS(id) {
   ${j.baglar.length ? `<h2>Takip edenler</h2><ul class="les">${j.baglar.map(b => `<li>${esc(b.ad)} (${ROL[b.rol]})</li>`).join("")}</ul>` : ""}
   ${yet ? `<h2>Yönetim</h2><form id="yf"><label class="al" for="yr">Üyelik türü<select id="yr" name="rol">${Object.entries(ROL).filter(([k]) => sp || k !== "yonetici").map(([k, a]) => `<option value="${k}" ${k === u.rol ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="yd">Durum<select id="yd" name="durum">${Object.entries(DRM).map(([k, a]) => `<option value="${k}" ${k === u.durum ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="ya">Görünen ad<input id="ya" name="ad" maxlength="90" required value="${esc(u.ad)}"></label><button class="pri">Değişiklikleri kaydet</button><div class="fb" aria-live="polite"></div></form>
   ${u.rol === "ogrenci" ? `<form id="yb" style="margin-top:20px">${alan("kod", "Öğretmene veya ebeveyne bağla", 'maxlength="6" autocomplete="off"', "Takip edecek kişinin kodunu yaz.")}<button>Bağla</button><div class="fb" aria-live="polite"></div></form>` : ""}
+  <p style="margin-top:20px"><a class="btn" href="#iletisim-${esc(u.id)}">Mesaj yaz</a></p>
   <form id="ys" style="margin-top:20px"><button>Şifre yenileme e-postası gönder</button><div class="fb" aria-live="polite"></div></form>
   <details style="margin-top:20px"><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Üyeyi sil</summary><form id="yx"><p>${esc(u.ad)} adlı üyenin bütün kayıtları silinir, geri getirilemez.</p><button class="teh">Üyeyi kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>` : ""}</div>`;
   if (!yet) return;
@@ -230,7 +232,7 @@ const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f
   App.basla();
 })();
 // yerel.js aynı ekran parçalarını kullanır.
-App.parca = { form, ikAlan, tanitim, kurKutu, kutular, dkYaz, Hata };
+App.parca = { SB, form, ikAlan, tanitim, kurKutu, kutular, dkYaz, Hata };
 // Korumalı çerçevelerde serviceWorker'a erişmek hata verebilir; uygulama onsuz da çalışır.
 try { if (document.querySelector("link[rel=manifest]")) navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
 }

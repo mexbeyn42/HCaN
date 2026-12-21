@@ -6,7 +6,7 @@ Adres: https://mexbeyn42.github.io/HCaN/
 `uygulama/ayar.js` içindeki Supabase bilgileri boşken üyelik mesajla onaylanır (yerel.js): üye isteğini gönderir, yönetici "Onay" sayfasından kod üretir. Yönetici anahtarı depoda tutulmaz. Supabase bilgileri girilince hesaplar sunucuya taşınır.
 
 - `uygulama/` : uygulamanın kendisi (GitHub Pages'te yayınlanır)
-- `supabase/` : üyelik ve kayıtlar için veritabanı kurulumu
+- `supabase/` : üyelik ve kayıtlar için veritabanı kurulumu, yapay zekâ işlevi (`functions/sor`)
 - `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
 - `arac/ikon.py`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
 
@@ -29,3 +29,12 @@ Adres: https://mexbeyn42.github.io/HCaN/
 9. Uygulamada kendi e-postanla kayıt ol, doğrula, sonra `supabase/yonetici.sql` içindeki adresi değiştirip SQL Editor'de çalıştır.
 
 Üyelik akışı: kayıt → e-posta doğrulama → yönetici onayı (Üyeler sayfası) → onay e-postası → giriş.
+
+## İletişim ve yapay zekâ (bir kez)
+1. **SQL Editor** > `supabase/iletisim-ve-yapay-zeka.sql` dosyasının tamamını yapıştır > **Run**. İletişim bölümü bununla çalışır.
+2. https://platform.claude.com adresinde API anahtarı oluştur (ücretlidir; harcama sınırı koy).
+3. Supabase > **Edge Functions > Secrets**: adı `ANTHROPIC_API_KEY`, değeri anahtarın. Anahtarı koda, depoya ya da sohbete yazma.
+4. **Edge Functions > Deploy a new function > Via Editor**: adı `sor`, içine `supabase/functions/sor/index.ts` dosyasının tamamı.
+5. İşlevin ayarlarında **Verify JWT** kapalı olsun (üyelik denetimini işlev kendisi yapar).
+
+Günlük soru sınırı (kişi başı 20, toplam 300) SQL dosyasındaki `kisi_siniri` ve `toplam_sinir` değerleridir. Model, `index.ts` içindeki `MODEL` satırıdır.

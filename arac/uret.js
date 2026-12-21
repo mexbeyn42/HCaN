@@ -1,6 +1,7 @@
 // Resim setini (ikonlar.js) ve sabit matematik sorularını üretir. Kullanım: node arac/uret.js <fluent icons.json> <circle-flags icons.json>
 const fs = require("fs"), vm = require("vm"), U = __dirname + "/../uygulama/", D = U + "dersler/";
-const src = fs.readdirSync(D).filter(f => f !== "ek-matematik-sorular.js").sort((a, b) => a.startsWith("ek-") - b.startsWith("ek-"));
+const src = fs.readdirSync(D).filter(f => f !== "ek-matematik-sorular.js").sort((a, b) => sira(a) - sira(b));
+function sira(f) { return f.startsWith("ek-") ? 1 : f.startsWith("konu-") ? 2 : 0; }
 const c = vm.createContext({ console });
 let kod = fs.readFileSync(U + "cekirdek.js", "utf8"); for (const f of src) kod += "\n" + fs.readFileSync(D + f, "utf8");
 const { KONU, URET } = vm.runInContext(kod + ";({KONU,URET})", c);
