@@ -1,0 +1,150 @@
+// Giriş, kayıt, hesap ve üye takibi. Yalnızca eklenti sunucusu varken (body data-api) çalışır; yoksa uygulama üyeliksiz açılır.
+{
+const API = document.body.dataset.api, { $, app, esc } = App;
+if (API) $("#gz").hidden = false;
+const ROL = { ogrenci: "Öğrenci", ebeveyn: "Ebeveyn", ogretmen: "Öğretmen", yonetici: "Yönetici" }, DRM = { etkin: "Etkin", bekliyor: "Onay bekliyor", askida: "Askıda" };
+const ayarla = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }, al = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+class Hata extends Error {}
+async function api(i, v) {
+  let r; try { r = await fetch(API + i, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Ders": "1" }, body: JSON.stringify(v || {}) }); } catch { const e = new Hata("İnternet bağlantısı yok. Bağlanınca yeniden dene."); e.ag = 1; throw e; }
+  let j; try { j = await r.json(); } catch { const e = new Hata("Sunucudan geçerli yanıt gelmedi. Biraz sonra yeniden dene."); e.ag = 1; throw e; }
+  if (!j.ok) { const e = new Hata(j.hata || "İşlem yapılamadı."); e.kod = r.status; throw e; } return j;
+}
+let acik = true, sayan = 0;
+const dkYaz = sn => { const d = Math.floor((+sn || 0) / 60); return d < 60 ? d + " dk" : Math.floor(d / 60) + " sa " + d % 60 + " dk"; };
+const yz = (d, n) => +n ? "%" + Math.round(d / n * 100) : "-";
+const zaman = s => { const f = Date.now() / 1e3 - s; return !+s ? "hiç girmedi" : f < 150 ? "şimdi" : f < 3600 ? Math.floor(f / 60) + " dk önce" : f < 86400 ? Math.floor(f / 3600) + " saat önce" : new Date(s * 1e3).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); };
+
+// ---- Oturum
+function menuCiz() {
+  const u = App.uye; $("#ust").hidden = !!API && !u;
+  App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(!API ? [["gorunum", "Görünüm"]] : u ? [...(u.rol === "ogrenci" ? [] : [["uyeler", u.rol === "yonetici" ? "Üyeler" : u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["hesap", "Hesabım"]] : [])]);
+}
+function iceri(j) {
+  App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
+  App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
+  menuCiz(); App.esle().then(() => { if (["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder();
+}
+function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); location.hash = ""; App.git(); }
+
+// ---- Çalışma süresi: sekme açık, konu ya da test ekranında ve son 3 dakikada hareket varsa sayılır. Süreyi sunucu ölçer.
+let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });
+async function nabiz() {
+  if (!App.uye || document.hidden) return;
+  try { const j = await api("nabiz", { c: App.ders() && (Date.now() - hareket < 18e4 || Ses.durum === "oku") ? 1 : 0 }); if (App.uye && (j.rol !== App.uye.rol || j.durum !== App.uye.durum)) { iceri(await api("ben")); App.git(false); } } catch (e) { if (e.kod === 401) disari(); }
+}
+setInterval(nabiz, 60e3); document.addEventListener("visibilitychange", nabiz);
+
+// ---- Test sonuçları: internet yoksa sırada bekler
+App.test = t => { if (!App.uye) return; const k = "sinif4-kuyruk-" + App.uye.id, q = al(k) || []; q.push({ ...t, k: Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, 0)).join("") }); ayarla(k, JSON.stringify(q.slice(-200))); kuyrukGonder(); };
+let gidiyor = false;
+async function kuyrukGonder() {
+  if (!App.uye || gidiyor) return; gidiyor = true; const k = "sinif4-kuyruk-" + App.uye.id;
+  try { let q; while ((q = al(k) || []).length) { const t = q[0]; try { await api("test", t); } catch (e) { if (e.kod !== 400) break; } ayarla(k, JSON.stringify((al(k) || []).filter(x => x.k !== t.k))); } } finally { gidiyor = false; }
+}
+addEventListener("online", () => { kuyrukGonder(); App.esle(); nabiz(); });
+
+// ---- Kurulum (Android: tarayıcı penceresi, iPhone: ana ekrana ekle)
+let kur = null; addEventListener("beforeinstallprompt", e => { e.preventDefault(); kur = e; const b = $("#kur"); if (b) b.hidden = false; });
+const kurulu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const kurKutu = () => kurulu() ? "" : `<div class="kut"><h3>Telefona yükle</h3><button class="pri" id="kur" style="margin:12px 0" ${kur ? "" : "hidden"}>Uygulamayı yükle</button><p><b>Android:</b> Chrome'da sağ üstteki üç noktaya dokun, "Uygulamayı yükle" veya "Ana ekrana ekle"yi seç.</p><p><b>iPhone:</b> Safari'de Paylaş düğmesine dokun, "Ana Ekrana Ekle"yi seç.</p></div>`;
+document.addEventListener("click", async e => { if (e.target.id === "kur" && kur) { kur.prompt(); await kur.userChoice; kur = null; e.target.hidden = true; } });
+
+// ---- Form yardımcısı
+function form(f, is) { f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button:not([type=button])"), m = f.querySelector(".fb"); if (b.disabled) return; b.disabled = true; m.className = "fb"; m.textContent = "Bekle..."; try { const s = await is(Object.fromEntries(new FormData(f))); m.className = "fb g"; m.textContent = s || ""; } catch (x) { m.className = "fb b"; m.textContent = x.message; } b.disabled = false; }; }
+const alan = (id, ad, ek, not) => `<label class="al" for="${id}">${ad}<input id="${id}" name="${id}" required ${ek}>${not ? `<small>${not}</small>` : ""}</label>`;
+
+// ---- Giriş ekranı
+function giris(sek) {
+  const kayit = sek === "kayit", y = [78, 92, 84, 97, 76, 88, 95, 80, 90];
+  app.innerHTML = `<div style="background:var(--sky)"><div class="gir"><div><img src="${esc($("#ust img").src)}" alt="Tek Bilgin" width="150" height="105" style="height:auto"><h1 style="margin-top:12px">4. sınıfın bütün dersleri tek yerde</h1><p>Konuyu oku ya da dinle, çalışmasını yap, testini çöz. İlerlemen hesabında saklanır.</p><div class="shelf" aria-hidden="true">${DERS.map((s, i) => `<span class="spine" style="--c:${s.renk};--h:${y[i]}%"></span>`).join("")}</div></div>
+  <form id="gf"><div class="row" style="margin-top:0"><button type="button" id="sg" aria-pressed="${!kayit}">Giriş yap</button><button type="button" id="sk" aria-pressed="${kayit}">Kayıt ol</button></div>
+  ${kayit ? (acik ? alan("ad", "Adın", 'maxlength="40" autocomplete="name"', "Adın ve soyadının ilk harfi yeter. Örnek: Elif K.") + alan("kad", "Kullanıcı adın", 'minlength="3" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false"', "Küçük harf ve rakam kullan. Örnek: elif2017") + alan("sifre", "Şifren", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"', "En az 8 karakter. Bir yere not et, kimseyle paylaşma.") + `<label class="al" for="rol">Üyelik türü<select id="rol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Ebeveyn</option><option value="ogretmen">Öğretmen</option></select><small id="rn"></small></label><label class="al ck" for="izin"><input type="checkbox" id="izin" name="izin" value="1" required><span id="it"></span></label><button class="pri">Kayıt ol</button>` : "<p>Yeni üye kaydı şu an kapalı.</p>") : alan("kad", "Kullanıcı adı", 'autocomplete="username" autocapitalize="off" spellcheck="false"') + alan("sifre", "Şifre", 'type="password" autocomplete="current-password"', "Şifreni unuttuysan yöneticiden yeni şifre iste.") + `<button class="pri">Giriş yap</button>`}<div class="fb" aria-live="polite"></div></form></div></div>
+  <div class="w" style="max-width:1020px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">${kurKutu()}<div class="kut"><h3>Görünüm</h3>${App.gorunumKutu()}</div></div>`;
+  $("#sg").onclick = () => giris(); $("#sk").onclick = () => giris("kayit");
+  if ($("#rol")) { const n = () => { const o = $("#rol").value; $("#rn").textContent = { ogrenci: "", ebeveyn: "Çocuğun, sana verilecek takip kodunu kendi hesabına yazınca onu görebilirsin.", ogretmen: "Öğretmen hesabını yönetici onaylar." }[o]; $("#it").innerHTML = (o === "ogrenci" ? "Annem, babam veya velim bu kaydı biliyor ve izin veriyor. " : "18 yaşından büyüğüm. ") + `<a href="#gizlilik">Gizlilik metnini</a> okudum.`; }; $("#rol").onchange = n; n(); }
+  if (!kayit || acik) form($("#gf"), async v => { iceri(await api(kayit ? "kayit" : "giris", v)); location.hash = ""; App.git(); });
+}
+function gizlilik() {
+  app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px">
+  <li><b>Hangi bilgiler tutulur?</b> Görünen ad, kullanıcı adı, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, çalışma süresi, test sonuçları ve ders ilerlemesi. E-posta, telefon, adres, okul adı ve fotoğraf istenmez.</li>
+  <li><b>Neden tutulur?</b> Hesabı açmak, kaldığın yerden devam etmek ve ilerlemeyi göstermek için.</li>
+  <li><b>Kim görür?</b> Sen ve yönetici. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Hesabım sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler seni göremez.</li>
+  <li><b>Paylaşılır mı?</b> Bilgiler bu sitenin sunucusunda durur, reklam için kullanılmaz ve satılmaz.</li>
+  <li><b>Çerez:</b> Yalnızca oturumunu açık tutan zorunlu bir çerez kullanılır.</li>
+  <li><b>Nasıl silinir?</b> Hesabım sayfasındaki "Hesabımı sil" bütün kayıtlarını hemen siler. Yedeklerden silinmesi sitenin yedekleme süresine bağlıdır.</li>
+  <li><b>Çocuklar için:</b> Kayıt, velinin bilgisi ve izniyle yapılmalıdır. Veli, çocuğunun hesabının silinmesini yöneticiden isteyebilir.</li></ul></div>`;
+}
+
+// ---- Hesabım
+function hesap() {
+  const u = App.uye, takip = u.rol === "ogretmen" || u.rol === "ebeveyn";
+  app.innerHTML = `<div class="w nar"><h1>${esc(u.ad)}</h1><p>${ROL[u.rol]}, kullanıcı adı: ${esc(u.kad)}</p><div class="say" id="oz"></div>
+  ${takip ? `<h2>Takip kodun</h2>${u.durum === "etkin" ? `<p>${u.rol === "ogretmen" ? "Öğrencilerin" : "Çocuğun"} bu kodu kendi Hesabım sayfasına yazsın. Sonra çalışmalarını görebilirsin.</p><div class="row"><span class="big" style="font-size:44px;letter-spacing:3px">${esc(u.kod)}</span><button id="kp">Kopyala</button></div>` : `<p class="tip">Hesabın yönetici onayı bekliyor. Bu sırada dersleri kullanabilirsin.</p>`}` : ""}
+  ${u.rol === "ogrenci" ? `<h2>Öğretmenim ve ailem</h2><div id="bg">${u.baglar.map(b => `<div class="cl row" style="margin-top:0"><b style="flex:1">${esc(b.ad)} (${ROL[b.rol]})</b><button data-b="${+b.id}">Bağı kaldır</button></div>`).join("") || "<p>Henüz kimse seni takip etmiyor.</p>"}</div><form id="kf">${alan("kod", "Takip kodu", 'maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"', "Yalnızca tanıdığın öğretmeninin veya ailenin verdiği kodu yaz. O kişi çalışma süreni ve test sonuçlarını görür.")}<button>Kodu ekle</button><div class="fb" aria-live="polite"></div></form>` : ""}
+  <h2>Görünüm</h2>${App.gorunumKutu()}<h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}
+  <h2>Şifre değiştir</h2><form id="sf">${alan("eski", "Şimdiki şifren", 'type="password" autocomplete="current-password"')}${alan("yeni", "Yeni şifren", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"')}<button>Şifreyi değiştir</button><div class="fb" aria-live="polite"></div></form>
+  <h2>Oturum</h2><div class="row"><button id="ck">Çıkış yap</button></div>${u.sahip ? "" : `<details><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Hesabımı sil</summary><form id="df"><p>Bütün ilerlemen ve test sonuçların silinir, geri getirilemez.</p>${alan("onay", "Onaylamak için şifreni yaz", 'type="password" autocomplete="current-password"')}<button class="teh">Hesabımı kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>`}</div>`;
+  api("ozet").then(j => { if ($("#oz")) $("#oz").innerHTML = kutular(j.o); }).catch(() => {});
+  if ($("#kp")) $("#kp").onclick = () => navigator.clipboard?.writeText(u.kod).then(() => { $("#kp").textContent = "Kopyalandı"; }, () => {});
+  if ($("#kf")) { form($("#kf"), async v => { iceri(await api("bagla", v)); hesap(); }); $("#bg").onclick = async e => { const b = e.target.closest("[data-b]"); if (!b) return; b.disabled = true; try { iceri(await api("bag-kaldir", { id: +b.dataset.b })); hesap(); } catch (x) { b.disabled = false; b.textContent = x.message; } }; }
+  form($("#sf"), async v => { await api("sifre", v); $("#sf").reset(); return "Şifren değişti. Diğer cihazlardaki oturumların kapandı."; });
+  $("#ck").onclick = async () => { $("#ck").disabled = true; try { await App.esle(); await kuyrukGonder(); await api("cikis"); disari(); } catch (x) { $("#ck").disabled = false; $("#ck").textContent = "Çıkılamadı: " + x.message; } };
+  if ($("#df")) form($("#df"), async v => { await api("hesap-sil", v); disari(); });
+}
+const kutular = o => [["Bugün çalışma", dkYaz(o.bugun)], ["Toplam çalışma", dkYaz(o.sn)], ["Çözülen test", +o.test], ["Çözülen soru", +o.soru], ["Başarı", yz(o.dogru, o.soru)]].map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("");
+
+// ---- Üyeler (yönetici hepsini, öğretmen ve ebeveyn kendisine bağlı öğrencileri görür)
+let suz = "hepsi", ara = "", liste = null;
+const cevrim = u => liste.simdi - u.son < 150;
+async function uyeler() {
+  const y = App.uye.rol === "yonetici"; clearInterval(sayan);
+  app.innerHTML = `<div class="w"><h1>${y ? "Üyeler" : App.uye.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"}</h1><div class="say" id="us"></div><div class="row"><input id="ua" type="search" placeholder="İsim ara" aria-label="İsim ara" value="${esc(ara)}"></div><div class="row" id="uf"></div><div id="ul"><p>Üyeler yükleniyor...</p></div><div id="ay"></div></div>`;
+  $("#ua").oninput = e => { ara = e.target.value; ciz(); };
+  const F = [["hepsi", "Tümü"], ["acik", "Çevrim içi"], ...(y ? [["bekliyor", "Onay bekleyen"], ["ogrenci", "Öğrenci"], ["ebeveyn", "Ebeveyn"], ["ogretmen", "Öğretmen"], ["yonetici", "Yönetici"]] : [])]; if (!F.some(f => f[0] === suz)) suz = "hepsi";
+  $("#uf").innerHTML = F.map(([k, a]) => `<button data-f="${k}" aria-pressed="${k === suz}">${a}</button>`).join(""); $("#uf").onclick = e => { const b = e.target.closest("[data-f]"); if (!b) return; suz = b.dataset.f; $("#uf").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); ciz(); };
+  function ciz() {
+    if (!liste || !$("#ul")) return; const L = liste.l, a = ara.toLocaleLowerCase("tr").trim();
+    $("#us").innerHTML = [["Çevrim içi", L.filter(cevrim).length], [y ? "Üye" : "Öğrenci", L.length], ["Bugünkü çalışma", dkYaz(L.reduce((n, u) => n + +u.bugun, 0))], ...(y ? [["Onay bekleyen", L.filter(u => u.durum === "bekliyor").length]] : [])].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join("");
+    const S = L.filter(u => (suz === "hepsi" || (suz === "acik" ? cevrim(u) : u.rol === suz || u.durum === suz)) && (!a || (u.ad + " " + u.kad).toLocaleLowerCase("tr").includes(a))).sort((p, q) => q.son - p.son);
+    $("#ul").innerHTML = S.slice(0, 200).map(u => `<button class="uy" data-u="${+u.id}"><span><span class="${cevrim(u) ? "on" : ""}">${esc(u.ad)}</span><small>${ROL[u.rol]}${u.durum === "etkin" ? "" : ", " + DRM[u.durum].toLocaleLowerCase("tr")}. ${cevrim(u) ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</small></span><span>${dkYaz(u.bugun)}<small>bugün</small></span><span>${dkYaz(u.sn)}<small>toplam</small></span><span>${+u.test}<small>test</small></span><span>${yz(u.dogru, u.soru)}<small>başarı</small></span></button>`).join("") + (S.length > 200 ? `<p>İlk 200 üye gösteriliyor. Kalan ${S.length - 200} üye için arama yap.</p>` : "") || (L.length ? "<p>Bu seçime uyan üye yok.</p>" : y ? "<p>Henüz üye yok.</p>" : App.uye.durum === "etkin" ? `<p>Henüz bağlı öğrenci yok. Takip kodun <b>${esc(App.uye.kod)}</b>. Öğrenci bu kodu Hesabım sayfasına yazınca burada görünür.</p>` : "<p>Hesabın yönetici onayı bekliyor.</p>");
+  }
+  $("#ul").onclick = e => { const b = e.target.closest("[data-u]"); if (b) location.hash = "uye-" + b.dataset.u; };
+  const al = async () => { if (!$("#ul")) return clearInterval(sayan); if (document.hidden) return; try { liste = await api("uyeler"); ciz(); } catch (x) { if (!liste) $("#ul").textContent = x.message; } };
+  await al(); if (!$("#ul")) return; sayan = setInterval(al, 30e3);
+  if (y && liste) { const k = () => { $("#ay").innerHTML = `<h2>Kayıt ayarı</h2><p>Yeni üye kaydı şu an <b>${liste.acik ? "açık" : "kapalı"}</b>.</p><button>${liste.acik ? "Kayıtları kapat" : "Kayıtları aç"}</button>`; $("#ay button").onclick = async () => { try { liste.acik = (await api("kayit-ayar", { acik: liste.acik ? 0 : 1 })).acik; k(); } catch (x) { $("#ay p").textContent = x.message; } }; }; k(); }
+}
+async function uyeS(id) {
+  app.innerHTML = `<div class="w nar"><p>Yükleniyor...</p></div>`; let j; try { j = await api("uye", { id }); } catch (x) { app.innerHTML = `<div class="w nar"><p>${esc(x.message)}</p><a class="btn" href="#uyeler">Geri dön</a></div>`; return; }
+  if (location.hash !== "#uye-" + id) return;
+  const u = j.uye, y = App.uye.rol === "yonetici", sp = App.uye.sahip, ben = u.id === App.uye.id, yet = y && !ben && !u.sahip && (sp || u.rol !== "yonetici"), enc = Math.max(1, ...j.gunler.map(g => +g.sn)); let P = {}; try { P = JSON.parse(j.ilerleme || "{}"); } catch {}
+  app.innerHTML = `<div class="w nar"><a class="btn" href="#uyeler">Geri dön</a><h1 style="margin-top:18px">${esc(u.ad)}</h1><p><span class="${j.simdi - u.son < 150 ? "on" : ""}">${j.simdi - u.son < 150 ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</span>. ${ROL[u.rol]}, ${DRM[u.durum].toLocaleLowerCase("tr")}${y ? `, kullanıcı adı: ${esc(u.kad)}` : ""}</p><div class="say">${kutular(u)}</div>
+  <h2>Son 7 gün</h2>${j.gunler.map(g => `<div style="margin:10px 0"><b>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</b> ${dkYaz(g.sn)}${App.cubuk(g.sn / enc * 100, "#0a68ad")}</div>`).join("")}
+  <h2>Derslere göre ilerleme</h2>${DERS.map(s => { const p = App.yuzde(P, s); return `<div style="margin:10px 0"><b>${s.ad}</b> %${p}${App.cubuk(p, s.renk)}</div>`; }).join("")}
+  <h2>Son testler</h2>${j.testler.length ? `<ul class="les">${j.testler.map(t => `<li><b>${+t.dogru} / ${+t.soru}</b> ${esc(t.ad)}, ${zaman(t.zaman)}</li>`).join("")}</ul>` : "<p>Henüz test çözmedi.</p>"}
+  ${j.baglar.length ? `<h2>Takip edenler</h2><ul class="les">${j.baglar.map(b => `<li>${esc(b.ad)} (${ROL[b.rol]})</li>`).join("")}</ul>` : ""}
+  ${yet ? `<h2>Yönetim</h2><form id="yf"><label class="al" for="yr">Üyelik türü<select id="yr" name="rol">${Object.entries(ROL).filter(([k]) => sp || k !== "yonetici").map(([k, a]) => `<option value="${k}" ${k === u.rol ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="yd">Durum<select id="yd" name="durum">${Object.entries(DRM).map(([k, a]) => `<option value="${k}" ${k === u.durum ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="ya">Görünen ad<input id="ya" name="ad" maxlength="40" required value="${esc(u.ad)}"></label><button class="pri">Değişiklikleri kaydet</button><div class="fb" aria-live="polite"></div></form>
+  ${u.rol === "ogrenci" ? `<form id="yb" style="margin-top:20px">${alan("kod", "Öğretmene veya ebeveyne bağla", 'maxlength="6" autocomplete="off"', "Takip edecek kişinin kodunu yaz.")}<button>Bağla</button><div class="fb" aria-live="polite"></div></form>` : ""}
+  <form id="ys" style="margin-top:20px">${alan("yeni", "Yeni şifre ver", 'minlength="8" maxlength="100" autocomplete="off"', "Üye şifresini unuttuysa buradan yenisini ver. Açık oturumları kapanır.")}<button>Şifreyi yenile</button><div class="fb" aria-live="polite"></div></form>
+  <details style="margin-top:20px"><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Üyeyi sil</summary><form id="yx"><p>${esc(u.ad)} adlı üyenin bütün kayıtları silinir, geri getirilemez.</p><button class="teh">Üyeyi kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>` : ""}</div>`;
+  if (!yet) return;
+  form($("#yf"), async v => { await api("uye-duzenle", { id, ...v }); return "Kaydedildi."; });
+  if ($("#yb")) form($("#yb"), async v => { await api("bagla", { ...v, id }); uyeS(id); });
+  form($("#ys"), async v => { await api("uye-sifre", { id, ...v }); return "Yeni şifre kaydedildi."; }); form($("#yx"), async () => { await api("uye-sil", { id }); location.hash = "uyeler"; });
+}
+
+App.sayfa = API ? { hesap: () => hesap(), uyeler: () => uyeler() } : {};
+App.kapi = h => {
+  clearInterval(sayan); if (!API) return false; if (h === "gizlilik") { gizlilik(); return true; }
+  if (!App.uye) { giris(); return true; }
+  if (/^uye(ler|-\d+)$/.test(h) && App.uye.rol === "ogrenci") { location.hash = ""; return true; }
+  if (/^uye-\d+$/.test(h)) { uyeS(+h.slice(4)); return true; } return false;
+};
+(async () => {
+  menuCiz(); if (!API) { $("#ust").hidden = false; return App.basla(); }
+  try { const j = await api("ben"); acik = j.acik; if (j.uye) iceri(j); else ayarla("sinif4-uye", null); }
+  catch (e) { const u = al("sinif4-uye"); if (e.ag && u) { App.uye = u; App.bagla(u.id, null); menuCiz(); addEventListener("online", async () => { try { const j = await api("ben"); j.uye ? iceri(j) : disari(); } catch {} }, { once: true }); } }
+  App.basla();
+})();
+navigator.serviceWorker?.register && API && navigator.serviceWorker.register(API.replace(/\?.*/, "") + "?d=sw").catch(() => {});
+}
