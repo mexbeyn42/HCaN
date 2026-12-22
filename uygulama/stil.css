@@ -377,3 +377,19 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 .band .geri .pay{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:3px 10px;background:var(--card);border:1px solid var(--line);font-size:14px;vertical-align:middle}.pay .sg{width:15px;height:15px}
 .bildirim-n{position:fixed;left:12px;right:12px;bottom:70px;z-index:95;max-width:520px;margin:auto;padding:12px;background:#222;color:#fff;text-align:center;font-weight:800;overflow-wrap:anywhere}
 .yukle{display:block;text-align:center;margin:0 0 8px}
+
+/* Forum düzeninde ünite blokları */
+.kat{margin:12px 0;background:var(--card);border:1px solid var(--line);border-top:3px solid #f2930d;box-shadow:0 2px 6px #0001}
+.kat>summary{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;list-style:none;background:linear-gradient(90deg,var(--bas),var(--card))}.kat>summary::-webkit-details-marker{display:none}
+.kat>summary i{display:flex;font-style:normal;color:var(--soft);border-bottom:2px solid var(--soft);padding-bottom:2px}.kat>summary i .sg,.kat>summary i svg{width:20px;height:20px}
+.kat>summary>span{flex:1;min-width:0}.kat>summary b{display:block;font-size:15.5px;line-height:1.35}.kat>summary small{display:block;font-size:12px;color:var(--soft)}
+.kat>summary::after{content:"+";width:30px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--bas);border:1px solid var(--line);font-weight:800}.kat[open]>summary::after{content:"−"}
+.kat .satir{border:0;border-top:1px solid var(--line);margin:0;box-shadow:none}
+.kat .satir .dugum-i{position:relative;width:46px;border-right:1px solid var(--line);background:none}.kat .satir .dugum-i::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:3px;background:var(--c)}
+.kat .satir .dugum-g{padding:6px 10px}.kat .satir .bas{font-size:15px;font-weight:700}
+.kat .satir small.ist{justify-content:space-between;font-size:12.5px}.kat .satir small.ist>.gz{font-size:12.5px;margin:0;font-weight:400}.kat .satir small.ist>.gz b{color:var(--ink)}
+.alt-l{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center}.alt-l a,.alt-l .pay{font-size:13px;font-weight:700;text-decoration:none;padding:5px 8px 5px 0;min-height:30px;background:none;border:0;box-shadow:none;color:var(--ink);display:inline-flex;align-items:center;gap:4px}.alt-l .pay{margin-left:auto;padding-right:0}
+.kat-alt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-top:1px solid var(--line);background:var(--sky);font-size:12.5px}.kat-alt button{min-height:32px;padding:2px 10px;font-size:13px;flex:none}
+/* Dinle düğmesi: küçük, paylaşın yanında */
+.band .geri{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.band .geri .ses{display:contents}.band .geri .ses button{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 10px;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}.band .geri .ses .sg{width:13px;height:13px}.band .geri .ses p{flex-basis:100%;margin:0;font-size:13px}

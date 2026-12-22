@@ -41,11 +41,11 @@ const Ses = {
     if (!this.var()) { kutu.innerHTML = "<p>Bu tarayıcı sesli okumayı desteklemiyor.</p>"; return; }
     let hata = ""; const ciz = () => {
       if (!kutu.isConnected) return; const o = this.durum;
-      kutu.innerHTML = `<button data-a="oku" class="${o === "oku" ? "" : "pri"}">${o === "oku" ? "Duraklat" : o === "bekle" ? "Devam et" : "▶ Ses Dinle"}</button>${hata || (this.sesler().length && !this.turkce()) ? `<p>${hata || "Bu cihazda Türkçe ses yüklü görünmüyor. Ayarlar'da metin okuma (seslendirme) bölümünden Türkçe sesi indirebilirsin."}</p>` : ""}`;
+      kutu.innerHTML = `<button data-a="oku" type="button" aria-label="${o === "oku" ? "Okumayı duraklat" : "Sesli dinle"}"><svg class="sg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${o === "oku" ? '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>' : '<path d="M8 5v14l11-7z"/>'}</svg> ${o === "oku" ? "Duraklat" : o === "bekle" ? "Devam" : "Dinle"}</button>${hata || (this.sesler().length && !this.turkce()) ? `<p>${hata || "Bu cihazda Türkçe ses yüklü görünmüyor. Ayarlar'da metin okuma (seslendirme) bölümünden Türkçe sesi indirebilirsin."}</p>` : ""}`;
     };
     this.degis = h => { hata = h || ""; const f = document.activeElement?.dataset?.a; ciz(); if (f) (kutu.querySelector(`[data-a=${f}]`) || kutu.querySelector("button"))?.focus({ preventScroll: true }); }; ciz();
     speechSynthesis.onvoiceschanged = () => this.durum === "dur" && ciz();
-    kutu.onclick = e => { if (e.target.dataset.a === "oku") this.durum === "oku" ? this.duraklat() : this.durum === "bekle" ? this.devam() : this.baslat(al(), ing); };
+    kutu.onclick = e => { if (e.target.closest("[data-a=oku]")) this.durum === "oku" ? this.duraklat() : this.durum === "bekle" ? this.devam() : this.baslat(al(), ing); };
   }
 };
 addEventListener("pagehide", () => Ses.dur());
