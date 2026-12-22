@@ -451,3 +451,9 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 
 /* Sor Bilgin: geniş yazı alanı */
 #app label[for=soru-m]{grid-column:1/-1;width:100%}#app label[for=soru-m]~button{grid-column:1/-1}#app textarea#soru-m{display:block;width:100%;min-height:150px;font-size:18px;line-height:1.5;margin:6px 0 10px;resize:vertical}
+/* Mesaj ve soru kutuları: yazı alanı kenardan kenara, dosya ekleme altında */
+#app #sf:has(textarea),#app #mf{display:block;width:calc(100% + 8px);max-width:none;box-sizing:border-box;margin-inline:-4px;padding-inline:8px}
+#app #sf:has(textarea) .al,#app #mf .al{display:block;width:100%;max-width:none;margin:8px 0}
+#app #sf:has(textarea) textarea,#app #mf textarea{display:block;width:100%;max-width:none;box-sizing:border-box;min-height:140px;font-size:18px}
+#app #sf:has(textarea) input[type=file]{display:block;width:100%;box-sizing:border-box}
+#app #sf:has(textarea)>button,#app #mf>button{display:block;width:100%}
