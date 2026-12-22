@@ -96,8 +96,11 @@ function etiket(ev, n, sinif = "") {
 function goz() {
   if (!sayac) return;
   app.querySelectorAll('.list > a[href^="#"]').forEach(a => { const id = a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a, toplam(id)); });
-  const id = location.hash.slice(1), h = app.querySelector("h1");
-  if (h && (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id))) etiket(h.parentElement, toplam(id), "ust");
+  const id = location.hash.slice(1);
+  let alt = app.querySelector(":scope > .gz-alt");
+  if (!Object.hasOwn(KONU, id) && !DERS.some(d => d.id === id)) { alt?.remove(); return; }
+  if (!alt || alt.nextElementSibling) { if (!alt) { alt = document.createElement("div"); alt.className = "gz-alt"; } app.append(alt); }
+  etiket(alt, toplam(id), "son");
 }
 // Konu açılınca bir kez sayılır; sekme değiştirmek yeniden saymaz.
 function bak() {

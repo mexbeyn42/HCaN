@@ -6,7 +6,6 @@ const GELEN = new URLSearchParams(location.hash.slice(1)), GERI = location.origi
 const SB = AYAR.url && AYAR.anahtar && window.supabase ? window.supabase.createClient(AYAR.url, AYAR.anahtar) : null;
 // ayar.js boşken uygulama üyeliksiz açılır; bilgiler girilince giriş zorunlu olur.
 const ACIK = !AYAR.url || !AYAR.anahtar;
-$("#gz").hidden = ACIK;
 const KOK = new URL("../", $("#ust img").src).href, KAPAK = `<img class="kapak" src="${esc(KOK)}kapak.svg" alt="" width="800" height="420">`;
 const ROL = { ogrenci: "Öğrenci", ebeveyn: "Ebeveyn", ogretmen: "Öğretmen", yonetici: "Yönetici" }, DRM = { dogrulama: "E-posta doğrulanmadı", etkin: "Etkin", bekliyor: "Onay bekliyor", askida: "Askıda" };
 const ayarla = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }, al = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };

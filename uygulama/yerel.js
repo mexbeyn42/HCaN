@@ -119,7 +119,6 @@ function uyelerS() {
 function gizlilik() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px"><li>Ad, soyad, e-posta, şifre özeti ve çalışma kayıtların yalnızca bu cihazın tarayıcısında saklanır; hiçbir sunucuya gönderilmez. Onay isteğini gönderdiğinde adın ve e-posta adresin, seçtiğin mesaj uygulamasıyla yöneticiye iletilir.</li><li>Bu cihazı kullanan diğer kişiler Üyeler sayfasında adını ve çalışma özetini görebilir.</li><li>Tarayıcı verilerini silersen hesabın ve kayıtların da silinir.</li></ul></div>`;
 }
-$("#gz").hidden = false;
 App.sayfa = { hesap, uyeler: uyelerS, ...(AYAR.yonetici ? { onay: () => yoneticiMi() ? onayS() : hesap() } : {}) };
 App.kapi = h => { if (h === "gizlilik") { gizlilik(); return true; } if (!App.uye) { bekleyen ? bekle() : giris(); return true; } return false; };
 const acik = uyeler().find(x => x.id === oku("emir-oturum"));

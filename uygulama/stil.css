@@ -193,5 +193,5 @@ header #ben .av{max-width:100%}
 #dig{max-height:calc(100vh - 80px);overflow-y:auto}
 /* Görüntülenme sayacı */
 .gz{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap;line-height:1.4;font-family:Nunito,sans-serif}.gz svg{width:14px;height:14px;opacity:.75}
-.list>a>.gz{margin-left:8px}.gz.ust{display:flex;width:max-content;color:inherit;opacity:.85;margin-top:4px}
+.list>a:has(>.gz){flex-wrap:wrap}.list>a>.gz{flex-basis:100%;justify-content:flex-end;margin:0}.gz-alt{max-width:1100px;margin:0 auto;padding:8px 16px 18px;display:flex;justify-content:center}
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

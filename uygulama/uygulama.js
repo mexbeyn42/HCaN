@@ -30,7 +30,7 @@ function gorunum() { let t = ayar.get("sinif4-tema") || "light"; const k = docum
 gorunum();
 setInterval(gorunum, 6e4);
 const gorunumKutu = () => { const t = ayar.get("sinif4-tema") || "", r = ayar.get("sinif4-renk") || "", y = ayar.get("sinif4-yazi") || ""; const d = (ad, s, v, l) => `<h3 style="margin-top:18px">${ad}</h3><div class="row">${l.map(([k, a]) => `<button data-g="${s}" data-v="${k}" aria-pressed="${k === v}">${a}</button>`).join("")}</div>`;
-  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Renk", "sinif4-renk", r, [["", "Mavi"], ["yesil", "Yeşil"], ["mor", "Mor"], ["turuncu", "Turuncu"]]) + d("Yazı boyu", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + "<div data-hava-ayar></div>"; };
+  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Renk", "sinif4-renk", r, [["", "Mavi"], ["yesil", "Yeşil"], ["mor", "Mor"], ["turuncu", "Turuncu"]]) + d("Yazı boyu", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + "<div data-hava-ayar></div>" + (App.uye ? `<p style="margin-top:24px"><a href="#gizlilik">Gizlilik</a></p>` : ""); };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-g]"); if (!b) return; ayar.set(b.dataset.g, b.dataset.v); gorunum(); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
 
 // ---- Kayıt: cihazda hemen, hesapta arkadan. Birleştirme hiçbir ilerlemeyi geri almaz.
