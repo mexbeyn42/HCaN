@@ -125,11 +125,12 @@ function kapali() {
 }
 function gizlilik() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px">
-  <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Yöneticiye yazdığın mesajlar ve istersen doldurduğun profil (takma ad, resim, sınıf, sevdiğin ders, hedefin, hakkında yazısı) da tutulur. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
+  <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, sitede geçirilen süre, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Yöneticiye yazdığın mesajlar ve istersen doldurduğun profil (takma ad, resim, sınıf, sevdiğin ders, hedefin, hakkında yazısı) da tutulur. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
   <li><b>Neden tutulur?</b> Hesabı açmak, kaldığın yerden devam etmek ve ilerlemeyi göstermek için.</li>
   <li><b>Kim görür?</b> Sen ve yönetici. Yönetici şifreni göremez, gerekirse yenisini belirleyebilir. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Profilim sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler seni göremez.</li>
   <li><b>Paylaşılır mı?</b> Bilgiler uygulamanın Supabase veritabanında durur, reklam için kullanılmaz ve satılmaz.</li>
   <li><b>Sor EMİR:</b> Yazdığın soru cihazından çıkmaz ve saklanmaz. Cevap uygulamadaki ders notlarından ve sözlükten bulunur.</li>
+  <li><b>Ziyaretçi sayısı:</b> Giriş yapmamış cihazlar yalnızca rastgele bir numarayla sayılır; numara birkaç dakika sonra veritabanından silinir.</li>
   <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>
   <li><b>Nasıl silinir?</b> Profilim sayfasındaki "Hesabımı sil" bütün kayıtlarını hemen siler. Yedeklerden silinmesi sitenin yedekleme süresine bağlıdır.</li>
   <li><b>Çocuklar için:</b> Kayıt, velinin bilgisi ve izniyle yapılmalıdır. Veli, çocuğunun hesabının silinmesini yöneticiden isteyebilir.</li></ul></div>`;
@@ -178,7 +179,7 @@ async function uyeS(id) {
   app.innerHTML = `<div class="w nar"><p>Yükleniyor...</p></div>`; let j; try { j = await api("uye", { id }); } catch (x) { app.innerHTML = `<div class="w nar"><p>${esc(x.message)}</p><a class="btn" href="#uyeler">Geri dön</a></div>`; return; }
   if (location.hash !== "#uye-" + id) return;
   const u = j.uye, y = App.uye.rol === "yonetici", sp = App.uye.sahip, ben = u.id === App.uye.id, yet = y && !ben && !u.sahip && (sp || u.rol !== "yonetici"), enc = Math.max(1, ...j.gunler.map(g => +g.sn)); let P = {}; try { P = JSON.parse(j.ilerleme || "{}"); } catch {}
-  app.innerHTML = `<div class="w nar"><a class="btn" href="#${App.uye.rol === "yonetici" ? "panel" : "uyeler"}">Geri dön</a><h1 style="margin-top:18px">${App.kisi?.avatar(u.id, u.ad) || ""} ${App.kisi?.isim(u.id, u.ad, u.rol) || esc(u.ad)}</h1><p><a href="#profil-${esc(u.id)}">Profiline bak</a></p><p><span class="${j.simdi - u.son < 150 ? "on" : ""}">${j.simdi - u.son < 150 ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</span>. ${ROL[u.rol]}, ${DRM[u.durum].toLocaleLowerCase("tr")}${y ? `, e-posta: ${esc(u.kad)}` : ""}</p><div class="say">${kutular(u)}</div>
+  app.innerHTML = `<div class="w nar"><a class="btn" href="#${App.uye.rol === "yonetici" ? "panel" : "uyeler"}">Geri dön</a><h1 style="margin-top:18px">${App.kisi?.avatar(u.id, u.ad) || ""} ${App.kisi?.isim(u.id, u.ad, u.rol) || esc(u.ad)}</h1><p><a href="#profil-${esc(u.id)}">Profiline bak</a></p><p><span class="${j.simdi - u.son < 150 ? "on" : ""}">${j.simdi - u.son < 150 ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</span>. ${ROL[u.rol]}, ${DRM[u.durum].toLocaleLowerCase("tr")}${y ? `, e-posta: ${esc(u.kad)}` : ""}</p><div class="say">${kutular(u)}</div><div id="sr"></div>
   <h2>Son 7 gün</h2>${j.gunler.map(g => `<div style="margin:10px 0"><b>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</b> ${dkYaz(g.sn)} çalışma, ${dkYaz(g.dinle)} dinleme, ${+g.soru} soru${App.cubuk(g.sn / enc * 100, "#0a68ad")}</div>`).join("")}
   <h2>Derslere göre ilerleme</h2>${DERS.map(s => { const p = App.yuzde(P, s); return `<div style="margin:10px 0"><b>${s.ad}</b> %${p}${App.cubuk(p, s.renk)}</div>`; }).join("")}
   <h2>Son testler</h2>${j.testler.length ? `<ul class="les">${j.testler.map(t => `<li><b>${+t.dogru} / ${+t.soru}</b> ${esc(t.ad)}, ${zaman(t.zaman)}</li>`).join("")}</ul>` : "<p>Henüz test çözmedi.</p>"}
@@ -187,6 +188,7 @@ async function uyeS(id) {
   <p style="margin-top:20px"><a class="btn" href="#iletisim-${esc(u.id)}">Mesaj yaz</a></p>
   <form id="ys" style="margin-top:20px"><button>Şifre yenileme e-postası gönder</button><div class="fb" aria-live="polite"></div></form>
   <details style="margin-top:20px"><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Üyeyi sil</summary><form id="yx"><p>${esc(u.ad)} adlı üyenin bütün kayıtları silinir, geri getirilemez.</p><button class="teh">Üyeyi kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>` : ""}</div>`;
+  App.kisi?.sureYaz($("#sr"), u.id);
   if ($("#yk")) App.kisi?.hesapKutu($("#yk"), u, yet);
   if ($("#bk")) App.kisi?.bagKutu($("#bk"), u);
   if (!yet) return;

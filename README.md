@@ -46,3 +46,6 @@ Adres: https://mexbeyn42.github.io/HCaN/
 
 ## Haritalar
 `uygulama/harita-veri.js` dosyası `node arac/harita.js <node_modules>` ile üretilir (turkey-map-react, world-atlas, topojson-client).
+
+## Sitede geçirilen süre ve ziyaretçi sayısı (bir kez)
+**SQL Editor** > `supabase/sayac.sql` dosyasının tamamını yapıştır > **Run**.

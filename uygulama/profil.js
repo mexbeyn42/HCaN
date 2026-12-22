@@ -41,7 +41,7 @@ async function profil(id) {
   if (!$("#pr")) return;
   profiller[p.id] = { nick: p.nick, foto: p.foto, rol: p.rol };
   const bilgi = [["Sınıf / şube", p.sube], ["En sevdiği ders", p.ders], ["Hedefi", p.hedef], ["Hakkında", p.hakkinda]];
-  $("#pr").innerHTML = `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div>` +
+  $("#pr").innerHTML = `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div>` +
     (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`
       : `<form id="pf"><label class="al" for="rs">Profil resmi (kare olarak kırpılır)<input id="rs" type="file" accept="image/*"></label><div class="row"><button type="button" id="rk" ${p.foto ? "" : "hidden"}>Resmi kaldır</button></div>
       <label class="al" for="nick">Takma ad<input id="nick" name="nick" maxlength="20" value="${esc(p.nick)}" autocomplete="off"></label>
@@ -50,6 +50,7 @@ async function profil(id) {
       <label class="al" for="hedef">Hedefim<input id="hedef" name="hedef" maxlength="120" value="${esc(p.hedef)}"></label>
       <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Profilini sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
       <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form>`);
+  atim(false).then(() => sureYaz($("#sr"), p.id));
   if (!benim) { if ($("#tm")) $("#tm").onclick = async e => { e.target.disabled = true; try { await rpc("emir_profil", "temizle", { id: p.id }); delete profiller[p.id]; profil(id); } catch (x) { e.target.textContent = x.message; } }; return; }
   let foto = p.foto || "";
   const goster = () => { profiller[p.id] = { ...profiller[p.id], foto }; $("#pa").innerHTML = avatar(p.id, p.ad, "buyuk"); $("#rk").hidden = !foto; };
@@ -204,6 +205,37 @@ async function istSekme(yp, u) {
   };
 }
 
+// ---- Sitede geçirilen süre ve ziyaretçi sayısı: dakikada bir küçük bir nabız
+const cihaz = () => { try { let k = localStorage.getItem("sinif4-cihaz"); if (!/^[0-9a-f]{32}$/.test(k)) localStorage.setItem("sinif4-cihaz", k = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("")); return k; } catch { return ""; } };
+let dokunus = Date.now();
+for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { dokunus = Date.now(); }, { passive: true });
+async function atim(say) {
+  if (!SB || document.hidden) return null;
+  try { return await rpc("emir_sayac", "nabiz", { k: cihaz(), c: say && Date.now() - dokunus < 3e5 ? "1" : "0" }); } catch { return null; }
+}
+setInterval(() => atim(true), 6e4);
+// Sekmeye dönünce süre sıfırdan ölçülür; arkada kaldığı zaman sayılmaz.
+document.addEventListener("visibilitychange", () => atim(false));
+setTimeout(() => atim(false), 1500);
+
+async function sureYaz(el, id) {
+  if (!el) return;
+  try { const j = await rpc("emir_sayac", "sure", { id }); el.innerHTML = `<div class="say"><div><b>${dkYaz(j.sn)}</b>Sitede geçirilen zaman</div></div>`; }
+  catch (x) { el.innerHTML = App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? `<p class="tip">Süre sayacı için supabase/sayac.sql dosyasını çalıştır.</p>` : ""; }
+}
+
+// Ana sayfanın en altı: toplamlar ve onun altında çevrim içi sayıları
+async function sayilar() {
+  const T = Object.values(KONU), soz = Object.values(SOZLUK).reduce((n, t) => n + t.trim().split("\n").length, 0);
+  const kart = l => l.map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("");
+  app.insertAdjacentHTML("beforeend", `<div id="syc" class="w"><h2 style="margin-top:0">Sayılarla EMİR</h2><div class="say" id="syt">${kart([["Toplam üye", "…"], ["Toplam ders", DERS.length], ["Toplam konu", T.length], ["Toplam soru", T.reduce((n, t) => n + t.s.length, 0)], ["Çözülen test", "…"], ["Sözlük maddesi", soz]])}</div><h2>Şu an sitede</h2><div class="say" id="syc2">${kart([["Çevrim içi üye", "…"], ["Ziyaretçi", "…"]])}</div></div>`);
+  const kok = $("#syc"); await atim(false);
+  let j; try { j = await rpc("emir_sayac", "toplam"); } catch (x) { if (kok.isConnected) { kok.querySelectorAll(".say b").forEach(b => { if (b.textContent === "…") b.textContent = "-"; }); if (App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message)) kok.insertAdjacentHTML("beforeend", `<p class="tip">Üye ve ziyaretçi sayıları için supabase/sayac.sql dosyasını çalıştır.</p>`); } return; }
+  if (!kok.isConnected) return;
+  const b = kok.querySelectorAll("#syt b"); b[0].textContent = +j.uye; b[4].textContent = +j.test;
+  const c = kok.querySelectorAll("#syc2 b"); c[0].textContent = +j.cevrim; c[1].textContent = +j.ziyaretci;
+}
+
 // Ana sayfada üstte duyuru, en altta bugünün tarihi ve o gün olanlar
 function anaEk() {
   if (!app.querySelector(".shelf") || !App.uye || $("#anaek")) return;
@@ -211,10 +243,11 @@ function anaEk() {
   const olay = [["turkiye", "Türkiye"], ["dunya", "Dünya"]].flatMap(([t, ad]) => App.tarih(t).filter(o => o[0] === k).map(o => `<li><b>${ad}, ${esc(o[1])}:</b> ${esc(o[2])}</li>`)).join("");
   app.insertAdjacentHTML("afterbegin", `<div id="anaek" class="w" style="padding-block:0" hidden></div>`);
   app.insertAdjacentHTML("beforeend", `<div class="w"><h2 style="margin-top:0">Tarihte bugün</h2><p><b>${b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" })}</b></p>${olay ? `<ul class="les">${olay}</ul>` : "<p>Bugün için kayıtlı bir olay yok.</p>"}<p><a href="#tarih">Diğer günlere bak</a></p></div>`);
+  sayilar();
   rpc("emir_yonet", "duyuru").then(j => { const d = $("#anaek"); if (d && j.duyuru) { d.innerHTML = `<p class="tip"><b>Duyuru:</b> ${esc(j.duyuru)}</p>`; d.hidden = false; } }).catch(() => {});
 }
 new MutationObserver(anaEk).observe(app, { childList: true });
-App.kisi = { avatar, isim, yukle, ust, bagKutu, hesapKutu, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
+App.kisi = { avatar, isim, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
 Object.assign(App.sayfa, { profil: () => profil(), hesap: () => { profil(); $("#hsb")?.scrollIntoView(); }, panel: () => App.uye.rol === "yonetici" ? panel() : (location.hash = "") });
 const kapi = App.kapi;
 App.kapi = h => {
