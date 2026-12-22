@@ -162,11 +162,12 @@ function hesap(el) {
   <h2>Şifre değiştir</h2><form id="sf">${alan("eski", "Şimdiki şifren", 'type="password" autocomplete="current-password"')}${alan("yeni", "Yeni şifren", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"')}<button>Şifreyi değiştir</button><div class="fb" aria-live="polite"></div></form>
   <h2>Oturum</h2><div class="row"><button id="ck">Çıkış yap</button></div>${u.sahip ? "" : `<details><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Hesabımı sil</summary><form id="df"><p>Bütün ilerlemen ve test sonuçların silinir, geri getirilemez.</p>${alan("onay", "Onaylamak için şifreni yaz", 'type="password" autocomplete="current-password"')}<button class="teh">Hesabımı kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>`}`;
   App.katla(el);
+  if (document.querySelector(".cik")) { const c = el.querySelector("#ck"); c?.parentElement.classList.add("gizli"); }
   api("ozet").then(j => { if ($("#oz")) $("#oz").innerHTML = kutular(j.o); }).catch(() => {});
   if ($("#kp")) $("#kp").onclick = () => navigator.clipboard?.writeText(u.kod).then(() => { $("#kp").textContent = "Kopyalandı"; }, () => {});
   if ($("#kf")) { form($("#kf"), async v => { iceri(await api("bagla", v)); hesap(el); }); $("#bg").onclick = async e => { const b = e.target.closest("[data-b]"); if (!b) return; b.disabled = true; try { iceri(await api("bag-kaldir", { id: b.dataset.b })); hesap(el); } catch (x) { b.disabled = false; b.textContent = x.message; } }; }
   form($("#sf"), async v => { await yetki(SB.auth.signInWithPassword({ email: u.kad, password: v.eski })); await yetki(SB.auth.updateUser({ password: v.yeni })); await SB.auth.signOut({ scope: "others" }); $("#sf").reset(); return "Şifren değişti. Diğer cihazlardaki oturumların kapandı."; });
-  $("#ck").onclick = async () => { $("#ck").disabled = true; try { await App.esle(); await kuyrukGonder(); await cikisYap(); disari(); } catch (x) { $("#ck").disabled = false; $("#ck").textContent = "Çıkılamadı: " + x.message; } };
+  el.querySelector("#ck").onclick = async () => { $("#ck").disabled = true; try { await App.esle(); await kuyrukGonder(); await cikisYap(); disari(); } catch (x) { $("#ck").disabled = false; $("#ck").textContent = "Çıkılamadı: " + x.message; } };
   if ($("#df")) form($("#df"), async v => { await yetki(SB.auth.signInWithPassword({ email: u.kad, password: v.onay })); await api("hesap-sil"); await cikisYap(); disari(); });
 }
 const kutular = o => [["Bugün çalışma", dkYaz(o.bugun)], ["Toplam çalışma", dkYaz(o.sn)], ["Ders dinleme", dkYaz(o.dinle)], ["Cevaplanan soru", +o.cevap], ["Çözülen test", +o.test], ["Başarı", yz(o.dogru, o.soru)]].map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("");

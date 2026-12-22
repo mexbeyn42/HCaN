@@ -77,7 +77,7 @@ async function profil(id) {
     if (location.hash === "#hesap") sec("ayar");
     // Çıkış düğmesi gizli kalmasın: profilin altında, her sekmede görünür.
     const ck = $("#ck");
-    if (ck) {
+    if (ck && !$(".cik")) {
       const bolum = ck.closest("details"), eski = ck.parentElement, yeni = document.createElement("div");
       yeni.className = "row cik"; yeni.append(ck); $("#pr").append(yeni); eski.remove();
       if (bolum && bolum.children.length === 1) bolum.remove();
