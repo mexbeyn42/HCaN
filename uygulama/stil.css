@@ -130,3 +130,18 @@ button:active,.btn:active{transform:scale(.96)}
 .hr text{font-weight:800;pointer-events:none;fill:light-dark(#1b2430,#e6ebf1)}.hr text.su{fill:light-dark(#2b5f86,#8fbfe4);font-style:italic}.hr text.ak{fill:#fff;stroke:#0009;stroke-width:3px;paint-order:stroke}
 .renk{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Üst bölüm tek satır: logo, bağlantılar, profil resmi */
+header nav{flex-wrap:nowrap;align-items:center;gap:8px;padding-block:6px}
+header .logo{flex:none}
+#ben{order:3;flex:none;margin-left:0}
+header #menu,header #ben~#menu{order:2;display:flex;flex-wrap:nowrap;justify-content:flex-end;gap:2px 6px;width:auto;margin:0 0 0 auto;min-width:0;flex:1}
+@media(max-width:700px){
+header nav{gap:4px;padding-inline:6px}
+header .logo span{display:none}
+header .logo img{width:46px;height:auto}
+#ben>span:not(.av){display:none}
+#ben .av{width:38px;height:38px}
+header #menu,header #ben~#menu{justify-content:space-between;gap:0}
+header #menu>a,header #md{flex:1 1 0;min-width:0;padding:4px 0;font-size:12.5px;white-space:nowrap}
+}
+@media(max-width:350px){header #menu>a,header #md{font-size:11px}header .logo img{width:38px}}
