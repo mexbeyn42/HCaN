@@ -25,12 +25,14 @@ const ikon = i => i[0] === "=" ? `<b>${esc(i.slice(1))}</b>` : `<svg viewBox="0 
 const resim = r => r.c ? `<figure class="res">${met(r.c)}</figure>` : `<figure class="res"><figcaption>${esc(r.b)}</figcaption><div>${r.l.map(([i, e]) => `<span>${ikon(i)}${esc(e)}</span>`).join(r.tur === "akis" ? "<i></i>" : "")}</div></figure>`;
 
 // ---- Görünüm: tema ve yazı boyu
+// Başlıkları açılır bölümlere çevirir (ayar ve üye düzenleme sayfaları derli toplu olsun).
+function katla(el, acik = 0) { [...el.children].filter(x => x.tagName === "H2").forEach((h, i) => { const d = document.createElement("details"), s = document.createElement("summary"); d.className = "ac"; d.open = i < acik; s.innerHTML = h.innerHTML; d.append(s); while (h.nextSibling && h.nextSibling.nodeName !== "H2" && h.nextSibling.dataset?.ayri === undefined) d.append(h.nextSibling); h.replaceWith(d); }); }
 const ayar = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === "" ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 function gorunum() { let t = ayar.get("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = ayar.get("sinif4-renk"); if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; if (r) k.dataset.renk = r; else delete k.dataset.renk; k.style.setProperty("--z", { k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9); }
 gorunum();
 setInterval(gorunum, 6e4);
 const gorunumKutu = () => { const t = ayar.get("sinif4-tema") || "", r = ayar.get("sinif4-renk") || "", y = ayar.get("sinif4-yazi") || ""; const d = (ad, s, v, l) => `<h3 style="margin-top:18px">${ad}</h3><div class="row">${l.map(([k, a]) => `<button data-g="${s}" data-v="${k}" aria-pressed="${k === v}">${a}</button>`).join("")}</div>`;
-  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Vurgu rengi", "sinif4-renk", r === "turuncu" ? "" : r, [["", "Turuncu"], ["mavi", "Mavi"], ["yesil", "Yeşil"], ["mor", "Mor"]]) + d("Boyut (yazı ve simgeler)", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + "<div data-hava-ayar></div>" + (App.uye ? `<p style="margin-top:24px"><a href="#gizlilik">Gizlilik</a></p>` : ""); };
+  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Vurgu rengi", "sinif4-renk", r === "turuncu" ? "" : r, [["", "Gri"], ["amber", "Turuncu"], ["mavi", "Mavi"], ["yesil", "Yeşil"], ["mor", "Mor"]]) + d("Boyut (yazı ve simgeler)", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + "<div data-hava-ayar></div>" + (App.uye ? `<p style="margin-top:24px"><a href="#gizlilik">Gizlilik</a></p>` : ""); };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-g]"); if (!b) return; ayar.set(b.dataset.g, b.dataset.v); gorunum(); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
 
 // ---- Kayıt: cihazda hemen, hesapta arkadan. Birleştirme hiçbir ilerlemeyi geri almaz.
@@ -119,14 +121,11 @@ function sonuc() {
 function ana() {
   const y = [74, 88, 80, 94, 72, 84, 97, 76, 90], son = KONU[S.son[0]];
   app.innerHTML = `<div class="hero"><div><h1 class="selam">${App.uye ? `Merhaba ${esc(App.uye.ad.split(" ")[0])}, ` : ""}${App.uye ? "b" : "B"}ugün hangi kitabı açalım?</h1>
-  <div class="araq"><input id="ara" type="search" autocomplete="off" placeholder="🔍 Konu ara: kesirler, iklim, fiil..." aria-label="Konu ara"><div id="bul"></div></div>
-  <div class="row">${son ? `<a class="btn pri" href="#${son.id}">Kaldığın yer: ${esc(son.ad)}</a>` : `<a class="btn pri" href="#${DERS[0].u[0].k[0].id}">İlk konuyla başla</a>`}<a class="btn" href="#deneme">Deneme çöz</a></div>
   <div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%;--i:${i}">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
-  <div class="w"><div class="karolar kisa">${[["harita", "Haritalar", "#1f6f5c"], ["sozluk", "Sözlük", "#8a5a12"], ["sor", "Sor EMİR", "#5b4b9a"], ["yanlislar", "Yanlışlarım", "#8b2f3f"]].filter(x => x[0] !== "sor" || App.uye).map(([h, a, c], i) => `<a class="karo" href="#${h}" style="--c:${c};--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div>
+  <div class="w"><div class="hizli"><a class="hk ana" href="#${(son || DERS[0].u[0].k[0]).id}"><i>${simge((son || DERS[0].u[0].k[0]).ders.id)}</i><span><small>${son ? "Kaldığın yer" : "İlk konuyla başla"}</small><b>${esc((son || DERS[0].u[0].k[0]).ad)}</b><em>${(son || DERS[0].u[0].k[0]).ders.ad}</em></span></a>
+  <a class="hk" href="#deneme"><i>${simge("deneme")}</i><span><small>Kendini sına</small><b>Deneme çöz</b><em>Karışık sorular</em></span></a></div>
+  <div class="karolar kisa">${[["harita", "Haritalar"], ["sozluk", "Sözlük"], ["sor", "Sor EMİR", 1], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sohbet", "Mesajlar", 1], ["rehber", "Üyeler", 1], ["istek", "İstek", 1]].filter(x => !x[2] || App.uye).map(([h, a], i) => `<a class="karo" href="#${h}" style="--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div>
   <section class="blok"><h2>${simge("sozluk")}Ders kitapları</h2>${DERS.map(s => { const t = s.u.flatMap(u => u.k), p = yuzde(s); return `<a class="dugum" href="#${s.id}" style="--c:${s.renk}"><span class="dugum-i">${rozet(s)}</span><span class="dugum-g"><b>${s.ad}</b><small>Ünite: ${s.u.length} · Konu: ${t.length} · Soru: ${t.reduce((n, x) => n + x.s.length, 0)} · %${p}</small>${cubuk(p, s.renk)}<span class="un">${s.u.slice(0, 4).map(u => `<i>${esc(u.ad)}</i>`).join("")}${s.u.length > 4 ? `<i>+${s.u.length - 4} ünite</i>` : ""}</span></span></a>`; }).join("")}<p>Toplam konu: ${Object.keys(KONU).length} · Toplam soru: ${Object.values(KONU).reduce((n, t) => n + t.s.length, 0)}</p></section></div>`;
-  $("#ara").oninput = e => { const a = kucuk(e.target.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
-    $("#bul").innerHTML = r.length ? `<div class="list">${r.map(t => `<a href="#${t.id}"><span>${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("")}</div>` : a.length > 1 ? `<p class="yok">Bu sözcükle bir konu bulunamadı.</p>` : ""; };
-  $("#ara").onkeydown = e => { if (e.key === "Enter") $("#bul a")?.click(); };
 }
 function dersS(s) {
   app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>${rozet(s)}`, s.ad, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">Ders testi (20 soru)</button></div>${s.u.map((u, i) => `<h2>${i + 1}. ${esc(u.ad)}</h2><div class="list">${u.k.map(t => { const x = S.t[t.id]; return `<a href="#${t.id}"><span>${esc(t.ad)}</span>${x?.b >= 0 ? `<small class="${x.b >= 60 ? "ok" : ""}">Test %${x.b}</small>` : `<small>${x?.o ? "Okundu" : "Yeni"}</small>`}</a>`; }).join("")}</div>${u.k.length > 1 ? `<div class="row"><button data-u="${i}">Ünite testi</button></div>` : ""}`).join("")}</div>`;
@@ -141,7 +140,7 @@ function konuS(t, sek = "anlat") {
   app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => (Ses.dur(), b.dataset.s === "test" ? test() : konuS(t, b.dataset.s)));
   const test = () => basla(t.s, { ad: "Konu testi", don: t.id, konu: t.id, n: 10, tekrar: t.id }), ic = $("#ic");
   if (sek === "anlat") {
-    ic.innerHTML = `<div class="ses"></div>${t.r.length ? resim(t.r[0]) : ""}<ul class="les">${t.a.map(a => `<li>${met(a)}</li>`).join("")}</ul>${t.r.length > 1 ? `<div style="margin-top:18px">${t.r.slice(1).map(resim).join("")}</div>` : ""}${t.ip.map(a => `<div class="tip">${met(a)}</div>`).join("")}${t.ev.length ? `<h2>Defterine ve evde</h2><ul class="les">${t.ev.map(a => `<li>${met(a)}</li>`).join("")}</ul>` : ""}<div class="row"><button class="pri" id="cc">Çalışmaya geç</button>${sn ? `<a class="btn" href="#${sn.id}">Sonraki konu: ${esc(sn.ad)}</a>` : ""}</div>`;
+    ic.innerHTML = `<div class="ses"></div>${t.r.length ? resim(t.r[0]) : ""}<ul class="les">${t.a.map(a => `<li>${met(a).replace(/^([^:<&]{3,30}:)/, "<b>$1</b>")}</li>`).join("")}</ul>${t.r.length > 1 ? `<div style="margin-top:18px">${t.r.slice(1).map(resim).join("")}</div>` : ""}${t.ip.map(a => `<div class="tip">${met(a)}</div>`).join("")}${t.ev.length ? `<h2>Defterine ve evde</h2><ul class="les">${t.ev.map(a => `<li>${met(a)}</li>`).join("")}</ul>` : ""}<div class="row"><button class="pri" id="cc">Çalışmaya geç</button>${sn ? `<a class="btn" href="#${sn.id}">Sonraki konu: ${esc(sn.ad)}</a>` : ""}</div>`;
     const oge = [...ic.querySelectorAll(".les>li,.tip")], yazi = [...t.a, ...t.ip, ...t.ev];
     Ses.cubuk(ic.querySelector(".ses"), () => [[app.querySelector("h1"), t.ad + "."], ...oge.map((el, i) => [el, yazi[i]]).filter(x => Ses.temiz(x[1]))], s.id === "ingilizce");
     $("#cc").onclick = () => { konuS(t, "calis"); scrollTo(0, 0); }; return;
@@ -223,10 +222,20 @@ const menuIsaret = () => {
   document.querySelectorAll("#menu a").forEach(a => a.hash === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("#md")?.classList.toggle("secili", !!$("#dig [aria-current]"));
 };
+const araAc = ac => { $("#ap").hidden = !ac; $("#ab").setAttribute("aria-expanded", ac); if (ac) $("#ara").focus(); else { $("#ara").value = ""; $("#bul").innerHTML = ""; } };
+$("#ara").oninput = e => { const a = kucuk(e.target.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
+  $("#bul").innerHTML = r.length ? `<div class="list">${r.map(t => `<a href="#${t.id}"><span>${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("")}</div>` : a.length > 1 ? `<p class="yok">Bu sözcükle bir konu bulunamadı.</p>` : ""; };
+$("#ara").onkeydown = e => { if (e.key === "Enter") $("#bul a")?.click(); };
+document.addEventListener("click", e => { if (e.target.closest?.("#ab")) araAc($("#ap").hidden); else if (!e.target.closest?.("#ap") || e.target.closest("a")) araAc(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") araAc(false); });
+addEventListener("hashchange", () => araAc(false));
 document.addEventListener("click", e => { if (e.target.closest?.("#md")) menuAc($("#dig").hidden); else menuAc(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
+const yazi = (h, l) => () => { app.innerHTML = `<div class="w nar"><h1>${h}</h1>${l.map(([a, m]) => `<section class="blok"><h2>${a}</h2><ul class="dil">${m.map(x => `<li>${x}</li>`).join("")}</ul></section>`).join("")}<div class="row"><a class="btn pri" href="#ana">Ana sayfa</a><a class="btn" href="#istek">İstek yaz</a></div></div>`; };
+const KILAVUZ = yazi("Kullanım rehberi", [["Ders çalışma", ["Ana sayfada bir <b>kitaba</b> dokun, konuyu seç.", "<b>Konu</b> sekmesinde oku ya da dinle; <b>Çalışma</b> ve <b>Test</b> sekmeleriyle pekiştir.", "Üstteki <b>büyüteç</b> ile bütün konularda arama yap."]], ["Ayarlar", ["Menüden <b>Gece modu</b>nu aç ya da kapat.", "<b>Ayarlar</b>dan renk, yazı ve simge boyutunu değiştir.", "Konu sayfasında ses ve konuşma hızını seç."]], ["İletişim", ["<b>Üyeler</b>den bir kişiyi seçip mesaj gönder.", "Sorun ve önerilerini <b>İstek</b> bölümüne yaz."]]]);
+const YENILIK = yazi("Güncellemeler", [["Aralık 2026", ["Arama üst panele taşındı; üst panel artık sabit.", "Gri, siyah ve beyaz yeni görünüm.", "Konu sayısı iki katına çıktı; anlatımlar örneklerle uzatıldı.", "Alt bölüme rehber, forum, e-posta ve sosyal medya bağlantıları eklendi."]]]);
 // uyelik.js bu nesneyi kullanır; sunucu yoksa uygulama üyeliksiz çalışır.
-window.App = { tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, uye: null, sayfa: {}, birles, bos, esle,
+window.App = { tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, katla, uye: null, sayfa: { kilavuz: KILAVUZ, yenilikler: YENILIK }, birles, bos, esle,
   oku: () => S, ders: () => /^(?!ana$|$)/.test(location.hash.slice(1)) && (!!sinav || Object.hasOwn(KONU, location.hash.slice(1))),
   yuzde: (d, s) => { const y = S; S = { ...bos(), ...d }; const p = yuzde(s); S = y; return p; },
   bagla(kimlik, d) { clearTimeout(zam); depo = null; AN = "sinif4-v1" + (kimlik ? "-" + kimlik : ""); yukle(); depo = d; },

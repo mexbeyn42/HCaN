@@ -159,6 +159,7 @@ function hesap(el) {
   <h2>Görünüm</h2>${App.gorunumKutu()}<h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}
   <h2>Şifre değiştir</h2><form id="sf">${alan("eski", "Şimdiki şifren", 'type="password" autocomplete="current-password"')}${alan("yeni", "Yeni şifren", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"')}<button>Şifreyi değiştir</button><div class="fb" aria-live="polite"></div></form>
   <h2>Oturum</h2><div class="row"><button id="ck">Çıkış yap</button></div>${u.sahip ? "" : `<details><summary class="teh" style="min-height:44px;font-weight:700;cursor:pointer">Hesabımı sil</summary><form id="df"><p>Bütün ilerlemen ve test sonuçların silinir, geri getirilemez.</p>${alan("onay", "Onaylamak için şifreni yaz", 'type="password" autocomplete="current-password"')}<button class="teh">Hesabımı kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form></details>`}`;
+  App.katla(el);
   api("ozet").then(j => { if ($("#oz")) $("#oz").innerHTML = kutular(j.o); }).catch(() => {});
   if ($("#kp")) $("#kp").onclick = () => navigator.clipboard?.writeText(u.kod).then(() => { $("#kp").textContent = "Kopyalandı"; }, () => {});
   if ($("#kf")) { form($("#kf"), async v => { iceri(await api("bagla", v)); hesap(el); }); $("#bg").onclick = async e => { const b = e.target.closest("[data-b]"); if (!b) return; b.disabled = true; try { iceri(await api("bag-kaldir", { id: b.dataset.b })); hesap(el); } catch (x) { b.disabled = false; b.textContent = x.message; } }; }
@@ -196,7 +197,7 @@ async function uyeS(id) {
   <h2>Son 7 gün</h2>${j.gunler.map(g => `<div style="margin:10px 0"><b>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</b> ${dkYaz(g.sn)} çalışma, ${dkYaz(g.dinle)} dinleme, ${+g.soru} soru${App.cubuk(g.sn / enc * 100, "#a85d00")}</div>`).join("")}
   <h2>Derslere göre ilerleme</h2>${DERS.map(s => { const p = App.yuzde(P, s); return `<div style="margin:10px 0"><b>${s.ad}</b> %${p}${App.cubuk(p, s.renk)}</div>`; }).join("")}
   <h2>Son testler</h2>${j.testler.length ? `<ul class="les">${j.testler.map(t => `<li><b>${+t.dogru} / ${+t.soru}</b> ${esc(t.ad)}, ${zaman(t.zaman)}</li>`).join("")}</ul>` : "<p>Henüz test çözmedi.</p>"}
-  ${y ? `<div id="yk"></div><div id="bk"></div>` : ""}
+  ${y ? `<div id="yk" data-ayri></div><div id="bk" data-ayri></div>` : ""}
   ${yet ? `<h2>Yönetim</h2><form id="yf"><label class="al" for="yr">Üyelik türü<select id="yr" name="rol">${Object.entries(ROL).filter(([k]) => sp || k !== "yonetici").map(([k, a]) => `<option value="${k}" ${k === u.rol ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="yd">Durum<select id="yd" name="durum">${Object.entries(DRM).map(([k, a]) => `<option value="${k}" ${k === u.durum ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="ya">Görünen ad<input id="ya" name="ad" maxlength="90" required value="${esc(u.ad)}"></label><button class="pri">Değişiklikleri kaydet</button><div class="fb" aria-live="polite"></div></form>
   <p style="margin-top:20px"><a class="btn" href="#iletisim-${esc(u.id)}">Mesaj yaz</a></p>
   <form id="ys" style="margin-top:20px"><button>Şifre yenileme e-postası gönder</button><div class="fb" aria-live="polite"></div></form>
@@ -205,6 +206,7 @@ async function uyeS(id) {
   if ($("#yk")) App.kisi?.hesapKutu($("#yk"), u, yet);
   if ($("#bk")) App.kisi?.bagKutu($("#bk"), u);
   if (!yet) return;
+  App.katla(app.querySelector(".w.nar"));
   form($("#yf"), async v => { const j = await api("uye-duzenle", { id, ...v }); if (!j.eposta) return "Kaydedildi."; return await onayPostasi(j.eposta) ? "Kaydedildi, üyeye onay e-postası gönderildi." : "Kaydedildi ama onay e-postası gönderilemedi."; });
   form($("#ys"), async () => { await yetki(SB.auth.resetPasswordForEmail(u.kad, { redirectTo: GERI })); return "E-posta gönderildi."; }); form($("#yx"), async () => { await api("uye-sil", { id }); location.hash = "panel"; });
 }
@@ -222,7 +224,7 @@ async function cevrimS() {
   await yukle(); if ($("#cl")) sayan = setInterval(yukle, 20e3);
 }
 
-App.sayfa = ACIK ? { gorunum: () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1><h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}<h2>Görünüm</h2>${App.gorunumKutu()}</div>`; } } : { uyeler: () => uyeler(), cevrim: () => cevrimS() };
+Object.assign(App.sayfa, ACIK ? { gorunum: () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1><h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}<h2>Görünüm</h2>${App.gorunumKutu()}</div>`; } } : { uyeler: () => uyeler(), cevrim: () => cevrimS() });
 App.kapi = h => {
   clearInterval(sayan); if (ACIK) return false; if (yenileme) { yeniSifre(); return true; } if (h === "gizlilik") { gizlilik(); return true; }
   if (!App.uye) { SB ? giris() : kapali(); return true; }
