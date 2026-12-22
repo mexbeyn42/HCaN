@@ -168,7 +168,7 @@ async function iletisim(id) {
       sayiYenile();
     } catch (x) { if (ml.isConnected && !son) ml.textContent = x.message; }
   };
-  form($("#mf"), async v => { await api2("mesaj-gonder", { id, ...v }); $("#mf").reset(); await yukle(); return "Gönderildi."; });
+  form($("#mf"), async v => { await api2("mesaj-gonder", { id, ...v }); App.sohbet?.haberVer(id, "iletisim"); $("#mf").reset(); await yukle(); return "Gönderildi."; });
   await yukle(); if (ml.isConnected) zam = setInterval(yukle, 20e3);
 }
 

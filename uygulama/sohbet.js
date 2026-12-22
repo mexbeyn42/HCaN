@@ -25,7 +25,8 @@ async function liste() {
   const yon = App.uye.rol === "yonetici";
   app.innerHTML = `<div class="w nar"><h1>Mesajlar</h1><p class="not">Güvenliğin için yönetici mesajları görebilir. Adres, telefon, şifre paylaşma. Seni rahatsız eden olursa şikâyet et.</p>
     <label class="al" for="ka">Yeni mesaj: üyenin adını yaz<input id="ka" type="search" autocomplete="off" placeholder="En az 2 harf"></label><div id="ks"></div>
-    <h2>Konuşmaların</h2><div id="kl"><p>Yükleniyor...</p></div>${yon ? `<p style="margin-top:18px"><a class="btn" href="#sohbet-denetim">Mesaj denetimi</a></p>` : ""}</div>`;
+    <div id="bk"></div><h2>Konuşmaların</h2><div id="kl"><p>Yükleniyor...</p></div>${yon ? `<p style="margin-top:18px"><a class="btn" href="#sohbet-denetim">Mesaj denetimi</a></p>` : ""}</div>`;
+  bildirimKutu($("#bk"));
   let bekle;
   $("#ka").oninput = e => {
     clearTimeout(bekle); const q = e.target.value.trim(), el = $("#ks");
@@ -61,7 +62,7 @@ async function konusma(id) {
   form($("#sf"), async v => {
     const f = $("#sd2").files[0]; if (!f && !v.metin.trim()) throw new Error("Bir mesaj yaz ya da dosya seç.");
     const ek = f ? await yukleDosya(f) : {};
-    await rpc("gonder", { id, metin: v.metin, ...ek }); $("#sy").value = ""; $("#sd2").value = ""; imza = ""; await ciz(); return "";
+    await rpc("gonder", { id, metin: v.metin, ...ek }); haberVer(id); $("#sy").value = ""; $("#sd2").value = ""; imza = ""; await ciz(); return "";
   });
   // Yalnızca bu sayfa açık ve ekranda iken 5 saniyede bir bakılır.
   zamanlayici = setInterval(() => { if (location.hash !== adres) clearInterval(zamanlayici); else if (!document.hidden) ciz(); }, 5000);
@@ -185,6 +186,49 @@ setInterval(sayiYenile, 7000); setTimeout(sayiYenile, 2500);
 document.addEventListener("visibilitychange", sayiYenile);
 addEventListener("hashchange", () => setTimeout(sayiYenile, 1200));
 
+// ---- Uygulama kapalıyken telefona bildirim
+const bayt = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const olur = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+async function cagir(govde) {
+  const { data, error } = await SB.functions.invoke("bildir", { body: govde });
+  if (error) throw new Error("Bildirim sunucusu henüz kurulmadı.");
+  return data;
+}
+// Mesaj gittikten sonra karşı tarafa haber ver; olmazsa mesaj yine gitmiştir.
+const haberVer = (id, kanal) => { cagir({ is: "gonder", id, kanal }).catch(() => {}); };
+const abonelik = async () => olur() ? (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription() : null;
+async function kaydet(a) { const { error } = await SB.rpc("emir_bildirim", { i: "abone", v: { e: a.endpoint } }); if (error) throw new Error(error.code === "PGRST202" ? "Bildirim bölümü henüz kurulmadı." : /^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı."); }
+async function ac() {
+  if (await Notification.requestPermission() !== "granted") throw new Error("Bildirim izni verilmedi. Telefonun ayarlarından bu site için bildirimlere izin ver.");
+  const { k } = await cagir({ is: "anahtar" }), reg = await navigator.serviceWorker.ready;
+  let a = await reg.pushManager.getSubscription();
+  if (a && String(new Uint8Array(a.options.applicationServerKey || [])) !== String(bayt(k))) { await a.unsubscribe(); a = null; }
+  a ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bayt(k) });
+  await kaydet(a);
+}
+async function bildirimKutu(el) {
+  if (!el) return;
+  if (!olur()) { el.innerHTML = /iPhone|iPad/.test(navigator.userAgent) ? `<p class="tip">iPhone'da kapalıyken bildirim için: Safari'de Paylaş > "Ana Ekrana Ekle" yap, sonra uygulamayı o simgeden aç.</p>` : `<p class="not">Bu tarayıcı kapalıyken bildirim göndermeyi desteklemiyor.</p>`; return; }
+  const acik = Notification.permission === "granted" && !!(await abonelik().catch(() => null));
+  el.innerHTML = `<div class="cl"><p style="margin:0 0 8px"><b>Telefon bildirimi: ${acik ? "açık" : "kapalı"}</b><br><small>Uygulama kapalıyken yeni mesaj gelirse haber verilir.</small></p><div class="row" style="margin:0">${acik ? `<button type="button" data-b="dene">Deneme bildirimi gönder</button><button type="button" data-b="kapat">Kapat</button>` : `<button type="button" class="pri" data-b="ac">Bildirimleri aç</button>`}</div><p class="fb" aria-live="polite"></p></div>`;
+  el.onclick = async e => {
+    const b = e.target.closest("[data-b]"); if (!b) return; const m = el.querySelector(".fb"); b.disabled = true; m.className = "fb"; m.textContent = "Bekle...";
+    try {
+      if (b.dataset.b === "ac") { await ac(); return bildirimKutu(el); }
+      if (b.dataset.b === "kapat") { const a = await abonelik(); if (a) { await SB.rpc("emir_bildirim", { i: "birak", v: { e: a.endpoint } }); await a.unsubscribe(); } return bildirimKutu(el); }
+      const r = await cagir({ is: "deneme" }); m.className = "fb " + (r.gonderildi ? "g" : "b"); m.textContent = r.gonderildi ? "Gönderildi. Birkaç saniye içinde gelmeli; uygulamayı arka plana alıp da deneyebilirsin." : "Gönderilemedi. Birkaç saniye sonra yeniden dene.";
+    } catch (x) { m.className = "fb b"; m.textContent = x.message; }
+    b.disabled = false;
+  };
+}
+// Girişte bu cihazın aboneliği o anki üyeye bağlanır; çıkışta abonelik iptal edilir.
+let bagli = null;
+setInterval(async () => {
+  const id = App.uye?.id || null; if (id === bagli) return; const once = bagli; bagli = id;
+  const a = await abonelik().catch(() => null); if (!a) return;
+  if (id) kaydet(a).catch(() => {}); else if (once) a.unsubscribe().catch(() => {});
+}, 3000);
+
 // ---- Kayıt koruması: sunucunun verdiği bulmacayı çöz (telefonda genellikle bir iki saniye)
 function ozet(s) { // SHA-256'nın ilk 32 biti; bulmaca için yeterli (girdi 55 bayttan kısa)
   const K = [], H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
@@ -222,7 +266,7 @@ const koruma = {
   }
 };
 
-App.sohbet = { kart, koruma, ozet };
+App.sohbet = { kart, koruma, ozet, bildirimKutu, haberVer };
 Object.assign(App.sayfa, { sohbet: liste, rehber });
 const kapi = App.kapi;
 App.kapi = h => {
