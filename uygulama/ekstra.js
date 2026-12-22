@@ -97,6 +97,7 @@ function etiket(ev, n, sinif = "") {
   if (!e) { e = document.createElement("span"); e.className = "gz " + sinif; e.title = "Görüntülenme"; ev.append(e); }
   if (e.dataset.n !== String(n)) { e.dataset.n = n; e.innerHTML = `${GOZ}${n.toLocaleString("tr-TR")}<span class="gizli"> görüntülenme</span>`; }
 }
+App.goruntuSay = id => +sayac?.[id] || 0;
 function goz() {
   if (!sayac) return;
   app.querySelectorAll('.list > a[href^="#"], a.dugum, div.dugum[data-id]').forEach(a => { const id = a.dataset.id || a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a.querySelector("small.ist") || a.querySelector(".dugum-g") || a, toplam(id)); });
