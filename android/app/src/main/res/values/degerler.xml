@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad">Bilgin</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://mexbeyn42.github.io\"}}]</string>
+    <color name="zemin">#E9E9EA</color>
+    <color name="simge_zemin">#EAF6FF</color>
+</resources>
