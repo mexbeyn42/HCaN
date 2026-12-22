@@ -60,3 +60,6 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 ## Üyeler listesi ve dosya gönderme (bir kez)
 **SQL Editor** > `supabase/uyeler-dosya.sql` dosyasının tamamını yapıştır > **Run**.
 `sosyal.sql` ya da `mesaj-koruma.sql` yeniden çalıştırılırsa bu dosyayı da ardından yeniden çalıştır.
+
+## Şu an sitede ekranı (bir kez)
+**SQL Editor** > `supabase/canli.sql` dosyasının tamamını yapıştır > **Run**.

@@ -35,13 +35,25 @@ function sayfaAdi(h) {
 }
 
 let zaman = 0;
+const resim = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? `<img class="av" src="${x.foto}" alt="">` : App.kisi.avatar(x.id, x.ad);
 async function canli() {
   clearInterval(zaman);
-  app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">‹ Ana sayfa</a><h1>Şu an sitede</h1><div id="cl"><p>Yükleniyor...</p></div><p><a class="btn" href="#panel">Yönetici paneli</a></p></div>`;
+  app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">‹ Ana sayfa</a><h1>Şu an sitede</h1><div id="cl"><p>Yükleniyor...</p></div>${App.uye.rol === "yonetici" ? `<p><a class="btn" href="#panel">Yönetici paneli</a></p>` : ""}</div>`;
   const ciz = async () => {
+    const yon = App.uye.rol === "yonetici";
     try {
-      const j = await rpc("canli"), el = $("#cl"); if (!el || location.hash !== "#canli") return;
-      el.innerHTML = `<p><b>${j.l.length}</b> üye, <b>${+j.ziyaretci}</b> ziyaretçi.</p>` + (j.l.map(x => `<a class="cl row" style="margin-top:8px;text-decoration:none" href="#uye-${esc(x.id)}">${App.kisi.avatar(x.id, x.ad)}<span style="flex:1;min-width:0">${App.kisi.isim(x.id, x.ad, x.rol)} <small>${ROL[x.rol]}</small><br><b>${esc(sayfaAdi(x.sayfa))}</b><br><small>${j.simdi - x.son < 70 ? "şimdi" : Math.round((j.simdi - x.son) / 60) + " dk önce"} · sitede toplam ${dkYaz(x.sn)}</small></span></a>`).join("") || "<p>Şu an kimse yok.</p>") + `<p class="not">Liste 20 saniyede bir yenilenir. Mesaj içerikleri burada görünmez.</p>`;
+      const { data, error } = await SB.rpc("emir_canli");
+      let j = data;
+      if (error) {
+        if (error.code !== "PGRST202") throw new Error("Bağlanılamadı. Biraz sonra yeniden dene.");
+        if (!yon) throw new Error("Bu bölüm henüz kurulmadı.");
+        j = await rpc("canli");
+      }
+      const el = $("#cl"); if (!el || location.hash !== "#canli") return;
+      el.innerHTML = (error ? `<p class="tip">Bu ekranı bütün üyelere açmak için supabase/canli.sql dosyasını çalıştır.</p>` : "") + `<p><b>${j.l.length}</b> üye, <b>${+j.ziyaretci}</b> ziyaretçi.</p>` + (j.l.map(x => {
+        const ben = x.id === App.uye.id, git = yon ? "uye-" + x.id : ben ? "profil" : "profil-" + x.id;
+        return `<div class="cl uk" style="margin-top:8px"><a href="#${esc(git)}">${resim(x)}<span style="min-width:0">${App.kisi.isim(x.id, x.ad, x.rol)} <small>${ROL[x.rol]}${ben ? " (sen)" : ""}</small><br><b>${esc(sayfaAdi(x.sayfa))}</b><br><small>${j.simdi - x.son < 70 ? "şimdi" : Math.round((j.simdi - x.son) / 60) + " dk önce"}${x.sn == null ? "" : " · sitede toplam " + dkYaz(x.sn)}</small></span></a>${ben ? "" : `<div class="row"><a class="btn pri" href="#sohbet-${esc(x.id)}">Mesaj</a></div>`}</div>`;
+      }).join("") || "<p>Şu an kimse yok.</p>") + `<p class="not">Liste 20 saniyede bir yenilenir. Mesaj içerikleri burada görünmez.</p>`;
     } catch (x) { if ($("#cl")) $("#cl").innerHTML = `<p class="tip">${kurulum(x)}</p>`; }
   };
   zaman = setInterval(() => { if (location.hash !== "#canli") clearInterval(zaman); else if (!document.hidden) ciz(); }, 2e4);
@@ -68,9 +80,9 @@ addEventListener("resize", sigdir);
 async function anaEk() {
   sigdir();
   const kok = $("#syc"); if (!kok || kok.dataset.s || !App.uye) return; kok.dataset.s = 1;
-  const rol = App.uye.rol, hedef = rol === "yonetici" ? "canli" : rol === "ogrenci" ? "" : "cevrim";
+  const rol = App.uye.rol;
   const kutu = kok.querySelector("#syc2>div");
-  if (hedef && kutu) { const a = document.createElement("a"); a.href = "#" + hedef; a.className = "tikla"; a.innerHTML = kutu.innerHTML + "<small>görmek için dokun ›</small>"; kutu.replaceWith(a); }
+  if (kutu) { const a = document.createElement("a"); a.href = "#canli"; a.className = "tikla"; a.innerHTML = kutu.innerHTML + " ›"; kutu.replaceWith(a); }
   kok.querySelector("#syt>div").insertAdjacentHTML("afterend", `<div><b class="kisa" id="enyeni">…</b>En yeni üye</div>`);
   let j; try { await document.fonts.ready; sigdir(); j = await rpc("ana"); } catch (x) { if (kok.isConnected) { $("#enyeni").textContent = "-"; if (rol === "yonetici" && /kurulmadı/.test(x.message)) kok.insertAdjacentHTML("beforeend", `<p class="tip">${kurulum(x)}</p>`); } return; }
   if (!kok.isConnected) return;
@@ -83,5 +95,5 @@ async function anaEk() {
 new MutationObserver(anaEk).observe(app, { childList: true });
 
 App.sosyal = { profil, sayfaAdi };
-Object.assign(App.sayfa, { canli: () => App.uye.rol === "yonetici" ? canli() : (location.hash = "") });
+Object.assign(App.sayfa, { canli });
 }
