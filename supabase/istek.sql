@@ -1,4 +1,4 @@
--- İstek bölümü: üyeler istek yazar, yönetici durum ve cevap verir. SQL Editor'de bir kez çalıştır; tekrar çalıştırmak güvenlidir.
+-- İstek bölümü ve konu görüntülenme sayaçları. SQL Editor'de bir kez çalıştır; tekrar çalıştırmak güvenlidir.
 create table if not exists public.istek (id bigserial primary key, uye uuid not null references public.uye(id) on delete cascade,
   tur text not null, metin text not null, zaman bigint not null, durum text not null default 'Yeni', cevap text not null default '');
 alter table public.istek enable row level security;
@@ -34,4 +34,29 @@ begin
 end $$;
 revoke all on function public.emir_istek(text, jsonb) from public, anon, authenticated;
 grant execute on function public.emir_istek(text, jsonb) to authenticated;
+notify pgrst, 'reload schema';
+
+-- ---- Konu görüntülenme sayaçları. Toplamlar hiç sıfırlanmaz; üye silinse de kalır.
+create table if not exists public.goruntu (konu text primary key, n bigint not null default 0);
+-- Aynı üyenin sayfayı yenileyip durması sayacı şişirmesin diye son sayılma zamanı.
+create table if not exists public.goruntu_son (uye uuid references public.uye(id) on delete cascade, konu text, zaman bigint not null, primary key (uye, konu));
+alter table public.goruntu enable row level security;
+alter table public.goruntu_son enable row level security;
+revoke all on public.goruntu, public.goruntu_son from anon, authenticated;
+
+create or replace function public.emir_goruntu(i text, v jsonb default '{}'::jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u public.uye; k text := coalesce(v->>'konu', ''); simdi bigint := extract(epoch from now())::bigint; yeni int;
+begin
+  select * into u from public.uye where id = auth.uid();
+  if u.id is null or u.durum <> 'etkin' then raise exception 'Üyeliğin etkin değil.' using errcode = 'PT401'; end if;
+  if i = 'say' and k ~ '^[a-z0-9_-]{1,60}$' and (exists (select 1 from public.goruntu where konu = k) or (select count(*) from public.goruntu) < 2000) then
+    insert into public.goruntu_son as s (uye, konu, zaman) values (u.id, k, simdi)
+    on conflict (uye, konu) do update set zaman = simdi where s.zaman <= simdi - 60;
+    get diagnostics yeni = row_count;
+    if yeni > 0 then insert into public.goruntu as g (konu, n) values (k, 1) on conflict (konu) do update set n = g.n + 1; end if;
+  end if;
+  return jsonb_build_object('l', coalesce((select jsonb_object_agg(konu, n) from public.goruntu), '{}'::jsonb));
+end $$;
+revoke all on function public.emir_goruntu(text, jsonb) from public, anon, authenticated;
+grant execute on function public.emir_goruntu(text, jsonb) to authenticated;
 notify pgrst, 'reload schema';

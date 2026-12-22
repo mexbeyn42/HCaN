@@ -70,5 +70,5 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 3. İşlevin ayarlarında **Verify JWT** seçeneğini kapat ve kaydet (kimlik denetimi kodun içinde yapılır).
 4. Uygulamada **Mesajlar** > **Bildirimleri aç** > **Deneme bildirimi gönder**.
 
-## İstek bölümü (bir kez)
+## İstek bölümü ve görüntülenme sayaçları (bir kez)
 **SQL Editor** > `supabase/istek.sql` > **Run**.

@@ -186,3 +186,7 @@ header #ben .av{max-width:100%}
 :root:root[data-renk=turuncu]{--act:light-dark(#9a4a0c,#a85a18);--sky:light-dark(#eee3d8,#28201a);--bg:light-dark(#f4f0ec,#181512)}
 :root[data-theme=dark][data-renk=yesil] #menu a[aria-current]{color:#86dcb6}:root[data-theme=dark][data-renk=mor] #menu a[aria-current]{color:#c6b2f5}:root[data-theme=dark][data-renk=turuncu] #menu a[aria-current]{color:#f5bd8c}
 #dig{max-height:calc(100vh - 80px);overflow-y:auto}
+/* Görüntülenme sayacı */
+.gz{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap;line-height:1.4;font-family:Nunito,sans-serif}.gz svg{width:14px;height:14px;opacity:.75}
+.list>a>.gz{margin-left:8px}.gz.ust{display:flex;width:max-content;color:inherit;opacity:.85;margin-top:4px}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

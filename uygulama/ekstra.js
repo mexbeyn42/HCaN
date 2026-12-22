@@ -67,10 +67,41 @@ function yerlestir() {
   const h = $(".hero .selam");
   if (h && !$("#hava")) { h.insertAdjacentHTML("afterend", `<div class="hv-sira"><div id="hava"></div>${temaDugme()}</div>`); havaYaz($("#hava")); }
   const a = app.querySelector("[data-hava-ayar]"); if (a && !a.firstChild) konumKutu(a);
+  goz();
+  if (!sayac && !alindi) bak();
 }
 new MutationObserver(yerlestir).observe(app, { childList: true, subtree: true });
 setInterval(() => { const el = $("#hava"); if (el && !document.hidden) havaYaz(el); }, 18e5);
-yerlestir();
+
+// ---- Konu görüntülenme sayaçları (sunucuda birikir, sıfırlanmaz)
+let sayac = null, alindi = 0, son = "";
+const GOZ = ciz('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+async function goruntu(i, v = {}) {
+  if (!App.parca?.SB || !App.uye) return;
+  const { data, error } = await App.parca.SB.rpc("emir_goruntu", { i, v }); if (error) return;
+  sayac = data.l; alindi = Date.now(); goz();
+}
+const toplam = id => { const d = DERS.find(x => x.id === id); return d ? d.u.flatMap(u => u.k).reduce((n, t) => n + (+sayac[t.id] || 0), 0) : +sayac[id] || 0; };
+function etiket(ev, n, sinif = "") {
+  let e = ev.querySelector(":scope > .gz"); if (!n) { e?.remove(); return; }
+  if (!e) { e = document.createElement("span"); e.className = "gz " + sinif; e.title = "Görüntülenme"; ev.append(e); }
+  if (e.dataset.n !== String(n)) { e.dataset.n = n; e.innerHTML = `${GOZ}${n.toLocaleString("tr-TR")}<span class="gizli"> görüntülenme</span>`; }
+}
+function goz() {
+  if (!sayac) return;
+  app.querySelectorAll('.list > a[href^="#"]').forEach(a => { const id = a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a, toplam(id)); });
+  const id = location.hash.slice(1), h = app.querySelector("h1");
+  if (h && (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id))) etiket(h.parentElement, toplam(id), "ust");
+}
+// Konu açılınca bir kez sayılır; sekme değiştirmek yeniden saymaz.
+function bak() {
+  const id = location.hash.slice(1);
+  if (!App.uye) return;
+  if (Object.hasOwn(KONU, id)) { if (son !== id) { son = id; goruntu("say", { konu: id }); } return; }
+  son = "";
+  if ((!id || id === "ana" || DERS.some(d => d.id === id)) && Date.now() - alindi > 3e4) { alindi = Date.now(); goruntu("liste"); }
+}
+addEventListener("hashchange", () => setTimeout(bak));
 
 // ---- İstek bölümü
 const TUR = ["Yeni konu ya da soru", "Uygulama özelliği", "Hata bildirimi", "Diğer"], DURUM = ["Yeni", "İnceleniyor", "Yapılacak", "Yapıldı", "Yapılmayacak"];
@@ -100,5 +131,6 @@ async function istek() {
   await yukle();
 }
 App.sayfa.istek = istek;
+yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();
 })();
