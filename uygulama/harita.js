@@ -120,23 +120,24 @@ const COGRAFI = {
 };
 let yer = 0, gorunum = "k";
 const GIRIS = [["tr", "Türkiye", "Bölge, iklim, bitki örtüsü", "harita", "#1f6f5c"], ["dag", "Dağlar", "Google uydu haritası", "dag", "#7a4a26"], ["gol", "Göller", "Göl ve barajlar", "gol", "#1f5f99"], ["su", "Akarsular", "Irmaklarımız", "gol", "#1d7482"], ["ova", "Ovalar ve platolar", "Düzlükler", "ova", "#6d6a1f"], ["komsu", "Komşularımız", "Sekiz kara komşusu", "iletisim", "#8b2f3f"], ["dunya", "Dünya", "Kıtalar ve ülkeler", "sosyal", "#5b4b9a"]];
+const ust = () => { const g = GIRIS.find(g => g[0] === sekme); return App.band(g[4], `<button type="button" id="hg">‹ Haritalar</button>`, `${simge(g[3])}<span>${g[1]}</span>`, ""); };
 const geri = () => { $("#hg").onclick = () => { sekme = ""; harita(); }; };
 function giris2() {
-  app.innerHTML = `<div class="w"><h1>Haritalar</h1><p>Bir harita seç.</p><div class="karolar">${GIRIS.map(([k, ad, alt, sg, renk], i) => `<button class="karo" data-h="${k}" style="--c:${renk};--i:${i}">${simge(sg)}<b>${ad}</b><small>${alt}</small></button>`).join("")}</div></div>`;
+  app.innerHTML = App.band("#1f6f5c", "", `${simge("harita")}<span>Haritalar</span>`, "") + `<div class="w"><div class="karolar">${GIRIS.map(([k, ad, alt, sg, renk], i) => `<button class="karo" data-h="${k}" style="--c:${renk};--i:${i}">${simge(sg)}<b>${ad}</b><small>${alt}</small></button>`).join("")}</div></div>`;
   app.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sekme = b.dataset.h; yer = 0; buyuk = sekme === "dunya" && innerWidth < 700 ? 2 : 1; harita(); scrollTo(0, 0); });
 }
 function cografi() {
-  const [ad, L] = COGRAFI[sekme], [isim, en, boy, z, not] = L[yer];
+  const [, L] = COGRAFI[sekme], [isim, en, boy, z, not] = L[yer];
   const adres = `https://maps.google.com/maps?q=${en},${boy}&t=${gorunum}&z=${z}&hl=tr&output=embed`;
-  app.innerHTML = `<div class="w"><h1>${ad}</h1><div class="row"><button id="hg">‹ Haritalar</button></div>
-    <div class="row">${L.map((x, i) => `<button data-y="${i}" aria-pressed="${i === yer}">${x[0]}</button>`).join("")}</div>
-    <div class="row"><button data-g="k" aria-pressed="${gorunum === "k"}">Uydu (yer şekilleri)</button><button data-g="m" aria-pressed="${gorunum === "m"}">Yol haritası</button></div>
+  app.innerHTML = ust() + `<div class="w"><div class="arac"><div class="serit" id="yerler">${L.map((x, i) => `<button data-y="${i}" aria-pressed="${i === yer}">${x[0]}</button>`).join("")}</div>
+    <div class="alt"><span class="ikili"><button data-gr="k" aria-pressed="${gorunum === "k"}">Uydu</button><button data-gr="m" aria-pressed="${gorunum === "m"}">Yol</button></span></div></div>
     ${navigator.onLine ? `<iframe class="gh" src="${adres}" title="${isim}, Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allowfullscreen></iframe>` : `<p class="tip">Coğrafi harita için internet gerekiyor.</p>`}
     <div class="kut"><h3 style="margin-top:0">${isim}</h3><p>${not}</p></div>
     <p class="not">Harita Google Haritalar'dan gelir; bu bölümü açınca cihazın Google'a bağlanır. Haritada iki parmakla yakınlaşabilirsin.</p></div>`;
   geri();
   app.querySelectorAll("[data-y]").forEach(b => b.onclick = () => { yer = +b.dataset.y; cografi(); });
-  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { gorunum = b.dataset.g; cografi(); });
+  app.querySelectorAll("[data-gr]").forEach(b => b.onclick = () => { gorunum = b.dataset.gr; cografi(); });
+  const se = $("#yerler"), sc = se.querySelector("[aria-pressed=true]"); se.scrollLeft = sc.offsetLeft - se.offsetLeft - (se.clientWidth - sc.offsetWidth) / 2;
 }
 
 async function harita() {
@@ -144,9 +145,8 @@ async function harita() {
   if (COGRAFI[sekme]) return cografi();
   const adres = location.hash;
   const dugme = (l, secili, ad) => l.map(([k, a]) => `<button data-${ad}="${k}" aria-pressed="${k === secili}">${a}</button>`).join("");
-  app.innerHTML = `<div class="w"><h1>${GIRIS.find(g => g[0] === sekme)[1]}</h1><div class="row"><button id="hg">‹ Haritalar</button></div>
-    ${sekme === "tr" ? `<div class="row">${dugme(Object.entries(KATMAN).map(([k, v]) => [k, v[0]]), katman, "kt")}</div>` : ""}
-    <div class="row"><button id="yk" aria-label="Haritayı büyüt">Büyüt +</button><button id="kc" aria-label="Haritayı küçült">Küçült −</button><button class="pri" id="bul2">Haritada bul oyunu</button></div>
+  app.innerHTML = ust() + `<div class="w"><div class="arac">${sekme === "tr" ? `<div class="serit">${dugme(Object.entries(KATMAN).map(([k, v]) => [k, v[0]]), katman, "kt")}</div>` : ""}
+    <div class="alt"><span class="ikili"><button id="kc" aria-label="Haritayı küçült">−</button><button id="yk" aria-label="Haritayı büyüt">+</button></span><button class="pri" id="bul2">Haritada bul oyunu</button></div></div>
     <div id="oy"></div><div class="hr"><p>Harita yükleniyor...</p></div><div id="bilgi" class="kut" hidden></div><div id="ac"></div></div>`;
   geri();
   app.querySelectorAll("[data-kt]").forEach(b => b.onclick = () => { katman = b.dataset.kt; harita(); });

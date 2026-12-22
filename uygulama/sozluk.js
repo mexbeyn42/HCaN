@@ -1286,3 +1286,4 @@ başkent=devletin yönetildiği şehir
 sınır=iki ülkeyi ayıran çizgi
 `
 };
+const SOZLUK_SAYI = {"turkce": 6780, "deyim": 1853, "ingilizce": 4821, "esanlam": 1405, "zit": 356, "terim": 40, "teknoloji": 89, "cografya": 57};

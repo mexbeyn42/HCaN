@@ -215,7 +215,7 @@ async function istSekme(yp, u) {
   const L = u.l, acik = L.filter(x => u.simdi - x.son < 150), say = f => L.filter(f).length, top = k => L.reduce((n, x) => n + +x[k], 0);
   const sira = (k, yaz) => L.filter(x => x.rol === "ogrenci" && +x[k]).sort((a, b) => b[k] - a[k]).slice(0, 10).map(x => `<li><a href="#uye-${esc(x.id)}">${isim(x.id, x.ad, x.rol)}</a>: <b>${yaz(x[k])}</b></li>`).join("") || "<li>Henüz veri yok.</li>";
   const bek = L.filter(x => x.durum === "bekliyor"), T = Object.values(KONU), enc = j ? Math.max(1, ...j.gunler.map(g => +g.sn)) : 1;
-  const sozSay = Object.values(SOZLUK).reduce((n, t) => n + t.trim().split("\n").length, 0);
+  const sozSay = Object.values(SOZLUK_SAYI).reduce((n, x) => n + x, 0);
   $("#yp").innerHTML = (hata ? `<p class="tip">${esc(hata)} Ayrıntılı bölümler için supabase/profil.sql dosyasını çalıştır.</p>` : "") +
     `<div class="row"><a class="btn" href="#iletisim">Mesajlar${j && +j.mesaj ? ` <b class="rozet">${+j.mesaj}</b>` : ""}</a><a class="btn" href="#cevrim">Çevrim içi</a><button id="csv">Üye listesini indir</button><button id="yn">Yenile</button></div>
     <h2>Üyeler</h2>${kutu([["Toplam", L.length], ["Çevrim içi", acik.length], ["Onay bekleyen", bek.length], ["Askıda", say(x => x.durum === "askida")], ...Object.entries(ROL).map(([k, a]) => [a, say(x => x.rol === k)])])}
@@ -263,7 +263,7 @@ async function sureYaz(el, id) {
 
 // Ana sayfanın en altı: forum tarzı sayı kartları
 async function sayilar() {
-  const T = Object.values(KONU), soz = Object.values(SOZLUK).reduce((n, t) => n + t.trim().split("\n").length, 0);
+  const T = Object.values(KONU), soz = Object.values(SOZLUK_SAYI).reduce((n, x) => n + x, 0);
   const kart = (i, a, b, id) => `<div class="kr">${simge(i)}<span>${a}<b ${id ? `id="${id}"` : ""}>${b}</b></span></div>`;
   app.insertAdjacentHTML("beforeend", `<div id="syc" class="w"><div class="kr genis">${simge("ilerleme")}<span>Şu anda uygulamamızda<b><span id="c-akt">…</span> kullanıcı aktif</b><small id="c-ay"></small></span><a class="btn" href="#canli">Çevrim içi kullanıcılar</a></div>
   <div class="krlar">${kart("sozluk", "Konular", T.length)}${kart("deneme", "Sorular", T.reduce((n, t) => n + t.s.length, 0).toLocaleString("tr-TR"))}${kart("rehber", "Kullanıcılar", "…", "c-uye")}${kart("profil", "Son üye", "…", "enyeni")}${kart("yanlislar", "Çözülen testler", "…", "c-test")}${kart("sohbet", "Sözlük maddesi", soz.toLocaleString("tr-TR"))}</div></div>`);

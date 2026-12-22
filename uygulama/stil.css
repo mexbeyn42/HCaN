@@ -393,3 +393,29 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 /* Dinle düğmesi: küçük, paylaşın yanında */
 .band .geri{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .band .geri .ses{display:contents}.band .geri .ses button{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 10px;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}.band .geri .ses .sg{width:13px;height:13px}.band .geri .ses p{flex-basis:100%;margin:0;font-size:13px}
+
+/* Sözlük ve harita araç kutusu */
+.band h1 .sg{width:28px;height:28px;flex:none}.band .geri>button{min-height:30px;padding:3px 10px;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.arac{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0;padding:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid #f2930d;box-shadow:0 2px 6px #0001}
+.arac button{min-height:36px;padding:4px 12px;font-size:14px;white-space:nowrap;box-shadow:none;border:1px solid var(--line);border-bottom-width:2px}
+.arac input{width:100%;min-height:40px;margin:0}
+.serit{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.serit::-webkit-scrollbar{display:none}.serit>button{flex:0 0 auto}
+.harfler>button{min-width:40px;padding:4px 0;font-weight:800}
+.arac .alt{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft);font-weight:700}.arac .alt>button{margin-left:auto}
+.ikili{display:inline-flex}.ikili button{min-width:48px}.ikili button+button{border-left:0}
+.madde{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 10px;background:var(--card);border:1px solid var(--line);border-top:0;line-height:1.4}.madde:first-child{border-top:1px solid var(--line)}
+.madde>span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14.5px}.madde b{display:block;font-size:15px}.madde small{display:block;color:var(--soft);font-size:12px}
+.madde button{flex:0 0 34px;min-height:34px;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:none;border:1px solid var(--line)}.madde .sg{width:17px;height:17px}.madde [aria-pressed=true]{color:#f2930d;background:var(--bas)}.madde [aria-pressed=true] .sg{fill:currentColor}
+
+/* Sade konu listesi: satıra dokunulur, konu açılır */
+.kisayol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.kisayol>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:6px 2px;background:var(--card);border:1px solid var(--line);border-bottom:3px solid var(--vur);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;box-shadow:none;text-align:center;margin:0}
+.kisayol .sg{width:22px;height:22px;margin:0}
+.kat .satir{position:relative;align-items:center;cursor:pointer}.kat .satir .dugum-i::before{content:none}
+.kat .satir .bas::after{content:"";position:absolute;inset:0}
+.kat .satir .dugum-g{flex:1;min-width:0;padding:10px}.kat .satir small.ist{display:flex;justify-content:flex-start;gap:10px;font-size:12.5px;color:var(--soft)}
+.kat .satir small.ist>.gz{margin-left:auto}
+.kat .satir>.pay{position:relative;z-index:1;flex:0 0 40px;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:0;background:none;border:0;box-shadow:none;color:var(--soft)}
+.kat-alt{justify-content:center}.kat-alt button{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px}
+.kat .satir .dugum-i{border-left:0}
+.band .w{border-left:1px solid var(--line)}

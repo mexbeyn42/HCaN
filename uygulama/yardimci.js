@@ -30,7 +30,7 @@ let sozler;
 function sozluktenBul(m) {
   sozler ||= Object.entries(SOZLUK).flatMap(([tur, t]) => t.trim().split("\n").map(l => { const i = l.indexOf("="); return { tur, k: l.slice(0, i), v: l.slice(i + 1) }; }));
   const s = sade(m).replace(/[?!"“”.]/g, "").trim(), ing = /ingilizce/.test(s), turkce = /türkçe/.test(s);
-  const ara = s.replace(/\b(ne demek(tir)?|ne anlama gelir|anlamı( ne(dir)?)?|ingilizce(si)?( ne(dir)?| nasıl (denir|söylenir))?|türkçe(si)?( ne(dir)?)?|sözcüğü(nün)?|kelimesi(nin)?|deyimi(nin)?|atasözü(nün)?|nedir|ne)\b/gu, " ").replace(/(?<![\p{L}])(ingilizcesi?|türkçesi?|anlamı|sözcüğünün|kelimesinin)(?![\p{L}])/gu, " ").replace(/['’]\p{L}+/gu, "").replace(/\s+/g, " ").trim();
+  const ara = s.replace(/\b(ne demek(tir)?|ne anlama gelir|anlamı( ne(dir)?)?|ingilizce(si)?( ne demek(tir)?| ne(dir)?| nasıl (denir|söylenir))?|türkçe(si)?( ne demek(tir)?| ne(dir)?)?|sözcüğü(nün)?|kelimesi(nin)?|deyimi(nin)?|atasözü(nün)?|nedir|ne)\b/gu, " ").replace(/(?<![\p{L}])(ingilizcesi?|türkçesi?|anlamı|sözcüğünün|kelimesinin)(?![\p{L}])/gu, " ").replace(/['’]\p{L}+/gu, "").replace(/\s+/g, " ").trim();
   if (!ara) return;
   const es = /eş anlam/.test(s), zit = /(zıt|karşıt) anlam/.test(s);
   if (es || zit) {
@@ -206,6 +206,7 @@ App.cevapla = async m => {
   if (/^(merhaba|selam|günaydın|iyi günler|iyi akşamlar)[\s!.,]*(emir)?[\s!.]*$/.test(s)) return { m: "Merhaba! Ders sorusu, işlem ya da sözcük sorabilirsin. \"Neler sorabilirim\" yazarsan anlatırım." };
   if (/^(teşekkür|sağ ?ol)/.test(s)) return { m: "Rica ederim. Başka sorun olursa buradayım." };
   const yardim = () => { const y = /(nasıl|nerede|nereden|unuttum|değiş|ekle|neler|kimsin|yardım|nedir bu|yapabilir)/.test(s) && YARDIM.find(x => x[0].test(s)); return y ? { m: y[1], baglar: y[2] } : null; };
+  await App.sozlukYukle?.();
   return await kayit(s) || pratik(s) || hesapla(m) || yardim() || uygulama(s) || sozluktenBul(m) || bankadan(s) || dersBul(m) ||
     (t => t.length ? { m: "Bununla ilgili konular:", baglar: t.slice(0, 5).map(t => [t.id, t.ad]) } : null)(konuBul(s)) ||
     { bulunamadi: 1, m: "Bunu uygulamada bulamadım. Daha kısa yazmayı dene (örnek: \"kesir nedir\"). İstersen İletişim bölümünden sorabilirsin.", baglar: [["iletisim", "İletişim"]] };

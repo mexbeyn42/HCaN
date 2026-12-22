@@ -1,0 +1,9 @@
+Büyük sözlük (sozluk-buyuk.js) şu açık kaynaklardan arac/sozluk.py ile üretilmiştir; maddeler seçilmiş ve kısaltılmıştır.
+
+- Türkçe tanımlar, deyimler, eş ve zıt anlamlar: Turkish WordNet (KeNet), StarlangSoftware.
+  https://github.com/StarlangSoftware/TurkishWordNet  (GPL-3.0; npm paketi "nlptoolkit-wordnet": ISC)
+- İngilizce - Türkçe: FreeDict eng-tur, https://github.com/freedict/fd-dictionaries  (GPL-2.0 veya sonrası)
+- Sözcük sıklığı: FrequencyWords, https://github.com/hermitdave/FrequencyWords
+- İngilizce sözcük listesi: https://github.com/first20hours/google-10000-english
+
+sozluk-buyuk.js, bu kaynakların lisansı olan GPL-3.0 koşullarıyla dağıtılır.
