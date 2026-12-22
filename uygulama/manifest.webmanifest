@@ -10,8 +10,8 @@
   "background_color": "#e9e9ea",
   "theme_color": "#e9e9ea",
   "icons": [
-    { "src": "ikon/bilgin-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "ikon/bilgin-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "ikon/bilgin-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "ikon/bilgin2-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/bilgin2-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/bilgin2-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

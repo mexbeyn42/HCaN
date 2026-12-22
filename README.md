@@ -9,7 +9,7 @@ Adres: https://mexbeyn42.github.io/HCaN/
 - `supabase/` : üyelik ve kayıtlar için veritabanı kurulumu
 - `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
 - `arac/paylas.js` : konu paylaşım sayfaları ve önizleme resimleri (konu eklenince yeniden çalıştır)
-- `arac/ikon.py`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
+- `arac/ikon.js`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
 
 ## Üyelik kurulumu (bir kez)
 1. https://supabase.com adresinde ücretsiz hesap aç, **New project** de.
