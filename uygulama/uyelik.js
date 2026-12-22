@@ -24,7 +24,7 @@ async function yetki(islem) {
   const { data, error } = await islem;
   if (!error) return data;
   if (!error.status) throw AG();
-  const e = new Hata(/database error saving/i.test(error.message) ? "Kayıt güvenlik denetiminden geçemedi. Sayfayı yenileyip bir dakika sonra yeniden dene." : TR[error.code] || "İşlem yapılamadı: " + error.message); e.dogrula = error.code === "email_not_confirmed"; throw e;
+  const e = new Hata(/database error saving|^emir: /i.test(error.message) ? "Kayıt güvenlik denetiminden geçemedi. Sayfayı yenileyip bir dakika sonra yeniden dene." : TR[error.code] || "İşlem yapılamadı: " + error.message); e.dogrula = error.code === "email_not_confirmed"; throw e;
 }
 const cikisYap = () => SB.auth.signOut({ scope: "local" }).catch(() => {});
 /** Oturum açık; üyelik onaylı değilse kapatır ve nedenini söyler. */

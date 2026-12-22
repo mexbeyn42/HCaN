@@ -158,7 +158,7 @@ function uyeSekme(yp, u) {
   form(yp.querySelector("#ue"), async v => {
     const email = v.eposta.trim().toLowerCase(), ad = v.ad.trim();
     const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, rol: v.rol, ...await App.sohbet.koruma.al() } } });
-    if (error) throw new Error(/already/i.test(error.message) ? "Bu e-posta zaten kayıtlı." : /database/i.test(error.message) ? "Eklenemedi. Ayarlar sekmesinden kayıtların açık olduğunu denetle ve yeniden dene." : "Eklenemedi: " + error.message);
+    if (error) throw new Error(/already/i.test(error.message) ? "Bu e-posta zaten kayıtlı." : /database|^emir: /i.test(error.message) ? "Eklenemedi. Ayarlar sekmesinden kayıtların açık olduğunu denetle ve yeniden dene." : "Eklenemedi: " + error.message);
     if (!data.user || (data.user.identities && !data.user.identities.length)) throw new Error("Bu e-posta zaten kayıtlı.");
     await rpc("emir", "uye-duzenle", { id: data.user.id, ad, rol: v.rol, durum: "etkin" });
     const bilgi = `${ad} eklendi. E-posta: ${email}, şifre: ${v.sifre}`;
