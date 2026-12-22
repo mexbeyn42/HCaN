@@ -69,3 +69,6 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 2. **Edge Functions** > **Deploy a new function** > **Via Editor**; ad: `bildir`; `supabase/functions/bildir/index.ts` içeriğini yapıştır > **Deploy function**.
 3. İşlevin ayarlarında **Verify JWT** seçeneğini kapat ve kaydet (kimlik denetimi kodun içinde yapılır).
 4. Uygulamada **Mesajlar** > **Bildirimleri aç** > **Deneme bildirimi gönder**.
+
+## İstek bölümü (bir kez)
+**SQL Editor** > `supabase/istek.sql` > **Run**.

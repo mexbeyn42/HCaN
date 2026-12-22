@@ -165,3 +165,24 @@ header .logo img{object-fit:contain}
 @media(max-width:350px){header #menu>a,header #md{font-size:10px;letter-spacing:-.2px}header .logo img{width:42px}header nav{gap:2px;padding-inline:4px}}
 #ben{position:relative}#ben .r3{position:absolute;top:-6px;right:-4px;margin:0;border:2px solid var(--sky)}
 header #ben .av{max-width:100%}
+
+/* Hava durumu ve gece / gündüz */
+.hv-sira{display:flex;gap:8px;align-items:flex-start;margin:8px 0;max-width:520px}#hava{flex:1;min-width:0}
+.hv{border-radius:16px;padding:10px 12px;color:#fff;background:linear-gradient(135deg,#1d5c94,#2f7fb8)}.hv.gece{background:linear-gradient(135deg,#1b2447,#3a3f6e)}
+.hv svg{width:22px;height:22px}.hv-ust{display:flex;align-items:center;gap:10px}.hv-ust>b{font-size:34px;line-height:1}.hv-s svg{width:42px;height:42px}
+.hv-ad{display:block;line-height:1.3;min-width:0}.hv-ad strong{display:block;font-size:15px}.hv-ad small{font-size:12px}
+.hv-gun{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:8px;border-top:1px solid #ffffff40;padding-top:6px}.hv-gun span{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3;font-size:13px}
+.hv-alt{display:flex;justify-content:space-between;margin:6px 0 0;font-size:12px}.hv-alt a{text-decoration:underline;padding:4px 0}
+.hv-bos{margin:0;padding:10px 12px;background:var(--card);border-radius:14px;font-size:15px}
+.gg{flex:none;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink)}.gg svg{width:24px;height:24px}
+.gg.don svg{animation:ggdon .5s ease-out}@keyframes ggdon{from{rotate:-120deg;scale:.4}}
+.hv-liste{display:grid;gap:6px}.hv-liste button{text-align:left}
+/* İstek */
+#if label{display:block;font-weight:800;margin:10px 0}#if select,#if textarea,.ist-c select,.ist-c textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px;margin:4px 0 8px}
+.ist{margin-top:10px}.ist-d{display:inline-block;border-radius:99px;padding:0 10px;font-size:13px;font-weight:800;background:#1f5f99;color:#fff}.ist-d[data-d="1"]{background:#8a5a00}.ist-d[data-d="2"]{background:#5b4b9a}.ist-d[data-d="3"]{background:#0c7442}.ist-d[data-d="4"]{background:#6b7480}
+/* Renk seçenekleri */
+:root:root[data-renk=yesil]{--act:light-dark(#176b4a,#23805c);--sky:light-dark(#d9e8e0,#19251f);--bg:light-dark(#edf2ef,#131815)}
+:root:root[data-renk=mor]{--act:light-dark(#5b3fa0,#6f52b8);--sky:light-dark(#e3ddee,#211d2e);--bg:light-dark(#f0eef5,#16141c)}
+:root:root[data-renk=turuncu]{--act:light-dark(#9a4a0c,#a85a18);--sky:light-dark(#eee3d8,#28201a);--bg:light-dark(#f4f0ec,#181512)}
+:root[data-theme=dark][data-renk=yesil] #menu a[aria-current]{color:#86dcb6}:root[data-theme=dark][data-renk=mor] #menu a[aria-current]{color:#c6b2f5}:root[data-theme=dark][data-renk=turuncu] #menu a[aria-current]{color:#f5bd8c}
+#dig{max-height:calc(100vh - 80px);overflow-y:auto}

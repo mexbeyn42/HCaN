@@ -48,7 +48,7 @@ function menuCiz() {
   if (!u) return App.menu([]);
   const y = u.rol === "yonetici";
   App.menu([["ana", "Dersler"], ["rehber", "Üyeler"], ["sozluk", "Sözlük"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
-    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["sohbet", "Mesajlar"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["profil", "Profilim"]]);
+    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["sohbet", "Mesajlar"], ["istek", y ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
@@ -140,6 +140,8 @@ function gizlilik() {
   <li><b>Sor EMİR:</b> Sorun saklanmaz. Cevap önce uygulamadaki ders notlarından ve sözlükten bulunur. Bulunamazsa ya da "İnternette de ara" düğmesine dokunursan, sorunun anahtar sözcükleri Vikipedi'ye gönderilir; bunu Sor EMİR sayfasından kapatabilirsin. "Google'da ara" bağlantısı Google'ı açar.</li>
   <li><b>Doğum günü, memleket, kan grubu:</b> Yazmak zorunlu değildir. Sen, yönetici ve seni takip eden öğretmenin ya da velin görür. Kutlamayı açık bırakırsan doğum gününde adın (yaşın değil) bütün üyelere gösterilir. Ana sayfada en yeni üyenin adı da görünür.</li>
   <li><b>Üyeler listesi ve dosyalar:</b> Onaylı üyeler listede birbirini görür ve mesajla resim ya da PDF (en çok 5 MB) gönderebilir. Dosyayı gönderen, alan ve yönetici açabilir. Uygulama sahibi istediği üyeyi listeden gizleyebilir.</li>
+  <li><b>Hava durumu:</b> Cihazının konumu alınmaz. Ayarlarda seçilen yerin koordinatı Open-Meteo hava durumu servisine gönderilir; adın ya da hesabın gönderilmez.</li>
+  <li><b>İstekler:</b> Yazdığın istekleri sen ve yönetici görür.</li>
   <li><b>Telefon bildirimi:</b> İstersen açarsın. Cihazının bildirim adresi saklanır; bildirim Google, Apple ya da tarayıcı üreticisinin servisinden geçer ve mesajın içeriğini taşımaz. Profilim ya da Mesajlar sayfasından kapatabilirsin.</li>
   <li><b>Şu an sitede:</b> Onaylı üyeler, sitede kimlerin olduğunu ve o an hangi sayfaya baktığını görebilir. Mesajların içeriği bu ekranda görünmez. Gizlenen üyeler başkalarına gösterilmez.</li>
   <li><b>Ziyaretçi sayısı:</b> Giriş yapmamış cihazlar yalnızca rastgele bir numarayla sayılır; numara birkaç dakika sonra veritabanından silinir.</li>
@@ -242,6 +244,16 @@ const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f
   if (GELEN.get("access_token") || GELEN.get("error")) history.replaceState(null, "", GERI);
   if (session && tur === "recovery") { yenileme = true; return App.basla(); }
   const eski = al("sinif4-uye");
+  if (session && eski && !GELEN.get("access_token")) {
+    // Açılışta bekletme: kayıtlı üyeyle hemen çiz, sunucu denetimi arkadan yapılır.
+    if (document.readyState === "loading") await new Promise(t => addEventListener("DOMContentLoaded", t));
+    App.uye = eski; App.bagla(eski.id, null); menuCiz(); App.basla();
+    const dene = async () => {
+      try { acik = (await api("ben")).acik; iceri(await uyeAl()); App.git(false); }
+      catch (x) { if (x.ag) return addEventListener("online", dene, { once: true }); await cikisYap(); bildirim = [x.message, 1]; disari(); }
+    };
+    return dene();
+  }
   if (session) {
     try { acik = (await api("ben")).acik; iceri(await uyeAl()); }
     catch (x) { if (x.ag && eski) { App.uye = eski; App.bagla(eski.id, null); menuCiz(); addEventListener("online", async () => { try { iceri(await uyeAl()); } catch (y) { if (!y.ag) disari(); } }, { once: true }); } else { await cikisYap(); ayarla("sinif4-uye", null); mesaj = tur === "signup" ? "E-posta adresin doğrulandı. " + x.message : x.message; hata = tur !== "signup"; } }

@@ -26,10 +26,11 @@ const resim = r => r.c ? `<figure class="res">${met(r.c)}</figure>` : `<figure c
 
 // ---- Görünüm: tema ve yazı boyu
 const ayar = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === "" ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-function gorunum() { const t = ayar.get("sinif4-tema") || "light", k = document.documentElement; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; k.style.setProperty("--fs", ({ k: 16, b: 21, c: 24 }[ayar.get("sinif4-yazi")] || 18) + "px"); }
+function gorunum() { let t = ayar.get("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = ayar.get("sinif4-renk"); if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; if (r) k.dataset.renk = r; else delete k.dataset.renk; k.style.setProperty("--fs", ({ k: 16, b: 21, c: 24 }[ayar.get("sinif4-yazi")] || 18) + "px"); }
 gorunum();
-const gorunumKutu = () => { const t = ayar.get("sinif4-tema") || "", y = ayar.get("sinif4-yazi") || ""; const d = (ad, s, v, l) => `<h3 style="margin-top:18px">${ad}</h3><div class="row">${l.map(([k, a]) => `<button data-g="${s}" data-v="${k}" aria-pressed="${k === v}">${a}</button>`).join("")}</div>`;
-  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["auto", "Cihazla aynı"]]) + d("Yazı boyu", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]); };
+setInterval(gorunum, 6e4);
+const gorunumKutu = () => { const t = ayar.get("sinif4-tema") || "", r = ayar.get("sinif4-renk") || "", y = ayar.get("sinif4-yazi") || ""; const d = (ad, s, v, l) => `<h3 style="margin-top:18px">${ad}</h3><div class="row">${l.map(([k, a]) => `<button data-g="${s}" data-v="${k}" aria-pressed="${k === v}">${a}</button>`).join("")}</div>`;
+  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Renk", "sinif4-renk", r, [["", "Mavi"], ["yesil", "Yeşil"], ["mor", "Mor"], ["turuncu", "Turuncu"]]) + d("Yazı boyu", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + "<div data-hava-ayar></div>"; };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-g]"); if (!b) return; ayar.set(b.dataset.g, b.dataset.v); gorunum(); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
 
 // ---- Kayıt: cihazda hemen, hesapta arkadan. Birleştirme hiçbir ilerlemeyi geri almaz.
@@ -205,7 +206,7 @@ function git(kaydir = true) {
   if (s) dersS(s); else if (Object.hasOwn(KONU, h)) konuS(KONU[h]); else ({ deneme, yanlislar, ilerleme, gorunum: gorunumS, ...App.sayfa }[h] || ana)();
   if (kaydir) scrollTo(0, 0);
 }
-const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Görünüm</h1>${gorunumKutu()}</div>`; };
+const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1>${gorunumKutu()}</div>`; };
 // Üst şeritte az sayıda ana bağlantı; kalanlar "Menü" düğmesinin altında.
 const menu = (l, diger) => {
   const bag = ([h, a]) => `<a href="#${h}">${simge(h)}<span>${a}</span></a>`;
@@ -221,7 +222,7 @@ const menuIsaret = () => {
 document.addEventListener("click", e => { if (e.target.closest?.("#md")) menuAc($("#dig").hidden); else menuAc(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
 // uyelik.js bu nesneyi kullanır; sunucu yoksa uygulama üyeliksiz çalışır.
-window.App = { $, app, esc, git, menu, ikon, cubuk, gorunumKutu, uye: null, sayfa: {}, birles, bos, esle,
+window.App = { tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, uye: null, sayfa: {}, birles, bos, esle,
   oku: () => S, ders: () => /^(?!ana$|$)/.test(location.hash.slice(1)) && (!!sinav || Object.hasOwn(KONU, location.hash.slice(1))),
   yuzde: (d, s) => { const y = S; S = { ...bos(), ...d }; const p = yuzde(s); S = y; return p; },
   bagla(kimlik, d) { clearTimeout(zam); depo = null; AN = "sinif4-v1" + (kimlik ? "-" + kimlik : ""); yukle(); depo = d; },
