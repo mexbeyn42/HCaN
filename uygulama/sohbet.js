@@ -139,44 +139,25 @@ async function ekleriAc(el) {
 }
 const ekKutu = m => m.dosya ? `<div class="ek" data-ek="${esc(m.dosya)}" data-ad="${esc(m.dosya_ad)}">Dosya yükleniyor...</div>` : "";
 
-// ---- Yeni mesaj bildirimi: profil resminde sayı, menüde sayı ve açılan bildirim kutusu
-let yeni = 0, yonetim = 0, sayilar = {}, kimde = null, bakiliyor = false;
+// ---- Okunmamış mesaj sayısı: profil resminde kırmızı rakam; mesaj okunana kadar kalır.
+let yeni = 0, yonetim = 0, kimde = null, bakiliyor = false;
 const rozetKoy = (el, n, sinif) => { if (!el) return; let b = el.querySelector("." + sinif); if (!n) { b?.remove(); return; } if (!b) el.insertAdjacentHTML("beforeend", `<b class="rozet ${sinif}"></b>`), b = el.lastElementChild; const t = n > 99 ? "99+" : String(n); if (b.textContent !== t) b.textContent = t; };
 function isaretle() {
   const n = yeni + yonetim;
   rozetKoy($("#ben"), n, "r3");
-  rozetKoy($('#menu a[href="#sohbet"]'), yeni, "r2");
   rozetKoy($('#app a.btn[href="#sohbet"]'), yeni, "r4");
-  $("#ben")?.setAttribute("aria-label", n ? `Profilim, ${n} yeni mesaj` : "Profilim");
+  $("#ben")?.setAttribute("aria-label", n ? `Profilim, ${n} okunmamış mesaj` : "Profilim");
   if (n) navigator.setAppBadge?.(n)?.catch(() => {}); else navigator.clearAppBadge?.()?.catch(() => {});
 }
-let kapat = 0;
-function bildirim(baslik, metin, adres) {
-  $("#bld")?.remove(); clearTimeout(kapat);
-  document.body.insertAdjacentHTML("beforeend", `<div id="bld" role="alert"><a href="${esc(adres)}"><b>${esc(baslik)}</b><span>${esc(metin)}</span></a><button type="button" aria-label="Bildirimi kapat">✕</button></div>`);
-  const el = $("#bld"); el.querySelector("a").onclick = () => el.remove(); el.querySelector("button").onclick = () => el.remove();
-  kapat = setTimeout(() => el.remove(), 9000);
-  navigator.vibrate?.(150);
-}
 async function sayiYenile() {
-  if (!SB || !App.uye) { kimde = null; yeni = yonetim = 0; sayilar = {}; $("#bld")?.remove(); return; }
+  if (!SB || !App.uye) { kimde = null; yeni = yonetim = 0; return; }
   if (document.hidden || bakiliyor) return;
   bakiliyor = true;
   try {
-    const kim = App.uye.id, ilk = kimde !== kim;
-    if (ilk) { yeni = yonetim = 0; sayilar = {}; }
+    const kim = App.uye.id; if (kimde !== kim) { yeni = yonetim = 0; kimde = kim; }
     const [n, y] = await Promise.all([rpc("okunmamis").then(j => +j.n).catch(() => yeni), SB.rpc("emir_ek", { i: "okunmamis", v: {} }).then(r => r.error ? yonetim : +r.data.n, () => yonetim)]);
     if (App.uye?.id !== kim) return;
-    const artti = n > yeni, yonArtti = y > yonetim; kimde = kim; yeni = n; yonetim = y; isaretle();
-    if (artti) {
-      // Kimden geldiğini bulmak için konuşma listesine yalnızca sayı artınca bakılır.
-      const l = (await rpc("konusmalar")).l.filter(k => +k.yeni), k = l.find(k => +k.yeni > (sayilar[k.id] || 0));
-      sayilar = Object.fromEntries(l.map(k => [k.id, +k.yeni]));
-      if (App.uye?.id !== kim) return;
-      if (ilk) bildirim("Mesajların var", `${n} okunmamış mesajın var.`, "#sohbet");
-      else if (k && location.hash !== "#sohbet-" + k.id) bildirim("Yeni mesaj: " + (k.nick || k.ad), String(k.metin).slice(0, 80), "#sohbet-" + k.id);
-    } else if (!n) sayilar = {};
-    if (yonArtti && !location.hash.startsWith("#iletisim") && !(artti && !ilk)) bildirim("İletişim: yeni mesaj", `${y} okunmamış iletişim mesajın var.`, "#iletisim");
+    yeni = n; yonetim = y; isaretle();
   } catch {} finally { bakiliyor = false; }
 }
 new MutationObserver(isaretle).observe($("#menu").parentElement, { childList: true, subtree: true });

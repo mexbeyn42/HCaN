@@ -41,7 +41,7 @@ async function profil(id) {
   if (!$("#pr")) return;
   profiller[p.id] = { nick: p.nick, foto: p.foto, rol: p.rol };
   const bilgi = [["Sınıf / şube", p.sube], ["En sevdiği ders", p.ders], ["Hedefi", p.hedef], ["Hakkında", p.hakkinda]];
-  $("#pr").innerHTML = `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div><div id="ekb"></div>` + (benim ? `<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a></div><div id="bk"></div>` : "") +
+  $("#pr").innerHTML = `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="aile"></div><div id="sr"></div><div id="ekb"></div>` + (benim ? `<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a></div><div id="bk"></div>` : "") +
     (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn pri" href="#sohbet-${esc(p.id)}">Mesaj gönder</a><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`
       : `<form id="pf"><label class="al" for="rs">Profil resmi (kare olarak kırpılır)<input id="rs" type="file" accept="image/*"></label><div class="row"><button type="button" id="rk" ${p.foto ? "" : "hidden"}>Resmi kaldır</button></div>
       <label class="al" for="nick">Takma ad<input id="nick" name="nick" maxlength="20" value="${esc(p.nick)}" autocomplete="off"></label>
@@ -54,12 +54,31 @@ async function profil(id) {
   // Kendi profilinde ek bilgiler formu, profil formunun altında durur.
   if (benim) { $("#pr").append($("#ekb")); App.sohbet.bildirimKutu($("#bk")); }
   App.sosyal.profil($("#ekb"), p.id, benim);
+  aileYaz($("#aile"), p, benim);
   if (!benim) { if ($("#tm")) $("#tm").onclick = async e => { e.target.disabled = true; try { await rpc("emir_profil", "temizle", { id: p.id }); delete profiller[p.id]; profil(id); } catch (x) { e.target.textContent = x.message; } }; return; }
   let foto = p.foto || "";
   const goster = () => { profiller[p.id] = { ...profiller[p.id], foto }; $("#pa").innerHTML = avatar(p.id, p.ad, "buyuk"); $("#rk").hidden = !foto; };
   $("#rs").onchange = async e => { const m = $("#pf .fb"); try { if (e.target.files[0]) { foto = await kare(e.target.files[0]); goster(); m.className = "fb g"; m.textContent = "Resim hazır. Kaydetmeyi unutma."; } } catch (x) { m.className = "fb b"; m.textContent = x.message; } };
   $("#rk").onclick = () => { foto = ""; goster(); };
   form($("#pf"), async v => { await rpc("emir_profil", "kaydet", { ...v, foto }); await yukle(); return "Profilin kaydedildi."; });
+}
+
+// ---- Profilde bağlı kişiler: öğrencide anne, baba, öğretmen; velide ve öğretmende öğrenciler
+async function aileYaz(el, p, benim) {
+  if (!el) return;
+  const baslik = p.rol === "ogrenci" ? (benim ? "Ailem ve öğretmenim" : "Ailesi ve öğretmeni") : p.rol === "ogretmen" ? (benim ? "Öğrencilerim" : "Öğrencileri") : (benim ? "Çocuğum" : "Bağlı öğrencileri");
+  let l;
+  try { l = (await rpc("emir_aile", "liste", { id: p.id })).l; }
+  catch (x) {
+    if (!/kurulmadı/.test(x.message)) { el.innerHTML = ""; return; }
+    // Sunucu güncellenmeden önce: öğrenci kendi bağlarını yine görür.
+    l = benim && App.uye.baglar ? App.uye.baglar.map(b => ({ ...b, ogrencisi: false })) : [];
+    if (!l.length) { el.innerHTML = App.uye.rol === "yonetici" ? `<p class="tip">Bağlı kişiler için supabase/bildirim.sql dosyasını çalıştır.</p>` : ""; return; }
+  }
+  if (!el.isConnected) return;
+  if (!l.length && p.rol === "yonetici") return;
+  const sifat = k => !k.ogrencisi ? k.iliski || ROL[k.rol] : p.rol === "ogretmen" ? "Öğrenci" : "Çocuk";
+  el.innerHTML = `<h2>${baslik}</h2>` + (l.map(k => `<div class="cl row" style="margin-top:8px">${resimMi(k.foto) ? `<img class="av" src="${k.foto}" alt="">` : avatar(k.id, k.ad)}<a href="#profil-${esc(k.id)}" style="flex:1;min-width:0;text-decoration:none"><b>${esc(sifat(k))}:</b> ${isim(k.id, k.ad, k.rol)}</a><a class="btn" href="#sohbet-${esc(k.id)}">Mesaj</a></div>`).join("") || "<p>Henüz bağlı kimse yok. Bağlantıyı yönetici kurar ya da öğrenci takip kodunu yazar.</p>");
 }
 
 // ---- Bağlantı: yönetici isimle arayıp anne, baba ya da öğretmeni öğrenciye bağlar.

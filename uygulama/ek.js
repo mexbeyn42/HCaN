@@ -174,7 +174,7 @@ async function iletisim(id) {
 
 // Menüde okunmamış mesaj sayısı
 let yeni = 0;
-function isaretle() { for (const a of document.querySelectorAll('#menu a[href="#iletisim"], #md')) { a.querySelector(".rozet")?.remove(); if (yeni) a.insertAdjacentHTML("beforeend", `<b class="rozet">${yeni}</b>`); } }
+function isaretle() { for (const a of document.querySelectorAll('#menu a[href="#iletisim"]')) { a.querySelector(".rozet")?.remove(); if (yeni) a.insertAdjacentHTML("beforeend", `<b class="rozet">${yeni}</b>`); } }
 async function sayiYenile() { if (!SB || !App.uye || document.hidden) return; try { yeni = +(await api2("okunmamis")).n; isaretle(); } catch {} }
 new MutationObserver(() => { if (yeni && !document.querySelector("#menu .rozet")) isaretle(); }).observe($("#menu"), { childList: true });
 setInterval(sayiYenile, 60e3); setTimeout(sayiYenile, 3000);

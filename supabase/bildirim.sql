@@ -59,3 +59,23 @@ end $$;
 revoke all on function public.emir_push(text, jsonb) from public, anon, authenticated;
 grant execute on function public.emir_push(text, jsonb) to service_role;
 notify pgrst, 'reload schema';
+
+-- ---- Profilde bağlı aile ve öğretmenler (öğrencide anne / baba / öğretmen, velide ve öğretmende öğrenciler)
+create or replace function public.emir_aile(i text, v jsonb default '{}'::jsonb) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u public.uye; kim uuid;
+begin
+  select * into u from public.uye where id = auth.uid();
+  if u.id is null or u.durum <> 'etkin' then raise exception 'Üyeliğin etkin değil.' using errcode = 'PT401'; end if;
+  kim := coalesce(nullif(v->>'id', '')::uuid, u.id);
+  -- Yalnızca kendisi, yönetici ve o kişiyle bağlantılı olanlar görür.
+  if not (kim = u.id or u.rol = 'yonetici' or exists (select 1 from public.bag where (takipci = u.id and ogrenci = kim) or (takipci = kim and ogrenci = u.id))) then
+    raise exception 'Bu bilgileri görme yetkin yok.' using errcode = 'PT403'; end if;
+  return jsonb_build_object('l', coalesce((select jsonb_agg(to_jsonb(k) order by k.ad) from (
+    select t.id, t.ad, t.rol, b.iliski, b.takipci = kim as ogrencisi, coalesce(p.nick, '') as nick, coalesce(p.foto, '') as foto
+    from public.bag b join public.uye t on t.id = case when b.takipci = kim then b.ogrenci else b.takipci end
+    left join public.profil p on p.uye = t.id
+    where (b.takipci = kim or b.ogrenci = kim) and t.durum = 'etkin') k), '[]'::jsonb));
+end $$;
+revoke all on function public.emir_aile(text, jsonb) from public, anon, authenticated;
+grant execute on function public.emir_aile(text, jsonb) to authenticated;
+notify pgrst, 'reload schema';
