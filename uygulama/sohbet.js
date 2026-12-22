@@ -164,6 +164,31 @@ async function sayiYenile() {
 }
 new MutationObserver(isaretle).observe($("#menu").parentElement, { childList: true, subtree: true });
 new MutationObserver(isaretle).observe(app, { childList: true, subtree: true });
+// Yönetici: onay bekleyen üye olunca uyarı çıkar; dokununca üyenin onay sayfası açılır.
+let bekleyen = [], sonBakis = 0;
+function bekleyenYaz() {
+  const n = bekleyen.length; let k = $("#onayb");
+  rozetKoy($('#menu a[href="#panel"]'), n, "r5");
+  if (!n || location.hash === "#uye-" + bekleyen[0]?.id) { k?.remove(); return; }
+  if (!k) { k = document.createElement("a"); k.id = "onayb"; k.setAttribute("role", "status"); document.body.append(k); }
+  k.href = n === 1 ? "#uye-" + bekleyen[0].id : "#panel";
+  const t = n === 1 ? `🔔 ${bekleyen[0].ad} üyelik onayı bekliyor. Dokun.` : `🔔 ${n} yeni üye onay bekliyor. Dokun.`; if (k.textContent !== t) k.textContent = t;
+}
+async function bekleyenBak(zorla) {
+  if (!SB || App.uye?.rol !== "yonetici") { bekleyen = []; bekleyenYaz(); return; }
+  if (document.hidden || (!zorla && Date.now() - sonBakis < 25e3)) return bekleyenYaz();
+  sonBakis = Date.now();
+  const r = await SB.rpc("emir", { i: "uyeler", v: {} }); if (!r.error) bekleyen = r.data.l.filter(x => x.durum === "bekliyor");
+  bekleyenYaz();
+}
+setInterval(bekleyenBak, 7000); setTimeout(bekleyenBak, 2000);
+document.addEventListener("visibilitychange", () => bekleyenBak(true));
+addEventListener("hashchange", () => setTimeout(() => bekleyenBak(true), 800));
+// Telefon bildirimine dokununca: onay bekleyen varsa onun sayfası, yoksa mesajlar.
+App.sayfa.bildirim = async () => {
+  app.innerHTML = `<div class="w nar"><p>Yükleniyor...</p></div>`; await bekleyenBak(true);
+  location.replace(bekleyen.length === 1 ? "#uye-" + bekleyen[0].id : bekleyen.length ? "#panel" : "#sohbet");
+};
 // Yalnızca uygulama ekrandayken bakılır (pil dostu).
 setInterval(sayiYenile, 7000); setTimeout(sayiYenile, 2500);
 document.addEventListener("visibilitychange", sayiYenile);
@@ -193,7 +218,7 @@ async function bildirimKutu(el) {
   if (!el) return;
   if (!olur()) { el.innerHTML = /iPhone|iPad/.test(navigator.userAgent) ? `<p class="tip">iPhone'da kapalıyken bildirim için: Safari'de Paylaş > "Ana Ekrana Ekle" yap, sonra uygulamayı o simgeden aç.</p>` : `<p class="not">Bu tarayıcı kapalıyken bildirim göndermeyi desteklemiyor.</p>`; return; }
   const acik = Notification.permission === "granted" && !!(await abonelik().catch(() => null));
-  el.innerHTML = `<div class="cl"><p style="margin:0 0 8px"><b>Telefon bildirimi: ${acik ? "açık" : "kapalı"}</b><br><small>Uygulama kapalıyken yeni mesaj gelirse haber verilir.</small></p><div class="row" style="margin:0">${acik ? `<button type="button" data-b="dene">Deneme bildirimi gönder</button><button type="button" data-b="kapat">Kapat</button>` : `<button type="button" class="pri" data-b="ac">Bildirimleri aç</button>`}</div><p class="fb" aria-live="polite"></p></div>`;
+  el.innerHTML = `<div class="cl"><p style="margin:0 0 8px"><b>Telefon bildirimi: ${acik ? "açık" : "kapalı"}</b><br><small>Uygulama kapalıyken yeni mesaj ya da onay bekleyen üye olursa haber verilir.</small></p><div class="row" style="margin:0">${acik ? `<button type="button" data-b="dene">Deneme bildirimi gönder</button><button type="button" data-b="kapat">Kapat</button>` : `<button type="button" class="pri" data-b="ac">Bildirimleri aç</button>`}</div><p class="fb" aria-live="polite"></p></div>`;
   el.onclick = async e => {
     const b = e.target.closest("[data-b]"); if (!b) return; const m = el.querySelector(".fb"); b.disabled = true; m.className = "fb"; m.textContent = "Bekle...";
     try {

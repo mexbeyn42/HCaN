@@ -338,3 +338,16 @@ header nav{padding-right:max(10px,calc(50% - 550px))}
 #t-bilgi .kutu{margin:10px 0}#t-bilgi .kutu>h2{margin:0}#t-bilgi .kutu>form{padding:10px 12px}#t-bilgi #ekb:empty{display:none}
 .ses>button{flex:1}
 .bilgi-bar{flex-wrap:wrap}.bilgi-bar>span:first-child{white-space:normal;text-align:center}
+
+/* Panel: sade üye listesi */
+#pa2{width:100%;margin:6px 0}.ulist{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.usat{display:flex;align-items:center;gap:10px;padding:8px 10px;text-decoration:none;border-top:1px solid var(--line)}.usat:first-child{border-top:0}
+.usat .av{width:38px;height:38px}.usat>span:not(.dotw){flex:1;min-width:0}.usat small{display:block;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.usat em{font-style:normal;font-size:13px;font-weight:800;border:1px solid var(--line);border-bottom:3px solid var(--vur);border-radius:6px;padding:4px 10px}.usat.bek{background:#fde9a8;color:#222}.usat.bek small{color:#444}
+.ekle{margin-top:10px}.ekle>summary{display:block;text-align:center;list-style:none;cursor:pointer}
+/* Üye sayfası */
+.uyes>.pk{margin:10px 0}.onayk{background:#fde9a8;color:#222;border:1px solid #c99a00;border-radius:10px;padding:8px 12px;margin-bottom:10px}.onayk p{margin:4px 0;overflow-wrap:anywhere}
+.uyes details.ac{margin:6px 0}.uyes details.ac form{margin:8px 0}
+#onayb{position:fixed;left:10px;right:10px;bottom:12px;z-index:90;max-width:520px;margin:auto;padding:12px 14px;border-radius:12px;background:#b3261e;color:#fff;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 4px 14px #0006}
+#menu a[href="#panel"]{position:relative}#menu .r5{position:absolute;top:0;right:6px}
+#yp>.say{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#yp>.say div{padding:8px}
