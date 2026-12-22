@@ -39,19 +39,19 @@ function bilgi() {
   if ((!h || h === "ana") && !app_.querySelector("#soru, #tek")) return { yol: [["ana", "Ana sayfa"]], yalniz: true };
   const yol = [["ana", "Ana sayfa"]];
   let h1 = app_.querySelector(".band h1") || app_.querySelector(".w > h1:first-child");
-  let ad = yazi(h1), alt = "", rozet = "", renk = "#f2930d", resim = "⭐";
+  let goz = 0, ad = yazi(h1), alt = "", rozet = "", renk = "#f2930d";
   // Test ya da sonuç ekranı: yol, testin başladığı yere döner.
   if (app_.querySelector("#soru, #tek")) {
     const d = t?.ders || ders; if (d) yol.push([d.id, d.ad]); if (t) yol.push([t.id, t.ad]);
-    return { yol, ad: "Test", alt: app_.querySelector(".w > .row > b, .w > p")?.textContent || "", rozet, renk: d?.renk || renk, resim: "📝", h1: null };
+    return { yol, ad: "Test", alt: app_.querySelector(".w > .row > b, .w > p")?.textContent || "", rozet, renk: d?.renk || renk, h1: null };
   }
   if (t) {
-    const d = t.ders, u = d.u.find(u => u.k.includes(t)), n = App.goruntuSay?.(t.id), b = adet(t.id);
+    const d = t.ders, u = d.u.find(u => u.k.includes(t)), n = App.goruntuSay?.(t.id);
     yol.push([d.id, d.ad]); if (u) yol.push([d.id, u.ad]);
-    ad = t.ad; rozet = d.ad; renk = d.renk; resim = KSIM[t.id] || "📘";
-    alt = [`${t.s.length} soru`, n ? `👁 ${n.toLocaleString("tr-TR")}` : "", b ? `♥ ${b}` : ""].filter(Boolean).join(" · ");
+    ad = t.ad; rozet = d.ad; renk = d.renk;
+    alt = `${t.s.length} soru`; goz = n || 0;
   } else if (ders) {
-    const k = ders.u.flatMap(u => u.k); ad = ders.ad; renk = ders.renk; resim = "📚";
+    const k = ders.u.flatMap(u => u.k); ad = ders.ad; renk = ders.renk;
     alt = `${ders.u.length} ünite · ${k.length} konu · ${k.reduce((n, x) => n + x.s.length, 0)} soru`;
   } else {
     const kok = h.startsWith("uye-") ? "rehber" : h;
@@ -60,9 +60,8 @@ function bilgi() {
     if (app_.querySelector("#sg, #hg")) yol.push([kok, AD[kok], app_.querySelector("#sg") ? "#sg" : "#hg"]);
     ad ||= AD[kok] || "Bilgin";
     const p = h1?.nextElementSibling; if (p?.tagName === "P" && !p.className && !p.id) alt = p.textContent;
-    resim = { sozluk: "📖", harita: "🗺️", sor: "💡", profil: "👤", panel: "🛠️", sohbet: "💬", rehber: "👥", deneme: "📝", tarih: "🗓️", istek: "📮", ilerleme: "📈", yanlislar: "🔁" }[kok] || resim;
   }
-  return { yol, ad, alt, rozet, renk, resim, h1 };
+  return { yol, ad, alt, rozet, renk, h1, goz };
 }
 function ciz() {
   kalpler();
@@ -73,7 +72,7 @@ function ciz() {
   if (x.h1) { x.h1.classList.add("konum-gizli"); const p = x.h1.nextElementSibling; if (x.alt && p?.tagName === "P" && p.textContent === x.alt) p.classList.add("konum-gizli"); }
   const band = app_.querySelector(".band");
   if (band) band.classList.toggle("bos", !band.querySelector(".geri > :not(a):not(#sg):not(#hg)"));
-  const k = JSON.stringify([x.yol, x.ad, x.alt, x.rozet, x.renk, x.resim, x.yalniz]);
+  const k = JSON.stringify([x.yol, x.ad, x.alt, x.rozet, x.renk, x.goz, x.yalniz]);
   if (kutu.dataset.k === k) return;
   kutu.dataset.k = k; kutu.style.setProperty("--c", x.renk);
   // Yolun son adımı bulunulan yerdir (konuda ünite; başlık zaten alttaki kutudadır).
@@ -81,7 +80,7 @@ function ciz() {
   const adim = x.yol.map(([h, ad, d]) => `<a href="#${h}"${d ? ` data-d="${d}"` : ""}>${App.esc(ad)}</a>`);
   if (burada) adim.push(`<b aria-current="page">${App.esc(x.ad)}</b>`);
   kutu.innerHTML = `<nav aria-label="Neredesin">${adim.join(`<i aria-hidden="true">»</i>`)}</nav>` + (x.yalniz ? "" : `
-    <div class="bk"><div><h1>${x.rozet ? `<em>${App.esc(x.rozet)}</em> ` : ""}${App.esc(x.ad)}</h1>${x.alt ? `<p>${App.esc(x.alt)}</p>` : ""}</div><span class="rs" aria-hidden="true">${x.resim}</span></div>`);
+    <div class="bk"><div><h1>${x.rozet ? `<em>${App.esc(x.rozet)}</em> ` : ""}${App.esc(x.ad)}</h1>${x.alt ? `<p>${App.esc(x.alt)}${x.goz ? ` · <span class="gz">${App.GOZ}${x.goz.toLocaleString("tr-TR")}<span class="gizli"> görüntülenme</span></span>` : ""}</p>` : ""}</div></div>`);
   const n = kutu.querySelector("nav"); n.scrollLeft = n.scrollWidth;
 }
 kutu.addEventListener("click", e => {

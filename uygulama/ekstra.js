@@ -98,6 +98,7 @@ function etiket(ev, n, sinif = "") {
   if (e.dataset.n !== String(n)) { e.dataset.n = n; e.innerHTML = `${GOZ}${n.toLocaleString("tr-TR")}<span class="gizli"> görüntülenme</span>`; }
 }
 App.goruntuSay = id => +sayac?.[id] || 0;
+App.GOZ = GOZ;
 function goz() {
   if (!sayac) return;
   app.querySelectorAll('.list > a[href^="#"], a.dugum, div.dugum[data-id]').forEach(a => { const id = a.dataset.id || a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a.querySelector("small.ist") || a.querySelector(".dugum-g") || a, toplam(id)); });
@@ -105,7 +106,8 @@ function goz() {
   let alt = app.querySelector(":scope > .gz-alt");
   const bar = app.querySelector(".bilgi-bar");
   if (bar && DERS.some(d => d.id === id)) { alt?.remove(); etiket(bar, toplam(id)); return; }
-  if (!Object.hasOwn(KONU, id) && !DERS.some(d => d.id === id)) { alt?.remove(); return; }
+  // Konuda sayı üstteki başlık kutusunda yazar; altta tekrarlanmaz.
+  if (!DERS.some(d => d.id === id)) { alt?.remove(); return; }
   if (!alt || alt.nextElementSibling) { if (!alt) { alt = document.createElement("div"); alt.className = "gz-alt"; } app.append(alt); }
   etiket(alt, toplam(id), "son");
 }
