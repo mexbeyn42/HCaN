@@ -35,7 +35,8 @@ document.addEventListener("click", e => {
 const yazi = e => e ? (e.querySelector(":scope > span:last-child") || e).textContent.trim() : "";
 function bilgi() {
   const h = location.hash.slice(1), ders = DERS.find(d => d.id === h), t = Object.hasOwn(KONU, h) ? KONU[h] : null;
-  if (!App.uye || ((!h || h === "ana") && !app_.querySelector("#soru, #tek"))) return null;
+  if (!App.uye) return null;
+  if ((!h || h === "ana") && !app_.querySelector("#soru, #tek")) return { yol: [["ana", "Ana sayfa"]], yalniz: true };
   const yol = [["ana", "Ana sayfa"]];
   let h1 = app_.querySelector(".band h1") || app_.querySelector(".w > h1:first-child");
   let ad = yazi(h1), alt = "", rozet = "", renk = "#f2930d", resim = "⭐";
@@ -72,11 +73,16 @@ function ciz() {
   if (x.h1) { x.h1.classList.add("konum-gizli"); const p = x.h1.nextElementSibling; if (x.alt && p?.tagName === "P" && p.textContent === x.alt) p.classList.add("konum-gizli"); }
   const band = app_.querySelector(".band");
   if (band) band.classList.toggle("bos", !band.querySelector(".geri > :not(a):not(#sg):not(#hg)"));
-  const k = JSON.stringify([x.yol, x.ad, x.alt, x.rozet, x.renk, x.resim]);
+  const k = JSON.stringify([x.yol, x.ad, x.alt, x.rozet, x.renk, x.resim, x.yalniz]);
   if (kutu.dataset.k === k) return;
   kutu.dataset.k = k; kutu.style.setProperty("--c", x.renk);
-  kutu.innerHTML = `<nav aria-label="Neredesin">${x.yol.map(([h, ad, d]) => `<a href="#${h}"${d ? ` data-d="${d}"` : ""}>${App.esc(ad)}</a><i aria-hidden="true">›</i>`).join("")}</nav>
-    <div class="bk"><div><h1>${x.rozet ? `<em>${App.esc(x.rozet)}</em> ` : ""}${App.esc(x.ad)}</h1>${x.alt ? `<p>${App.esc(x.alt)}</p>` : ""}</div><span class="rs" aria-hidden="true">${x.resim}</span></div>`;
+  // Yolun son adımı bulunulan yerdir (konuda ünite; başlık zaten alttaki kutudadır).
+  const burada = !x.yalniz && !Object.hasOwn(KONU, location.hash.slice(1)) || app_.querySelector("#soru, #tek");
+  const adim = x.yol.map(([h, ad, d]) => `<a href="#${h}"${d ? ` data-d="${d}"` : ""}>${App.esc(ad)}</a>`);
+  if (burada) adim.push(`<b aria-current="page">${App.esc(x.ad)}</b>`);
+  kutu.innerHTML = `<nav aria-label="Neredesin">${adim.join(`<i aria-hidden="true">»</i>`)}</nav>` + (x.yalniz ? "" : `
+    <div class="bk"><div><h1>${x.rozet ? `<em>${App.esc(x.rozet)}</em> ` : ""}${App.esc(x.ad)}</h1>${x.alt ? `<p>${App.esc(x.alt)}</p>` : ""}</div><span class="rs" aria-hidden="true">${x.resim}</span></div>`);
+  const n = kutu.querySelector("nav"); n.scrollLeft = n.scrollWidth;
 }
 kutu.addEventListener("click", e => {
   const a = e.target.closest("a"); if (!a) return;

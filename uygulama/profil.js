@@ -17,12 +17,15 @@ async function yukle() {
   if (!SB || !App.uye) return;
   try { const j = await rpc("emir_profil", "hepsi"); profiller = Object.fromEntries(j.l.map(p => [p.id, p]));
     const b = profiller[App.uye?.id]; try { b ? localStorage.setItem("emir-ben", JSON.stringify(b)) : localStorage.removeItem("emir-ben"); } catch {}
-    ust(); } catch {}
+    ust(); } catch { istenen = null; }
 }
+let istenen = null; // profil resimleri bu üye için istendi mi
 // Üst şeritte kendi resmin ve takma adın
 function ust() {
   const u = App.uye, eski = $("#ben"); if (!u) return eski?.remove();
   if (!profiller[u.id]) try { const b = JSON.parse(localStorage.getItem("emir-ben")); if (b?.id === u.id) profiller[u.id] = b; } catch {}
+  // Açılışta resimler sunucudan bir kez istenir; yoksa yenilemede yalnız baş harf kalır.
+  if (istenen !== u.id && SB) { istenen = u.id; yukle(); }
   const t = document.createElement("template");
   t.innerHTML = `<a id="ben" href="#profil">${avatar(u.id, u.ad)}<span>${isim(u.id, u.ad.split(" ")[0], u.rol)}<small>${ROL[u.rol]}</small></span></a>`;
   const y = t.content.firstChild;
@@ -57,7 +60,8 @@ async function profil(id) {
   if (benim) App.parca.hesap($("#hs"));
   let p; try { p = await rpc("emir_profil", "al", { id }); } catch (x) { if (!$("#pr")) return; if (!benim && /yetkin yok/.test(x.message)) App.sohbet.kart($("#pr"), id); else $("#pr").textContent = x.message; return; }
   if (!$("#pr")) return;
-  profiller[p.id] = { nick: p.nick, foto: p.foto, rol: p.rol };
+  profiller[p.id] = { id: p.id, nick: p.nick, foto: p.foto, rol: p.rol };
+  if (benim) { try { localStorage.setItem("emir-ben", JSON.stringify(profiller[p.id])); } catch {} ust(); }
   const bilgi = [["Sınıf / şube", p.sube], ["En sevdiği ders", p.ders], ["Hedefi", p.hedef], ["Hakkında", p.hakkinda]];
   $("#pr").innerHTML = (benim ? `<div class="sek">${[["ozet", "Özet"], ["bilgi", "Bilgilerim"], ["ayar", "Ayarlar"]].map(([k, a], i) => `<button type="button" data-tab="${k}" aria-pressed="${!i}">${a}</button>`).join("")}</div><div id="t-ozet">` : "") + `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div><div id="aile"></div><div id="nsn-yuva"></div>` + (benim ? `${basari()}<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a><a class="btn" href="#ilerleme">İlerlemem</a></div></div><div id="t-bilgi" hidden><div class="pk">${avatar(p.id, p.ad, "buyuk")}<div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div class="ozet">${[["Takma ad", p.nick], ["Sınıf", p.sube], ["Sevdiğim ders", p.ders]].map(([a, v]) => `<div><b>${esc(v || "-")}</b>${a}</div>`).join("")}</div>` : "") + `<div id="ekb"></div>` +
     (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn pri" href="#sohbet-${esc(p.id)}">Mesaj gönder</a><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`

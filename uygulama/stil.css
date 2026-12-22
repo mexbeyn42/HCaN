@@ -441,3 +441,9 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 .kalp .sg{width:19px;height:19px}.kalp[aria-pressed=true] .sg{fill:#d7263d;stroke:#d7263d}.kalp b{color:var(--ink);font-size:14px}
 .kat .satir>.kalp{position:relative;z-index:1;flex:0 0 auto;min-width:36px;min-height:36px;padding:0 6px;background:none;border:0}
 .kat .satir>.pay{flex-basis:34px}
+
+/* Konum yolu: tek satırlık kutu */
+#konum nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 7px;padding:0 10px;margin-bottom:6px;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 4px #0001;white-space:nowrap}
+#konum nav::-webkit-scrollbar{display:none}#konum nav>*{flex:none}
+#konum nav a{min-height:36px;color:var(--soft);font-weight:700}#konum nav a:nth-last-of-type(1){color:var(--soft);font-weight:700}
+#konum nav b{color:var(--ink);font-weight:800}#konum nav>:last-child{color:var(--ink);font-weight:800}
