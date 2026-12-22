@@ -3,18 +3,9 @@ const Ses = {
   sira: [], i: 0, durum: "dur", hiz: 1, no: 0, degis: null,
   var: () => "speechSynthesis" in window,
   sesler: () => speechSynthesis.getVoices(),
-  // Doğal sesler önce gelir; üye kendi seçtiyse o kullanılır.
+  // Cihazdaki en doğal Türkçe ses kullanılır.
   trler() { const puan = v => (/natural|neural/i.test(v.name) ? 8 : 0) + (/online|network/i.test(v.name) ? 4 : 0) + (/enhanced|premium|yelda|emel|ahmet/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0); return this.sesler().filter(v => /^tr/i.test(v.lang)).sort((a, b) => puan(b) - puan(a)); },
-  // Sesler cihazdan gelir; adı bilinenler kadın / erkek diye yazılır, bilinmeyenler numaralanır.
-  cins: v => /female|kad[ıi]n|yelda|emel|filiz|seda/i.test(v.name) ? "Kadın" : /\bmale\b|erkek|ahmet|tolga/i.test(v.name) ? "Erkek" : "",
-  secim() {
-    const l = this.trler(); if (!l.length) return ""; let n = 0; const se = this.turkce();
-    const sec = l.map(v => `<option value="${v.name.replace(/["<]/g, "")}" ${v === se ? "selected" : ""}>${this.cins(v) ? this.cins(v) + " sesi" : "Türkçe ses " + ++n}</option>`);
-    const yok = n ? [] : ["Kadın", "Erkek"].filter(c => !l.some(v => this.cins(v) === c)).map(c => `<option disabled>${c} sesi: cihazda yok</option>`);
-    return `<select data-s="ad" aria-label="Seslendiren">${sec.join("")}${yok.join("")}</select>`;
-  },
-  ayar(k, v) { try { if (v === undefined) return localStorage.getItem("emir-ses-" + k); localStorage.setItem("emir-ses-" + k, v); } catch { return null; } },
-  turkce() { const t = this.trler(); return t.find(v => v.name === this.ayar("ad")) || t[0]; },
+  turkce() { return this.trler()[0]; },
   temiz(s) {
     const DE = { 2: "ikide", 3: "üçte", 4: "dörtte", 5: "beşte", 6: "altıda", 7: "yedide", 8: "sekizde", 9: "dokuzda", 10: "onda", 11: "on birde", 12: "on ikide", 14: "on dörtte", 16: "on altıda", 20: "yirmide" };
     const B = { cm: "santimetre", mm: "milimetre", km: "kilometre", kg: "kilogram", mg: "miligram", mL: "mililitre", m: "metre", g: "gram", L: "litre", TL: "lira", dk: "dakika" };
@@ -50,12 +41,11 @@ const Ses = {
     if (!this.var()) { kutu.innerHTML = "<p>Bu tarayıcı sesli okumayı desteklemiyor.</p>"; return; }
     let hata = ""; const ciz = () => {
       if (!kutu.isConnected) return; const o = this.durum;
-      kutu.innerHTML = `<button data-a="oku" class="${o === "oku" ? "" : "pri"}">${o === "oku" ? "Duraklat" : o === "bekle" ? "Devam" : "▶ Dinle"}</button>${o === "dur" ? "" : `<button data-a="dur">Durdur</button>`}${this.secim()}<select id="hiz" aria-label="Okuma hızı">${[[.75, "Yavaş"], [1, "Normal"], [1.25, "Hızlı"]].map(([v, a]) => `<option value="${v}" ${v === this.hiz ? "selected" : ""}>${a}</option>`).join("")}</select>${hata || (this.sesler().length && !this.turkce()) ? `<p>${hata || "Bu cihazda Türkçe ses yüklü görünmüyor. Ayarlar'da metin okuma (seslendirme) bölümünden Türkçe sesi indirebilirsin."}</p>` : ""}`;
+      kutu.innerHTML = `<button data-a="oku" class="${o === "oku" ? "" : "pri"}">${o === "oku" ? "Duraklat" : o === "bekle" ? "Devam et" : "▶ Ses Dinle"}</button>${hata || (this.sesler().length && !this.turkce()) ? `<p>${hata || "Bu cihazda Türkçe ses yüklü görünmüyor. Ayarlar'da metin okuma (seslendirme) bölümünden Türkçe sesi indirebilirsin."}</p>` : ""}`;
     };
     this.degis = h => { hata = h || ""; const f = document.activeElement?.dataset?.a; ciz(); if (f) (kutu.querySelector(`[data-a=${f}]`) || kutu.querySelector("button"))?.focus({ preventScroll: true }); }; ciz();
     speechSynthesis.onvoiceschanged = () => this.durum === "dur" && ciz();
-    kutu.onclick = e => { const a = e.target.dataset.a; if (a === "dur") this.dur(); else if (a === "oku") this.durum === "oku" ? this.duraklat() : this.durum === "bekle" ? this.devam() : this.baslat(al(), ing); };
-    kutu.onchange = e => { if (e.target.dataset.s) this.ayar(e.target.dataset.s, e.target.value); else this.hiz = +e.target.value; if (this.durum === "oku") { this.no++; speechSynthesis.cancel(); this.devam(); } };
+    kutu.onclick = e => { if (e.target.dataset.a === "oku") this.durum === "oku" ? this.duraklat() : this.durum === "bekle" ? this.devam() : this.baslat(al(), ing); };
   }
 };
 addEventListener("pagehide", () => Ses.dur());

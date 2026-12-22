@@ -61,19 +61,19 @@ async function profil(id) {
   if (!$("#pr")) return;
   profiller[p.id] = { nick: p.nick, foto: p.foto, rol: p.rol };
   const bilgi = [["Sınıf / şube", p.sube], ["En sevdiği ders", p.ders], ["Hedefi", p.hedef], ["Hakkında", p.hakkinda]];
-  $("#pr").innerHTML = (benim ? `<div class="sek">${[["ozet", "Özet"], ["bilgi", "Bilgilerim"], ["ayar", "Ayarlar"]].map(([k, a], i) => `<button type="button" data-tab="${k}" aria-pressed="${!i}">${a}</button>`).join("")}</div><div id="t-ozet">` : "") + `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div><div id="aile"></div>` + (benim ? `${basari()}<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a><a class="btn" href="#ilerleme">İlerlemem</a></div></div><div id="t-bilgi" hidden>` : "") + `<div id="ekb"></div>` +
+  $("#pr").innerHTML = (benim ? `<div class="sek">${[["ozet", "Özet"], ["bilgi", "Bilgilerim"], ["ayar", "Ayarlar"]].map(([k, a], i) => `<button type="button" data-tab="${k}" aria-pressed="${!i}">${a}</button>`).join("")}</div><div id="t-ozet">` : "") + `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div><div id="aile"></div>` + (benim ? `${basari()}<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a><a class="btn" href="#ilerleme">İlerlemem</a></div></div><div id="t-bilgi" hidden><div class="pk">${avatar(p.id, p.ad, "buyuk")}<div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div class="ozet">${[["Takma ad", p.nick], ["Sınıf", p.sube], ["Sevdiğim ders", p.ders]].map(([a, v]) => `<div><b>${esc(v || "-")}</b>${a}</div>`).join("")}</div>` : "") + `<div id="ekb"></div>` +
     (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn pri" href="#sohbet-${esc(p.id)}">Mesaj gönder</a><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`
-      : `<form id="pf"><label class="al" for="rs">Profil resmi (kare olarak kırpılır)<input id="rs" type="file" accept="image/*"></label><div class="row"><button type="button" id="rk" ${p.foto ? "" : "hidden"}>Resmi kaldır</button></div>
+      : `<section class="blok kutu"><h2>Profil bilgilerim</h2><form id="pf"><label class="al" for="rs">Profil resmi (kare olarak kırpılır)<input id="rs" type="file" accept="image/*"></label><div class="row"><button type="button" id="rk" ${p.foto ? "" : "hidden"}>Resmi kaldır</button></div>
       <label class="al" for="nick">Takma ad<input id="nick" name="nick" maxlength="20" value="${esc(p.nick)}" autocomplete="off"></label>
       <label class="al" for="sube">Sınıf / şube<input id="sube" name="sube" maxlength="10" value="${esc(p.sube)}" placeholder="4-A"></label>
       <label class="al" for="ders">En sevdiğim ders<select id="ders" name="ders"><option value="">Seç</option>${DERS.map(d => `<option ${d.ad === p.ders ? "selected" : ""}>${d.ad}</option>`).join("")}</select></label>
       <label class="al" for="hedef">Hedefim<input id="hedef" name="hedef" maxlength="120" value="${esc(p.hedef)}"></label>
       <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Takma adını ve resmini mesajlaşmada bütün üyeler görür; diğer ayrıntıları sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
-      <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form></div><div id="t-ayar" hidden><div id="bk"></div></div>`);
+      <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form></section></div><div id="t-ayar" hidden><div id="bk"></div></div>`);
   atim().then(() => sureYaz($("#sr"), p.id));
   // Kendi profilinde ek bilgiler formu, profil formunun altında durur.
   if (benim) {
-    $("#t-bilgi").append($("#ekb")); $("#t-ayar").append($("#hsb"), $("#hs")); App.sohbet.bildirimKutu($("#bk"));
+    $("#t-bilgi").append($("#ekb")); $("#ekb").className = "blok kutu"; $("#t-ayar").append($("#hsb"), $("#hs")); App.sohbet.bildirimKutu($("#bk"));
     const sec = k => { for (const x of ["ozet", "bilgi", "ayar"]) { $("#t-" + x).hidden = x !== k; $(`[data-tab=${x}]`).setAttribute("aria-pressed", x === k); } };
     $(".sek").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) sec(b.dataset.tab); };
     if (location.hash === "#hesap") sec("ayar");
@@ -85,7 +85,7 @@ async function profil(id) {
   const goster = () => { profiller[p.id] = { ...profiller[p.id], foto }; $("#pa").innerHTML = avatar(p.id, p.ad, "buyuk"); $("#rk").hidden = !foto; };
   $("#rs").onchange = async e => { const m = $("#pf .fb"); try { if (e.target.files[0]) { foto = await kare(e.target.files[0]); goster(); m.className = "fb g"; m.textContent = "Resim hazır. Kaydetmeyi unutma."; } } catch (x) { m.className = "fb b"; m.textContent = x.message; } };
   $("#rk").onclick = () => { foto = ""; goster(); };
-  form($("#pf"), async v => { await rpc("emir_profil", "kaydet", { ...v, foto }); await yukle(); return "Profilin kaydedildi."; });
+  form($("#pf"), async v => { await rpc("emir_profil", "kaydet", { ...v, foto }); await yukle(); app.querySelectorAll("#t-bilgi .ozet b").forEach((x, i) => x.textContent = [v.nick, v.sube, v.ders][i] || "-"); return "Profilin kaydedildi."; });
 }
 
 // ---- Profilde bağlı kişiler: öğrencide anne, baba, öğretmen; velide ve öğretmende öğrenciler

@@ -332,3 +332,9 @@ header nav{padding-right:max(10px,calc(50% - 550px))}
 .bilgi-bar{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;margin:14px 0 4px;padding:8px 10px;background:var(--bas);border:1px solid var(--line);border-radius:18px;font-size:12px;font-weight:700;color:var(--soft)}
 .bilgi-bar>span+span{border-left:1px solid var(--line);padding-left:10px}.bilgi-bar .gz::before{content:"Görüntülenme:"}
 @media(max-width:380px){.bilgi-bar{gap:6px;font-size:11px}.bilgi-bar>span+span{padding-left:6px}.bilgi-bar .gz::before{content:""}}
+
+/* Bilgilerim: Özet ile aynı kart düzeni */
+.ozet b{overflow-wrap:anywhere}
+#t-bilgi .kutu{margin:10px 0}#t-bilgi .kutu>h2{margin:0}#t-bilgi .kutu>form{padding:10px 12px}#t-bilgi #ekb:empty{display:none}
+.ses>button{flex:1}
+.bilgi-bar{flex-wrap:wrap}.bilgi-bar>span:first-child{white-space:normal;text-align:center}
