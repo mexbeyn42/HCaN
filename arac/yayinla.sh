@@ -1,5 +1,6 @@
 #!/bin/sh
 # uygulama/ klasörünün son commit'teki halini gh-pages dalında yayınlar. Kullanım: sh arac/yayinla.sh
+set -e; node "$(dirname "$0")/csp.js" denetle
 set -e; cd "$(dirname "$0")/.."
 git fetch -q --depth=1 origin gh-pages
 # Konu eklenince: node arac/paylas.js

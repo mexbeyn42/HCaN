@@ -119,7 +119,7 @@ let sohbet = [], sahibi = null;
 function sor() {
   if (sahibi !== App.uye.id) { sohbet = []; sahibi = App.uye.id; }
   app.innerHTML = baslik("Sor Bilgin", "Derslerden, sözlükten ya da uygulamadan merak ettiğini yaz.") +
-    `<div class="row">${["Neler sorabilirim?", "Tarihte bugün ne oldu?", "Matematik testi", "Fen konuları", "Ne kadar çalıştım?", ...(App.uye.rol === "yonetici" ? ["Kimler çevrim içi?"] : [])].map(x => `<button type="button" class="hz">${x}</button>`).join("")}</div>
+    `<div class="hzlar">${["Tarihte bugün", "Matematik testi", "Fen konuları"].map(x => `<button type="button" class="hz">${x}</button>`).join("")}</div>
     <label class="al ck" for="net"><input type="checkbox" id="net" ${localStorage.getItem("sinif4-net") === "0" ? "" : "checked"}><span>Uygulamada bulamazsan internetten de ara (Vikipedi)</span></label><div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="2" maxlength="200" required></textarea></label><button class="pri">Sor</button></form></div>`;
   const ciz = () => {
     if (!$("#so")) return;

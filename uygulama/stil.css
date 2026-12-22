@@ -457,3 +457,7 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 #app #sf:has(textarea) textarea,#app #mf textarea{display:block;width:100%;max-width:none;box-sizing:border-box;min-height:140px;font-size:18px}
 #app #sf:has(textarea) input[type=file]{display:block;width:100%;box-sizing:border-box}
 #app #sf:has(textarea)>button,#app #mf>button{display:block;width:100%}
+
+/* Sor Bilgin hazır soruları: tek satır */
+.hzlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+#app .hzlar .hz{margin:0;width:100%;min-width:0;min-height:42px;padding:6px 4px;font-size:clamp(11.5px,3.4vw,15px);white-space:nowrap}

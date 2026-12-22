@@ -77,7 +77,7 @@ function yerlestir() {
   const bk = /^#(profil|hesap)$/.test(location.hash) && app.querySelector("#bk"); if (bk && !app.querySelector("[data-gg]")) bk.insertAdjacentHTML("beforebegin", temaDugme());
   const a = app.querySelector("[data-hava-ayar]"); if (a && !a.firstChild) konumKutu(a);
   goz();
-  if (!sayac && !alindi) bak();
+  if (!alindi) bak();
 }
 new MutationObserver(yerlestir).observe(app, { childList: true, subtree: true });
 new MutationObserver(yerlestir).observe($("#menu"), { childList: true });
@@ -85,11 +85,12 @@ setInterval(() => { const el = $("#hava"); if (el && !document.hidden) havaYaz(e
 
 // ---- Konu görüntülenme sayaçları (sunucuda birikir, sıfırlanmaz)
 let sayac = null, alindi = 0, son = "";
+try { sayac = JSON.parse(localStorage.getItem("bilgin-sayac")); } catch {} // yenilemede sayı kaybolup gelmesin
 const GOZ = ciz('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
 async function goruntu(i, v = {}) {
   if (!App.parca?.SB || !App.uye) return;
   const { data, error } = await App.parca.SB.rpc("emir_goruntu", { i, v }); if (error) return;
-  sayac = data.l; alindi = Date.now(); goz();
+  sayac = data.l; alindi = Date.now(); try { localStorage.setItem("bilgin-sayac", JSON.stringify(sayac)); } catch {} goz(); App.konumCiz?.();
 }
 const toplam = id => { const d = DERS.find(x => x.id === id); return d ? d.u.flatMap(u => u.k).reduce((n, t) => n + (+sayac[t.id] || 0), 0) : +sayac[id] || 0; };
 function etiket(ev, n, sinif = "") {

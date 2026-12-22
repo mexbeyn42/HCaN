@@ -8,12 +8,12 @@ const KALP = `<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentCol
 // ---- Beğeniler
 let say = {}, benim = new Set(), sunucu = false, son = 0;
 const sakla = () => { try { localStorage.setItem("bilgin-begeni", JSON.stringify([...benim])); } catch {} };
-try { benim = new Set(JSON.parse(localStorage.getItem("bilgin-begeni")) || []); } catch {}
+try { benim = new Set(JSON.parse(localStorage.getItem("bilgin-begeni")) || []); const s = JSON.parse(localStorage.getItem("bilgin-begeni-say")); if (s) { say = s; sunucu = true; } } catch {}
 async function begeni(i, konu) {
   if (!App.parca?.SB || !App.uye) return;
   const { data, error } = await App.parca.SB.rpc("emir_begeni", { i, v: konu ? { konu } : {} });
   if (error) return; // sunucuda kurulmadıysa beğeni yalnız bu cihazda durur
-  sunucu = true; say = data.l; benim = new Set(data.ben); sakla(); ciz();
+  sunucu = true; say = data.l; benim = new Set(data.ben); sakla(); try { localStorage.setItem("bilgin-begeni-say", JSON.stringify(say)); } catch {} ciz();
 }
 const adet = id => sunucu ? +say[id] || 0 : benim.has(id) ? 1 : 0;
 function kalpler() {
@@ -96,5 +96,6 @@ let kare = 0;
 const iste = () => { if (!kare) kare = requestAnimationFrame(() => { kare = 0; ciz(); }); };
 new MutationObserver(iste).observe(app_, { childList: true, subtree: true });
 const yenile = () => { iste(); if (App.uye && Date.now() - son > 3e4) { son = Date.now(); begeni("liste"); } };
+App.konumCiz = iste;
 addEventListener("hashchange", yenile); setTimeout(yenile, 800); setInterval(yenile, 45e3);
 }

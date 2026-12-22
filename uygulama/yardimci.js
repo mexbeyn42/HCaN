@@ -9,7 +9,7 @@ const kokler = s => [...new Set(sozcukler(s).filter(k => k.length > 1 && !BOS.ha
 // ---- İşlem
 function hesapla(m) {
   let s = sade(m).replace(/(\d)\.(?=\d{3}\b)/g, "$1").replace(/(\d),(\d)/g, "$1.$2")
-    .replace(/çarpı|kere|×|(?<=\d\s*)x(?=\s*\d)/g, "*").replace(/bölü|÷|:/g, "/").replace(/artı/g, "+").replace(/eksi|−/g, "-")
+    .replace(/çarpı|kere|×/g, "*").replace(/(\d\s*)x(?=\s*\d)/g, "$1*").replace(/bölü|÷|:/g, "/").replace(/artı/g, "+").replace(/eksi|−/g, "-")
     .replace(/kaç(tır| eder| yapar)?|işleminin|işlemi|sonucu|nedir|hesapla|[?=]/g, "").trim();
   if (!/^[\d\s.+\-*/()]{3,60}$/.test(s) || !/\d\s*[+\-*/]\s*[\d(]/.test(s)) return;
   const l = s.match(/\d+(\.\d+)?|[+\-*/()]/g); let i = 0;
@@ -30,7 +30,7 @@ let sozler;
 function sozluktenBul(m) {
   sozler ||= Object.entries(SOZLUK).flatMap(([tur, t]) => t.trim().split("\n").map(l => { const i = l.indexOf("="); return { tur, k: l.slice(0, i), v: l.slice(i + 1) }; }));
   const s = sade(m).replace(/[?!"“”.]/g, "").trim(), ing = /ingilizce/.test(s), turkce = /türkçe/.test(s);
-  const ara = s.replace(/\b(ne demek(tir)?|ne anlama gelir|anlamı( ne(dir)?)?|ingilizce(si)?( ne demek(tir)?| ne(dir)?| nasıl (denir|söylenir))?|türkçe(si)?( ne demek(tir)?| ne(dir)?)?|sözcüğü(nün)?|kelimesi(nin)?|deyimi(nin)?|atasözü(nün)?|nedir|ne)\b/gu, " ").replace(/(?<![\p{L}])(ingilizcesi?|türkçesi?|anlamı|sözcüğünün|kelimesinin)(?![\p{L}])/gu, " ").replace(/['’]\p{L}+/gu, "").replace(/\s+/g, " ").trim();
+  const ara = s.replace(/\b(ne demek(tir)?|ne anlama gelir|anlamı( ne(dir)?)?|ingilizce(si)?( ne demek(tir)?| ne(dir)?| nasıl (denir|söylenir))?|türkçe(si)?( ne demek(tir)?| ne(dir)?)?|sözcüğü(nün)?|kelimesi(nin)?|deyimi(nin)?|atasözü(nün)?|nedir|ne)\b/gu, " ").replace(/(^|[^\p{L}])(ingilizcesi?|türkçesi?|anlamı|sözcüğünün|kelimesinin)(?![\p{L}])/gu, "$1 ").replace(/['’]\p{L}+/gu, "").replace(/\s+/g, " ").trim();
   if (!ara) return;
   const es = /eş anlam/.test(s), zit = /(zıt|karşıt) anlam/.test(s);
   if (es || zit) {
@@ -172,7 +172,7 @@ function bankadan(s) {
 const TEHLIKE = /kendime zarar|kendimi öldür|intihar|ölmek isti|yaşamak istemi|dövüyor|dövdü|bana vur|zorbalı|korkuyorum|dokunuyor|dokundu|tehdit/;
 // ---- İnternet: uygulamada cevap yoksa Vikipedi ve Vikisözlük'ten bakar. Google sonuçları için güvenli arama bağlantısı verir.
 // Aramaya yalnızca sorunun anahtar sözcükleri gider; kişisel bilgi içeren soru hiç gönderilmez.
-const UYGUNSUZ = /(?<!\p{L})(seks(?!ek)|porn|erotik|mastürb|penis|vajina|tecavüz|fuhuş|uyuşturucu|esrar(?!\p{L})|eroin|kokain|kumar|bahis|bomba yap|silah yap|intihar)/u;
+const UYGUNSUZ = /(?:^|[^\p{L}])(seks(?!ek)|porn|erotik|mastürb|penis|vajina|tecavüz|fuhuş|uyuşturucu|esrar(?!\p{L})|eroin|kokain|kumar|bahis|bomba yap|silah yap|intihar)/u;
 const google = q => "https://www.google.com/search?safe=active&hl=tr&q=" + encodeURIComponent(q);
 function aramaSozu(m) {
   const s = sade(m).trim();
