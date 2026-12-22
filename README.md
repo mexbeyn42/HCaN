@@ -53,3 +53,6 @@ Adres: https://mexbeyn42.github.io/HCaN/
 ## Mesajlaşma ve bot koruması (bir kez)
 **SQL Editor** > `supabase/mesaj-koruma.sql` dosyasının tamamını yapıştır > **Run**.
 Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi uygulamadaki Panel > Üyeler bölümünden ekle. Korumayı geçici kapatmak için: `update public.ayar set koruma = false;`
+
+## Ek bilgiler, doğum günü ve canlı takip (bir kez)
+**SQL Editor** > `supabase/sosyal.sql` dosyasının tamamını yapıştır > **Run**.

@@ -1,4 +1,4 @@
-// "Sor EMİR": API kullanmaz, soru cihazdan çıkmaz. Cevabı işlem, sözlük ve ders notlarından bulur.
+// "Sor EMİR": anahtarlı API kullanmaz. Cevabı önce işlem, sözlük ve ders notlarından bulur; yoksa Vikipedi'ye bakar.
 {
 const sade = s => String(s).toLocaleLowerCase("tr").replace(/[âîû]/g, c => ({ "â": "a", "î": "i", "û": "u" })[c]).replace(/\[\[.*?\]\]/g, " ");
 const sozcukler = s => sade(s).replace(/['’]\p{L}+/gu, "").match(/[\p{L}\d]+/gu) || [];
@@ -170,6 +170,35 @@ function bankadan(s) {
 }
 
 const TEHLIKE = /kendime zarar|kendimi öldür|intihar|ölmek isti|yaşamak istemi|dövüyor|dövdü|bana vur|zorbalı|korkuyorum|dokunuyor|dokundu|tehdit/;
+// ---- İnternet: uygulamada cevap yoksa Vikipedi ve Vikisözlük'ten bakar. Google sonuçları için güvenli arama bağlantısı verir.
+// Aramaya yalnızca sorunun anahtar sözcükleri gider; kişisel bilgi içeren soru hiç gönderilmez.
+const UYGUNSUZ = /(?<!\p{L})(seks(?!ek)|porn|erotik|mastürb|penis|vajina|tecavüz|fuhuş|uyuşturucu|esrar(?!\p{L})|eroin|kokain|kumar|bahis|bomba yap|silah yap|intihar)/u;
+const google = q => "https://www.google.com/search?safe=active&hl=tr&q=" + encodeURIComponent(q);
+function aramaSozu(m) {
+  const s = sade(m).trim();
+  if (TEHLIKE.test(s) || UYGUNSUZ.test(s) || /@|\d[\d ().-]{7,}\d/.test(s)) return "";
+  const ad = sade(App.uye?.ad || "").split(" ").filter(x => x.length > 2);
+  const k = sozcukler(s).filter(x => x.length > 1 && !BOS.has(x));
+  return k.some(x => ad.includes(x)) ? "" : k.slice(0, 8).join(" ");
+}
+async function getir(site, q, ek) {
+  const u = `https://${site}/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=3&gsrsearch=${encodeURIComponent(q)}&prop=extracts&explaintext=1&exlimit=3${ek}`;
+  const d = new AbortController(), t = setTimeout(() => d.abort(), 7000);
+  try { const j = await (await fetch(u, { signal: d.signal, referrerPolicy: "no-referrer", credentials: "omit" })).json(); return Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index); }
+  finally { clearTimeout(t); }
+}
+App.internet = async m => {
+  const q = aramaSozu(m);
+  if (!q) return { m: "Bu soruyu internette aramıyorum. Bir büyüğüne sorabilirsin." };
+  const dis = [[google(q), "Google'da ara (güvenli arama)"]];
+  try {
+    const k = kokler(q), ilgili = p => p.extract && !UYGUNSUZ.test(sade(p.title + " " + p.extract)) && k.some(x => sade(p.title + " " + p.extract.slice(0, 600)).includes(x));
+    const p = (await getir("tr.wikipedia.org", q, "&exintro=1&exsentences=4")).find(ilgili);
+    if (p) return { m: `${p.title}\n${p.extract.trim().slice(0, 700)}\n\nKaynak: Vikipedi. İnternet bilgisi yanlış olabilir; ders kitabınla karşılaştır.`, dis: [["https://tr.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_")), "Vikipedi'de oku"], ...dis] };
+    return { m: "Vikipedi'de uygun bir sonuç bulamadım. Google'da bir büyüğünle birlikte bakabilirsin.", dis };
+  } catch { return { m: "İnternete şu an ulaşılamadı.", dis }; }
+};
+App.aranabilir = m => !!aramaSozu(m);
 App.tarih = k => TARIH[k].trim().split("\n").map(l => l.split("|"));
 App.cevapla = async m => {
   const s = sade(m).trim();

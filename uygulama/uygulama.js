@@ -117,7 +117,7 @@ function sonuc() {
 // ---- Sayfalar
 function ana() {
   const y = [74, 88, 80, 94, 72, 84, 97, 76, 90], son = KONU[S.son[0]];
-  app.innerHTML = `<div class="hero"><div><h1>${App.uye ? `Merhaba ${esc(App.uye.ad.split(" ")[0])}, ` : ""}${App.uye ? "b" : "B"}ugün hangi kitabı açalım?</h1>
+  app.innerHTML = `<div class="hero"><div><h1 class="selam">${App.uye ? `Merhaba ${esc(App.uye.ad.split(" ")[0])}, ` : ""}${App.uye ? "b" : "B"}ugün hangi kitabı açalım?</h1>
   <div class="row">${son ? `<a class="btn pri" href="#${son.id}">Kaldığın yer: ${esc(son.ad)}</a>` : `<a class="btn pri" href="#${DERS[0].u[0].k[0].id}">İlk konuyla başla</a>`}<a class="btn" href="#deneme">Deneme çöz</a></div>
   <div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%;--i:${i}">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
   <div class="w"><div class="karolar kisa">${[["harita", "Haritalar", "#1f6f5c"], ["sozluk", "Sözlük", "#1f5f99"], ["sor", "Sor EMİR", "#5b4b9a"], ["yanlislar", "Yanlışlarım", "#8b2f3f"]].filter(x => x[0] !== "sor" || App.uye).map(([h, a, c], i) => `<a class="karo" href="#${h}" style="--c:${c};--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div><h2>Konu ara</h2><input id="ara" type="search" placeholder="Örneğin: kesirler" aria-label="Konu ara" style="width:min(100%,420px)"><div class="list" id="bul"></div>

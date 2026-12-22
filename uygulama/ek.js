@@ -108,16 +108,24 @@ function sor() {
   if (sahibi !== App.uye.id) { sohbet = []; sahibi = App.uye.id; }
   app.innerHTML = baslik("Sor EMİR", "Derslerden, sözlükten ya da uygulamadan merak ettiğini yaz.") +
     `<div class="row">${["Neler sorabilirim?", "Tarihte bugün ne oldu?", "Matematik testi", "Fen konuları", "Ne kadar çalıştım?", ...(App.uye.rol === "yonetici" ? ["Kimler çevrim içi?"] : [])].map(x => `<button type="button" class="hz">${x}</button>`).join("")}</div>
-    <div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="2" maxlength="200" required></textarea></label><button class="pri">Sor</button></form></div>`;
+    <label class="al ck" for="net"><input type="checkbox" id="net" ${localStorage.getItem("sinif4-net") === "0" ? "" : "checked"}><span>Uygulamada bulamazsan internetten de ara (Vikipedi)</span></label><div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="2" maxlength="200" required></textarea></label><button class="pri">Sor</button></form></div>`;
   const ciz = () => {
     if (!$("#so")) return;
-    $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "EMİR" : "Sen"}</b><p>${esc(x.m)}</p>${x.sik ? `<div class="opts">${x.sik.map((o, j) => `<button type="button" data-s="${i}" data-j="${j}" ${x.secim === undefined ? "" : `disabled class="${o === x.dogru ? "g" : j === x.secim ? "b" : ""}"`}><b>${"ABCD"[j]})</b><span>${esc(o)}</span></button>`).join("")}</div>${x.secim === undefined ? "" : `<p><b>${x.sik[x.secim] === x.dogru ? "Doğru!" : "Olmadı."}</b> ${esc(x.acik || "")}</p><button type="button" data-yeni="${esc(x.istek)}">Bir soru daha</button>`}` : ""}${x.baglar?.length ? `<p>${x.baglar.map(([h, a]) => `<a href="#${esc(h)}">${esc(a)}</a>`).join("<br>")}</p>` : ""}${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join("");
+    $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "EMİR" : "Sen"}</b><p>${esc(x.m)}</p>${x.ara ? `<div class="row"><button type="button" data-net="${i}">İnternette de ara</button></div>` : ""}${x.dis ? `<div class="row">${x.dis.map(([u, a]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(a)}</a>`).join("")}</div>` : ""}${x.sik ? `<div class="opts">${x.sik.map((o, j) => `<button type="button" data-s="${i}" data-j="${j}" ${x.secim === undefined ? "" : `disabled class="${o === x.dogru ? "g" : j === x.secim ? "b" : ""}"`}><b>${"ABCD"[j]})</b><span>${esc(o)}</span></button>`).join("")}</div>${x.secim === undefined ? "" : `<p><b>${x.sik[x.secim] === x.dogru ? "Doğru!" : "Olmadı."}</b> ${esc(x.acik || "")}</p><button type="button" data-yeni="${esc(x.istek)}">Bir soru daha</button>`}` : ""}${x.baglar?.length ? `<p>${x.baglar.map(([h, a]) => `<a href="#${esc(h)}">${esc(a)}</a>`).join("<br>")}</p>` : ""}${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join("");
+  };
+  const netAcik = () => localStorage.getItem("sinif4-net") !== "0";
+  // İnternet cevabı ayrı bir balon olarak gelir.
+  const netten = async (i, m, kim) => {
+    const l = sohbet, bekle = { r: "a", m: "İnternette arıyorum..." }; delete l[i].ara; l.splice(i + 1, 0, bekle); ciz();
+    const c = await App.internet(m); if (kim !== sahibi) return; Object.assign(bekle, c); ciz();
+    $("#so")?.lastElementChild?.scrollIntoView({ block: "nearest" });
   };
   const gonder = async m => {
     const kim = sahibi, l = sohbet; l.push({ r: "u", m }); ciz();
     const c = await App.cevapla(m); if (kim !== sahibi) return;
     const q = c.soru && Object.values(KONU).flatMap(t => t.s).find(q => q.k === c.soru);
-    l.push({ r: "a", ...c, ...(q ? { dogru: q.o[0], acik: q.y, istek: m } : {}) }); if (l.length > 60) l.splice(0, l.length - 60); ciz();
+    const sira = l.push({ r: "a", ...c, ...(q ? { dogru: q.o[0], acik: q.y, istek: m } : {}) }) - 1;
+    if (!c.soru && App.aranabilir(m)) { if (c.bulunamadi && netAcik()) { ciz(); netten(sira, m, kim); } else l[sira].ara = m; } if (l.length > 60) l.splice(0, l.length - 60); ciz();
     $("#so")?.lastElementChild?.scrollIntoView({ block: "nearest" });
   };
   ciz();
@@ -125,8 +133,10 @@ function sor() {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.i !== undefined) oku(b, [sohbet[b.dataset.i].m]);
     else if (b.dataset.s !== undefined) { const x = sohbet[b.dataset.s]; if (x.secim !== undefined) return; x.secim = +b.dataset.j; App.cevap?.(); ciz(); }
+    else if (b.dataset.net !== undefined) netten(+b.dataset.net, sohbet[b.dataset.net].ara, sahibi);
     else if (b.dataset.yeni) gonder(b.dataset.yeni);
   };
+  $("#net").onchange = e => localStorage.setItem("sinif4-net", e.target.checked ? "1" : "0");
   app.querySelectorAll(".hz").forEach(b => b.onclick = () => gonder(b.textContent));
   $("#soru-m").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#sf").requestSubmit(); } };
   $("#sf").onsubmit = e => { e.preventDefault(); const t = $("#soru-m"), m = t.value.trim(); if (!m) return; t.value = ""; gonder(m); };

@@ -137,7 +137,9 @@ function gizlilik() {
   <li><b>Kim görür?</b> Sen ve yönetici. Yönetici şifreni göremez, gerekirse yenisini belirleyebilir. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Profilim sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler çalışmalarını ve profil ayrıntılarını göremez.</li>
   <li><b>Paylaşılır mı?</b> Bilgiler uygulamanın Supabase veritabanında durur, reklam için kullanılmaz ve satılmaz.</li>
   <li><b>Üyeler arası mesajlar:</b> Onaylı üyeler birbirini adıyla bulabilir; adını, takma adını, üyelik türünü ve profil resmini görür. Mesajlar veritabanında saklanır; güvenlik için yönetici okuyabilir ve silebilir. Engelleme ve şikâyet her konuşmada vardır.</li>
-  <li><b>Sor EMİR:</b> Yazdığın soru cihazından çıkmaz ve saklanmaz. Cevap uygulamadaki ders notlarından ve sözlükten bulunur.</li>
+  <li><b>Sor EMİR:</b> Sorun saklanmaz. Cevap önce uygulamadaki ders notlarından ve sözlükten bulunur. Bulunamazsa ya da "İnternette de ara" düğmesine dokunursan, sorunun anahtar sözcükleri Vikipedi'ye gönderilir; bunu Sor EMİR sayfasından kapatabilirsin. "Google'da ara" bağlantısı Google'ı açar.</li>
+  <li><b>Doğum günü, memleket, kan grubu:</b> Yazmak zorunlu değildir. Sen, yönetici ve seni takip eden öğretmenin ya da velin görür. Kutlamayı açık bırakırsan doğum gününde adın (yaşın değil) bütün üyelere gösterilir. Ana sayfada en yeni üyenin adı da görünür.</li>
+  <li><b>Canlı takip:</b> Yönetici, sitede o an hangi sayfaya baktığını görebilir. Mesajların içeriği bu ekranda görünmez.</li>
   <li><b>Ziyaretçi sayısı:</b> Giriş yapmamış cihazlar yalnızca rastgele bir numarayla sayılır; numara birkaç dakika sonra veritabanından silinir.</li>
   <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>
   <li><b>Nasıl silinir?</b> Profilim sayfasındaki "Hesabımı sil" bütün kayıtlarını hemen siler. Yedeklerden silinmesi sitenin yedekleme süresine bağlıdır.</li>
