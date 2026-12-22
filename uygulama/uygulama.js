@@ -128,7 +128,7 @@ function ana() {
   <section class="blok"><h2>${simge("sozluk")}Ders kitapları</h2>${DERS.map(s => { const t = s.u.flatMap(u => u.k), p = yuzde(s); return `<a class="dugum" href="#${s.id}" style="--c:${s.renk}"><span class="dugum-i">${rozet(s)}</span><span class="dugum-g"><b>${s.ad}</b><small>Ünite: ${s.u.length} · Konu: ${t.length} · Soru: ${t.reduce((n, x) => n + x.s.length, 0)} · %${p}</small>${cubuk(p, s.renk)}<span class="un">${s.u.slice(0, 4).map(u => `<i>${esc(u.ad)}</i>`).join("")}${s.u.length > 4 ? `<i>+${s.u.length - 4} ünite</i>` : ""}</span></span></a>`; }).join("")}<p>Toplam konu: ${Object.keys(KONU).length} · Toplam soru: ${Object.values(KONU).reduce((n, t) => n + t.s.length, 0)}</p></section></div>`;
 }
 function dersS(s) {
-  app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>${rozet(s)}`, s.ad, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">Ders testi (20 soru)</button></div>${s.u.map((u, i) => `<h2>${i + 1}. ${esc(u.ad)}</h2><div class="list">${u.k.map(t => { const x = S.t[t.id]; return `<a href="#${t.id}"><span>${esc(t.ad)}</span>${x?.b >= 0 ? `<small class="${x.b >= 60 ? "ok" : ""}">Test %${x.b}</small>` : `<small>${x?.o ? "Okundu" : "Yeni"}</small>`}</a>`; }).join("")}</div>${u.k.length > 1 ? `<div class="row"><button data-u="${i}">Ünite testi</button></div>` : ""}`).join("")}</div>`;
+  app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>${rozet(s)}`, s.ad, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">${simge("deneme")}Ders testi (20 soru)</button><a class="btn" href="#deneme">${simge("ara")}Deneme çöz</a><a class="btn" href="#ana">${simge("ana")}Ana sayfa</a></div>${s.u.map((u, i) => `<section class="blok unite" style="--c:${s.renk}"><h2><i>${simge(s.id)}</i>${i + 1}. ${esc(u.ad)}</h2>${u.k.map(t => { const x = S.t[t.id]; return `<div class="dugum satir" data-id="${t.id}"><a class="dugum-i" href="#${t.id}" tabindex="-1" aria-hidden="true">${simge(s.id)}</a><div class="dugum-g"><a class="bas" href="#${t.id}">${esc(t.ad)}</a><small><span>Sorular: <b>${t.s.length}</b></span><span>${x?.b >= 0 ? `Test: <b class="${x.b >= 60 ? "ok" : ""}">%${x.b}</b>` : `Durum: <b>${x?.o ? "Okundu" : "Yeni"}</b>`}</span></small><span class="dg">${[["anlat", "Oku", "turkce"], ["calis", "Çalışma", "istek"], ["test", "Test", "deneme"]].map(([k, a, g]) => `<a href="#${t.id}" data-sek="${k}">${simge(g)}${a}</a>`).join("")}</span></div></div>`; }).join("")}${u.k.length > 1 ? `<div class="alt-d"><button data-u="${i}">${simge("deneme")}Ünite testi</button></div>` : ""}</section>`).join("")}</div>`;
   const h = u => u.flatMap(v => v.k.flatMap(t => t.s));
   $("#dt").onclick = () => basla(h(s.u), { ad: s.ad + " testi", don: s.id, den: 1, n: 20, havuz: [s.id] });
   app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => basla(h([s.u[b.dataset.u]]), { ad: s.u[b.dataset.u].ad, don: s.id, den: 1, n: 15 }));
@@ -200,11 +200,14 @@ function ilerleme() {
   app.innerHTML = `<div class="w nar"><h1>İlerlemem</h1><div class="big" style="margin-top:20px">${n} / ${h.length}</div><p>konunun testinde en az %60 aldın.</p><h2>Derslere göre</h2><p>Konuyu okumak, çalışmayı bitirmek ve testi geçmek çubuğu doldurur.</p>${DERS.map(s => { const p = yuzde(s); return `<div style="margin:14px 0"><b>${s.ad}</b> %${p}${cubuk(p, s.renk)}</div>`; }).join("")}
   <h2>Son denemeler</h2>${S.d.length ? `<ul class="les">${S.d.slice(-10).reverse().map(d => `<li><b>${d.d} / ${d.n}</b> ${esc(d.ad)}, ${new Date(d.z).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })}</li>`).join("")}</ul>` : "<p>Henüz deneme çözmedin.</p>"}</div>`;
 }
+let sekIstek = "";
+document.addEventListener("click", e => { const a = e.target.closest?.("[data-sek]"); if (a) sekIstek = a.dataset.sek; });
 function git(kaydir = true) {
   clearInterval(sayac); Ses.dur(); Ses.degis = null; sinav = null; const h = location.hash.slice(1), s = DERS.find(x => x.id === h);
   menuIsaret(); menuAc(false);
   if (App.kapi?.(h)) { if (kaydir) scrollTo(0, 0); return; }
-  if (s) dersS(s); else if (Object.hasOwn(KONU, h)) konuS(KONU[h]); else ({ deneme, yanlislar, ilerleme, gorunum: gorunumS, ...App.sayfa }[h] || ana)();
+  if (s) dersS(s); else if (Object.hasOwn(KONU, h)) konuS(KONU[h], sekIstek || "anlat"); else ({ deneme, yanlislar, ilerleme, gorunum: gorunumS, ...App.sayfa }[h] || ana)();
+  sekIstek = "";
   if (kaydir) { scrollTo(0, 0); app.classList.remove("gec"); void app.offsetWidth; app.classList.add("gec"); }
 }
 const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1>${gorunumKutu()}</div>`; };

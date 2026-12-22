@@ -287,3 +287,27 @@ html{scroll-padding-top:74px}
 .dugum,#alt{content-visibility:auto;contain-intrinsic-size:auto 90px}#alt{contain-intrinsic-size:auto 260px}
 @media(max-width:480px){header #menu>a,header #md{font-size:11.3px;padding-inline:1px}header .logo img{width:52px}#ab{width:36px}header nav{gap:2px;padding-inline:4px}header #ben .av{width:34px;height:34px}}
 @media(max-width:350px){header #menu>a,header #md{font-size:9.6px}header .logo img{width:36px}#ab{width:30px}header #ben .av{width:30px;height:30px}.hk i{display:none}}
+
+/* Forum düzeni: başlık blokları, tek sütun satırlar, düğmeler */
+.band{background:none;border:0}.band .w{margin-top:10px;padding:12px;background:var(--bas);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:4px;width:calc(100% - 20px)}
+.band h1{font-size:24px}.band .rz{margin:6px 0;width:40px;height:40px;border-radius:6px}.band a{display:inline-block;padding:3px 10px;background:var(--card);border:1px solid var(--line);border-radius:4px;font-size:14px}.band a .sg{vertical-align:middle}
+.band+.w{padding-top:6px}
+.unite>h2{font-size:17px}.unite>h2 i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:4px;background:var(--card);border:1px solid var(--line)}
+.blok.unite{box-shadow:0 2px 6px #0001;margin:12px 0}.unite>h2{border-top:0;border-left:5px solid var(--c)}
+.dugum.satir:nth-of-type(even){background:var(--sky)}
+.satir .dugum-i{width:48px}.satir .dugum-i .sg{width:24px;height:24px;color:var(--soft)}
+.satir .dugum-g{min-width:0;padding:8px 10px}
+.satir .bas{display:block;font-weight:800;font-size:15px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.satir small{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft)}.satir small b{color:var(--ink)}.satir small b.ok{color:var(--ok)}
+.dg{display:flex;gap:6px;margin-top:6px}.dg a{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;border:1px solid var(--line);border-bottom:3px solid var(--vur);border-radius:5px;background:var(--card);font-size:13px;font-weight:800;text-decoration:none}.dg a:active{transform:scale(.96)}.dg .sg{width:15px;height:15px}
+.satir .dugum-g>.gz{margin-top:4px}.satir .gz::before{content:"Görüntülenme:"}
+.alt-d{padding:8px;background:var(--bas)}.alt-d button{width:100%;background:var(--card);min-height:40px}
+.row>.btn,.row>button{border-width:1px;border-bottom:3px solid var(--vur);border-radius:6px}.btn .sg,button .sg{width:19px;height:19px}
+/* Boşta duran yazılar katman içinde */
+#app .w>h1,#app .w>div>h1{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--vur);border-radius:4px;font-size:24px;margin-bottom:10px}
+#app .w>h2{font-size:17px;padding:8px 12px;margin:14px 0 8px;background:var(--bas);border-left:4px solid var(--vur);border-radius:4px}
+#app .w>p:not(.fb),#app .w>div>p:not(.fb){max-width:none;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+#app .w>form,#app .w>div>form:not(#pf){padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+#ic>ul.les>li,#ic .tip{border:1px solid var(--line);border-left:4px solid var(--vur);border-radius:4px}
+#app .band .w>h1,#app .band .w>p{background:none;border:0;padding:0;margin:4px 0}
+.res{background:var(--card);border-width:1px;border-radius:6px}

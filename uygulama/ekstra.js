@@ -99,7 +99,7 @@ function etiket(ev, n, sinif = "") {
 }
 function goz() {
   if (!sayac) return;
-  app.querySelectorAll('.list > a[href^="#"], a.dugum').forEach(a => { const id = a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a.querySelector(".dugum-g") || a, toplam(id)); });
+  app.querySelectorAll('.list > a[href^="#"], a.dugum, div.dugum[data-id]').forEach(a => { const id = a.dataset.id || a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a.querySelector(".dugum-g") || a, toplam(id)); });
   const id = location.hash.slice(1);
   let alt = app.querySelector(":scope > .gz-alt");
   if (!Object.hasOwn(KONU, id) && !DERS.some(d => d.id === id)) { alt?.remove(); return; }
