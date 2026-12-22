@@ -370,3 +370,4 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 .usat small.chz{display:flex;align-items:center;gap:4px}.chz .sg{width:14px;height:14px;flex:none}
 .gir-l{list-style:none;margin:6px 0;padding:0}.gir-l li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}.gir-l .sg{width:24px;height:24px;flex:none}.gir-l b,.gir-l small{display:block;overflow-wrap:anywhere}.gir-l small{font-size:12.5px;color:var(--soft)}
 #ust button,#ust nav>a{box-shadow:none}
+.cik button{width:100%;min-height:46px;font-weight:800;color:light-dark(#b3261e,#ff8a80);border:1px solid currentColor}

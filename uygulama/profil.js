@@ -75,6 +75,13 @@ async function profil(id) {
     const sec = k => { for (const x of ["ozet", "bilgi", "ayar"]) { $("#t-" + x).hidden = x !== k; $(`[data-tab=${x}]`).setAttribute("aria-pressed", x === k); } };
     $(".sek").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) sec(b.dataset.tab); };
     if (location.hash === "#hesap") sec("ayar");
+    // Çıkış düğmesi gizli kalmasın: profilin altında, her sekmede görünür.
+    const ck = $("#ck");
+    if (ck) {
+      const bolum = ck.closest("details"), eski = ck.parentElement, yeni = document.createElement("div");
+      yeni.className = "row cik"; yeni.append(ck); $("#pr").append(yeni); eski.remove();
+      if (bolum && bolum.children.length === 1) bolum.remove();
+    }
   }
   App.sosyal.profil($("#ekb"), p.id, benim);
   aileYaz($("#aile"), p, benim);
