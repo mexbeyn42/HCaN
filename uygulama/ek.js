@@ -7,17 +7,33 @@ const oku = (dugme, parcalar, en) => { Ses.degis = null; Ses.baslat(parcalar.map
 
 // ---- Sözlük
 const SOZLER = k => SOZLUK[k].trim().split("\n").map(l => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
-let tur = "turkce", aranan = "", harf = "";
+let tur = "turkce", aranan = "", harf = "", grup = "";
+const GRUP = [
+  ["kelime", "Kelime Sözlükleri", "Türkçe, eş ve zıt anlamlı", "sozluk", "#1f5f99", ["turkce", "esanlam", "zit"]],
+  ["ingilizce", "İngilizce Sözlük", "İngilizce - Türkçe", "ingilizce", "#5b4b9a", ["ingilizce"]],
+  ["deyim", "Deyimler Sözlüğü", "Deyim ve atasözleri", "iletisim", "#8a5a1f", ["deyim"]],
+  ["terim", "Terimler Sözlüğü", "Ders, teknoloji, coğrafya", "fen", "#1f6f5c", ["terim", "teknoloji", "cografya"]],
+  ["hepsi", "Hepsinde Ara", "Bütün sözlüklerde", "ara", "#44546a", ["hepsi"]],
+  ["fav", "Sakladıklarım", "Sakladığın sözcükler", "yildiz", "#8b2f3f", ["fav"]]
+];
 const FAV = "sinif4-sozluk-fav", favlar = () => { try { return JSON.parse(localStorage.getItem(FAV)) || []; } catch { return []; } };
 function sozluk() {
-  const T = { hepsi: "Hepsinde ara", turkce: "Türkçe", deyim: "Deyim ve atasözü", ingilizce: "İngilizce", teknoloji: "Teknoloji terimleri", esanlam: "Eş anlamlı", zit: "Zıt anlamlı", terim: "Ders terimleri", fav: "Sakladıklarım" };
+  const T = { hepsi: "Hepsinde ara", turkce: "Türkçe", deyim: "Deyim ve atasözü", ingilizce: "İngilizce", teknoloji: "Teknoloji terimleri", esanlam: "Eş anlamlı", zit: "Zıt anlamlı", terim: "Ders terimleri", cografya: "Coğrafya terimleri", fav: "Sakladıklarım" };
   const dil = tur === "ingilizce" ? "en" : "tr";
   const satir = k => SOZLER(k).map(([a, b]) => [a, b, k]);
   const L = (tur === "hepsi" ? Object.keys(SOZLUK).flatMap(satir) : tur === "fav" ? favlar().map(f => Object.keys(SOZLUK).flatMap(satir).find(x => x[2] + "|" + x[0] === f)).filter(Boolean) : satir(tur)).sort((a, b) => a[0].localeCompare(b[0], dil));
   const tumu = Object.values(SOZLUK).reduce((n, t) => n + t.trim().split("\n").length, 0);
-  const G = SOZLER(["turkce", "deyim", "ingilizce", "teknoloji"][Math.floor(Date.now() / 864e5) % 4]), gun = G[Math.floor(Date.now() / 864e5) * 7 % G.length];
+  if (!grup) {
+    const G = SOZLER(["turkce", "deyim", "ingilizce", "teknoloji"][Math.floor(Date.now() / 864e5) % 4]), gun = G[Math.floor(Date.now() / 864e5) * 7 % G.length];
+    const say = l => l[0] === "hepsi" ? tumu : l[0] === "fav" ? favlar().length : l.reduce((n, k) => n + SOZLUK[k].trim().split("\n").length, 0);
+    app.innerHTML = baslik("Sözlük", "Bir sözlük seç.") + `<div class="karolar">${GRUP.map(([k, ad, alt, sg, renk, l], i) => `<button class="karo" data-grup="${k}" style="--c:${renk};--i:${i}">${simge(sg)}<b>${ad}</b><small>${alt}</small><small>${say(l)} madde</small></button>`).join("")}</div>
+      <div class="kut"><h3 style="margin-top:0">Günün sözü</h3><p><b>${esc(gun[0])}</b>: ${esc(gun[1])}</p></div></div>`;
+    app.querySelectorAll("[data-grup]").forEach(b => b.onclick = () => { grup = b.dataset.grup; tur = GRUP.find(g => g[0] === grup)[5][0]; aranan = harf = ""; sozluk(); scrollTo(0, 0); });
+    return;
+  }
+  const g = GRUP.find(g => g[0] === grup);
   const harfler = tur === "hepsi" || tur === "fav" ? [] : [...new Set(L.map(x => x[0].charAt(0).toLocaleUpperCase(dil)))];
-  app.innerHTML = baslik("Sözlük", tumu + " madde, " + Object.keys(SOZLUK).length + " sözlük.") + `<div class="kut"><h3 style="margin-top:0">Günün sözü</h3><p><b>${esc(gun[0])}</b>: ${esc(gun[1])}</p></div><div class="row">${Object.entries(T).map(([k, a]) => `<button data-t="${k}" aria-pressed="${k === tur}">${a}</button>`).join("")}</div>
+  app.innerHTML = baslik(g[1]) + `<div class="row"><button id="sg">‹ Sözlükler</button></div>${g[5].length > 1 ? `<div class="row">${g[5].map(k => `<button data-t="${k}" aria-pressed="${k === tur}">${T[k]}</button>`).join("")}</div>` : ""}
   <div class="row"><input id="sa" type="search" aria-label="Sözlükte ara" placeholder="Aradığın sözcüğü yaz" value="${esc(aranan)}" style="width:min(100%,420px)"></div>
   ${harfler.length ? `<div class="row harf">${harfler.map(h => `<button data-h="${esc(h)}" aria-pressed="${h === harf}">${esc(h)}</button>`).join("")}</div>` : ""}
   ${tur === "hepsi" || tur === "fav" ? "" : `<div class="row"><button class="pri" id="st">Bu sözlükten test çöz (10 soru)</button></div>`}<p id="sn"></p><div id="sl"></div></div>`;
@@ -30,6 +46,7 @@ function sozluk() {
     $("#sl").innerHTML = (S.slice(0, kac).map(([k, v, t]) => `<div class="cl row" style="margin-top:8px"><span style="flex:1"><b>${esc(k)}</b><br>${esc(v)}${tur === "hepsi" || tur === "fav" ? `<br><small>${T[t]}</small>` : ""}</span><button data-f="${esc(t + "|" + k)}" aria-pressed="${F.includes(t + "|" + k)}">${F.includes(t + "|" + k) ? "Saklandı" : "Sakla"}</button>${Ses.var() ? `<button data-o="${esc(k)}" data-a="${esc(v)}" data-d="${t}" aria-label="${esc(k)} sözünü dinle">Dinle</button>` : ""}</div>`).join("")
       + (S.length > kac ? `<div class="row"><button id="dg">Daha fazla göster (${S.length - kac})</button></div>` : "")) || (tur === "fav" ? "<p>Henüz sakladığın sözcük yok. Bir sözcüğün yanındaki \"Sakla\" düğmesine dokun.</p>" : tur === "hepsi" && !a ? "" : `<p>Bulunamadı. <a href="#sor">Sor EMİR'e yazabilirsin.</a></p>`);
   };
+  $("#sg").onclick = () => { grup = ""; aranan = harf = ""; sozluk(); };
   if ($("#st")) $("#st").onclick = () => sozTest(T[tur] + " testi", SOZLER(tur));
   ciz();
   $("#sa").oninput = e => { aranan = e.target.value; harf = ""; app.querySelectorAll("[data-h]").forEach(x => x.setAttribute("aria-pressed", "false")); kac = 40; ciz(); };

@@ -43,3 +43,6 @@ Adres: https://mexbeyn42.github.io/HCaN/
 
 ## Üye şifresi, hesap bilgileri ve duyuru (bir kez)
 **SQL Editor** > `supabase/panel.sql` dosyasının tamamını yapıştır > **Run**.
+
+## Haritalar
+`uygulama/harita-veri.js` dosyası `node arac/harita.js <node_modules>` ile üretilir (turkey-map-react, world-atlas, topojson-client).
