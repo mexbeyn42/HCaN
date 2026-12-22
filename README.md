@@ -73,3 +73,8 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 
 ## İstek bölümü ve görüntülenme sayaçları (bir kez)
 **SQL Editor** > `supabase/istek.sql` > **Run**.
+
+## Android APK
+- `android/` : uygulamayı tam ekran açan Android projesi. GitHub Actions ("APK derle") imzasız APK üretir.
+- İmzalama depo dışında yapılır (`zipalign`, `apksigner`); imza anahtarı depoya konmaz. Yeni sürümde `versionCode` artırılır, aynı anahtarla imzalanır ve `uygulama/Bilgin.apk` güncellenir.
+- Adres çubuğunun kalkması için `android/assetlinks.json` dosyası `https://mexbeyn42.github.io/.well-known/assetlinks.json` adresinde yayınlanmalıdır (`mexbeyn42.github.io` deposu, `.nojekyll` dosyasıyla).
