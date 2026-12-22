@@ -1,19 +1,25 @@
-// Statik yayın (GitHub Pages) için çevrimdışı önbellek: önce internet, yoksa kayıtlı kopya.
-const AD = "emir-statik";
+// Statik yayın (GitHub Pages) için önbellek: önce cihazdaki kopya (bekleme olmasın).
+// Her yayında sürüm değişir; yeni dosyalar arkadan indirilir ve bir sonraki açılışta kullanılır.
+const SURUM = "__SURUM__", AD = "emir-" + SURUM;
 self.addEventListener("install", e => e.waitUntil((async () => {
-  const c = await caches.open(AD), oku = async f => (await fetch(f, { cache: "reload" })).text();
-  const h = await oku("./"), css = await oku("stil.css");
+  const c = await caches.open(AD), al = async f => { const r = await fetch(f + "?v=" + SURUM, { cache: "reload" }); if (!r.ok) throw new Error(f + " " + r.status); return r; };
+  const h = await (await al("./")).text(), css = await (await al("stil.css")).text();
   const l = ["kapak.svg", "harita-veri.js", ...h.matchAll(/(?:src|href)="([\w\/.-]+\.(?:js|css|png|webp|webmanifest))"/g), ...css.matchAll(/url\(([\w\/.-]+\.woff2)\)/g)].map(m => typeof m === "string" ? m : m[1]);
-  await c.addAll(["./", ...new Set(l)]); await self.skipWaiting();
+  await Promise.all(["./", ...new Set(l)].map(async f => c.put(f, await al(f))));
+  await self.skipWaiting();
 })()));
-self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith("emir-") && k !== AD) await caches.delete(k);
+  await self.clients.claim();
+})()));
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || !e.request.url.startsWith(self.registration.scope)) return;
-  // İnternet 3 saniyede cevap vermezse kayıtlı kopya gösterilir; cevap gelince kopya yenilenir.
-  const ag = fetch(e.request).then(async r => { if (r.ok) { const k = r.clone(); await (await caches.open(AD)).put(e.request, k); } return r; });
-  const kayitli = () => caches.match(e.request, { ignoreSearch: true });
-  e.waitUntil(ag.catch(() => {}));
-  e.respondWith(Promise.race([ag, new Promise(t => setTimeout(async () => { const c = await kayitli(); if (c) t(c); }, 3000))]).catch(async () => (await kayitli()) || Response.error()));
+  e.respondWith((async () => {
+    const c = await caches.open(AD), var_ = await c.match(e.request, { ignoreSearch: true });
+    if (var_) return var_;
+    const r = await fetch(e.request); if (r.ok && !e.request.url.includes("?")) e.waitUntil(c.put(e.request, r.clone()));
+    return r;
+  })());
 });
 
 // ---- Uygulama kapalıyken gelen mesaj bildirimi (içerik taşımaz)

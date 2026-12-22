@@ -14,12 +14,21 @@ const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto; return resim
 const isim = (id, ad, rol) => { const n = profiller[id]?.nick, y = App.uye?.rol === "yonetici"; return `<span class="nk nk-${ROL[rol] ? rol : "ogrenci"}">${esc(n || ad)}</span>${n && y && n !== ad ? ` <small>(${esc(ad)})</small>` : ""}`; };
 async function yukle() {
   if (!SB || !App.uye) return;
-  try { const j = await rpc("emir_profil", "hepsi"); profiller = Object.fromEntries(j.l.map(p => [p.id, p])); ust(); } catch {}
+  try { const j = await rpc("emir_profil", "hepsi"); profiller = Object.fromEntries(j.l.map(p => [p.id, p]));
+    const b = profiller[App.uye?.id]; try { b ? localStorage.setItem("emir-ben", JSON.stringify(b)) : localStorage.removeItem("emir-ben"); } catch {}
+    ust(); } catch {}
 }
 // Üst şeritte kendi resmin ve takma adın
 function ust() {
-  $("#ben")?.remove(); const u = App.uye; if (!u) return;
-  $("#menu").insertAdjacentHTML("beforebegin", `<a id="ben" href="#profil">${avatar(u.id, u.ad)}<span>${isim(u.id, u.ad.split(" ")[0], u.rol)}<small>${ROL[u.rol]}</small></span></a>`);
+  const u = App.uye, eski = $("#ben"); if (!u) return eski?.remove();
+  if (!profiller[u.id]) try { const b = JSON.parse(localStorage.getItem("emir-ben")); if (b?.id === u.id) profiller[u.id] = b; } catch {}
+  const t = document.createElement("template");
+  t.innerHTML = `<a id="ben" href="#profil">${avatar(u.id, u.ad)}<span>${isim(u.id, u.ad.split(" ")[0], u.rol)}<small>${ROL[u.rol]}</small></span></a>`;
+  const y = t.content.firstChild;
+  // Aynıysa dokunulmaz (yanıp sönmesin); okunmamış rakamı korunur.
+  if (!eski) return $("#menu").before(y);
+  const r = eski.querySelector(".rozet"), k = eski.cloneNode(true); k.querySelector(".rozet")?.remove();
+  if (k.innerHTML !== y.innerHTML) { if (r) y.append(r); eski.replaceWith(y); }
 }
 
 // Seçilen resmi ortadan kare kırpıp küçültür.
@@ -273,7 +282,9 @@ function anaEk() {
   app.insertAdjacentHTML("afterbegin", `<div id="anaek" class="w" style="padding-block:0" hidden></div>`);
   app.insertAdjacentHTML("beforeend", `<div class="w"><h2 style="margin-top:0">Tarihte bugün</h2><p><b>${b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" })}</b></p>${olay ? `<ul class="les">${olay}</ul>` : "<p>Bugün için kayıtlı bir olay yok.</p>"}<p><a href="#tarih">Diğer günlere bak</a></p></div>`);
   sayilar();
-  rpc("emir_yonet", "duyuru").then(j => { const d = $("#anaek"); if (d && j.duyuru) { d.innerHTML = `<p class="tip"><b>Duyuru:</b> ${esc(j.duyuru)}</p>`; d.hidden = false; } }).catch(() => {});
+  const duyur = m => { const d = $("#anaek"); if (!d || d.dataset.m === m) return; d.dataset.m = m; d.innerHTML = m ? `<p class="tip"><b>Duyuru:</b> ${esc(m)}</p>` : ""; d.hidden = !m; };
+  try { duyur(localStorage.getItem("emir-duyuru") || ""); } catch {}
+  rpc("emir_yonet", "duyuru").then(j => { const m = j.duyuru || ""; try { localStorage.setItem("emir-duyuru", m); } catch {} duyur(m); }).catch(() => {});
 }
 new MutationObserver(anaEk).observe(app, { childList: true });
 App.kisi = { avatar, isim, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };

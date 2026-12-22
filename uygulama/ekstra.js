@@ -32,8 +32,12 @@ async function hava() {
 const derece = n => Math.round(n) + "°";
 async function havaYaz(el) {
   const k = konum(); el.dataset.an = k.e + "," + k.b;
-  el.innerHTML = `<p class="hv-bos">${esc(yer(k))}: hava durumu alınıyor...</p>`;
+  let c; try { c = JSON.parse(ayar.get("emir-hava")); } catch {}
+  if (c?.an === el.dataset.an) havaCiz(el, k, c); else el.innerHTML = `<p class="hv-bos">${esc(yer(k))}: hava durumu alınıyor...</p>`;
   let h; try { h = await hava(); } catch { el.innerHTML = `<p class="hv-bos">${esc(yer(k))}: hava durumu şu an alınamadı. <button type="button" data-hava="yenile">Yeniden dene</button></p>`; return; }
+  if (el.isConnected && (!c || h.z !== c.z || c.an !== h.an)) havaCiz(el, k, h);
+}
+function havaCiz(el, k, h) {
   const [s, ad] = durum(h.s.weather_code, h.s.is_day);
   const acik = el.querySelector("details")?.open;
   el.innerHTML = `<details class="hv ${h.s.is_day ? "gun" : "gece"}"${acik ? " open" : ""}><summary><span class="hv-s">${ciz(S[s])}</span><b>${derece(h.s.temperature_2m)}</b><strong>${esc(yer(k))}</strong><small>${ad}</small></summary>
@@ -140,6 +144,14 @@ async function istek() {
   await yukle();
 }
 App.sayfa.istek = istek;
+
+// ---- Yenilemede üst şerit hemen görünsün diye son hali saklanır.
+const serit = $("#ust nav"); let bekleyen;
+new MutationObserver(() => { clearTimeout(bekleyen); bekleyen = setTimeout(() => {
+  if (!App.uye || !$("#ben")) return;
+  const k = serit.cloneNode(true); k.querySelector("[data-gg]")?.remove(); const d = k.querySelector("#dig"); if (d) d.hidden = true; k.querySelector("#md")?.setAttribute("aria-expanded", "false");
+  ayar.set("emir-ust", k.innerHTML);
+}, 300); }).observe(serit, { childList: true, subtree: true, characterData: true });
 yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();
 })();

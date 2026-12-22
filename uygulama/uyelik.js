@@ -52,9 +52,9 @@ function menuCiz() {
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
-  menuCiz(); App.esle().then(() => { if (["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle();
+  menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle();
 }
-function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
+function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("emir-ust", null); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
 
 // ---- Çalışma süresi: sekme açık, konu ya da test ekranında ve son 3 dakikada hareket varsa sayılır. Süreyi sunucu ölçer.
 let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });
@@ -236,7 +236,8 @@ function yeniSifre() {
 }
 const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f.className = "fb " + (hata ? "b" : "g"); } };
 (async () => {
-  menuCiz(); if (ACIK) return; /* yerel.js başlatır */ if (!SB) return App.basla();
+  if (ACIK || !al("sinif4-uye")) menuCiz(); else $("#ust").hidden = false;
+  if (ACIK) return; /* yerel.js başlatır */ if (!SB) return App.basla();
   const tur = GELEN.get("type"); let mesaj = "", hata = 0;
   if (GELEN.get("error")) { mesaj = "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1; }
   const session = (await SB.auth.getSession()).data.session;
@@ -246,9 +247,9 @@ const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f
   if (session && eski && !GELEN.get("access_token")) {
     // Açılışta bekletme: kayıtlı üyeyle hemen çiz, sunucu denetimi arkadan yapılır.
     if (document.readyState === "loading") await new Promise(t => addEventListener("DOMContentLoaded", t));
-    App.uye = eski; App.bagla(eski.id, null); menuCiz(); App.basla();
+    App.uye = eski; App.bagla(eski.id, null); menuCiz(); App.kisi?.ust(); App.basla();
     const dene = async () => {
-      try { acik = (await api("ben")).acik; iceri(await uyeAl()); App.git(false); }
+      try { acik = (await api("ben")).acik; iceri(await uyeAl()); }
       catch (x) { if (x.ag) return addEventListener("online", dene, { once: true }); await cikisYap(); bildirim = [x.message, 1]; disari(); }
     };
     return dene();

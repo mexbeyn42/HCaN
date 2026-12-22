@@ -210,6 +210,8 @@ const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1>${g
 // Üst şeritte az sayıda ana bağlantı; kalanlar "Menü" düğmesinin altında.
 const menu = (l, diger) => {
   const bag = ([h, a]) => `<a href="#${h}">${simge(h)}<span>${a}</span></a>`;
+  const an = JSON.stringify([l, diger]); if ($("#menu").dataset.k === an && $("#menu").firstChild) return menuIsaret();
+  $("#menu").dataset.k = an;
   $("#menu").innerHTML = l.map(bag).join("") + (diger?.length ? `<button type="button" id="md" aria-expanded="false" aria-controls="dig">${simge("menu")}<span>Menü</span></button><div id="dig" hidden>${diger.map(bag).join("")}</div>` : "");
   menuIsaret();
 };

@@ -141,6 +141,7 @@ const ekKutu = m => m.dosya ? `<div class="ek" data-ek="${esc(m.dosya)}" data-ad
 
 // ---- Okunmamış mesaj sayısı: profil resminde kırmızı rakam; mesaj okunana kadar kalır.
 let yeni = 0, yonetim = 0, kimde = null, bakiliyor = false;
+try { const s = JSON.parse(localStorage.getItem("emir-okunmamis")); if (s) { kimde = s.kim; yeni = +s.yeni || 0; yonetim = +s.yonetim || 0; } } catch {}
 const rozetKoy = (el, n, sinif) => { if (!el) return; let b = el.querySelector("." + sinif); if (!n) { b?.remove(); return; } if (!b) el.insertAdjacentHTML("beforeend", `<b class="rozet ${sinif}"></b>`), b = el.lastElementChild; const t = n > 99 ? "99+" : String(n); if (b.textContent !== t) b.textContent = t; };
 function isaretle() {
   const n = yeni + yonetim;
@@ -157,7 +158,7 @@ async function sayiYenile() {
     const kim = App.uye.id; if (kimde !== kim) { yeni = yonetim = 0; kimde = kim; }
     const [n, y] = await Promise.all([rpc("okunmamis").then(j => +j.n).catch(() => yeni), SB.rpc("emir_ek", { i: "okunmamis", v: {} }).then(r => r.error ? yonetim : +r.data.n, () => yonetim)]);
     if (App.uye?.id !== kim) return;
-    yeni = n; yonetim = y; isaretle();
+    yeni = n; yonetim = y; try { localStorage.setItem("emir-okunmamis", JSON.stringify({ kim, yeni, yonetim })); } catch {} isaretle();
   } catch {} finally { bakiliyor = false; }
 }
 new MutationObserver(isaretle).observe($("#menu").parentElement, { childList: true, subtree: true });
