@@ -63,8 +63,8 @@ async function konusma(id) {
     const ek = f ? await yukleDosya(f) : {};
     await rpc("gonder", { id, metin: v.metin, ...ek }); $("#sy").value = ""; $("#sd2").value = ""; imza = ""; await ciz(); return "";
   });
-  // Yalnızca bu sayfa açık ve ekranda iken 15 saniyede bir bakılır.
-  zamanlayici = setInterval(() => { if (location.hash !== adres) clearInterval(zamanlayici); else if (!document.hidden) ciz(); }, 15000);
+  // Yalnızca bu sayfa açık ve ekranda iken 5 saniyede bir bakılır.
+  zamanlayici = setInterval(() => { if (location.hash !== adres) clearInterval(zamanlayici); else if (!document.hidden) ciz(); }, 5000);
   ciz();
 }
 
@@ -138,12 +138,52 @@ async function ekleriAc(el) {
 }
 const ekKutu = m => m.dosya ? `<div class="ek" data-ek="${esc(m.dosya)}" data-ad="${esc(m.dosya_ad)}">Dosya yükleniyor...</div>` : "";
 
-// ---- Okunmamış sayısı menüde
-let yeni = 0;
-const isaretle = () => { for (const a of document.querySelectorAll('#menu a[href="#sohbet"], #md')) { a.querySelector(".r2")?.remove(); if (yeni) a.insertAdjacentHTML("beforeend", `<b class="rozet r2">${yeni}</b>`); } };
-async function sayiYenile() { if (!SB || !App.uye || document.hidden) return; try { yeni = +(await rpc("okunmamis")).n; isaretle(); } catch {} }
-new MutationObserver(() => { if (yeni && !document.querySelector("#menu .r2")) isaretle(); }).observe($("#menu"), { childList: true });
-setInterval(sayiYenile, 6e4); setTimeout(sayiYenile, 2500);
+// ---- Yeni mesaj bildirimi: profil resminde sayı, menüde sayı ve açılan bildirim kutusu
+let yeni = 0, yonetim = 0, sayilar = {}, kimde = null, bakiliyor = false;
+const rozetKoy = (el, n, sinif) => { if (!el) return; let b = el.querySelector("." + sinif); if (!n) { b?.remove(); return; } if (!b) el.insertAdjacentHTML("beforeend", `<b class="rozet ${sinif}"></b>`), b = el.lastElementChild; const t = n > 99 ? "99+" : String(n); if (b.textContent !== t) b.textContent = t; };
+function isaretle() {
+  const n = yeni + yonetim;
+  rozetKoy($("#ben"), n, "r3");
+  rozetKoy($('#menu a[href="#sohbet"]'), yeni, "r2");
+  rozetKoy($('#app a.btn[href="#sohbet"]'), yeni, "r4");
+  $("#ben")?.setAttribute("aria-label", n ? `Profilim, ${n} yeni mesaj` : "Profilim");
+  if (n) navigator.setAppBadge?.(n)?.catch(() => {}); else navigator.clearAppBadge?.()?.catch(() => {});
+}
+let kapat = 0;
+function bildirim(baslik, metin, adres) {
+  $("#bld")?.remove(); clearTimeout(kapat);
+  document.body.insertAdjacentHTML("beforeend", `<div id="bld" role="alert"><a href="${esc(adres)}"><b>${esc(baslik)}</b><span>${esc(metin)}</span></a><button type="button" aria-label="Bildirimi kapat">✕</button></div>`);
+  const el = $("#bld"); el.querySelector("a").onclick = () => el.remove(); el.querySelector("button").onclick = () => el.remove();
+  kapat = setTimeout(() => el.remove(), 9000);
+  navigator.vibrate?.(150);
+}
+async function sayiYenile() {
+  if (!SB || !App.uye) { kimde = null; yeni = yonetim = 0; sayilar = {}; $("#bld")?.remove(); return; }
+  if (document.hidden || bakiliyor) return;
+  bakiliyor = true;
+  try {
+    const kim = App.uye.id, ilk = kimde !== kim;
+    if (ilk) { yeni = yonetim = 0; sayilar = {}; }
+    const [n, y] = await Promise.all([rpc("okunmamis").then(j => +j.n).catch(() => yeni), SB.rpc("emir_ek", { i: "okunmamis", v: {} }).then(r => r.error ? yonetim : +r.data.n, () => yonetim)]);
+    if (App.uye?.id !== kim) return;
+    const artti = n > yeni, yonArtti = y > yonetim; kimde = kim; yeni = n; yonetim = y; isaretle();
+    if (artti) {
+      // Kimden geldiğini bulmak için konuşma listesine yalnızca sayı artınca bakılır.
+      const l = (await rpc("konusmalar")).l.filter(k => +k.yeni), k = l.find(k => +k.yeni > (sayilar[k.id] || 0));
+      sayilar = Object.fromEntries(l.map(k => [k.id, +k.yeni]));
+      if (App.uye?.id !== kim) return;
+      if (ilk) bildirim("Mesajların var", `${n} okunmamış mesajın var.`, "#sohbet");
+      else if (k && location.hash !== "#sohbet-" + k.id) bildirim("Yeni mesaj: " + (k.nick || k.ad), String(k.metin).slice(0, 80), "#sohbet-" + k.id);
+    } else if (!n) sayilar = {};
+    if (yonArtti && !location.hash.startsWith("#iletisim") && !(artti && !ilk)) bildirim("İletişim: yeni mesaj", `${y} okunmamış iletişim mesajın var.`, "#iletisim");
+  } catch {} finally { bakiliyor = false; }
+}
+new MutationObserver(isaretle).observe($("#menu").parentElement, { childList: true, subtree: true });
+new MutationObserver(isaretle).observe(app, { childList: true, subtree: true });
+// Yalnızca uygulama ekrandayken bakılır (pil dostu).
+setInterval(sayiYenile, 7000); setTimeout(sayiYenile, 2500);
+document.addEventListener("visibilitychange", sayiYenile);
+addEventListener("hashchange", () => setTimeout(sayiYenile, 1200));
 
 // ---- Kayıt koruması: sunucunun verdiği bulmacayı çöz (telefonda genellikle bir iki saniye)
 function ozet(s) { // SHA-256'nın ilk 32 biti; bulmaca için yeterli (girdi 55 bayttan kısa)
