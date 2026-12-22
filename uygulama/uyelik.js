@@ -144,6 +144,8 @@ function gizlilik() {
   <li><b>Telefon bildirimi:</b> İstersen açarsın. Cihazının bildirim adresi saklanır; bildirim Google, Apple ya da tarayıcı üreticisinin servisinden geçer ve mesajın içeriğini taşımaz. Profilim ya da Mesajlar sayfasından kapatabilirsin.</li>
   <li><b>Şu an sitede:</b> Onaylı üyeler, sitede kimlerin olduğunu ve o an hangi sayfaya baktığını görebilir. Mesajların içeriği bu ekranda görünmez. Gizlenen üyeler başkalarına gösterilmez.</li>
   <li><b>Ziyaretçi sayısı:</b> Giriş yapmamış cihazlar yalnızca rastgele bir numarayla sayılır; numara birkaç dakika sonra veritabanından silinir.</li>
+  <li><b>Giriş kayıtları:</b> Giriş yaptığında cihaz türün (Android, iPhone, bilgisayar), IP adresin ve IP adresinden tahmin edilen şehir kaydedilir; son 30 giriş tutulur, yalnızca yönetici görür. Şehri bulmak için IP adresin GeoJS adlı servise sorulur. GPS konumu alınmaz.</li>
+  <li><b>Rozetler:</b> Çalışmana göre rozet kazanırsın. Rozetin profil resminin yanında bütün üyelere görünür.</li>
   <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>
   <li><b>Nasıl silinir?</b> Profilim sayfasındaki "Hesabımı sil" bütün kayıtlarını hemen siler. Yedeklerden silinmesi sitenin yedekleme süresine bağlıdır.</li>
   <li><b>Çocuklar için:</b> Kayıt, velinin bilgisi ve izniyle yapılmalıdır. Veli, çocuğunun hesabının silinmesini yöneticiden isteyebilir.</li></ul></div>`;
