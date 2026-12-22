@@ -27,7 +27,7 @@ self.addEventListener("push", e => e.waitUntil((async () => {
   const acik = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).some(c => c.visibilityState === "visible");
   // Uygulama ekrandaysa uygulama içi bildirim yeter. Apple cihazlar her seferinde bildirim ister.
   if (acik && !/iPhone|iPad|Macintosh/.test(navigator.userAgent)) return;
-  await self.registration.showNotification("EMİR", { body: "Yeni bildirimin var.", icon: "ikon/192.png", badge: "ikon/192.png", tag: "emir-mesaj", renotify: true });
+  await self.registration.showNotification("Bilgin", { body: "Yeni bildirimin var.", icon: "ikon/bilgin-192.png", badge: "ikon/bilgin-192.png", tag: "emir-mesaj", renotify: true });
 })()));
 self.addEventListener("notificationclick", e => {
   e.notification.close();

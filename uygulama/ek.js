@@ -1,4 +1,4 @@
-// Sözlük, Sor EMİR ve iletişim sayfaları.
+// Sözlük, Sor Bilgin ve iletişim sayfaları.
 {
 const { $, app, esc } = App, { SB, form } = App.parca;
 const sade = s => s.toLocaleLowerCase("tr").replace(/[âîû]/g, c => ({ "â": "a", "î": "i", "û": "u" })[c]).trim();
@@ -44,7 +44,7 @@ function sozluk() {
       : harf ? L.filter(x => x[0].charAt(0).toLocaleUpperCase(dil) === harf) : tur === "hepsi" ? [] : L;
     $("#sn").textContent = S.length ? S.length + " sonuç" : tur === "hepsi" && !a ? "Bütün sözlüklerde aramak için yazmaya başla." : "";
     $("#sl").innerHTML = (S.slice(0, kac).map(([k, v, t]) => `<div class="cl row" style="margin-top:8px"><span style="flex:1"><b>${esc(k)}</b><br>${esc(v)}${tur === "hepsi" || tur === "fav" ? `<br><small>${T[t]}</small>` : ""}</span><button data-f="${esc(t + "|" + k)}" aria-pressed="${F.includes(t + "|" + k)}">${F.includes(t + "|" + k) ? "Saklandı" : "Sakla"}</button>${Ses.var() ? `<button data-o="${esc(k)}" data-a="${esc(v)}" data-d="${t}" aria-label="${esc(k)} sözünü dinle">Dinle</button>` : ""}</div>`).join("")
-      + (S.length > kac ? `<div class="row"><button id="dg">Daha fazla göster (${S.length - kac})</button></div>` : "")) || (tur === "fav" ? "<p>Henüz sakladığın sözcük yok. Bir sözcüğün yanındaki \"Sakla\" düğmesine dokun.</p>" : tur === "hepsi" && !a ? "" : `<p>Bulunamadı. <a href="#sor">Sor EMİR'e yazabilirsin.</a></p>`);
+      + (S.length > kac ? `<div class="row"><button id="dg">Daha fazla göster (${S.length - kac})</button></div>` : "")) || (tur === "fav" ? "<p>Henüz sakladığın sözcük yok. Bir sözcüğün yanındaki \"Sakla\" düğmesine dokun.</p>" : tur === "hepsi" && !a ? "" : `<p>Bulunamadı. <a href="#sor">Sor Bilgin'e yazabilirsin.</a></p>`);
   };
   $("#sg").onclick = () => { grup = ""; aranan = harf = ""; sozluk(); };
   if ($("#st")) $("#st").onclick = () => sozTest(T[tur] + " testi", SOZLER(tur));
@@ -102,16 +102,16 @@ function sozTest(ad, L) {
   ciz();
 }
 
-// ---- Sor EMİR (cevaplar yardimci.js'te). Konuşma yalnızca bu cihazda, sayfa açık kaldığı sürece durur.
+// ---- Sor Bilgin (cevaplar yardimci.js'te). Konuşma yalnızca bu cihazda, sayfa açık kaldığı sürece durur.
 let sohbet = [], sahibi = null;
 function sor() {
   if (sahibi !== App.uye.id) { sohbet = []; sahibi = App.uye.id; }
-  app.innerHTML = baslik("Sor EMİR", "Derslerden, sözlükten ya da uygulamadan merak ettiğini yaz.") +
+  app.innerHTML = baslik("Sor Bilgin", "Derslerden, sözlükten ya da uygulamadan merak ettiğini yaz.") +
     `<div class="row">${["Neler sorabilirim?", "Tarihte bugün ne oldu?", "Matematik testi", "Fen konuları", "Ne kadar çalıştım?", ...(App.uye.rol === "yonetici" ? ["Kimler çevrim içi?"] : [])].map(x => `<button type="button" class="hz">${x}</button>`).join("")}</div>
     <label class="al ck" for="net"><input type="checkbox" id="net" ${localStorage.getItem("sinif4-net") === "0" ? "" : "checked"}><span>Uygulamada bulamazsan internetten de ara (Vikipedi)</span></label><div id="so" aria-live="polite"></div><form id="sf"><label class="al" for="soru-m">Sorun<textarea id="soru-m" name="m" rows="2" maxlength="200" required></textarea></label><button class="pri">Sor</button></form></div>`;
   const ciz = () => {
     if (!$("#so")) return;
-    $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "EMİR" : "Sen"}</b><p>${esc(x.m)}</p>${x.ara ? `<div class="row"><button type="button" data-net="${i}">İnternette de ara</button></div>` : ""}${x.dis ? `<div class="row">${x.dis.map(([u, a]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(a)}</a>`).join("")}</div>` : ""}${x.sik ? `<div class="opts">${x.sik.map((o, j) => `<button type="button" data-s="${i}" data-j="${j}" ${x.secim === undefined ? "" : `disabled class="${o === x.dogru ? "g" : j === x.secim ? "b" : ""}"`}><b>${"ABCD"[j]})</b><span>${esc(o)}</span></button>`).join("")}</div>${x.secim === undefined ? "" : `<p><b>${x.sik[x.secim] === x.dogru ? "Doğru!" : "Olmadı."}</b> ${esc(x.acik || "")}</p><button type="button" data-yeni="${esc(x.istek)}">Bir soru daha</button>`}` : ""}${x.baglar?.length ? `<p>${x.baglar.map(([h, a]) => `<a href="#${esc(h)}">${esc(a)}</a>`).join("<br>")}</p>` : ""}${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join("");
+    $("#so").innerHTML = sohbet.map((x, i) => `<div class="msj ${x.r === "a" ? "" : "ben"}"><b>${x.r === "a" ? "Bilgin" : "Sen"}</b><p>${esc(x.m)}</p>${x.ara ? `<div class="row"><button type="button" data-net="${i}">İnternette de ara</button></div>` : ""}${x.dis ? `<div class="row">${x.dis.map(([u, a]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(a)}</a>`).join("")}</div>` : ""}${x.sik ? `<div class="opts">${x.sik.map((o, j) => `<button type="button" data-s="${i}" data-j="${j}" ${x.secim === undefined ? "" : `disabled class="${o === x.dogru ? "g" : j === x.secim ? "b" : ""}"`}><b>${"ABCD"[j]})</b><span>${esc(o)}</span></button>`).join("")}</div>${x.secim === undefined ? "" : `<p><b>${x.sik[x.secim] === x.dogru ? "Doğru!" : "Olmadı."}</b> ${esc(x.acik || "")}</p><button type="button" data-yeni="${esc(x.istek)}">Bir soru daha</button>`}` : ""}${x.baglar?.length ? `<p>${x.baglar.map(([h, a]) => `<a href="#${esc(h)}">${esc(a)}</a>`).join("<br>")}</p>` : ""}${x.r === "a" && Ses.var() ? `<button type="button" data-i="${i}">Dinle</button>` : ""}</div>`).join("");
   };
   const netAcik = () => localStorage.getItem("sinif4-net") !== "0";
   // İnternet cevabı ayrı bir balon olarak gelir.

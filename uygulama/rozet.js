@@ -30,7 +30,7 @@ const AD = {
   ogretmen: ["Yeni Öğretmen", "Gayretli Öğretmen", "Rehber Öğretmen", "Deneyimli Öğretmen", "Uzman Öğretmen", "Usta Öğretmen", "Yıldız Öğretmen", "Efsane Öğretmen"],
   yonetici: ["Yeni Yönetici", "Aktif Yönetici", "Düzenli Yönetici", "Deneyimli Yönetici", "Uzman Yönetici", "Usta Yönetici", "Yıldız Yönetici", "Efsane Yönetici"],
 };
-const OZEL = [["tac", 7, "Kurucu", "EMİR'in kurucusu"], ["elmas", 5, "Tam Yetkili", "Bütün yönetim yetkileri"]];
+const OZEL = [["tac", 7, "Kurucu", "Bilgin'in kurucusu"], ["elmas", 5, "Tam Yetkili", "Bütün yönetim yetkileri"]];
 const FAAL = [["Test ustası", "kupa", "çözülen test", m => m.test, [1, 10, 50]], ["Soru avcısı", "hedef", "cevaplanan soru", m => m.cevap, [50, 500, 2000]], ["İyi dinleyici", "kulak", "dakika dinleme", m => Math.floor(m.dinle / 60), [10, 60, 300]], ["Okur", "kitap", "okunan konu", m => m.konu, [5, 25, 100]], ["Zaman ustası", "saat", "dakika sitede", m => Math.floor(m.sn / 60), [30, 300, 1500]], ["Devamlı", "takvim", "aktif gün", m => m.gun, [3, 15, 60]], ["Bağ kuran", "bag", "bağlantı", m => m.bag, [1, 3, 10]]];
 const puan = m => Math.floor(m.sn / 60) + Math.floor(m.dinle / 60) + m.cevap + m.test * 20 + m.konu * 10 + m.gun * 15;
 const seviye = p => ESIK.reduce((s, e, i) => p >= e ? i : s, 0);

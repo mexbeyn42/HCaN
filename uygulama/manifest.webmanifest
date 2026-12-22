@@ -1,16 +1,17 @@
 {
-  "name": "EMİR",
-  "short_name": "EMİR",
+  "name": "Bilgin",
+  "short_name": "Bilgin",
   "description": "İlkokul 4. sınıf ders uygulaması",
   "lang": "tr",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#e9e9ea",
   "theme_color": "#e9e9ea",
   "icons": [
-    { "src": "ikon/192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "ikon/512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "ikon/maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "ikon/bilgin-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/bilgin-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/bilgin-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

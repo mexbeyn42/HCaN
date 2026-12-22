@@ -1,4 +1,4 @@
-// "Sor EMİR": anahtarlı API kullanmaz. Cevabı önce işlem, sözlük ve ders notlarından bulur; yoksa Vikipedi'ye bakar.
+// "Sor Bilgin": anahtarlı API kullanmaz. Cevabı önce işlem, sözlük ve ders notlarından bulur; yoksa Vikipedi'ye bakar.
 {
 const sade = s => String(s).toLocaleLowerCase("tr").replace(/[âîû]/g, c => ({ "â": "a", "î": "i", "û": "u" })[c]).replace(/\[\[.*?\]\]/g, " ");
 const sozcukler = s => sade(s).replace(/['’]\p{L}+/gu, "").match(/[\p{L}\d]+/gu) || [];
@@ -96,7 +96,7 @@ const YARDIM = [
   [/takip kodu|velim|annem.*gör|öğretmenim.*gör/, "Öğretmeninin ya da velinin verdiği takip kodunu Profilim sayfasına yazarsan çalışmalarını görebilir.", [["profil", "Profilim"]]],
   [/yükle|ana ekran|telefona (kur|indir)/, "Android'de Chrome menüsünden \"Ana ekrana ekle\", iPhone'da Safari'de Paylaş > \"Ana Ekrana Ekle\" seç.", [["profil", "Profilim"]]],
   [/sesli|seslendir|dinle(mek|yebilir)|okusun/, "Her konunun başında \"Sesli dinle\" düğmesi var; ders notunu Türkçe okur.", []],
-  [/neler (sorabilirim|yapabilirsin)|ne yapabilirsin|yardım|kimsin/, "Ben EMİR'in yardımcısıyım. Ders sorusu, işlem, birim çevirme, çevre ve alan, sözcük anlamı, eş ve zıt anlam sorabilirsin. \"Matematik testi\", \"fen konuları\", \"ne kadar çalıştım\" da yazabilirsin.", []]
+  [/neler (sorabilirim|yapabilirsin)|ne yapabilirsin|yardım|kimsin/, "Ben Bilgin'in yardımcısıyım. Ders sorusu, işlem, birim çevirme, çevre ve alan, sözcük anlamı, eş ve zıt anlam sorabilirsin. \"Matematik testi\", \"fen konuları\", \"ne kadar çalıştım\" da yazabilirsin.", []]
 ];
 const BIRIM = { mm: ["u", 1], milimetre: ["u", 1], cm: ["u", 10], santimetre: ["u", 10], m: ["u", 1000], metre: ["u", 1000], km: ["u", 1e6], kilometre: ["u", 1e6], g: ["k", 1], gram: ["k", 1], kg: ["k", 1000], kilogram: ["k", 1000], kilo: ["k", 1000], ton: ["k", 1e6], ml: ["s", 1], mililitre: ["s", 1], l: ["s", 1000], litre: ["s", 1000], saniye: ["z", 1], dakika: ["z", 60], saat: ["z", 3600], gün: ["z", 86400], hafta: ["z", 604800], kuruş: ["p", 1], lira: ["p", 100], tl: ["p", 100] };
 const sayi = x => x.toLocaleString("tr-TR", { maximumFractionDigits: 3 });

@@ -46,15 +46,15 @@ function menuCiz() {
   if (ACIK) return App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ["gorunum", "Ayarlar"]]);
   if (!u) return App.menu([]);
   const y = u.rol === "yonetici";
-  App.menu([["ana", "Dersler"], ["rehber", "Üyeler"], ["sohbet", "Mesajlar"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
-    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["istek", y ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
+  App.menu([["ana", "Dersler"], ["rehber", "Üyeler"], ["sohbet", "Mesajlar"], y ? ["panel", "Panel"] : ["sor", "Sor Bilgin"]],
+    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor Bilgin"]] : []), ["istek", y ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
   menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle();
 }
-function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("emir-ust", null); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
+function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust", null); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
 
 // ---- Çalışma süresi: sekme açık, konu ya da test ekranında ve son 3 dakikada hareket varsa sayılır. Süreyi sunucu ölçer.
 let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });
@@ -80,8 +80,19 @@ addEventListener("online", () => { kuyrukGonder(); App.esle(); nabiz(); });
 // ---- Kurulum (Android: tarayıcı penceresi, iPhone: ana ekrana ekle)
 let kur = null; addEventListener("beforeinstallprompt", e => { e.preventDefault(); kur = e; const b = $("#kur"); if (b) b.hidden = false; });
 const kurulu = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-const kurKutu = () => kurulu() ? "" : `<div class="kut"><h3>Telefona yükle</h3><button class="pri" id="kur" style="margin:12px 0" ${kur ? "" : "hidden"}>Uygulamayı yükle</button><p><b>Android:</b> Chrome'da sağ üstteki üç noktaya dokun, "Uygulamayı yükle" veya "Ana ekrana ekle"yi seç.</p><p><b>iPhone:</b> Safari'de Paylaş düğmesine dokun, "Ana Ekrana Ekle"yi seç.</p></div>`;
+// Telefona yükleme: tarayıcıya göre en kolay yol gösterilir.
+const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), AND = /Android/.test(UA);
+const ICI = /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(UA);
+const CHROME_AC = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
+function kurAdim() {
+  if (AND) return (ICI || /SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR|Firefox/.test(UA) ? `<p class="tip">Eski Android uyarısı almamak için Google Chrome ile yükle.</p><p><a class="btn pri" href="${CHROME_AC}">Chrome ile aç</a></p>` : "") + `<ol><li>Chrome'da aç.</li><li>Sağ üstteki üç noktaya dokun.</li><li><b>Uygulamayı yükle</b>'yi seç.</li></ol>`;
+  if (IOS) return (ICI || /CriOS|FxiOS|EdgiOS/.test(UA) ? `<p class="tip">Bu bağlantıyı Safari'de açman gerekiyor.</p>` : "") + `<ol><li>Safari'de <b>Paylaş</b> düğmesine dokun.</li><li><b>Ana Ekrana Ekle</b>'yi seç.</li><li><b>Ekle</b>'ye dokun.</li></ol>`;
+  return `<p><b>Android:</b> Chrome > üç nokta > "Uygulamayı yükle".</p><p><b>iPhone:</b> Safari > Paylaş > "Ana Ekrana Ekle".</p><p><b>Bilgisayar:</b> adres çubuğundaki yükle simgesine tıkla.</p>`;
+}
+const kurKutu = () => kurulu() ? "" : `<div class="kut"><h3>Telefona yükle</h3><button class="pri" id="kur" style="margin:12px 0" ${kur ? "" : "hidden"}>Uygulamayı yükle</button>${kurAdim()}</div>`;
 document.addEventListener("click", async e => { if (e.target.id === "kur" && kur) { kur.prompt(); await kur.userChoice; kur = null; e.target.hidden = true; } });
+App.kurKutu = kurKutu;
+App.sayfa.yukle = () => { app.innerHTML = `<div class="w nar"><h1>Uygulamayı yükle</h1>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}</div>`; };
 
 // ---- Form yardımcısı
 function form(f, is) { f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button:not([type=button])"), m = f.querySelector(".fb"); if (b.disabled) return; b.disabled = true; m.className = "fb"; m.textContent = "Bekle..."; try { const s = await is(Object.fromEntries(new FormData(f))); m.className = "fb g"; m.textContent = s || ""; } catch (x) { m.className = "fb b"; m.textContent = x.message; } b.disabled = false; }; }
@@ -89,7 +100,7 @@ const alan = (id, ad, ek, not) => `<label class="al" for="${id}">${ad}<input id=
 
 // ---- Giriş ekranı
 const ikAlan = (sg, id, ad, ek, not) => `<label class="al ik" for="${id}">${ad}<input id="${id}" name="${id}" required ${ek}>${simge(sg)}</label>${not ? `<p class="not" style="margin-top:-6px">${not}</p>` : ""}`;
-const tanitim = () => `<div>${KAPAK}<h1 style="margin-top:18px">EMİR</h1><p><b>4. sınıfın bütün dersleri tek yerde.</b></p><p>Konuyu oku ya da dinle, çalışmasını yap, testini ve denemeni çöz.</p></div>`;
+const tanitim = () => `<div>${KAPAK}<h1 style="margin-top:18px">Bilgin</h1><p><b>4. sınıfın bütün dersleri tek yerde.</b></p><p>Konuyu oku ya da dinle, çalışmasını yap, testini ve denemeni çöz.</p></div>`;
 function giris(sek) {
   const kayit = sek === "kayit", unut = sek === "unut";
   const eposta = ikAlan("mail", "eposta", "E-posta adresi", 'type="email" maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false"');
@@ -122,7 +133,7 @@ function giris(sek) {
       $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(email)} adresine doğrulama bağlantısı gönderdik.</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return;
     }
     try { await yetki(SB.auth.signInWithPassword({ email, password: v.sifre })); iceri(await uyeAl()); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
-    location.hash = ""; App.git();
+    if (!Object.hasOwn(KONU, location.hash.slice(1))) location.hash = ""; App.git();
   });
 }
 // Supabase bilgileri girilmemişse uygulama açılmaz.
@@ -136,7 +147,7 @@ function gizlilik() {
   <li><b>Kim görür?</b> Sen ve yönetici. Yönetici şifreni göremez, gerekirse yenisini belirleyebilir. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Profilim sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler çalışmalarını ve profil ayrıntılarını göremez.</li>
   <li><b>Paylaşılır mı?</b> Bilgiler uygulamanın Supabase veritabanında durur, reklam için kullanılmaz ve satılmaz.</li>
   <li><b>Üyeler arası mesajlar:</b> Onaylı üyeler birbirini adıyla bulabilir; adını, takma adını, üyelik türünü ve profil resmini görür. Mesajlar veritabanında saklanır; güvenlik için yönetici okuyabilir ve silebilir. Engelleme ve şikâyet her konuşmada vardır.</li>
-  <li><b>Sor EMİR:</b> Sorun saklanmaz. Cevap önce uygulamadaki ders notlarından ve sözlükten bulunur. Bulunamazsa ya da "İnternette de ara" düğmesine dokunursan, sorunun anahtar sözcükleri Vikipedi'ye gönderilir; bunu Sor EMİR sayfasından kapatabilirsin. "Google'da ara" bağlantısı Google'ı açar.</li>
+  <li><b>Sor Bilgin:</b> Sorun saklanmaz. Cevap önce uygulamadaki ders notlarından ve sözlükten bulunur. Bulunamazsa ya da "İnternette de ara" düğmesine dokunursan, sorunun anahtar sözcükleri Vikipedi'ye gönderilir; bunu Sor Bilgin sayfasından kapatabilirsin. "Google'da ara" bağlantısı Google'ı açar.</li>
   <li><b>Doğum günü, memleket, kan grubu:</b> Yazmak zorunlu değildir. Sen, yönetici ve seni takip eden öğretmenin ya da velin görür. Kutlamayı açık bırakırsan doğum gününde adın (yaşın değil) bütün üyelere gösterilir. Ana sayfada en yeni üyenin adı da görünür.</li>
   <li><b>Üyeler listesi ve dosyalar:</b> Onaylı üyeler listede birbirini görür ve mesajla resim ya da PDF (en çok 5 MB) gönderebilir. Dosyayı gönderen, alan ve yönetici açabilir. Uygulama sahibi istediği üyeyi listeden gizleyebilir.</li>
   <li><b>Hava durumu:</b> Cihazının konumu alınmaz. Ayarlarda seçilen yerin koordinatı Open-Meteo hava durumu servisine gönderilir; adın ya da hesabın gönderilmez.</li>

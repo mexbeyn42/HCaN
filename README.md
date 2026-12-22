@@ -1,4 +1,4 @@
-# EMİR (4. sınıf ders uygulaması)
+# Bilgin (4. sınıf ders uygulaması)
 
 Android, iPhone ve bilgisayar tarayıcısında çalışan web uygulaması. Telefona "ana ekrana ekle" ile kurulur.
 Adres: https://mexbeyn42.github.io/HCaN/
@@ -8,6 +8,7 @@ Adres: https://mexbeyn42.github.io/HCaN/
 - `uygulama/` : uygulamanın kendisi (GitHub Pages'te yayınlanır)
 - `supabase/` : üyelik ve kayıtlar için veritabanı kurulumu
 - `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
+- `arac/paylas.js` : konu paylaşım sayfaları ve önizleme resimleri (konu eklenince yeniden çalıştır)
 - `arac/ikon.py`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
 
 ## Üyelik kurulumu (bir kez)
@@ -18,11 +19,11 @@ Adres: https://mexbeyn42.github.io/HCaN/
 5. **Authentication > Emails > SMTP Settings**: kendi e-posta sunucunu gir (ör. Gmail uygulama şifresi veya Brevo).
    Bu yapılmazsa Supabase üyelerine e-posta göndermez.
 6. **Authentication > Emails > Templates**:
-   - *Confirm signup*, konu: `EMİR: Hesabını doğrula`
-     `<p>EMİR hesabını doğrulamak için dokun:</p><p><a href="{{ .ConfirmationURL }}">Hesabımı doğrula</a></p>`
-   - *Magic Link* (onay bildirimi olarak kullanılır), konu: `EMİR: Üyeliğin onaylandı`
+   - *Confirm signup*, konu: `Bilgin: Hesabını doğrula`
+     `<p>Bilgin hesabını doğrulamak için dokun:</p><p><a href="{{ .ConfirmationURL }}">Hesabımı doğrula</a></p>`
+   - *Magic Link* (onay bildirimi olarak kullanılır), konu: `Bilgin: Üyeliğin onaylandı`
      `<p>Üyeliğin onaylandı.</p><p><a href="{{ .ConfirmationURL }}">Uygulamaya giriş yap</a></p>`
-   - *Reset Password*, konu: `EMİR: Şifre yenileme`
+   - *Reset Password*, konu: `Bilgin: Şifre yenileme`
      `<p><a href="{{ .ConfirmationURL }}">Yeni şifre belirle</a></p>`
 7. **Project Settings > API**: *Project URL* ve *anon / publishable* anahtarını `uygulama/ayar.js` içine yaz.
 8. `arac/yayinla.sh` ile yayınla.
@@ -33,7 +34,7 @@ Adres: https://mexbeyn42.github.io/HCaN/
 ## İletişim (bir kez)
 **SQL Editor** > `supabase/iletisim.sql` dosyasının tamamını yapıştır > **Run**.
 
-"Sor EMİR" kurulum istemez: cevapları `uygulama/yardimci.js` cihazda, ders notlarından ve sözlükten bulur.
+"Sor Bilgin" kurulum istemez: cevapları `uygulama/yardimci.js` cihazda, ders notlarından ve sözlükten bulur.
 
 ## Profil ve yönetici paneli (bir kez)
 **SQL Editor** > `supabase/profil.sql` dosyasının tamamını yapıştır > **Run**.

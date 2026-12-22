@@ -2,6 +2,7 @@
 # uygulama/ klasörünün son commit'teki halini gh-pages dalında yayınlar. Kullanım: sh arac/yayinla.sh
 set -e; cd "$(dirname "$0")/.."
 git fetch -q --depth=1 origin gh-pages
+# Konu eklenince: node arac/paylas.js
 # sw.js'e sürüm yazılır: tarayıcı yeni yayını bu sayede fark eder.
 export GIT_INDEX_FILE="$(mktemp -u)"
 git read-tree "HEAD:uygulama"

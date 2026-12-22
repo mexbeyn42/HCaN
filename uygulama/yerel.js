@@ -25,7 +25,7 @@ const istekKodu = u => "EMIRI." + b64(yazi(JSON.stringify({ i: u.id, a: u.ad, e:
 const yoneticiMi = () => !!oku("emir-yonetici", null);
 let bekleyen = null;
 function paylas(el, metin) {
-  el.innerHTML = `<div class="row">${navigator.share ? '<button type="button" class="pri" data-p="share">Gönder</button>' : ""}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(metin)}">WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent("EMİR üyelik")}&body=${encodeURIComponent(metin)}">E-posta</a><button type="button" data-p="copy">Kopyala</button></div>`;
+  el.innerHTML = `<div class="row">${navigator.share ? '<button type="button" class="pri" data-p="share">Gönder</button>' : ""}<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(metin)}">WhatsApp</a><a class="btn" href="mailto:?subject=${encodeURIComponent("Bilgin üyelik")}&body=${encodeURIComponent(metin)}">E-posta</a><button type="button" data-p="copy">Kopyala</button></div>`;
   el.onclick = async e => { const t = e.target.dataset.p; if (!t) return; try { if (t === "share") await navigator.share({ text: metin }); else { await navigator.clipboard.writeText(metin); e.target.textContent = "Kopyalandı"; } } catch {} };
 }
 function bekle() {
@@ -33,7 +33,7 @@ function bekle() {
   app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<div class="kut"><h2 style="margin-top:0">Onay bekleniyor</h2><p>Merhaba ${esc(u.ad)}. Uygulamanın açılması için yöneticinin onayı gerekiyor.</p>
   <h3>1. İsteğini yöneticiye gönder</h3><div id="pay"></div><h3>2. Gelen onay kodunu yapıştır</h3><form id="of"><label class="al" for="kod">Onay kodu (mesajın tamamını yapıştırabilirsin)<input id="kod" name="kod" required autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="pri">Uygulamayı aç</button><div class="fb" aria-live="polite"></div></form>
   <div class="row"><button id="vaz">Başka hesapla giriş</button></div><details><summary style="min-height:44px;font-weight:700;cursor:pointer">Yöneticiyim</summary><form id="yf">${ikAlan("kilit", "anahtar", "Yönetici anahtarı", 'type="password" autocomplete="off"')}<button>Yönetici olarak aç</button><div class="fb" aria-live="polite"></div></form></details></div></div></div>`;
-  paylas($("#pay"), "EMİR üyelik onayı istiyorum.\nAd: " + u.ad + "\nE-posta: " + u.eposta + "\n\n" + istekKodu(u));
+  paylas($("#pay"), "Bilgin üyelik onayı istiyorum.\nAd: " + u.ad + "\nE-posta: " + u.eposta + "\n\n" + istekKodu(u));
   $("#vaz").onclick = cik;
   form($("#of"), async v => { const kod = v.kod.match(/EMIRO\.[\w-]+/)?.[0]; if (!kod || !await gecerli(u, kod)) throw new Hata("Bu kod geçerli değil. Kendi isteğine gelen kodu eksiksiz yapıştır."); await onayla(u, kod); });
   form($("#yf"), async v => {
@@ -56,7 +56,7 @@ function onayS() {
       const kod = await imzala({ id: r.i, eposta: r.e }, oku("emir-yonetici", ""));
       yaz("emir-onaylanan", [...oku("emir-onaylanan", []).filter(x => x.e !== r.e), { a: r.a, e: r.e, z: Date.now() }]); liste();
       $("#ony").disabled = true; $("#sonuc").innerHTML = `<p class="tip">Onaylandı. Bu kodu ${esc(r.a)} adlı üyeye gönder.</p><div id="pay"></div>`;
-      paylas($("#pay"), "EMİR üyeliğin onaylandı. Bu mesajın tamamını kopyalayıp uygulamadaki onay kodu kutusuna yapıştır:\n\n" + kod);
+      paylas($("#pay"), "Bilgin üyeliğin onaylandı. Bu mesajın tamamını kopyalayıp uygulamadaki onay kodu kutusuna yapıştır:\n\n" + kod);
     };
     return "";
   });
