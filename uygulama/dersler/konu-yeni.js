@@ -98,7 +98,7 @@ b Kullanılmış maddelerin yeniden işlenmesine geri ___ denir. | dönüşüm
 `);
 yeniKonu("sosyal", `
 # Para, Teknoloji ve Çevre
-## sb-at-butce | İstek, İhtiyaç ve Bütçe
+## sb-at-butce | Bütçe Planlayalım
 r yan | İhtiyaç mı, istek mi? | bread:Besin; coat:Giysi; teddy-bear:Oyuncak; lollipop:Şeker
 - İhtiyaç, yaşamak için gerekli olandır; istek, olmasa da yaşayabileceğimiz şeydir.
 - Gelirimize göre harcamalarımızı planlamaya bütçe yapmak denir.
