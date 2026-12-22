@@ -1,7 +1,7 @@
 // Haritalar: Türkiye (bölge, iklim, bitki örtüsü), komşularımız ve dünya. Veri yalnızca bu sayfa açılınca yüklenir.
 {
 const { $, app, esc } = App;
-let veri = null, sekme = "tr", katman = "bolge", buyuk = 1;
+let veri = null, sekme = "", katman = "bolge", buyuk = 1;
 const yukle = () => veri || (veri = new Promise((tamam, hata) => { const s = document.createElement("script"); s.src = "harita-veri.js"; s.onload = () => tamam(HARITA); s.onerror = () => { veri = null; s.remove(); hata(); }; document.head.append(s); }));
 const ters = o => Object.fromEntries(Object.entries(o).flatMap(([k, l]) => l.split(" ").map(x => [x, k])));
 
@@ -111,14 +111,44 @@ const tik = H => e => {
   $("#sv .sec2")?.classList.remove("sec2"); p.classList.add("sec2");
   $("#bilgi").innerHTML = anlat(H, p.dataset.k); $("#bilgi").hidden = false;
 };
+// ---- Coğrafi harita (Google Haritalar gömülü görünümü; yalnızca bu bölüm açılınca yüklenir)
+const COGRAFI = {
+  dag: ["Dağlar", [["Ağrı Dağı", 39.702, 44.298, 9, "Türkiye'nin en yüksek dağıdır (5137 m). Sönmüş bir yanardağdır."], ["Süphan Dağı", 38.931, 42.832, 9, "Van Gölü'nün kuzeyinde bir yanardağdır (4058 m)."], ["Kaçkar Dağı", 40.838, 41.161, 9, "Doğu Karadeniz'in en yüksek dağıdır (3937 m)."], ["Erciyes Dağı", 38.532, 35.447, 9, "Kayseri'de sönmüş bir yanardağdır (3917 m)."], ["Hasan Dağı", 38.127, 34.167, 9, "Aksaray yakınında bir yanardağdır (3268 m)."], ["Uludağ", 40.071, 29.222, 10, "Bursa'da kış sporlarıyla tanınır (2543 m)."], ["Toros Dağları", 37.0, 33.5, 7, "Akdeniz kıyısı boyunca uzanır."], ["Kuzey Anadolu Dağları", 40.9, 36.0, 7, "Karadeniz kıyısına koşut uzanır."]]],
+  gol: ["Göller", [["Van Gölü", 38.65, 42.95, 8, "Türkiye'nin en büyük gölüdür; suyu sodalıdır."], ["Tuz Gölü", 38.75, 33.38, 8, "İkinci büyük göldür; tuz buradan elde edilir."], ["Beyşehir Gölü", 37.78, 31.52, 9, "En büyük tatlı su göllerinden biridir."], ["Eğirdir Gölü", 38.02, 30.88, 9, "Isparta'da bir tatlı su gölüdür."], ["İznik Gölü", 40.43, 29.53, 10, "Bursa'dadır."], ["Sapanca Gölü", 40.71, 30.26, 11, "Sakarya'dadır."], ["Atatürk Barajı", 37.48, 38.32, 9, "Fırat üzerindeki en büyük baraj gölümüzdür."]]],
+  su: ["Akarsular", [["Kızılırmak", 40.1, 34.0, 7, "Sınırlarımız içinde doğup dökülen en uzun ırmağımızdır; Karadeniz'e dökülür."], ["Fırat", 38.0, 38.7, 7, "Doğu Anadolu'da doğar, Suriye'ye geçer."], ["Dicle", 37.8, 40.8, 7, "Güneydoğu'dan Irak'a geçer."], ["Sakarya", 40.4, 30.5, 8, "Karadeniz'e dökülür."], ["Yeşilırmak", 40.7, 36.4, 8, "Karadeniz'e dökülür."], ["Büyük Menderes", 37.8, 28.0, 8, "Ege Denizi'ne dökülür; kıvrımlarıyla ünlüdür."], ["Seyhan", 37.2, 35.3, 8, "Akdeniz'e dökülür; Çukurova'yı sular."], ["Meriç", 41.3, 26.5, 9, "Yunanistan sınırımızı çizer."]]],
+  ova: ["Ovalar ve platolar", [["Çukurova", 36.95, 35.3, 9, "Seyhan ve Ceyhan'ın oluşturduğu delta ovasıdır."], ["Konya Ovası", 37.9, 32.8, 9, "Geniş bir tahıl ambarıdır."], ["Bafra Ovası", 41.6, 35.95, 10, "Kızılırmak'ın deltasıdır."], ["Çarşamba Ovası", 41.24, 36.68, 10, "Yeşilırmak'ın deltasıdır."], ["Harran Ovası", 36.95, 39.0, 9, "GAP ile sulanan verimli bir ovadır."], ["Gediz Ovası", 38.6, 27.6, 10, "Üzümüyle tanınır."], ["Taşeli Platosu", 36.6, 33.0, 8, "Toroslarda kireçli, yüksek bir düzlüktür."], ["Erzurum-Kars Platosu", 40.4, 42.6, 8, "Büyükbaş hayvancılık yapılır."]]]
+};
+let yer = 0, gorunum = "p";
+const GIRIS = [["tr", "Türkiye", "Bölge, iklim, bitki örtüsü", "harita", "#1f6f5c"], ["dag", "Dağlar", "Google arazi haritası", "dag", "#7a4a26"], ["gol", "Göller", "Göl ve barajlar", "gol", "#1f5f99"], ["su", "Akarsular", "Irmaklarımız", "gol", "#1d7482"], ["ova", "Ovalar ve platolar", "Düzlükler", "ova", "#6d6a1f"], ["komsu", "Komşularımız", "Sekiz kara komşusu", "iletisim", "#8b2f3f"], ["dunya", "Dünya", "Kıtalar ve ülkeler", "sosyal", "#5b4b9a"]];
+const geri = () => { $("#hg").onclick = () => { sekme = ""; harita(); }; };
+function giris2() {
+  app.innerHTML = `<div class="w"><h1>Haritalar</h1><p>Bir harita seç.</p><div class="karolar">${GIRIS.map(([k, ad, alt, sg, renk], i) => `<button class="karo" data-h="${k}" style="--c:${renk};--i:${i}">${simge(sg)}<b>${ad}</b><small>${alt}</small></button>`).join("")}</div></div>`;
+  app.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { sekme = b.dataset.h; yer = 0; buyuk = sekme === "dunya" && innerWidth < 700 ? 2 : 1; harita(); scrollTo(0, 0); });
+}
+function cografi() {
+  const [ad, L] = COGRAFI[sekme], [isim, en, boy, z, not] = L[yer];
+  const adres = `https://maps.google.com/maps?q=${en},${boy}&t=${gorunum}&z=${z}&hl=tr&output=embed`;
+  app.innerHTML = `<div class="w"><h1>${ad}</h1><div class="row"><button id="hg">‹ Haritalar</button></div>
+    <div class="row">${L.map((x, i) => `<button data-y="${i}" aria-pressed="${i === yer}">${x[0]}</button>`).join("")}</div>
+    <div class="row"><button data-g="p" aria-pressed="${gorunum === "p"}">Arazi</button><button data-g="k" aria-pressed="${gorunum === "k"}">Uydu</button></div>
+    ${navigator.onLine ? `<iframe class="gh" src="${adres}" title="${isim}, Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allowfullscreen></iframe>` : `<p class="tip">Coğrafi harita için internet gerekiyor.</p>`}
+    <div class="kut"><h3 style="margin-top:0">${isim}</h3><p>${not}</p></div>
+    <p class="not">Harita Google Haritalar'dan gelir; bu bölümü açınca cihazın Google'a bağlanır. Haritada iki parmakla yakınlaşabilirsin.</p></div>`;
+  geri();
+  app.querySelectorAll("[data-y]").forEach(b => b.onclick = () => { yer = +b.dataset.y; cografi(); });
+  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { gorunum = b.dataset.g; cografi(); });
+}
+
 async function harita() {
+  if (!sekme) return giris2();
+  if (COGRAFI[sekme]) return cografi();
   const adres = location.hash;
   const dugme = (l, secili, ad) => l.map(([k, a]) => `<button data-${ad}="${k}" aria-pressed="${k === secili}">${a}</button>`).join("");
-  app.innerHTML = `<div class="w"><h1>Haritalar</h1><div class="row">${dugme([["tr", "Türkiye"], ["komsu", "Komşularımız"], ["dunya", "Dünya"]], sekme, "s")}</div>
+  app.innerHTML = `<div class="w"><h1>${GIRIS.find(g => g[0] === sekme)[1]}</h1><div class="row"><button id="hg">‹ Haritalar</button></div>
     ${sekme === "tr" ? `<div class="row">${dugme(Object.entries(KATMAN).map(([k, v]) => [k, v[0]]), katman, "kt")}</div>` : ""}
     <div class="row"><button id="yk" aria-label="Haritayı büyüt">Büyüt +</button><button id="kc" aria-label="Haritayı küçült">Küçült −</button><button class="pri" id="bul2">Haritada bul oyunu</button></div>
     <div id="oy"></div><div class="hr"><p>Harita yükleniyor...</p></div><div id="bilgi" class="kut" hidden></div><div id="ac"></div></div>`;
-  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { sekme = b.dataset.s; buyuk = sekme === "dunya" && innerWidth < 700 ? 2 : 1; harita(); });
+  geri();
   app.querySelectorAll("[data-kt]").forEach(b => b.onclick = () => { katman = b.dataset.kt; harita(); });
   let H; try { H = await yukle(); } catch { const h = app.querySelector(".hr"); if (h) h.innerHTML = "<p>Harita yüklenemedi. İnternete bağlanıp yeniden dene.</p>"; return; }
   if (location.hash !== adres || !app.querySelector(".hr")) return;

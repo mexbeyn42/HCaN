@@ -146,3 +146,10 @@ header #menu>a,header #md{flex:1 1 0;min-width:0;padding:4px 0;font-size:12.5px;
 }
 @media(max-width:350px){header #menu>a,header #md{font-size:11px}header .logo img{width:50px}}
 header .logo img{object-fit:contain}
+/* Kitapların üzerine gelince aşağı yukarı salınım (yalnızca üzerindeyken) */
+.spine:hover,.spine:focus-visible{animation:yuksel .35s ease-out backwards,salin 1s ease-in-out infinite;animation-delay:calc(var(--i,0)*35ms),0s}
+@keyframes salin{0%,100%{translate:0 -4px;rotate:-2deg}50%{translate:0 -18px;rotate:2deg}}
+.gh{display:block;width:100%;height:min(62vh,520px);min-height:320px;border:2px solid var(--line);border-radius:16px;margin:12px 0;background:var(--sky)}
+.tuzak{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.konusma{margin:14px 0}.balon{max-width:85%;width:fit-content;margin:8px 0;padding:8px 14px;border-radius:16px;background:var(--card);border:2px solid var(--line)}.balon p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.balon.benim{margin-left:auto;background:var(--sky)}
+.kucuk{min-height:32px;padding:2px 10px;font-size:13px}

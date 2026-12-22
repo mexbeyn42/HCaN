@@ -37,18 +37,18 @@ async function profil(id) {
   const benim = !id || id === App.uye.id;
   app.innerHTML = `<div class="w nar"><h1>${benim ? "Profilim" : "Profil"}</h1><div id="pr"><p>Yükleniyor...</p></div>${benim ? `<h2 id="hsb">Hesap ayarları</h2><div id="hs"></div>` : ""}</div>`;
   if (benim) App.parca.hesap($("#hs"));
-  let p; try { p = await rpc("emir_profil", "al", { id }); } catch (x) { if ($("#pr")) $("#pr").textContent = x.message; return; }
+  let p; try { p = await rpc("emir_profil", "al", { id }); } catch (x) { if (!$("#pr")) return; if (!benim && /yetkin yok/.test(x.message)) App.sohbet.kart($("#pr"), id); else $("#pr").textContent = x.message; return; }
   if (!$("#pr")) return;
   profiller[p.id] = { nick: p.nick, foto: p.foto, rol: p.rol };
   const bilgi = [["Sınıf / şube", p.sube], ["En sevdiği ders", p.ders], ["Hedefi", p.hedef], ["Hakkında", p.hakkinda]];
-  $("#pr").innerHTML = `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div>` +
-    (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`
+  $("#pr").innerHTML = `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div>` + (benim ? `<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a></div>` : "") +
+    (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn pri" href="#sohbet-${esc(p.id)}">Mesaj gönder</a><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`
       : `<form id="pf"><label class="al" for="rs">Profil resmi (kare olarak kırpılır)<input id="rs" type="file" accept="image/*"></label><div class="row"><button type="button" id="rk" ${p.foto ? "" : "hidden"}>Resmi kaldır</button></div>
       <label class="al" for="nick">Takma ad<input id="nick" name="nick" maxlength="20" value="${esc(p.nick)}" autocomplete="off"></label>
       <label class="al" for="sube">Sınıf / şube<input id="sube" name="sube" maxlength="10" value="${esc(p.sube)}" placeholder="4-A"></label>
       <label class="al" for="ders">En sevdiğim ders<select id="ders" name="ders"><option value="">Seç</option>${DERS.map(d => `<option ${d.ad === p.ders ? "selected" : ""}>${d.ad}</option>`).join("")}</select></label>
       <label class="al" for="hedef">Hedefim<input id="hedef" name="hedef" maxlength="120" value="${esc(p.hedef)}"></label>
-      <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Profilini sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
+      <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Takma adını ve resmini mesajlaşmada bütün üyeler görür; diğer ayrıntıları sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
       <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form>`);
   atim(false).then(() => sureYaz($("#sr"), p.id));
   if (!benim) { if ($("#tm")) $("#tm").onclick = async e => { e.target.disabled = true; try { await rpc("emir_profil", "temizle", { id: p.id }); delete profiller[p.id]; profil(id); } catch (x) { e.target.textContent = x.message; } }; return; }
@@ -157,8 +157,8 @@ function uyeSekme(yp, u) {
   });
   form(yp.querySelector("#ue"), async v => {
     const email = v.eposta.trim().toLowerCase(), ad = v.ad.trim();
-    const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, rol: v.rol } } });
-    if (error) throw new Error(/already/i.test(error.message) ? "Bu e-posta zaten kayıtlı." : /database/i.test(error.message) ? "Eklenemedi. Ayarlar sekmesinden kayıtları aç." : "Eklenemedi: " + error.message);
+    const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, rol: v.rol, ...await App.sohbet.koruma.al() } } });
+    if (error) throw new Error(/already/i.test(error.message) ? "Bu e-posta zaten kayıtlı." : /database/i.test(error.message) ? "Eklenemedi. Ayarlar sekmesinden kayıtların açık olduğunu denetle ve yeniden dene." : "Eklenemedi: " + error.message);
     if (!data.user || (data.user.identities && !data.user.identities.length)) throw new Error("Bu e-posta zaten kayıtlı.");
     await rpc("emir", "uye-duzenle", { id: data.user.id, ad, rol: v.rol, durum: "etkin" });
     const bilgi = `${ad} eklendi. E-posta: ${email}, şifre: ${v.sifre}`;

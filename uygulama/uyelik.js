@@ -24,7 +24,7 @@ async function yetki(islem) {
   const { data, error } = await islem;
   if (!error) return data;
   if (!error.status) throw AG();
-  const e = new Hata(TR[error.code] || "İşlem yapılamadı: " + error.message); e.dogrula = error.code === "email_not_confirmed"; throw e;
+  const e = new Hata(/database error saving/i.test(error.message) ? "Kayıt güvenlik denetiminden geçemedi. Sayfayı yenileyip bir dakika sonra yeniden dene." : TR[error.code] || "İşlem yapılamadı: " + error.message); e.dogrula = error.code === "email_not_confirmed"; throw e;
 }
 const cikisYap = () => SB.auth.signOut({ scope: "local" }).catch(() => {});
 /** Oturum açık; üyelik onaylı değilse kapatır ve nedenini söyler. */
@@ -48,7 +48,7 @@ function menuCiz() {
   if (!u) return App.menu([]);
   const y = u.rol === "yonetici";
   App.menu([["ana", "Dersler"], ["deneme", "Deneme"], ["sozluk", "Sözlük"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
-    [["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["profil", "Profilim"]]);
+    [["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["sohbet", "Mesajlar"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["profil", "Profilim"]]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
@@ -105,12 +105,19 @@ function giris(sek) {
   $("#sg").onclick = () => giris(); $("#sk").onclick = () => giris("kayit"); if ($("#su")) $("#su").onclick = () => giris("unut");
   if ($("#rol")) { const n = () => { const o = $("#rol").value; $("#rn").textContent = o === "ogrenci" ? "Öğrencinin kendi e-postası yoksa velisinin e-postası yazılabilir." : ""; $("#it").innerHTML = (o === "ogrenci" ? "Annem, babam veya velim bu kaydı biliyor ve izin veriyor. " : "18 yaşından büyüğüm. ") + `<a href="#gizlilik">Gizlilik metnini</a> okudum.`; }; $("#rol").onchange = n; n(); }
   if ($("#sd")) $("#sd").onclick = async () => { const f = $("#gf .fb"); try { await yetki(SB.auth.resend({ type: "signup", email: $("#eposta").value.trim(), options: { emailRedirectTo: GERI } })); f.textContent = "Doğrulama e-postası yeniden gönderildi."; f.className = "fb g"; } catch (x) { f.textContent = x.message; f.className = "fb b"; } };
+  if (kayit && acik) {
+    // Tuzak alan: insanlar görmez, otomatik doldurucular doldurur.
+    $("#gf").insertAdjacentHTML("beforeend", '<input name="website" class="tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">');
+    App.sohbet?.koruma.hazirla();
+  }
   if (!kayit || acik) form($("#gf"), async v => {
     const email = (v.eposta || "").trim().toLowerCase();
     if (unut) { await yetki(SB.auth.resetPasswordForEmail(email, { redirectTo: GERI })); return "Bu adres kayıtlıysa birkaç dakika içinde e-posta gelecek. İstenmeyen klasörüne de bak."; }
     if (kayit) {
       if (v.sifre !== v.sifre2) throw new Hata("İki şifre aynı değil.");
-      const d = await yetki(SB.auth.signUp({ email, password: v.sifre, options: { emailRedirectTo: GERI, data: { ad: v.ad.trim() + " " + v.soyad.trim(), rol: v.rol } } }));
+      if (v.website) throw new Hata("Kayıt yapılamadı.");
+      let bulmaca; try { bulmaca = await App.sohbet.koruma.al(); } catch (x) { throw new Hata(x.message); }
+      const d = await yetki(SB.auth.signUp({ email, password: v.sifre, options: { emailRedirectTo: GERI, data: { ad: v.ad.trim() + " " + v.soyad.trim(), rol: v.rol, ...bulmaca } } }));
       if (d.user?.identities && !d.user.identities.length) throw new Hata('Bu e-posta adresi zaten kayıtlı. Giriş yapmayı veya "Şifremi unuttum"u dene.');
       if (d.session) { await cikisYap(); bildirim = ["Kaydın alındı. Yönetici onaylayınca e-posta adresin ve şifrenle giriş yapabilirsin."]; giris(); return; }
       $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(email)} adresine doğrulama bağlantısı gönderdik.</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return;
@@ -127,8 +134,9 @@ function gizlilik() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px">
   <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, sitede geçirilen süre, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Yöneticiye yazdığın mesajlar ve istersen doldurduğun profil (takma ad, resim, sınıf, sevdiğin ders, hedefin, hakkında yazısı) da tutulur. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
   <li><b>Neden tutulur?</b> Hesabı açmak, kaldığın yerden devam etmek ve ilerlemeyi göstermek için.</li>
-  <li><b>Kim görür?</b> Sen ve yönetici. Yönetici şifreni göremez, gerekirse yenisini belirleyebilir. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Profilim sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler seni göremez.</li>
+  <li><b>Kim görür?</b> Sen ve yönetici. Yönetici şifreni göremez, gerekirse yenisini belirleyebilir. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Profilim sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler çalışmalarını ve profil ayrıntılarını göremez.</li>
   <li><b>Paylaşılır mı?</b> Bilgiler uygulamanın Supabase veritabanında durur, reklam için kullanılmaz ve satılmaz.</li>
+  <li><b>Üyeler arası mesajlar:</b> Onaylı üyeler birbirini adıyla bulabilir; adını, takma adını, üyelik türünü ve profil resmini görür. Mesajlar veritabanında saklanır; güvenlik için yönetici okuyabilir ve silebilir. Engelleme ve şikâyet her konuşmada vardır.</li>
   <li><b>Sor EMİR:</b> Yazdığın soru cihazından çıkmaz ve saklanmaz. Cevap uygulamadaki ders notlarından ve sözlükten bulunur.</li>
   <li><b>Ziyaretçi sayısı:</b> Giriş yapmamış cihazlar yalnızca rastgele bir numarayla sayılır; numara birkaç dakika sonra veritabanından silinir.</li>
   <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>
