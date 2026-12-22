@@ -122,10 +122,11 @@ function ana() {
   const y = [74, 88, 80, 94, 72, 84, 97, 76, 90], son = KONU[S.son[0]];
   app.innerHTML = `<div class="hero"><div><h1 class="selam">${App.uye ? `Merhaba ${esc(App.uye.ad.split(" ")[0])}, ` : ""}${App.uye ? "b" : "B"}ugün hangi kitabı açalım?</h1>
   <div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%;--i:${i}">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
-  <div class="w"><div class="hizli"><a class="hk ana" href="#${(son || DERS[0].u[0].k[0]).id}"><i>${simge((son || DERS[0].u[0].k[0]).ders.id)}</i><span><small>${son ? "Kaldığın yer" : "İlk konuyla başla"}</small><b>${esc((son || DERS[0].u[0].k[0]).ad)}</b><em>${(son || DERS[0].u[0].k[0]).ders.ad}</em></span></a>
+  <div class="w"><div id="ap"><label for="ara">${simge("ara")}</label><input id="ara" type="search" placeholder="Konu ara: kesir, mıknatıs…" aria-label="Konu ara" autocomplete="off"><div id="bul"></div></div><div class="hizli"><a class="hk ana" href="#${(son || DERS[0].u[0].k[0]).id}"><i>${simge((son || DERS[0].u[0].k[0]).ders.id)}</i><span><small>${son ? "Kaldığın yer" : "İlk konuyla başla"}</small><b>${esc((son || DERS[0].u[0].k[0]).ad)}</b><em>${(son || DERS[0].u[0].k[0]).ders.ad}</em></span></a>
   <a class="hk" href="#deneme"><i>${simge("deneme")}</i><span><small>Kendini sına</small><b>Deneme çöz</b><em>Karışık sorular</em></span></a></div>
   <div class="karolar kisa">${[["harita", "Haritalar"], ["sozluk", "Sözlük"], ["sor", "Sor EMİR", 1], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sohbet", "Mesajlar", 1], ["rehber", "Üyeler", 1], ["istek", "İstek", 1]].filter(x => !x[2] || App.uye).map(([h, a], i) => `<a class="karo" href="#${h}" style="--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div>
   <section class="blok"><h2>${simge("sozluk")}Ders kitapları</h2>${DERS.map(s => { const t = s.u.flatMap(u => u.k), p = yuzde(s); return `<a class="dugum" href="#${s.id}" style="--c:${s.renk}"><span class="dugum-i">${rozet(s)}</span><span class="dugum-g"><b>${s.ad}</b><small>Ünite: ${s.u.length} · Konu: ${t.length} · Soru: ${t.reduce((n, x) => n + x.s.length, 0)} · %${p}</small>${cubuk(p, s.renk)}<span class="un">${s.u.slice(0, 4).map(u => `<i>${esc(u.ad)}</i>`).join("")}${s.u.length > 4 ? `<i>+${s.u.length - 4} ünite</i>` : ""}</span></span></a>`; }).join("")}<p>Toplam konu: ${Object.keys(KONU).length} · Toplam soru: ${Object.values(KONU).reduce((n, t) => n + t.s.length, 0)}</p></section></div>`;
+  araBagla();
 }
 function dersS(s) {
   app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>`, `${rozet(s)}<span>${s.ad}</span>`, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">${simge("deneme")}Ders testi (20 soru)</button><a class="btn" href="#deneme">${simge("ara")}Deneme çöz</a><a class="btn" href="#ana">${simge("ana")}Ana sayfa</a></div>${s.u.map((u, i) => `<section class="blok unite" style="--c:${s.renk}"><h2><i>${i + 1}</i>${esc(u.ad)}</h2>${u.k.map(t => { const x = S.t[t.id]; return `<div class="dugum satir" data-id="${t.id}"><a class="dugum-i" href="#${t.id}" tabindex="-1" aria-hidden="true"><span class="ks">${KSIM[t.id] || "📘"}</span></a><div class="dugum-g"><a class="bas" href="#${t.id}">${esc(t.ad)}</a><small><span>Sorular: <b>${t.s.length}</b></span><span>${x?.b >= 0 ? `Test: <b class="${x.b >= 60 ? "ok" : ""}">%${x.b}</b>` : `Durum: <b>${x?.o ? "Okundu" : "Yeni"}</b>`}</span></small><span class="dg">${[["anlat", "Oku", "turkce"], ["calis", "Çalışma", "istek"], ["test", "Test", "deneme"]].map(([k, a, g]) => `<a href="#${t.id}" data-sek="${k}">${simge(g)}${a}</a>`).join("")}</span></div></div>`; }).join("")}${u.k.length > 1 ? `<div class="alt-d"><button data-u="${i}">${simge("deneme")}Ünite testi</button></div>` : ""}</section>`).join("")}</div>`;
@@ -225,13 +226,13 @@ const menuIsaret = () => {
   document.querySelectorAll("#menu a").forEach(a => a.hash === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   $("#md")?.classList.toggle("secili", !!$("#dig [aria-current]"));
 };
-const araAc = ac => { $("#ap").hidden = !ac; $("#ab").setAttribute("aria-expanded", ac); if (ac) $("#ara").focus(); else { $("#ara").value = ""; $("#bul").innerHTML = ""; } };
-$("#ara").oninput = e => { const a = kucuk(e.target.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
-  $("#bul").innerHTML = r.length ? `<div class="list">${r.map(t => `<a href="#${t.id}"><span>${KSIM[t.id] || ""} ${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("")}</div>` : a.length > 1 ? `<p class="yok">Bu sözcükle bir konu bulunamadı.</p>` : ""; };
-$("#ara").onkeydown = e => { if (e.key === "Enter") $("#bul a")?.click(); };
-document.addEventListener("click", e => { if (e.target.closest?.("#ab")) araAc($("#ap").hidden); else if (!e.target.closest?.("#ap") || e.target.closest("a")) araAc(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") araAc(false); });
-addEventListener("hashchange", () => araAc(false));
+// Konu arama: ana sayfada, kitapların altında.
+function araBagla() {
+  const g = $("#ara"), c = $("#bul");
+  g.oninput = () => { const a = kucuk(g.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
+    c.innerHTML = r.length ? `<div class="list">${r.map(t => `<a href="#${t.id}"><span>${KSIM[t.id] || ""} ${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("")}</div>` : a.length > 1 ? `<p class="yok">Bu sözcükle bir konu bulunamadı.</p>` : ""; };
+  g.onkeydown = e => { if (e.key === "Enter") $("#bul a")?.click(); else if (e.key === "Escape") { g.value = ""; g.oninput(); } };
+}
 document.addEventListener("click", e => { if (e.target.closest?.("#md")) menuAc($("#dig").hidden); else menuAc(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
 const yazi = (h, l) => () => { app.innerHTML = `<div class="w nar"><h1>${h}</h1>${l.map(([a, m]) => `<section class="blok"><h2>${a}</h2><ul class="dil">${m.map(x => `<li>${x}</li>`).join("")}</ul></section>`).join("")}<div class="row"><a class="btn pri" href="#ana">Ana sayfa</a><a class="btn" href="#istek">İstek yaz</a></div></div>`; };

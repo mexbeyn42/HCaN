@@ -17,8 +17,7 @@ try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document
 <header id="ust" hidden><nav>
 <a href="#ana" class="logo"><img src="ikon/logo-ust.webp" alt="Tek Bilgin" width="103" height="40"><span>EMİR</span></a>
 <div id="menu"></div>
-</nav><button type="button" id="ab" aria-label="Konu ara" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-<div id="ap" hidden><input id="ara" type="search" autocomplete="off" placeholder="Konu ara: kesirler, iklim, fiil..." aria-label="Konu ara"><div id="bul"></div></div></header>
+</nav></header>
 <script>
 // Giriş yapmış üyenin üst şeridi ve profil resmi, betikler yüklenmeden yerinde durur.
 try { const h = localStorage.getItem("emir-ust"); if (h && localStorage.getItem("sinif4-uye")) { const u = document.getElementById("ust"); u.firstElementChild.innerHTML = h; u.hidden = false; } } catch {}
