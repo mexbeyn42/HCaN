@@ -324,3 +324,11 @@ html{scroll-padding-top:74px}
 #ap>label{position:absolute;margin:13px 0 0 12px;pointer-events:none;color:var(--soft)}#ap>label svg{width:20px;height:20px;display:block}
 #ap .list,#ap .yok{max-height:55vh;overflow-y:auto;margin:6px 0 0}
 header nav{padding-right:max(10px,calc(50% - 550px))}
+
+/* Hava durumu: yuvarlak köşe, ince koyu gri çerçeve, hafif gölge */
+.hv{border:1px solid light-dark(#a6a6a6,#666);border-radius:22px;box-shadow:0 2px 6px #00000014}
+/* Geri düğmesi başlığın altında; ders bilgisi en altta tek satır */
+.band .geri{margin-top:6px}
+.bilgi-bar{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;margin:14px 0 4px;padding:8px 10px;background:var(--bas);border:1px solid var(--line);border-radius:18px;font-size:12px;font-weight:700;color:var(--soft)}
+.bilgi-bar>span+span{border-left:1px solid var(--line);padding-left:10px}.bilgi-bar .gz::before{content:"Görüntülenme:"}
+@media(max-width:380px){.bilgi-bar{gap:6px;font-size:11px}.bilgi-bar>span+span{padding-left:6px}.bilgi-bar .gz::before{content:""}}

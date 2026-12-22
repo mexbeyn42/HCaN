@@ -73,7 +73,7 @@ const tk = id => S.t[id] ||= { b: -1, c: 0, o: 0 };
 const SORU = {}; for (const id in KONU) for (const q of KONU[id].s) SORU[q.k] = q;
 const yuzde = s => { const k = s.u.flatMap(u => u.k); return Math.round(k.reduce((n, t) => { const x = S.t[t.id]; return n + (x ? (x.o ? 1 : 0) + (x.c ? 1 : 0) + (x.b >= 60 ? 1 : 0) : 0); }, 0) / k.length / 3 * 100); };
 const yanlis = () => Object.keys(S.w).filter(k => S.w[k][1] && SORU[k]);
-const band = (r, ust, h, p, n) => `<div class="band ${n || ""}" style="--c:${r}"><div class="w">${ust}<h1>${h}</h1>${p ? `<p>${p}</p>` : ""}</div></div>`;
+const band = (r, ust, h, p, n) => `<div class="band ${n || ""}" style="--c:${r}"><div class="w"><h1>${h}</h1>${p ? `<p>${p}</p>` : ""}<div class="geri">${ust}</div></div></div>`;
 const cubuk = (y, r) => `<div class="bar" style="--c:${r}"><i style="width:${y}%"></i></div>`;
 
 let sinav = null, sayac = 0;
@@ -129,7 +129,7 @@ function ana() {
   araBagla();
 }
 function dersS(s) {
-  app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>`, `${rozet(s)}<span>${s.ad}</span>`, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">${simge("deneme")}Ders testi (20 soru)</button><a class="btn" href="#deneme">${simge("ara")}Deneme çöz</a><a class="btn" href="#ana">${simge("ana")}Ana sayfa</a></div>${s.u.map((u, i) => `<section class="blok unite" style="--c:${s.renk}"><h2><i>${i + 1}</i>${esc(u.ad)}</h2>${u.k.map(t => { const x = S.t[t.id]; return `<div class="dugum satir" data-id="${t.id}"><a class="dugum-i" href="#${t.id}" tabindex="-1" aria-hidden="true"><span class="ks">${KSIM[t.id] || "📘"}</span></a><div class="dugum-g"><a class="bas" href="#${t.id}">${esc(t.ad)}</a><small><span>Sorular: <b>${t.s.length}</b></span><span>${x?.b >= 0 ? `Test: <b class="${x.b >= 60 ? "ok" : ""}">%${x.b}</b>` : `Durum: <b>${x?.o ? "Okundu" : "Yeni"}</b>`}</span></small><span class="dg">${[["anlat", "Oku", "turkce"], ["calis", "Çalışma", "istek"], ["test", "Test", "deneme"]].map(([k, a, g]) => `<a href="#${t.id}" data-sek="${k}">${simge(g)}${a}</a>`).join("")}</span></div></div>`; }).join("")}${u.k.length > 1 ? `<div class="alt-d"><button data-u="${i}">${simge("deneme")}Ünite testi</button></div>` : ""}</section>`).join("")}</div>`;
+  app.innerHTML = band(s.renk, `<a href="#ana">‹ Geri: Tüm dersler</a>`, `${rozet(s)}<span>${s.ad}</span>`, "") + `<div class="w"><div class="row"><button class="pri" id="dt">${simge("deneme")}Ders testi (20 soru)</button><a class="btn" href="#deneme">${simge("ara")}Deneme çöz</a><a class="btn" href="#ana">${simge("ana")}Ana sayfa</a></div>${s.u.map((u, i) => `<section class="blok unite" style="--c:${s.renk}"><h2><i>${i + 1}</i>${esc(u.ad)}</h2>${u.k.map(t => { const x = S.t[t.id]; return `<div class="dugum satir" data-id="${t.id}"><a class="dugum-i" href="#${t.id}" tabindex="-1" aria-hidden="true"><span class="ks">${KSIM[t.id] || "📘"}</span></a><div class="dugum-g"><a class="bas" href="#${t.id}">${esc(t.ad)}</a><small><span>Sorular: <b>${t.s.length}</b></span><span>${x?.b >= 0 ? `Test: <b class="${x.b >= 60 ? "ok" : ""}">%${x.b}</b>` : `Durum: <b>${x?.o ? "Okundu" : "Yeni"}</b>`}</span></small><span class="dg">${[["anlat", "Oku", "turkce"], ["calis", "Çalışma", "istek"], ["test", "Test", "deneme"]].map(([k, a, g]) => `<a href="#${t.id}" data-sek="${k}">${simge(g)}${a}</a>`).join("")}</span></div></div>`; }).join("")}${u.k.length > 1 ? `<div class="alt-d"><button data-u="${i}">${simge("deneme")}Ünite testi</button></div>` : ""}</section>`).join("")}<div class="bilgi-bar"><span>${s.saat.replace(/\.$/, "")}</span><span>${s.u.length} ünite</span><span>${s.u.flatMap(u => u.k).length} konu</span></div></div>`;
   const h = u => u.flatMap(v => v.k.flatMap(t => t.s));
   $("#dt").onclick = () => basla(h(s.u), { ad: s.ad + " testi", don: s.id, den: 1, n: 20, havuz: [s.id] });
   app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => basla(h([s.u[b.dataset.u]]), { ad: s.u[b.dataset.u].ad, don: s.id, den: 1, n: 15 }));
@@ -137,7 +137,7 @@ function dersS(s) {
 function konuS(t, sek = "anlat") {
   const s = t.ders, hep = s.u.flatMap(u => u.k), sn = hep[hep.indexOf(t) + 1];
   tk(t.id).o = 1; S.son = [t.id, Date.now()]; kaydet();
-  app.innerHTML = band(s.renk, `<a href="#${s.id}">${s.ad}</a>`, `<i class="ks" aria-hidden="true">${KSIM[t.id] || "📘"}</i><span>${esc(t.ad)}</span>`, "", "nn") + `<div class="w nar"><div class="tabs">${[["anlat", "Konu"], ["calis", "Çalışma"], ["test", "Test"]].map(([k, a]) => `<button data-s="${k}" aria-pressed="${k === sek}">${a}</button>`).join("")}</div><div id="ic"></div></div>`;
+  app.innerHTML = band(s.renk, `<a href="#${s.id}">‹ Geri: ${s.ad}</a>`, `<i class="ks" aria-hidden="true">${KSIM[t.id] || "📘"}</i><span>${esc(t.ad)}</span>`, "", "nn") + `<div class="w nar"><div class="tabs">${[["anlat", "Konu"], ["calis", "Çalışma"], ["test", "Test"]].map(([k, a]) => `<button data-s="${k}" aria-pressed="${k === sek}">${a}</button>`).join("")}</div><div id="ic"></div></div>`;
   app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => (Ses.dur(), b.dataset.s === "test" ? test() : konuS(t, b.dataset.s)));
   const test = () => basla(t.s, { ad: "Konu testi", don: t.id, konu: t.id, n: 10, tekrar: t.id }), ic = $("#ic");
   if (sek === "anlat") {

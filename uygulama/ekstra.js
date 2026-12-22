@@ -102,6 +102,8 @@ function goz() {
   app.querySelectorAll('.list > a[href^="#"], a.dugum, div.dugum[data-id]').forEach(a => { const id = a.dataset.id || a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a.querySelector(".dugum-g") || a, toplam(id)); });
   const id = location.hash.slice(1);
   let alt = app.querySelector(":scope > .gz-alt");
+  const bar = app.querySelector(".bilgi-bar");
+  if (bar && DERS.some(d => d.id === id)) { alt?.remove(); etiket(bar, toplam(id)); return; }
   if (!Object.hasOwn(KONU, id) && !DERS.some(d => d.id === id)) { alt?.remove(); return; }
   if (!alt || alt.nextElementSibling) { if (!alt) { alt = document.createElement("div"); alt.className = "gz-alt"; } app.append(alt); }
   etiket(alt, toplam(id), "son");
