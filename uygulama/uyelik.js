@@ -47,8 +47,8 @@ function menuCiz() {
   if (ACIK) return App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ["gorunum", "Ayarlar"]]);
   if (!u) return App.menu([]);
   const y = u.rol === "yonetici";
-  App.menu([["ana", "Dersler"], ["deneme", "Deneme"], ["sozluk", "Sözlük"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
-    [["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["sohbet", "Mesajlar"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["profil", "Profilim"]]);
+  App.menu([["ana", "Dersler"], ["rehber", "Üyeler"], ["sozluk", "Sözlük"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
+    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["sohbet", "Mesajlar"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["profil", "Profilim"]]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
@@ -139,6 +139,7 @@ function gizlilik() {
   <li><b>Üyeler arası mesajlar:</b> Onaylı üyeler birbirini adıyla bulabilir; adını, takma adını, üyelik türünü ve profil resmini görür. Mesajlar veritabanında saklanır; güvenlik için yönetici okuyabilir ve silebilir. Engelleme ve şikâyet her konuşmada vardır.</li>
   <li><b>Sor EMİR:</b> Sorun saklanmaz. Cevap önce uygulamadaki ders notlarından ve sözlükten bulunur. Bulunamazsa ya da "İnternette de ara" düğmesine dokunursan, sorunun anahtar sözcükleri Vikipedi'ye gönderilir; bunu Sor EMİR sayfasından kapatabilirsin. "Google'da ara" bağlantısı Google'ı açar.</li>
   <li><b>Doğum günü, memleket, kan grubu:</b> Yazmak zorunlu değildir. Sen, yönetici ve seni takip eden öğretmenin ya da velin görür. Kutlamayı açık bırakırsan doğum gününde adın (yaşın değil) bütün üyelere gösterilir. Ana sayfada en yeni üyenin adı da görünür.</li>
+  <li><b>Üyeler listesi ve dosyalar:</b> Onaylı üyeler listede birbirini görür ve mesajla resim ya da PDF (en çok 5 MB) gönderebilir. Dosyayı gönderen, alan ve yönetici açabilir. Uygulama sahibi istediği üyeyi listeden gizleyebilir.</li>
   <li><b>Canlı takip:</b> Yönetici, sitede o an hangi sayfaya baktığını görebilir. Mesajların içeriği bu ekranda görünmez.</li>
   <li><b>Ziyaretçi sayısı:</b> Giriş yapmamış cihazlar yalnızca rastgele bir numarayla sayılır; numara birkaç dakika sonra veritabanından silinir.</li>
   <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>

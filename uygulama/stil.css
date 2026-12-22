@@ -157,3 +157,8 @@ header .logo img{object-fit:contain}
 .say>a.tikla{display:block;background:var(--sky);border:2px solid var(--act);border-radius:14px;padding:12px 14px;color:var(--ink)}.say>a.tikla b{display:block;font-size:26px}.say>a.tikla small{display:block;color:var(--act);font-weight:800}
 .say b.kisa{font-size:20px;overflow-wrap:anywhere}
 .kutlama{text-align:center;border-radius:20px;padding:18px;border:3px solid #d9a441;background:var(--tip);animation:yuksel .5s ease-out}.kutlama span{font-size:30px}.kutlama h2{margin:8px 0}.kutlama a{color:var(--act)}
+.rehber{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.uk>a{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}.uk .row{margin:8px 0 0}.uk.gizli{opacity:.6;border-style:dashed}
+.ek{margin:6px 0}.ek img{display:block;max-width:100%;max-height:320px;border-radius:10px}
+.uk .btn.pri,.uk a.btn.pri{color:#fff}
+@media(max-width:350px){header #menu>a,header #md{font-size:10px;letter-spacing:-.2px}header .logo img{width:42px}header nav{gap:2px;padding-inline:4px}}

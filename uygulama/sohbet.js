@@ -43,20 +43,26 @@ let zamanlayici = 0;
 async function konusma(id) {
   clearInterval(zamanlayici);
   app.innerHTML = `<div class="w nar"><a class="btn" href="#sohbet">‹ Mesajlar</a><div id="sb"></div><div id="sm" class="konusma"><p>Yükleniyor...</p></div>
-    <form id="sf"><label class="al" for="sy">Mesajın<textarea id="sy" name="metin" rows="3" maxlength="500" required></textarea></label><button class="pri">Gönder</button><div class="fb" aria-live="polite"></div></form><div class="row" id="se"></div></div>`;
+    <form id="sf"><label class="al" for="sy">Mesajın<textarea id="sy" name="metin" rows="3" maxlength="500"></textarea></label><label class="al" for="sd2" id="dl" hidden>Resim ya da PDF ekle (en çok 5 MB)<input id="sd2" type="file" accept="image/*,application/pdf"></label><button class="pri">Gönder</button><div class="fb" aria-live="polite"></div></form><div class="row" id="se"></div></div>`;
   const adres = location.hash; let imza = "", engelledim = false;
   const ciz = async () => {
     let j; try { j = await rpc("mesajlar", { id }); } catch (x) { if (location.hash === adres && !imza) { $("#sm").innerHTML = `<p class="tip">${kurulum(x)}</p>`; $("#sf").hidden = true; } return; }
     if (location.hash !== adres || !$("#sm")) return;
+    $("#dl").hidden = !(j.dosya || (j.dosya === false && App.uye.rol === "yonetici"));
     const yeni = JSON.stringify([j.l, j.engelledim]); if (yeni === imza) return; imza = yeni; engelledim = j.engelledim;
     $("#sb").innerHTML = `<div class="pk">${resim(j.kisi)}<div><h2 style="margin:0">${ad(j.kisi)}</h2><small>${ROL[j.kisi.rol]}</small></div></div>`;
-    $("#sm").innerHTML = j.l.map(m => `<div class="balon ${m.benim ? "benim" : ""}"><p>${esc(m.metin)}</p><small>${saat(m.zaman)}${m.benim ? "" : m.sikayet ? " · şikâyet edildi" : ` · <button type="button" class="kucuk" data-no="${+m.id}">Şikâyet et</button>`}</small></div>`).join("") || "<p>İlk mesajı sen yaz.</p>";
+    $("#sm").innerHTML = j.l.map(m => `<div class="balon ${m.benim ? "benim" : ""}">${m.metin ? `<p>${esc(m.metin)}</p>` : ""}${ekKutu(m)}<small>${saat(m.zaman)}${m.benim ? "" : m.sikayet ? " · şikâyet edildi" : ` · <button type="button" class="kucuk" data-no="${+m.id}">Şikâyet et</button>`}</small></div>`).join("") || "<p>İlk mesajı sen yaz.</p>";
     $("#se").innerHTML = j.kisi.rol === "yonetici" ? "" : `<button type="button" id="en">${engelledim ? "Engeli kaldır" : "Bu üyeyi engelle"}</button>`;
     if ($("#en")) $("#en").onclick = async () => { if (!engelledim && !confirm("Bu üye sana mesaj gönderemesin mi?")) return; try { await rpc("engelle", { id, ac: engelledim ? "1" : "0" }); imza = ""; ciz(); } catch (x) { $("#sf .fb").textContent = x.message; } };
+    ekleriAc($("#sm")).then(() => scrollTo(0, document.body.scrollHeight));
     scrollTo(0, document.body.scrollHeight);
   };
   $("#sm").onclick = async e => { const b = e.target.closest("[data-no]"); if (!b || !confirm("Bu mesaj yöneticiye şikâyet edilsin mi?")) return; try { await rpc("sikayet", { no: b.dataset.no }); imza = ""; ciz(); } catch (x) { b.textContent = x.message; } };
-  form($("#sf"), async v => { await rpc("gonder", { id, metin: v.metin }); $("#sy").value = ""; imza = ""; await ciz(); return ""; });
+  form($("#sf"), async v => {
+    const f = $("#sd2").files[0]; if (!f && !v.metin.trim()) throw new Error("Bir mesaj yaz ya da dosya seç.");
+    const ek = f ? await yukleDosya(f) : {};
+    await rpc("gonder", { id, metin: v.metin, ...ek }); $("#sy").value = ""; $("#sd2").value = ""; imza = ""; await ciz(); return "";
+  });
   // Yalnızca bu sayfa açık ve ekranda iken 15 saniyede bir bakılır.
   zamanlayici = setInterval(() => { if (location.hash !== adres) clearInterval(zamanlayici); else if (!document.hidden) ciz(); }, 15000);
   ciz();
@@ -66,14 +72,71 @@ async function denetim() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#sohbet">‹ Mesajlar</a><h1>Mesaj denetimi</h1><div id="dn"><p>Yükleniyor...</p></div></div>`;
   try {
     const j = await rpc("denetim"), el = $("#dn"); if (!el) return;
-    el.innerHTML = `<p>Üyeler arası mesajlaşma: <b>${j.acik ? "açık" : "kapalı"}</b></p><div class="row"><button id="da">${j.acik ? "Mesajlaşmayı kapat" : "Mesajlaşmayı aç"}</button></div><p class="not">Şikâyet edilenler en üstte. Son 150 mesaj gösterilir.</p>` +
-      (j.l.map(m => `<div class="cl" style="margin-top:8px">${m.sikayet ? `<b class="rozet">şikâyet</b> ` : ""}<a href="#uye-${esc(m.kimden_id)}">${esc(m.kimden)}</a> → ${esc(m.kime)} <small>${saat(m.zaman)}</small><p style="margin:6px 0">${esc(m.metin)}</p><button class="teh" data-sil="${+m.id}">Sil</button></div>`).join("") || "<p>Henüz mesaj yok.</p>");
+    el.innerHTML = `<p>Üyeler arası mesajlaşma: <b>${j.acik ? "açık" : "kapalı"}</b></p><div class="row"><button id="da">${j.acik ? "Mesajlaşmayı kapat" : "Mesajlaşmayı aç"}</button>${j.dosya === undefined ? "" : `<button id="dd">${j.dosya ? "Dosya göndermeyi kapat" : "Dosya göndermeyi aç"}</button>`}</div><p class="not">Şikâyet edilenler en üstte. Son 150 mesaj gösterilir.</p>` +
+      (j.l.map(m => `<div class="cl" style="margin-top:8px">${m.sikayet ? `<b class="rozet">şikâyet</b> ` : ""}<a href="#uye-${esc(m.kimden_id)}">${esc(m.kimden)}</a> → ${esc(m.kime)} <small>${saat(m.zaman)}</small><p style="margin:6px 0">${esc(m.metin)}</p>${m.dosya ? ekKutu(m) : ""}<button class="teh" data-sil="${+m.id}">Sil</button></div>`).join("") || "<p>Henüz mesaj yok.</p>");
+    ekleriAc(el);
+    // Mesajı kalmamış dosyalar depodan temizlenir.
+    rpc("yetim").then(y => y.l?.length && SB.storage.from("ek").remove(y.l)).catch(() => {});
     el.onclick = async e => {
       const b = e.target.closest("button"); if (!b) return; b.disabled = true;
-      try { if (b.id === "da") await rpc("ayar", { acik: j.acik ? "0" : "1" }); else if (confirm("Mesaj kalıcı olarak silinsin mi?")) await rpc("sil", { no: b.dataset.sil }); denetim(); } catch (x) { b.textContent = x.message; }
+      try { if (b.id === "da") await rpc("ayar", { acik: j.acik ? "0" : "1" }); else if (b.id === "dd") await rpc("dosya-ayar", { acik: j.dosya ? "0" : "1" }); else if (confirm("Mesaj kalıcı olarak silinsin mi?")) { const r = await rpc("sil", { no: b.dataset.sil }); if (r.dosya) await SB.storage.from("ek").remove([r.dosya]); } denetim(); } catch (x) { b.textContent = x.message; }
     };
   } catch (x) { if ($("#dn")) $("#dn").innerHTML = `<p class="tip">${kurulum(x)}</p>`; }
 }
+
+// ---- Üyeler listesi (üst menü). Gizleme yalnızca uygulama sahibinde.
+let ara = "";
+async function rehber() {
+  app.innerHTML = `<div class="w"><h1>Üyeler</h1><label class="al" for="ra">Ada göre ara<input id="ra" type="search" autocomplete="off" value="${esc(ara)}"></label><div id="rl"><p>Yükleniyor...</p></div></div>`;
+  let j; try { const { data, error } = await SB.rpc("emir_rehber", { i: "liste", v: {} }); if (error) throw new Error(error.code === "PGRST202" ? "Bu bölüm henüz kurulmadı." : "Bağlanılamadı. Biraz sonra yeniden dene."); j = data; }
+  catch (x) { if ($("#rl")) $("#rl").innerHTML = `<p class="tip">${esc(x.message)}${App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? " supabase/uyeler-dosya.sql dosyasını çalıştır." : ""}</p>`; return; }
+  const duz = t => String(t).toLocaleLowerCase("tr");
+  const ciz = () => {
+    const el = $("#rl"); if (!el) return;
+    const L = j.l.filter(k => duz(k.ad + " " + k.nick).includes(duz(ara.trim())));
+    el.innerHTML = `<p>${L.length} üye</p><div class="rehber">` + L.map(k => `<div class="cl uk ${k.gizli ? "gizli" : ""}"><a href="#profil${k.id === App.uye.id ? "" : "-" + esc(k.id)}">${resim(k)}<span>${ad(k)}<br><small>${ROL[k.rol]}${k.id === App.uye.id ? " (sen)" : ""}${k.gizli ? " · gizli" : ""}</small></span></a><div class="row">${k.id === App.uye.id ? "" : `<a class="btn pri" href="#sohbet-${esc(k.id)}">Mesaj</a>`}${j.sahip ? `<button type="button" data-g="${esc(k.id)}">${k.gizli ? "Göster" : "Gizle"}</button>` : ""}</div></div>`).join("") + "</div>" + (j.sahip ? `<p class="not">Gizlediğin üyeyi listede yalnızca sen görürsün.</p>` : "");
+  };
+  $("#ra").oninput = e => { ara = e.target.value; ciz(); };
+  $("#rl").onclick = async e => {
+    const b = e.target.closest("[data-g]"); if (!b) return; const k = j.l.find(x => x.id === b.dataset.g); b.disabled = true;
+    const { error } = await SB.rpc("emir_rehber", { i: "gizle", v: { id: k.id, gizli: k.gizli ? "0" : "1" } });
+    if (error) { b.textContent = "Olmadı"; return; } k.gizli = !k.gizli; ciz();
+  };
+  ciz();
+}
+
+// ---- Dosya ekleri: resim ve PDF, en çok 5 MB. Kapalı depoda durur.
+const TUR = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "application/pdf": "pdf" };
+// Fotoğraflar küçültülür; böylece konum gibi gizli bilgiler de dosyadan silinir.
+async function hazirla(f) {
+  if (f.type.startsWith("image/") && f.type !== "image/gif") {
+    const img = new Image(), url = URL.createObjectURL(f);
+    try { img.src = url; await img.decode(); } catch { throw new Error("Bu resim açılamadı."); } finally { URL.revokeObjectURL(url); }
+    const c = document.createElement("canvas"), k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    f = new File([await new Promise(t => c.toBlob(t, "image/jpeg", 0.85))], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+  }
+  if (!TUR[f.type]) throw new Error("Yalnızca resim ve PDF gönderebilirsin.");
+  if (f.size > 5242880) throw new Error("Dosya 5 MB'tan büyük olamaz.");
+  return f;
+}
+async function yukleDosya(f) {
+  f = await hazirla(f);
+  const yol = App.uye.id + "/" + Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, "0")).join("") + "." + TUR[f.type];
+  const { error } = await SB.storage.from("ek").upload(yol, f, { contentType: f.type });
+  if (error) throw new Error("Dosya yüklenemedi. Günlük sınır 20 dosyadır; biraz sonra yeniden dene.");
+  return { dosya: yol, dosya_ad: f.name.slice(0, 80) };
+}
+const adresler = new Map();
+async function ekleriAc(el) {
+  for (const x of el.querySelectorAll("[data-ek]")) {
+    const yol = x.dataset.ek; let a = adresler.get(yol);
+    if (!a || Date.now() - a.t > 3e6) { const { data } = await SB.storage.from("ek").createSignedUrl(yol, 3600); if (!data) { x.textContent = "Dosya açılamadı."; continue; } adresler.set(yol, a = { u: data.signedUrl, t: Date.now() }); }
+    x.innerHTML = /\.pdf$/.test(yol) ? `<a class="btn" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer">PDF aç: ${esc(x.dataset.ad)}</a>` : `<a href="${esc(a.u)}" target="_blank" rel="noopener noreferrer"><img src="${esc(a.u)}" alt="${esc(x.dataset.ad)}"></a>`;
+  }
+}
+const ekKutu = m => m.dosya ? `<div class="ek" data-ek="${esc(m.dosya)}" data-ad="${esc(m.dosya_ad)}">Dosya yükleniyor...</div>` : "";
 
 // ---- Okunmamış sayısı menüde
 let yeni = 0;
@@ -120,7 +183,7 @@ const koruma = {
 };
 
 App.sohbet = { kart, koruma, ozet };
-Object.assign(App.sayfa, { sohbet: liste });
+Object.assign(App.sayfa, { sohbet: liste, rehber });
 const kapi = App.kapi;
 App.kapi = h => {
   if (kapi(h)) return true;
