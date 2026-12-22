@@ -448,3 +448,6 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 #konum nav b{color:var(--ink);font-weight:800}#konum nav>:last-child{color:var(--ink);font-weight:800}
 
 #konum p .gz{display:inline-flex;align-items:center;gap:4px;vertical-align:-2px;margin:0;font-size:inherit}#konum p .gz svg{width:15px;height:15px}
+
+/* Sor Bilgin: geniş yazı alanı */
+#app label[for=soru-m]{grid-column:1/-1;width:100%}#app label[for=soru-m]~button{grid-column:1/-1}#app textarea#soru-m{display:block;width:100%;min-height:150px;font-size:18px;line-height:1.5;margin:6px 0 10px;resize:vertical}
