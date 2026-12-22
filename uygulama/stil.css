@@ -311,3 +311,13 @@ html{scroll-padding-top:74px}
 #ic>ul.les>li,#ic .tip{border:1px solid var(--line);border-left:4px solid var(--vur);border-radius:4px}
 #app .band .w>h1,#app .band .w>p{background:none;border:0;padding:0;margin:4px 0}
 .res{background:var(--card);border-width:1px;border-radius:6px}
+
+/* Ders adı ve konu başlığı: simgesiyle yan yana */
+#app .band .w>h1{display:flex;align-items:center;gap:10px;text-align:left}
+#app .band h1 .rz{margin:0;flex:none}#app .band h1 span:last-child{min-width:0}
+#app .band.nn h1{font-size:20px}.band h1 .ks{font-size:30px;font-style:normal;line-height:1;flex:none}
+.ks{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.satir .dugum-i .ks{font-size:25px;line-height:1}
+.unite>h2 i{font-style:normal;font-size:15px}
+/* Sesli okuma çubuğu tek satır */
+.ses{gap:6px;padding:8px}.ses>button{flex:none;min-height:42px;padding:6px 10px;font-size:14px}.ses>select{flex:1 1 0;min-width:0;min-height:42px;font-size:14px;padding:4px}

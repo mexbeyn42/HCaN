@@ -5,6 +5,14 @@ const Ses = {
   sesler: () => speechSynthesis.getVoices(),
   // Doğal sesler önce gelir; üye kendi seçtiyse o kullanılır.
   trler() { const puan = v => (/natural|neural/i.test(v.name) ? 8 : 0) + (/online|network/i.test(v.name) ? 4 : 0) + (/enhanced|premium|yelda|emel|ahmet/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0); return this.sesler().filter(v => /^tr/i.test(v.lang)).sort((a, b) => puan(b) - puan(a)); },
+  // Sesler cihazdan gelir; adı bilinenler kadın / erkek diye yazılır, bilinmeyenler numaralanır.
+  cins: v => /female|kad[ıi]n|yelda|emel|filiz|seda/i.test(v.name) ? "Kadın" : /\bmale\b|erkek|ahmet|tolga/i.test(v.name) ? "Erkek" : "",
+  secim() {
+    const l = this.trler(); if (!l.length) return ""; let n = 0; const se = this.turkce();
+    const sec = l.map(v => `<option value="${v.name.replace(/["<]/g, "")}" ${v === se ? "selected" : ""}>${this.cins(v) ? this.cins(v) + " sesi" : "Türkçe ses " + ++n}</option>`);
+    const yok = n ? [] : ["Kadın", "Erkek"].filter(c => !l.some(v => this.cins(v) === c)).map(c => `<option disabled>${c} sesi: cihazda yok</option>`);
+    return `<select data-s="ad" aria-label="Seslendiren">${sec.join("")}${yok.join("")}</select>`;
+  },
   ayar(k, v) { try { if (v === undefined) return localStorage.getItem("emir-ses-" + k); localStorage.setItem("emir-ses-" + k, v); } catch { return null; } },
   turkce() { const t = this.trler(); return t.find(v => v.name === this.ayar("ad")) || t[0]; },
   temiz(s) {
@@ -29,7 +37,7 @@ const Ses = {
   soyle(no) {
     if (no !== this.no || this.durum !== "oku") return; const p = this.sira[this.i]; this.isaret(p?.el); if (!p) return this.dur();
     const u = new SpeechSynthesisUtterance(p.x), v = p.d === "en" ? this.sesler().find(v => /^en/i.test(v.lang)) : this.turkce();
-    u.lang = p.d === "en" ? "en-US" : "tr-TR"; if (v) u.voice = v; u.rate = this.hiz; u.pitch = +this.ayar("ton") || 1;
+    u.lang = p.d === "en" ? "en-US" : "tr-TR"; if (v) u.voice = v; u.rate = this.hiz; 
     let bitti = false; const son = () => { if (bitti || no !== this.no) return; bitti = true; this.i++; this.soyle(no); };
     u.onend = son; u.onerror = e => { if (/not-allowed|unavailable|synthesis-failed/.test(e.error)) { if (no === this.no) { this.dur(); this.degis?.("Ses çalınamadı. Cihazının sesli okuma ayarlarını kontrol et."); } } else son(); };
     this.u = u; speechSynthesis.speak(u); // this.u: bazı tarayıcılar referanssız sesi yarıda keser
@@ -42,7 +50,7 @@ const Ses = {
     if (!this.var()) { kutu.innerHTML = "<p>Bu tarayıcı sesli okumayı desteklemiyor.</p>"; return; }
     let hata = ""; const ciz = () => {
       if (!kutu.isConnected) return; const o = this.durum;
-      kutu.innerHTML = `<button data-a="oku" class="${o === "oku" ? "" : "pri"}">${o === "oku" ? "Duraklat" : o === "bekle" ? "Devam et" : "Sesli dinle"}</button>${o === "dur" ? "" : `<button data-a="dur">Durdur</button>`}${this.trler().length > 1 ? `<select data-s="ad" aria-label="Ses">${this.trler().map(v => `<option value="${v.name.replace(/"/g, "")}" ${v === this.turkce() ? "selected" : ""}>${v.name.replace(/Microsoft |Online \(Natural\)| - Turkish.*$|</g, "")}</option>`).join("")}</select>` : ""}<select data-s="ton" aria-label="Ses tonu">${[[.8, "Kalın ses"], [1, "Normal ses"], [1.25, "İnce ses"]].map(([v, a]) => `<option value="${v}" ${v === (+this.ayar("ton") || 1) ? "selected" : ""}>${a}</option>`).join("")}</select><select id="hiz" aria-label="Okuma hızı">${[[.75, "Yavaş"], [1, "Normal"], [1.25, "Hızlı"]].map(([v, a]) => `<option value="${v}" ${v === this.hiz ? "selected" : ""}>${a}</option>`).join("")}</select>${hata || (this.sesler().length && !this.turkce()) ? `<p>${hata || "Bu cihazda Türkçe ses yüklü görünmüyor. Ayarlar'da metin okuma (seslendirme) bölümünden Türkçe sesi indirebilirsin."}</p>` : ""}`;
+      kutu.innerHTML = `<button data-a="oku" class="${o === "oku" ? "" : "pri"}">${o === "oku" ? "Duraklat" : o === "bekle" ? "Devam" : "▶ Dinle"}</button>${o === "dur" ? "" : `<button data-a="dur">Durdur</button>`}${this.secim()}<select id="hiz" aria-label="Okuma hızı">${[[.75, "Yavaş"], [1, "Normal"], [1.25, "Hızlı"]].map(([v, a]) => `<option value="${v}" ${v === this.hiz ? "selected" : ""}>${a}</option>`).join("")}</select>${hata || (this.sesler().length && !this.turkce()) ? `<p>${hata || "Bu cihazda Türkçe ses yüklü görünmüyor. Ayarlar'da metin okuma (seslendirme) bölümünden Türkçe sesi indirebilirsin."}</p>` : ""}`;
     };
     this.degis = h => { hata = h || ""; const f = document.activeElement?.dataset?.a; ciz(); if (f) (kutu.querySelector(`[data-a=${f}]`) || kutu.querySelector("button"))?.focus({ preventScroll: true }); }; ciz();
     speechSynthesis.onvoiceschanged = () => this.durum === "dur" && ciz();
