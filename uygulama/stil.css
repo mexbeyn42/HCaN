@@ -138,10 +138,11 @@ header #menu,header #ben~#menu{order:2;display:flex;flex-wrap:nowrap;justify-con
 @media(max-width:700px){
 header nav{gap:4px;padding-inline:6px}
 header .logo span{display:none}
-header .logo img{width:46px;height:auto}
+header .logo img{width:64px;height:auto}
 #ben>span:not(.av){display:none}
 #ben .av{width:38px;height:38px}
 header #menu,header #ben~#menu{justify-content:space-between;gap:0}
 header #menu>a,header #md{flex:1 1 0;min-width:0;padding:4px 0;font-size:12.5px;white-space:nowrap}
 }
-@media(max-width:350px){header #menu>a,header #md{font-size:11px}header .logo img{width:38px}}
+@media(max-width:350px){header #menu>a,header #md{font-size:11px}header .logo img{width:50px}}
+header .logo img{object-fit:contain}

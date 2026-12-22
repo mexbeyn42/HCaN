@@ -3,7 +3,7 @@ const AD = "emir-statik";
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(AD), oku = async f => (await fetch(f, { cache: "reload" })).text();
   const h = await oku("./"), css = await oku("stil.css");
-  const l = ["kapak.svg", "harita-veri.js", ...h.matchAll(/(?:src|href)="([\w\/.-]+\.(?:js|css|png|webmanifest))"/g), ...css.matchAll(/url\(([\w\/.-]+\.woff2)\)/g)].map(m => typeof m === "string" ? m : m[1]);
+  const l = ["kapak.svg", "harita-veri.js", ...h.matchAll(/(?:src|href)="([\w\/.-]+\.(?:js|css|png|webp|webmanifest))"/g), ...css.matchAll(/url\(([\w\/.-]+\.woff2)\)/g)].map(m => typeof m === "string" ? m : m[1]);
   await c.addAll(["./", ...new Set(l)]); await self.skipWaiting();
 })()));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
