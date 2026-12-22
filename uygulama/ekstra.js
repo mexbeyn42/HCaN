@@ -35,9 +35,11 @@ async function havaYaz(el) {
   el.innerHTML = `<p class="hv-bos">${esc(yer(k))}: hava durumu alınıyor...</p>`;
   let h; try { h = await hava(); } catch { el.innerHTML = `<p class="hv-bos">${esc(yer(k))}: hava durumu şu an alınamadı. <button type="button" data-hava="yenile">Yeniden dene</button></p>`; return; }
   const [s, ad] = durum(h.s.weather_code, h.s.is_day);
-  el.innerHTML = `<div class="hv ${h.s.is_day ? "gun" : "gece"}"><div class="hv-ust"><span class="hv-s">${ciz(S[s])}</span><b>${derece(h.s.temperature_2m)}</b><span class="hv-ad"><strong>${esc(yer(k))}</strong><small>${ad} · hissedilen ${derece(h.s.apparent_temperature)}<br>nem %${Math.round(h.s.relative_humidity_2m)} · rüzgâr ${Math.round(h.s.wind_speed_10m)} km/sa</small></span></div>
+  const acik = el.querySelector("details")?.open;
+  el.innerHTML = `<details class="hv ${h.s.is_day ? "gun" : "gece"}"${acik ? " open" : ""}><summary><span class="hv-s">${ciz(S[s])}</span><b>${derece(h.s.temperature_2m)}</b><strong>${esc(yer(k))}</strong><small>${ad}</small></summary>
+  <p class="hv-ek">Hissedilen ${derece(h.s.apparent_temperature)} · nem %${Math.round(h.s.relative_humidity_2m)} · rüzgâr ${Math.round(h.s.wind_speed_10m)} km/sa</p>
   <div class="hv-gun">${h.g.time.slice(0, 4).map((t, i) => `<span><small>${i ? new Date(t + "T12:00").toLocaleDateString("tr-TR", { weekday: "short" }) : "Bugün"}</small>${ciz(S[durum(h.g.weather_code[i])[0]])}<small><b>${derece(h.g.temperature_2m_max[i])}</b> ${derece(h.g.temperature_2m_min[i])}</small></span>`).join("")}</div>
-  <p class="hv-alt"><a href="#gorunum">Konumu değiştir</a><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></div>`;
+  <p class="hv-alt"><a href="#gorunum">Konumu değiştir</a><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></details>`;
 }
 function konumKutu(el) {
   el.innerHTML = `<h3 style="margin-top:18px">Hava durumu konumu</h3><p>Şimdi: <b>${esc(yer(konum()))}</b></p><form class="row" data-konum><input type="search" name="q" placeholder="İlçe ya da il yaz" aria-label="İlçe ya da il" maxlength="60" required><button class="pri">Ara</button></form><div class="hv-liste" aria-live="polite"></div>${ayar.get("emir-konum") ? `<div class="row"><button type="button" data-hava="varsayilan">Konya / Hüyük'e dön</button></div>` : ""}`;
@@ -54,7 +56,7 @@ function konumKutu(el) {
 
 // ---- Gece / gündüz
 const koyu = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const temaDugme = () => `<button type="button" class="gg" data-gg aria-label="${koyu() ? "Gündüz moduna geç" : "Gece moduna geç"}" title="${koyu() ? "Gündüz modu" : "Gece modu"}">${ciz(S[koyu() ? "gunes" : "ay"])}</button>`;
+const temaDugme = () => `<button type="button" class="gg" data-gg>${ciz(S[koyu() ? "gunes" : "ay"])}<span>${koyu() ? "Gündüz modu" : "Gece modu"}</span></button>`;
 document.addEventListener("click", e => {
   const b = e.target.closest?.("[data-gg],[data-hava]"); if (!b) return;
   if (b.hasAttribute("data-gg")) { App.tema(koyu() ? "" : "dark"); document.querySelectorAll("[data-gg]").forEach(x => { x.outerHTML = temaDugme(); }); document.querySelector("[data-gg]")?.classList.add("don"); return; }
@@ -65,12 +67,16 @@ document.addEventListener("click", e => {
 // Sayfa her çizildiğinde eksik parçaları yerleştirir.
 function yerlestir() {
   const h = $(".hero .selam");
-  if (h && !$("#hava")) { h.insertAdjacentHTML("afterend", `<div class="hv-sira"><div id="hava"></div>${temaDugme()}</div>`); havaYaz($("#hava")); }
+  if (h && !$("#hava")) { h.insertAdjacentHTML("afterend", `<div id="hava"></div>`); havaYaz($("#hava")); }
+  // Gece / gündüz düğmesi: menüde ve kendi profilinde
+  const d = $("#dig"); if (d && !d.querySelector("[data-gg]")) d.insertAdjacentHTML("beforeend", temaDugme());
+  const bk = /^#(profil|hesap)$/.test(location.hash) && app.querySelector("#bk"); if (bk && !app.querySelector("[data-gg]")) bk.insertAdjacentHTML("beforebegin", temaDugme());
   const a = app.querySelector("[data-hava-ayar]"); if (a && !a.firstChild) konumKutu(a);
   goz();
   if (!sayac && !alindi) bak();
 }
 new MutationObserver(yerlestir).observe(app, { childList: true, subtree: true });
+new MutationObserver(yerlestir).observe($("#menu"), { childList: true });
 setInterval(() => { const el = $("#hava"); if (el && !document.hidden) havaYaz(el); }, 18e5);
 
 // ---- Konu görüntülenme sayaçları (sunucuda birikir, sıfırlanmaz)
