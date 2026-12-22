@@ -99,7 +99,7 @@ function etiket(ev, n, sinif = "") {
 }
 function goz() {
   if (!sayac) return;
-  app.querySelectorAll('.list > a[href^="#"]').forEach(a => { const id = a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a, toplam(id)); });
+  app.querySelectorAll('.list > a[href^="#"], a.dugum').forEach(a => { const id = a.hash.slice(1); if (Object.hasOwn(KONU, id) || DERS.some(d => d.id === id)) etiket(a.querySelector(".dugum-g") || a, toplam(id)); });
   const id = location.hash.slice(1);
   let alt = app.querySelector(":scope > .gz-alt");
   if (!Object.hasOwn(KONU, id) && !DERS.some(d => d.id === id)) { alt?.remove(); return; }
@@ -144,6 +144,20 @@ async function istek() {
   await yukle();
 }
 App.sayfa.istek = istek;
+
+// ---- Profil resimlerinde çevrim içi (yeşil) / çevrim dışı (kırmızı) noktası
+let acikKim = null, soruldu = 0;
+function boya() {
+  if (!acikKim) return;
+  document.querySelectorAll(".dotw").forEach(e => { const on = e.dataset.u === App.uye?.id || acikKim.has(e.dataset.u); e.classList.toggle("cv", on); e.classList.toggle("cd", !on && !!e.dataset.u); });
+}
+async function kimAcik() {
+  if (!App.uye || !App.parca?.SB || document.hidden || Date.now() - soruldu < 3e4) return;
+  soruldu = Date.now(); const { data, error } = await App.parca.SB.rpc("emir_canli"); if (error) return;
+  acikKim = new Set(data.l.map(x => x.id)); boya();
+}
+let kare_ = 0; new MutationObserver(() => { if (!kare_) kare_ = requestAnimationFrame(() => { kare_ = 0; boya(); kimAcik(); }); }).observe(document.body, { childList: true, subtree: true });
+setInterval(kimAcik, 45e3); setTimeout(kimAcik, 1500);
 
 // ---- Yenilemede üst şerit hemen görünsün diye son hali saklanır.
 const serit = $("#ust nav"); let bekleyen;

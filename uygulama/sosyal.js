@@ -35,7 +35,7 @@ function sayfaAdi(h) {
 }
 
 let zaman = 0;
-const resim = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? `<img class="av" src="${x.foto}" alt="">` : App.kisi.avatar(x.id, x.ad);
+const resim = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? App.kisi.nokta(x.id, `<img class="av" src="${x.foto}" alt="">`) : App.kisi.avatar(x.id, x.ad);
 async function canli() {
   clearInterval(zaman);
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">‹ Ana sayfa</a><h1>Şu an sitede</h1><div id="cl"><p>Yükleniyor...</p></div>${App.uye.rol === "yonetici" ? `<p><a class="btn" href="#panel">Yönetici paneli</a></p>` : ""}</div>`;
@@ -81,9 +81,6 @@ async function anaEk() {
   sigdir();
   const kok = $("#syc"); if (!kok || kok.dataset.s || !App.uye) return; kok.dataset.s = 1;
   const rol = App.uye.rol;
-  const kutu = kok.querySelector("#syc2>div");
-  if (kutu) { const a = document.createElement("a"); a.href = "#canli"; a.className = "tikla"; a.innerHTML = kutu.innerHTML + " ›"; kutu.replaceWith(a); }
-  kok.querySelector("#syt>div").insertAdjacentHTML("afterend", `<div><b class="kisa" id="enyeni">…</b>En yeni üye</div>`);
   let j; try { await document.fonts.ready; sigdir(); j = await rpc("ana"); } catch (x) { if (kok.isConnected) { $("#enyeni").textContent = "-"; if (rol === "yonetici" && /kurulmadı/.test(x.message)) kok.insertAdjacentHTML("beforeend", `<p class="tip">${kurulum(x)}</p>`); } return; }
   if (!kok.isConnected) return;
   $("#enyeni").textContent = j.yeni || "-";

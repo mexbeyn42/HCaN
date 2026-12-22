@@ -9,7 +9,8 @@ async function rpc(fn, i, v) {
   throw new Error(error.code === "PGRST202" ? "Bu bölüm henüz kurulmadı." : /^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene.");
 }
 const resimMi = f => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f || "");
-const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto; return resimMi(f) ? `<img class="av ${b}" src="${f}" alt="">` : `<span class="av ${b}" aria-hidden="true">${esc((ad || "?").trim().charAt(0).toLocaleUpperCase("tr"))}</span>`; };
+const nokta = (id, ic) => `<span class="dotw" data-u="${esc(id || "")}">${ic}<i class="nokta"></i></span>`;
+const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto; return nokta(id, resimMi(f) ? `<img class="av ${b}" src="${f}" alt="">` : `<span class="av ${b}" aria-hidden="true">${esc((ad || "?").trim().charAt(0).toLocaleUpperCase("tr"))}</span>`); };
 /** Grubun renginde takma ad (yoksa ad). Yöneticide asıl ad da yanında yazar. */
 const isim = (id, ad, rol) => { const n = profiller[id]?.nick, y = App.uye?.rol === "yonetici"; return `<span class="nk nk-${ROL[rol] ? rol : "ogrenci"}">${esc(n || ad)}</span>${n && y && n !== ad ? ` <small>(${esc(ad)})</small>` : ""}`; };
 async function yukle() {
@@ -42,6 +43,16 @@ async function kare(dosya) {
   throw new Error("Resim çok büyük.");
 }
 
+// Çalışma özeti ve başarı rozetleri (cihazdaki ilerlemeden)
+function basari() {
+  const S = App.oku(), t = Object.values(S.t || {}), okunan = t.filter(x => x.o).length, gecen = t.filter(x => x.b >= 60).length, tam = t.filter(x => x.b === 100).length, deneme = (S.d || []).length;
+  const notlar = t.filter(x => x.b >= 0).map(x => x.b), ort = notlar.length ? Math.round(notlar.reduce((a, b) => a + b, 0) / notlar.length) : 0;
+  const R = [["🌱", "İlk adım", okunan >= 1], ["📚", "Kitap kurdu (10 konu)", okunan >= 10], ["🦉", "Bilge baykuş (50 konu)", okunan >= 50], ["✅", "Test ustası (5 test)", gecen >= 5], ["⭐", "Tam puan", tam >= 1], ["🏆", "Deneme çözen", deneme >= 1]];
+  return `<div class="ozet"><div><b>${okunan}</b>okunan konu</div><div><b>${gecen}</b>geçilen test</div><div><b>%${ort}</b>test ortalaması</div></div>
+  <section class="blok"><h2>Rozetlerim</h2><div class="rzt">${R.map(([i, a, v]) => `<div class="${v ? "" : "yok"}"><span aria-hidden="true">${i}</span>${a}${v ? "" : '<span class="gizli"> (kazanılmadı)</span>'}</div>`).join("")}</div></section>
+  <section class="blok"><h2>Derslere göre</h2><div class="dil">${DERS.map(d => { const y = App.yuzde(S, d); return `${d.ad} · %${y}<div class="bar" style="--c:${d.renk}"><i style="width:${y}%"></i></div>`; }).join("")}</div></section>`;
+}
+
 async function profil(id) {
   const benim = !id || id === App.uye.id;
   app.innerHTML = `<div class="w nar"><h1>${benim ? "Profilim" : "Profil"}</h1><div id="pr"><p>Yükleniyor...</p></div>${benim ? `<h2 id="hsb">Hesap ayarları</h2><div id="hs"></div>` : ""}</div>`;
@@ -50,7 +61,7 @@ async function profil(id) {
   if (!$("#pr")) return;
   profiller[p.id] = { nick: p.nick, foto: p.foto, rol: p.rol };
   const bilgi = [["Sınıf / şube", p.sube], ["En sevdiği ders", p.ders], ["Hedefi", p.hedef], ["Hakkında", p.hakkinda]];
-  $("#pr").innerHTML = `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="aile"></div><div id="sr"></div><div id="ekb"></div>` + (benim ? `<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a></div><div id="bk"></div>` : "") +
+  $("#pr").innerHTML = (benim ? `<div class="sek">${[["ozet", "Özet"], ["bilgi", "Bilgilerim"], ["ayar", "Ayarlar"]].map(([k, a], i) => `<button type="button" data-tab="${k}" aria-pressed="${!i}">${a}</button>`).join("")}</div><div id="t-ozet">` : "") + `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div><div id="aile"></div>` + (benim ? `${basari()}<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a><a class="btn" href="#ilerleme">İlerlemem</a></div></div><div id="t-bilgi" hidden>` : "") + `<div id="ekb"></div>` +
     (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn pri" href="#sohbet-${esc(p.id)}">Mesaj gönder</a><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`
       : `<form id="pf"><label class="al" for="rs">Profil resmi (kare olarak kırpılır)<input id="rs" type="file" accept="image/*"></label><div class="row"><button type="button" id="rk" ${p.foto ? "" : "hidden"}>Resmi kaldır</button></div>
       <label class="al" for="nick">Takma ad<input id="nick" name="nick" maxlength="20" value="${esc(p.nick)}" autocomplete="off"></label>
@@ -58,10 +69,15 @@ async function profil(id) {
       <label class="al" for="ders">En sevdiğim ders<select id="ders" name="ders"><option value="">Seç</option>${DERS.map(d => `<option ${d.ad === p.ders ? "selected" : ""}>${d.ad}</option>`).join("")}</select></label>
       <label class="al" for="hedef">Hedefim<input id="hedef" name="hedef" maxlength="120" value="${esc(p.hedef)}"></label>
       <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Takma adını ve resmini mesajlaşmada bütün üyeler görür; diğer ayrıntıları sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
-      <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form>`);
+      <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form></div><div id="t-ayar" hidden><div id="bk"></div></div>`);
   atim().then(() => sureYaz($("#sr"), p.id));
   // Kendi profilinde ek bilgiler formu, profil formunun altında durur.
-  if (benim) { $("#pr").append($("#ekb")); App.sohbet.bildirimKutu($("#bk")); }
+  if (benim) {
+    $("#t-bilgi").append($("#ekb")); $("#t-ayar").append($("#hsb"), $("#hs")); App.sohbet.bildirimKutu($("#bk"));
+    const sec = k => { for (const x of ["ozet", "bilgi", "ayar"]) { $("#t-" + x).hidden = x !== k; $(`[data-tab=${x}]`).setAttribute("aria-pressed", x === k); } };
+    $(".sek").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) sec(b.dataset.tab); };
+    if (location.hash === "#hesap") sec("ayar");
+  }
   App.sosyal.profil($("#ekb"), p.id, benim);
   aileYaz($("#aile"), p, benim);
   if (!benim) { if ($("#tm")) $("#tm").onclick = async e => { e.target.disabled = true; try { await rpc("emir_profil", "temizle", { id: p.id }); delete profiller[p.id]; profil(id); } catch (x) { e.target.textContent = x.message; } }; return; }
@@ -87,7 +103,7 @@ async function aileYaz(el, p, benim) {
   if (!el.isConnected) return;
   if (!l.length && p.rol === "yonetici") return;
   const sifat = k => !k.ogrencisi ? k.iliski || ROL[k.rol] : p.rol === "ogretmen" ? "Öğrenci" : "Çocuk";
-  el.innerHTML = `<h2>${baslik}</h2>` + (l.map(k => `<div class="cl row" style="margin-top:8px">${resimMi(k.foto) ? `<img class="av" src="${k.foto}" alt="">` : avatar(k.id, k.ad)}<a href="#profil-${esc(k.id)}" style="flex:1;min-width:0;text-decoration:none"><b>${esc(sifat(k))}:</b> ${isim(k.id, k.ad, k.rol)}</a><a class="btn" href="#sohbet-${esc(k.id)}">Mesaj</a></div>`).join("") || "<p>Henüz bağlı kimse yok. Bağlantıyı yönetici kurar ya da öğrenci takip kodunu yazar.</p>");
+  el.innerHTML = `<h2>${baslik}</h2>` + (l.map(k => `<div class="cl row" style="margin-top:8px">${resimMi(k.foto) ? nokta(k.id, `<img class="av" src="${k.foto}" alt="">`) : avatar(k.id, k.ad)}<a href="#profil-${esc(k.id)}" style="flex:1;min-width:0;text-decoration:none"><b>${esc(sifat(k))}:</b> ${isim(k.id, k.ad, k.rol)}</a><a class="btn" href="#sohbet-${esc(k.id)}">Mesaj</a></div>`).join("") || "<p>Henüz bağlı kimse yok. Bağlantıyı yönetici kurar ya da öğrenci takip kodunu yazar.</p>");
 }
 
 // ---- Bağlantı: yönetici isimle arayıp anne, baba ya da öğretmeni öğrenciye bağlar.
@@ -262,32 +278,34 @@ async function sureYaz(el, id) {
   catch (x) { el.innerHTML = App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? `<p class="tip">Süre sayacı için supabase/sayac.sql dosyasını çalıştır.</p>` : ""; }
 }
 
-// Ana sayfanın en altı: toplamlar ve onun altında çevrim içi sayıları
+// Ana sayfanın en altı: forum tarzı sayı kartları
 async function sayilar() {
   const T = Object.values(KONU), soz = Object.values(SOZLUK).reduce((n, t) => n + t.trim().split("\n").length, 0);
-  const kart = l => l.map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("");
-  app.insertAdjacentHTML("beforeend", `<div id="syc" class="w"><h2 style="margin-top:0">Sayılarla EMİR</h2><div class="say" id="syt">${kart([["Toplam üye", "…"], ["Toplam ders", DERS.length], ["Toplam konu", T.length], ["Toplam soru", T.reduce((n, t) => n + t.s.length, 0)], ["Çözülen test", "…"], ["Sözlük maddesi", soz]])}</div><h2>Şu an sitede</h2><div class="say" id="syc2">${kart([["Çevrim içi üye", "…"], ["Ziyaretçi", "…"]])}</div></div>`);
+  const kart = (i, a, b, id) => `<div class="kr">${simge(i)}<span>${a}<b ${id ? `id="${id}"` : ""}>${b}</b></span></div>`;
+  app.insertAdjacentHTML("beforeend", `<div id="syc" class="w"><div class="kr genis">${simge("ilerleme")}<span>Şu anda uygulamamızda<b><span id="c-akt">…</span> kullanıcı aktif</b><small id="c-ay"></small></span><a class="btn" href="#canli">Çevrim içi kullanıcılar</a></div>
+  <div class="krlar">${kart("sozluk", "Konular", T.length)}${kart("deneme", "Sorular", T.reduce((n, t) => n + t.s.length, 0).toLocaleString("tr-TR"))}${kart("rehber", "Kullanıcılar", "…", "c-uye")}${kart("profil", "Son üye", "…", "enyeni")}${kart("yanlislar", "Çözülen testler", "…", "c-test")}${kart("sohbet", "Sözlük maddesi", soz.toLocaleString("tr-TR"))}</div></div>`);
   const kok = $("#syc"); await atim();
-  let j; try { j = await rpc("emir_sayac", "toplam"); } catch (x) { if (kok.isConnected) { kok.querySelectorAll(".say b").forEach(b => { if (b.textContent === "…") b.textContent = "-"; }); if (App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message)) kok.insertAdjacentHTML("beforeend", `<p class="tip">Üye ve ziyaretçi sayıları için supabase/sayac.sql dosyasını çalıştır.</p>`); } return; }
+  let j; try { j = await rpc("emir_sayac", "toplam"); } catch (x) { if (kok.isConnected) ["#c-akt", "#c-uye", "#c-test"].forEach(s => { kok.querySelector(s).textContent = "-"; }); return; }
   if (!kok.isConnected) return;
-  const b = kok.querySelectorAll("#syt b"); b[0].textContent = +j.uye; b[4].textContent = +j.test;
-  const c = kok.querySelectorAll("#syc2 b"); c[0].textContent = +j.cevrim; c[1].textContent = +j.ziyaretci;
+  kok.querySelector("#c-akt").textContent = +j.cevrim + +j.ziyaretci; kok.querySelector("#c-ay").textContent = `${+j.cevrim} üye, ${+j.ziyaretci} ziyaretçi`;
+  kok.querySelector("#c-uye").textContent = +j.uye; kok.querySelector("#c-test").textContent = +j.test;
 }
 
 // Ana sayfada üstte duyuru, en altta bugünün tarihi ve o gün olanlar
 function anaEk() {
   if (!app.querySelector(".shelf") || !App.uye || $("#anaek")) return;
   const b = new Date(), k = String(b.getMonth() + 1).padStart(2, "0") + "-" + String(b.getDate()).padStart(2, "0");
-  const olay = [["turkiye", "Türkiye"], ["dunya", "Dünya"]].flatMap(([t, ad]) => App.tarih(t).filter(o => o[0] === k).map(o => `<li><b>${ad}, ${esc(o[1])}:</b> ${esc(o[2])}</li>`)).join("");
+  const olay = [["turkiye", "Türkiye"], ["dunya", "Dünya"]].flatMap(([t, ad]) => App.tarih(t).filter(o => o[0] === k).slice(0, 1).map(o => `<p tabindex="0"><b>${ad}, ${esc(o[1])}:</b> ${esc(o[2])}</p>`)).join("");
   app.insertAdjacentHTML("afterbegin", `<div id="anaek" class="w" style="padding-block:0" hidden></div>`);
-  app.insertAdjacentHTML("beforeend", `<div class="w"><h2 style="margin-top:0">Tarihte bugün</h2><p><b>${b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" })}</b></p>${olay ? `<ul class="les">${olay}</ul>` : "<p>Bugün için kayıtlı bir olay yok.</p>"}<p><a href="#tarih">Diğer günlere bak</a></p></div>`);
+  app.insertAdjacentHTML("beforeend", `<div class="w" style="padding-block:0"><section class="tarih"><h2>📅 Tarihte bugün<small>${b.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" })}</small></h2>${olay || "<p>Bugün için kayıtlı bir olay yok.</p>"}<a href="#tarih">Diğer günler ›</a></section></div>`);
+  app.querySelector(".tarih").onclick = e => e.target.closest("p")?.classList.toggle("acik");
   sayilar();
   const duyur = m => { const d = $("#anaek"); if (!d || d.dataset.m === m) return; d.dataset.m = m; d.innerHTML = m ? `<p class="tip"><b>Duyuru:</b> ${esc(m)}</p>` : ""; d.hidden = !m; };
   try { duyur(localStorage.getItem("emir-duyuru") || ""); } catch {}
   rpc("emir_yonet", "duyuru").then(j => { const m = j.duyuru || ""; try { localStorage.setItem("emir-duyuru", m); } catch {} duyur(m); }).catch(() => {});
 }
 new MutationObserver(anaEk).observe(app, { childList: true });
-App.kisi = { avatar, isim, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
+App.kisi = { nokta, avatar, isim, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; $("#ben")?.remove(); } };
 Object.assign(App.sayfa, { profil: () => profil(), hesap: () => { profil(); $("#hsb")?.scrollIntoView(); }, panel: () => App.uye.rol === "yonetici" ? panel() : (location.hash = "") });
 const kapi = App.kapi;
 App.kapi = h => {

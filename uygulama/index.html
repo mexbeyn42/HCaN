@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 // Tema ilk çizimden önce uygulanır (yenilerken renk yanıp sönmesin).
-try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = localStorage.getItem("sinif4-renk"), y = { k: 16, b: 21, c: 24 }[localStorage.getItem("sinif4-yazi")]; if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t !== "auto") k.dataset.theme = t; if (r) k.dataset.renk = r; if (y) k.style.setProperty("--fs", y + "px"); } catch {}
+try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = localStorage.getItem("sinif4-renk"), y = { k: .8, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")]; if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t !== "auto") k.dataset.theme = t; if (r) k.dataset.renk = r; if (y) k.style.setProperty("--z", y); } catch {}
 </script>
 <link rel="stylesheet" href="stil.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="ikon/192.png">
 <link rel="apple-touch-icon" href="ikon/apple-180.png">
 <meta name="apple-mobile-web-app-title" content="EMİR">
-<meta name="theme-color" content="#dbe3ec">
+<meta name="theme-color" content="#e9e9ea">
 </head><body>
 <header id="ust" hidden><nav>
 <a href="#ana" class="logo"><img src="ikon/logo-ust.webp" alt="Tek Bilgin" width="103" height="40"><span>EMİR</span></a>

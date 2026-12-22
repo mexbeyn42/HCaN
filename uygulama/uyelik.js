@@ -46,8 +46,8 @@ function menuCiz() {
   if (ACIK) return App.menu([["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ["gorunum", "Ayarlar"]]);
   if (!u) return App.menu([]);
   const y = u.rol === "yonetici";
-  App.menu([["ana", "Dersler"], ["rehber", "Üyeler"], ["sozluk", "Sözlük"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
-    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["sohbet", "Mesajlar"], ["istek", y ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
+  App.menu([["ana", "Dersler"], ["rehber", "Üyeler"], ["sohbet", "Mesajlar"], y ? ["panel", "Panel"] : ["sor", "Sor EMİR"]],
+    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor EMİR"]] : []), ["istek", y ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
@@ -193,7 +193,7 @@ async function uyeS(id) {
   if (location.hash !== "#uye-" + id) return;
   const u = j.uye, y = App.uye.rol === "yonetici", sp = App.uye.sahip, ben = u.id === App.uye.id, yet = y && !ben && !u.sahip && (sp || u.rol !== "yonetici"), enc = Math.max(1, ...j.gunler.map(g => +g.sn)); let P = {}; try { P = JSON.parse(j.ilerleme || "{}"); } catch {}
   app.innerHTML = `<div class="w nar"><a class="btn" href="#${App.uye.rol === "yonetici" ? "panel" : "uyeler"}">Geri dön</a><h1 style="margin-top:18px">${App.kisi?.avatar(u.id, u.ad) || ""} ${App.kisi?.isim(u.id, u.ad, u.rol) || esc(u.ad)}</h1><p><a href="#profil-${esc(u.id)}">Profiline bak</a></p><p><span class="${j.simdi - u.son < 150 ? "on" : ""}">${j.simdi - u.son < 150 ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</span>. ${ROL[u.rol]}, ${DRM[u.durum].toLocaleLowerCase("tr")}${y ? `, e-posta: ${esc(u.kad)}` : ""}</p><div class="say">${kutular(u)}</div><div id="sr"></div>
-  <h2>Son 7 gün</h2>${j.gunler.map(g => `<div style="margin:10px 0"><b>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</b> ${dkYaz(g.sn)} çalışma, ${dkYaz(g.dinle)} dinleme, ${+g.soru} soru${App.cubuk(g.sn / enc * 100, "#0a68ad")}</div>`).join("")}
+  <h2>Son 7 gün</h2>${j.gunler.map(g => `<div style="margin:10px 0"><b>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</b> ${dkYaz(g.sn)} çalışma, ${dkYaz(g.dinle)} dinleme, ${+g.soru} soru${App.cubuk(g.sn / enc * 100, "#a85d00")}</div>`).join("")}
   <h2>Derslere göre ilerleme</h2>${DERS.map(s => { const p = App.yuzde(P, s); return `<div style="margin:10px 0"><b>${s.ad}</b> %${p}${App.cubuk(p, s.renk)}</div>`; }).join("")}
   <h2>Son testler</h2>${j.testler.length ? `<ul class="les">${j.testler.map(t => `<li><b>${+t.dogru} / ${+t.soru}</b> ${esc(t.ad)}, ${zaman(t.zaman)}</li>`).join("")}</ul>` : "<p>Henüz test çözmedi.</p>"}
   ${y ? `<div id="yk"></div><div id="bk"></div>` : ""}

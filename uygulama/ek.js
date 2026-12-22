@@ -9,7 +9,7 @@ const oku = (dugme, parcalar, en) => { Ses.degis = null; Ses.baslat(parcalar.map
 const SOZLER = k => SOZLUK[k].trim().split("\n").map(l => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
 let tur = "turkce", aranan = "", harf = "", grup = "";
 const GRUP = [
-  ["kelime", "Kelime Sözlükleri", "Türkçe, eş ve zıt anlamlı", "sozluk", "#1f5f99", ["turkce", "esanlam", "zit"]],
+  ["kelime", "Kelime Sözlükleri", "Türkçe, eş ve zıt anlamlı", "sozluk", "#a85d00", ["turkce", "esanlam", "zit"]],
   ["ingilizce", "İngilizce Sözlük", "İngilizce - Türkçe", "ingilizce", "#5b4b9a", ["ingilizce"]],
   ["deyim", "Deyimler Sözlüğü", "Deyim ve atasözleri", "iletisim", "#8a5a1f", ["deyim"]],
   ["terim", "Terimler Sözlüğü", "Ders, teknoloji, coğrafya", "fen", "#1f6f5c", ["terim", "teknoloji", "cografya"]],

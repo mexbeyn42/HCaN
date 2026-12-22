@@ -26,11 +26,11 @@ const resim = r => r.c ? `<figure class="res">${met(r.c)}</figure>` : `<figure c
 
 // ---- Görünüm: tema ve yazı boyu
 const ayar = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === "" ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-function gorunum() { let t = ayar.get("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = ayar.get("sinif4-renk"); if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; if (r) k.dataset.renk = r; else delete k.dataset.renk; k.style.setProperty("--fs", ({ k: 16, b: 21, c: 24 }[ayar.get("sinif4-yazi")] || 18) + "px"); }
+function gorunum() { let t = ayar.get("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = ayar.get("sinif4-renk"); if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; if (r) k.dataset.renk = r; else delete k.dataset.renk; k.style.setProperty("--z", { k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9); }
 gorunum();
 setInterval(gorunum, 6e4);
 const gorunumKutu = () => { const t = ayar.get("sinif4-tema") || "", r = ayar.get("sinif4-renk") || "", y = ayar.get("sinif4-yazi") || ""; const d = (ad, s, v, l) => `<h3 style="margin-top:18px">${ad}</h3><div class="row">${l.map(([k, a]) => `<button data-g="${s}" data-v="${k}" aria-pressed="${k === v}">${a}</button>`).join("")}</div>`;
-  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Renk", "sinif4-renk", r, [["", "Mavi"], ["yesil", "Yeşil"], ["mor", "Mor"], ["turuncu", "Turuncu"]]) + d("Yazı boyu", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + "<div data-hava-ayar></div>" + (App.uye ? `<p style="margin-top:24px"><a href="#gizlilik">Gizlilik</a></p>` : ""); };
+  return d("Tema", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Vurgu rengi", "sinif4-renk", r === "turuncu" ? "" : r, [["", "Turuncu"], ["mavi", "Mavi"], ["yesil", "Yeşil"], ["mor", "Mor"]]) + d("Boyut (yazı ve simgeler)", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + "<div data-hava-ayar></div>" + (App.uye ? `<p style="margin-top:24px"><a href="#gizlilik">Gizlilik</a></p>` : ""); };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-g]"); if (!b) return; ayar.set(b.dataset.g, b.dataset.v); gorunum(); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
 
 // ---- Kayıt: cihazda hemen, hesapta arkadan. Birleştirme hiçbir ilerlemeyi geri almaz.
@@ -119,12 +119,14 @@ function sonuc() {
 function ana() {
   const y = [74, 88, 80, 94, 72, 84, 97, 76, 90], son = KONU[S.son[0]];
   app.innerHTML = `<div class="hero"><div><h1 class="selam">${App.uye ? `Merhaba ${esc(App.uye.ad.split(" ")[0])}, ` : ""}${App.uye ? "b" : "B"}ugün hangi kitabı açalım?</h1>
+  <div class="araq"><input id="ara" type="search" autocomplete="off" placeholder="🔍 Konu ara: kesirler, iklim, fiil..." aria-label="Konu ara"><div id="bul"></div></div>
   <div class="row">${son ? `<a class="btn pri" href="#${son.id}">Kaldığın yer: ${esc(son.ad)}</a>` : `<a class="btn pri" href="#${DERS[0].u[0].k[0].id}">İlk konuyla başla</a>`}<a class="btn" href="#deneme">Deneme çöz</a></div>
   <div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%;--i:${i}">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
-  <div class="w"><div class="karolar kisa">${[["harita", "Haritalar", "#1f6f5c"], ["sozluk", "Sözlük", "#1f5f99"], ["sor", "Sor EMİR", "#5b4b9a"], ["yanlislar", "Yanlışlarım", "#8b2f3f"]].filter(x => x[0] !== "sor" || App.uye).map(([h, a, c], i) => `<a class="karo" href="#${h}" style="--c:${c};--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div><h2>Konu ara</h2><input id="ara" type="search" placeholder="Örneğin: kesirler" aria-label="Konu ara" style="width:min(100%,420px)"><div class="list" id="bul"></div>
-  <h2>Dersler</h2><div class="list">${DERS.map(s => { const p = yuzde(s); return `<a href="#${s.id}">${rozet(s)}<span class="sub"><b>${s.ad}</b>${cubuk(p, s.renk)}</span><small>${s.u.reduce((n, u) => n + u.k.length, 0)} konu, %${p}</small></a>`; }).join("")}</div></div>`;
+  <div class="w"><div class="karolar kisa">${[["harita", "Haritalar", "#1f6f5c"], ["sozluk", "Sözlük", "#8a5a12"], ["sor", "Sor EMİR", "#5b4b9a"], ["yanlislar", "Yanlışlarım", "#8b2f3f"]].filter(x => x[0] !== "sor" || App.uye).map(([h, a, c], i) => `<a class="karo" href="#${h}" style="--c:${c};--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div>
+  <section class="blok"><h2>${simge("sozluk")}Ders kitapları</h2>${DERS.map(s => { const t = s.u.flatMap(u => u.k), p = yuzde(s); return `<a class="dugum" href="#${s.id}" style="--c:${s.renk}"><span class="dugum-i">${rozet(s)}</span><span class="dugum-g"><b>${s.ad}</b><small>Ünite: ${s.u.length} · Konu: ${t.length} · Soru: ${t.reduce((n, x) => n + x.s.length, 0)} · %${p}</small>${cubuk(p, s.renk)}<span class="un">${s.u.slice(0, 4).map(u => `<i>${esc(u.ad)}</i>`).join("")}${s.u.length > 4 ? `<i>+${s.u.length - 4} ünite</i>` : ""}</span></span></a>`; }).join("")}<p>Toplam konu: ${Object.keys(KONU).length} · Toplam soru: ${Object.values(KONU).reduce((n, t) => n + t.s.length, 0)}</p></section></div>`;
   $("#ara").oninput = e => { const a = kucuk(e.target.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
-    $("#bul").innerHTML = r.map(t => `<a href="#${t.id}"><span>${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("") || (a.length > 1 ? "<p>Bu sözcükle bir konu bulunamadı.</p>" : ""); };
+    $("#bul").innerHTML = r.length ? `<div class="list">${r.map(t => `<a href="#${t.id}"><span>${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("")}</div>` : a.length > 1 ? `<p class="yok">Bu sözcükle bir konu bulunamadı.</p>` : ""; };
+  $("#ara").onkeydown = e => { if (e.key === "Enter") $("#bul a")?.click(); };
 }
 function dersS(s) {
   app.innerHTML = band(s.renk, `<a href="#ana">Tüm dersler</a>${rozet(s)}`, s.ad, `${s.saat} ${s.u.length} ünite, ${s.u.flatMap(u => u.k).length} konu.`) + `<div class="w"><div class="row"><button class="pri" id="dt">Ders testi (20 soru)</button></div>${s.u.map((u, i) => `<h2>${i + 1}. ${esc(u.ad)}</h2><div class="list">${u.k.map(t => { const x = S.t[t.id]; return `<a href="#${t.id}"><span>${esc(t.ad)}</span>${x?.b >= 0 ? `<small class="${x.b >= 60 ? "ok" : ""}">Test %${x.b}</small>` : `<small>${x?.o ? "Okundu" : "Yeni"}</small>`}</a>`; }).join("")}</div>${u.k.length > 1 ? `<div class="row"><button data-u="${i}">Ünite testi</button></div>` : ""}`).join("")}</div>`;
@@ -204,7 +206,7 @@ function git(kaydir = true) {
   menuIsaret(); menuAc(false);
   if (App.kapi?.(h)) { if (kaydir) scrollTo(0, 0); return; }
   if (s) dersS(s); else if (Object.hasOwn(KONU, h)) konuS(KONU[h]); else ({ deneme, yanlislar, ilerleme, gorunum: gorunumS, ...App.sayfa }[h] || ana)();
-  if (kaydir) scrollTo(0, 0);
+  if (kaydir) { scrollTo(0, 0); app.classList.remove("gec"); void app.offsetWidth; app.classList.add("gec"); }
 }
 const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1>${gorunumKutu()}</div>`; };
 // Üst şeritte az sayıda ana bağlantı; kalanlar "Menü" düğmesinin altında.
