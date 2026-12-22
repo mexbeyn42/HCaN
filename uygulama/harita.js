@@ -118,8 +118,8 @@ const COGRAFI = {
   su: ["Akarsular", [["Kızılırmak", 40.1, 34.0, 7, "Sınırlarımız içinde doğup dökülen en uzun ırmağımızdır; Karadeniz'e dökülür."], ["Fırat", 38.0, 38.7, 7, "Doğu Anadolu'da doğar, Suriye'ye geçer."], ["Dicle", 37.8, 40.8, 7, "Güneydoğu'dan Irak'a geçer."], ["Sakarya", 40.4, 30.5, 8, "Karadeniz'e dökülür."], ["Yeşilırmak", 40.7, 36.4, 8, "Karadeniz'e dökülür."], ["Büyük Menderes", 37.8, 28.0, 8, "Ege Denizi'ne dökülür; kıvrımlarıyla ünlüdür."], ["Seyhan", 37.2, 35.3, 8, "Akdeniz'e dökülür; Çukurova'yı sular."], ["Meriç", 41.3, 26.5, 9, "Yunanistan sınırımızı çizer."]]],
   ova: ["Ovalar ve platolar", [["Çukurova", 36.95, 35.3, 9, "Seyhan ve Ceyhan'ın oluşturduğu delta ovasıdır."], ["Konya Ovası", 37.9, 32.8, 9, "Geniş bir tahıl ambarıdır."], ["Bafra Ovası", 41.6, 35.95, 10, "Kızılırmak'ın deltasıdır."], ["Çarşamba Ovası", 41.24, 36.68, 10, "Yeşilırmak'ın deltasıdır."], ["Harran Ovası", 36.95, 39.0, 9, "GAP ile sulanan verimli bir ovadır."], ["Gediz Ovası", 38.6, 27.6, 10, "Üzümüyle tanınır."], ["Taşeli Platosu", 36.6, 33.0, 8, "Toroslarda kireçli, yüksek bir düzlüktür."], ["Erzurum-Kars Platosu", 40.4, 42.6, 8, "Büyükbaş hayvancılık yapılır."]]]
 };
-let yer = 0, gorunum = "p";
-const GIRIS = [["tr", "Türkiye", "Bölge, iklim, bitki örtüsü", "harita", "#1f6f5c"], ["dag", "Dağlar", "Google arazi haritası", "dag", "#7a4a26"], ["gol", "Göller", "Göl ve barajlar", "gol", "#1f5f99"], ["su", "Akarsular", "Irmaklarımız", "gol", "#1d7482"], ["ova", "Ovalar ve platolar", "Düzlükler", "ova", "#6d6a1f"], ["komsu", "Komşularımız", "Sekiz kara komşusu", "iletisim", "#8b2f3f"], ["dunya", "Dünya", "Kıtalar ve ülkeler", "sosyal", "#5b4b9a"]];
+let yer = 0, gorunum = "k";
+const GIRIS = [["tr", "Türkiye", "Bölge, iklim, bitki örtüsü", "harita", "#1f6f5c"], ["dag", "Dağlar", "Google uydu haritası", "dag", "#7a4a26"], ["gol", "Göller", "Göl ve barajlar", "gol", "#1f5f99"], ["su", "Akarsular", "Irmaklarımız", "gol", "#1d7482"], ["ova", "Ovalar ve platolar", "Düzlükler", "ova", "#6d6a1f"], ["komsu", "Komşularımız", "Sekiz kara komşusu", "iletisim", "#8b2f3f"], ["dunya", "Dünya", "Kıtalar ve ülkeler", "sosyal", "#5b4b9a"]];
 const geri = () => { $("#hg").onclick = () => { sekme = ""; harita(); }; };
 function giris2() {
   app.innerHTML = `<div class="w"><h1>Haritalar</h1><p>Bir harita seç.</p><div class="karolar">${GIRIS.map(([k, ad, alt, sg, renk], i) => `<button class="karo" data-h="${k}" style="--c:${renk};--i:${i}">${simge(sg)}<b>${ad}</b><small>${alt}</small></button>`).join("")}</div></div>`;
@@ -130,7 +130,7 @@ function cografi() {
   const adres = `https://maps.google.com/maps?q=${en},${boy}&t=${gorunum}&z=${z}&hl=tr&output=embed`;
   app.innerHTML = `<div class="w"><h1>${ad}</h1><div class="row"><button id="hg">‹ Haritalar</button></div>
     <div class="row">${L.map((x, i) => `<button data-y="${i}" aria-pressed="${i === yer}">${x[0]}</button>`).join("")}</div>
-    <div class="row"><button data-g="p" aria-pressed="${gorunum === "p"}">Arazi</button><button data-g="k" aria-pressed="${gorunum === "k"}">Uydu</button></div>
+    <div class="row"><button data-g="k" aria-pressed="${gorunum === "k"}">Uydu (yer şekilleri)</button><button data-g="m" aria-pressed="${gorunum === "m"}">Yol haritası</button></div>
     ${navigator.onLine ? `<iframe class="gh" src="${adres}" title="${isim}, Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allowfullscreen></iframe>` : `<p class="tip">Coğrafi harita için internet gerekiyor.</p>`}
     <div class="kut"><h3 style="margin-top:0">${isim}</h3><p>${not}</p></div>
     <p class="not">Harita Google Haritalar'dan gelir; bu bölümü açınca cihazın Google'a bağlanır. Haritada iki parmakla yakınlaşabilirsin.</p></div>`;
