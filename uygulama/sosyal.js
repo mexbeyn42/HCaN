@@ -38,7 +38,7 @@ let zaman = 0;
 const resim = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? App.kisi.nokta(x.id, `<img class="av" src="${x.foto}" alt="">`) : App.kisi.avatar(x.id, x.ad);
 async function canli() {
   clearInterval(zaman);
-  app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">‹ Ana sayfa</a><h1>Şu an sitede</h1><div id="cl"><p>Yükleniyor...</p></div>${App.uye.rol === "yonetici" ? `<p><a class="btn" href="#panel">Yönetici paneli</a></p>` : ""}</div>`;
+  app.innerHTML = `<div class="w nar"><h1>Şu an sitede</h1><div id="cl"><p>Yükleniyor...</p></div>${App.uye.rol === "yonetici" ? `<p><a class="btn" href="#panel">Yönetici paneli</a></p>` : ""}</div>`;
   const ciz = async () => {
     const yon = App.uye.rol === "yonetici";
     try {

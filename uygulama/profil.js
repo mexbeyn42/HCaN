@@ -12,14 +12,22 @@ const resimMi = f => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f || "");
 const nokta = (id, ic) => `<span class="dotw" data-u="${esc(id || "")}">${ic}<i class="nokta"></i></span>`;
 const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto; return nokta(id, resimMi(f) ? `<img class="av ${b}" src="${f}" alt="">` : `<span class="av ${b}" aria-hidden="true">${esc((ad || "?").trim().charAt(0).toLocaleUpperCase("tr"))}</span>`); };
 /** Grubun renginde takma ad (yoksa ad). Yöneticide asıl ad da yanında yazar. */
-const isim = (id, ad, rol) => { const n = profiller[id]?.nick, y = App.uye?.rol === "yonetici"; return `<span class="nk nk-${ROL[rol] ? rol : "ogrenci"}">${esc(n || ad)}</span>${n && y && n !== ad ? ` <small>(${esc(ad)})</small>` : ""}`; };
+const isim = (id, ad, rol) => { const n = profiller[id]?.nick, y = App.uye?.rol === "yonetici"; return `<span data-n="${esc(id || "")}" class="nk nk-${ROL[rol] ? rol : "ogrenci"}">${esc(n || ad)}</span>${n && y && n !== ad ? ` <small>(${esc(ad)})</small>` : ""}`; };
 async function yukle() {
   if (!SB || !App.uye) return;
   try { const j = await rpc("emir_profil", "hepsi"); profiller = Object.fromEntries(j.l.map(p => [p.id, p]));
     const b = profiller[App.uye?.id]; try { b ? localStorage.setItem("emir-ben", JSON.stringify(b)) : localStorage.removeItem("emir-ben"); } catch {}
-    ust(); } catch { istenen = null; }
+    tazele(); ust(); } catch { istenen = null; }
 }
 let istenen = null; // profil resimleri bu üye için istendi mi
+// Sayfa, resimler sunucudan gelmeden çizilmiş olabilir (yenileme): ekrandaki baş harfler ve adlar güncellenir.
+function tazele() {
+  document.querySelectorAll(".dotw[data-u]").forEach(w => {
+    const f = profiller[w.dataset.u]?.foto, a = w.querySelector(":scope>span.av"); if (!a || !resimMi(f)) return;
+    const img = document.createElement("img"); img.className = a.className; img.alt = ""; img.src = f; a.replaceWith(img);
+  });
+  document.querySelectorAll(".nk[data-n]").forEach(n => { const k = profiller[n.dataset.n]?.nick; if (k && n.textContent !== k) n.textContent = k; });
+}
 // Üst şeritte kendi resmin ve takma adın
 function ust() {
   const u = App.uye, eski = $("#ben"); if (!u) return eski?.remove();

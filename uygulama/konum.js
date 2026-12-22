@@ -54,8 +54,11 @@ function bilgi() {
     const k = ders.u.flatMap(u => u.k); ad = ders.ad; renk = ders.renk;
     alt = `${ders.u.length} ünite · ${k.length} konu · ${k.reduce((n, x) => n + x.s.length, 0)} soru`;
   } else {
-    const kok = h.startsWith("uye-") ? "rehber" : h;
-    if (h.startsWith("uye-")) yol.push(["rehber", "Üyeler"]);
+    const uye = h.startsWith("uye-"), ic = /^sohbet[-/]/.test(h), kok = uye ? "rehber" : ic ? "sohbet" : h;
+    // Üye sayfasında yol, geldiğin listeye döner; konuşmada Mesajlar'a.
+    if (uye) { yol.push(App.uye.rol === "yonetici" ? ["panel", "Yönetici paneli"] : ["rehber", "Üyeler"]); ad = app_.querySelector(".pk h2 .nk")?.textContent || "Üye"; }
+    if (ic) yol.push(["sohbet", "Mesajlar"]);
+    if (ic) ad = h === "sohbet-denetim" ? "Mesaj denetimi" : app_.querySelector("#sb .pk h2")?.textContent || "Konuşma";
     // Sözlük ve harita içindeki alt sayfa: bir üstü, o bölümün girişidir.
     if (app_.querySelector("#sg, #hg")) yol.push([kok, AD[kok], app_.querySelector("#sg") ? "#sg" : "#hg"]);
     ad ||= AD[kok] || "Bilgin";

@@ -44,7 +44,7 @@ async function liste() {
 let zamanlayici = 0;
 async function konusma(id) {
   clearInterval(zamanlayici);
-  app.innerHTML = `<div class="w nar"><a class="btn" href="#sohbet">‹ Mesajlar</a><div id="sb"></div><div id="sm" class="konusma"><p>Yükleniyor...</p></div>
+  app.innerHTML = `<div class="w nar"><div id="sb"></div><div id="sm" class="konusma"><p>Yükleniyor...</p></div>
     <form id="sf"><label class="al" for="sy">Mesajın<textarea id="sy" name="metin" rows="3" maxlength="500"></textarea></label><label class="al" for="sd2" id="dl" hidden>Resim ya da PDF ekle (en çok 5 MB)<input id="sd2" type="file" accept="image/*,application/pdf"></label><button class="pri">Gönder</button><div class="fb" aria-live="polite"></div></form><div class="row" id="se"></div></div>`;
   const adres = location.hash; let imza = "", engelledim = false;
   const ciz = async () => {
@@ -71,7 +71,7 @@ async function konusma(id) {
 }
 
 async function denetim() {
-  app.innerHTML = `<div class="w nar"><a class="btn" href="#sohbet">‹ Mesajlar</a><h1>Mesaj denetimi</h1><div id="dn"><p>Yükleniyor...</p></div></div>`;
+  app.innerHTML = `<div class="w nar"><h1>Mesaj denetimi</h1><div id="dn"><p>Yükleniyor...</p></div></div>`;
   try {
     const j = await rpc("denetim"), el = $("#dn"); if (!el) return;
     el.innerHTML = `<p>Üyeler arası mesajlaşma: <b>${j.acik ? "açık" : "kapalı"}</b></p><div class="row"><button id="da">${j.acik ? "Mesajlaşmayı kapat" : "Mesajlaşmayı aç"}</button>${j.dosya === undefined ? "" : `<button id="dd">${j.dosya ? "Dosya göndermeyi kapat" : "Dosya göndermeyi aç"}</button>`}</div><p class="not">Şikâyet edilenler en üstte. Son 150 mesaj gösterilir.</p>` +

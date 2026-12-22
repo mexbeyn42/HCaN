@@ -209,7 +209,7 @@ async function uyeS(id) {
   const u = j.uye, y = App.uye.rol === "yonetici", sp = App.uye.sahip, ben = u.id === App.uye.id, yet = y && !ben && !u.sahip && (sp || u.rol !== "yonetici"), enc = Math.max(1, ...j.gunler.map(g => +g.sn)); let P = {}; try { P = JSON.parse(j.ilerleme || "{}"); } catch {}
   const bek = u.durum === "bekliyor", cevrimici = j.simdi - u.son < 150, duzen = y && (ben || (!u.sahip && (sp || u.rol !== "yonetici")));
   const BOLUM = (b, ic, acik) => `<details class="ac" ${acik ? "open" : ""}><summary>${b}</summary>${ic}</details>`;
-  app.innerHTML = `<div class="w nar uyes"><a class="btn" href="#${y ? "panel" : "uyeler"}">‹ Geri</a>
+  app.innerHTML = `<div class="w nar uyes">
   <div class="pk"><div id="ua2">${App.kisi?.avatar(u.id, u.ad, "buyuk") || ""}</div><div><h2 style="margin:0">${App.kisi?.isim(u.id, u.ad, u.rol) || esc(u.ad)}</h2><p style="margin:2px 0">${ROL[u.rol]} · ${DRM[u.durum].toLocaleLowerCase("tr")}</p><small class="${cevrimici ? "on" : ""}">${cevrimici ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</small></div></div>
   ${yet && bek ? `<div class="onayk"><p><b>Bu üye onay bekliyor.</b> ${esc(u.kad)}</p><div class="row"><button class="pri" id="on">Üyeliği onayla</button><button id="red" class="teh">Reddet ve sil</button></div><p class="fb" id="onm" aria-live="polite"></p></div>` : ""}
   ${duzen ? `<div id="ud"></div>` : ""}
