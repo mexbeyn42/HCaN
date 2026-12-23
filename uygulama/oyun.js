@@ -47,7 +47,7 @@ function bulmaca(o) {
   for (const s of L) s.k = [...s.w].map((c, i) => { const a = `${s.x + (s.yat ? i : 0)}-${s.y + (s.yat ? 0 : i)}`; (h[a] ||= { c, v: "", s: [] }).s.push(s); if (!i) h[a].no = s.no; return a; });
   let se = sira[0], im = 0;
   o.kutu.innerHTML = `<div class="oy-ip"><button type="button" data-g="-1" aria-label="Önceki soru">‹</button><p aria-live="polite"></p><button type="button" data-g="1" aria-label="Sonraki soru">›</button></div>
-    <div class="oy-bul" style="--n:${en}">${Array.from({ length: en * boy }, (_, i) => { const a = `${i % en}-${Math.floor(i / en)}`; return h[a] ? `<button type="button" data-h="${a}">${h[a].no ? `<small>${h[a].no}</small>` : ""}<b></b></button>` : "<i></i>"; }).join("")}</div>
+    <div class="oy-bul" style="--n:${en};--b:${boy}">${Array.from({ length: en * boy }, (_, i) => { const a = `${i % en}-${Math.floor(i / en)}`; return h[a] ? `<button type="button" data-h="${a}">${h[a].no ? `<small>${h[a].no}</small>` : ""}<b></b></button>` : "<i></i>"; }).join("")}</div>
     <div class="oy-klavye">${ALFABE.map(c => `<button type="button" data-t="${c}">${c}</button>`).join("")}<button type="button" data-t="sil" aria-label="Sil">⌫</button><button type="button" data-t="ipucu" class="gen">💡 Harf aç (−3)</button></div>`;
   const ciz = () => {
     o.kutu.querySelector(".oy-ip p").innerHTML = `<b>${se.no}. ${se.yat ? "Soldan sağa" : "Yukarıdan aşağı"} (${se.w.length} harf)</b><br>${esc(se.a)}`;
