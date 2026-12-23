@@ -1,0 +1,22 @@
+Büyük sözlük (sozluk-buyuk.js) şu açık kaynaklardan arac/sozluk.py ile üretilmiştir; maddeler seçilmiş ve kısaltılmıştır.
+
+- Türkçe tanımlar, deyimler, eş ve zıt anlamlar: Turkish WordNet (KeNet), StarlangSoftware.
+  https://github.com/StarlangSoftware/TurkishWordNet  (GPL-3.0; npm paketi "nlptoolkit-wordnet": ISC)
+- İngilizce - Türkçe: FreeDict eng-tur, https://github.com/freedict/fd-dictionaries  (GPL-2.0 veya sonrası)
+- Sözcük sıklığı: FrequencyWords, https://github.com/hermitdave/FrequencyWords
+- İngilizce sözcük listesi: https://github.com/first20hours/google-10000-english
+
+sozluk-buyuk.js, bu kaynakların lisansı olan GPL-3.0 koşullarıyla dağıtılır.
+
+Haritalar (harita2-veri.js, harita/*.json, harita/kabartma.webp) arac/harita2.py ile üretilmiştir:
+- İl ve ilçe sınırları: © OpenStreetMap katkıcıları, Overture Maps Foundation (ODbL 1.0). https://www.openstreetmap.org/copyright
+  Sınır verisi (harita2-veri.js içindeki il şekilleri ve harita/*.json) ODbL 1.0 koşullarıyla dağıtılır.
+- Irmaklar, göller, ülkeler: Natural Earth (kamu malı). https://www.naturalearthdata.com
+- Yükseklik ve kabartma: Terrain Tiles, AWS Open Data. https://registry.opendata.aws/terrain-tiles/
+
+Kitaplarım (kitap/*.json) arac/kitap.py ile arac/kitap/*.txt dosyalarından üretilir:
+- "Kaşağı" ve "Forsa", Ömer Seyfettin (1884-1920): Vikikaynak, https://tr.wikisource.org/wiki/Kaşağı ve https://tr.wikisource.org/wiki/Forsa
+  (CC BY-SA 4.0; yazım ve biçim düzeltildi. kitap/omer-seyfettin.json aynı lisansla dağıtılır.)
+- Pinokyo (Collodi), Andersen, Ezop, Dede Korkut, Nasreddin Hoca ve Keloğlan metinleri Bilgin için yeniden yazılmıştır; özgün metin değildir.
+
+Ataç gündemi: Süper Lig programı TheSportsDB (thesportsdb.com, ücretsiz API), depremler USGS Earthquake Hazards Program (kamu malı).
