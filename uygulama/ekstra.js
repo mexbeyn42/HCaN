@@ -46,7 +46,7 @@ function havaCiz(el, k, h) {
   <p class="hv-alt"><a href="#gorunum" data-kis>Konumu değiştir</a><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></details>`;
 }
 /** Seçili yerin havası, Ataç'ın yorumları için: { yer, h }. Alınamazsa null. */
-App.havaAl = async () => { try { const h = await hava(); return { yer: konum().ad, h }; } catch { return null; } };
+App.havaAl = async () => { try { const h = await hava(); const k = konum(); return { yer: k.ad, il: k.il, e: k.e, b: k.b, h }; } catch { return null; } };
 const havaTaze = () => { const h = $("#hava"); if (h) havaYaz(h); };
 function konumKutu(el) {
   el.innerHTML = `<h2>${simge("bayrak")}Hava durumu konumu</h2><p>Şimdi: <b>${esc(yer(konum()))}</b></p><form class="row" data-konum><input type="search" name="q" placeholder="İlçe ya da il yaz" aria-label="İlçe ya da il" maxlength="60" required><button class="pri">Ara</button></form><div class="hv-liste" aria-live="polite"></div>${ayar.get("emir-konum") ? `<div class="row"><button type="button" data-hava="varsayilan">Konya / Hüyük'e dön</button></div>` : ""}`;

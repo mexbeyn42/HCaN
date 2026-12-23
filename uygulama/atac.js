@@ -2,12 +2,17 @@
 // Vektör çizimdir, resim dosyası kullanmaz. Görünmediği zaman sayfada hiçbir öğesi yoktur, bir zamanlayıcıdan başka iş yapmaz.
 {
 const { $, ayar, met, esc } = App, HAREKET = ["selam", "zipla", "don", "dusun", "oku"], sec = l => l[Math.floor(Math.random() * l.length)],
-  TEL = "M23.200 53C22.800 64 23 80 32.600 80 42 80 39.500 68 38.500 60 37.500 48 41 32 44.500 20 47 10 41 3.400 31.400 3.400 21 3.400 18 12 15 22 10 34 9 44 9.400 54 10 76 18 103.600 35 103.600 50 103.600 52 90 51 78 50 66 48 58 55.600 48.400", CIZIM = `<svg viewBox="-5 -4 72 112" width="68" height="106" aria-hidden="true"><defs><radialGradient id="at-gz" cx=".4" cy=".32" r=".75"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfcfd4"/></radialGradient></defs><g class="at-b"><g fill="none" stroke-linecap="round"><path d="${TEL}" stroke="#6f7076" stroke-width="6"/><path d="${TEL}" stroke="#96979d" stroke-width="4.400"/><path d="${TEL}" stroke="#b9babf" stroke-width="1.500" transform="translate(-.8 -.5)"/></g>
+  TEL = "M23.200 53C22.800 64 23 80 32.600 80 42 80 39.500 68 38.500 60 37.500 48 41 32 44.500 20 47 10 41 3.400 31.400 3.400 21 3.400 18 12 15 22 10 34 9 44 9.400 54 10 76 18 103.600 35 103.600 50 103.600 52 90 51 78 50 66 48 58 55.600 48.400", CIZIM = `<svg viewBox="-5 -4 72 112" width="68" height="106" aria-hidden="true"><defs><radialGradient id="at-gz" cx=".4" cy=".32" r=".75"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfcfd4"/></radialGradient></defs><g class="at-e at-gn"><circle cx="66" cy="-14" r="9" fill="#ffc53a"/><path d="M66-29v-5M66 1v5M51-14h-5M81-14h5M55.500-24.500l-3.500-3.500M76.500-24.500l3.500-3.500M76.500-3.500l3.500 3.500" stroke="#ffc53a" stroke-width="3" stroke-linecap="round"/></g><g class="at-b"><g class="at-e at-sm"><path d="M31-34V66q0 7 6 7t6-6" fill="none" stroke="#7b4b2a" stroke-width="3.400" stroke-linecap="round"/><g class="at-sk"><path d="M-14-2C-12-26 8-37 31-37S74-26 76-2q-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0z" fill="#e8425f" stroke="#a81f3b" stroke-width="1.500" stroke-linejoin="round"/><path d="M1-2C4-20 16-33 31-37 46-33 58-20 61-2q-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0z" fill="#ff8198"/><path d="M16-2C18-18 24-31 31-37 38-31 44-18 46-2q-7-6-15 0-7-6-15 0z" fill="#e8425f"/><circle cx="31" cy="-38" r="2.500" fill="#a81f3b"/></g></g><g fill="none" stroke-linecap="round"><path d="${TEL}" stroke="#6f7076" stroke-width="6"/><path d="${TEL}" stroke="#96979d" stroke-width="4.400"/><path d="${TEL}" stroke="#b9babf" stroke-width="1.500" transform="translate(-.8 -.5)"/></g>
 <g class="at-g"><circle cx="12.8" cy="30.6" r="11.700" fill="url(#at-gz)" stroke="#b9b9bd" stroke-width=".6"/><g class="at-p"><circle cx="14.2" cy="30.6" r="7.600" fill="#3a2828"/><circle cx="11.8" cy="27.8" r="1.500" fill="#fff" opacity=".55"/></g></g><g class="at-g"><circle cx="40.6" cy="37.8" r="11.700" fill="url(#at-gz)" stroke="#b9b9bd" stroke-width=".6"/><g class="at-p"><circle cx="39.4" cy="37.8" r="7.600" fill="#3a2828"/><circle cx="37.0" cy="35.0" r="1.500" fill="#fff" opacity=".55"/></g></g>
 <g class="at-y" fill="#ff5d7e"><ellipse cx="9" cy="47" rx="8" ry="5"/><ellipse cx="45" cy="54.500" rx="8" ry="5"/></g><g class="at-u" fill="none" stroke="#3a2828" stroke-width="3.600" stroke-linecap="round"><path d="M5 33q7.800-10 15.600 0"/><path d="M33 40q7.800-10 15.600 0"/></g><g class="at-l"><path d="M.6 31.500a12.200 12.200 0 0 1 24.400 0z M28.400 38.700a12.200 12.200 0 0 1 24.400 0z" fill="#a3a4aa" stroke="#6f7076" stroke-width="1.200"/></g><g class="at-a" fill="#e8325a"><path d="M12.800 40.500C-1 31 5 20 12.800 27 20.600 20 26.600 31 12.800 40.500zM40.600 47.700C26.800 38.200 32.800 27.200 40.600 34.200 48.400 27.200 54.400 38.200 40.600 47.700z"/></g><g class="at-t" fill="#58b7f5" stroke="#2f8fd0" stroke-width=".7"><path d="M7 42q-4.500 6.500 0 9 4.500-2.500 0-9z"/><path d="M46 49q-4.500 6.500 0 9 4.500-2.500 0-9z"/></g><g class="at-z" fill="#3fa2ea" font-family="sans-serif" font-weight="800"><text x="50" y="16" font-size="16">z</text><text x="58" y="4" font-size="20">Z</text></g>
 <g class="at-k" fill="none" stroke="#3f2d2d" stroke-width="6" stroke-linecap="round"><path d="M10.500 11.800q7-2.200 14-.2"/><path d="M39.500 17.500q7 .8 11.500 6"/></g>
+<g class="at-e at-br"><path d="M12 6Q13-14 31-14T50 6z" fill="#d63a4b"/><path d="M10 5q21-5 42 0v6q-21-5-42 0z" fill="#fff" stroke="#d9dbe2" stroke-width=".8"/><circle cx="31" cy="-16" r="5" fill="#fff" stroke="#d9dbe2" stroke-width=".8"/><path d="M8 57q22 9 46 1v8q-23 8-46-1z" fill="#d63a4b"/><path d="M40 64l3 22 9-2-4-22z" fill="#b92a3b"/><path d="M43 86v4M47 85v4M51 84v4" stroke="#b92a3b" stroke-width="1.600"/></g>
+<g class="at-e at-gl" fill="#9fd4ff44" stroke="#23262e" stroke-width="2.600"><circle cx="12.800" cy="30.600" r="13"/><circle cx="40.600" cy="37.800" r="13"/><path d="M25 31.500q2-1.500 3.500 1M0 27l-5-3M53.500 40l5-1" fill="none" stroke-linecap="round"/></g>
+<g class="at-e at-gg"><path d="M-1 22q14-4 27 1l1 7q2-1 3 0l1-5q14 0 25 6-1 20-14 20-12-2-13-16-2-1-3 0-3 11-14 10Q-1 42-1 22z" fill="#1c1f27"/><path d="M4 27l7 11M9 26l6 9M36 33l6 11" stroke="#fff" stroke-opacity=".35" stroke-width="2.500" stroke-linecap="round"/></g>
+<g class="at-e at-tr" fill="#58b7f5" stroke="#2f8fd0" stroke-width=".7"><path d="M4 10q-4.500 6.500 0 9 4.500-2.500 0-9z"/><path d="M57 18q-4.500 6.500 0 9 4.500-2.500 0-9z"/><path d="M29 14q-4.500 6.500 0 9 4.500-2.500 0-9z"/></g>
 <g class="at-o"><path d="M5 82q14-6 27 2 13-8 27-2v23q-14-5-27 3-13-8-27-3z" fill="#fff" stroke="#176b4a" stroke-width="3" stroke-linejoin="round"/><path d="M32 84v24M12 89q7-2 14 1M12 96q7-2 14 1M38 90q7-3 14-1M38 97q7-3 14-1" fill="none" stroke="#3aa976" stroke-width="2" stroke-linecap="round"/></g></g>
-<g class="at-s" fill="#f5a524" font-family="sans-serif" font-weight="800" font-size="24"><text x="54" y="18">?</text></g></svg>`;
+<g class="at-s" fill="#f5a524" font-family="sans-serif" font-weight="800" font-size="24"><text x="54" y="18">?</text></g><g class="at-e at-yg" stroke="#58b7f5" stroke-width="2" stroke-linecap="round"><path d="M-16-30l-3 9"/><path d="M6-46l-3 9"/><path d="M34-50l-3 9"/><path d="M62-42l-3 9"/><path d="M80-24l-3 9"/></g><g class="at-e at-kr" fill="#fff" stroke="#8fb9dc" stroke-width=".8"><circle cx="-24" cy="-8" r="3"/><circle cx="-2" cy="-30" r="2.500"/><circle cx="22" cy="-26" r="3"/><circle cx="50" cy="-30" r="2.500"/><circle cx="66" cy="-6" r="3"/></g>
+<g class="at-e at-ka"><g><circle cx="-24" cy="92" r="13" fill="#fff" stroke="#a9c7de" stroke-width="1.200"/></g><g><circle cx="-24" cy="74" r="9.500" fill="#fff" stroke="#a9c7de" stroke-width="1.200"/><path d="M-33 73l-8-6M-15 73l8-6" stroke="#7b4b2a" stroke-width="1.800" stroke-linecap="round"/><circle cx="-24" cy="72" r="1.200"/><circle cx="-24" cy="77" r="1.200"/></g><g><circle cx="-24" cy="60" r="7.500" fill="#fff" stroke="#a9c7de" stroke-width="1.200"/><circle cx="-26.500" cy="58.500" r="1.100"/><circle cx="-21.500" cy="58.500" r="1.100"/><path d="M-24 60.500l7 1.500-7 1z" fill="#f28c28"/><path d="M-32 54h16M-29 53v-8h10v8z" fill="#2b2f3a" stroke="#2b2f3a" stroke-width="1.600"/></g></g></svg>`;
 let saat, kapat, susma = 0, sira = Math.floor(Math.random() * 4), sonKonu = "", cevap = [], sevgi = 0, sevZ = 0, bekleyen = null, sonSoz = "";
 const yol = () => location.hash.slice(1), adi = () => esc(App.uye ? App.kisi?.kisa(App.uye.id, App.uye.ad) || "" : ""), hitap = () => adi() ? ", " + adi() : "";
 const konu = () => { const k = KONU[yol()]; return k && $("#app .konu #ic .mak:not(.bekle)") ? k : null; };
@@ -15,7 +20,7 @@ const acik = () => ayar.get("bilgin-atac") !== "kapali" && !document.documentEle
 const uygun = () => acik() && !document.hidden && Date.now() > susma && !(KONU[yol()] && !konu()) && !document.querySelector("#soru,#kps,#zp,#cagri,.acik#dig,dialog[open]") && !window.speechSynthesis?.speaking && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
 const kisa = l => (l || []).filter(x => typeof x === "string" && x.length > 15 && x.length < 150 && !x.includes("[["));
 
-// ---- Sözler. Bir söz: { s: yazı, h: hareket, d: [[düğme, cevap ya da "#sayfa" ya da işlev], ...] }
+// ---- Sözler. Bir söz: { s: yazı, h: hareket, r: ruh hâli, e: aksesuar, d: [[düğme, cevap ya da "#sayfa" ya da işlev], ...] }
 const ogrMi = () => !App.uye || App.uye.rol === "ogrenci";
 const SOHBET = [
   () => ({ s: `Nasılsın${hitap()}?`, h: "selam", d: [["İyiyim", ["Buna çok sevindim! Neşen bol olsun.", "Harika! Senin neşen bana da geçti."]], ["Şöyle böyle", ["Olur öyle günler. Bir bardak su iç, biraz esne, iyi gelir.", "Küçük bir oyun keyfini yerine getirir belki."]], ["Kötüyüm", ogrMi() ? ["Üzüldüm. Bunu annenle, babanla ya da öğretmeninle konuşmak iyi gelir. Ben de buradayım.", "Geçecek. Güvendiğin bir büyüğüne anlatırsan yükün hafifler."] : ["Üzüldüm. Sevdiğin biriyle konuşmak iyi gelir.", "Geçmiş olsun. Biraz dinlen, işler bekler."], "uzgun"]] }),
@@ -62,7 +67,7 @@ const YARDIM = {
   ogretmen: [["Sınıfım", "#uyeler"], ["Öğrenci ekle", () => ({ s: "Hesabım sayfasındaki takip kodunu öğrencilerine ver. Onlar Profilim sayfasına yazınca sınıfında görünür.", h: "oku", d: [["Hesabım", "#hesap"]] })], ["Mesajlar", "#sohbet"], ["Fikrim var", "#istek"]],
   yonetici: [["Admin", "#panel"], ["Kimler burada?", "#canli"], ["Mesajlar", "#sohbet"], ["İstekler", "#istek"]] };
 const yardim = () => ({ s: `Nasıl yardım edeyim${hitap()}?`, h: "dusun", d: YARDIM[App.uye?.rol] || YARDIM.ogrenci });
-const MENU = () => [["Yardım et", yardim], ["Şaka yap", saka], ["Bilgi ver", () => bilgi(konu())], ...(hv ? [["Hava nasıl?", () => sec(havaSozleri(hv))]] : [])];
+const MENU = () => [["Yardım et", yardim], ["Şaka yap", saka], ["Bilgi ver", () => gundem() || bilgi(konu())], ...(hv ? [["Hava nasıl?", () => sec(havaSozleri(hv))]] : [])];
 const ROLSOZ = {
   ebeveyn: [() => ({ s: "Çocuğun bugün neler çalışmış, birlikte bakalım mı?", h: "oku", d: [["Bakalım", "#uyeler"], ["Sonra", ["Tamam, ben buralardayım."]]] }), () => ({ s: "Çocuğuna bugün ne öğrendiğini sor. Anlatınca bilgi kalıcı olur.", h: "selam" }), () => ({ s: "Yanlış yaptığında kızmak yerine birlikte bakmak öğrenmeyi hızlandırır.", h: "selam" }), () => ({ s: "Akşamları on dakika birlikte kitap okumaya ne dersin?", h: "oku", d: [["Kitaplara bak", "#kitaplar"], ["Okuyoruz", ["Ne güzel bir aile!"], "ask"]] })],
   ogretmen: [() => ({ s: `Kolay gelsin öğretmenim! Sınıfın durumuna bakalım mı?`, h: "selam", d: [["Bakalım", "#uyeler"], ["Sonra", ["Tamam öğretmenim!"]]] }), () => ({ s: "Derse küçük bir oyunla başlamak dikkati toplar.", h: "zipla", d: [["Oyunlara bak", "#oyunlar"]] }), () => ({ s: "Öğretmenler benim kahramanım! Sizin sayenizde bu kadar çok şey biliyorum.", r: "ask", d: [["Teşekkürler", ["Asıl ben teşekkür ederim!"], "sev"]] })],
@@ -71,24 +76,34 @@ let sonHar = Date.now(), dalgin = 0; for (const o of ["pointerdown", "keydown", 
 const CAN = [
   () => ({ s: "Bu uygulamayı <b>CaN</b> yaptı. Beğendin mi?", h: "selam", d: [["Çok beğendim", ["Yaşasın! CaN duyarsa çok sevinir."], "sev"], ["Fena değil", ["Daha iyi olsun diye fikrini yaz, CaN okur."], "istek"]] }),
   () => ({ s: "CaN beni de bu uygulamayı da özenle yaptı. Aklına gelen bir fikir var mı?", h: "zipla", d: [["Fikrim var", "#istek"], ["Böyle güzel", ["Sağ ol! Bunu duymak ne hoş."], "sev"]] })];
-const SAAT = () => { const s = new Date().getHours(), a = hitap(); return s < 5 || s >= 22 ? { s: `Saat geç oldu${a}. Uyku, öğrendiklerini aklına yerleştirir.`, h: "dusun", d: [["Birazdan yatarım", ["Şimdiden iyi geceler!"]]] } : s < 11 ? { s: `Günaydın${a}! Kahvaltını yaptın mı?`, h: "selam", d: [["Yaptım", ["Süper, enerjin tamam!"]], ["Yapmadım", ["Önce kahvaltı, sonra ders!"]]] } : s < 17 ? { s: `İyi günler${a}! Nasıl gidiyor?`, h: "selam", d: [["İyi gidiyor", ["Böyle devam!"]], ["Zorlanıyorum", ["Küçük adımlarla git: önce bir konu, sonra bir test."]]] } : { s: `İyi akşamlar${a}! ${ogrMi() ? "Bugünün tekrarını yaptın mı" : "Günün güzel geçti mi"}?`, h: "oku", d: ogrMi() ? [["Yaptım", ["Aferin sana!"]], ["Yapmadım", ["On dakika bile yeter. Hadi!"]]] : [["Güzeldi", ["Ne güzel! Şimdi biraz dinlen."], "gulen"], ["Yorucuydu", ["Emeğine sağlık. Bir çay iyi gider."]]] }; };
+const dilim = (s = new Date().getHours()) => s < 5 || s >= 22 ? 3 : s < 12 ? 0 : s < 17 ? 1 : 2, SELAM = ["Günaydın", "Tünaydın", "İyi akşamlar", "İyi geceler"];
+const SAAT = () => { const d = dilim(), a = `${SELAM[d]}${hitap()}! `; return [
+  { s: a + "Kahvaltını yaptın mı?", h: "selam", d: [["Yaptım", ["Süper, enerjin tamam!"], "gulen"], ["Yapmadım", ["Önce kahvaltı, sonra iş!"]]] },
+  { s: a + "Nasıl gidiyor?", h: "selam", d: [["İyi gidiyor", ["Böyle devam!"], "gulen"], ["Zorlanıyorum", [ogrMi() ? "Küçük adımlarla git: önce bir konu, sonra bir test." : "Biraz mola ver, sonra daha kolay gelir."]]] },
+  { s: a + (ogrMi() ? "Bugünün tekrarını yaptın mı?" : "Günün güzel geçti mi?"), h: "oku", d: ogrMi() ? [["Yaptım", ["Aferin sana!"], "gulen"], ["Yapmadım", ["On dakika bile yeter. Hadi!"]]] : [["Güzeldi", ["Ne güzel! Şimdi biraz dinlen."], "gulen"], ["Yorucuydu", ["Emeğine sağlık. Bir çay iyi gider."]]] },
+  { s: a + (ogrMi() ? "Uyku, öğrendiklerini aklına yerleştirir. Yatma vakti gelmiş." : "Geç oldu, kendini çok yorma."), r: "uyku", d: [["Birazdan yatarım", ["Tatlı rüyalar!"], "uyku"]] }][d]; };
 // Hava: seçili yerin şu anki durumu ve yarını. Veri ekstra.js'te 30 dakikada bir yenilenir; burada yalnız yorumlanır.
-let hv = null, havaZ = 0, havaDendi = 0, havaKn = ""; const havaIste = () => { const kn = ayar.get("emir-konum") || ""; if (kn !== havaKn) { havaKn = kn; hv = null; havaZ = 0; } if (acik() && App.havaAl && Date.now() - havaZ > 6e5) { havaZ = Date.now(); App.havaAl().then(x => { if (kn !== havaKn) return; hv = x; if (!x) havaZ -= 48e4; }); } };
+let hv = null, havaZ = 0, havaDendi = 0, havaKn = ""; const havaIste = () => { const kn = ayar.get("emir-konum") || ""; if (kn !== havaKn) { havaKn = kn; hv = null; havaZ = 0; } if (acik() && App.havaAl && Date.now() - havaZ > 6e5) { havaZ = Date.now(); App.havaAl().then(x => { if (kn !== havaKn) return; hv = x; if (x) gundemIste(); if (!x) havaZ -= 48e4; }); } };
 const KAR = c => c >= 71 && c <= 77 || c === 85 || c === 86, YAGMUR = c => c >= 51 && c <= 67 || c >= 80 && c <= 82, FIRTINA = c => c >= 95;
 const TAMAM = [["Tamam", ["Aferin! Kendine iyi bak.", "Anlaştık!", "Aklın hep başında!"]]];
+// Gündem ve özel gün: sırayla, her biri oturumda bir kez.
+let gnd = [], gndZ = 0; const denen = new Set(), gundemIste = () => { if (acik() && App.gundemAl && Date.now() - gndZ > 18e5) { gndZ = Date.now(); App.gundemAl(hv && { e: hv.e, b: hv.b, ad: hv.yer }).then(l => { gnd = l; }).catch(() => {}); } };
+const biten = () => { try { return JSON.parse(ayar.get("bilgin-g-bitti")) || []; } catch { return []; } };
+function gundem() { const x = [...(App.ozelGun?.() || []), ...gnd].filter(x => !denen.has(x.s) && !(x.bir && biten().includes(x.bir))).sort((a, b) => !!b.on - !!a.on)[0]; if (!x) return null; denen.add(x.s); if (x.bir) ayar.set("bilgin-g-bitti", JSON.stringify([...biten(), x.bir].slice(-20))); return x; }
+const yerSor = () => ({ s: "Hangi şehirdesin? Seçersen oranın havasını ve bilgilerini söylerim.", h: "dusun", d: [["Şehrimi seç", "#gorunum"], ["Doğru zaten", ["Tamam, öyleyse biliyorum!"], "yer"]] }); let yerSoruldu = false;
 function havaSozleri({ yer, h }) {
-  const s = h.s, c = s.weather_code, d = Math.round(s.temperature_2m), his = Math.round(s.apparent_temperature ?? d), ru = s.wind_speed_10m || 0, gun = s.is_day, b = `<b>${esc(yer)}, ${d}°.</b> `, L = [], ek = (s, h, d = TAMAM) => L.push({ s: b + s, h, d });
-  if (FIRTINA(c)) ek(sec(["Gök gürültülü fırtına var. İçeride kal, ağaç altında durma!", "Şimşek çakıyor! Dışarı çıkma, pencereden izlemek daha güvenli."]), "dusun");
-  else if (KAR(c)) ek(sec(["Kar yağıyor! Eldivenini, bereni ve botunu unutma. Yerler kaygan olabilir.", "Kar var! Kardan adam yaparsan bana da selam söyle. Ama önce sıkı giyin."]), "zipla", [["Yaşasın kar!", ["Yaşasın! Ellerin üşürse hemen içeri gir."]]]);
-  else if (YAGMUR(c)) ek(sec(["Hava yağmurlu. Şemsiyeni al ve dikkatli ol, yollar kaygan.", "Yağmur yağıyor. Şemsiyen yanında mı? Karşıya geçerken iyice bak.", "Yağmur var. Ben ıslanırsam paslanırım, sen de şemsiyeni al!"]), "dusun", [["Aldım", ["Harika! Su birikintilerine dikkat."]], ["Almadım", ["Çıkmadan almayı unutma, hasta olma!"]]]);
+  const s = h.s, c = s.weather_code, d = Math.round(s.temperature_2m), his = Math.round(s.apparent_temperature ?? d), ru = s.wind_speed_10m || 0, gun = s.is_day, b = `<b>${esc(yer)}, ${d}°.</b> `, L = [], ek = (s, h, d = TAMAM, e = "", r = "") => L.push({ s: b + s, h: r ? "" : h, d, e, r });
+  if (FIRTINA(c)) ek(sec(["Gök gürültülü fırtına var. İçeride kal, ağaç altında durma!", "Şimşek çakıyor! Dışarı çıkma, pencereden izlemek daha güvenli."]), "", TAMAM, "yagmur", "saskin");
+  else if (KAR(c)) ek(sec(["Kar yağıyor! Bak, kardan adam yaptım! Sen de çıkarsan eldivenini, bereni ve botunu unutma.", "Kar var! Ben bir kardan adam yaptım. Sen de yapacaksan önce sıkı giyin."]), "zipla", [["Yaşasın kar!", ["Yaşasın! Ellerin üşürse hemen içeri gir."]]], "kar bere");
+  else if (YAGMUR(c)) ek(sec(["Hava yağmurlu. Şemsiyeni al ve dikkatli ol, yollar kaygan.", "Yağmur yağıyor. Şemsiyen yanında mı? Karşıya geçerken iyice bak.", "Yağmur var, ben şemsiyemi açtım! Islanırsam paslanırım. Sen de şemsiyeni al."]), "dusun", [["Aldım", ["Harika! Su birikintilerine dikkat."]], ["Almadım", ["Çıkmadan almayı unutma, hasta olma!"]]], "semsiye yagmur");
   else if (c === 45 || c === 48) ek("Hava sisli. Yolda parlak renkler giy ki sürücüler seni görsün.", "dusun");
   if (!L.length || his <= 0) { // sıcaklık: yağış yoksa ya da çok soğuksa
-    if (his <= 0) ek(sec([`Dışarısı buz gibi! Dışarı çıkarken kat kat giyin, bereni tak.`, "Brr, çok soğuk! Atkını, bereni ve eldivenini unutma."]), "dusun");
-    else if (his <= 10) ek(sec(["Hava soğuk. Dışarı çıkarken iyi giyin.", "Hava serin mi serin. Montunun fermuarını çek!"]), "selam");
+    if (his <= 0) ek(sec([`Dışarısı buz gibi! Dışarı çıkarken kat kat giyin, bereni tak.`, "Brr, çok soğuk! Atkını, bereni ve eldivenini unutma."]), "", TAMAM, "bere", "agla");
+    else if (his <= 10) ek(sec(["Hava soğuk. Dışarı çıkarken iyi giyin.", "Hava serin mi serin. Montunun fermuarını çek!"]), "selam", TAMAM, "bere");
     else if (his <= 17) ek("Hava biraz serin. Yanına bir hırka al.", "selam");
-    else if (his <= 27) c <= 2 && gun ? ek(sec(["Hava çok güzel! Dersten sonra biraz dışarıda oyna.", "Güneş seni çağırıyor. Biraz hareket, zihne iyi gelir."]), "zipla", [["Çıkacağım", ["İyi eğlenceler! Büyüklerine haber vermeyi unutma."]], ["Sonra", ["Olur, ben hatırlatırım."]]]) : ek("Hava tam kıvamında: ne sıcak ne soğuk.", "selam");
-    else if (his <= 33) ek(sec(["Hava sıcak. Bol su iç, şapkanı tak.", "Hava sıcak! Dışarıda gölgeyi seç."]), "selam");
-    else ek("Hava çok sıcak! Öğle güneşine çıkma, sık sık su iç.", "dusun");
+    else if (his <= 27) c <= 2 && gun ? ek(sec(["Hava çok güzel! Dersten sonra biraz dışarıda oyna.", "Güneş seni çağırıyor. Biraz hareket, zihne iyi gelir."]), "zipla", [["Çıkacağım", ["İyi eğlenceler! Büyüklerine haber vermeyi unutma."]], ["Sonra", ["Olur, ben hatırlatırım."]]], "gunes") : ek("Hava tam kıvamında: ne sıcak ne soğuk.", "selam");
+    else if (his <= 33) ek(sec(["Hava sıcak. Bol su iç, şapkanı tak.", "Hava sıcak! Dışarıda gölgeyi seç."]), "selam", TAMAM, "gunes ter");
+    else ek(sec(["Of, sırılsıklam terledim! Hava çok sıcak. Öğle güneşine çıkma, sık sık su iç.", "Eriyecek gibiyim! Bol su iç, gölgede kal."]), "", TAMAM, "ter", "uyku");
   }
   if (ru >= 35 && !FIRTINA(c)) ek("Rüzgâr çok kuvvetli. Şapkanı tut, ben de kâğıtları tutayım!", "don");
   const y = h.g?.weather_code?.[1], dk = h.g?.temperature_2m_min?.[1], yk = h.g?.temperature_2m_max?.[1];
@@ -98,6 +113,11 @@ function havaSozleri({ yer, h }) {
 /** Konu sayfasında o konunun, başka yerde rastgele bir konunun bilgisi. */
 function bilgi(k) {
   if (k) { const l = [...kisa(k.ip), ...kisa(k.a)]; return l.length ? { s: "<b>Aklında olsun:</b> " + met(l[(sira * 7 + 3) % l.length]) } : { s: "Takıldığın yeri bir kez daha oku, sonra çalışmaya geç.", d: [["Çalışmaya geç", "calis"]] }; }
+  const c = Math.random(), yerB = hv && App.ilBilgi?.(hv.yer, hv.il);
+  if (yerB && c < .15) return { s: `<b>${esc(hv.il || hv.yer)}:</b> ${yerB}`, h: "oku", d: [["İlleri aç", "#iller"]] };
+  if (App.ilListesi && c < .3) { const x = sec(App.ilListesi); return { s: `<b>${x[0]}:</b> ${x[1]}`, h: "oku", d: [["Haritalar", "#harita"]] }; }
+  if (App.ilginc && c < .55) return { s: "<b>Biliyor muydun?</b> " + sirali(App.ilginc.map2 ||= App.ilginc.map(x => () => x)), h: "oku" };
+  if (App.tarih && c < .65) { const d = new Date(), g = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), l = ["turkiye", "dunya"].flatMap(k => App.tarih(k)).filter(x => x[0] === g); if (l.length) { const x = sec(l); return { s: `<b>Tarihte bugün, ${x[1]}:</b> ${x[2]}`, h: "oku", d: [["Devamı", "#tarih"]] }; } }
   for (let i = 0; i < 12; i++) { const t = KONU[sec(Object.keys(KONU))], l = [...kisa(t.a), ...kisa(t.ip)].filter(x => x.length > 40 && /^[A-ZÇĞİÖŞÜ][^=]*[.!]$/.test(x) && !/^(Örnek|Konu|Kural)/.test(x)); if (l.length) return { s: "<b>Biliyor muydun?</b> " + met(sec(l)), h: "oku", d: [["Konuyu aç", "#" + t.id]] }; }
   return SOHBET[0]();
 }
@@ -106,15 +126,19 @@ const kalan = new Map(), sirali = l => { let k = kalan.get(l); if (!k?.length) k
 function soz() {
   if (Date.now() - sonHar > 9e4 && !dalgin) { dalgin = 1; return { s: `Orada mısın${hitap()}?`, r: "saskin", d: [["Buradayım", ["Oh, merak ettim!"], "gulen"], ["Dalmışım", ["Olur öyle. Biraz esneyelim mi?"], "gulen"]] }; }
   const k = konu(); if (sonKonu !== (k?.id || "")) sonKonu = k?.id || "";
-  havaIste(); const n = sira++; const hl = hv && Date.now() - hv.h.z < 72e5 ? havaSozleri(hv) : []; if (!havaDendi && hl.length || hl.length && n % 6 === 4) { havaDendi++; return hl[(havaDendi - 1) % hl.length]; }
+  havaIste(); gundemIste(); const n = sira++;
+  if (n % 2 || gnd.some(x => x.on && !denen.has(x.s))) { const g = gundem(); if (g) return g; }
+  if (!yerSoruldu && hv && havaDendi && !ayar.get("emir-konum") && ayar.get("bilgin-yer") !== "1" && n % 3 === 2) { yerSoruldu = true; return yerSor(); } const hl = hv && Date.now() - hv.h.z < 72e5 ? havaSozleri(hv) : []; if (!havaDendi && hl.length || hl.length && n % 6 === 4) { havaDendi++; return hl[(havaDendi - 1) % hl.length]; }
   if (n % 9 === 5) return sec(CAN)(); if (n % 7 === 3) return SAAT(); if (k && n % 4 === 2) return { s: "Bu konuyu okuduysan kendini deneyelim mi?", d: [["Teste geç", "test"]] };
   if (n % 5 === 1) return sirali(HAL); const rs = ROLSOZ[App.uye?.rol]; if (rs && n % 3 === 0) return sirali(rs);
   return n % 2 ? bilgi(k) : sirali(ogrMi() && n % 4 ? OGR : SOHBET);
 }
 function karsila() {
-  const yeni = !ayar.get("bilgin-tanisti"); ayar.set("bilgin-tanisti", "1");
-  return { s: yeni ? `Hoş geldin${hitap()}! Ben Ataç. İyi vakit geçir, ben buralardayım.` : `Hoş geldin${hitap()}! İyi vakit geçir, ben buralardayım.`, h: "selam", d: [["Hoş bulduk", ["Hadi başlayalım!", "Seni görmek ne güzel!"], "sev"], ["Yardım et", yardim]] };
+  const yeni = !ayar.get("bilgin-tanisti"), d = dilim(); ayar.set("bilgin-tanisti", "1");
+  return { s: `${SELAM[d]}${hitap()}! Hoş geldin. ${yeni ? "Ben Ataç. " : ""}İyi vakit geçir, ben buralardayım.`, h: "selam", uyan: d === 0, d: [["Hoş bulduk", ["Hadi başlayalım!", "Seni görmek ne güzel!"], "sev"], ["Yardım et", yardim]] };
 }
+/** Sabah: önce uyur, sonra gözlerini açıp selam verir. */
+function uyanarak(x) { yaz({ s: "Zzz… Hımm… Aa, biri mi geldi?", r: "uyku" }); const e = $("#atac"); setTimeout(() => { if ($("#atac") !== e || e.dataset.r !== "uyku" || e.classList.contains("git")) return; yaz({ s: "Haaaf!", r: "saskin", e: "" }); setTimeout(() => { if ($("#atac") === e && e.dataset.r === "saskin") yaz(x); }, 1100); }, 2400); }
 
 // ---- Görünme
 function git_() { clearTimeout(kapat); clearTimeout(sevZ); const e = $("#atac"); if (!e) return; e.classList.add("git"); setTimeout(() => e.remove(), 420); }
@@ -122,11 +146,11 @@ const sure = (sn = 13) => { clearTimeout(kapat); kapat = setTimeout(git_, sn * 1
 function yaz(x) {
   let e = $("#atac:not(.git)"); cevap = x.d || []; sonSoz = x.s;
   if (!e) { $("#atac")?.remove(); document.body.insertAdjacentHTML("beforeend", `<div id="atac"><div class="at-m" aria-live="polite"></div><button type="button" class="at-c" aria-label="Ataç'ı sev">${CIZIM}</button></div>`); e = $("#atac"); if (/^sohbet-|^iletisim/.test(yol())) e.classList.add("yuk"); }
-  e.dataset.h = ""; void e.offsetWidth; e.dataset.h = x.h || (x.r ? "" : sec(HAREKET)); e.dataset.r = x.r || ""; if (x.r) { clearTimeout(sevZ); e.classList.remove("mutlu"); }
+  e.dataset.h = ""; void e.offsetWidth; e.dataset.h = x.h || (x.r ? "" : sec(HAREKET)); e.dataset.r = x.r || ""; e.dataset.e = x.e ?? (!x.r && Math.random() < .2 ? "gozluk" : ""); if (x.r) { clearTimeout(sevZ); e.classList.remove("mutlu"); }
   const m = e.querySelector(".at-m"); m.innerHTML = `<p>${x.s}</p>${cevap.length ? `<div class="at-d">${cevap.map(([a], i) => `<button type="button" data-at="${i}">${a}</button>`).join("")}</div>` : ""}<button type="button" class="at-x" data-at="kapat" aria-label="Ataç'ı gönder">✕</button>`;
   sure(cevap.length > 2 ? 20 : cevap.length ? 16 : 13);
 }
-const kur = sn => { havaIste(); clearTimeout(saat); saat = setTimeout(() => { if (uygun() && !$("#atac")) { yaz(bekleyen ? karsila() : soz()); bekleyen = null; kur(45 + Math.random() * 30); } else kur($("#atac") ? 15 : 8); }, sn * 1000); };
+const kur = sn => { havaIste(); clearTimeout(saat); saat = setTimeout(() => { if (uygun() && !$("#atac")) { const x = bekleyen ? karsila() : soz(); x.uyan ? uyanarak(x) : yaz(x); bekleyen = null; kur(45 + Math.random() * 30); } else kur($("#atac") ? 15 : 8); }, sn * 1000); };
 /** Sevilince: yanakları kızarır, gözleri kısılır, kalpler uçar. */
 const SEVGI = ["Hihi, gıdıklandım!", "Ay, utandım şimdi!", "Çok hoşuma gitti!", "Biraz daha, biraz daha!", "Sen ne tatlısın!", "En sevdiğim arkadaşım sensin!", "Kıpkırmızı oldum, bak!"];
 function sev(sozlu = true) {
@@ -144,12 +168,12 @@ document.addEventListener("click", e => {
   if (b.dataset.at === "kapat") { if (Date.now() < susma) return git_(); susma = Date.now() + 6e5; kur(610); yaz({ s: "Böyle yapma ama! Peki, biraz susuyorum. Sonra yine gelirim.", r: "uzgun" }); sure(3.5); return; }
   const [, y, ek] = cevap[b.dataset.at] || []; if (!y) return;
   if (typeof y === "function") yaz(y());
-  else if (Array.isArray(y)) { yaz({ s: sec(y), r: /^(sev|istek)?$/.test(ek || "") ? "" : ek, h: ek === "sev" || ek === "gulen" ? "zipla" : /^(uzgun|uyku|saskin)$/.test(ek) ? "" : "selam", d: ek === "istek" ? [["Fikrimi yaz", "#istek"]] : [] }); if (ek === "sev") sev(false); sure(9); }
+  else if (Array.isArray(y)) { yaz({ s: sec(y), r: /^(sev|istek|yer)?$/.test(ek || "") ? "" : ek, h: ek === "sev" || ek === "gulen" ? "zipla" : /^(uzgun|uyku|saskin)$/.test(ek) ? "" : "selam", d: ek === "istek" ? [["Fikrimi yaz", "#istek"]] : [] }); if (ek === "yer") ayar.set("bilgin-yer", "1"); if (ek === "sev") sev(false); sure(9); }
   else if (y[0] === "#") { git_(); location.hash = y.slice(1); } else { git_(); $(`#app .tabs [data-s=${y}]`)?.click(); scrollTo(0, 0); }
 });
 // Sayfa değişince eski söz gider (cevap beklenen karşılama kalır), kısa süre sonra yenisi gelebilir.
 let son = 0; addEventListener("hashchange", () => { if (!acik() || konu() || sonKonu) git_(); if (Date.now() - son > 4e4 && Date.now() > susma) { son = Date.now(); kur(9); } });
-App.atacHava = havaSozleri; App.atac = () => acik() && yaz(soz()); App.atacSev = sev; App.atacYaz = yaz; App.atacHal = HAL;
+App.atacHava = havaSozleri; App.atac = () => acik() && yaz(soz()); App.atacSev = sev; App.atacYaz = yaz; App.atacHal = HAL; App.atacSelam = karsila; App.atacUyan = uyanarak;
 /** Test bitince sonuca göre tepki verir. */
 App.atacTest = (d, n) => setTimeout(() => {
   if (!acik() || Date.now() < susma || n < 3) return; const y = d / n;

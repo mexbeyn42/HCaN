@@ -18,3 +18,5 @@ Kitaplarım (kitap/*.json) arac/kitap.py ile arac/kitap/*.txt dosyalarından ür
 - "Kaşağı" ve "Forsa", Ömer Seyfettin (1884-1920): Vikikaynak, https://tr.wikisource.org/wiki/Kaşağı ve https://tr.wikisource.org/wiki/Forsa
   (CC BY-SA 4.0; yazım ve biçim düzeltildi. kitap/omer-seyfettin.json aynı lisansla dağıtılır.)
 - Pinokyo (Collodi), Andersen, Ezop, Dede Korkut, Nasreddin Hoca ve Keloğlan metinleri Bilgin için yeniden yazılmıştır; özgün metin değildir.
+
+Ataç gündemi: Süper Lig programı TheSportsDB (thesportsdb.com, ücretsiz API), depremler USGS Earthquake Hazards Program (kamu malı).
