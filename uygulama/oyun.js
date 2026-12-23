@@ -7,7 +7,9 @@ const ALFABE = [..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"];
 const uretec = t => { t >>>= 0; const f = () => { t = t + 0x6d2b79f5 >>> 0; let x = Math.imul(t ^ t >>> 15, t | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; };
   f.say = (a, b) => a + Math.floor(f() * (b - a + 1)); f.sec = l => l[Math.floor(f() * l.length)];
   f.kar = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }; return f; };
-const sozler = tur => SOZLUK[tur].trim().split("\n").map(l => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }).filter(x => x[0] && x[1]);
+// Büyük sözlük sonradan SOZLUK'a eklenir; oyunlar herkeste aynı kalsın diye açılıştaki sözlük kullanılır.
+const KUCUK = { ...SOZLUK };
+const sozler = tur => KUCUK[tur].trim().split("\n").map(l => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }).filter(x => x[0] && x[1]);
 const duzSoz = (en, cok) => sozler("turkce").filter(([k]) => k.length >= en && k.length <= cok && [...BY(k)].every(h => ALFABE.includes(h)));
 const bekle = ms => new Promise(t => setTimeout(t, ms));
 const titre = ms => { try { navigator.vibrate?.(ms); } catch {} };
@@ -288,6 +290,40 @@ async function hangiIl(o) {
     sonra() { const p = o.kutu.querySelector(`path[data-k="${T[i].p}"]`); p.classList.add("parla"); p.parentNode.append(p); this.yakin = yakin(o); } }));
 }
 
+// Plakadan ili (ya da ilden plakayı) bilme
+async function plaka(o) {
+  const H = await haritaVer(o); if (!H || o.bitti()) return; const il = H.tr.il, iki = p => String(p).padStart(2, "0"), ters = o.z > 1, L = o.r.kar(o.z ? Object.keys(il) : TANINAN).slice(0, 10), T = L.map(p => o.r.kar([p, ...o.r.kar(Object.keys(il).filter(x => x !== p)).slice(0, 3)]));
+  secmeli(o, 10, i => { const p = L[i], ad = il[p][0]; return { q: ters ? "Bu ilin plaka kodu kaç?" : "Bu plaka hangi ilin?", ust: `<div class="oy-plaka"><i>TR</i><b>${ters ? esc(ad) : iki(p) + " BİL " + (100 + i * 7)}</b></div>`, o: T[i].map(x => ters ? iki(x) : il[x][0]), d: T[i].indexOf(p), y: `${iki(p)} plakası ${ad} ilinindir.` }; });
+}
+
+// ---- Sözcük yarışları
+const ciftler = tur => { const g = new Set(); return sozler(tur).filter(([a, b]) => a.length < 24 && b.length < 34 && !g.has(b) && g.add(b)); };
+function sozYarisi(o, L, soru) {
+  const D = o.r.kar(L).slice(0, 10), S = D.map(([a, b, t]) => o.r.kar([b, ...o.r.kar([...new Set(L.filter(x => x[1] !== b && x[0] !== a && x[1] !== a && x[0] !== b && x[2] === t).map(x => x[1]))]).slice(0, 3)]));
+  secmeli(o, 10, i => ({ q: `${soru(D[i])}<br><b class="oy-soz">${esc(D[i][0])}</b>`, o: S[i], d: S[i].indexOf(D[i][1]), y: `${D[i][0]}: ${D[i][1]}` }));
+}
+function ingilizce(o) { const L = ciftler("ingilizce"), k = L.filter(x => !/ /.test(x[0])); sozYarisi(o, o.z === 2 ? L.map(([a, b]) => [b, a]) : o.z ? k : k.filter(x => x[0].length < 7).slice(0, 120), () => o.z === 2 ? "İngilizcesi hangisi?" : "Türkçesi hangisi?"); }
+function kelime(o) { const e = ciftler("esanlam").map(x => [...x, "e"]), z = ciftler("zit").map(x => [...x, "z"]); sozYarisi(o, o.z === 0 ? e : o.z === 1 ? z : [...e, ...z], x => x[2] === "e" ? "<u>Eş</u> anlamlısı hangisi?" : "<u>Zıt</u> anlamlısı hangisi?"); }
+
+// Doğru mu, yanlış mı: süre bitene kadar kısa bilgiler
+function dogruMu(o) {
+  const { r } = o, ing = ciftler("ingilizce").filter(x => !/ /.test(x[0])), es = ciftler("esanlam"), zt = ciftler("zit");
+  const baska = (L, b) => { let x; do x = r.sec(L)[1]; while (x === b); return x; };
+  const cumle = () => {
+    const d = r() < .5, t = o.z === 1 ? "s" : o.z === 2 ? r.sec("iez") : r.sec("ssiez");
+    if (t === "s") { const a = r.say(2, 10), b = r.say(2, 10), [m, c] = r.sec([[`${a} × ${b}`, a * b], [`${a * b} ÷ ${a}`, b], [`${a * 7} + ${b * 6}`, a * 7 + b * 6], [`${a * 9 + b} − ${b * 2}`, a * 9 - b]]); const y = d ? c : Math.max(0, c + r.sec([-2, -1, 1, 2, 10])); return [`${m} = ${y}`, y === c, `${m} = ${c}`]; }
+    const L = t === "i" ? ing : t === "e" ? es : zt, [a, b] = r.sec(L), y = d ? b : baska(L, b), k = x => t === "i" ? `<small>İngilizce</small><br>${esc(a)} = ${esc(x)}` : `<small>${t === "e" ? "Eş" : "Zıt"} anlamlı</small><br>${esc(a)} – ${esc(x)}`;
+    return [k(y), d, `${a}: ${b}`];
+  };
+  let c, seri = 0;
+  o.kutu.innerHTML = `<div class="oy-islem oy-dy"><b></b><small></small></div><div class="oy-ikili"><button type="button" data-d="1" class="ev">✓ Doğru</button><button type="button" data-d="0" class="ha">✗ Yanlış</button></div>`;
+  const [q, s] = o.kutu.querySelector(".oy-islem").children, yeni = () => { c = cumle(); q.innerHTML = c[0]; s.textContent = seri > 1 ? `🔥 ${seri} doğru üst üste` : ""; };
+  const ver = d => { if (o.bitti()) return; App.cevap?.(); if (d === c[1]) { seri++; const p = 5 + Math.min(5, seri - 1); o.ekle(p); o.say(`Bildin! +${p}`); } else { seri = 0; o.ekle(-3); titre(60); o.say("Olmadı. " + c[2], 1); } yeni(); };
+  o.kutu.onclick = e => { const b = e.target.closest("[data-d]"); if (b) ver(b.dataset.d === "1"); };
+  o.tus = e => { if (e.key === "ArrowLeft") ver(true); else if (e.key === "ArrowRight") ver(false); else return; e.preventDefault(); };
+  yeni();
+}
+
 // ---- Bilgi yarışı: konulardaki sorulardan
 function bilgi(o) {
   const G = [null, ["matematik", "fen"], ["turkce", "sosyal", "ingilizce", "din", "insan", "trafik", "sanat"]][o.z];
@@ -308,7 +344,11 @@ const OYUN = {
   il: ["İl Bul", "📍", "Harita", "Adı söylenen bölgeyi ya da ili haritada bul.", il, [120, 180, 240], ["Bölgeler", "Bilinen iller", "81 il"]],
   hangiil: ["Bu Hangi İl?", "🗺️", "Harita", "Haritada parlayan ilin adını seç.", hangiIl, [150, 150, 150]],
   ulke: ["Dünyayı Gez", "🌍", "Harita", "Kıtaları, komşularımızı ve ülkeleri haritada bul.", ulke, [120, 150, 240], ["Kıtalar", "Komşularımız", "Ülkeler"]],
-  bilgi: ["Bilgi Yarışı", "🏆", "Bilgi", "Derslerinden 10 soru. Doğru ve hızlı cevap çok puan getirir.", bilgi, [240, 240, 240], ["Karışık", "Matematik ve fen", "Sözel dersler"]]
+  plaka: ["Plaka Bilmece", "🚗", "Harita", "Arabanın plakasına bak, hangi ilden geldiğini bul.", plaka, [120, 120, 120], ["Bilinen iller", "81 il", "İlden plakaya"]],
+  bilgi: ["Bilgi Yarışı", "🏆", "Bilgi", "Derslerinden 10 soru. Doğru ve hızlı cevap çok puan getirir.", bilgi, [240, 240, 240], ["Karışık", "Matematik ve fen", "Sözel dersler"]],
+  dogru: ["Doğru mu Yanlış mı?", "⚖️", "Bilgi", "Süre dolmadan bilgilerin doğru olup olmadığını söyle.", dogruMu, [60, 60, 60], ["Karışık", "İşlemler", "Sözcükler"]],
+  ingilizce: ["İngilizce Yarışı", "🔠", "Bilgi", "İngilizce sözcüğün anlamını dört seçenekten bul.", ingilizce, [120, 120, 120], ["Kolay", "Zor", "Türkçeden İngilizceye"]],
+  kelime: ["Kelime Yarışı", "📖", "Bilgi", "Sözcüğün eş ya da zıt anlamlısını seç.", kelime, [120, 120, 120], ["Eş anlamlı", "Zıt anlamlı", "Karışık"]]
 };
 const seviye = id => OYUN[id][6] || ZOR, sureYaz = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const rekorAd = () => "bilgin-oyun-" + (App.uye?.id || "konuk"), rekorlar = () => { try { return JSON.parse(localStorage.getItem(rekorAd())) || {}; } catch { return {}; } };
@@ -319,6 +359,7 @@ let simdiki = null;
 function baslat(el, ops) {
   durdur(); const [ad, si, , , kur, sureler] = OYUN[ops.id], sure = sureler[ops.z]; let puan = 0, bit = false, son = Date.now() + sure * 1000, mz = 0;
   document.body.classList.add("oyunda");
+  el.style.setProperty("--c", GRUPLAR.find(x => x[0] === OYUN[ops.id][2])[2]);
   el.innerHTML = `<div class="oy-ust"><b>${si} ${ad}</b><span class="oy-sure" role="timer">${sureYaz(sure)}</span><span class="oy-puan">0</span><button type="button" class="oy-cik" aria-label="Oyundan çık">✕</button></div><div class="oy-saha"></div><p class="oy-mesaj" aria-live="polite"></p>`;
   const [ust, saha, mesaj] = el.children, S = ust.querySelector(".oy-sure"), P = ust.querySelector(".oy-puan");
   const o = {
@@ -339,24 +380,24 @@ function durdur() { simdiki?.kapat(); simdiki = null; document.body.classList.re
 addEventListener("hashchange", () => { if (!/^#(oyun|oda)-/.test(location.hash)) durdur(); });
 
 // ---- Sayfalar
-const GRUPLAR = [["Bulmaca", "Bulmaca oyunları", "#7b4fb5"], ["Sayı", "Sayı oyunları", "#1f73b7"], ["Harita", "Harita oyunları", "#1f7a4d"], ["Bilgi", "Yarışma", "#b8650b"]];
+const GRUPLAR = [["Bulmaca", "Bulmaca oyunları", "#7b4fb5"], ["Sayı", "Sayı oyunları", "#1f73b7"], ["Harita", "Harita oyunları", "#1f7a4d"], ["Bilgi", "Yarışma oyunları", "#b8650b"]];
 const karo = (id, i) => { const [ad, si, g, ac] = OYUN[id], r = rekorlar(), en = Math.max(0, ...[0, 1, 2].map(z => r[id + z] || 0)); return `<a class="oy-karo" href="#oyun-${id}" style="--c:${GRUPLAR.find(x => x[0] === g)[2]};--i:${i}"><i aria-hidden="true">${si}</i><b>${ad}</b><small>${ac}</small>${en ? `<em>En iyi: ${en}</em>` : ""}</a>`; };
 function liste() {
   durdur();
-  app.innerHTML = `<div class="w nar"><h1>Oyunlar</h1>${App.oda ? App.oda.katilKutu() : ""}${GRUPLAR.map(([g, ad]) => `<h2>${ad}</h2><div class="oy-karolar">${Object.keys(OYUN).filter(k => OYUN[k][2] === g).map(karo).join("")}</div>`).join("")}</div>`;
+  app.innerHTML = `<div class="w nar oyz"><h1>Oyunlar</h1>${App.oda ? App.oda.katilKutu() : ""}${GRUPLAR.map(([g, ad, renk]) => `<section class="oy-grup" style="--c:${renk}"><h2>${ad}</h2><div class="oy-karolar">${Object.keys(OYUN).filter(k => OYUN[k][2] === g).map(karo).join("")}</div></section>`).join("")}</div>`;
   App.oda?.katilBagla();
 }
 const zSec = (id, z) => `<div class="row oy-z" role="group" aria-label="Seviye">${seviye(id).map((a, i) => `<button type="button" class="chip" data-z="${i}" aria-pressed="${i === z}">${a}</button>`).join("")}</div>`;
 let sonZ = {};
 function oyunS(id) {
   durdur(); const [ad, si, g, ac, , s] = OYUN[id], z = sonZ[id] ?? 0, r = rekorlar()[id + z];
-  app.innerHTML = `<div class="w nar"><h1>${ad}</h1><div class="oy-kapak" style="--c:${GRUPLAR.find(x => x[0] === g)[2]}"><i aria-hidden="true">${si}</i><p>${ac}</p><small>Süre: ${sureYaz(s[z])}${r ? ` · En iyi puanın: ${r}` : ""}</small></div>${zSec(id, z)}
+  app.innerHTML = `<div class="w nar oyz"><h1>${ad}</h1><div class="oy-kapak" style="--c:${GRUPLAR.find(x => x[0] === g)[2]}"><i aria-hidden="true">${si}</i><p>${ac}</p><small>Süre: ${sureYaz(s[z])}${r ? ` · En iyi puanın: ${r}` : ""}</small></div>${zSec(id, z)}
     <div class="oy-mod"><button type="button" class="pri" id="oy1">Tek başına oyna</button>${App.oda ? `<button type="button" id="cok">Arkadaşınla yarış (2–3 kişi)</button>` : ""}</div><div class="row"><a class="btn" href="#oyunlar">‹ Bütün oyunlar</a></div></div>`;
   app.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { sonZ[id] = +b.dataset.z; oyunS(id); });
   $("#oy1").onclick = () => tekli(id, z); if ($("#cok")) $("#cok").onclick = () => App.oda.ac(id, z);
 }
 function tekli(id, z) {
-  app.innerHTML = `<div class="w nar oy"></div>`; const el = app.firstChild, basa = () => tekli(id, z);
+  app.innerHTML = `<div class="w nar oy oyz"></div>`; const el = app.firstChild, basa = () => tekli(id, z);
   baslat(el, { id, z, tohum: Math.random() * 2 ** 32, cik: () => oyunS(id), son({ p, sn }) {
     if (!el.isConnected) return; document.body.classList.remove("oyunda"); const yeni = rekorYaz(id, z, p), en = rekorlar()[id + z] || p;
     el.innerHTML = `<div class="oy-son">${yeni && p ? `<i>🏅</i><h2>Yeni rekor!</h2>` : `<i>${OYUN[id][1]}</i><h2>${p ? "Oyun bitti" : "Bu sefer olmadı"}</h2>`}<b>${p}</b><p>puan · süre ${sureYaz(sn)} · en iyi puanın ${en}</p><div class="row"><button type="button" class="pri" id="tk">Yeniden oyna</button><a class="btn" href="#oyunlar">Başka oyun</a></div></div>`;

@@ -46,15 +46,15 @@ function menuCiz() {
   if (ACIK) return App.menu([["oyunlar", "Oyunlar"], ["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ["gorunum", "Ayarlar"]]);
   if (!u) return App.menu([]);
   const y = u.rol === "yonetici";
-  App.menu([["ana", "Dersler"], ["rehber", "Üyeler"], ["sohbet", "Mesajlar"], y ? ["panel", "Panel"] : ["sor", "Sor Bilgin"]],
-    [["oyunlar", "Oyunlar"], ["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor Bilgin"]] : []), ["istek", y ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
+  App.menu([["ana", "Dersler"], ["oyunlar", "Oyunlar"], ["rehber", "Üyeler"], ["sohbet", "Mesajlar"], y ? ["panel", "Panel"] : ["sor", "Sor Bilgin"]],
+    [["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor Bilgin"]] : []), ["istek", y ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
 }
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
   menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle(); App.bellekIsit?.();
 }
-function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust2", null); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
+function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust3", null); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
 
 // ---- Çalışma süresi: sekme açık, konu ya da test ekranında ve son 3 dakikada hareket varsa sayılır. Süreyi sunucu ölçer.
 let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });

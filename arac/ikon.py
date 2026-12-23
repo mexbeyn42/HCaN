@@ -14,5 +14,4 @@ def yaz(r, n, yol, **ek):
     yol = os.path.join(KOK, yol); r.resize((n, n), Image.LANCZOS).save(yol, **(ek or {"optimize": True})); print(yol[len(KOK) + 1:], os.path.getsize(yol) // 1024, "KB")
 W, A = "uygulama/ikon/okul2-", "android/app/src/main/res/"
 yaz(im, 192, W + "192.png"); yaz(im, 512, W + "512.png"); yaz(im, 180, W + "apple-180.png"); yaz(pay(int(N * .05)), 512, W + "maske-512.png")
-yaz(im, 144, W + "ust.webp", quality=88, method=6)
 yaz(im, 192, A + "mipmap-xxxhdpi/ic_launcher.png"); yaz(pay(N // 3), 432, A + "drawable-xxxhdpi/on.png"); yaz(im, 512, A + "drawable-xxxhdpi/acilis.png")
