@@ -1,7 +1,7 @@
 // Sunucu bağlı değilken (ayar.js boş) üyelik bu cihazda tutulur: kayıt, giriş ve çalışma kayıtları cihazdan dışarı çıkmaz.
 {
 if (!AYAR.url || !AYAR.anahtar) {
-const { $, app, esc } = App, { form, ikAlan, tanitim, kurKutu, kutular, dkYaz, Hata } = App.parca;
+const { $, app, esc } = App, { form, ikAlan, sahne, gozlu, sekmeler, kurKutu, kutular, dkYaz, Hata } = App.parca;
 const oku = (k, y) => { try { return JSON.parse(localStorage.getItem(k)) ?? y; } catch { return y; } };
 const yaz = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 const uyeler = () => oku("emir-uyeler", []), kayitlar = id => ({ gun: {}, test: [], ...oku("emir-kayit-" + id, {}) });
@@ -30,9 +30,9 @@ function paylas(el, metin) {
 }
 function bekle() {
   const u = bekleyen;
-  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<div class="kut"><h2 style="margin-top:0">Onay bekleniyor</h2><p>Merhaba ${esc(u.ad)}. Uygulamanın açılması için yöneticinin onayı gerekiyor.</p>
+  app.innerHTML = sahne(`<div class="krs-b"><h2>Onay bekleniyor</h2><p>Merhaba ${esc(u.ad)}. Uygulamanın açılması için yöneticinin onayı gerekiyor.</p>
   <h3>1. İsteğini yöneticiye gönder</h3><div id="pay"></div><h3>2. Gelen onay kodunu yapıştır</h3><form id="of"><label class="al" for="kod">Onay kodu (mesajın tamamını yapıştırabilirsin)<input id="kod" name="kod" required autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="pri">Uygulamayı aç</button><div class="fb" aria-live="polite"></div></form>
-  <div class="row"><button id="vaz">Başka hesapla giriş</button></div><details><summary style="min-height:44px;font-weight:700;cursor:pointer">Yöneticiyim</summary><form id="yf">${ikAlan("kilit", "anahtar", "Yönetici anahtarı", 'type="password" autocomplete="off"')}<button>Yönetici olarak aç</button><div class="fb" aria-live="polite"></div></form></details></div></div></div>`;
+  <div class="row"><button id="vaz">Başka hesapla giriş</button></div><details><summary style="min-height:44px;font-weight:700;cursor:pointer">Yöneticiyim</summary><form id="yf">${ikAlan("kilit", "anahtar", "Yönetici anahtarı", 'type="password" autocomplete="off"')}<button>Yönetici olarak aç</button><div class="fb" aria-live="polite"></div></form></details></div>`);
   paylas($("#pay"), "Bilgin üyelik onayı istiyorum.\nAd: " + u.ad + "\nE-posta: " + u.eposta + "\n\n" + istekKodu(u));
   $("#vaz").onclick = cik;
   form($("#of"), async v => { const kod = v.kod.match(/EMIRO\.[\w-]+/)?.[0]; if (!kod || !await gecerli(u, kod)) throw new Hata("Bu kod geçerli değil. Kendi isteğine gelen kodu eksiksiz yapıştır."); await onayla(u, kod); });
@@ -86,10 +86,9 @@ function cik() { bekleyen = null; App.uye = null; yaz("emir-oturum", null); App.
 function giris(sek) {
   const kayit = sek === "kayit" || !uyeler().length;
   const eposta = ikAlan("mail", "eposta", "E-posta adresi", 'type="email" maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false"');
-  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<form id="gf"><div class="row" style="margin-top:0"><button type="button" id="sg" aria-pressed="${!kayit}">Giriş yap</button><button type="button" id="sk" aria-pressed="${kayit}">Kayıt ol</button></div>
-  ${kayit ? ikAlan("kisi", "ad", "Adı", 'maxlength="40" autocomplete="given-name"') + ikAlan("kisi", "soyad", "Soyadı", 'maxlength="40" autocomplete="family-name"') : ""}${eposta}${ikAlan("kilit", "sifre", "Şifre", `type="password" minlength="${kayit ? 6 : 1}" maxlength="100" autocomplete="${kayit ? "new-password" : "current-password"}"`, kayit ? "En az 6 karakter." : "")}
-  <button class="pri">${kayit ? "Kayıt ol" : "Giriş yap"}</button><p class="not">Hesabın yalnızca bu cihazda tutulur. Başka telefonda yeniden kayıt olman gerekir.</p><div class="fb" aria-live="polite"></div></form></div></div>
-  <div class="w" style="max-width:1020px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">${kurKutu()}<div class="kut"><h3>Görünüm</h3>${App.gorunumKutu()}</div></div>`;
+  app.innerHTML = sahne(`<form id="gf">${sekmeler(kayit)}<h2>${kayit ? "Aramıza katıl" : "Tekrar hoş geldin"}</h2>
+  ${kayit ? ikAlan("kisi", "ad", "Adı", 'maxlength="40" autocomplete="given-name"') + ikAlan("kisi", "soyad", "Soyadı", 'maxlength="40" autocomplete="family-name"') : ""}${eposta}${gozlu(ikAlan("kilit", "sifre", "Şifre", `type="password" minlength="${kayit ? 6 : 1}" maxlength="100" autocomplete="${kayit ? "new-password" : "current-password"}"`, kayit ? "En az 6 karakter." : ""))}
+  <button class="pri">${kayit ? "Kayıt ol" : "Giriş yap"}</button><p class="not">Hesabın yalnızca bu cihazda tutulur. Başka telefonda yeniden kayıt olman gerekir.</p><div class="fb" aria-live="polite"></div></form>`);
   $("#sg").onclick = () => giris(); $("#sk").onclick = () => giris("kayit");
   form($("#gf"), async v => {
     const email = v.eposta.trim().toLowerCase(), L = uyeler(); let u = L.find(x => x.eposta === email);

@@ -176,9 +176,10 @@ async function hesapKutu(el, u, yet) {
 
 let sekme = "uye", pAra = "";
 async function panel() {
-  app.innerHTML = `<div class="w"><h1>Yönetici paneli</h1><div class="row" id="ps">${[["uye", "Üyeler"], ["ayar", "Ayarlar"], ["ist", "İstatistik"]].map(([k, a]) => `<button data-s="${k}" aria-pressed="${k === sekme}">${a}</button>`).join("")}<a class="btn" href="#yayinla">Bildirim yayınla</a></div><div id="yp"><p>Yükleniyor...</p></div></div>`;
+  app.innerHTML = `<div class="w"><h1>Yönetici paneli</h1><div class="row" id="ps">${[["uye", "Üyeler"], ["ayar", "Ayarlar"], ["ist", "İstatistik"], ...(App.yonetim?.sekmeler || [])].map(([k, a]) => `<button data-s="${k}" aria-pressed="${k === sekme}">${a}</button>`).join("")}<a class="btn" href="#yayinla">Bildirim yayınla</a></div><div id="yp"><p>Yükleniyor...</p></div></div>`;
   $("#ps").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; sekme = b.dataset.s; panel(); };
   const yp = $("#yp");
+  if (App.yonetim?.sekmeler.some(x => x[0] === sekme)) return App.yonetim.ciz(sekme, yp);
   let u; try { u = await rpc("emir", "uyeler"); await yukle(); } catch (x) { yp.textContent = x.message; return; }
   if (!yp.isConnected) return;
   if (sekme === "uye") uyeSekme(yp, u); else if (sekme === "ayar") ayarSekme(yp, u); else istSekme(yp, u);
@@ -199,7 +200,7 @@ function uyeSekme(yp, u) {
   yp.querySelector("#pa2").oninput = e => { pAra = e.target.value; ciz(); };
   form(yp.querySelector("#ue"), async v => {
     const email = v.eposta.trim().toLowerCase(), ad = v.ad.trim();
-    const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, rol: v.rol, ...await App.sohbet.koruma.al() } } });
+    const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, rol: v.rol, ...await App.yonetim.botGec(await App.sohbet.koruma.al()) } } });
     if (error) throw new Error(/already/i.test(error.message) ? "Bu e-posta zaten kayıtlı." : /database|^emir: /i.test(error.message) ? "Eklenemedi. Ayarlar sekmesinden kayıtların açık olduğunu denetle ve yeniden dene." : "Eklenemedi: " + error.message);
     if (!data.user || (data.user.identities && !data.user.identities.length)) throw new Error("Bu e-posta zaten kayıtlı.");
     await rpc("emir", "uye-duzenle", { id: data.user.id, ad, rol: v.rol, durum: "etkin" });

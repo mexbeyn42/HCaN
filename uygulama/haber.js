@@ -6,6 +6,7 @@ if (SB) {
 const TUR = { duyuru: ["Duyuru", "#c2410c", "📣"], konu: ["Konu", "#1f73b7", "📘"], etkinlik: ["Etkinlik", "#7b4fb5", "🎉"], guncelleme: ["Güncelleme", "#1f7a4d", "✨"] };
 // Uygulamayla gelen bildirimler (tarih: UTC saniye)
 const SABIT = [
+  { id: "u6", tur: "guncelleme", baslik: "Yeni giriş ekranı ve yeni simge", metin: "Giriş ekranı sadeleşti. Renk, tema ve yazı boyutunu Ayarlar sayfasından değiştirebilirsin.", bag: "gorunum", zaman: 1798048000 },
   { id: "u5", tur: "guncelleme", baslik: "Kitaplarım açıldı!", metin: "Kitapları ister oku, ister dinle. Kaldığın yer saklanır.", bag: "kitaplar", zaman: 1798022400 },
   { id: "u4", tur: "guncelleme", baslik: "Yeni masa oyunları: 101 Okey ve Kızma Birader", metin: "Boş yerlere robot oturur, arkadaşın gelince robotun yerini alır. Oyunlar artık rozet de kazandırıyor.", bag: "oyunlar", zaman: 1798022300 },
   { id: "u3", tur: "guncelleme", baslik: "Fiziki, siyasi ve coğrafi büyük haritalar", metin: "81 ilin ilçe haritaları da eklendi. İlini bul, ilçelerini öğren!", bag: "harita", zaman: 1798022200 }];
@@ -39,7 +40,7 @@ function ciz() {
   for (const [d, n, a] of [["zil", z, "okunmamış bildirim"], ["zarf", mesaj, "okunmamış mesaj"]]) { const b = k.querySelector(`[data-z=${d}]`), e = D.find(x => x[0] === d)[1] + (n ? `, ${n} ${a}` : ""); R(b, n, "rz"); if (b.getAttribute("aria-label") !== e) b.setAttribute("aria-label", e); }
   const t = z + mesaj; if (ciz.t !== t) { ciz.t = t; if (t) navigator.setAppBadge?.(t)?.catch(() => {}); else navigator.clearAppBadge?.()?.catch(() => {}); }
 }
-function isaretle(n, y, b) { mesaj = n; yonetim = y; bek = b; if (App.uye) { if (!$("#zk")) kutu(); else ciz(); } }
+function isaretle(n, y, b) { mesaj = App.acikMi?.("sohbet") === false ? 0 : n; yonetim = y; bek = b; if (App.uye) { if (!$("#zk")) kutu(); else ciz(); } }
 
 // ---- Açılan pencere
 function kapat() { $("#zp")?.remove(); acik = ""; document.querySelectorAll("#zk button").forEach(b => b.setAttribute("aria-expanded", "false")); }

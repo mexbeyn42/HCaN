@@ -6,7 +6,7 @@ const GELEN = new URLSearchParams(location.hash.slice(1)), GERI = location.origi
 const SB = AYAR.url && AYAR.anahtar && window.supabase ? window.supabase.createClient(AYAR.url, AYAR.anahtar) : null;
 // ayar.js boşken uygulama üyeliksiz açılır; bilgiler girilince giriş zorunlu olur.
 const ACIK = !AYAR.url || !AYAR.anahtar;
-const KOK = new URL("../", $("#ust img").src).href, KAPAK = `<img class="kapak" src="${esc(KOK)}kapak.svg" alt="" width="800" height="420">`;
+const KOK = new URL("../", $("#ust img").src).href;
 const ROL = { ogrenci: "Öğrenci", ebeveyn: "Ebeveyn", ogretmen: "Öğretmen", yonetici: "Yönetici" }, DRM = { dogrulama: "E-posta doğrulanmadı", etkin: "Etkin", bekliyor: "Onay bekliyor", askida: "Askıda" };
 const ayarla = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} }, al = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 class Hata extends Error {}
@@ -52,9 +52,9 @@ function menuCiz() {
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
-  menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle(); App.bellekIsit?.();
+  menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle(); App.bellekIsit?.(); App.ayarAl?.();
 }
-function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust4", null); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
+function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust4", null); ayarla("bilgin-kapali", null); $("#kpl")?.remove(); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
 
 // ---- Çalışma süresi: sekme açık, konu ya da test ekranında ve son 3 dakikada hareket varsa sayılır. Süreyi sunucu ölçer.
 let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });
@@ -85,11 +85,12 @@ const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh
 const ICI = /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(UA);
 const CHROME_AC = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
 function kurAdim() {
-  if (AND) return `<p><a class="btn pri" href="Bilgin.apk?v=2" download="Bilgin.apk">APK indir ve yükle</a></p><ol><li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li><li>İnen <b>Bilgin.apk</b> dosyasına dokun.</li><li>Telefon sorarsa "bu kaynaktan yüklemeye izin ver"i aç (bir büyüğünle).</li><li><b>Yükle</b>'ye dokun.</li></ol><p>Ya da Chrome ile:</p>` + (ICI || /SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR|Firefox/.test(UA) ? `<p class="tip">Eski Android uyarısı almamak için Google Chrome ile yükle.</p><p><a class="btn pri" href="${CHROME_AC}">Chrome ile aç</a></p>` : "") + `<ol><li>Chrome'da aç.</li><li>Sağ üstteki üç noktaya dokun.</li><li><b>Uygulamayı yükle</b>'yi seç.</li></ol>`;
+  if (AND) return `<p><a class="btn pri" href="Bilgin.apk?v=3" download="Bilgin.apk">APK indir ve yükle</a></p><ol><li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li><li>İnen <b>Bilgin.apk</b> dosyasına dokun.</li><li>Telefon sorarsa "bu kaynaktan yüklemeye izin ver"i aç (bir büyüğünle).</li><li><b>Yükle</b>'ye dokun.</li></ol><p>Ya da Chrome ile:</p>` + (ICI || /SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR|Firefox/.test(UA) ? `<p class="tip">Eski Android uyarısı almamak için Google Chrome ile yükle.</p><p><a class="btn pri" href="${CHROME_AC}">Chrome ile aç</a></p>` : "") + `<ol><li>Chrome'da aç.</li><li>Sağ üstteki üç noktaya dokun.</li><li><b>Uygulamayı yükle</b>'yi seç.</li></ol>`;
   if (IOS) return (ICI || /CriOS|FxiOS|EdgiOS/.test(UA) ? `<p class="tip">Bu bağlantıyı Safari'de açman gerekiyor.</p>` : "") + `<ol><li>Safari'de <b>Paylaş</b> düğmesine dokun.</li><li><b>Ana Ekrana Ekle</b>'yi seç.</li><li><b>Ekle</b>'ye dokun.</li></ol>`;
   return `<p><b>Android:</b> Chrome > üç nokta > "Uygulamayı yükle".</p><p><b>iPhone:</b> Safari > Paylaş > "Ana Ekrana Ekle".</p><p><b>Bilgisayar:</b> adres çubuğundaki yükle simgesine tıkla.</p>`;
 }
-const kurKutu = () => kurulu() ? "" : `<div class="kut"><h3>Telefona yükle</h3><button class="pri" id="kur" style="margin:12px 0" ${kur ? "" : "hidden"}>Uygulamayı yükle</button>${kurAdim()}</div>`;
+const kurIc = () => `<button type="button" class="pri" id="kur" style="margin:12px 0" ${kur ? "" : "hidden"}>Uygulamayı yükle</button>${kurAdim()}`;
+const kurKutu = () => kurulu() ? "" : `<div class="kut"><h3>Telefona yükle</h3>${kurIc()}</div>`;
 document.addEventListener("click", async e => { if (e.target.id === "kur" && kur) { kur.prompt(); await kur.userChoice; kur = null; e.target.hidden = true; } });
 App.kurKutu = kurKutu;
 App.sayfa.yukle = () => { app.innerHTML = `<div class="w nar"><h1>Uygulamayı yükle</h1>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}</div>`; };
@@ -100,17 +101,44 @@ const alan = (id, ad, ek, not) => `<label class="al" for="${id}">${ad}<input id=
 
 // ---- Giriş ekranı
 const ikAlan = (sg, id, ad, ek, not) => `<label class="al ik" for="${id}">${ad}<input id="${id}" name="${id}" required ${ek}>${simge(sg)}</label>${not ? `<p class="not" style="margin-top:-6px">${not}</p>` : ""}`;
-const tanitim = () => `<div>${KAPAK}<h1 style="margin-top:18px">Bilgin</h1><p><b>4. sınıfın bütün dersleri tek yerde.</b></p><p>Konuyu oku ya da dinle, çalışmasını yap, testini ve denemeni çöz.</p></div>`;
+// Karşılama ekranı: resim, tanıtım ve form. Her tarayıcıda aynı görünsün diye burada boyut ayarı uygulanmaz (stil.css .kapida).
+const KART = [["turkce", "Konu anlatımı", "Resimli ve sesli", 1], ["deneme", "Test ve deneme", "Açıklamalı sorular", 2], ["oyunlar", "Oyunlar", "Tek başına ya da birlikte", 3], ["kitaplar", "Kitaplarım", "Oku ya da dinle", 4], ["harita", "Haritalar", "81 il, dağlar, göller", 6], ["sozluk", "Sözlük", "Türkçe ve İngilizce", 5]];
+const KIME = [["kisi", "Öğrenciler", "Konuyu öğrenir, test çözer, oyun oynar, rozet kazanır.", 1], ["insan", "Veliler", "Çocuğunun çalışmasını izler, ona destek olur.", 3], ["uyeler", "Öğretmenler", "Öğrencilerini takip eder, onlarla mesajlaşır.", 4]];
+const BASLIK = "4. sınıfın bütün dersleri tek yerde", METIN = "4. sınıf öğrencilerine en uygun içerik ve etkinlikler burada. Veliler, öğretmenler ve öğrenmeyi seven herkes için yararlı, keyifli bir uygulama.";
+const sahne = form => {
+  document.documentElement.classList.add("kapida"); const T = Object.values(KONU), s = App.site || {}, yuv = n => (Math.floor(n / 100) * 100).toLocaleString("tr-TR");
+  return `<div class="krs"><div class="krs-u"><section class="krs-t"><div class="krs-r"><img src="${esc(KOK)}karsilama.svg" alt="" width="720" height="400"></div><div class="krs-y"><h1>Bilgin</h1><h2>${esc(s.baslik || BASLIK)}</h2><p>${esc(s.metin || METIN)}</p><ul><li><b>${T.length}</b> konu</li><li><b>${yuv(T.reduce((n, t) => n + t.s.length, 0))}+</b> soru</li><li><b>${Object.keys(App.oyun?.OYUN || {}).length || 15}</b> oyun</li></ul></div></section><div class="krs-f">${form}</div></div>
+  <section class="krs-o" aria-label="Neler var?">${KART.map(([i, a, m, r]) => `<div style="--c:var(--r${r})">${simge(i)}<b>${a}</b><small>${m}</small></div>`).join("")}</section>
+  <section class="krs-k">${KIME.map(([i, a, m, r]) => `<div style="--c:var(--r${r})"><i>${simge(i)}</i><span><b>${a}</b>${m}</span></div>`).join("")}</section>
+  ${kurulu() ? "" : `<details class="krs-i"><summary><svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-4.5-4 4.5 4.5L16.5 10M5 20h14"/></svg><span><b>Telefonuna yükle</b>Uygulama gibi tek dokunuşla açılsın</span></summary><div>${kurIc()}</div></details>`}</div>`;
+};
+App.karsiYaz = y => { y.querySelector("h2").textContent = App.site.baslik || BASLIK; y.querySelector("p").textContent = App.site.metin || METIN; };
+// Şifreyi göster / gizle
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-goz]"); if (!b) return; const i = b.parentNode.querySelector("input"), ac = i.type === "password"; i.type = ac ? "text" : "password"; b.textContent = ac ? "Gizle" : "Göster"; b.setAttribute("aria-pressed", ac); });
+const gozlu = s => s.replace(/<\/label>/, '<button type="button" data-goz aria-pressed="false">Göster</button></label>').replace('class="al ik"', 'class="al ik goz"');
+const sekmeler = kayit => `<div class="krs-s" role="group" aria-label="Giriş ya da kayıt"><button type="button" id="sg" aria-pressed="${kayit === false}">Giriş yap</button><button type="button" id="sk" aria-pressed="${kayit === true}">Kayıt ol</button></div>`;
+
+// ---- Google bot doğrulaması: yönetici panelden anahtar girince kayıt formunda çıkar; sonucu sunucu Google'a sorar (supabase/yonetim.sql).
+let gyuk = null, gno = null;
+const googleYukle = () => gyuk ||= new Promise((ok, hata) => { window.bilginBot = () => ok(window.grecaptcha); const x = document.createElement("script"); x.src = "https://www.google.com/recaptcha/api.js?onload=bilginBot&render=explicit&hl=tr"; x.onerror = () => { gyuk = null; x.remove(); hata(); }; document.head.append(x); });
+async function botKur() {
+  const k = $("#gbot"); if (!k || !App.botAnahtar || k.dataset.k) return; k.dataset.k = 1; k.innerHTML = '<p class="not">Google doğrulaması yükleniyor…</p>';
+  try { const g = await googleYukle(); if (!k.isConnected) return; k.innerHTML = "<div></div>"; gno = g.render(k.firstChild, { sitekey: App.botAnahtar, theme: matchMedia("(prefers-color-scheme:dark)").matches && document.documentElement.dataset.theme !== "light" || document.documentElement.dataset.theme === "dark" ? "dark" : "light", size: k.clientWidth < 304 ? "compact" : "normal" }); }
+  catch { if (k.isConnected) { delete k.dataset.k; k.innerHTML = '<p class="fb b">Google doğrulaması açılamadı.</p><button type="button" id="gy">Yeniden dene</button>'; $("#gy").onclick = botKur; } }
+}
+async function botSor(b) {
+  if (!App.botAnahtar) return; const t = gno !== null && window.grecaptcha?.getResponse(gno); if (!t) throw new Hata("\"Ben robot değilim\" kutusunu işaretle.");
+  const { data, error } = await SB.rpc("emir_bot", { k: b.bk || "", t }); window.grecaptcha.reset(gno);
+  if (error || !data?.tamam) throw new Hata(error?.code === "P0001" ? error.message : "Doğrulama olmadı. Kutuyu yeniden işaretle.");
+}
 function giris(sek) {
   const kayit = sek === "kayit", unut = sek === "unut";
   const eposta = ikAlan("mail", "eposta", "E-posta adresi", 'type="email" maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false"');
   const icerik = unut ? `<p>E-posta adresini yaz, yeni şifre belirleme bağlantısı gönderelim.</p>${eposta}<button class="pri">Bağlantı gönder</button>`
-    : !kayit ? eposta + ikAlan("kilit", "sifre", "Şifre", 'type="password" autocomplete="current-password"') + `<button class="pri">Giriş yap</button><div class="row"><button type="button" id="su">Şifremi unuttum</button><button type="button" id="sd" hidden>Doğrulama e-postasını yeniden gönder</button></div>`
+    : !kayit ? eposta + gozlu(ikAlan("kilit", "sifre", "Şifre", 'type="password" autocomplete="current-password"')) + `<button class="pri">Giriş yap</button><div class="row krs-a"><button type="button" id="su">Şifremi unuttum</button><button type="button" id="sd" hidden>Doğrulama e-postasını yeniden gönder</button></div>`
     : !acik ? "<p>Yeni üye kaydı şu an kapalı.</p>"
-    : ikAlan("kisi", "ad", "Adı", 'maxlength="40" autocomplete="given-name"') + ikAlan("kisi", "soyad", "Soyadı", 'maxlength="40" autocomplete="family-name"') + eposta.replace("E-posta adresi", "E-posta adresi") + ikAlan("kilit", "sifre", "Şifre", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"', "En az 8 karakter. Kimseyle paylaşma.") + ikAlan("kilit", "sifre2", "Şifre (tekrar)", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"') + `<label class="al" for="rol">Üyelik türü<select id="rol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Veli (ebeveyn)</option><option value="ogretmen">Öğretmen</option></select><small id="rn"></small></label><label class="al ck" for="izin"><input type="checkbox" id="izin" name="izin" value="1" required><span id="it"></span></label><button class="pri">Kayıt ol</button>`;
-  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}
-  <form id="gf"><div class="row" style="margin-top:0"><button type="button" id="sg" aria-pressed="${!kayit && !unut}">Giriş yap</button><button type="button" id="sk" aria-pressed="${kayit}">Kayıt ol</button></div>${icerik}<div class="fb" aria-live="polite"></div></form></div></div>
-  <div class="w" style="max-width:1020px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">${kurKutu()}<div class="kut"><h3>Görünüm</h3>${App.gorunumKutu()}</div></div>`;
+    : ikAlan("kisi", "ad", "Adı", 'maxlength="40" autocomplete="given-name"') + ikAlan("kisi", "soyad", "Soyadı", 'maxlength="40" autocomplete="family-name"') + eposta + gozlu(ikAlan("kilit", "sifre", "Şifre", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"', "En az 8 karakter. Kimseyle paylaşma.")) + ikAlan("kilit", "sifre2", "Şifre (tekrar)", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"') + `<label class="al" for="rol">Üyelik türü<select id="rol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Veli (ebeveyn)</option><option value="ogretmen">Öğretmen</option></select><small id="rn"></small></label><label class="al ck" for="izin"><input type="checkbox" id="izin" name="izin" value="1" required><span id="it"></span></label><div id="gbot"></div><button class="pri">Kayıt ol</button>`;
+  app.innerHTML = sahne(`<form id="gf">${sekmeler(unut ? null : kayit)}<h2>${unut ? "Şifreni yenile" : kayit ? "Aramıza katıl" : "Tekrar hoş geldin"}</h2>${icerik}<div class="fb" aria-live="polite"></div></form>`);
   if (bildirim && !sek) not(...bildirim);
   $("#sg").onclick = () => giris(); $("#sk").onclick = () => giris("kayit"); if ($("#su")) $("#su").onclick = () => giris("unut");
   if ($("#rol")) { const n = () => { const o = $("#rol").value; $("#rn").textContent = o === "ogrenci" ? "Öğrencinin kendi e-postası yoksa velisinin e-postası yazılabilir." : ""; $("#it").innerHTML = (o === "ogrenci" ? "Annem, babam veya velim bu kaydı biliyor ve izin veriyor. " : "18 yaşından büyüğüm. ") + `<a href="#gizlilik">Gizlilik metnini</a> okudum.`; }; $("#rol").onchange = n; n(); }
@@ -118,7 +146,7 @@ function giris(sek) {
   if (kayit && acik) {
     // Tuzak alan: insanlar görmez, otomatik doldurucular doldurur.
     $("#gf").insertAdjacentHTML("beforeend", '<input name="website" class="tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">');
-    App.sohbet?.koruma.hazirla();
+    App.sohbet?.koruma.hazirla(); botKur();
   }
   if (!kayit || acik) form($("#gf"), async v => {
     const email = (v.eposta || "").trim().toLowerCase();
@@ -127,6 +155,7 @@ function giris(sek) {
       if (v.sifre !== v.sifre2) throw new Hata("İki şifre aynı değil.");
       if (v.website) throw new Hata("Kayıt yapılamadı.");
       let bulmaca; try { bulmaca = await App.sohbet.koruma.al(); } catch (x) { throw new Hata(x.message); }
+      try { await botSor(bulmaca); } catch (x) { App.sohbet.koruma.hazirla(); throw x; }
       const d = await yetki(SB.auth.signUp({ email, password: v.sifre, options: { emailRedirectTo: GERI, data: { ad: v.ad.trim() + " " + v.soyad.trim(), rol: v.rol, ...bulmaca } } }));
       if (d.user?.identities && !d.user.identities.length) throw new Hata('Bu e-posta adresi zaten kayıtlı. Giriş yapmayı veya "Şifremi unuttum"u dene.');
       if (d.session) { await Promise.race([SB.functions.invoke("bildir", { body: { is: "gonder", kanal: "iletisim" } }).catch(() => {}), new Promise(t => setTimeout(t, 4000))]); await cikisYap(); bildirim = ["Kaydın alındı. Yönetici onaylayınca e-posta adresin ve şifrenle giriş yapabilirsin."]; giris(); return; }
@@ -138,7 +167,7 @@ function giris(sek) {
 }
 // Supabase bilgileri girilmemişse uygulama açılmaz.
 function kapali() {
-  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<div class="kut"><h2 style="margin-top:0">Kurulum sürüyor</h2><p>Üyelik sistemi henüz bağlanmadı. Lütfen daha sonra yeniden dene.</p></div></div></div>`;
+  app.innerHTML = sahne(`<div class="krs-b"><h2>Kurulum sürüyor</h2><p>Üyelik sistemi henüz bağlanmadı. Lütfen daha sonra yeniden dene.</p></div>`);
 }
 function gizlilik() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px">
@@ -156,6 +185,7 @@ function gizlilik() {
   <li><b>Şu an sitede:</b> Onaylı üyeler, sitede kimlerin olduğunu ve o an hangi sayfaya baktığını görebilir. Mesajların içeriği bu ekranda görünmez. Gizlenen üyeler başkalarına gösterilmez.</li>
   <li><b>Ziyaretçi sayısı:</b> Giriş yapmamış cihazlar yalnızca rastgele bir numarayla sayılır; numara birkaç dakika sonra veritabanından silinir.</li>
   <li><b>Giriş kayıtları:</b> Giriş yaptığında cihaz türün (Android, iPhone, bilgisayar), IP adresin ve IP adresinden tahmin edilen şehir kaydedilir; son 30 giriş tutulur, yalnızca yönetici görür. Şehri bulmak için IP adresin GeoJS adlı servise sorulur. GPS konumu alınmaz.</li>
+  <li><b>Kayıtta bot denetimi:</b> Kayıt formunda Google'ın "Ben robot değilim" kutusu çıkarsa bu kutu Google'dan gelir; Google tarayıcı bilgilerini ve IP adresini kendi <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">gizlilik politikasına</a> göre işler. Kutu yalnızca kayıt formunda açılır.</li>
   <li><b>Rozetler:</b> Çalışmana göre rozet kazanırsın. Rozetin profil resminin yanında bütün üyelere görünür.</li>
   <li><b>Cihazda ne saklanır?</b> Oturumunu açık tutan bilgi ve ders ilerlemen. Reklam veya izleme çerezi kullanılmaz.</li>
   <li><b>Nasıl silinir?</b> Profilim sayfasındaki "Hesabımı sil" bütün kayıtlarını hemen siler. Yedeklerden silinmesi sitenin yedekleme süresine bağlıdır.</li>
@@ -214,13 +244,14 @@ async function uyeS(id) {
   ${yet && bek ? `<div class="onayk"><p><b>Bu üye onay bekliyor.</b> ${esc(u.kad)}</p><div class="row"><button class="pri" id="on">Üyeliği onayla</button><button id="red" class="teh">Reddet ve sil</button></div><p class="fb" id="onm" aria-live="polite"></p></div>` : ""}
   ${duzen ? `<div id="ud"></div>` : ""}
   ${yet ? BOLUM("Üyelik türü ve durum", `<form id="yf"><label class="al" for="yr">Üyelik türü<select id="yr" name="rol">${Object.entries(ROL).filter(([k]) => sp || k !== "yonetici").map(([k, a]) => `<option value="${k}" ${k === u.rol ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="yd">Durum<select id="yd" name="durum">${Object.entries(DRM).map(([k, a]) => `<option value="${k}" ${k === u.durum ? "selected" : ""}>${a}</option>`).join("")}</select></label><label class="al" for="ya">Ad soyad<input id="ya" name="ad" maxlength="90" required value="${esc(u.ad)}"></label><button class="pri">Kaydet</button><div class="fb" aria-live="polite"></div></form>`) : ""}
-  ${y ? BOLUM("Hesap ve şifre", `<div id="yk"></div>${yet ? `<form id="ys"><button>Şifre yenileme e-postası gönder</button><div class="fb" aria-live="polite"></div></form>` : ""}`) + BOLUM("Aile ve öğretmen bağlantısı", `<div id="bk"></div>`) : ""}
+  ${y ? BOLUM("Hesap ve şifre", `<div id="yk"></div>${yet ? `<form id="ys"><button>Şifre yenileme e-postası gönder</button><div class="fb" aria-live="polite"></div></form>` : ""}`) + BOLUM("Aile ve öğretmen bağlantısı", `<div id="bk"></div>`) + BOLUM("Bölüm yetkileri", `<div id="yuy"></div>`) : ""}
   ${BOLUM("Çalışmaları", `<div class="say">${kutular(u)}</div><div id="sr"></div><h3>Son 7 gün</h3>${j.gunler.map(g => `<div style="margin:8px 0"><b>${new Date(g.gun + "T12:00").toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" })}</b> ${dkYaz(g.sn)} çalışma, ${dkYaz(g.dinle)} dinleme, ${+g.soru} soru${App.cubuk(g.sn / enc * 100, "#a85d00")}</div>`).join("")}<h3>Derslere göre ilerleme</h3>${DERS.map(s => { const p = App.yuzde(P, s); return `<div style="margin:8px 0"><b>${s.ad}</b> %${p}${App.cubuk(p, s.renk)}</div>`; }).join("")}<h3>Son testler</h3>${j.testler.length ? `<ul class="les">${j.testler.map(t => `<li><b>${+t.dogru} / ${+t.soru}</b> ${esc(t.ad)}, ${zaman(t.zaman)}</li>`).join("")}</ul>` : "<p>Henüz test çözmedi.</p>"}`, !y)}
   <div class="row"><a class="btn" href="#profil-${esc(u.id)}">Profiline bak</a>${yet ? `<a class="btn" href="#iletisim-${esc(u.id)}">Mesaj yaz</a>` : ""}</div>
   ${yet ? BOLUM(`<span class="teh">Üyeyi sil</span>`, `<form id="yx"><p>${esc(u.ad)} adlı üyenin bütün kayıtları silinir, geri getirilemez.</p><button class="teh">Üyeyi kalıcı olarak sil</button><div class="fb" aria-live="polite"></div></form>`) : ""}</div>`;
   App.kisi?.sureYaz($("#sr"), u.id);
   if ($("#yk")) App.kisi?.hesapKutu($("#yk"), u, yet);
   if ($("#bk")) App.kisi?.bagKutu($("#bk"), u);
+  if ($("#yuy")) App.yonetim?.uye($("#yuy"), u);
   if ($("#ud")) App.uyeDuzen?.($("#ud"), u);
   if (!yet) return;
   const onayla = async () => { const j = await api("uye-duzenle", { id, ad: u.ad, rol: u.rol, durum: "etkin" }); return !j.eposta || await onayPostasi(j.eposta); };
@@ -254,7 +285,7 @@ App.kapi = h => {
 };
 // E-postadaki "şifremi unuttum" bağlantısından gelinince
 function yeniSifre() {
-  app.innerHTML = `<div style="background:var(--sky)"><div class="gir">${tanitim()}<form id="yeni"><h2 style="margin-top:0">Yeni şifre belirle</h2>${ikAlan("kilit", "sifre", "Yeni şifre", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"')}<button class="pri">Kaydet</button><div class="fb" aria-live="polite"></div></form></div></div>`;
+  app.innerHTML = sahne(`<form id="yeni"><h2>Yeni şifre belirle</h2>${gozlu(ikAlan("kilit", "sifre", "Yeni şifre", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"'))}<button class="pri">Kaydet</button><div class="fb" aria-live="polite"></div></form>`);
   form($("#yeni"), async v => { await yetki(SB.auth.updateUser({ password: v.sifre })); await cikisYap(); yenileme = false; bildirim = ["Şifren değişti. Yeni şifrenle giriş yapabilirsin."]; giris(); });
 }
 const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f.className = "fb " + (hata ? "b" : "g"); } };
@@ -290,12 +321,12 @@ const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f
     try { acik = (await api("ben")).acik; iceri(await uyeAl()); }
     catch (x) { if (x.ag && eski) { App.uye = eski; App.bagla(eski.id, null); menuCiz(); addEventListener("online", async () => { try { iceri(await uyeAl()); } catch (y) { if (!y.ag) disari(); } }, { once: true }); } else { await cikisYap(); ayarla("sinif4-uye", null); mesaj = tur === "signup" ? "E-posta adresin doğrulandı. " + x.message : x.message; hata = tur !== "signup"; } }
   } else if (eski && !navigator.onLine) { App.uye = eski; App.bagla(eski.id, null); menuCiz(); }
-  else { ayarla("sinif4-uye", null); api("acik").then(j => { acik = j.acik; }, () => {}); } // giriş ekranı cevabı beklemez
+  else { ayarla("sinif4-uye", null); api("acik").then(j => { acik = j.acik; }, () => {}); App.ayarAl?.(); } // giriş ekranı cevabı beklemez
   if (mesaj) bildirim = [mesaj, hata];
   App.basla();
 })();
 // yerel.js aynı ekran parçalarını kullanır.
-App.parca = { hesap, ayriIstemci: () => window.supabase.createClient(AYAR.url, AYAR.anahtar, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "emir-yeni-uye" } }), SB, form, ikAlan, tanitim, kurKutu, kutular, dkYaz, Hata };
+App.parca = { hesap, ayriIstemci: () => window.supabase.createClient(AYAR.url, AYAR.anahtar, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "emir-yeni-uye" } }), SB, form, ikAlan, BASLIK, METIN, sahne, gozlu, sekmeler, botKur, kurKutu, kutular, dkYaz, Hata };
 // Korumalı çerçevelerde serviceWorker'a erişmek hata verebilir; uygulama onsuz da çalışır.
 try { if (document.querySelector("link[rel=manifest]")) {
   // Önbellek, sayfa tam açıldıktan sonra kurulur; ilk açılışın indirmesini yavaşlatmaz.

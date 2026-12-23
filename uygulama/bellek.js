@@ -12,7 +12,7 @@ const OKU = {
   "emir_yonet|bilgi": /^uye-/, "emir_yonet|duyuru": /^panel$/, "emir_uye|al": /^uye-/, "emir_bag|liste": /^uye-/, "emir_giris|gecmis": /^uye-/, "emir_giris|son": /^panel$/,
 };
 const GIZLI = /^emir_(sohbet\|(mesajlar|denetim)|ek\|mesajlar|giris\|)/; // cihaza yazılmaz
-const SESSIZ = /^(emir\|(nabiz|ben|acik|test|ilerleme-(al|yaz))|emir_sosyal\|(sayfa|ana)|emir_sohbet\|yetim|emir_sayac\|(nabiz|toplam)|emir_\w+\|okunmamis|emir_haber\||emir_(goruntu|begeni|bildirim|koruma)\||emir_rozet\|hepsi|emir_sohbet\|kisiler|emir_giris\|)/; // listeleri değiştirmeyen işlemler
+const SESSIZ = /^(emir\|(nabiz|ben|acik|test|ilerleme-(al|yaz))|emir_sosyal\|(sayfa|ana)|emir_sohbet\|yetim|emir_sayac\|(nabiz|toplam)|emir_\w+\|okunmamis|emir_haber\||emir_(goruntu|begeni|bildirim|koruma|ayar|bot)\||emir_rozet\|hepsi|emir_sohbet\|kisiler|emir_giris\|)/; // listeleri değiştirmeyen işlemler
 let l = new Map(), sahibi = null, yazma = 0, gezinme = Date.now(), dokunma = 0, dokundu = false, bekleyen = 0, fark = 0, zam = 0;
 const sayfa = () => location.hash.slice(1);
 function hazirla() {

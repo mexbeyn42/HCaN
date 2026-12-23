@@ -50,6 +50,9 @@ function cagriGonder() { const o = oda, id = o.cagrilan; if (!id) return; o.cagr
 const gorun = () => oda.kanal.track({ k: oda.ben.k, uid: oda.ben.uid, ad: oda.ben.ad, sira: oda.ben.sira, kur: oda.kur ? 1 : 0 }).catch(() => {});
 function dolu() { const el = $("#oda"); ayril(); if (el) el.innerHTML = `<p>Bu oda dolu. Bir odada en çok ${EN_COK} kişi oynar.</p><a class="btn pri" href="#oyunlar">Oyunlara dön</a>`; }
 
+// Yöneticinin kapattığı oyun odada da açılmaz.
+const oynanir = id => !App.oyunAcik || App.oyunAcik(id), ilkOyun = id => oynanir(id) ? id : Object.keys(OYUN).find(oynanir) || id;
+function kapaliOyun(id) { const el = $("#oda"); ayril(); if (el) el.innerHTML = `<p>Bu odada <b>${esc(OYUN[id]?.[0] || "bir oyun")}</b> oynanıyor. Bu oyun sana kapalı.</p><a class="btn pri" href="#oyunlar">Oyunlara dön</a>`; }
 function esle() {
   const o = oda, s = o.kanal.presenceState(), l = Object.entries(s).filter(([k]) => !o.giden.has(k)).map(([k, v]) => { const x = v[v.length - 1] || {}; return kisi(k, { ...(k === o.ben.k ? o.ben : o.durumlar[k]), ad: x.ad, uid: x.uid, sira: x.sira, kur: x.kur }); }).filter(x => x.sira);
   if (o.ben.sira && !l.some(x => x.k === o.ben.k)) l.push(kisi(o.ben.k, { ...o.ben, kur: o.kur }));
@@ -59,7 +62,7 @@ function esle() {
   if (!o.ben.sira) return; if (yeni) { yay(true); if (o.kisiler.some(x => x.uid && !fotolar[x.uid])) cevrimAl().then(() => { if (oda === o) ciz(); }, () => {}); } // yeni gelen odanın son halini hemen öğrenir
   const y = o.kisiler.findIndex(x => x.k === o.ben.k); if (y < 0) return; if (y >= EN_COK) return dolu();
   // Kurucunun seçimi ve başlattığı tur
-  const s0 = o.kisiler[0]; if (!kurucu() && s0.secim) o.ben.secim = s0.secim;
+  const s0 = o.kisiler[0]; if (!kurucu() && s0.secim) { if (!oynanir(s0.secim.id)) return kapaliOyun(s0.secim.id); o.ben.secim = s0.secim; }
   const ms = o.kisiler.filter(x => x.mac).sort((a, b) => b.mac.tur - a.mac.tur)[0], m = ms?.mac;
   if (m && m.tur > o.tur) { o.tur = m.tur; if (!o.basladi && ms.gec > 5000 && !masaMi(m.id)) o.durum = "bekle"; else return basla(m); }
   if (o.durum === "oyun" && !o.ben.bit) { const b = o.kisiler.find(x => x.k !== o.ben.k && x.tur === o.tur && x.bit); if (b) App.oyun.hizlan(30, `${b.ad} bitirdi. Son 30 saniye!`); }
@@ -77,12 +80,12 @@ const fotolar = {};
 const resim = x => fotolar[x.uid] && App.kisi?.nokta ? App.kisi.nokta(x.uid, `<img class="av" src="${fotolar[x.uid]}" alt="">`) : App.kisi?.avatar ? App.kisi.avatar(x.uid, x.ad) : `<span class="av">${esc(x.ad.charAt(0))}</span>`;
 const liste = (l, bekle) => `<ul class="oda-l">${l.map((x, i) => `<li style="--c:${RENK[i]}">${resim(x)}<b>${esc(x.ad)}${x.k === oda.ben.k ? " (sen)" : ""}</b><small>${i || bekle ? "" : "Kurucu"}${x.gal ? ` 🏆 ${x.gal}` : ""}</small></li>`).join("")}</ul>`;
 function lobi() {
-  const o = oda, el = $("#oda"); if (!el) return; const P = oyuncular(), k = kurucu(), s = o.ben.secim || { id: "bilgi", z: 0 }, imza = JSON.stringify([P.map(x => [x.k, x.ad, x.gal, !!fotolar[x.uid]]), s, k, o.durum]);
+  const o = oda, el = $("#oda"); if (!el) return; const P = oyuncular(), k = kurucu(), s = o.ben.secim ||= { tur: 0, id: ilkOyun("bilgi"), z: 0, tohum: 0 }, imza = JSON.stringify([P.map(x => [x.k, x.ad, x.gal, !!fotolar[x.uid]]), s, k, o.durum]);
   if (el.dataset.i === imza) return; el.dataset.i = imza;
   const arama = $("#od-a")?.value || "", [ad, si, , ac] = OYUN[s.id];
   el.innerHTML = `<div class="oda-kod"><small>Oda kodu</small><b>${o.kod}</b><button type="button" id="od-p">Kodu paylaş</button></div>
     <h2>Oyuncular (${P.length} / ${EN_COK})</h2>${liste(P)}
-    <h2>Oyun</h2>${k ? `<label class="al" for="od-o">Oyunu seç<select id="od-o">${Object.entries(OYUN).map(([i, x]) => `<option value="${i}" ${i === s.id ? "selected" : ""}>${x[1]} ${x[0]}</option>`).join("")}</select></label><div class="row oy-z">${seviye(s.id).map((a, i) => `<button type="button" class="chip" data-z="${i}" aria-pressed="${i === s.z}">${a}</button>`).join("")}</div>` : `<p><b>${si} ${ad}</b> · ${seviye(s.id)[s.z]}</p>`}<p class="not">${ac}</p>
+    <h2>Oyun</h2>${k ? `<label class="al" for="od-o">Oyunu seç<select id="od-o">${Object.entries(OYUN).filter(([i]) => oynanir(i)).map(([i, x]) => `<option value="${i}" ${i === s.id ? "selected" : ""}>${x[1]} ${x[0]}</option>`).join("")}</select></label><div class="row oy-z">${seviye(s.id).map((a, i) => `<button type="button" class="chip" data-z="${i}" aria-pressed="${i === s.z}">${a}</button>`).join("")}</div>` : `<p><b>${si} ${ad}</b> · ${seviye(s.id)[s.z]}</p>`}<p class="not">${ac}</p>
     ${o.durum === "bekle" ? `<p>Bir oyun sürüyor. Bitince yeni tura katılacaksın.</p>` : k ? `<button type="button" class="pri oda-b" id="od-b">${masaMi(s.id) ? "Oyunu başlat" : P.length < 2 ? "Beklemeden tek başına oyna" : "Yarışı başlat"}</button>${P.length < EN_COK ? `<p class="not">${masaMi(s.id) ? "Boş yerlere robot oturur. Arkadaşın sonradan gelirse robotun yerine geçer." : P.length < 2 ? "Rakip için aşağıdan arkadaşını çağır." : ""}</p>` : ""}` : `<p>Kurucu yarışı başlatınca oyun açılacak.</p>`}
     ${P.length < EN_COK ? `<h2>Çevrim içi üyeler</h2><div id="od-on" class="oda-on"><p>Yükleniyor…</p></div><h2>Adıyla çağır</h2><label class="al" for="od-a">Üyenin adını yaz<input id="od-a" type="search" autocomplete="off" placeholder="En az 2 harf" value="${esc(arama)}"></label><div id="od-s"></div>` : ""}
     <div class="row"><button type="button" id="od-c">Odadan çık</button></div>`;
@@ -117,7 +120,7 @@ function cevrim(el, o) {
     if (!el.isConnected) return; const im = JSON.stringify(l.map(x => [x.id, x.sayfa])); if (im === el.dataset.k) return; el.dataset.k = im;
     el.innerHTML = l.map(x => `<div class="oda-uye"><span class="yz">${yuz(x)}</span><span class="bl"><b>${esc(x.nick || x.ad)}</b><small>${ROLAD[x.rol] || ""}${/^(oyun|oda)-/.test(x.sayfa) ? " · Oyunda" : ""}</small></span>${!o && /^oda-[A-Z0-9]{6}$/.test(x.sayfa) ? `<a class="btn pri" href="#${x.sayfa}">Masasına otur</a>` : `<button type="button" class="pri" data-u="${esc(x.id)}" ${o?.cagri.has(x.id) ? "disabled" : ""}>${o ? (o.cagri.has(x.id) ? "Çağrıldı ✓" : "Davet et") : "Oyuna çağır"}</button>`}</div>`).join("") || "<p>Şu an başka çevrim içi üye yok.</p>";
   };
-  el.onclick = e => { if (o) return cagirTikla(e, o); const b = e.target.closest("[data-u]"); if (b) App.oda.ac("okey", 0, b.dataset.u); };
+  el.onclick = e => { if (o) return cagirTikla(e, o); const b = e.target.closest("[data-u]"); if (b) App.oda.ac(ilkOyun("okey"), 0, b.dataset.u); };
   const z = setInterval(() => { if (!el.isConnected) clearInterval(z); else if (!document.hidden) ciz(); }, 2e4); if (sonListe && sonListe[1] === App.uye?.id && Date.now() - sonListe[0] < 9e4) ciz(sonListe[2]); ciz();
 }
 // Gelen çağrı: gönderenin adı kanaldan değil, sunucudaki çevrim içi listesinden okunur.
@@ -125,7 +128,7 @@ let dinle = null, dinleyen = 0;
 function cagriDinle() {
   const id = App.uye?.id; if (id === dinleyen || !SB()) return; if (dinle) SB().removeChannel(dinle); dinle = null; dinleyen = id; if (!id) return;
   dinle = SB().channel("cagri-" + id).on("broadcast", { event: "c" }, async ({ payload: x }) => {
-    if (!x || !/^[A-Z0-9]{6}$/.test(x.kod) || !Object.hasOwn(OYUN, x.oyun) || oda?.kod === x.kod || $("#cagri") || app.querySelector("#soru,#tek")) return;
+    if (!x || !/^[A-Z0-9]{6}$/.test(x.kod) || !Object.hasOwn(OYUN, x.oyun) || App.acikMi?.("oda") === false || !oynanir(x.oyun) || oda?.kod === x.kod || $("#cagri") || app.querySelector("#soru,#tek")) return;
     let k; try { k = (await cevrimAl()).find(y => y.id === x.id); } catch {} if (!k || $("#cagri")) return;
     const d = document.createElement("div"); d.id = "cagri"; d.setAttribute("role", "alertdialog"); d.setAttribute("aria-label", "Oyun daveti");
     d.innerHTML = `<span class="yz">${yuz(k)}</span><p><b>${esc(k.nick || k.ad)}</b> seni oyuna çağırıyor<small>${OYUN[x.oyun][1]} ${OYUN[x.oyun][0]}</small></p><div><button type="button" class="pri">Katıl</button><button type="button">Şimdi değil</button></div>`;

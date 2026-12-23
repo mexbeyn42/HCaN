@@ -391,9 +391,10 @@ addEventListener("hashchange", () => { if (!/^#(oyun|oda)-/.test(location.hash))
 // ---- Sayfalar
 const GRUPLAR = [["Masa", "Birlikte oynanan masa oyunları", "#0f766e"], ["Bulmaca", "Bulmaca oyunları", "#7b4fb5"], ["Sayı", "Sayı oyunları", "#1f73b7"], ["Harita", "Harita oyunları", "#1f7a4d"], ["Bilgi", "Yarışma oyunları", "#b8650b"]];
 const karo = (id, i) => { const [ad, si, g, ac] = OYUN[id], r = rekorlar(), en = Math.max(0, ...[0, 1, 2].map(z => r[id + z] || 0)); return `<a class="oy-karo" href="#oyun-${id}" style="--c:${GRUPLAR.find(x => x[0] === g)[2]};--i:${i}"><i aria-hidden="true">${si}</i><b>${ad}</b><small>${ac}</small>${en ? `<em>En iyi: ${en}</em>` : ""}</a>`; };
+const acik = k => !App.oyunAcik || App.oyunAcik(k); // yönetici kapatmış olabilir
 function liste() {
   durdur();
-  app.innerHTML = `<div class="w nar oyz"><h1>Oyunlar</h1>${App.oda ? App.oda.katilKutu() : ""}${GRUPLAR.map(([g, ad, renk]) => `<section class="oy-grup" style="--c:${renk}"><h2>${ad}</h2><div class="oy-karolar">${Object.keys(OYUN).filter(k => OYUN[k][2] === g).map(karo).join("")}</div></section>`).join("")}</div>`;
+  app.innerHTML = `<div class="w nar oyz"><h1>Oyunlar</h1>${App.oda && App.acikMi?.("oda") !== false ? App.oda.katilKutu() : ""}${GRUPLAR.filter(([g]) => Object.keys(OYUN).some(k => OYUN[k][2] === g && acik(k))).map(([g, ad, renk]) => `<section class="oy-grup" style="--c:${renk}"><h2>${ad}</h2><div class="oy-karolar">${Object.keys(OYUN).filter(k => OYUN[k][2] === g && acik(k)).map(karo).join("")}</div></section>`).join("")}</div>`;
   App.oda?.katilBagla();
 }
 const zSec = (id, z) => `<div class="row oy-z" role="group" aria-label="Seviye">${seviye(id).map((a, i) => `<button type="button" class="chip" data-z="${i}" aria-pressed="${i === z}">${a}</button>`).join("")}</div>`;
@@ -401,7 +402,7 @@ let sonZ = {};
 function oyunS(id) {
   durdur(); const [ad, si, g, ac, , s] = OYUN[id], ms = g === "Masa", z = sonZ[id] ?? 0, r = rekorlar()[id + z];
   app.innerHTML = `<div class="w nar oyz"><h1>${ad}</h1><div class="oy-kapak" style="--c:${GRUPLAR.find(x => x[0] === g)[2]}"><i aria-hidden="true">${si}</i><p>${ac}</p><small>${ms ? "4 kişilik masa · boş yerlere robot oturur" : "Süre: " + sureYaz(s[z])}${r ? ` · En iyi puanın: ${r}` : ""}</small></div>${zSec(id, z)}
-    <div class="oy-mod"><button type="button" class="pri" id="oy1">${ms ? "Robotlarla hemen oyna" : "Tek başına oyna"}</button>${App.oda ? `<button type="button" id="cok">${ms ? "Masa kur, arkadaşlarını çağır" : "Arkadaşlarınla yarış (2–4 kişi)"}</button>` : ""}</div><div class="row"><a class="btn" href="#oyunlar">‹ Bütün oyunlar</a></div></div>`;
+    <div class="oy-mod"><button type="button" class="pri" id="oy1">${ms ? "Robotlarla hemen oyna" : "Tek başına oyna"}</button>${App.oda && App.acikMi?.("oda") !== false ? `<button type="button" id="cok">${ms ? "Masa kur, arkadaşlarını çağır" : "Arkadaşlarınla yarış (2–4 kişi)"}</button>` : ""}</div><div class="row"><a class="btn" href="#oyunlar">‹ Bütün oyunlar</a></div></div>`;
   app.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { sonZ[id] = +b.dataset.z; oyunS(id); });
   $("#oy1").onclick = () => ms ? App.masa.tekMasa(id, z) : tekli(id, z); if ($("#cok")) $("#cok").onclick = () => App.oda.ac(id, z);
 }
