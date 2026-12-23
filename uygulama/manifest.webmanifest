@@ -10,8 +10,8 @@
   "background_color": "#e9e9ea",
   "theme_color": "#e9e9ea",
   "icons": [
-    { "src": "ikon/okul-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "ikon/okul-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "ikon/okul-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "ikon/okul2-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/okul2-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/okul2-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

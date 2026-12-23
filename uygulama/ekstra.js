@@ -170,7 +170,7 @@ const serit = $("#ust nav"); let bekleyen;
 new MutationObserver(() => { clearTimeout(bekleyen); bekleyen = setTimeout(() => {
   if (!App.uye || !$("#ben")) return;
   const k = serit.cloneNode(true); k.querySelector("[data-gg]")?.remove(); const d = k.querySelector("#dig"); if (d) d.hidden = true; k.querySelector("#md")?.setAttribute("aria-expanded", "false");
-  ayar.set("bilgin-ust", k.innerHTML);
+  ayar.set("bilgin-ust2", k.innerHTML);
 }, 300); }).observe(serit, { childList: true, subtree: true, characterData: true });
 yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();

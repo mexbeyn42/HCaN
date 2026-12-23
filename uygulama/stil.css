@@ -537,3 +537,5 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 #app #ue{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
 #app .w form:has(>.q){padding:12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:4px}#app .w .row:has(>b:first-child):not(.cl *):not(form *){padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
 #app .w .row>p{margin:0;max-width:none;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+/* Logo: Tek Bilgin Okul */
+header .logo img,#ust .logo img{width:50px;height:50px;border-radius:11px}@media(max-width:480px){header .logo img{width:46px;height:46px}}@media(max-width:350px){header .logo img{width:38px;height:38px}}

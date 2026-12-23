@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-GFKkuhBxexeXstr9/ynEvG4cKBbFdGQbNIH1UIoC/D0=' 'sha256-/4KIghAUHrMjbotla1p7MM5NLguQsCefLBJd7W1R58E=' 'sha256-g+F8oK6eOFisxlhSzgoOdZ37GuXBaObvRXx36Wwb7+U='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-GFKkuhBxexeXstr9/ynEvG4cKBbFdGQbNIH1UIoC/D0=' 'sha256-XYBzAzcwm2LZDiSySlBcofXkjWcPKQT6AY1V3I9x2ZM=' 'sha256-g+F8oK6eOFisxlhSzgoOdZ37GuXBaObvRXx36Wwb7+U='; object-src 'none'; base-uri 'self'">
 <title>Bilgin</title>
 <meta name="claude:search" content="Turkish primary school grade 4 study app called Bilgin (ilkokul 4. sınıf ders çalışma uygulaması). Children open a subject from a shelf of coloured books, read illustrated lessons or have them read aloud in Turkish, do exercises, solve tests, take practice exams and retry wrong answers. Pale blue and white, with light and dark themes. Covers Türkçe, matematik, fen, sosyal, İngilizce, din kültürü, insan hakları, trafik, sanat ve spor.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,8 +13,8 @@ try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document
 <!--paket-->
 <script async fetchpriority="low" src="ikonlar.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="ikon/okul-192.png">
-<link rel="apple-touch-icon" href="ikon/okul-apple-180.png">
+<link rel="icon" type="image/png" href="ikon/okul2-192.png">
+<link rel="apple-touch-icon" href="ikon/okul2-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Bilgin">
 <meta name="theme-color" content="#e9e9ea">
 <meta name="description" content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler.">
@@ -23,20 +23,20 @@ try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document
 <meta property="og:title" content="Bilgin · 4. sınıf ders uygulaması">
 <meta property="og:description" content="Konular, sesli anlatım, testler ve denemeler. Telefona yüklenir.">
 <meta property="og:url" content="https://mexbeyn42.github.io/HCaN/">
-<meta property="og:image" content="https://mexbeyn42.github.io/HCaN/ikon/onizleme3.jpg">
+<meta property="og:image" content="https://mexbeyn42.github.io/HCaN/ikon/onizleme4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 </head><body>
 <header id="ust" hidden><nav>
-<a href="#ana" class="logo"><img src="ikon/logo-ust.webp" alt="Tek Bilgin" width="103" height="40"><span>Bilgin</span></a>
+<a href="#ana" class="logo"><img src="ikon/okul2-ust.webp" alt="Tek Bilgin Okul" width="48" height="48"><span>Bilgin</span></a>
 <div id="menu"></div>
 </nav></header>
 <script>
 // Giriş yapmış üyenin üst şeridi ve profil resmi, betikler yüklenmeden yerinde durur.
-try { const h = localStorage.getItem("bilgin-ust"); if (h && localStorage.getItem("sinif4-uye")) { const u = document.getElementById("ust"); u.firstElementChild.innerHTML = h; u.hidden = false; } } catch {}
+try { const h = localStorage.getItem("bilgin-ust2"); if (h && localStorage.getItem("sinif4-uye")) { const u = document.getElementById("ust"); u.firstElementChild.innerHTML = h; u.hidden = false; } } catch {}
 </script>
-<main id="app"><div class="acilis" role="status"><img src="ikon/okul-192.png" alt="" width="96" height="96"><b>Bilgin</b><i></i><span class="gizli">Açılıyor</span></div></main>
+<main id="app"><div class="acilis" role="status"><img src="ikon/okul2-192.png" alt="" width="96" height="96"><b>Bilgin</b><i></i><span class="gizli">Açılıyor</span></div></main>
 <script>
 // Üyenin sayfası, betikler yüklenene kadar son görülen haliyle durur.
 try { if (localStorage.getItem("sinif4-uye")) { const a = document.getElementById("app"), ana = /^#?(ana)?$/.test(location.hash), s = ana ? 0 : JSON.parse(localStorage.getItem("bilgin-sayfa")), h = ana ? localStorage.getItem("bilgin-ana") : s && "#" + s[0] === location.hash && s[1];
