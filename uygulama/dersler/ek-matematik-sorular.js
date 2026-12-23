@@ -1,24 +1,24 @@
 // arac/uret.js ile üretildi, elle değiştirme
 ek(`
 ## mat-okuma
-? 655.843 sayısında soldan 4. rakamın (8) basamak değeri kaçtır? | 800 | 790 | 810 | 900
-? Rakamla yaz: dokuz yüz doksan beş bin sekiz yüz seksen dokuz | 995.889 | 995.789 | 995.879 | 995.899
-? 673.777 sayısında soldan 6. rakamın (7) basamak değeri kaçtır? | 7 | 17 | 5 | 8
-? Rakamla yaz: yedi yüz yedi bin sekiz yüz elli dokuz | 707.859 | 707.759 | 707.869 | 707.949
-? 739.940 sayısında soldan 5. rakamın (4) basamak değeri kaçtır? | 40 | 38 | 43 | 41
-? Rakamla yaz: yüz doksan üç bin sekiz yüz yirmi beş | 193.825 | 193.915 | 193.835 | 193.925
-? 235.294 sayısında soldan 5. rakamın (9) basamak değeri kaçtır? | 90 | 100 | 88 | 92
-? Rakamla yaz: sekiz yüz yetmiş bir bin beş yüz altmış üç | 871.563 | 871.463 | 872.563 | 871.553
-? 113.115 sayısında soldan 5. rakamın (1) basamak değeri kaçtır? | 10 | 13 | 11 | 20
-? 367.281 sayısında soldan 3. rakamın (7) basamak değeri kaçtır? | 7.000 | 8.000 | 7.100 | 6.900
-? Rakamla yaz: dokuz yüz on sekiz bin sekiz yüz seksen altı | 918.886 | 919.886 | 918.896 | 918.876
-? 420.430 sayısında soldan 5. rakamın (3) basamak değeri kaçtır? | 30 | 31 | 29 | 33
-? 174.381 sayısında soldan 2. rakamın (7) basamak değeri kaçtır? | 70.000 | 70.100 | 70.090 | 69.900
-? Rakamla yaz: üç yüz yetmiş sekiz bin iki yüz yirmi dört | 378.224 | 378.214 | 379.224 | 378.324
-? 973.028 sayısında soldan 5. rakamın (2) basamak değeri kaçtır? | 20 | 19 | 30 | 21
-? 226.850 sayısında soldan 6. rakamın (0) basamak değeri kaçtır? | 0 | 2 | 3 | 10
-? 819.298 sayısında soldan 4. rakamın (2) basamak değeri kaçtır? | 200 | 180 | 201 | 190
-? Rakamla yaz: sekiz yüz kırk altı bin sekiz yüz yetmiş sekiz | 846.878 | 846.778 | 846.968 | 846.868
+? 655.843 sayısında soldan 4. rakamın (8) basamak değeri kaçtır? | 800 | 790 | 810 | 900 = 8, yüzler basamağındadır: 8 × 100 = 800.
+? Rakamla yaz: dokuz yüz doksan beş bin sekiz yüz seksen dokuz | 995.889 | 995.789 | 995.879 | 995.899 = Binler bölüğü 995, birler bölüğü 889 olarak yazılır.
+? 673.777 sayısında soldan 6. rakamın (7) basamak değeri kaçtır? | 7 | 17 | 5 | 8 = 7, birler basamağındadır: 7 × 1 = 7.
+? Rakamla yaz: yedi yüz yedi bin sekiz yüz elli dokuz | 707.859 | 707.759 | 707.869 | 707.949 = Binler bölüğü 707, birler bölüğü 859 olarak yazılır.
+? 739.940 sayısında soldan 5. rakamın (4) basamak değeri kaçtır? | 40 | 38 | 43 | 41 = 4, onlar basamağındadır: 4 × 10 = 40.
+? Rakamla yaz: yüz doksan üç bin sekiz yüz yirmi beş | 193.825 | 193.915 | 193.835 | 193.925 = Binler bölüğü 193, birler bölüğü 825 olarak yazılır.
+? 235.294 sayısında soldan 5. rakamın (9) basamak değeri kaçtır? | 90 | 100 | 88 | 92 = 9, onlar basamağındadır: 9 × 10 = 90.
+? Rakamla yaz: sekiz yüz yetmiş bir bin beş yüz altmış üç | 871.563 | 871.463 | 872.563 | 871.553 = Binler bölüğü 871, birler bölüğü 563 olarak yazılır.
+? 113.115 sayısında soldan 5. rakamın (1) basamak değeri kaçtır? | 10 | 13 | 11 | 20 = 1, onlar basamağındadır: 1 × 10 = 10.
+? 367.281 sayısında soldan 3. rakamın (7) basamak değeri kaçtır? | 7.000 | 8.000 | 7.100 | 6.900 = 7, binler basamağındadır: 7 × 1.000 = 7.000.
+? Rakamla yaz: dokuz yüz on sekiz bin sekiz yüz seksen altı | 918.886 | 919.886 | 918.896 | 918.876 = Binler bölüğü 918, birler bölüğü 886 olarak yazılır.
+? 420.430 sayısında soldan 5. rakamın (3) basamak değeri kaçtır? | 30 | 31 | 29 | 33 = 3, onlar basamağındadır: 3 × 10 = 30.
+? 174.381 sayısında soldan 2. rakamın (7) basamak değeri kaçtır? | 70.000 | 70.100 | 70.090 | 69.900 = 7, on binler basamağındadır: 7 × 10.000 = 70.000.
+? Rakamla yaz: üç yüz yetmiş sekiz bin iki yüz yirmi dört | 378.224 | 378.214 | 379.224 | 378.324 = Binler bölüğü 378, birler bölüğü 224 olarak yazılır.
+? 973.028 sayısında soldan 5. rakamın (2) basamak değeri kaçtır? | 20 | 19 | 30 | 21 = 2, onlar basamağındadır: 2 × 10 = 20.
+? 226.850 sayısında soldan 6. rakamın (0) basamak değeri kaçtır? | 0 | 2 | 3 | 10 = 0, birler basamağındadır: 0 × 1 = 0.
+? 819.298 sayısında soldan 4. rakamın (2) basamak değeri kaçtır? | 200 | 180 | 201 | 190 = 2, yüzler basamağındadır: 2 × 100 = 200.
+? Rakamla yaz: sekiz yüz kırk altı bin sekiz yüz yetmiş sekiz | 846.878 | 846.778 | 846.968 | 846.868 = Binler bölüğü 846, birler bölüğü 878 olarak yazılır.
 ## mat-siralama
 ? 6.244 sayısını en yakın onluğa yuvarla. | 6.240 | 6.250 | 6.340 | 6.330 = Birler basamağı 4.
 ? 7.149 sayısını en yakın onluğa yuvarla. | 7.150 | 7.240 | 7.160 | 7.050 = Birler basamağı 9.
@@ -39,24 +39,24 @@ ek(`
 ? 1.126 sayısını en yakın yüzlüğe yuvarla. | 1.100 | 1.090 | 2.100 | 1.110 = Onlar basamağı 2.
 ? 6.775 sayısını en yakın yüzlüğe yuvarla. | 6.800 | 6.890 | 6.810 | 6.790 = Onlar basamağı 7.
 ## mat-toplama
-? 2.995 + 3.257 = ? | 6.252 | 7.252 | 6.352 | 6.262
-? 4.427 + 1.274 = ? | 5.701 | 6.701 | 5.801 | 5.791
-? 4.963 + 3.982 = ? | 8.945 | 9.045 | 8.935 | 9.945
-? 3.464 + 923 = ? | 4.387 | 4.287 | 5.387 | 4.477
-? 3.844 + 2.757 = ? | 6.601 | 6.701 | 7.601 | 6.691
-? 5.311 + 2.374 = ? | 7.685 | 7.675 | 7.695 | 7.775
-? 4.465 + 527 = ? | 4.992 | 5.092 | 4.892 | 4.982
-? 5.670 + 532 = ? | 6.202 | 6.192 | 6.102 | 7.202
-? 2.216 + 1.922 = ? | 4.138 | 5.138 | 4.128 | 4.148
-? 5.021 + 1.377 = ? | 6.398 | 6.408 | 7.398 | 6.488
-? 5.304 + 1.091 = ? | 6.395 | 7.395 | 6.295 | 6.485
-? 5.023 + 1.754 = ? | 6.777 | 6.767 | 6.867 | 6.787
-? 3.151 + 234 = ? | 3.385 | 3.475 | 3.395 | 3.285
-? 2.612 + 2.891 = ? | 5.503 | 5.493 | 5.403 | 5.603
-? 5.131 + 3.218 = ? | 8.349 | 8.449 | 8.439 | 8.359
-? 5.986 + 2.447 = ? | 8.433 | 8.443 | 9.433 | 8.423
-? 5.299 + 1.367 = ? | 6.666 | 6.566 | 7.666 | 6.766
-? 1.028 + 1.165 = ? | 2.193 | 2.093 | 2.283 | 2.183
+? 2.995 + 3.257 = ? | 6.252 | 7.252 | 6.352 | 6.262 = Sağlama: 6.252 - 3.257 = 2.995.
+? 4.427 + 1.274 = ? | 5.701 | 6.701 | 5.801 | 5.791 = Sağlama: 5.701 - 1.274 = 4.427.
+? 4.963 + 3.982 = ? | 8.945 | 9.045 | 8.935 | 9.945 = Sağlama: 8.945 - 3.982 = 4.963.
+? 3.464 + 923 = ? | 4.387 | 4.287 | 5.387 | 4.477 = Sağlama: 4.387 - 923 = 3.464.
+? 3.844 + 2.757 = ? | 6.601 | 6.701 | 7.601 | 6.691 = Sağlama: 6.601 - 2.757 = 3.844.
+? 5.311 + 2.374 = ? | 7.685 | 7.675 | 7.695 | 7.775 = Sağlama: 7.685 - 2.374 = 5.311.
+? 4.465 + 527 = ? | 4.992 | 5.092 | 4.892 | 4.982 = Sağlama: 4.992 - 527 = 4.465.
+? 5.670 + 532 = ? | 6.202 | 6.192 | 6.102 | 7.202 = Sağlama: 6.202 - 532 = 5.670.
+? 2.216 + 1.922 = ? | 4.138 | 5.138 | 4.128 | 4.148 = Sağlama: 4.138 - 1.922 = 2.216.
+? 5.021 + 1.377 = ? | 6.398 | 6.408 | 7.398 | 6.488 = Sağlama: 6.398 - 1.377 = 5.021.
+? 5.304 + 1.091 = ? | 6.395 | 7.395 | 6.295 | 6.485 = Sağlama: 6.395 - 1.091 = 5.304.
+? 5.023 + 1.754 = ? | 6.777 | 6.767 | 6.867 | 6.787 = Sağlama: 6.777 - 1.754 = 5.023.
+? 3.151 + 234 = ? | 3.385 | 3.475 | 3.395 | 3.285 = Sağlama: 3.385 - 234 = 3.151.
+? 2.612 + 2.891 = ? | 5.503 | 5.493 | 5.403 | 5.603 = Sağlama: 5.503 - 2.891 = 2.612.
+? 5.131 + 3.218 = ? | 8.349 | 8.449 | 8.439 | 8.359 = Sağlama: 8.349 - 3.218 = 5.131.
+? 5.986 + 2.447 = ? | 8.433 | 8.443 | 9.433 | 8.423 = Sağlama: 8.433 - 2.447 = 5.986.
+? 5.299 + 1.367 = ? | 6.666 | 6.566 | 7.666 | 6.766 = Sağlama: 6.666 - 1.367 = 5.299.
+? 1.028 + 1.165 = ? | 2.193 | 2.093 | 2.283 | 2.183 = Sağlama: 2.193 - 1.165 = 1.028.
 ## mat-cikarma
 ? 6.699 - 2.011 = ? | 4.688 | 4.778 | 4.698 | 4.788 = Sağlama: 4.688 + 2.011 = 6.699.
 ? 7.799 - 2.081 = ? | 5.718 | 5.728 | 5.808 | 5.818 = Sağlama: 5.718 + 2.081 = 7.799.
@@ -77,24 +77,24 @@ ek(`
 ? 3.055 - 1.904 = ? | 1.151 | 1.161 | 1.051 | 2.151 = Sağlama: 1.151 + 1.904 = 3.055.
 ? 5.730 - 471 = ? | 5.259 | 5.159 | 5.359 | 5.249 = Sağlama: 5.259 + 471 = 5.730.
 ## mat-carpma
-? 137 × 10 = ? | 1.370 | 1.380 | 1.360 | 1.470
-? 43 × 100 = ? | 4.300 | 4.290 | 5.300 | 4.390
-? 129 × 100 = ? | 12.900 | 12.890 | 12.800 | 13.900
-? 175 × 48 = ? | 8.400 | 8.410 | 9.400 | 8.390
-? 38 × 10 = ? | 380 | 370 | 390 | 360
-? 58 × 37 = ? | 2.146 | 2.136 | 2.236 | 3.146
-? 331 × 16 = ? | 5.296 | 5.286 | 5.386 | 5.196
-? 210 × 10 = ? | 2.100 | 2.110 | 2.090 | 2.200
-? 230 × 34 = ? | 7.820 | 7.720 | 7.910 | 7.810
-? 93 × 100 = ? | 9.300 | 9.310 | 10.300 | 9.200
-? 113 × 100 = ? | 11.300 | 11.400 | 11.200 | 11.290
-? 14 × 5 = ? | 70 | 72 | 69 | 80
-? 37 × 100 = ? | 3.700 | 3.710 | 3.600 | 4.700
-? 53 × 45 = ? | 2.385 | 3.385 | 2.485 | 2.285
-? 64 × 7 = ? | 448 | 449 | 438 | 548
-? 77 × 36 = ? | 2.772 | 2.782 | 3.772 | 2.672
-? 76 × 100 = ? | 7.600 | 7.700 | 8.600 | 7.500
-? 137 × 100 = ? | 13.700 | 13.710 | 13.800 | 13.690
+? 137 × 10 = ? | 1.370 | 1.380 | 1.360 | 1.470 = 10 ile çarpınca sayının sağına bir sıfır eklenir.
+? 43 × 100 = ? | 4.300 | 4.290 | 5.300 | 4.390 = 100 ile çarpınca sayının sağına iki sıfır eklenir.
+? 129 × 100 = ? | 12.900 | 12.890 | 12.800 | 13.900 = 100 ile çarpınca sayının sağına iki sıfır eklenir.
+? 175 × 48 = ? | 8.400 | 8.410 | 9.400 | 8.390 = 175 × 40 = 7.000, 175 × 8 = 1.400; toplam 8.400.
+? 38 × 10 = ? | 380 | 370 | 390 | 360 = 10 ile çarpınca sayının sağına bir sıfır eklenir.
+? 58 × 37 = ? | 2.146 | 2.136 | 2.236 | 3.146 = 58 × 30 = 1.740, 58 × 7 = 406; toplam 2.146.
+? 331 × 16 = ? | 5.296 | 5.286 | 5.386 | 5.196 = 331 × 10 = 3.310, 331 × 6 = 1.986; toplam 5.296.
+? 210 × 10 = ? | 2.100 | 2.110 | 2.090 | 2.200 = 10 ile çarpınca sayının sağına bir sıfır eklenir.
+? 230 × 34 = ? | 7.820 | 7.720 | 7.910 | 7.810 = 230 × 30 = 6.900, 230 × 4 = 920; toplam 7.820.
+? 93 × 100 = ? | 9.300 | 9.310 | 10.300 | 9.200 = 100 ile çarpınca sayının sağına iki sıfır eklenir.
+? 113 × 100 = ? | 11.300 | 11.400 | 11.200 | 11.290 = 100 ile çarpınca sayının sağına iki sıfır eklenir.
+? 14 × 5 = ? | 70 | 72 | 69 | 80 = 10 × 5 = 50, 4 × 5 = 20; toplam 70.
+? 37 × 100 = ? | 3.700 | 3.710 | 3.600 | 4.700 = 100 ile çarpınca sayının sağına iki sıfır eklenir.
+? 53 × 45 = ? | 2.385 | 3.385 | 2.485 | 2.285 = 53 × 40 = 2.120, 53 × 5 = 265; toplam 2.385.
+? 64 × 7 = ? | 448 | 449 | 438 | 548 = 60 × 7 = 420, 4 × 7 = 28; toplam 448.
+? 77 × 36 = ? | 2.772 | 2.782 | 3.772 | 2.672 = 77 × 30 = 2.310, 77 × 6 = 462; toplam 2.772.
+? 76 × 100 = ? | 7.600 | 7.700 | 8.600 | 7.500 = 100 ile çarpınca sayının sağına iki sıfır eklenir.
+? 137 × 100 = ? | 13.700 | 13.710 | 13.800 | 13.690 = 100 ile çarpınca sayının sağına iki sıfır eklenir.
 ## mat-bolme
 ? 1.316 ÷ 15 işleminde bölüm kaçtır? | 87 | 89 | 85 | 88 = 15 × 87 + 11 = 1.316.
 ? 343 ÷ 4 işleminde bölüm kaçtır? | 85 | 87 | 88 | 86 = 4 × 85 + 3 = 343.
@@ -135,57 +135,57 @@ ek(`
 ? 9 kasanın her birinde 32 elma var. 6 elma çürük çıktı. Kaç sağlam elma vardır? | 282 | 382 | 262 | 272 = 9 × 32 = 288.
 ## mat-kesir
 ? 4 tam 6/7 kesrini bileşik kesir olarak yaz. | 34/7 | 7/34 | 36/7 | 34/9 = 4 × 7 + 6 = 34.
-? [[kesir 2 5]]Boyalı kısmı kesir olarak yaz. | 2/5 | 1/5 | 5/2 | 2/6
+? [[kesir 2 5]]Boyalı kısmı kesir olarak yaz. | 2/5 | 1/5 | 5/2 | 2/6 = Bütün 5 eş parçaya bölünmüş, 2 parçası boyanmıştır.
 ? 4 tam 3/6 kesrini bileşik kesir olarak yaz. | 27/6 | 26/6 | 29/6 | 28/6 = 4 × 6 + 3 = 27.
 ? 2 tam 2/3 kesrini bileşik kesir olarak yaz. | 8/3 | 10/3 | 9/3 | 7/3 = 2 × 3 + 2 = 8.
 ? 2 tam 1/6 kesrini bileşik kesir olarak yaz. | 13/6 | 15/6 | 12/6 | 14/6 = 2 × 6 + 1 = 13.
 ? 1 tam 1/3 kesrini bileşik kesir olarak yaz. | 4/3 | 3/4 | 6/3 | 4/4 = 1 × 3 + 1 = 4.
-? [[kesir 2 3]]Boyalı kısmı kesir olarak yaz. | 2/3 | 3/3 | 1/3 | 3/2
+? [[kesir 2 3]]Boyalı kısmı kesir olarak yaz. | 2/3 | 3/3 | 1/3 | 3/2 = Bütün 3 eş parçaya bölünmüş, 2 parçası boyanmıştır.
 ? 2 tam 2/10 kesrini bileşik kesir olarak yaz. | 22/10 | 24/10 | 22/12 | 23/10 = 2 × 10 + 2 = 22.
-? [[kesir 2 4]]Boyalı kısmı kesir olarak yaz. | 2/4 | 2/5 | 2/6 | 3/4
+? [[kesir 2 4]]Boyalı kısmı kesir olarak yaz. | 2/4 | 2/5 | 2/6 | 3/4 = Bütün 4 eş parçaya bölünmüş, 2 parçası boyanmıştır.
 ? 4 tam 5/8 kesrini bileşik kesir olarak yaz. | 37/8 | 39/8 | 8/37 | 37/9 = 4 × 8 + 5 = 37.
-? [[kesir 3 5]]Boyalı kısmı kesir olarak yaz. | 3/5 | 5/5 | 2/5 | 5/3
+? [[kesir 3 5]]Boyalı kısmı kesir olarak yaz. | 3/5 | 5/5 | 2/5 | 5/3 = Bütün 5 eş parçaya bölünmüş, 3 parçası boyanmıştır.
 ? 4 tam 5/10 kesrini bileşik kesir olarak yaz. | 45/10 | 46/10 | 45/11 | 44/10 = 4 × 10 + 5 = 45.
-? [[kesir 2 10]]Boyalı kısmı kesir olarak yaz. | 2/10 | 2/11 | 2/12 | 4/10
-? [[kesir 2 6]]Boyalı kısmı kesir olarak yaz. | 2/6 | 6/2 | 1/6 | 4/6
+? [[kesir 2 10]]Boyalı kısmı kesir olarak yaz. | 2/10 | 2/11 | 2/12 | 4/10 = Bütün 10 eş parçaya bölünmüş, 2 parçası boyanmıştır.
+? [[kesir 2 6]]Boyalı kısmı kesir olarak yaz. | 2/6 | 6/2 | 1/6 | 4/6 = Bütün 6 eş parçaya bölünmüş, 2 parçası boyanmıştır.
 ? 1 tam 1/7 kesrini bileşik kesir olarak yaz. | 8/7 | 10/7 | 7/7 | 7/8 = 1 × 7 + 1 = 8.
-? [[kesir 1 3]]Boyalı kısmı kesir olarak yaz. | 1/3 | 1/5 | 2/3 | 3/3
+? [[kesir 1 3]]Boyalı kısmı kesir olarak yaz. | 1/3 | 1/5 | 2/3 | 3/3 = Bütün 3 eş parçaya bölünmüş, 1 parçası boyanmıştır.
 ? 2 tam 6/10 kesrini bileşik kesir olarak yaz. | 26/10 | 27/10 | 28/10 | 26/12 = 2 × 10 + 6 = 26.
 ? 2 tam 1/10 kesrini bileşik kesir olarak yaz. | 21/10 | 21/12 | 21/11 | 22/10 = 2 × 10 + 1 = 21.
 ## mat-kesir-islem
-? 5/7 - 4/7 = ? (Sadeleştirmeden yaz.) | 1/7 | 1/9 | 3/7 | 1/8
+? 5/7 - 4/7 = ? (Sadeleştirmeden yaz.) | 1/7 | 1/9 | 3/7 | 1/8 = Paydalar eşit, yalnız paylarla işlem yapılır: 5 - 4 = 1.
 ? 12 sayısının 3/6 kadarı kaçtır? | 6 | 5 | 4 | 16 = 12 ÷ 6 = 2, 2 × 3 = 6.
 ? 40 sayısının 2/4 kadarı kaçtır? | 20 | 22 | 19 | 30 = 40 ÷ 4 = 10, 10 × 2 = 20.
-? 8/10 + 2/10 = ? (Sadeleştirmeden yaz.) | 10/10 | 10/12 | 10/11 | 11/10
-? 3/5 + 2/5 = ? (Sadeleştirmeden yaz.) | 5/5 | 7/5 | 5/6 | 4/5
+? 8/10 + 2/10 = ? (Sadeleştirmeden yaz.) | 10/10 | 10/12 | 10/11 | 11/10 = Paydalar eşit, yalnız paylarla işlem yapılır: 8 + 2 = 10. Bu kesir 1 bütündür.
+? 3/5 + 2/5 = ? (Sadeleştirmeden yaz.) | 5/5 | 7/5 | 5/6 | 4/5 = Paydalar eşit, yalnız paylarla işlem yapılır: 3 + 2 = 5. Bu kesir 1 bütündür.
 ? 77 sayısının 2/7 kadarı kaçtır? | 22 | 21 | 23 | 20 = 77 ÷ 7 = 11, 11 × 2 = 22.
 ? 88 sayısının 1/8 kadarı kaçtır? | 11 | 14 | 9 | 21 = 88 ÷ 8 = 11, 11 × 1 = 11.
-? 4/11 + 1/11 = ? (Sadeleştirmeden yaz.) | 5/11 | 5/13 | 6/11 | 11/5
+? 4/11 + 1/11 = ? (Sadeleştirmeden yaz.) | 5/11 | 5/13 | 6/11 | 11/5 = Paydalar eşit, yalnız paylarla işlem yapılır: 4 + 1 = 5.
 ? 20 sayısının 3/5 kadarı kaçtır? | 12 | 22 | 10 | 14 = 20 ÷ 5 = 4, 4 × 3 = 12.
 ? 24 sayısının 3/6 kadarı kaçtır? | 12 | 14 | 13 | 15 = 24 ÷ 6 = 4, 4 × 3 = 12.
 ? 33 sayısının 2/3 kadarı kaçtır? | 22 | 21 | 25 | 32 = 33 ÷ 3 = 11, 11 × 2 = 22.
-? 2/10 - 1/10 = ? (Sadeleştirmeden yaz.) | 1/10 | 10/1 | 3/10 | 1/12
-? 10/12 - 8/12 = ? (Sadeleştirmeden yaz.) | 2/12 | 12/2 | 3/12 | 4/12
+? 2/10 - 1/10 = ? (Sadeleştirmeden yaz.) | 1/10 | 10/1 | 3/10 | 1/12 = Paydalar eşit, yalnız paylarla işlem yapılır: 2 - 1 = 1.
+? 10/12 - 8/12 = ? (Sadeleştirmeden yaz.) | 2/12 | 12/2 | 3/12 | 4/12 = Paydalar eşit, yalnız paylarla işlem yapılır: 10 - 8 = 2.
 ? 108 sayısının 8/9 kadarı kaçtır? | 96 | 95 | 97 | 106 = 108 ÷ 9 = 12, 12 × 8 = 96.
 ? 72 sayısının 7/8 kadarı kaçtır? | 63 | 64 | 62 | 66 = 72 ÷ 8 = 9, 9 × 7 = 63.
-? 6/7 - 4/7 = ? (Sadeleştirmeden yaz.) | 2/7 | 2/8 | 7/2 | 2/9
-? 3/10 + 1/10 = ? (Sadeleştirmeden yaz.) | 4/10 | 4/12 | 4/11 | 6/10
-? 8/12 + 3/12 = ? (Sadeleştirmeden yaz.) | 11/12 | 10/12 | 13/12 | 12/11
+? 6/7 - 4/7 = ? (Sadeleştirmeden yaz.) | 2/7 | 2/8 | 7/2 | 2/9 = Paydalar eşit, yalnız paylarla işlem yapılır: 6 - 4 = 2.
+? 3/10 + 1/10 = ? (Sadeleştirmeden yaz.) | 4/10 | 4/12 | 4/11 | 6/10 = Paydalar eşit, yalnız paylarla işlem yapılır: 3 + 1 = 4.
+? 8/12 + 3/12 = ? (Sadeleştirmeden yaz.) | 11/12 | 10/12 | 13/12 | 12/11 = Paydalar eşit, yalnız paylarla işlem yapılır: 8 + 3 = 11.
 ## mat-zaman
 ? 9 dakika 50 saniye kaç saniyedir? | 590 | 690 | 610 | 570 = 9 × 60 = 540.
-? [[saat 11 40]]Sabah saat kaç? | 11.40 | 01.40 | 11.45 | 11.55
+? [[saat 11 40]]Sabah saat kaç? | 11.40 | 01.40 | 11.45 | 11.55 = Yelkovan 8 sayısını gösteriyor: 8 × 5 = 40 dakika.
 ? 5 dakika 11 saniye kaç saniyedir? | 311 | 291 | 301 | 331 = 5 × 60 = 300.
-? [[saat 3 45]]Sabah saat kaç? | 03.45 | 04.45 | 03.50 | 04.55
-? [[saat 7 35]]Sabah saat kaç? | 07.35 | 08.35 | 08.45 | 07.40
+? [[saat 3 45]]Sabah saat kaç? | 03.45 | 04.45 | 03.50 | 04.55 = Yelkovan 9 sayısını gösteriyor: 9 × 5 = 45 dakika.
+? [[saat 7 35]]Sabah saat kaç? | 07.35 | 08.35 | 08.45 | 07.40 = Yelkovan 7 sayısını gösteriyor: 7 × 5 = 35 dakika.
 ? 2 dakika 31 saniye kaç saniyedir? | 151 | 161 | 131 | 141 = 2 × 60 = 120.
 ? 4 dakika 15 saniye kaç saniyedir? | 255 | 245 | 275 | 355 = 4 × 60 = 240.
 ? 9 dakika 7 saniye kaç saniyedir? | 547 | 548 | 567 | 647 = 9 × 60 = 540.
-? [[saat 8 55]]Sabah saat kaç? | 08.55 | 09.55 | 08.10 | 08.00
-? [[saat 4 25]]Sabah saat kaç? | 04.25 | 05.25 | 04.40 | 05.35
+? [[saat 8 55]]Sabah saat kaç? | 08.55 | 09.55 | 08.10 | 08.00 = Yelkovan 11 sayısını gösteriyor: 11 × 5 = 55 dakika.
+? [[saat 4 25]]Sabah saat kaç? | 04.25 | 05.25 | 04.40 | 05.35 = Yelkovan 5 sayısını gösteriyor: 5 × 5 = 25 dakika.
 ? 5 dakika 47 saniye kaç saniyedir? | 347 | 337 | 357 | 327 = 5 × 60 = 300.
 ? 9 saat 16 dakika kaç dakikadır? | 556 | 566 | 576 | 536 = 9 × 60 = 540.
-? [[saat 9 30]]Sabah saat kaç? | 09.30 | 09.35 | 10.30 | 10.40
-? [[saat 3 5]]Sabah saat kaç? | 03.05 | 04.15 | 03.10 | 04.05
+? [[saat 9 30]]Sabah saat kaç? | 09.30 | 09.35 | 10.30 | 10.40 = Yelkovan 6 sayısını gösteriyor: 6 × 5 = 30 dakika.
+? [[saat 3 5]]Sabah saat kaç? | 03.05 | 04.15 | 03.10 | 04.05 = Yelkovan 1 sayısını gösteriyor: 1 × 5 = 5 dakika.
 ? 3 saat 45 dakika kaç dakikadır? | 225 | 235 | 215 | 325 = 3 × 60 = 180.
 ? 7 saat 23 dakika kaç dakikadır? | 443 | 423 | 453 | 433 = 7 × 60 = 420.
 ? 4 dakika 42 saniye kaç saniyedir? | 282 | 292 | 272 | 262 = 4 × 60 = 240.
@@ -286,60 +286,60 @@ ek(`
 ? 4 L suyla 250 mL'lik kaç bardak dolar? | 16 | 15 | 19 | 14 = 4.000 ÷ 250.
 ? 4 L suyla 100 mL'lik kaç bardak dolar? | 40 | 42 | 41 | 43 = 4.000 ÷ 100.
 ## mat-sekil
-? Kenarları 7 cm, 7 cm, 7 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar
-? Kenarları 9 cm, 9 cm, 9 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar
-? Kenarları 11 cm, 11 cm, 13 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar
-? Kenarları 6 cm, 6 cm, 9 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar
-? Kenarları 9 cm, 11 cm, 12 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar
-? Kenarları 9 cm, 10 cm, 11 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar
-? Kenarları 6 cm, 6 cm, 6 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar
-? Kenarları 12 cm, 12 cm, 13 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar
-? Kenarları 4 cm, 5 cm, 6 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar
-? Kenarları 4 cm, 6 cm, 7 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar
-? Kenarları 11 cm, 13 cm, 14 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar
-? Kenarları 5 cm, 5 cm, 8 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar
-? Kenarları 5 cm, 7 cm, 8 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar
-? Kenarları 4 cm, 4 cm, 4 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar
-? Kenarları 11 cm, 11 cm, 14 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar
-? Kenarları 4 cm, 4 cm, 5 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar
-? Kenarları 10 cm, 10 cm, 10 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar
-? Kenarları 4 cm, 4 cm, 7 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar
+? Kenarları 7 cm, 7 cm, 7 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar = Üç kenarının uzunluğu da eşittir.
+? Kenarları 9 cm, 9 cm, 9 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar = Üç kenarının uzunluğu da eşittir.
+? Kenarları 11 cm, 11 cm, 13 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar = İki kenarı eşittir: ikisi de 11 cm.
+? Kenarları 6 cm, 6 cm, 9 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar = İki kenarı eşittir: ikisi de 6 cm.
+? Kenarları 9 cm, 11 cm, 12 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar = Üç kenarının uzunluğu da birbirinden farklıdır.
+? Kenarları 9 cm, 10 cm, 11 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar = Üç kenarının uzunluğu da birbirinden farklıdır.
+? Kenarları 6 cm, 6 cm, 6 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar = Üç kenarının uzunluğu da eşittir.
+? Kenarları 12 cm, 12 cm, 13 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar = İki kenarı eşittir: ikisi de 12 cm.
+? Kenarları 4 cm, 5 cm, 6 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar = Üç kenarının uzunluğu da birbirinden farklıdır.
+? Kenarları 4 cm, 6 cm, 7 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar = Üç kenarının uzunluğu da birbirinden farklıdır.
+? Kenarları 11 cm, 13 cm, 14 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar = Üç kenarının uzunluğu da birbirinden farklıdır.
+? Kenarları 5 cm, 5 cm, 8 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar = İki kenarı eşittir: ikisi de 5 cm.
+? Kenarları 5 cm, 7 cm, 8 cm olan üçgen kenarlarına göre hangi türdür? | çeşitkenar | eşkenar | ikizkenar = Üç kenarının uzunluğu da birbirinden farklıdır.
+? Kenarları 4 cm, 4 cm, 4 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar = Üç kenarının uzunluğu da eşittir.
+? Kenarları 11 cm, 11 cm, 14 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar = İki kenarı eşittir: ikisi de 11 cm.
+? Kenarları 4 cm, 4 cm, 5 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar = İki kenarı eşittir: ikisi de 4 cm.
+? Kenarları 10 cm, 10 cm, 10 cm olan üçgen kenarlarına göre hangi türdür? | eşkenar | ikizkenar | çeşitkenar = Üç kenarının uzunluğu da eşittir.
+? Kenarları 4 cm, 4 cm, 7 cm olan üçgen kenarlarına göre hangi türdür? | ikizkenar | eşkenar | çeşitkenar = İki kenarı eşittir: ikisi de 4 cm.
 ## mat-aci
-? [[aci 30]]30 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 90]]90 derecelik bu açının türü nedir? | dik açı | dar açı | geniş açı | doğru açı
-? [[aci 180]]180 derecelik bu açının türü nedir? | doğru açı | dar açı | dik açı | geniş açı
-? [[aci 170]]170 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
-? [[aci 40]]40 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 140]]140 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
-? [[aci 60]]60 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 75]]75 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 160]]160 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
-? [[aci 20]]20 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 120]]120 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
-? [[aci 25]]25 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 80]]80 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 150]]150 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
-? [[aci 110]]110 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
-? [[aci 15]]15 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 55]]55 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
-? [[aci 100]]100 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
+? [[aci 30]]30 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 30 derece 90 dereceden küçüktür.
+? [[aci 90]]90 derecelik bu açının türü nedir? | dik açı | dar açı | geniş açı | doğru açı = 90 derecelik açı dik açıdır, defterin köşesi gibi.
+? [[aci 180]]180 derecelik bu açının türü nedir? | doğru açı | dar açı | dik açı | geniş açı = Açının kolları düz bir çizgi oluşturur.
+? [[aci 170]]170 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı = 170 derece, 90 ile 180 derece arasındadır.
+? [[aci 40]]40 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 40 derece 90 dereceden küçüktür.
+? [[aci 140]]140 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı = 140 derece, 90 ile 180 derece arasındadır.
+? [[aci 60]]60 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 60 derece 90 dereceden küçüktür.
+? [[aci 75]]75 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 75 derece 90 dereceden küçüktür.
+? [[aci 160]]160 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı = 160 derece, 90 ile 180 derece arasındadır.
+? [[aci 20]]20 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 20 derece 90 dereceden küçüktür.
+? [[aci 120]]120 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı = 120 derece, 90 ile 180 derece arasındadır.
+? [[aci 25]]25 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 25 derece 90 dereceden küçüktür.
+? [[aci 80]]80 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 80 derece 90 dereceden küçüktür.
+? [[aci 150]]150 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı = 150 derece, 90 ile 180 derece arasındadır.
+? [[aci 110]]110 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı = 110 derece, 90 ile 180 derece arasındadır.
+? [[aci 15]]15 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 15 derece 90 dereceden küçüktür.
+? [[aci 55]]55 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı = 55 derece 90 dereceden küçüktür.
+? [[aci 100]]100 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı = 100 derece, 90 ile 180 derece arasındadır.
 ## mat-veri
-? [[grafik 3 6 3 2]]üzüm ile muz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 1 | 5 | 6
-? [[grafik 3 10 9 2]]Toplam kaç kişi seçim yapmıştır? | 24 | 25 | 27 | 23
-? [[grafik 3 2 7 2]]Toplam kaç kişi seçim yapmıştır? | 14 | 15 | 24 | 13
-? [[grafik 5 2 10 2]]elma ile muz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 2 | 13 | 6
-? [[grafik 10 9 8 6]]muz ile kiraz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 4 | 13 | 6
-? [[grafik 7 2 3 6]]elma ile muz seçenlerin sayısı arasındaki fark kaçtır? | 5 | 7 | 15 | 8
-? [[grafik 5 6 3 6]]Toplam kaç kişi seçim yapmıştır? | 20 | 21 | 19 | 23
-? [[grafik 3 9 2 9]]Toplam kaç kişi seçim yapmıştır? | 23 | 22 | 26 | 25
-? [[grafik 4 9 4 8]]elma ile kiraz seçenlerin sayısı arasındaki fark kaçtır? | 4 | 3 | 14 | 7
-? [[grafik 10 6 10 9]]elma ile muz seçenlerin sayısı arasındaki fark kaçtır? | 4 | 6 | 14 | 7
-? [[grafik 10 9 8 2]]Toplam kaç kişi seçim yapmıştır? | 29 | 32 | 39 | 30
-? [[grafik 5 4 10 10]]Toplam kaç kişi seçim yapmıştır? | 29 | 28 | 32 | 30
-? [[grafik 10 8 8 4]]kiraz ile elma seçenlerin sayısı arasındaki fark kaçtır? | 6 | 5 | 7 | 9
-? [[grafik 6 3 6 6]]üzüm ile kiraz seçenlerin sayısı arasındaki fark kaçtır? | 0 | 10 | 2 | 1
-? [[grafik 8 4 7 5]]üzüm ile elma seçenlerin sayısı arasındaki fark kaçtır? | 1 | 4 | 11 | 2
-? [[grafik 7 5 2 5]]üzüm ile muz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 2 | 1 | 6
-? [[grafik 3 3 8 6]]Toplam kaç kişi seçim yapmıştır? | 20 | 22 | 21 | 19
-? [[grafik 5 3 9 2]]kiraz ile elma seçenlerin sayısı arasındaki fark kaçtır? | 3 | 6 | 13 | 5
+? [[grafik 3 6 3 2]]üzüm ile muz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 1 | 5 | 6 = Üzüm 3, muz 6: 6 - 3 = 3.
+? [[grafik 3 10 9 2]]Toplam kaç kişi seçim yapmıştır? | 24 | 25 | 27 | 23 = 3 + 10 + 9 + 2 = 24.
+? [[grafik 3 2 7 2]]Toplam kaç kişi seçim yapmıştır? | 14 | 15 | 24 | 13 = 3 + 2 + 7 + 2 = 14.
+? [[grafik 5 2 10 2]]elma ile muz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 2 | 13 | 6 = Elma 5, muz 2: 5 - 2 = 3.
+? [[grafik 10 9 8 6]]muz ile kiraz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 4 | 13 | 6 = Muz 9, kiraz 6: 9 - 6 = 3.
+? [[grafik 7 2 3 6]]elma ile muz seçenlerin sayısı arasındaki fark kaçtır? | 5 | 7 | 15 | 8 = Elma 7, muz 2: 7 - 2 = 5.
+? [[grafik 5 6 3 6]]Toplam kaç kişi seçim yapmıştır? | 20 | 21 | 19 | 23 = 5 + 6 + 3 + 6 = 20.
+? [[grafik 3 9 2 9]]Toplam kaç kişi seçim yapmıştır? | 23 | 22 | 26 | 25 = 3 + 9 + 2 + 9 = 23.
+? [[grafik 4 9 4 8]]elma ile kiraz seçenlerin sayısı arasındaki fark kaçtır? | 4 | 3 | 14 | 7 = Elma 4, kiraz 8: 8 - 4 = 4.
+? [[grafik 10 6 10 9]]elma ile muz seçenlerin sayısı arasındaki fark kaçtır? | 4 | 6 | 14 | 7 = Elma 10, muz 6: 10 - 6 = 4.
+? [[grafik 10 9 8 2]]Toplam kaç kişi seçim yapmıştır? | 29 | 32 | 39 | 30 = 10 + 9 + 8 + 2 = 29.
+? [[grafik 5 4 10 10]]Toplam kaç kişi seçim yapmıştır? | 29 | 28 | 32 | 30 = 5 + 4 + 10 + 10 = 29.
+? [[grafik 10 8 8 4]]kiraz ile elma seçenlerin sayısı arasındaki fark kaçtır? | 6 | 5 | 7 | 9 = Kiraz 4, elma 10: 10 - 4 = 6.
+? [[grafik 6 3 6 6]]üzüm ile kiraz seçenlerin sayısı arasındaki fark kaçtır? | 0 | 10 | 2 | 1 = Üzüm 6, kiraz 6: 6 - 6 = 0.
+? [[grafik 8 4 7 5]]üzüm ile elma seçenlerin sayısı arasındaki fark kaçtır? | 1 | 4 | 11 | 2 = Üzüm 7, elma 8: 8 - 7 = 1.
+? [[grafik 7 5 2 5]]üzüm ile muz seçenlerin sayısı arasındaki fark kaçtır? | 3 | 2 | 1 | 6 = Üzüm 2, muz 5: 5 - 2 = 3.
+? [[grafik 3 3 8 6]]Toplam kaç kişi seçim yapmıştır? | 20 | 22 | 21 | 19 = 3 + 3 + 8 + 6 = 20.
+? [[grafik 5 3 9 2]]kiraz ile elma seçenlerin sayısı arasındaki fark kaçtır? | 3 | 6 | 13 | 5 = Kiraz 2, elma 5: 5 - 2 = 3.
 `);

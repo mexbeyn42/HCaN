@@ -7,12 +7,12 @@ yeniKonu("fen", `
 - Kabuğun altındaki manto çok sıcaktır; kayaçların bir kısmı akışkandır (magma).
 - En içteki çekirdek en sıcak katmandır. Çevremizde hava küre, su küre de vardır.
 ! Yumurtaya benzet: kabuk yer kabuğu, akı manto, sarısı çekirdek gibidir.
-? Üzerinde yaşadığımız katman hangisidir? | yer kabuğu | manto | çekirdek | magma
-? En sıcak katman hangisidir? | çekirdek | yer kabuğu | su küre | hava küre
-? Yanardağlardan çıkan sıcak erimiş maddeye ne denir? | lav | kum | buz | toprak
-? Denizler ve göller hangi küreyi oluşturur? | su küre | hava küre | taş küre | ateş küre
-? Dünya'yı saran gaz tabakası nedir? | atmosfer | manto | çekirdek | kabuk
-? Yer kabuğu diğer katmanlara göre nasıldır? | en ince | en kalın | en sıcak | sıvı
+? Üzerinde yaşadığımız katman hangisidir? | yer kabuğu | manto | çekirdek | magma = Evler, dağlar ve denizler yer kabuğunun üstündedir.
+? En sıcak katman hangisidir? | çekirdek | yer kabuğu | su küre | hava küre = Dünya'nın merkezine indikçe sıcaklık artar.
+? Yanardağlardan çıkan sıcak erimiş maddeye ne denir? | lav | kum | buz | toprak = Lav soğuyunca katılaşıp kayaç olur.
+? Denizler ve göller hangi küreyi oluşturur? | su küre | hava küre | taş küre | ateş küre = Dünya yüzeyinin yaklaşık dörtte üçü suyla kaplıdır.
+? Dünya'yı saran gaz tabakası nedir? | atmosfer | manto | çekirdek | kabuk = Atmosfer nefes almamızı sağlar, bizi zararlı ışınlardan korur.
+? Yer kabuğu diğer katmanlara göre nasıldır? | en ince | en kalın | en sıcak | sıvı = Elmanın kabuğu gibi incedir.
 d Dünya'nın en dışındaki katı katman yer kabuğudur. | D
 b Yer altındaki erimiş kayaya ___ denir. | magma
 ## fn2-gece-gunduz | Gece, Gündüz ve Gölge
@@ -21,12 +21,12 @@ b Yer altındaki erimiş kayaya ___ denir. | magma
 - Güneş doğudan doğar, batıdan batar gibi görünür; aslında dönen Dünya'dır.
 - Sabah ve akşam gölgeler uzun, öğle vakti kısadır.
 ! El feneri ve top ile gece gündüz deneyi yapabilirsin.
-? Gece ve gündüzün nedeni nedir? | Dünya'nın kendi ekseninde dönmesi | Ay'ın parlaması | bulutların hareketi | rüzgâr
-? Dünya kendi etrafında kaç saatte döner? | 24 | 12 | 365 | 30
-? Gölgeler ne zaman en kısa olur? | öğle | sabah | akşam | gece yarısı
-? Güneş hangi yönden doğar gibi görünür? | doğu | batı | kuzey | güney
-? Dünya'nın Güneş görmeyen yüzünde ne yaşanır? | gece | gündüz | yaz | öğle
-? Gölge nasıl oluşur? | ışığın önünü bir cisim kesince | su buharlaşınca | ses yankılanınca | toprak ısınınca
+? Gece ve gündüzün nedeni nedir? | Dünya'nın kendi ekseninde dönmesi | Ay'ın parlaması | bulutların hareketi | rüzgâr = Güneş'e bakan yüz aydınlanır, öteki yüz karanlık kalır.
+? Dünya kendi etrafında kaç saatte döner? | 24 | 12 | 365 | 30 = 24 saat 1 gündür.
+? Gölgeler ne zaman en kısa olur? | öğle | sabah | akşam | gece yarısı = Öğle vakti Güneş gökyüzünde en yüksektedir.
+? Güneş hangi yönden doğar gibi görünür? | doğu | batı | kuzey | güney = Çünkü Dünya batıdan doğuya döner.
+? Dünya'nın Güneş görmeyen yüzünde ne yaşanır? | gece | gündüz | yaz | öğle = Işık almayan yarı karanlıkta kalır.
+? Gölge nasıl oluşur? | ışığın önünü bir cisim kesince | su buharlaşınca | ses yankılanınca | toprak ısınınca = Işık düz gider, cismin arkasına geçemez.
 d Güneş aslında Dünya'nın çevresinde döner. | Y
 b Dünya'nın kendi ekseni etrafındaki bir turu ___ sürer. | 24 saat/1 gün/bir gün
 ## fn2-mevsim | Yıl ve Mevsimler
@@ -35,12 +35,12 @@ b Dünya'nın kendi ekseni etrafındaki bir turu ___ sürer. | 24 saat/1 gün/bi
 - Ülkemizde ilkbahar, yaz, sonbahar, kış olmak üzere dört mevsim görülür.
 - Fazla kalan 6 saatler dört yılda bir gün eder ve şubata eklenir.
 ! Yazın güneş ışınları daha dik gelir, bu yüzden hava daha sıcaktır.
-? Dünya Güneş çevresini yaklaşık kaç günde dolanır? | 365 | 30 | 7 | 24
-? Mevsimlerin oluşmasında etkili olan nedir? | eksen eğikliği ve dolanma | Ay'ın evreleri | rüzgâr | depremler
-? Kaç yılda bir artık yıl olur? | 4 | 2 | 10 | 1
-? Yapraklar hangi mevsimde sararıp dökülür? | sonbahar | ilkbahar | yaz | hiçbirinde
-? Yazın güneş ışınları nasıl gelir? | daha dik | daha eğik | hiç gelmez | yalnız gece
-? Ülkemizde kaç mevsim yaşanır? | 4 | 2 | 3 | 12
+? Dünya Güneş çevresini yaklaşık kaç günde dolanır? | 365 | 30 | 7 | 24 = Tam süre 365 gün 6 saattir.
+? Mevsimlerin oluşmasında etkili olan nedir? | eksen eğikliği ve dolanma | Ay'ın evreleri | rüzgâr | depremler = Eğiklik yüzünden bir yer yıl boyunca farklı miktarda ısınır.
+? Kaç yılda bir artık yıl olur? | 4 | 2 | 10 | 1 = Her yıl artan 6 saat, 4 yılda 24 saat eder.
+? Yapraklar hangi mevsimde sararıp dökülür? | sonbahar | ilkbahar | yaz | hiçbirinde = Hava soğur, günler kısalır.
+? Yazın güneş ışınları nasıl gelir? | daha dik | daha eğik | hiç gelmez | yalnız gece = Dik gelen ışın daha çok ısıtır.
+? Ülkemizde kaç mevsim yaşanır? | 4 | 2 | 3 | 12 = İlkbahar, yaz, sonbahar ve kış.
 d Dünya'nın ekseni eğiktir. | D
 b Dünya'nın Güneş çevresindeki bir turuna bir ___ denir. | yıl
 ## fn2-toprak | Toprak ve Erozyon
@@ -49,12 +49,12 @@ b Dünya'nın Güneş çevresindeki bir turuna bir ___ denir. | yıl
 - Toprağın rüzgâr ve suyla taşınmasına erozyon denir.
 - Ağaç ve bitki kökleri toprağı tutar; ağaçlandırma erozyonu önler.
 ! Birkaç santimetre toprağın oluşması yüzlerce yıl sürebilir.
-? Toprağın taşınıp gitmesine ne denir? | erozyon | deprem | buharlaşma | donma
-? Erozyonu en iyi ne önler? | ağaçlandırma | orman kesimi | aşırı otlatma | anız yakma
-? Toprağı verimli yapan çürümüş maddeye ne denir? | humus | magma | mermer | tuz
-? Toprak neyin parçalanmasıyla oluşur? | kayaçların | bulutların | plastiklerin | camların
-? Hangisi toprağa zarar verir? | pil atmak | gübre olarak yaprak bırakmak | fidan dikmek | teraslama
-? Bitki kökleri toprağa ne yapar? | tutar | eritir | uçurur | kurutup taşlaştırır
+? Toprağın taşınıp gitmesine ne denir? | erozyon | deprem | buharlaşma | donma = Toprağı rüzgâr ve akan sular taşır.
+? Erozyonu en iyi ne önler? | ağaçlandırma | orman kesimi | aşırı otlatma | anız yakma = Kökler toprağı tutar, yapraklar yağmurun hızını keser.
+? Toprağı verimli yapan çürümüş maddeye ne denir? | humus | magma | mermer | tuz = Humus çürümüş yaprak ve canlı kalıntılarından oluşur.
+? Toprak neyin parçalanmasıyla oluşur? | kayaçların | bulutların | plastiklerin | camların = Bu iş yüzlerce yıl sürer.
+? Hangisi toprağa zarar verir? | pil atmak | gübre olarak yaprak bırakmak | fidan dikmek | teraslama = Pildeki zararlı maddeler toprağa karışır.
+? Bitki kökleri toprağa ne yapar? | tutar | eritir | uçurur | kurutup taşlaştırır = Bu sayede toprak kolay taşınmaz.
 d Erozyon verimli toprağın kaybolmasına yol açar. | D
 b Toprağın su ve rüzgârla taşınmasına ___ denir. | erozyon
 # Canlılar ve Vücudumuz
@@ -64,12 +64,12 @@ b Toprağın su ve rüzgârla taşınmasına ___ denir. | erozyon
 - D vitamini güneş ışığı yardımıyla deride üretilir; kemikler için gereklidir.
 - Kalsiyum süt ve peynirde, demir kırmızı et, pekmez ve kuru baklagillerde bulunur.
 ! Meyve ve sebzeleri yıkayıp mümkünse taze tüket.
-? C vitamini en çok hangisinde bulunur? | portakal | ekmek | yağ | şeker
-? Güneş hangi vitaminin oluşmasına yardım eder? | D | C | A | B
-? Kemik ve dişler için önemli mineral hangisidir? | kalsiyum | sodyum | klor | iyot
-? Demir eksikliği neye yol açabilir? | kansızlığa | boy kısalmasına ani | göz rengi değişimine | diş çıkmasına
-? Havuç özellikle hangi organımıza yararlıdır? | göz | tırnak | kulak | saç teli
-? Vitamin ve minerallerin görevi nedir? | koruyucu ve düzenleyici | yalnız enerji vermek | susuz bırakmak | uyutmak
+? C vitamini en çok hangisinde bulunur? | portakal | ekmek | yağ | şeker = Limon, mandalina, kivi ve biberde de çoktur.
+? Güneş hangi vitaminin oluşmasına yardım eder? | D | C | A | B = Bu yüzden her gün açık havada oynamak yararlıdır.
+? Kemik ve dişler için önemli mineral hangisidir? | kalsiyum | sodyum | klor | iyot = Süt, yoğurt ve peynir kalsiyum kaynağıdır.
+? Demir eksikliği neye yol açabilir? | kansızlığa | boy kısalmasına ani | göz rengi değişimine | diş çıkmasına = Demir et, yumurta ve yeşil sebzelerde bulunur.
+? Havuç özellikle hangi organımıza yararlıdır? | göz | tırnak | kulak | saç teli = Havuçtaki A vitamini göz sağlığı için gereklidir.
+? Vitamin ve minerallerin görevi nedir? | koruyucu ve düzenleyici | yalnız enerji vermek | susuz bırakmak | uyutmak = Protein onarır, karbonhidrat ve yağ enerji verir.
 d Vitaminler vücudu hastalıklara karşı korur. | D
 b Süt ve peynirde bol bulunan mineral ___ dur. | kalsiyum
 ## fn2-su-onemi | Su ve Vücudumuz
@@ -78,12 +78,12 @@ b Süt ve peynirde bol bulunan mineral ___ dur. | kalsiyum
 - Terleme, soluk ve idrarla su kaybederiz; kaybı yerine koymalıyız.
 - Susamayı beklemeden gün içinde düzenli su içmek sağlıklıdır.
 ! Şekerli içecek suyun yerini tutmaz.
-? Vücudumuzda en çok bulunan madde nedir? | su | yağ | tuz | şeker
-? Sıcakta terlemek ne işe yarar? | vücudu serinletir | ısıtır | kemik yapar | görmeyi artırır
-? Susuzluğu gidermek için en iyisi hangisidir? | su | gazlı içecek | çok şekerli meyve suyu | kahve
-? Hangisiyle su kaybederiz? | terleme | okuma | düşünme | dinleme
-? Spor yaparken ne yapmalıyız? | su içmeliyiz | hiç içmemeliyiz | tuz yemeliyiz | kalın giyinmeliyiz
-? Vücut atıklarının atılmasında ne yardımcıdır? | su | gölge | ses | ışık
+? Vücudumuzda en çok bulunan madde nedir? | su | yağ | tuz | şeker = Vücudumuzun yarısından çoğu sudur.
+? Sıcakta terlemek ne işe yarar? | vücudu serinletir | ısıtır | kemik yapar | görmeyi artırır = Ter buharlaşırken vücuttan ısı alır.
+? Susuzluğu gidermek için en iyisi hangisidir? | su | gazlı içecek | çok şekerli meyve suyu | kahve = Gazlı içecekler çok şeker içerir.
+? Hangisiyle su kaybederiz? | terleme | okuma | düşünme | dinleme = Bu yüzden terleyince su içmeliyiz.
+? Spor yaparken ne yapmalıyız? | su içmeliyiz | hiç içmemeliyiz | tuz yemeliyiz | kalın giyinmeliyiz = Terle kaybedilen suyu yerine koyarız.
+? Vücut atıklarının atılmasında ne yardımcıdır? | su | gölge | ses | ışık = Atıklar idrar ve terle dışarı çıkar.
 d Susamadıkça hiç su içmemeliyiz. | Y
 b Vücut ısısını dengelemek için ___ leriz. | ter
 ## fn2-besin-zinciri | Besin Zinciri
@@ -92,12 +92,12 @@ b Vücut ısısını dengelemek için ___ leriz. | ter
 - Hayvanlar tüketicidir: otçullar bitki, etçiller hayvan, hepçiller ikisini de yer.
 - Mantar ve bakteriler ölü canlıları parçalar; bunlara ayrıştırıcı denir.
 ! Zincirin bir halkası yok olursa diğerleri de etkilenir.
-? Besin zincirinde üretici kimdir? | bitki | aslan | tavşan | insan
-? Yalnız otla beslenen hayvana ne denir? | otçul | etçil | hepçil | üretici
-? Hangisi etçildir? | kartal | koyun | tavşan | inek
-? İnsan nasıl beslenir? | hepçil | yalnız otçul | yalnız etçil | üretici
-? Ot → çekirge → kurbağa → ? | yılan | ot | güneş | toprak
-? Mantarların görevi nedir? | ölü canlıları ayrıştırmak | fotosentez yapmak | avlanmak | uçmak
+? Besin zincirinde üretici kimdir? | bitki | aslan | tavşan | insan = Bitki kendi besinini güneş ışığıyla yapar.
+? Yalnız otla beslenen hayvana ne denir? | otçul | etçil | hepçil | üretici = İnek, koyun ve tavşan otçuldur.
+? Hangisi etçildir? | kartal | koyun | tavşan | inek = Kartal başka hayvanları avlar.
+? İnsan nasıl beslenir? | hepçil | yalnız otçul | yalnız etçil | üretici = Hepçiller hem bitki hem et yer.
+? Ot → çekirge → kurbağa → ? | yılan | ot | güneş | toprak = Yılan kurbağayı yer.
+? Mantarların görevi nedir? | ölü canlıları ayrıştırmak | fotosentez yapmak | avlanmak | uçmak = Ayrışan maddeler toprağa karışıp bitkilere besin olur.
 d Bitkiler kendi besinini kendisi yapar. | D
 b Hem bitki hem hayvan yiyen canlılara ___ denir. | hepçil
 ## fn2-yasam-alani | Canlıların Yaşam Alanları
@@ -106,12 +106,12 @@ b Hem bitki hem hayvan yiyen canlılara ___ denir. | hepçil
 - Canlılar yaşadıkları yere uyum sağlar: devenin hörgücü, kutup ayısının kalın kürkü.
 - Yaşam alanları kirlenir ya da yok edilirse canlı türlerinin nesli tükenebilir.
 ! Caretta caretta deniz kaplumbağaları ülkemizin kumsallarında yumurtlar; onları rahatsız etme.
-? Deve en çok nerede yaşamaya uyumludur? | çöl | kutup | deniz altı | buzul
-? Balık nerede yaşar? | su | çöl kumu | ağaç kovuğu | gökyüzü
-? Kutup ayısını soğuktan ne korur? | kalın kürk ve yağ tabakası | ince tüy | yapraklar | hörgüç
-? Nesli tükenme tehlikesindeki canlılar için ne yapılmalı? | yaşam alanları korunmalı | avlanmalı | kirletilmeli | yakılmalı
-? Caretta caretta nerede yumurtlar? | kumsalda | ağaçta | buzda | evde
-? Hangisi ormanda yaşar? | sincap | yunus | penguen | ahtapot
+? Deve en çok nerede yaşamaya uyumludur? | çöl | kutup | deniz altı | buzul = Hörgücündeki yağ sayesinde uzun süre aç ve susuz kalabilir.
+? Balık nerede yaşar? | su | çöl kumu | ağaç kovuğu | gökyüzü = Balık solungaçlarıyla sudaki oksijeni alır.
+? Kutup ayısını soğuktan ne korur? | kalın kürk ve yağ tabakası | ince tüy | yapraklar | hörgüç = Yağ tabakası vücut ısısını içeride tutar.
+? Nesli tükenme tehlikesindeki canlılar için ne yapılmalı? | yaşam alanları korunmalı | avlanmalı | kirletilmeli | yakılmalı = Yuvası ve besini yok olan canlı yaşayamaz.
+? Caretta caretta nerede yumurtlar? | kumsalda | ağaçta | buzda | evde = Yumurtalarını geceleri kuma gömer.
+? Hangisi ormanda yaşar? | sincap | yunus | penguen | ahtapot = Sincap ağaç kovuğunda yaşar, fındık ve palamut yer.
 d Canlılar yaşadıkları ortama uyum sağlar. | D
 b Canlının beslenip barındığı yere ___ alanı denir. | yaşam
 ## fn2-mikrop | Mikroplar ve Temizlik
@@ -120,12 +120,12 @@ b Canlının beslenip barındığı yere ___ alanı denir. | yaşam
 - Elleri sabunla en az 20 saniye yıkamak mikropların yayılmasını azaltır.
 - Aşılar vücudu hastalıklara karşı hazırlar.
 ! Hapşırırken ağzını mendille ya da dirseğinin içiyle kapat.
-? Mikropları görmek için ne kullanılır? | mikroskop | teleskop | dürbün | ayna
-? Yoğurt yapımında ne yardımcı olur? | yararlı bakteriler | virüsler | toz | tuz
-? Eller en az kaç saniye yıkanmalı? | 20 | 2 | 5 | 1
-? Aşı ne işe yarar? | hastalıktan korur | boyu uzatır | saçı boyar | acıktırır
-? Ekmek hamurunu ne kabartır? | maya | kum | sirke | yağ
-? Mikropların yayılmasını hangisi azaltır? | el yıkamak | aynı bardaktan içmek | ortak havlu | tırnak yemek
+? Mikropları görmek için ne kullanılır? | mikroskop | teleskop | dürbün | ayna = Mikroplar gözle görülemeyecek kadar küçüktür.
+? Yoğurt yapımında ne yardımcı olur? | yararlı bakteriler | virüsler | toz | tuz = Her mikrop zararlı değildir.
+? Eller en az kaç saniye yıkanmalı? | 20 | 2 | 5 | 1 = Bu süre sabunun mikropları uzaklaştırmasına yeter.
+? Aşı ne işe yarar? | hastalıktan korur | boyu uzatır | saçı boyar | acıktırır = Aşı, vücudu mikroba karşı önceden hazırlar.
+? Ekmek hamurunu ne kabartır? | maya | kum | sirke | yağ = Maya küçük bir canlıdır, gaz çıkararak hamuru kabartır.
+? Mikropların yayılmasını hangisi azaltır? | el yıkamak | aynı bardaktan içmek | ortak havlu | tırnak yemek = Mikroplar en çok ellerle taşınır.
 d Bütün mikroorganizmalar zararlıdır. | Y
 b Vücudu hastalıklara karşı hazırlamak için ___ yapılır. | aşı
 # Kuvvet ve Madde
@@ -135,12 +135,12 @@ b Vücudu hastalıklara karşı hazırlamak için ___ yapılır. | aşı
 - Sürtünme yürümemizi, fren yapmamızı sağlar.
 - Sürtünen yüzeyler ısınır: ellerini ovuştur, ısındığını hisset.
 ! Kışın lastiklere zincir takılması sürtünmeyi artırmak içindir.
-? Hangi yüzeyde top en uzağa gider? | cilalı parke | halı | çakıl | çim
-? Sürtünme neye karşı koyar? | harekete | ışığa | sese | renge
-? Ayakkabı tabanındaki dişler ne işe yarar? | sürtünmeyi artırır | azaltır | ışık yayar | ağırlığı yok eder
-? Makine yağlamak sürtünmeyi nasıl etkiler? | azaltır | artırır | değiştirmez | ısıyı yok eder
-? Elleri ovuşturunca ne olur? | ısınır | soğur | ıslanır | küçülür
-? Buzda yürümek neden zordur? | sürtünme azdır | sürtünme çoktur | hava yoktur | buz ağırdır
+? Hangi yüzeyde top en uzağa gider? | cilalı parke | halı | çakıl | çim = Kaygan yüzeyde sürtünme azdır.
+? Sürtünme neye karşı koyar? | harekete | ışığa | sese | renge = Sürtünme cismi yavaşlatır ve durdurur.
+? Ayakkabı tabanındaki dişler ne işe yarar? | sürtünmeyi artırır | azaltır | ışık yayar | ağırlığı yok eder = Böylece kaymadan yürürüz.
+? Makine yağlamak sürtünmeyi nasıl etkiler? | azaltır | artırır | değiştirmez | ısıyı yok eder = Yağ, parçaların birbirine değmesini azaltır.
+? Elleri ovuşturunca ne olur? | ısınır | soğur | ıslanır | küçülür = Sürtünme ısı oluşturur.
+? Buzda yürümek neden zordur? | sürtünme azdır | sürtünme çoktur | hava yoktur | buz ağırdır = Ayakkabı buza tutunamaz.
 d Pürüzlü yüzeylerde sürtünme fazladır. | D
 b Harekete karşı koyan yüzey kuvvetine ___ kuvveti denir. | sürtünme
 ## fn2-yercekimi | Yer Çekimi ve Ağırlık
@@ -149,12 +149,12 @@ b Harekete karşı koyan yüzey kuvvetine ___ kuvveti denir. | sürtünme
 - Bir cisme etki eden yer çekimi kuvveti onun ağırlığıdır; dinamometre ile ölçülür.
 - Kütle madde miktarıdır ve terazi ile ölçülür; kütle Ay'da da aynıdır, ağırlık ise azalır.
 ! Ay'da zıplasan Dünya'dakinden çok daha yükseğe çıkarsın.
-? Atılan taşın yere düşmesinin nedeni nedir? | yer çekimi | rüzgâr | sürtünme | ışık
-? Ağırlık ne ile ölçülür? | dinamometre | termometre | cetvel | iletki
-? Kütle ne ile ölçülür? | terazi | pusula | saat | metre
-? Ay'da ağırlığımız nasıl olur? | azalır | artar | aynı kalır | sıfırdan büyük artar
-? Yağmur damlaları neden aşağı iner? | yer çekimi | mıknatıs | ses | gölge
-? Kütle yerden yere değişir mi? | hayır | evet, her yerde | yalnız gece | yalnız yazın
+? Atılan taşın yere düşmesinin nedeni nedir? | yer çekimi | rüzgâr | sürtünme | ışık = Dünya her şeyi kendine doğru çeker.
+? Ağırlık ne ile ölçülür? | dinamometre | termometre | cetvel | iletki = Dinamometre kuvvet ölçer; ağırlık da bir kuvvettir.
+? Kütle ne ile ölçülür? | terazi | pusula | saat | metre = Ağırlığı ise dinamometre ölçer.
+? Ay'da ağırlığımız nasıl olur? | azalır | artar | aynı kalır | sıfırdan büyük artar = Ay'ın çekimi Dünya'nınkinin yaklaşık altıda biridir.
+? Yağmur damlaları neden aşağı iner? | yer çekimi | mıknatıs | ses | gölge = Dünya damlaları kendine çeker.
+? Kütle yerden yere değişir mi? | hayır | evet, her yerde | yalnız gece | yalnız yazın = Kütle madde miktarıdır; değişen ağırlıktır.
 d Ağırlık bir kuvvettir. | D
 b Dünya'nın cisimleri çekmesine yer ___ denir. | çekimi
 ## fn2-basit-makine | Basit Araçlar: Kaldıraç, Makara, Eğik Düzlem
@@ -163,12 +163,12 @@ b Dünya'nın cisimleri çekmesine yer ___ denir. | çekimi
 - Makara bayrağı direğe çekerken yön değiştirmemizi sağlar.
 - Eğik düzlem (rampa) ağır yükü yukarı çıkarmayı kolaylaştırır.
 ! Engelli rampaları eğik düzleme güzel bir örnektir.
-? Hangisi kaldıraç örneğidir? | makas | bardak | halı | ampul
-? Bayrak çekmek için ne kullanılır? | makara | pusula | süzgeç | pil
-? Ağır koliyi kamyona yüklemek için ne kullanılır? | rampa | ayna | huni | şemsiye
-? Basit araçların amacı nedir? | işi kolaylaştırmak | ses çıkarmak | ışık vermek | süs olmak
-? Tahterevalli hangi araca örnektir? | kaldıraç | makara | çark | eğik düzlem
-? Merdiven ve rampa hangi araca benzer? | eğik düzlem | makara | mıknatıs | terazi
+? Hangisi kaldıraç örneğidir? | makas | bardak | halı | ampul = Makasın kolları ortadaki vida çevresinde döner.
+? Bayrak çekmek için ne kullanılır? | makara | pusula | süzgeç | pil = İp aşağı çekilince bayrak yukarı çıkar.
+? Ağır koliyi kamyona yüklemek için ne kullanılır? | rampa | ayna | huni | şemsiye = Eğik yoldan itmek, dik kaldırmaktan kolaydır.
+? Basit araçların amacı nedir? | işi kolaylaştırmak | ses çıkarmak | ışık vermek | süs olmak = Aynı işi daha az kuvvetle yaparız.
+? Tahterevalli hangi araca örnektir? | kaldıraç | makara | çark | eğik düzlem = Ortadaki destek çevresinde iki ucu inip kalkar.
+? Merdiven ve rampa hangi araca benzer? | eğik düzlem | makara | mıknatıs | terazi = Yükseğe yavaş yavaş, az güçle çıkarız.
 d Basit araçlar hayatımızı kolaylaştırır. | D
 b Eğimli yüzeyden oluşan basit araca eğik ___ denir. | düzlem
 ## fn2-karisim-ayirma | Karışımları Ayırma Yöntemleri
@@ -177,12 +177,12 @@ b Eğimli yüzeyden oluşan basit araca eğik ___ denir. | düzlem
 - Mıknatısla ayırma: demir tozunu diğer maddelerden ayırır.
 - Buharlaştırma: suda çözünen tuzu geri kazandırır.
 ! Zeytinyağı ile su karışmaz; üstte kalan yağ ayrılabilir.
-? Un ile iri tanecikler nasıl ayrılır? | eleme | buharlaştırma | mıknatıs | dondurma
-? Demir tozu ile kum nasıl ayrılır? | mıknatıs | süzme | eleme yağla | ısıtma
-? Tuzlu sudan tuz nasıl elde edilir? | suyu buharlaştırarak | süzerek | eleyerek | mıknatısla
-? Haşlanmış makarna sudan nasıl ayrılır? | süzme | eleme | mıknatıs | yakma
-? Zeytinyağı suyun neresinde durur? | üstünde | dibinde | çözünür | kaybolur
-? Kumlu sudan kum nasıl ayrılır? | süzerek | mıknatısla | üfleyerek | dondurarak
+? Un ile iri tanecikler nasıl ayrılır? | eleme | buharlaştırma | mıknatıs | dondurma = Un elekten geçer, iri taneler üstte kalır.
+? Demir tozu ile kum nasıl ayrılır? | mıknatıs | süzme | eleme yağla | ısıtma = Mıknatıs demiri çeker, kum yerinde kalır.
+? Tuzlu sudan tuz nasıl elde edilir? | suyu buharlaştırarak | süzerek | eleyerek | mıknatısla = Su uçar, tuz kabın dibinde kalır.
+? Haşlanmış makarna sudan nasıl ayrılır? | süzme | eleme | mıknatıs | yakma = Süzgeç makarnayı tutar, su akar.
+? Zeytinyağı suyun neresinde durur? | üstünde | dibinde | çözünür | kaybolur = Zeytinyağı suya karışmaz ve sudan hafiftir.
+? Kumlu sudan kum nasıl ayrılır? | süzerek | mıknatısla | üfleyerek | dondurarak = Süzgeç kâğıdı kumu tutar, su geçer.
 d Suda çözünen tuz süzgeç kâğıdıyla ayrılabilir. | Y
 b Suyu uçurarak tuzu geri almaya ___ denir. | buharlaştırma
 ## fn2-hal-degisimi | Erime, Donma, Buharlaşma, Yoğuşma
@@ -191,12 +191,12 @@ b Suyu uçurarak tuzu geri almaya ___ denir. | buharlaştırma
 - Gazın ısı verip sıvı olmasına yoğuşma (yoğunlaşma) denir: soğuk bardağın dışındaki damlalar.
 - Saf su 0 °C'de donar, deniz seviyesinde 100 °C'de kaynar.
 ! Buz, su ve buhar aynı maddenin üç hâlidir.
-? Buzun suya dönmesine ne denir? | erime | donma | yoğuşma | süblimleşme
-? Saf su kaç derecede donar? | 0 | 100 | 50 | 10
-? Soğuk camda su damlaları oluşması hangi olaydır? | yoğuşma | erime | donma | buharlaşma
-? Asılan çamaşırın kuruması hangi olaydır? | buharlaşma | donma | yoğuşma | erime
-? Donan su ısı alır mı verir mi? | verir | alır | ne alır ne verir | yalnız alır
-? Saf su kaç derecede kaynar (deniz seviyesinde)? | 100 | 0 | 37 | 200
+? Buzun suya dönmesine ne denir? | erime | donma | yoğuşma | süblimleşme = Katıdan sıvıya geçişe erime denir.
+? Saf su kaç derecede donar? | 0 | 100 | 50 | 10 = 0 derecede su buza dönüşür.
+? Soğuk camda su damlaları oluşması hangi olaydır? | yoğuşma | erime | donma | buharlaşma = Havadaki su buharı soğuk cama değince sıvılaşır.
+? Asılan çamaşırın kuruması hangi olaydır? | buharlaşma | donma | yoğuşma | erime = Su, su buharı olup havaya karışır.
+? Donan su ısı alır mı verir mi? | verir | alır | ne alır ne verir | yalnız alır = Isı veren madde soğur; su sıvıdan katıya geçer.
+? Saf su kaç derecede kaynar (deniz seviyesinde)? | 100 | 0 | 37 | 200 = Kaynayan su hızla buhara dönüşür.
 d Erime sırasında madde ısı alır. | D
 b Gazın sıvıya dönüşmesine ___ denir. | yoğuşma/yoğunlaşma
 ## fn2-isi-sicaklik | Sıcaklık ve Termometre
@@ -205,12 +205,12 @@ b Gazın sıvıya dönüşmesine ___ denir. | yoğuşma/yoğunlaşma
 - Isı, sıcak maddeden soğuk maddeye doğru geçer.
 - Sağlıklı insanın vücut sıcaklığı yaklaşık 36,5 - 37 °C'dir.
 ! Ateşini ölçtüğünde 38 °C'nin üstündeyse büyüklerine haber ver.
-? Sıcaklık ne ile ölçülür? | termometre | terazi | metre | dinamometre
-? Isı hangi yöne akar? | sıcaktan soğuğa | soğuktan sıcağa | hiç akmaz | yalnız yukarı
-? Normal vücut sıcaklığı yaklaşık kaçtır? | 37 °C | 20 °C | 50 °C | 100 °C
-? Sıcak çaya konan metal kaşık ne olur? | ısınır | soğur | donar | erir
-? Sıcaklık birimi hangisidir? | derece Celsius | litre | newton | gram
-? Kışın kalın giyinmek neyi azaltır? | ısı kaybını | yer çekimini | ışığı | sesi
+? Sıcaklık ne ile ölçülür? | termometre | terazi | metre | dinamometre = Isı ile sıcaklık farklıdır; termometre sıcaklığı ölçer.
+? Isı hangi yöne akar? | sıcaktan soğuğa | soğuktan sıcağa | hiç akmaz | yalnız yukarı = İkisi aynı sıcaklığa gelene kadar ısı geçişi sürer.
+? Normal vücut sıcaklığı yaklaşık kaçtır? | 37 °C | 20 °C | 50 °C | 100 °C = 38 derecenin üstü ateş sayılır.
+? Sıcak çaya konan metal kaşık ne olur? | ısınır | soğur | donar | erir = Isı sıcak çaydan soğuk kaşığa geçer.
+? Sıcaklık birimi hangisidir? | derece Celsius | litre | newton | gram = Kısaca °C diye yazılır.
+? Kışın kalın giyinmek neyi azaltır? | ısı kaybını | yer çekimini | ışığı | sesi = Giysi ısı üretmez, vücudumuzun ısısını korur.
 d Sıcaklık termometre ile ölçülür. | D
 b Sıcaklığı ölçen araca ___ denir. | termometre
 # Teknoloji ve Çevre
@@ -220,12 +220,12 @@ b Sıcaklığı ölçen araca ___ denir. | termometre
 - Ay ışık kaynağı değildir; Güneş'ten aldığı ışığı yansıtır.
 - Gözümüz ışık olmadan göremez.
 ! Güneş'e doğrudan bakmak gözlere kalıcı zarar verir.
-? Hangisi doğal ışık kaynağıdır? | yıldız | fener | ampul | mum
-? Ay neden parlak görünür? | Güneş ışığını yansıtır | kendi ışığı vardır | içinde ateş vardır | elektrik kullanır
-? Hangisi yapay ışık kaynağıdır? | masa lambası | Güneş | ateş böceği | yıldırım
-? Ayna ışık kaynağı mıdır? | hayır, yansıtır | evet | yalnız gündüz | yalnız gece üretir
-? Karanlık odada neden göremeyiz? | ışık olmadığı için | ses olmadığı için | hava olmadığı için | renk çok olduğu için
-? Ateş böceği nasıl bir ışık kaynağıdır? | doğal | yapay | elektrikli | kaynak değil
+? Hangisi doğal ışık kaynağıdır? | yıldız | fener | ampul | mum = Yıldızlar kendi ışığını üretir; Güneş de bir yıldızdır.
+? Ay neden parlak görünür? | Güneş ışığını yansıtır | kendi ışığı vardır | içinde ateş vardır | elektrik kullanır = Ay kendisi ışık üretmez.
+? Hangisi yapay ışık kaynağıdır? | masa lambası | Güneş | ateş böceği | yıldırım = Yapay, insan yapımı demektir.
+? Ayna ışık kaynağı mıdır? | hayır, yansıtır | evet | yalnız gündüz | yalnız gece üretir = Ayna kendi ışığını üretmez.
+? Karanlık odada neden göremeyiz? | ışık olmadığı için | ses olmadığı için | hava olmadığı için | renk çok olduğu için = Cisimlerden gözümüze ışık gelirse onları görürüz.
+? Ateş böceği nasıl bir ışık kaynağıdır? | doğal | yapay | elektrikli | kaynak değil = Işığını kendi vücudunda üretir, insan yapımı değildir.
 d Ay bir ışık kaynağıdır. | Y
 b Kendi ışığını üreten cisimlere ışık ___ denir. | kaynağı
 ## fn2-ses-yayilma | Sesin Oluşumu ve Yayılması
@@ -234,12 +234,12 @@ b Kendi ışığını üreten cisimlere ışık ___ denir. | kaynağı
 - Kaynaktan uzaklaştıkça ses zayıflar.
 - Yüksek ses işitmeye zarar verebilir; kulaklığı kısık sesle kullanmalıyız.
 ! İpli bardak telefonu ile sesin katıda yayılışını deneyebilirsin.
-? Ses nasıl oluşur? | titreşimle | ışıkla | gölgeyle | ısıyla yalnız
-? Ses nerede yayılamaz? | boşlukta | havada | suda | demirde
-? Kaynaktan uzaklaşınca ses nasıl duyulur? | zayıf | güçlü | aynı | daha yakın
-? İşitme organımız hangisidir? | kulak | göz | burun | dil
-? Kulaklıkla nasıl müzik dinlenmeli? | kısık sesle | en yüksek sesle | uyurken sürekli | tek kulakla bağırtarak
-? Yankı nedir? | sesin engele çarpıp geri dönmesi | ışığın kırılması | suyun donması | telin kopması
+? Ses nasıl oluşur? | titreşimle | ışıkla | gölgeyle | ısıyla yalnız = Davulun derisi titrer, bu titreşim kulağımıza gelir.
+? Ses nerede yayılamaz? | boşlukta | havada | suda | demirde = Boşlukta sesi taşıyacak madde yoktur.
+? Kaynaktan uzaklaşınca ses nasıl duyulur? | zayıf | güçlü | aynı | daha yakın = Ses yayıldıkça gücünü yitirir.
+? İşitme organımız hangisidir? | kulak | göz | burun | dil = Kulaktaki zar titreşir, bilgi beyne gider.
+? Kulaklıkla nasıl müzik dinlenmeli? | kısık sesle | en yüksek sesle | uyurken sürekli | tek kulakla bağırtarak = Yüksek ses işitme kaybına yol açabilir.
+? Yankı nedir? | sesin engele çarpıp geri dönmesi | ışığın kırılması | suyun donması | telin kopması = Dağda bağırınca sesimizi yeniden duymamız buna örnektir.
 d Ses uzay boşluğunda yayılır. | Y
 b Ses, cisimlerin ___ si ile oluşur. | titreşme/titreşimi
 ## fn2-elektrik-guvenlik | Elektrik Güvenliği
@@ -248,12 +248,12 @@ b Ses, cisimlerin ___ si ile oluşur. | titreşme/titreşimi
 - Kablosu yıpranmış alet kullanılmaz; fiş kablodan çekilmez.
 - Kopmuş elektrik teline yaklaşılmaz; 112 aranıp büyüklere haber verilir.
 ! Pil ile yaptığımız deneyler güvenlidir ama şehir elektriğiyle deney yapılmaz.
-? Fişi prizden nasıl çekeriz? | gövdesinden tutarak | kablodan asılarak | ıslak elle | tel sokarak
-? Yerde kopuk tel görürsek ne yaparız? | uzak durup haber veririz | dokunuruz | üzerinden atlarız | suya atarız
-? Acil yardım numarası hangisidir? | 112 | 123 | 100 | 444
-? Hangisi tehlikelidir? | banyoda saç kurutma makinesini ıslak elle kullanmak | pil takmak | lambayı kapatmak | fişi çekili aleti silmek
-? Elektrikli deneylerde ne kullanmalıyız? | pil | priz | jeneratör | trafo
-? Yıpranmış kablo ne yapılmalı? | yetişkine söylenip değiştirilmeli | bantsız kullanılmalı | suda yıkanmalı | çekiştirilmeli
+? Fişi prizden nasıl çekeriz? | gövdesinden tutarak | kablodan asılarak | ıslak elle | tel sokarak = Kablodan çekersek tel kopabilir ve elektrik çarpabilir.
+? Yerde kopuk tel görürsek ne yaparız? | uzak durup haber veririz | dokunuruz | üzerinden atlarız | suya atarız = Tel elektrik taşıyor olabilir.
+? Acil yardım numarası hangisidir? | 112 | 123 | 100 | 444 = 112 bütün acil durumlar için aranır.
+? Hangisi tehlikelidir? | banyoda saç kurutma makinesini ıslak elle kullanmak | pil takmak | lambayı kapatmak | fişi çekili aleti silmek = Su elektriği iletir, çarpılma tehlikesi çok yüksektir.
+? Elektrikli deneylerde ne kullanmalıyız? | pil | priz | jeneratör | trafo = Priz elektriği çok güçlüdür, öldürebilir.
+? Yıpranmış kablo ne yapılmalı? | yetişkine söylenip değiştirilmeli | bantsız kullanılmalı | suda yıkanmalı | çekiştirilmeli = Açıkta kalan tele dokunan kişi çarpılır.
 d Islak elle prize dokunmak tehlikelidir. | D
 b Acil durumda aranan numara ___ dir. | 112
 ## fn2-bulus | Buluşlar ve Teknoloji
@@ -262,12 +262,12 @@ b Acil durumda aranan numara ___ dir. | 112
 - Bir buluş önce gözlem, sonra tasarım, deneme ve geliştirme aşamalarından geçer.
 - Teknoloji doğru kullanılırsa yararlı, yanlış kullanılırsa zararlı olabilir.
 ! Sen de evdeki bir soruna çözüm tasarla ve çizimini yap.
-? Ampulü geliştiren bilim insanı kimdir? | Edison | Newton | Darwin | Pisagor
-? Telefonun mucidi olarak kim bilinir? | Graham Bell | Einstein | Galilei | Arşimet
-? Yazının icadı neyi sağladı? | bilginin saklanmasını | uçmayı | elektriği | yağmuru
-? Bir tasarımda önce ne yapılır? | ihtiyaç belirlenir | satılır | atılır | boyanır
-? Tekerlek en çok neyi kolaylaştırdı? | taşımayı | görmeyi | koklamayı | uyumayı
-? Hangisi teknolojinin yanlış kullanımıdır? | saatlerce ekran başında kalmak | ödev araştırmak | yakınını aramak | hava durumuna bakmak
+? Ampulü geliştiren bilim insanı kimdir? | Edison | Newton | Darwin | Pisagor = Edison'un ampulü uzun süre yanabiliyordu.
+? Telefonun mucidi olarak kim bilinir? | Graham Bell | Einstein | Galilei | Arşimet = İlk telefon konuşmasını 1876'da yaptı.
+? Yazının icadı neyi sağladı? | bilginin saklanmasını | uçmayı | elektriği | yağmuru = Yazı sayesinde binlerce yıl öncesini öğrenebiliyoruz.
+? Bir tasarımda önce ne yapılır? | ihtiyaç belirlenir | satılır | atılır | boyanır = Neye gerek duyduğumuzu bilmeden çözüm tasarlayamayız.
+? Tekerlek en çok neyi kolaylaştırdı? | taşımayı | görmeyi | koklamayı | uyumayı = Tekerlek yaklaşık 5.000 yıl önce kullanılmaya başlandı.
+? Hangisi teknolojinin yanlış kullanımıdır? | saatlerce ekran başında kalmak | ödev araştırmak | yakınını aramak | hava durumuna bakmak = Göz, uyku ve ders düzenimiz bozulur.
 d Buluşlar ihtiyaçlardan doğabilir. | D
 b Yeni bir şeyi ilk kez bulup yapan kişiye ___ denir. | mucit
 ## fn2-kirlilik | Çevre Kirliliği
@@ -276,12 +276,12 @@ b Yeni bir şeyi ilk kez bulup yapan kişiye ___ denir. | mucit
 - Doğada plastik yüzlerce yıl kaybolmaz.
 - Toplu taşıma, geri dönüşüm ve tasarruf kirliliği azaltır.
 ! 1 litre atık yağ çok büyük miktarda suyu kirletebilir; atık yağı lavaboya dökme.
-? Egzoz dumanı en çok neyi kirletir? | havayı | müziği | kayayı | ışığı
-? Atık yağ ne yapılmalı? | biriktirip toplama noktasına verilmeli | lavaboya dökülmeli | toprağa gömülmeli | göle atılmalı
-? Doğada en uzun süre kalan hangisidir? | plastik | elma kabuğu | yaprak | ekmek
-? Gereksiz yanan sokak lambaları neye yol açar? | ışık kirliliğine | su kirliliğine | toprak kaymasına | donmaya
-? Hangisi kirliliği azaltır? | toplu taşıma | her yere araçla gitmek | çöpü yere atmak | musluğu açık bırakmak
-? Korna gereksiz çalınırsa ne olur? | ses kirliliği | ışık kirliliği | toprak kirliliği | erozyon
+? Egzoz dumanı en çok neyi kirletir? | havayı | müziği | kayayı | ışığı = Araçlar yakıt yakınca zararlı gazlar çıkar.
+? Atık yağ ne yapılmalı? | biriktirip toplama noktasına verilmeli | lavaboya dökülmeli | toprağa gömülmeli | göle atılmalı = Lavaboya dökülen yağ suları kirletir.
+? Doğada en uzun süre kalan hangisidir? | plastik | elma kabuğu | yaprak | ekmek = Plastiğin yok olması yüzlerce yıl sürebilir.
+? Gereksiz yanan sokak lambaları neye yol açar? | ışık kirliliğine | su kirliliğine | toprak kaymasına | donmaya = Hem enerji boşa gider hem yıldızlar görünmez.
+? Hangisi kirliliği azaltır? | toplu taşıma | her yere araçla gitmek | çöpü yere atmak | musluğu açık bırakmak = Yolda daha az araç olur, daha az duman çıkar.
+? Korna gereksiz çalınırsa ne olur? | ses kirliliği | ışık kirliliği | toprak kirliliği | erozyon = Yüksek ses insanları strese sokar.
 d Plastik doğada hemen yok olur. | Y
 b Atıkların işlenip yeniden kullanılmasına geri ___ denir. | dönüşüm
 ## fn2-enerji-tasarruf | Enerji Tasarrufu
@@ -290,12 +290,12 @@ b Atıkların işlenip yeniden kullanılmasına geri ___ denir. | dönüşüm
 - Güneş, rüzgâr ve su gibi kaynaklar yenilenebilir; kömür, petrol ve doğal gaz tükenebilir.
 - Enerji verimli (tasarruflu) ampul ve cihazlar daha az elektrik harcar.
 ! Buzdolabının kapağını uzun süre açık tutma.
-? Hangisi yenilenebilir kaynaktır? | rüzgâr | kömür | petrol | doğal gaz
-? Hangisi tükenebilir? | petrol | güneş | rüzgâr | akarsu
-? Tasarruf için ne yapılmalı? | boş odada lambayı kapatmak | tüm ışıkları açmak | televizyonu gece açık bırakmak | pencere açıkken ısıtmak
-? Güneş panelleri ne üretir? | elektrik | süt | kâğıt | taş
-? Hidroelektrik santraller neyi kullanır? | suyu | kömürü | odunu | petrolü
-? Gündüz odayı aydınlatmak için en iyisi? | perdeyi açmak | iki lamba yakmak | mum yakmak | fener tutmak
+? Hangisi yenilenebilir kaynaktır? | rüzgâr | kömür | petrol | doğal gaz = Rüzgâr, güneş ve su kullanmakla bitmez.
+? Hangisi tükenebilir? | petrol | güneş | rüzgâr | akarsu = Petrol, kömür ve doğal gaz kullandıkça azalır.
+? Tasarruf için ne yapılmalı? | boş odada lambayı kapatmak | tüm ışıkları açmak | televizyonu gece açık bırakmak | pencere açıkken ısıtmak = Kimse yokken yanan lamba enerjiyi boşa harcar.
+? Güneş panelleri ne üretir? | elektrik | süt | kâğıt | taş = Çatılarda gördüğümüz paneller güneş ışığını kullanır.
+? Hidroelektrik santraller neyi kullanır? | suyu | kömürü | odunu | petrolü = Akan suyun gücü çarkları çevirip elektrik üretir.
+? Gündüz odayı aydınlatmak için en iyisi? | perdeyi açmak | iki lamba yakmak | mum yakmak | fener tutmak = Gün ışığı bedavadır ve göze uygundur.
 d Güneş enerjisi yenilenebilir bir kaynaktır. | D
 b Enerjiyi boşa harcamamaya enerji ___ denir. | tasarrufu
 `);
@@ -307,12 +307,12 @@ yeniKonu("fen", `
 - Örnek: Bitkinin ışığa ihtiyacını denemek için iki saksıya aynı toprak ve suyu veririz; yalnız birini karanlığa koyarız.
 - Sonuçlar gözlemlenir, not edilir ve tahminle karşılaştırılır.
 ! Deneyleri büyük gözetiminde ve güvenlik kurallarına uyarak yap.
-? Deney ne ile başlar? | soruyla | sonuçla | tahtayla | ödülle
-? Deneyden önce yapılan tahmine ne denir? | hipotez | sonuç | veri yok | rapor
-? Adil deneyde kaç değişken değiştirilir? | bir | hepsi | hiç | beş
-? Işık deneyinde hangisi aynı tutulmaz? | ışık | toprak | su | saksı boyu
-? Gözlemler ne yapılmalı? | not edilmeli | unutulmalı | değiştirilmeli | saklanıp silinmeli
-? Tahmin yanlış çıkarsa ne olur? | yine yeni bir şey öğreniriz | deney boşa gider | sonucu uydururuz | kızarız
+? Deney ne ile başlar? | soruyla | sonuçla | tahtayla | ödülle = Örnek: "Bitki ışıksız büyür mü?"
+? Deneyden önce yapılan tahmine ne denir? | hipotez | sonuç | veri yok | rapor = Deneyle hipotezin doğru olup olmadığı görülür.
+? Adil deneyde kaç değişken değiştirilir? | bir | hepsi | hiç | beş = İki şeyi birden değiştirirsek farkın nedenini bilemeyiz.
+? Işık deneyinde hangisi aynı tutulmaz? | ışık | toprak | su | saksı boyu = Araştırılan şey değiştirilir, öteki koşullar aynı tutulur.
+? Gözlemler ne yapılmalı? | not edilmeli | unutulmalı | değiştirilmeli | saklanıp silinmeli = Yazılmayan gözlem unutulur ya da karışır.
+? Tahmin yanlış çıkarsa ne olur? | yine yeni bir şey öğreniriz | deney boşa gider | sonucu uydururuz | kızarız = Bilim insanları da yanıla yanıla doğruyu bulur.
 d Sonuç beklediğimiz gibi çıkmazsa onu değiştirmeliyiz. | Y
 b Deneyden önce yapılan tahmine ___ denir. | hipotez
 `);
@@ -324,12 +324,12 @@ yeniKonu("fen", `
 - Satürn halkalarıyla, Mars kızıl rengiyle tanınır.
 - Bilim insanları uzayı teleskop, uydu ve uzay araçlarıyla inceler.
 ! Gezegen sırasını "Me-Ve-Dü-Ma-Jü-Sa-Ur-Ne" diye ezberleyebilirsin.
-? Güneş sisteminde kaç gezegen vardır? | 8 | 5 | 10 | 12
-? En büyük gezegen hangisidir? | Jüpiter | Merkür | Dünya | Mars
-? Güneş'e en yakın gezegen hangisidir? | Merkür | Venüs | Neptün | Satürn
-? Kızıl gezegen hangisidir? | Mars | Uranüs | Jüpiter | Venüs
-? Halkalarıyla ünlü gezegen? | Satürn | Merkür | Dünya | Mars
-? Uzağı görmeye yarayan araç nedir? | teleskop | mikroskop | termometre | pusula
+? Güneş sisteminde kaç gezegen vardır? | 8 | 5 | 10 | 12 = En yakın Merkür, en uzak Neptün'dür.
+? En büyük gezegen hangisidir? | Jüpiter | Merkür | Dünya | Mars = İçine 1.000'den fazla Dünya sığar.
+? Güneş'e en yakın gezegen hangisidir? | Merkür | Venüs | Neptün | Satürn = Merkür aynı zamanda en küçük gezegendir.
+? Kızıl gezegen hangisidir? | Mars | Uranüs | Jüpiter | Venüs = Yüzeyindeki paslı toprak kırmızı görünür.
+? Halkalarıyla ünlü gezegen? | Satürn | Merkür | Dünya | Mars = Halkaları buz ve kaya parçalarından oluşur.
+? Uzağı görmeye yarayan araç nedir? | teleskop | mikroskop | termometre | pusula = Mikroskop çok küçükleri, teleskop uzaktakileri gösterir.
 d Güneş bir gezegendir. | Y
 b Güneş'ten üçüncü gezegen ___ dır. | Dünya
 `);

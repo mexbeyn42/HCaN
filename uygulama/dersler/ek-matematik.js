@@ -39,11 +39,11 @@ r yan | Çevremizdeki açılar | triangular-ruler:gönyede dik açı; pizza:dili
 [[aci 120]]
 ## mat-simetri
 r yan | Doğada simetri | butterfly:kelebek; snowflake:kar tanesi; maple-leaf:yaprak; lady-beetle:uğur böceği
-? Eşkenar üçgenin kaç simetri doğrusu vardır? | 3 | 1 | 2 | 6
-? Hangi harfin simetri doğrusu yoktur? | N | A | T | M
-? "8" rakamının kaç simetri doğrusu olabilir? | 2 | 0 | 5 | 8
-? Bir şeklin yarısı 6 birim kare ise simetriğiyle birlikte alanı kaç birim karedir? | 12 | 6 | 3 | 36
-? Simetri doğrusundan katlanan şekilde ne olur? | Parçalar üst üste gelir. | Şekil büyür. | Kenarlar kaybolur. | Şekil üçe bölünür.
+? Eşkenar üçgenin kaç simetri doğrusu vardır? | 3 | 1 | 2 | 6 = Üç kenarı eşittir; her köşeden karşı kenarın ortasına bir doğru çizilir.
+? Hangi harfin simetri doğrusu yoktur? | N | A | T | M = N katlanınca iki parçası üst üste gelmez.
+? "8" rakamının kaç simetri doğrusu olabilir? | 2 | 0 | 5 | 8 = 8 hem dikey hem yatay ortadan katlanabilir.
+? Bir şeklin yarısı 6 birim kare ise simetriğiyle birlikte alanı kaç birim karedir? | 12 | 6 | 3 | 36 = İki yarı eştir: 6 + 6 = 12.
+? Simetri doğrusundan katlanan şekilde ne olur? | Parçalar üst üste gelir. | Şekil büyür. | Kenarlar kaybolur. | Şekil üçe bölünür. = İki parça eş olduğu için tam örtüşür.
 ## mat-veri
 r akis | Verinin yolculuğu | raised-hand:Sor; clipboard:Tabloya yaz; bar-chart:Grafik çiz; light-bulb:Yorumla
 `);
