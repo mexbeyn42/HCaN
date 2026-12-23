@@ -116,7 +116,7 @@ async function uyeCihaz() {
   try {
     const l = (await cagir("emir_giris", "gecmis", { id: m[1] })).l;
     d.lastElementChild.innerHTML = l.length ? `<ul class="gir-l">${l.map(x => `<li>${cim(x.cihaz)}<span><b>${CIHAZ[x.cihaz]?.[0] || "Web"} · ${x.uygulama ? "Uygulama" : "Tarayıcı"}</b><small>${zaman(x.zaman)} · IP ${esc(x.ip || "-")} · ${esc(yer(x))}</small></span></li>`).join("")}</ul><p class="not">Konum IP adresinden tahmin edilir; özellikle mobil internette başka bir şehir görünebilir.</p>` : "<p>Henüz giriş kaydı yok.</p>";
-  } catch (x) { d.lastElementChild.innerHTML = `<p class="tip">${x.code === "PGRST202" ? "supabase/cihaz-rozet.sql dosyasını bir kez çalıştır." : esc(x.message)}</p>`; }
+  } catch (x) { d.lastElementChild.innerHTML = `<p class="tip">${x.code === "PGRST202" ? "supabase/kurulum.sql dosyasını bir kez çalıştır." : esc(x.message)}</p>`; }
 }
 
 // ---- Bağlama

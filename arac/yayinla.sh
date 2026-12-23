@@ -8,11 +8,12 @@ kl="${2:-$(mktemp -d)}"; mkdir -p "$kl"
 git archive HEAD:uygulama | tar -x -C "$kl"
 # sw.js'e sürüm yazılır: tarayıcı yeni yayını bu sayede fark eder.
 sed -i.bak "s/__SURUM__/$(git rev-parse --short HEAD)/" "$kl/sw.js"; rm -f "$kl/sw.js.bak"
+python3 arac/resim.py "$kl" || true
 node arac/paket.js "$kl"
 [ "$1" = hazirla ] && exit 0
 git fetch -q --depth=5 origin gh-pages
-# Eski index.html birkaç dakika daha tarayıcı önbelleğinde kalabilir: son yayınların paketleri de durur.
-for c in $(git rev-list -4 FETCH_HEAD); do
+# Eski index.html birkaç dakika daha tarayıcı önbelleğinde kalabilir: bir önceki yayının ve son 1 saattekilerin paketi de durur.
+for c in $( (git rev-list -1 FETCH_HEAD; git rev-list -4 --since="1 hour ago" FETCH_HEAD) | sort -u); do
   p=$(git show "$c:index.html" | grep -o 'paket-[0-9a-f]*\.js' | head -1 || true)
   if [ -n "$p" ] && [ ! -f "$kl/$p" ]; then git show "$c:$p" > "$kl/$p"; fi
 done

@@ -1,5 +1,5 @@
 // Üst şeritteki kutu: zil (bildirimler), zarf (mesajlar), sayfa (son konular). Yönetici buradan bildirim yayınlar.
-// Sunucu tarafı: supabase/bildirim-oyun.sql. Kurulmadıysa yalnız uygulamanın kendi bildirimleri görünür.
+// Sunucu tarafı: supabase/kurulum.sql. Kurulmadıysa yalnız uygulamanın kendi bildirimleri görünür.
 {
 const { $, app, esc } = App, { SB, form } = App.parca || {};
 if (SB) {
@@ -12,7 +12,7 @@ const SABIT = [
   { id: "u4", tur: "guncelleme", baslik: "Yeni masa oyunları: 101 Okey ve Kızma Birader", metin: "Boş yerlere robot oturur, arkadaşın gelince robotun yerini alır. Oyunlar artık rozet de kazandırıyor.", bag: "oyunlar", zaman: 1798022300 },
   { id: "u3", tur: "guncelleme", baslik: "Fiziki, siyasi ve coğrafi büyük haritalar", metin: "81 ilin ilçe haritaları da eklendi. İlini bul, ilçelerini öğren!", bag: "harita", zaman: 1798022200 }];
 const SAYFA = [["oyunlar", "Oyunlar"], ["kitaplar", "Kitaplarım"], ["harita", "Haritalar"], ["deneme", "Deneme sınavı"], ["sozluk", "Sözlük"], ["rehber", "Üyeler"], ["istek", "İstek"]];
-const kid = () => "bilgin-haber-" + App.uye.id, rpc = async (i, v = {}) => { const { data, error } = await SB.rpc("emir_haber", { i, v }); if (error) throw Object.assign(new Error(error.code === "PGRST202" ? "Bildirim bölümü sunucuda henüz kurulmadı. supabase/bildirim-oyun.sql dosyasını SQL Editor'de çalıştır." : /^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene."), { code: error.code }); return data; };
+const kid = () => "bilgin-haber-" + App.uye.id, rpc = async (i, v = {}) => { const { data, error } = await SB.rpc("emir_haber", { i, v }); if (error) throw Object.assign(new Error(error.code === "PGRST202" ? "Bildirim bölümü sunucuda henüz kurulmadı. supabase/kurulum.sql dosyasını SQL Editor'de çalıştır." : /^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene."), { code: error.code }); return data; };
 let H = null, kimin = null, acik = "", son = 0;
 /** H: { l: sunucudaki bildirimler, okundu: son okunan, ok: okunan sabitler, kurulu } */
 function hal() { if (kimin !== App.uye.id) { kimin = App.uye.id; H = { l: [], okundu: 0, ok: [], kurulu: null }; try { H = { ...H, ...JSON.parse(localStorage.getItem(kid())) }; } catch {} } return H; }
@@ -112,7 +112,7 @@ async function detay(id) {
 async function yayinla(id) {
   if (!App.izin("haber_yaz")) { location.replace("#duyurular"); return; }
   if (id && !hal().l.length) await yenile(true); const x = hal().l.find(x => String(x.id) === id) || { tur: "duyuru", baslik: "", metin: "", bag: "", onem: false };
-  app.innerHTML = `<div class="w nar"><h1>${id ? "Bildirimi düzenle" : "Bildirim yayınla"}</h1>${H.kurulu === false ? `<p class="tip"><b>Bir kez kurulum gerekiyor:</b> Supabase'de SQL Editor'ü aç, <b>supabase/bildirim-oyun.sql</b> dosyasının içeriğini yapıştır ve çalıştır. Sonra buradan yayınlayabilirsin.</p>` : ""}
+  app.innerHTML = `<div class="w nar"><h1>${id ? "Bildirimi düzenle" : "Bildirim yayınla"}</h1>${H.kurulu === false ? `<p class="tip"><b>Bir kez kurulum gerekiyor:</b> Supabase'de SQL Editor'ü aç, <b>supabase/kurulum.sql</b> dosyasının içeriğini yapıştır ve çalıştır. Sonra buradan yayınlayabilirsin.</p>` : ""}
     <form id="hf" class="blok kutu"><fieldset class="hf-t"><legend>Türü</legend>${Object.entries(TUR).map(([k, [a, c, s]]) => `<label style="--c:${c}"><input type="radio" name="tur" value="${k}" ${k === x.tur ? "checked" : ""}><span>${s} ${a}</span></label>`).join("")}</fieldset>
     <label class="al" for="hb1">Başlık<input id="hb1" name="baslik" required maxlength="100" autocomplete="off" value="${esc(x.baslik)}"></label><label class="al" for="hm1">Yazı (konu gibi uzun da olabilir; boş satır yeni paragraf açar)<textarea id="hm1" name="metin" rows="7" maxlength="6000">${esc(x.metin)}</textarea></label>
     <label class="al" for="hg1">Açılacak sayfa (istersen)<select id="hg1" name="bag"><option value="">Yok</option><optgroup label="Sayfalar">${SAYFA.map(([k, a]) => `<option value="${k}">${a}</option>`).join("")}</optgroup>${DERS.map(d => `<optgroup label="${esc(d.ad)}">${d.u.flatMap(u => u.k).map(t => `<option value="${t.id}">${esc(t.ad)}</option>`).join("")}</optgroup>`).join("")}</select></label>

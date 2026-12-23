@@ -23,7 +23,7 @@ async function yukle() {
     const b = profiller[App.uye?.id]; try { b ? localStorage.setItem("emir-ben", JSON.stringify(b)) : localStorage.removeItem("emir-ben"); } catch {}
     tazele(); ust(); } catch { istenen = null; }
 }
-// Öteki üyelerin resimleri: ekranda adı geçen ve resmi bilinmeyen üyeler toplanıp bir kerede istenir (supabase/bakim.sql).
+// Öteki üyelerin resimleri: ekranda adı geçen ve resmi bilinmeyen üyeler toplanıp bir kerede istenir (supabase/kurulum.sql).
 function fotoIste(id) {
   if (!SB || !App.uye || fotoYok || !id || sorulan.has(id)) return; sorulan.add(id); sira.push(id); clearTimeout(fotoZ); fotoZ = setTimeout(fotoAl, 120);
 }
@@ -138,7 +138,7 @@ async function aileYaz(el, p, benim) {
     if (!/kurulmadı/.test(x.message)) { el.innerHTML = ""; return; }
     // Sunucu güncellenmeden önce: öğrenci kendi bağlarını yine görür.
     l = benim && App.uye.baglar ? App.uye.baglar.map(b => ({ ...b, ogrencisi: false })) : [];
-    if (!l.length) { el.innerHTML = App.uye.rol === "yonetici" ? `<p class="tip">Bağlı kişiler için supabase/bildirim.sql dosyasını çalıştır.</p>` : ""; return; }
+    if (!l.length) { el.innerHTML = App.uye.rol === "yonetici" ? `<p class="tip">Bağlı kişiler için supabase/kurulum.sql dosyasını çalıştır.</p>` : ""; return; }
   }
   if (!el.isConnected) return;
   if (!l.length && p.rol === "yonetici") return;
@@ -160,7 +160,7 @@ async function bagKutu(el, u) {
     el.querySelector("#bl").innerHTML = baglar.map((b, i) => { const id = ogr ? b.takipci : b.ogrenci; return `<div class="cl row" style="margin-top:0">${avatar(id, ogr ? b.tad : b.oad)}<span style="flex:1"><a href="#uye-${esc(id)}">${isim(id, ogr ? b.tad : b.oad, ogr ? b.trol : "ogrenci")}</a><br><small>${esc(b.iliski || (ogr ? ROL[b.trol] : "Bağlantı"))}</small></span><button data-k="${i}">Bağı kaldır</button></div>`; }).join("") || "<p>Henüz bağlantı yok.</p>";
   };
   try { L = (await rpc("emir", "uyeler")).l.filter(x => x.id !== u.id); await yukle2(); }
-  catch (x) { el.querySelector("#bl").innerHTML = `<p class="tip">${esc(x.message)}${/kurulmadı/.test(x.message) ? " supabase/bag.sql dosyasını çalıştır." : ""}</p>`; return; }
+  catch (x) { el.querySelector("#bl").innerHTML = `<p class="tip">${esc(x.message)}${/kurulmadı/.test(x.message) ? " supabase/kurulum.sql dosyasını çalıştır." : ""}</p>`; return; }
   el.querySelector("#bl").onclick = async e => { const b = e.target.closest("[data-k]"); if (!b) return; b.disabled = true; const x = baglar[b.dataset.k]; try { await rpc("emir_bag", "kaldir", { takipci: x.takipci, ogrenci: x.ogrenci }); await yukle2(); mesaj("Bağ kaldırıldı."); } catch (y) { mesaj(y.message, 1); b.disabled = false; } };
   el.querySelector("#ba").oninput = e => {
     const q = duz(e.target.value).split(/\s+/).filter(Boolean); el.querySelector("#bc").innerHTML = ""; mesaj("");
@@ -194,7 +194,7 @@ async function hesapKutu(el, u, yet) {
   }
   const hb = el.querySelector("#hb");
   try { const j = await rpc("emir_yonet", "bilgi", { id: u.id }); hb.innerHTML = `<ul class="les"><li><b>E-posta:</b> ${esc(u.kad)}</li><li><b>Kayıt tarihi:</b> ${tarih(j.kayit)}</li><li><b>Son giriş:</b> ${tarih(j.giris)}</li><li><b>E-posta doğrulaması:</b> ${j.dogrulandi ? "yapılmış" : "yapılmamış"}</li></ul>`; }
-  catch (x) { hb.innerHTML = `<p class="tip">${esc(x.message)}${/kurulmadı/.test(x.message) ? " supabase/panel.sql dosyasını çalıştır." : ""}</p>`; }
+  catch (x) { hb.innerHTML = `<p class="tip">${esc(x.message)}${/kurulmadı/.test(x.message) ? " supabase/kurulum.sql dosyasını çalıştır." : ""}</p>`; }
 }
 
 let pAra = ""; // panelin parçaları; çerçevesi yonetim.js içinde
@@ -232,7 +232,7 @@ async function ayarSekme(yp, u) {
   form(yp.querySelector("#du"), async v => { await rpc("emir_yonet", "duyuru-yaz", { m: v.m || "" }); return v.m.trim() ? "Duyuru yayında." : "Duyuru kaldırıldı."; });
   yp.querySelector("#ka").onclick = async e => { e.target.disabled = true; try { await rpc("emir", "kayit-ayar", { acik: u.acik ? 0 : 1 }); App.git(false); } catch (x) { e.target.textContent = x.message; } };
   try { const j = await rpc("emir_yonet", "duyuru"); const t = yp.querySelector("#dm"); if (t && !t.value) t.value = j.duyuru; }
-  catch (x) { const f = yp.querySelector("#du .fb"); if (f) { f.className = "fb b"; f.textContent = x.message + (/kurulmadı/.test(x.message) ? " supabase/panel.sql dosyasını çalıştır." : ""); } }
+  catch (x) { const f = yp.querySelector("#du .fb"); if (f) { f.className = "fb b"; f.textContent = x.message + (/kurulmadı/.test(x.message) ? " supabase/kurulum.sql dosyasını çalıştır." : ""); } }
 }
 
 async function istSekme(yp, u) {
@@ -243,7 +243,7 @@ async function istSekme(yp, u) {
   const sira = (k, yaz) => L.filter(x => x.rol === "ogrenci" && +x[k]).sort((a, b) => b[k] - a[k]).slice(0, 10).map(x => `<li><a href="#uye-${esc(x.id)}">${isim(x.id, x.ad, x.rol)}</a>: <b>${yaz(x[k])}</b></li>`).join("") || "<li>Henüz veri yok.</li>";
   const bek = L.filter(x => x.durum === "bekliyor"), T = Object.values(KONU), enc = j ? Math.max(1, ...j.gunler.map(g => +g.sn)) : 1;
   const sozSay = Object.values(SOZLUK_SAYI).reduce((n, x) => n + x, 0);
-  $("#yp").innerHTML = (hata ? `<p class="tip">${esc(hata)} Ayrıntılı bölümler için supabase/profil.sql dosyasını çalıştır.</p>` : "") +
+  $("#yp").innerHTML = (hata ? `<p class="tip">${esc(hata)} Ayrıntılı bölümler için supabase/kurulum.sql dosyasını çalıştır.</p>` : "") +
     `<div class="row"><a class="btn" href="#iletisim">Mesajlar${j && +j.mesaj ? ` <b class="rozet">${+j.mesaj}</b>` : ""}</a><a class="btn" href="#cevrim">Çevrim içi</a><button id="csv">Üye listesini indir</button><button id="yn">Yenile</button></div>
     <h2>Üyeler</h2>${kutu([["Toplam", L.length], ["Çevrim içi", acik.length], ["Onay bekleyen", bek.length], ["Askıda", say(x => x.durum === "askida")], ...Object.entries(ROL).map(([k, a]) => [a, say(x => x.rol === k)])])}
     <h2>Çalışmalar (toplam)</h2>${kutu([["Çalışma", dkYaz(top("sn"))], ["Bugün", dkYaz(top("bugun"))], ["Ders dinleme", dkYaz(top("dinle"))], ["Cevaplanan soru", top("cevap")], ["Çözülen test", top("test")], ["Başarı", top("soru") ? "%" + Math.round(top("dogru") / top("soru") * 100) : "-"]])}
@@ -286,7 +286,7 @@ async function sureYaz(el, id) {
   if (!el) return;
   setTimeout(() => { if (el.isConnected) atim().then(() => sureYaz(el, id)); }, 6e4);
   try { const j = await rpc("emir_sayac", "sure", { id }); el.innerHTML = `<div class="say"><div><b>${dkYaz(j.sn)}</b>Sitede geçirilen zaman</div></div>`; }
-  catch (x) { el.innerHTML = App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? `<p class="tip">Süre sayacı için supabase/sayac.sql dosyasını çalıştır.</p>` : ""; }
+  catch (x) { el.innerHTML = App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? `<p class="tip">Süre sayacı için supabase/kurulum.sql dosyasını çalıştır.</p>` : ""; }
 }
 
 // Ana sayfanın en altı: forum tarzı sayı kartları
@@ -322,7 +322,7 @@ new MutationObserver(anaEk).observe(app, { childList: true });
 // Üye sayfasında yönetici: resim, profil, kişisel bilgiler ve e-posta.
 const KANG = ["A Rh+", "A Rh-", "B Rh+", "B Rh-", "AB Rh+", "AB Rh-", "0 Rh+", "0 Rh-"];
 App.uyeDuzen = async (el, m) => {
-  let j; try { j = await rpc("emir_uye", "al", { id: m.id }); } catch (x) { el.innerHTML = `<p class="tip">${/kurulmadı/.test(x.message) ? "Resim, bilgi ve e-posta değiştirmek için supabase/uye-yonetim.sql dosyasını bir kez çalıştır." : esc(x.message)}</p>`; return; }
+  let j; try { j = await rpc("emir_uye", "al", { id: m.id }); } catch (x) { el.innerHTML = `<p class="tip">${/kurulmadı/.test(x.message) ? "Resim, bilgi ve e-posta değiştirmek için supabase/kurulum.sql dosyasını bir kez çalıştır." : esc(x.message)}</p>`; return; }
   if (!el.isConnected) return;
   const p = j.profil, ek = j.ek, al = (ad, yazi, deger, ozn = "") => `<label class="al" for="u-${ad}">${yazi}<input id="u-${ad}" name="${ad}" value="${esc(deger || "")}" ${ozn}></label>`;
   const bolum = (b, ic) => `<details class="ac"><summary>${b}</summary>${ic}</details>`, son = '<button class="pri">Kaydet</button><div class="fb" aria-live="polite"></div>';

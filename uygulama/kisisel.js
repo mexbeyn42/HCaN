@@ -10,7 +10,7 @@ const AYARLAR = [
   ["Köşeler", "bilgin-kose", [["keskin", "Keskin"], ["", "Az yuvarlak"], ["yuvarlak", "Yuvarlak"]]],
   ["Bildirim sesi", "bilgin-ses", [["", "Açık"], ["kapali", "Kapalı"]]],
   ["Hareketler", "bilgin-hareket", [["", "Açık"], ["az", "Kapalı"]]],
-  ["Konulardaki yardımcı (Ataç)", "bilgin-atac", [["", "Açık"], ["kapali", "Kapalı"]]]
+  ["Yardımcı arkadaş (Ataç)", "bilgin-atac", [["", "Açık"], ["kapali", "Kapalı"]]]
 ];
 const sv = p => `<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const al = k => { const v = AY.get(k) || ""; return k === "sinif4-renk" && !RENK.some(r => r[0] === v) || k === "sinif4-tema" && v === "light" ? "" : v; };

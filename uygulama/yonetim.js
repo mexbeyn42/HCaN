@@ -1,7 +1,7 @@
-// İzinler ve yönetici paneli (XenForo düzeni): sol menü, grup / üye izinleri (Evet, Hayır, Asla), ek gruplar, izin analizi, kayıtlar. Sunucu tarafı: supabase/yonetim.sql.
+// İzinler ve yönetici paneli (XenForo düzeni): sol menü, grup / üye izinleri (Evet, Hayır, Asla), ek gruplar, izin analizi, kayıtlar. Sunucu tarafı: supabase/kurulum.sql.
 {
 const { $, app, esc } = App, { SB, form } = App.parca || {};
-const SAKLA = "bilgin-izin", STIL = "bilgin-kapali", YOL = "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/yonetim.sql", EDITOR = "https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy/sql/new";
+const SAKLA = "bilgin-izin", STIL = "bilgin-kapali", YOL = "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/kurulum.sql", EDITOR = "https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy/sql/new";
 const masa = id => !!App.masa && Object.hasOwn(App.masa.MASA, id), oyunlar = m => Object.keys(App.oyun.OYUN).filter(k => masa(k) === m);
 // [ad, başlık, açıklama, simge, bu sayfa mı?, gizlenecek ögeler]
 const B = [
@@ -137,7 +137,7 @@ function kabuk(k) {
 }
 
 // ---- Sunucu durumu: Supabase (emir_sunucu) ve GitHub'ın herkese açık bilgileri
-const GH = "https://api.github.com/repos/mexbeyn42/HCaN", SQL2 = "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/sunucu.sql", MB = 1048576;
+const GH = "https://api.github.com/repos/mexbeyn42/HCaN", SQL2 = YOL, MB = 1048576;
 const boy = b => b >= 1024 * MB ? (b / MB / 1024).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " GB" : b >= MB ? (b / MB).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " MB" : Math.ceil(b / 1024).toLocaleString("tr-TR") + " KB";
 const blok = (ad, ic, ek = "") => `<section class="blk"><h2>${ad}${ek}</h2>${ic}</section>`, ds = (a, b) => `<div class="blk-s"><span>${a}</span><b>${b}</b></div>`;
 const kur2 = `<div class="blk-i"><b>Bu bölüm için küçük bir kurulum gerekiyor.</b><br>1. <a href="${SQL2}" target="_blank" rel="noopener">Kurulum dosyasını aç</a>, tamamını kopyala.<br>2. <a href="${EDITOR}" target="_blank" rel="noopener">SQL Editor'ü aç</a>, yapıştır, <b>Run</b>'a bas.<br>3. Bu sayfayı yenile.</div>`;
@@ -231,7 +231,6 @@ function saglik(j, g, ek) {
   const s = L.some(x => x[0] === "kotu") ? "kotu" : L.some(x => x[0] === "orta") ? "orta" : "iyi";
   return blok("Sunucu sağlığı", `<div class="sgl" data-h="${s}">${simge("nabiz")}<b>${{ iyi: "Her şey yolunda", orta: "Göz atman gereken bir yer var", kotu: "Sorun var" }[s]}</b></div><div class="sgl-l">${L.map(([h, a, b]) => `<div data-h="${h}"><small>${a}</small><b>${b}</b><span>${{ iyi: "✓ İyi", orta: "! Dikkat", kotu: "✕ Kötü" }[h]}</span></div>`).join("")}</div><p class="blk-i"><a href="#panel-sunucu">Ayrıntılı rapor</a> · <a href="#panel-temizlik">Temizlik</a></p>`);
 }
-const kur3 = kur2.replace(SQL2, "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/alan.sql");
 // Katmansız yazı kalmasın: Admin sayfalarındaki başlık ve altındakiler beyaz bir bölüme alınır.
 function katman(k) {
   let b = null; for (const c of [...k.childNodes]) {
@@ -244,7 +243,7 @@ new MutationObserver(() => { if (kok.classList.contains("yonet")) document.query
 
 /** Artık kayıtlar: işaretlenen bölümler silinir. Sunucuda eski sürüm varsa (k yok) hepsi birlikte silinir. */
 async function artikS(sil) {
-  const e = $("#tms"); let j; try { j = await rpc(sil ? "sil" : "say", sil?.length ? { l: sil } : {}, "emir_temizlik"); if (sil) { const n = j.n; j = await rpc("say", {}, "emir_temizlik"); j.s = n; } } catch (x) { if (e?.isConnected) e.innerHTML = /kurulmadı/.test(x.message) ? kur3 : `<p class="blk-i">${esc(x.message)}</p>`; return; } if (!e?.isConnected) return;
+  const e = $("#tms"); let j; try { j = await rpc(sil ? "sil" : "say", sil?.length ? { l: sil } : {}, "emir_temizlik"); if (sil) { const n = j.n; j = await rpc("say", {}, "emir_temizlik"); j.s = n; } } catch (x) { if (e?.isConnected) e.innerHTML = /kurulmadı/.test(x.message) ? kur2 : `<p class="blk-i">${esc(x.message)}</p>`; return; } if (!e?.isConnected) return;
   const sec = j.l.some(x => x.k), n_ = x => (+x).toLocaleString("tr-TR");
   e.innerHTML = (j.s != null ? `<p class="blk-ok">${j.s ? n_(j.s) + " artık kayıt silindi." : "Silinecek bir şey kalmamıştı."}</p>` : "") + j.l.map(x => sec ? `<label class="art"><input type="checkbox" value="${esc(x.k)}"${+x.n ? " checked" : " disabled"}><span>${esc(x.ad)}</span><b>${n_(x.n)}</b><small>${+x.n ? boy(+x.b) : "temiz"}</small></label>` : ds(esc(x.ad), n_(x.n))).join("") + '<p class="blk-i">Üyelere, mesajlara, test sonuçlarına ve ders ilerlemesine dokunulmaz. Açılan yer yeni kayıtlar için kullanılır; ölçülen boyut hemen küçülmeyebilir.</p><p class="blk-i"><button type="button" class="pri"></button></p>';
   const b = e.querySelector("button"), secili = () => [...e.querySelectorAll("input:checked")].map(x => x.value), yaz_ = () => { const s = secili(), t = sec ? j.l.reduce((a, x) => a + (s.includes(x.k) ? +x.n : 0), 0) : +j.n; b.disabled = !t; b.textContent = t ? n_(t) + " artık kaydı sil" : +j.n ? "Bir bölüm seç" : "Temiz, silinecek kayıt yok"; };
@@ -275,7 +274,7 @@ Object.assign(SEKME, {
     yp.innerHTML = `<div id="sba">${blok("Doluluk", '<p class="blk-i">Ölçülüyor…</p>')}</div>` + blok("Artık kayıtları temizle", '<div id="tms"><p class="blk-i">Sayılıyor…</p></div>') + '<div id="sbd"></div><div id="sbt"></div>' + blok("Supabase'de aç", `<p class="blk-i"><a href="${PRJ}/database/tables" target="_blank" rel="noopener">Tablolar</a> · <a href="${PRJ}/storage/buckets" target="_blank" rel="noopener">Dosyalar</a> · <a href="${EDITOR}" target="_blank" rel="noopener">SQL Editor</a> · <a href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noopener">Kullanım ve sınırlar</a></p>`);
     artikS();
     const ciz = async not => {
-      let j, ek = ""; try { j = await rpc("al", {}, "emir_alan"); } catch (x) { ek = /kurulmadı/.test(x.message) ? kur3 : `<p class="blk-i">${esc(x.message)}</p>`; j = await sunucuAl().catch(() => null); } if (!yp.isConnected) return;
+      let j, ek = ""; try { j = await rpc("al", {}, "emir_alan"); } catch (x) { ek = /kurulmadı/.test(x.message) ? kur2 : `<p class="blk-i">${esc(x.message)}</p>`; j = await sunucuAl().catch(() => null); } if (!yp.isConnected) return;
       const T = j?.tablo || [], top = T.reduce((a, t) => a + +t.b, 0), sat = t => `<tr><td>${TABLO[t.ad] || esc(t.ad)}</td><td>${t.n == null ? "–" : n_(t.n)}</td><td>${boy(+t.b)}</td></tr>`, tab = l => `<table class="blk-t sbt"><tr><th>Kayıt</th><th>Satır</th><th>Boyut</th></tr>${l.map(sat).join("")}</table>`;
       $("#sba").innerHTML = blok("Doluluk", ek + (j ? olcek("Veritabanı", +j.vt, 500 * MB, "", PRJ + "/database/tables") + olcek("Dosya deposu", +j.dosya.b, 1024 * MB, n_(j.dosya.n) + " dosya", PRJ + "/storage/buckets") + (j.bos ? ds("Uygulamanın kayıtları:", boy(T.filter(t => t.ad.startsWith("public.")).reduce((a, t) => a + +t.b, 0))) + ds("Üyelik ve oturum sistemi:", boy(T.filter(t => t.ad.startsWith("auth.")).reduce((a, t) => a + +t.b, 0))) + ds("Supabase'in kendi dosyaları:", boy(Math.max(0, j.vt - top))) : "") + '<p class="blk-i">Sınırlar ücretsiz plana göredir. Supabase\'in kendi dosyaları silinemez; boş bir projede de yer kaplar.</p>' : ""));
       if (!j) return;

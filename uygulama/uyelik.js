@@ -58,7 +58,7 @@ App.menuCiz = menuCiz;
 function iceri(j) {
   bildirim = null; App.uye = j.uye; ayarla("sinif4-uye", JSON.stringify(j.uye));
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
-  menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle(); App.bellekIsit?.(); App.ayarAl?.();
+  menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle(); App.bellekIsit?.(); App.ayarAl?.(); App.atacKarsila?.();
 }
 function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust8", null); ayarla("bilgin-kapali", null); $("#kpl")?.remove(); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
 
@@ -105,7 +105,7 @@ App.sayfa.yukle = () => { app.innerHTML = `<div class="w nar"><h1>Uygulamayı y�
 function form(f, is) { f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button:not([type=button])"), m = f.querySelector(".fb"); if (b.disabled) return; b.disabled = true; m.className = "fb"; m.textContent = "Bekle..."; try { const s = await is(Object.fromEntries(new FormData(f))); m.className = "fb g"; m.textContent = s || ""; } catch (x) { m.className = "fb b"; m.textContent = x.message; } b.disabled = false; }; }
 const alan = (id, ad, ek, not) => `<label class="al" for="${id}">${ad}<input id="${id}" name="${id}" required ${ek}>${not ? `<small>${not}</small>` : ""}</label>`;
 
-// ---- Nick: kayıtta boş mu diye bakılır, girişte şifre doğruysa sunucu giriş e-postasını verir (supabase/nick.sql).
+// ---- Nick: kayıtta boş mu diye bakılır, girişte şifre doğruysa sunucu giriş e-postasını verir (supabase/kurulum.sql).
 async function nick(i, v) {
   const { data, error, status } = await SB.rpc("emir_nick", { i, v }); if (!error) return data;
   if (!status) throw AG(); if (error.code === "PGRST202") return i === "gir" ? { hata: "Nick ile giriş henüz açılmadı. E-posta adresinle gir." } : {};
@@ -133,7 +133,7 @@ document.addEventListener("click", e => { const b = e.target.closest?.("[data-go
 const gozlu = s => s.replace(/<\/label>/, '<button type="button" data-goz aria-pressed="false">Göster</button></label>').replace('class="al ik"', 'class="al ik goz"');
 const sekmeler = kayit => `<div class="krs-s" role="group" aria-label="Giriş ya da kayıt"><button type="button" id="sg" aria-pressed="${kayit === false}">Giriş yap</button><button type="button" id="sk" aria-pressed="${kayit === true}">Kayıt ol</button></div>`;
 
-// ---- Google bot doğrulaması: yönetici panelden anahtar girince kayıt formunda çıkar; sonucu sunucu Google'a sorar (supabase/yonetim.sql).
+// ---- Google bot doğrulaması: yönetici panelden anahtar girince kayıt formunda çıkar; sonucu sunucu Google'a sorar (supabase/kurulum.sql).
 let gyuk = null, gno = null;
 const googleYukle = () => gyuk ||= new Promise((ok, hata) => { window.bilginBot = () => ok(window.grecaptcha); const x = document.createElement("script"); x.src = "https://www.google.com/recaptcha/api.js?onload=bilginBot&render=explicit&hl=tr"; x.onerror = () => { gyuk = null; x.remove(); hata(); }; document.head.append(x); });
 async function botKur() {
@@ -180,7 +180,7 @@ function giris(sek) {
       if (d.session) { await Promise.race([SB.functions.invoke("bildir", { body: { is: "gonder", kanal: "iletisim" } }).catch(() => {}), new Promise(t => setTimeout(t, 4000))]); await cikisYap(); bildirim = ["Kaydın alındı. Yönetici onaylayınca nick'in ya da e-posta adresin ve şifrenle giriş yapabilirsin."]; giris(); return; }
       $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(email)} adresine doğrulama bağlantısı gönderdik.</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra nick'in ya da e-posta adresinle giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return;
     }
-    try { sonPosta = await girisPosta((v.eposta || "").trim(), v.sifre); await yetki(SB.auth.signInWithPassword({ email: sonPosta, password: v.sifre })); iceri(await uyeAl()); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
+    try { sonPosta = await girisPosta((v.eposta || "").trim(), v.sifre); await yetki(SB.auth.signInWithPassword({ email: sonPosta, password: v.sifre })); iceri(await uyeAl()); App.atacKarsila?.(true); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
     if (!Object.hasOwn(KONU, location.hash.slice(1))) location.hash = ""; App.git();
   });
 }

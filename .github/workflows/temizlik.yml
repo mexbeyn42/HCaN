@@ -29,12 +29,16 @@ jobs:
           eski=$(git rev-parse HEAD)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          yeni=$(git commit-tree "HEAD^{tree}" -m "$(git log -1 --format=%s)")
+          # Eski sayfayı açık tutan kalmasın diye önceki paket, yayından 15 dakika sonra silinir.
+          if [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 900 ]; then
+            for p in paket-*.js; do grep -q "$p" index.html || git rm -q "$p"; done
+          fi
+          yeni=$(git commit-tree "$(git write-tree)" -m "$(git log -1 --format=%s)")
           git push --force-with-lease=gh-pages:$eski origin "$yeni:refs/heads/gh-pages"
       - name: Derleme artıkları ve önbellek
         run: |
-          sinir=$(date -u -d '1 day ago' +%FT%TZ)
-          gh api "repos/$R/actions/artifacts?per_page=100" --jq ".artifacts[] | select(.created_at < \"$sinir\") | .id" > artik.txt
+          # Yayınlanmış sitenin kopyalarıdır; sonuncusu dışında gerekmez.
+          gh api "repos/$R/actions/artifacts?per_page=100" --jq '.artifacts | sort_by(.created_at) | reverse | .[1:][] | .id' > artik.txt
           gh api "repos/$R/actions/caches?per_page=100" --jq '.actions_caches[].id' > onbellek.txt
           echo "Derleme artığı: $(wc -l < artik.txt), önbellek: $(wc -l < onbellek.txt)"
           [ "$DENEME" = true ] && exit 0

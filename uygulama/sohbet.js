@@ -7,7 +7,7 @@ async function rpc(i, v) {
   if (!error) return data;
   throw new Error(error.code === "PGRST202" ? "Bu bölüm henüz kurulmadı." : /^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene.");
 }
-const kurulum = x => esc(x.message) + (App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? " supabase/mesaj-koruma.sql dosyasını çalıştır." : "");
+const kurulum = x => esc(x.message) + (App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? " supabase/kurulum.sql dosyasını çalıştır." : "");
 const resimHam = k => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(k.foto || "") ? `<img class="av" src="${k.foto}" alt="">` : `<span class="av" aria-hidden="true">${esc((App.kisi?.kisa(k.id, k.ad, k.nick) || k.ad || "?").charAt(0).toLocaleUpperCase("tr"))}</span>`;
 const resim = k => App.kisi?.nokta(k.id, resimHam(k)) || resimHam(k);
 const ad = k => App.kisi.isim(k.id, k.ad, k.rol, k.nick);
@@ -94,7 +94,7 @@ let ara = "";
 async function rehber() {
   app.innerHTML = `<div class="w"><h1>Üyeler</h1><label class="al" for="ra">Ada göre ara<input id="ra" type="search" autocomplete="off" value="${esc(ara)}"></label><div id="rl"><p>Yükleniyor...</p></div></div>`;
   let j; try { const { data, error } = await SB.rpc("emir_rehber", { i: "liste", v: {} }); if (error) throw new Error(error.code === "PGRST202" ? "Bu bölüm henüz kurulmadı." : "Bağlanılamadı. Biraz sonra yeniden dene."); j = data; }
-  catch (x) { if ($("#rl")) $("#rl").innerHTML = `<p class="tip">${esc(x.message)}${App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? " supabase/uyeler-dosya.sql dosyasını çalıştır." : ""}</p>`; return; }
+  catch (x) { if ($("#rl")) $("#rl").innerHTML = `<p class="tip">${esc(x.message)}${App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? " supabase/kurulum.sql dosyasını çalıştır." : ""}</p>`; return; }
   const duz = t => String(t).toLocaleLowerCase("tr");
   const ciz = () => {
     const el = $("#rl"); if (!el) return;
