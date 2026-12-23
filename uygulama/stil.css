@@ -738,7 +738,7 @@ header .logo{display:flex;align-items:center;gap:8px;min-width:0;flex:none;margi
 #ust #ada #zk button:first-child{border-radius:12px 0 0 12px!important}#ust #ada :is(#zk button,#kis)[aria-expanded=true]{background:#5f6b80;color:#fff}
 #ust #ada #adm{flex-direction:column;gap:1px;width:46px;text-decoration:none;font-size:11px;font-weight:800;line-height:1}#ust #ada #adm svg{width:20px;height:20px}#ada #adm .rozet{position:absolute;top:-5px;right:-3px}
 #ada #ben>span:not(.dotw){display:none}#ada #ben .av{max-width:100%}#ada #ben{position:relative;display:flex;align-items:center;margin:0;padding:0 5px;text-decoration:none;line-height:1.15}#ada #ben .av{width:34px;height:34px;border-radius:9px!important}
-@media(min-width:701px){#ust #ada #adm{flex-direction:row;gap:5px;width:auto;padding:0 10px;font-size:14px}#ada #ben{padding:0 6px 0 8px}}
+@media(min-width:701px){#ust #ada #adm{flex-direction:row;gap:5px;width:auto!important;padding:0 10px!important;font-size:14px}#ada #ben{padding:0 6px 0 8px}}
 @media(max-width:560px){header>nav{gap:4px;padding-inline:4px}header .logo{flex:1 1 0;overflow:hidden}header .logo span{display:none}header .logo img{width:100%;max-width:92px;height:auto}#ust button#md{width:38px}#ust #ada :is(#zk button,.gg,#kis){width:35px}#ust #ada #adm{width:38px;font-size:10px}#ada #ben{padding:0 4px}}
 @media(max-width:374px){#ust #ada :is(#zk button,.gg,#kis){width:32px}#ust #ada #adm{width:34px}#ada #ben .av{width:30px;height:30px}#ada :is(#zk,.gg,#kis) svg{width:20px;height:20px}}
 /* Kişiselleştirme paneli */
@@ -784,3 +784,4 @@ header .logo{display:flex;align-items:center;gap:8px;min-width:0;flex:none;margi
 html{-webkit-tap-highlight-color:transparent}header .logo{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}header .logo:is(:hover,:active,:focus:not(:focus-visible)){background:none;outline:0;box-shadow:none}header .logo:active img{opacity:.75}
 .yonet #konum nav:not(:has(a)){display:none}
 #app .hv-bos{max-width:none}
+:root:not(.yonet) #app #syc .krlar>.kr{margin:0}#app #syc{padding-top:var(--ara)!important}
