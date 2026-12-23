@@ -45,16 +45,16 @@ ek(`
 - Karşıya geçmeden önce dur, sola, sağa, tekrar sola bak.
 - Yaya geçidi, üst geçit ve alt geçit güvenli geçiş yerleridir.
 ? Yayalar için kırmızı ışık yanınca ne yapılır? | beklenir | koşarak geçilir | geçilir | geri geri yürünür
-? Kaldırım yoksa nereden yürünür? | yolun solundan, gelen araçları görerek | yolun ortasından | yolun sağından sırtını araçlara dönerek | refüjden
+? Üçgen trafik levhaları genellikle neyi bildirir? | tehlikeyi | park yerini | yasağı | hastaneyi
 ? Park etmiş araçların arasından geçmek neden tehlikelidir? | sürücü seni göremeyebilir | araçlar sıcaktır | yol uzar | ışıklar söner
-? Gece yürürken hangisi görünürlüğü artırır? | yansıtıcılı kıyafet | siyah kıyafet | güneş gözlüğü | kulaklık
+? "Dur" levhası hangi şekildedir? | sekizgen | üçgen | daire | kare
 ## tf-yolcu
 - Araçta her zaman emniyet kemeri takılır.
 - Çocuklar arka koltukta oturur; bisiklete binerken kask takılır.
 ? Otomobilde küçük çocuklar için boyuna ve kilosuna uygun ne kullanılmalıdır? | çocuk koltuğu | yastık | tabure | battaniye
 ? Bisiklete binerken hangisi şarttır? | kask | parmak arası terlik | kulaklık | şemsiye
 ? Bisikletin önündeki ışık ne renk olmalıdır? | beyaz | kırmızı | yeşil | mavi
-? Yolculukta hangisi yanlıştır? | pencereden sarkmak | kemer takmak | sessizce oturmak | kapıyı kaldırım tarafından açmak
+? Bisiklet, bisiklet yolu olmayan yerde yolun neresinden sürülür? | sağından | solundan | ortasından | kaldırımdan
 ## tf-ilkyardim
 - Kazada önce kendi güvenliğini sağla, sonra bir büyüğe haber ver ve 112'yi ara.
 - Bilmeden yaralıyı hareket ettirmek zarar verebilir.

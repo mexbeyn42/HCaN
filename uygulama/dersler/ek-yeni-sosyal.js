@@ -18,7 +18,7 @@ ek(`
 - Aile büyükleri geçmiş hakkında önemli bilgiler verir.
 ? Hangisi millî bayramdır? | 29 Ekim Cumhuriyet Bayramı | yılbaşı | doğum günü | karne günü
 ? Aile tarihini öğrenmek için kimlerle konuşulur? | aile büyükleriyle | yabancılarla | yalnız bebeklerle | hiç kimseyle
-? Hangisi geleneksel çocuk oyunudur? | saklambaç | bilgisayar oyunu | tablet yarışı | robot savaşı
+? Soy ağacı neyi gösterir? | ailedeki kuşakları | bahçedeki ağaçları | komşuları | okuldaki sınıfları
 ? 23 Nisan hangi bayramdır? | Ulusal Egemenlik ve Çocuk Bayramı | Zafer Bayramı | Cumhuriyet Bayramı | Gençlik ve Spor Bayramı
 ## sos-milli-mucadele
 - Atatürk 19 Mayıs 1919'da Samsun'a çıktı.
@@ -58,7 +58,7 @@ ek(`
 ## sos-ekonomi
 - İhtiyaç yaşamak için gereklidir, istek olmasa da yaşayabileceğimiz şeydir.
 - Bütçe, gelir ve giderin planlanmasıdır.
-? Hangisi temel ihtiyaçtır? | barınma | oyuncak araba | konsol | süs eşyası
+? Gelir ile giderin planlanmasına ne denir? | bütçe | fatura | üretim | istek
 ? Harcamayıp biriktirdiğimiz paraya ne denir? | birikim | borç | gider | fiyat
 ? 100 TL harçlığın 60 TL'sini harcayan kaç TL biriktirir? | 40 | 60 | 160 | 100
 ? Alışverişe çıkmadan önce ne yapmak israfı azaltır? | ihtiyaç listesi hazırlamak | aç karnına gitmek | her indirimi almak | listesiz gezmek
@@ -73,7 +73,7 @@ ek(`
 - Haklarımız olduğu gibi sorumluluklarımız da vardır.
 - Çocukların eğitim, sağlık, oyun ve korunma hakkı vardır.
 ? Çocuk Haklarına Dair Sözleşme hangi tarihte kabul edildi? | 20 Kasım 1989 | 23 Nisan 1920 | 29 Ekim 1923 | 19 Mayıs 1919
-? Hangisi bir sorumluluğumuzdur? | odamızı toplamak | kural bozmak | çöpü yere atmak | sırayı atlamak
+? Eğitim hakkına karşılık hangi sorumluluğumuz vardır? | derslerimize özen göstermek | okula oyuncak getirmek | vergi ödemek | oy kullanmak
 ? Bağımsızlığımızın simgesi hangisidir? | bayrağımız | okul çantası | futbol topu | takvim
 ? İstiklal Marşı'nın şairi kimdir? | Mehmet Akif Ersoy | Osman Zeki Üngör | Namık Kemal | Orhan Veli
 ## sos-dunya

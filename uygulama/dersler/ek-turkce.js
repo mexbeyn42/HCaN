@@ -50,7 +50,7 @@ r yan | Nesnel mi, öznel mi? | straight-ruler:Cetvel 30 cm (nesnel); smiling-fa
 ## tr-ana-fikir
 r akis | Ana fikri bulma | open-book:Metni oku; thinking-face:Ne anlatıyor? (konu); light-bulb:Ne öğretiyor? (ana fikir)
 ? "Deniz, bulduğu cüzdanı sahibine verdi. Yaşlı adam gözleri dolarak teşekkür etti." Metnin ana fikri nedir? | Dürüstlük insanı mutlu eder. | Cüzdan taşımak zordur. | Yaşlılar unutkandır. | Sokaklar kalabalıktır.
-? Aynı metnin konusu nedir? | bulunan bir cüzdanın geri verilmesi | alışveriş yapmak | yaşlıların sağlığı | para biriktirmek
+? "Deniz, yolda bulduğu cüzdanı sahibine verdi. Yaşlı adam ona teşekkür etti." Metnin konusu nedir? | bulunan bir cüzdanın geri verilmesi | alışveriş yapmak | yaşlıların sağlığı | para biriktirmek
 ? "Su olmadan ne insan ne ağaç yaşar. Bir damlası bile değerlidir." Uygun başlık hangisidir? | Suyun Değeri | Büyük Ağaç | Yaz Tatili | Deniz Kenarı
 ? Ana fikri destekleyen düşüncelere ne denir? | yardımcı fikir | başlık | dize | kahraman
 ? Başlık nasıl olmalıdır? | konuyla ilgili ve kısa | konudan uzak | çok uzun | anlamsız
@@ -58,7 +58,7 @@ r akis | Ana fikri bulma | open-book:Metni oku; thinking-face:Ne anlatıyor? (ko
 r yan | Hikâyenin dört unsuru | busts-in-silhouette:Kişiler; round-pushpin:Yer; mantelpiece-clock:Zaman; clapper-board:Olay
 r akis | Hikâyenin bölümleri | seedling:Serim; knot:Düğüm; party-popper:Çözüm
 ? "Kar yağıyordu. Ela dağ evinde tek başına kitap okuyordu." Olayın yeri neresidir? | dağ evi | okul | deniz kıyısı | otobüs
-? Aynı metindeki kahraman kimdir? | Ela | kar | kitap | dağ
+? "Kar yağıyordu. Ela dağ evinde tek başına kitap okuyordu." Metindeki kahraman kimdir? | Ela | kar | kitap | dağ
 ? Hangi soru zamanı buldurur? | Ne zaman? | Kim? | Niçin? | Nerede?
 ? "Kapı gıcırdadı, ışık söndü. Acaba kim gelmişti?" Bu bölüm hikâyenin neresi olabilir? | düğüm | serim | başlık | çözüm
 ? "Nasıl gitti?" sorusunun cevabı hangisidir? | koşarak | dün | parka | annesi
@@ -98,7 +98,7 @@ r yan | Ayrı mı, bitişik mi? | =de:dahi anlamında ayrı; =-de:bulunma anlam�
 ? Hangi yazım doğrudur? | Sokakta kaldı. | Sokak ta kaldı. | Sokakda kaldı. | Sokak-ta kaldı.
 ? "Güzel mi güzel bir ev" ifadesinde "mi" nasıl yazılır? | ayrı | bitişik | büyük harfle | kesmeyle
 ? "Bahçedeki" sözcüğünde "-ki" nasıl yazılmıştır? | bitişik ve doğru | ayrı ve doğru | bitişik ve yanlış | kesmeyle
-? Hangi cümlenin yazımı doğrudur? | Sen mi yaptın? | Senmi yaptın? | Sen mi yaptın. | Senmi yaptın.
+? "Duydum ki gelmişsin." cümlesinde "ki" niçin ayrı yazılmıştır? | bağlaç olduğu için | ek olduğu için | soru eki olduğu için | özel ad olduğu için
 ## tr-noktalama
 r yan | İşaretleri tanı | =.:nokta; =,:virgül; =?:soru işareti; =!:ünlem; =;:noktalı virgül; =...:üç nokta
 ? "Sevgili Anneciğim ( )" boşluğa hangi işaret gelir? | virgül | nokta | soru işareti | üç nokta

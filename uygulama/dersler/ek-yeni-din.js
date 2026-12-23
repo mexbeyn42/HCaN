@@ -18,7 +18,7 @@ ek(`
 - Kur'an surelerden, sureler ayetlerden oluşur.
 ? Kur'an-ı Kerim'in bölümlerine ne denir? | sure | ünite | bölüm başlığı | kıta
 ? Surelerdeki cümlelere ne denir? | ayet | hadis | dua kitabı | dize
-? Kur'an'ın ilk suresi hangisidir? | Fatiha | İhlas | Nas | Kevser
+? Kur'an'da kaç sure vardır? | 114 | 30 | 23 | 99
 ? Hz. Muhammed'in sözlerine ne denir? | hadis | ayet | sure | cüz
 ## din-ahlak
 - Büyüklere saygı, küçüklere sevgi güzel ahlaktandır.
@@ -39,6 +39,6 @@ ek(`
 - Abdest alırken eller, yüz ve kollar yıkanır, başa mesh edilir, ayaklar yıkanır.
 ? Abdest alırken suyu nasıl kullanmalıyız? | israf etmeden | bol bol akıtarak | hiç kullanmadan | musluğu açık unutarak
 ? Yemekten önce ve sonra ne yapılır? | eller yıkanır | koşulur | uyunur | top oynanır
-? Hangisi çevre temizliğine örnektir? | çöpü çöp kutusuna atmak | yere tükürmek | duvara yazmak | ağaç dalı kırmak
-? Namazdan önce hangisi alınır? | abdest | bilet | izin kâğıdı | karne
+? Su bulunmadığında abdest yerine ne yapılır? | teyemmüm | gusül | oruç | dua
+? Abdestte ayaklar nereye kadar yıkanır? | topuklarla birlikte | dizlere kadar | yalnız parmaklar | bele kadar
 `);

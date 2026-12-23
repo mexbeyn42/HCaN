@@ -138,7 +138,7 @@ b "Türkiye Büyük Millet Meclisi" kısaltması ___ olur. | TBMM
 ? Hangisi doğrudur? | İzmir'e gittik. | İzmire gittik. | İz'mire gittik. | izmir'e gittik.
 ? Hangisinde kesme işareti yanlıştır? | Kedi'ye süt verdim. | Ali'nin kalemi | 7'de kalk. | Bursa'dan geldi.
 ? "Saat 3 te" nasıl yazılmalıdır? | 3'te | 3te | 3-te | 3.te
-? Hangisi doğru yazılmıştır? | Konyalı | Konya'lı | konya'lı | Kon'yalı
+? "Türk Dil Kurumu" adına "-na" eki nasıl eklenir? | kesmesiz: Türk Dil Kurumuna | kesmeyle: Türk Dil Kurumu'na | çizgiyle: Türk Dil Kurumu-na | noktayla: Türk Dil Kurumu.na
 ? "Elif'in çantası" sözünde kesme neden kullanılmış? | Özel ada ek gelmiş. | Cümle bitmiş. | Sayı var. | Soru sorulmuş.
 ? Hangisinde kesme kullanılmalı? | Atatürke | masaya | kuşlar | evden
 d "Van'da" yazımı doğrudur. | D
@@ -150,11 +150,11 @@ b Özel adlara gelen çekim ekleri ___ işaretiyle ayrılır. | kesme
 - Doğrusu "sürpriz, tıraş, kirpik, kılavuz, makine, egzoz"dur.
 ! Emin olmadığın sözcüğü sözlükten kontrol et.
 ? Hangisi doğru yazılmıştır? | yanlış | yalnış | yannış | yanlş
-? Hangisi doğru yazılmıştır? | herkes | herkez | her kez | hergez
+? "Zil çalınca ___ sınıfa girdi." boşluğuna hangisi gelir? | herkes | herkez | her kez | hergez
 ? Hangisi ayrı yazılır? | her şey | biraz | birkaç | birçok
-? Hangisi doğrudur? | yalnız | yanlız | yanız | yalınz
-? Hangisi doğru yazılmıştır? | sürpriz | süpriz | sürpiriz | süppriz
-? Hangisi doğru yazılmıştır? | makine | makina | maqina | makıne
+? "Evde ___ kaldım." boşluğuna hangisi gelir? | yalnız | yanlız | yalnıs | yannız
+? "Doğum günümde bana ___ yaptılar." boşluğuna hangisi gelir? | sürpriz | süpriz | sürpiriz | süppriz
+? "Çamaşırları ___ yıkadı." boşluğuna hangisi gelir? | makinede | makinada | maqinede | makınede
 d "Bir şey" ayrı yazılır. | D
 b "Hepimiz, her___ buradaydı." cümlesini tamamlayan hece nedir? | kes
 ## tr2-buyukunlu | Büyük Ünlü Uyumu

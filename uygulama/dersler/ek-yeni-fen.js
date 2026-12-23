@@ -16,9 +16,9 @@ ek(`
 ## fen-besin
 - Proteinler büyüme ve onarımda, karbonhidrat ve yağlar enerji vermede görevlidir.
 - Vitaminler ve mineraller vücudu hastalıklara karşı korur.
-? Hangisi protein bakımından zengindir? | yumurta | şeker | ekmek | zeytinyağı
+? Zeytinyağı ve tereyağı hangi içerik bakımından zengindir? | yağ | protein | vitamin | karbonhidrat
 ? Kemik ve dişler için en gerekli mineral hangisidir? | kalsiyum | demir | iyot | sodyum
-? Hangisi karbonhidrat bakımından zengindir? | makarna | balık | peynir | tereyağı
+? Vitaminler en çok hangi besinlerde bulunur? | taze sebze ve meyvelerde | şekerlemelerde | cipslerde | gazlı içeceklerde
 ? Vücudumuzun büyük bölümünü hangi madde oluşturur? | su | yağ | şeker | tuz
 ## fen-beslenme
 - Her besinden yeterli miktarda yemeye dengeli beslenme denir.
@@ -31,7 +31,7 @@ ek(`
 - Kuvvet, itme veya çekmedir.
 - Kuvvet cismi hareket ettirebilir, durdurabilir, yönünü veya şeklini değiştirebilir.
 ? Topa vurunca yönünün değişmesi neyin etkisidir? | kuvvetin | ışığın | sesin | ısının
-? Hangisinde itme kuvveti uygulanır? | alışveriş arabasını sürerken | ipi kendine çekerken | çekmeceyi açarken | kuyudan kova çekerken
+? Sürtünme kuvveti hangi yüzeyde daha büyüktür? | halıda | buzda | camda | cilalı parkede
 ? Hamuru sıkınca ne olur? | şekli değişir | kütlesi yok olur | ışık saçar | erir
 ? Hareket eden bisikleti durduran nedir? | frenin uyguladığı kuvvet | güneş | zilin sesi | farın ışığı
 ## fen-miknatis
@@ -67,7 +67,7 @@ ek(`
 - Karışımlar eleme, süzme ve mıknatısla ayırma gibi yöntemlerle ayrılabilir.
 ? Kum ile çakıl nasıl ayrılır? | eleme | mıknatısla çekme | dondurma | boyama
 ? Demir tozu ile kum nasıl ayrılır? | mıknatısla | eleyerek her zaman | suya boya katarak | ısıtıp dondurarak
-? Hangisi karışımdır? | ayran | saf su | altın | demir
+? Karışımı oluşturan maddeler için hangisi doğrudur? | Kendi özelliklerini korurlar. | Hepsi yok olur. | Hepsi aynı maddeye dönüşür. | Hepsi renksiz olur.
 ? Makarnayı suyundan ayırmak hangi yöntemdir? | süzme | eleme | mıknatısla ayırma | buharlaştırma
 ## fen-isik
 - Gereğinden fazla ve yanlış yöne verilen ışık, ışık kirliliğine neden olur.
@@ -79,9 +79,9 @@ ek(`
 ## fen-ses
 - Ses, titreşimle oluşur.
 - Yüksek ve rahatsız edici sesler gürültü kirliliğine yol açar.
-? Hangisi ses kirliliğine neden olur? | gereksiz korna çalmak | fısıldamak | kitap okumak | yaprak hışırtısı
-? Sesi kaydetmeye yarayan alet hangisidir? | ses kayıt cihazı | termometre | büyüteç | pusula
-? Gürültüyü azaltmak için ne yapılabilir? | yol kenarına ağaç dikmek | televizyonu çok açmak | sürekli korna çalmak | camları kırmak
+? Ses hangi ortamda yayılamaz? | boşlukta | havada | suda | tahtada
+? Kalabalığa seslenirken sesi yükselten araç hangisidir? | megafon | termometre | büyüteç | kulak tıkacı
+? Ses nasıl oluşur? | titreşimle | ışıkla | ısınmayla | mıknatısla
 ? Telefonu icat eden bilim insanı olarak kim bilinir? | Graham Bell | Edison | Einstein | Mendel
 ## fen-cevre
 - İhtiyacımız kadar tüketmek kaynakları korur.

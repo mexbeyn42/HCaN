@@ -101,7 +101,7 @@ b Metinde neyin anlatıldığına ___ denir. | konu
 b Şiirde ana fikir yerine ana ___ aranır. | duygu
 d Ana fikir metnin mutlaka ilk cümlesidir. | Y
 ? "Arılar çiçekten çiçeğe konar, polen taşır. Onlar olmasa birçok meyve yetişmez. Arıları korumalıyız." Metnin ana fikri nedir? | Arılar doğa için önemlidir, korunmalıdır. | Arılar bal yapar. | Çiçekler renklidir. | Meyve yemek yararlıdır.
-? Aynı arı metninin konusu nedir? | arıların doğadaki yararı | meyvelerin tadı | bahar mevsimi | bal çeşitleri
+? "Arılar polen taşır. Onlar olmasa birçok meyve yetişmez." Metnin konusu nedir? | arıların doğadaki yararı | meyvelerin tadı | bahar mevsimi | bal çeşitleri
 ? "Ece düşen arkadaşını kaldırdı, dizini temizledi, sınıfa kadar koluna girdi." Bu metne hangi başlık uygundur? | İyi Bir Arkadaş | Kayıp Çanta | Okul Gezisi | Yağmurlu Gün
 ? Ana fikri bulmak için hangi soru sorulur? | Yazar bana ne anlatmak istiyor? | Olay ne zaman geçiyor? | Metin kaç satır? | Kahraman kaç yaşında?
 ? "Vatan sevgisi" bir şiir için ne olabilir? | ana duygu | kahraman | zaman | kafiye
@@ -116,7 +116,7 @@ e Kim?=Zeynep ve dedesi; Nerede?=göl kıyısında; Ne zaman?=cumartesi sabahı;
 b Hikâyenin geçtiği yere ___ de denir. | mekân/mekan
 ? Hangisi hikâyenin unsurlarından değildir? | kafiye | olay | zaman | kahraman = Kafiye şiirde bulunur.
 ? "Akşamüstü Can, bisikletini tamirciye götürdü çünkü lastiği patlamıştı." Olay ne zaman geçiyor? | akşamüstü | sabah | gece yarısı | öğlen
-? Aynı cümlede "Niçin?" sorusunun cevabı nedir? | lastiğin patlaması | akşam olması | tamircinin gelmesi | Can'ın yorulması
+? "Can, bisikletini tamirciye götürdü çünkü lastiği patlamıştı." cümlesinde "Niçin?" sorusunun cevabı nedir? | lastiğin patlaması | akşam olması | tamircinin gelmesi | Can'ın yorulması
 ? Kahramanların ve yerin tanıtıldığı bölüm hangisidir? | giriş (serim) | düğüm | çözüm | başlık
 ? Olayın sonuca bağlandığı bölüm hangisidir? | çözüm | serim | düğüm | başlık
 ## tr-metin-turleri | Metin türleri, tablo ve görsel okuma
