@@ -8,9 +8,9 @@ async function rpc(i, v) {
   throw new Error(error.code === "PGRST202" ? "Bu bölüm henüz kurulmadı." : /^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene.");
 }
 const kurulum = x => esc(x.message) + (App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? " supabase/mesaj-koruma.sql dosyasını çalıştır." : "");
-const resimHam = k => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(k.foto || "") ? `<img class="av" src="${k.foto}" alt="">` : `<span class="av" aria-hidden="true">${esc((k.ad || "?").charAt(0).toLocaleUpperCase("tr"))}</span>`;
+const resimHam = k => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(k.foto || "") ? `<img class="av" src="${k.foto}" alt="">` : `<span class="av" aria-hidden="true">${esc((App.kisi?.kisa(k.id, k.ad, k.nick) || k.ad || "?").charAt(0).toLocaleUpperCase("tr"))}</span>`;
 const resim = k => App.kisi?.nokta(k.id, resimHam(k)) || resimHam(k);
-const ad = k => `<span class="nk nk-${ROL[k.rol] ? k.rol : "ogrenci"}">${esc(k.nick || k.ad)}</span>${k.nick && k.nick !== k.ad ? ` <small>(${esc(k.ad)})</small>` : ""}`;
+const ad = k => App.kisi.isim(k.id, k.ad, k.rol, k.nick);
 const saat = z => new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const satir = (k, alt, ek = "") => `<a class="cl row" style="margin-top:8px;text-decoration:none" href="#sohbet-${esc(k.id)}">${resim(k)}<span style="flex:1;min-width:0">${ad(k)}<br><small>${alt}</small></span>${ek}</a>`;
 

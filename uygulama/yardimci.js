@@ -86,7 +86,7 @@ function soruSor(s) {
 }
 const YARDIM = [
   [/şifre/, "Şifreni Profilim sayfasındaki \"Şifre değiştir\" bölümünden değiştirebilirsin. Unuttuysan yöneticiye haber ver.", [["profil", "Profilim"]]],
-  [/profil|takma ad|nick|resim.*(ekle|koy|değiş)|fotoğraf/, "Profilim sayfasından kare profil resmi, takma ad, şube, sevdiğin ders, hedefin ve hakkında yazını ekleyebilirsin.", [["profil", "Profilim"]]],
+  [/profil|takma ad|nick|resim.*(ekle|koy|değiş)|fotoğraf/, "Profilim sayfasından kare profil resmi, nick (takma ad), şube, sevdiğin ders, hedefin ve hakkında yazını ekleyebilirsin.", [["profil", "Profilim"]]],
   [/koyu tema|açık tema|karanlık|yazı boyu|yazıyı büyüt|görünüm/, "Tema ve yazı boyunu Profilim sayfasındaki Görünüm bölümünden seçebilirsin.", [["profil", "Profilim"]]],
   [/yanlış(larım| yaptığım)/, "Yanlış yaptığın sorular Yanlışlarım sayfasında toplanır. Doğru çözünce listeden çıkar.", [["yanlislar", "Yanlışlarım"]]],
   [/deneme/, "Deneme sayfasında hazır genel denemeler, ders denemeleri ve kendi hazırlayacağın denemeler var.", [["deneme", "Deneme"]]],

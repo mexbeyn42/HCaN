@@ -80,6 +80,7 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 - `supabase/sunucu.sql` : paneldeki **Sunucu durumu** sayfası (veritabanı ve dosya deposu boyutu, kayıt sayıları). `yonetim.sql`'den sonra bir kez çalıştırılır; hiçbir kaydı değiştirmez.
 - `supabase/bakim.sql` : üyelerin profil resimlerinin birbirine görünmesi (`emir_foto`). `sunucu.sql`'den sonra bir kez çalıştırılır; çalıştırmak hiçbir şey silmez.
 - `supabase/alan.sql` : Admin'deki **Supabase alanı** ve **Temizlik** sayfaları (`emir_alan`, `emir_temizlik`). `bakim.sql`'den sonra bir kez çalıştırılır; çalıştırmak hiçbir şey silmez.
+- `supabase/nick.sql` : herkese tek bir nick (yoksa ilk ad; uygulama sahibine HCaN), listelerde nick, nick ile giriş (`emir_nick`). `alan.sql`'den sonra bir kez çalıştırılır; hiçbir şey silmez. `yonetim.sql`, `canli.sql` ya da `bag.sql` yeniden çalıştırılırsa ardından bu dosya da yeniden çalıştırılır.
 - `.github/workflows/temizlik.yml` : yayın dalının eski sürümlerini, derleme artıklarını ve GitHub önbelleğini siler. Yalnız elle başlatılır (Actions > Temizlik > Run workflow).
 - `android/` : uygulamayı tam ekran açan Android projesi. GitHub Actions ("APK derle") imzasız APK üretir.
 - İmzalama depo dışında yapılır (`zipalign`, `apksigner`); imza anahtarı depoya konmaz. Yeni sürümde `versionCode` artırılır, aynı anahtarla imzalanır ve `uygulama/Bilgin.apk` güncellenir.

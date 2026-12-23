@@ -80,7 +80,7 @@ function zilP(l, f) {
 async function zarfP(l, f) {
   f.innerHTML = `<a href="#sohbet">Bütün mesajlar</a>`; l.innerHTML = "<p>Yükleniyor…</p>"; const ek = yonetim ? satir("iletisim", App.uye.rol === "yonetici" ? "İletişim mesajları" : "Yönetimden mesaj", `${yonetim} okunmamış`, `<i style="--c:#c2410c">✉️</i>`, true) : "";
   const { data, error } = await SB.rpc("emir_sohbet", { i: "konusmalar", v: {} }); if (!l.isConnected) return;
-  l.innerHTML = ek + (error ? "<p>Mesajlar alınamadı. İnternetini kontrol et.</p>" : data.l.slice(0, 8).map(k => satir("sohbet-" + esc(k.id), esc(k.nick || k.ad) + (+k.yeni ? ` <b class="rozet">${+k.yeni}</b>` : ""), esc(k.metin.slice(0, 60)) + " · " + App.sohbet.saat(k.zaman), App.kisi?.avatar ? App.kisi.avatar(k.id, k.ad) : "", +k.yeni > 0)).join("")) || "<p>Henüz mesajın yok.</p>";
+  l.innerHTML = ek + (error ? "<p>Mesajlar alınamadı. İnternetini kontrol et.</p>" : data.l.slice(0, 8).map(k => satir("sohbet-" + esc(k.id), esc(App.kisi?.kisa(k.id, k.ad, k.nick) || k.ad) + (+k.yeni ? ` <b class="rozet">${+k.yeni}</b>` : ""), esc(k.metin.slice(0, 60)) + " · " + App.sohbet.saat(k.zaman), App.kisi?.avatar ? App.kisi.avatar(k.id, k.ad) : "", +k.yeni > 0)).join("")) || "<p>Henüz mesajın yok.</p>";
 }
 const gecmis = () => { try { return JSON.parse(localStorage.getItem("bilgin-konular-" + App.uye.id)) || []; } catch { return []; } };
 const kSatir = t => satir(t.id, esc(t.ad), t.ders.ad, `<i style="--c:${t.ders.renk}">${KSIM[t.id] || "📘"}</i>`);

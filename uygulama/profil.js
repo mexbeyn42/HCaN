@@ -11,9 +11,12 @@ async function rpc(fn, i, v) {
 const resimMi = f => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f || "");
 // Rozet ve çevrim içi noktası resimle birlikte çizilir; sonradan eklenip yanıp sönmez.
 const nokta = (id, ic) => `<span class="dotw ${App.acikSinif?.(id) || ""}" data-u="${esc(id || "")}">${ic}<i class="nokta"></i>${App.rozetKose?.(id) || ""}</span>`;
-const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto ?? fotolar[id]; if (f === undefined || !profiller[id]) fotoIste(id); return nokta(id, resimMi(f) ? `<img class="av ${b}" src="${f}" alt="">` : `<span class="av ${b}" aria-hidden="true">${esc((ad || "?").trim().charAt(0).toLocaleUpperCase("tr"))}</span>`); };
-/** Grubun renginde takma ad (yoksa ad). Yöneticide asıl ad da yanında yazar. */
-const isim = (id, ad, rol) => { const n = profiller[id]?.nick, y = App.uye?.rol === "yonetici"; return `<span data-n="${esc(id || "")}" class="nk nk-${ROL[rol] ? rol : "ogrenci"}">${esc(n || ad)}</span>${n && y && n !== ad ? ` <small>(${esc(ad)})</small>` : ""}`; };
+const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto ?? fotolar[id]; if (f === undefined || !profiller[id]) fotoIste(id); return nokta(id, resimMi(f) ? `<img class="av ${b}" src="${f}" alt="">` : `<span class="av ${b}" aria-hidden="true">${esc((kisa(id, ad) || "?").charAt(0).toLocaleUpperCase("tr"))}</span>`); };
+/** Grubun renginde takma ad (yoksa ad). Yönetici, öğretmen ve velide asıl ad da yanında yazar. */
+// Görünen ad: nick, bilinmiyorsa ilk ad.
+const kisa = (id, ad, n) => n || profiller[id]?.nick || (id && id === App.uye?.id && App.uye.nick) || String(ad || "").trim().split(/\s+/)[0];
+const yalin = (id, ad, rol, n) => `<span data-n="${esc(id || "")}" class="nk nk-${ROL[rol] ? rol : "ogrenci"}">${esc(kisa(id, ad, n))}</span>`;
+const isim = (id, ad, rol, n) => { const b = App.uye?.rol, y = b && b !== "ogrenci" && (b === "yonetici" || rol !== "yonetici") && id !== App.uye.id; return `${yalin(id, ad, rol, n)}${y && ad && kisa(id, ad, n) !== ad ? ` <small>(${esc(ad)})</small>` : ""}`; };
 async function yukle() {
   if (!SB || !App.uye) return;
   try { const j = await rpc("emir_profil", "hepsi"); profiller = Object.fromEntries(j.l.map(p => [p.id, p]));
@@ -53,7 +56,7 @@ function ust() {
   // Açılışta resimler sunucudan bir kez istenir; yoksa yenilemede yalnız baş harf kalır.
   if (istenen !== u.id && SB) { istenen = u.id; yukle(); }
   const t = document.createElement("template");
-  t.innerHTML = `<a id="ben" href="#profil">${avatar(u.id, u.ad)}<span>${isim(u.id, u.ad.split(" ")[0], u.rol)}<small>${ROL[u.rol]}</small></span></a>`;
+  t.innerHTML = `<a id="ben" href="#profil">${avatar(u.id, u.ad)}<span>${yalin(u.id, u.ad, u.rol)}<small>${ROL[u.rol]}</small></span></a>`;
   const y = t.content.firstChild;
   // Aynıysa dokunulmaz (yanıp sönmesin); okunmamış rakamı ve rozet korunur.
   if (!eski) return App.ada().append(y);
@@ -91,14 +94,14 @@ async function profil(id) {
   profiller[p.id] = { id: p.id, nick: p.nick, foto: p.foto, rol: p.rol };
   if (benim) { try { localStorage.setItem("emir-ben", JSON.stringify(profiller[p.id])); } catch {} ust(); }
   const bilgi = [["Sınıf / şube", p.sube], ["En sevdiği ders", p.ders], ["Hedefi", p.hedef], ["Hakkında", p.hakkinda]];
-  $("#pr").innerHTML = (benim ? `<div class="sek">${[["ozet", "Özet"], ["bilgi", "Bilgilerim"], ["ayar", "Ayarlar"]].map(([k, a], i) => `<button type="button" data-tab="${k}" aria-pressed="${!i}">${a}</button>`).join("")}</div><div id="t-ozet">` : "") + `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div><div id="aile"></div><div id="nsn-yuva"></div>` + (benim ? `${basari()}<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a><a class="btn" href="#ilerleme">İlerlemem</a></div></div><div id="t-bilgi" hidden><div class="pk">${avatar(p.id, p.ad, "buyuk")}<div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div class="ozet">${[["Takma ad", p.nick], ["Sınıf", p.sube], ["Sevdiğim ders", p.ders]].map(([a, v]) => `<div><b>${esc(v || "-")}</b>${a}</div>`).join("")}</div>` : "") + `<div id="ekb"></div>` +
+  $("#pr").innerHTML = (benim ? `<div class="sek">${[["ozet", "Özet"], ["bilgi", "Bilgilerim"], ["ayar", "Ayarlar"]].map(([k, a], i) => `<button type="button" data-tab="${k}" aria-pressed="${!i}">${a}</button>`).join("")}</div><div id="t-ozet">` : "") + `<div class="pk"><div id="pa">${avatar(p.id, p.ad, "buyuk")}</div><div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div id="sr"></div><div id="aile"></div><div id="nsn-yuva"></div>` + (benim ? `${basari()}<div class="row"><a class="btn pri" href="#sohbet">Mesajlarım</a><a class="btn" href="#ilerleme">İlerlemem</a></div></div><div id="t-bilgi" hidden><div class="pk">${avatar(p.id, p.ad, "buyuk")}<div><h2 style="margin:0">${isim(p.id, p.ad, p.rol)}</h2><p style="margin:4px 0">${ROL[p.rol]}</p></div></div><div class="ozet">${[["Nick", p.nick], ["Sınıf", p.sube], ["Sevdiğim ders", p.ders]].map(([a, v]) => `<div><b>${esc(v || "-")}</b>${a}</div>`).join("")}</div>` : "") + `<div id="ekb"></div>` +
     (!benim ? `<ul class="les">${bilgi.map(([a, v]) => `<li><b>${a}:</b> ${esc(v || "-")}</li>`).join("")}</ul><div class="row"><a class="btn pri" href="#sohbet-${esc(p.id)}">Mesaj gönder</a><a class="btn" href="#uye-${esc(p.id)}">Çalışmalarını gör</a>${App.uye.rol === "yonetici" ? `<a class="btn" href="#iletisim-${esc(p.id)}">Mesaj yaz</a><button class="teh" id="tm">Profili temizle</button>` : ""}</div>`
       : `<section class="blok kutu"><h2>Profil bilgilerim</h2><form id="pf"><label class="al" for="rs">Profil resmi (kare olarak kırpılır)<input id="rs" type="file" accept="image/*"></label><div class="row"><button type="button" id="rk" ${p.foto ? "" : "hidden"}>Resmi kaldır</button></div>
-      <label class="al" for="nick">Takma ad<input id="nick" name="nick" maxlength="20" value="${esc(p.nick)}" autocomplete="off"></label>
+      <label class="al" for="nick">Nick (takma ad)<input id="nick" name="nick" minlength="2" maxlength="20" value="${esc(p.nick)}" autocomplete="off"><small>Herkes seni bu adla görür. Giriş yaparken de kullanabilirsin.</small></label>
       <label class="al" for="sube">Sınıf / şube<input id="sube" name="sube" maxlength="10" value="${esc(p.sube)}" placeholder="4-A"></label>
       <label class="al" for="ders">En sevdiğim ders<select id="ders" name="ders"><option value="">Seç</option>${DERS.map(d => `<option ${d.ad === p.ders ? "selected" : ""}>${d.ad}</option>`).join("")}</select></label>
       <label class="al" for="hedef">Hedefim<input id="hedef" name="hedef" maxlength="120" value="${esc(p.hedef)}"></label>
-      <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Takma adını ve resmini mesajlaşmada bütün üyeler görür; diğer ayrıntıları sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
+      <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Nick'ini ve resmini mesajlaşmada bütün üyeler görür; diğer ayrıntıları sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
       <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form></section></div><div id="t-ayar" hidden><div id="bk"></div></div>`);
   sureYaz($("#sr"), p.id);
   // Kendi profilinde ek bilgiler formu, profil formunun altında durur.
@@ -122,7 +125,7 @@ async function profil(id) {
   const goster = () => { profiller[p.id] = { ...profiller[p.id], foto }; $("#pa").innerHTML = avatar(p.id, p.ad, "buyuk"); $("#rk").hidden = !foto; };
   $("#rs").onchange = async e => { const m = $("#pf .fb"); try { if (e.target.files[0]) { foto = await kare(e.target.files[0]); goster(); m.className = "fb g"; m.textContent = "Resim hazır. Kaydetmeyi unutma."; } } catch (x) { m.className = "fb b"; m.textContent = x.message; } };
   $("#rk").onclick = () => { foto = ""; goster(); };
-  form($("#pf"), async v => { await rpc("emir_profil", "kaydet", { ...v, foto }); await yukle(); app.querySelectorAll("#t-bilgi .ozet b").forEach((x, i) => x.textContent = [v.nick, v.sube, v.ders][i] || "-"); return "Profilin kaydedildi."; });
+  form($("#pf"), async v => { await rpc("emir_profil", "kaydet", { ...v, foto }); await yukle(); { const b = profiller[App.uye.id]?.nick || ""; if (b) { v.nick = $("#nick").value = b; App.uye.nick = b; try { localStorage.setItem("sinif4-uye", JSON.stringify(App.uye)); } catch {} } } app.querySelectorAll("#t-bilgi .ozet b").forEach((x, i) => x.textContent = [v.nick, v.sube, v.ders][i] || "-"); return "Profilin kaydedildi."; });
 }
 
 // ---- Profilde bağlı kişiler: öğrencide anne, baba, öğretmen; velide ve öğretmende öğrenciler
@@ -199,9 +202,9 @@ function uyeSekme(yp, u, ip = {}) {
   const L = u.l, bek = L.filter(x => x.durum === "bekliyor");
   const DR = { etkin: "", askida: "askıda", bekliyor: "onay bekliyor", dogrulama: "doğrulanmamış" };
   yp.innerHTML = `${kutu([["Toplam", L.length], ["Çevrim içi", L.filter(x => u.simdi - x.son < 150).length], ["Onay bekleyen", bek.length]])}
-  <input id="pa2" type="search" aria-label="Üye ara" placeholder="Ad veya e-posta ara" value="${esc(pAra)}">
+  <input id="pa2" type="search" aria-label="Üye ara" placeholder="Nick, ad veya e-posta ara" value="${esc(pAra)}">
   <div id="pl" class="ulist"></div>
-  <details class="ekle"><summary class="btn">+ Yeni üye ekle</summary><form id="ue"><label class="al" for="uad">Ad soyad<input id="uad" name="ad" required maxlength="80" autocomplete="off"></label><label class="al" for="uep">E-posta<input id="uep" name="eposta" type="email" required maxlength="100" autocomplete="off"></label><label class="al" for="usf">Şifre<input id="usf" name="sifre" type="text" required minlength="8" maxlength="72" autocomplete="off" value="${rastgele()}"></label><label class="al" for="urol">Üyelik türü<select id="urol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Veli</option><option value="ogretmen">Öğretmen</option></select></label><button class="pri">Üyeyi ekle</button><div class="fb" aria-live="polite"></div></form></details>`;
+  <details class="ekle"><summary class="btn">+ Yeni üye ekle</summary><form id="ue"><label class="al" for="uad">Ad soyad<input id="uad" name="ad" required maxlength="80" autocomplete="off"></label><label class="al" for="unk">Nick<input id="unk" name="nick" minlength="2" maxlength="20" autocomplete="off"><small>Boş bırakırsan ilk adı olur.</small></label><label class="al" for="uep">E-posta<input id="uep" name="eposta" type="email" required maxlength="100" autocomplete="off"></label><label class="al" for="usf">Şifre<input id="usf" name="sifre" type="text" required minlength="8" maxlength="72" autocomplete="off" value="${rastgele()}"></label><label class="al" for="urol">Üyelik türü<select id="urol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Veli</option><option value="ogretmen">Öğretmen</option></select></label><button class="pri">Üyeyi ekle</button><div class="fb" aria-live="polite"></div></form></details>`;
   const gorunen = () => { const q = duz(pAra); return L.filter(x => !q || duz(x.ad + " " + x.kad + " " + (profiller[x.id]?.nick || "")).includes(q) || ip[x.id]?.includes(pAra)).sort((a, b) => (b.durum === "bekliyor") - (a.durum === "bekliyor") || a.ad.localeCompare(b.ad, "tr")).slice(0, 200); };
   const ciz = () => {
     yp.querySelector("#pl").innerHTML = gorunen().map(x => `<a class="usat ${x.durum === "bekliyor" ? "bek" : ""}" href="#uye-${esc(x.id)}">${avatar(x.id, x.ad)}<span>${isim(x.id, x.ad, x.rol)}<small>${ROL[x.rol]}${DR[x.durum] ? " · " + DR[x.durum] : ""} · ${esc(x.kad)}</small></span><em>${x.durum === "bekliyor" ? "Onayla" : "Düzenle"}</em></a>`).join("") || "<p>Üye bulunamadı.</p>";
@@ -210,7 +213,8 @@ function uyeSekme(yp, u, ip = {}) {
   yp.querySelector("#pa2").oninput = e => { pAra = e.target.value; ciz(); };
   form(yp.querySelector("#ue"), async v => {
     const email = v.eposta.trim().toLowerCase(), ad = v.ad.trim();
-    const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, rol: v.rol, ...await App.yonetim.botGec(await App.sohbet.koruma.al()) } } });
+    if (v.nick.trim()) { const { data } = await SB.rpc("emir_nick", { i: "bos", v: { k: v.nick.trim() } }); if (data?.hata) throw new Error(data.hata); }
+    const { data, error } = await App.parca.ayriIstemci().auth.signUp({ email, password: v.sifre, options: { data: { ad, nick: v.nick.trim(), rol: v.rol, ...await App.yonetim.botGec(await App.sohbet.koruma.al()) } } });
     if (error) throw new Error(/already/i.test(error.message) ? "Bu e-posta zaten kayıtlı." : /database|^emir: /i.test(error.message) ? "Eklenemedi. Genel ayarlardan kayıtların açık olduğunu denetle ve yeniden dene." : "Eklenemedi: " + error.message);
     if (!data.user || (data.user.identities && !data.user.identities.length)) throw new Error("Bu e-posta zaten kayıtlı.");
     await rpc("emir", "uye-duzenle", { id: data.user.id, ad, rol: v.rol, durum: "etkin" });
@@ -323,7 +327,7 @@ App.uyeDuzen = async (el, m) => {
   const p = j.profil, ek = j.ek, al = (ad, yazi, deger, ozn = "") => `<label class="al" for="u-${ad}">${yazi}<input id="u-${ad}" name="${ad}" value="${esc(deger || "")}" ${ozn}></label>`;
   const bolum = (b, ic) => `<details class="ac"><summary>${b}</summary>${ic}</details>`, son = '<button class="pri">Kaydet</button><div class="fb" aria-live="polite"></div>';
   let foto = p.foto || "";
-  el.innerHTML = bolum("Resim ve profil", `<form id="uf1"><label class="al" for="u-rs">Profil resmi<input id="u-rs" type="file" accept="image/*"></label><button type="button" id="u-rk" ${foto ? "" : "hidden"}>Resmi kaldır</button>${al("nick", "Takma ad", p.nick, 'maxlength="20"')}${al("sube", "Sınıf / şube", p.sube, 'maxlength="10"')}<label class="al" for="u-ders">En sevdiği ders<select id="u-ders" name="ders"><option value="">Seç</option>${DERS.map(d => `<option ${d.ad === p.ders ? "selected" : ""}>${d.ad}</option>`).join("")}</select></label>${al("hedef", "Hedefi", p.hedef, 'maxlength="120"')}${al("hakkinda", "Hakkında", p.hakkinda, 'maxlength="300"')}${son}</form>`)
+  el.innerHTML = bolum("Resim ve profil", `<form id="uf1"><label class="al" for="u-rs">Profil resmi<input id="u-rs" type="file" accept="image/*"></label><button type="button" id="u-rk" ${foto ? "" : "hidden"}>Resmi kaldır</button>${al("nick", "Nick (takma ad)", p.nick, 'minlength="2" maxlength="20"')}${al("sube", "Sınıf / şube", p.sube, 'maxlength="10"')}<label class="al" for="u-ders">En sevdiği ders<select id="u-ders" name="ders"><option value="">Seç</option>${DERS.map(d => `<option ${d.ad === p.ders ? "selected" : ""}>${d.ad}</option>`).join("")}</select></label>${al("hedef", "Hedefi", p.hedef, 'maxlength="120"')}${al("hakkinda", "Hakkında", p.hakkinda, 'maxlength="300"')}${son}</form>`)
     + bolum("Kişisel bilgiler", `<form id="uf2">${al("dogum", "Doğum tarihi", ek.dogum, 'type="date" min="1920-01-01"')}${al("memleket", "Memleketi", ek.memleket, 'maxlength="40"')}<label class="al" for="u-kan">Kan grubu<select id="u-kan" name="kan"><option value="">Seç</option>${KANG.map(k => `<option ${k === ek.kan ? "selected" : ""}>${k}</option>`).join("")}</select></label><label class="al" for="u-kut">Doğum günü kutlaması<select id="u-kut" name="kutlama"><option value="1">Açık</option><option value="" ${ek.kutlama === false ? "selected" : ""}>Kapalı</option></select></label>${son}</form>`)
     + bolum("E-posta adresi", `<form id="uf3">${al("eposta", "Giriş e-postası", m.kad, 'type="email" required maxlength="100" autocomplete="off"')}${son}</form>`);
   const resim = () => { profiller[m.id] = { ...profiller[m.id], rol: m.rol, foto }; const a = $("#ua2"); if (a) a.innerHTML = avatar(m.id, m.ad, "buyuk"); el.querySelector("#u-rk").hidden = !foto; };
@@ -334,7 +338,7 @@ App.uyeDuzen = async (el, m) => {
   form(el.querySelector("#uf3"), async v => { await rpc("emir_uye", "eposta", { id: m.id, eposta: v.eposta }); m.kad = v.eposta.trim().toLowerCase(); return "E-posta değişti. Üye artık yeni adresle giriş yapar."; });
 };
 App.panelParca = { uye: uyeSekme, ayar: ayarSekme, ist: istSekme, ara: q => q === undefined ? pAra : pAra = q };
-App.kisi = { kare, nokta, avatar, isim, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; fotolar = {}; sorulan.clear(); try { localStorage.removeItem("bilgin-foto"); } catch {} $("#ada")?.remove(); } };
+App.kisi = { kare, nokta, avatar, isim, yalin, kisa, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; fotolar = {}; sorulan.clear(); try { localStorage.removeItem("bilgin-foto"); } catch {} $("#ada")?.remove(); } };
 Object.assign(App.sayfa, { profil: () => profil(), hesap: () => { profil(); $("#hsb")?.scrollIntoView(); } });
 const kapi = App.kapi;
 App.kapi = h => {

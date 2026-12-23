@@ -24,7 +24,7 @@ const kurucu = () => oda.kisiler[0]?.k === oda.ben.k;
 
 function gir(kod, secim, cagrilan) {
   ayril();
-  const ben = { uid: App.uye?.id || "", k: crypto.getRandomValues(new Uint32Array(2)).join("-"), ad: (App.uye?.ad || "Oyuncu").trim().split(/\s+/)[0].slice(0, 16), sira: 0, puan: 0, sn: 0, tur: 0, bit: true, gal: 0, secim: secim || null, mac: null };
+  const ben = { uid: App.uye?.id || "", k: crypto.getRandomValues(new Uint32Array(2)).join("-"), ad: (App.uye ? App.kisi?.kisa(App.uye.id, App.uye.ad) || "Oyuncu" : "Oyuncu").slice(0, 16), sira: 0, puan: 0, sn: 0, tur: 0, bit: true, gal: 0, secim: secim || null, mac: null };
   const kanal = SB().channel("oyun-" + kod, { config: { presence: { key: ben.k } } }), o = oda = { kod, kanal, ben, kur: !!secim, kisiler: [], durumlar: {}, duy: {}, giden: new Set(), cagri: new Set(), cagrilan, bagli: false, durum: "bagla", tur: 0 };
   app.innerHTML = `<div class="w nar oy oyz"><h1>Oyun odası</h1><div id="oda"></div></div>`;
   // Oda beklemeden görünür; bağlantı arkadan kurulur.
@@ -111,14 +111,14 @@ async function cagirTikla(e, o) {
 }
 let sonListe = null;
 const cevrimAl = async () => { const { data, error } = await SB().rpc("emir_canli"); if (error) throw error; const l = data.l.filter(x => x.id !== App.uye?.id && data.simdi - x.son < 150); for (const x of data.l) if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "")) fotolar[x.id] = x.foto; sonListe = [Date.now(), App.uye?.id, l]; return l; };
-const yuz = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? `<img class="av" src="${x.foto}" alt="">` : `<span class="av">${esc((x.nick || x.ad).charAt(0).toLocaleUpperCase("tr"))}</span>`;
+const yuz = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? `<img class="av" src="${x.foto}" alt="">` : `<span class="av">${esc(App.kisi.kisa(x.id, x.ad, x.nick).charAt(0).toLocaleUpperCase("tr"))}</span>`;
 const ROLAD = { ogrenci: "Öğrenci", ebeveyn: "Veli", ogretmen: "Öğretmen", yonetici: "Yönetici" };
 /** Çevrim içi üyeleri el içinde gösterir ve 20 saniyede bir yeniler. o yoksa (Oyunlar sayfası) çağrı yeni oda açar. */
 function cevrim(el, o) {
   const ciz = async hazir => {
     let l = hazir; if (!l) try { l = await cevrimAl(); } catch { if (el.isConnected && !el.dataset.k) el.innerHTML = "<p>Liste şu an alınamadı.</p>"; return; }
     if (!el.isConnected) return; const im = JSON.stringify(l.map(x => [x.id, x.sayfa])); if (im === el.dataset.k) return; el.dataset.k = im;
-    el.innerHTML = l.map(x => `<div class="oda-uye"><span class="yz">${yuz(x)}</span><span class="bl"><b>${esc(x.nick || x.ad)}</b><small>${ROLAD[x.rol] || ""}${/^(oyun|oda)-/.test(x.sayfa) ? " · Oyunda" : ""}</small></span>${!o && /^oda-[A-Z0-9]{6}$/.test(x.sayfa) ? `<a class="btn pri" href="#${x.sayfa}">Masasına otur</a>` : `<button type="button" class="pri" data-u="${esc(x.id)}" ${o?.cagri.has(x.id) ? "disabled" : ""}>${o ? (o.cagri.has(x.id) ? "Çağrıldı ✓" : "Davet et") : "Oyuna çağır"}</button>`}</div>`).join("") || "<p>Şu an başka çevrim içi üye yok.</p>";
+    el.innerHTML = l.map(x => `<div class="oda-uye"><span class="yz">${yuz(x)}</span><span class="bl"><b>${esc(App.kisi.kisa(x.id, x.ad, x.nick))}</b><small>${ROLAD[x.rol] || ""}${/^(oyun|oda)-/.test(x.sayfa) ? " · Oyunda" : ""}</small></span>${!o && /^oda-[A-Z0-9]{6}$/.test(x.sayfa) ? `<a class="btn pri" href="#${x.sayfa}">Masasına otur</a>` : `<button type="button" class="pri" data-u="${esc(x.id)}" ${o?.cagri.has(x.id) ? "disabled" : ""}>${o ? (o.cagri.has(x.id) ? "Çağrıldı ✓" : "Davet et") : "Oyuna çağır"}</button>`}</div>`).join("") || "<p>Şu an başka çevrim içi üye yok.</p>";
   };
   el.onclick = e => { if (o) return cagirTikla(e, o); const b = e.target.closest("[data-u]"); if (b) App.oda.ac(ilkOyun("okey"), 0, b.dataset.u); };
   const z = setInterval(() => { if (!el.isConnected) clearInterval(z); else if (!document.hidden) ciz(); }, 2e4); if (sonListe && sonListe[1] === App.uye?.id && Date.now() - sonListe[0] < 9e4) ciz(sonListe[2]); ciz();
@@ -131,14 +131,14 @@ function cagriDinle() {
     if (!x || !/^[A-Z0-9]{6}$/.test(x.kod) || !Object.hasOwn(OYUN, x.oyun) || App.acikMi?.("oda") === false || !oynanir(x.oyun) || oda?.kod === x.kod || $("#cagri") || app.querySelector("#soru,#tek")) return;
     let k; try { k = (await cevrimAl()).find(y => y.id === x.id); } catch {} if (!k || $("#cagri")) return;
     App.haber?.cal("zil"); const d = document.createElement("div"); d.id = "cagri"; d.setAttribute("role", "alertdialog"); d.setAttribute("aria-label", "Oyun daveti");
-    d.innerHTML = `<span class="yz">${yuz(k)}</span><p><b>${esc(k.nick || k.ad)}</b> seni oyuna çağırıyor<small>${OYUN[x.oyun][1]} ${OYUN[x.oyun][0]}</small></p><div><button type="button" class="pri">Katıl</button><button type="button">Şimdi değil</button></div>`;
+    d.innerHTML = `<span class="yz">${yuz(k)}</span><p><b>${esc(App.kisi.kisa(k.id, k.ad, k.nick))}</b> seni oyuna çağırıyor<small>${OYUN[x.oyun][1]} ${OYUN[x.oyun][0]}</small></p><div><button type="button" class="pri">Katıl</button><button type="button">Şimdi değil</button></div>`;
     const [ev, ha] = d.querySelectorAll("button"); ev.onclick = () => { d.remove(); location.hash = "oda-" + x.kod; }; ha.onclick = () => d.remove(); document.body.append(d); try { navigator.vibrate?.([80, 60, 80]); } catch {} setTimeout(() => d.remove(), 3e4);
   }).subscribe();
 }
 setTimeout(cagriDinle, 1500); setInterval(cagriDinle, 5000);
 function uyeAra(o) {
   let zam; const g = $("#od-a"), el = $("#od-s"), rpc = async (i, v) => { const { data, error } = await SB().rpc("emir_sohbet", { i, v }); if (error) throw new Error(/^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene."); return data; };
-  g.oninput = () => { clearTimeout(zam); const q = g.value.trim(); if (q.length < 2) { el.innerHTML = ""; return; } zam = setTimeout(async () => { try { const l = (await rpc("kisiler", { q })).l; if (g.value.trim() !== q) return; el.innerHTML = l.map(k => `<div class="cl row" style="margin-top:8px"><b style="flex:1;min-width:0">${esc(k.nick || k.ad)}</b><button type="button" data-u="${esc(k.id)}">Davet et</button></div>`).join("") || "<p>Bu adda üye yok.</p>"; } catch (x) { el.innerHTML = `<p>${esc(x.message)}</p>`; } }, 350); };
+  g.oninput = () => { clearTimeout(zam); const q = g.value.trim(); if (q.length < 2) { el.innerHTML = ""; return; } zam = setTimeout(async () => { try { const l = (await rpc("kisiler", { q })).l; if (g.value.trim() !== q) return; el.innerHTML = l.map(k => `<div class="cl row" style="margin-top:8px"><b style="flex:1;min-width:0">${esc(App.kisi.kisa(k.id, k.ad, k.nick))}</b><button type="button" data-u="${esc(k.id)}">Davet et</button></div>`).join("") || "<p>Bu adda üye yok.</p>"; } catch (x) { el.innerHTML = `<p>${esc(x.message)}</p>`; } }, 350); };
   el.onclick = e => cagirTikla(e, o);
   if (g.value) g.oninput();
 }

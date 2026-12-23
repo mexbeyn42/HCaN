@@ -18,7 +18,7 @@ async function api(i, v) {
   const e = new Hata(/^(P0001|PT4)/.test(error.code) ? error.message : "Sunucuda bir sorun oldu. Biraz sonra yeniden dene."); e.kod = error.code === "PT401" ? 401 : error.code === "P0001" ? 400 : status; if (e.kod >= 500) e.ag = 1; throw e;
 }
 // Supabase hata kodlarının Türkçesi
-const TR = { email_address_not_authorized: "Doğrulama e-postası şu an gönderilemiyor. Yöneticiye haber ver.", invalid_credentials: "E-posta adresi veya şifre yanlış.", email_not_confirmed: "Önce e-posta adresini doğrula. Gelen kutuna bak.", user_already_exists: "Bu e-posta adresi zaten kayıtlı.", weak_password: "Şifre çok zayıf. Daha uzun bir şifre seç.", over_email_send_rate_limit: "Kısa sürede çok e-posta istendi. Biraz sonra yeniden dene.", over_request_rate_limit: "Çok fazla deneme yapıldı. Biraz sonra yeniden dene.", same_password: "Yeni şifre eskisinden farklı olmalı.", email_address_invalid: "Geçerli bir e-posta adresi yaz." };
+const TR = { email_address_not_authorized: "Doğrulama e-postası şu an gönderilemiyor. Yöneticiye haber ver.", invalid_credentials: "E-posta adresi ya da şifre yanlış.", email_not_confirmed: "Önce e-posta adresini doğrula. Gelen kutuna bak.", user_already_exists: "Bu e-posta adresi zaten kayıtlı.", weak_password: "Şifre çok zayıf. Daha uzun bir şifre seç.", over_email_send_rate_limit: "Kısa sürede çok e-posta istendi. Biraz sonra yeniden dene.", over_request_rate_limit: "Çok fazla deneme yapıldı. Biraz sonra yeniden dene.", same_password: "Yeni şifre eskisinden farklı olmalı.", email_address_invalid: "Geçerli bir e-posta adresi yaz." };
 async function yetki(islem) {
   const { data, error } = await islem;
   if (!error) return data;
@@ -105,6 +105,15 @@ App.sayfa.yukle = () => { app.innerHTML = `<div class="w nar"><h1>Uygulamayı y�
 function form(f, is) { f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector("button:not([type=button])"), m = f.querySelector(".fb"); if (b.disabled) return; b.disabled = true; m.className = "fb"; m.textContent = "Bekle..."; try { const s = await is(Object.fromEntries(new FormData(f))); m.className = "fb g"; m.textContent = s || ""; } catch (x) { m.className = "fb b"; m.textContent = x.message; } b.disabled = false; }; }
 const alan = (id, ad, ek, not) => `<label class="al" for="${id}">${ad}<input id="${id}" name="${id}" required ${ek}>${not ? `<small>${not}</small>` : ""}</label>`;
 
+// ---- Nick: kayıtta boş mu diye bakılır, girişte şifre doğruysa sunucu giriş e-postasını verir (supabase/nick.sql).
+async function nick(i, v) {
+  const { data, error, status } = await SB.rpc("emir_nick", { i, v }); if (!error) return data;
+  if (!status) throw AG(); if (error.code === "PGRST202") return i === "gir" ? { hata: "Nick ile giriş henüz açılmadı. E-posta adresinle gir." } : {};
+  throw new Hata("Sunucuda bir sorun oldu. Biraz sonra yeniden dene.");
+}
+const girisPosta = async (k, s) => { if (k.includes("@")) return k.toLowerCase(); const j = await nick("gir", { k, s }); if (j.hata) throw new Hata(j.hata); return j.eposta; };
+const NICKK = 'minlength="2" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"';
+
 // ---- Giriş ekranı
 const ikAlan = (sg, id, ad, ek, not) => `<label class="al ik" for="${id}">${ad}<input id="${id}" name="${id}" required ${ek}>${simge(sg)}</label>${not ? `<p class="not" style="margin-top:-6px">${not}</p>` : ""}`;
 // Karşılama ekranı: resim, tanıtım ve form. Her tarayıcıda aynı görünsün diye burada boyut ayarı uygulanmaz (stil.css .kapida).
@@ -137,37 +146,41 @@ async function botSor(b) {
   const { data, error } = await SB.rpc("emir_bot", { k: b.bk || "", t }); window.grecaptcha.reset(gno);
   if (error || !data?.tamam) throw new Hata(error?.code === "P0001" ? error.message : "Doğrulama olmadı. Kutuyu yeniden işaretle.");
 }
+let sonPosta = "";
 function giris(sek) {
   const kayit = sek === "kayit", unut = sek === "unut";
   const eposta = ikAlan("mail", "eposta", "E-posta adresi", 'type="email" maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false"');
   const icerik = unut ? `<p>E-posta adresini yaz, yeni şifre belirleme bağlantısı gönderelim.</p>${eposta}<button class="pri">Bağlantı gönder</button>`
-    : !kayit ? eposta + gozlu(ikAlan("kilit", "sifre", "Şifre", 'type="password" autocomplete="current-password"')) + `<button class="pri">Giriş yap</button><div class="row krs-a"><button type="button" id="su">Şifremi unuttum</button><button type="button" id="sd" hidden>Doğrulama e-postasını yeniden gönder</button></div>`
+    : !kayit ? ikAlan("kisi", "eposta", "Nick ya da e-posta", 'maxlength="100" autocomplete="username" autocapitalize="off" spellcheck="false"') + gozlu(ikAlan("kilit", "sifre", "Şifre", 'type="password" autocomplete="current-password"')) + `<button class="pri">Giriş yap</button><div class="row krs-a"><button type="button" id="su">Şifremi unuttum</button><button type="button" id="sd" hidden>Doğrulama e-postasını yeniden gönder</button></div>`
     : !acik ? "<p>Yeni üye kaydı şu an kapalı.</p>"
-    : ikAlan("kisi", "ad", "Adı", 'maxlength="40" autocomplete="given-name"') + ikAlan("kisi", "soyad", "Soyadı", 'maxlength="40" autocomplete="family-name"') + eposta + gozlu(ikAlan("kilit", "sifre", "Şifre", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"', "En az 8 karakter. Kimseyle paylaşma.")) + ikAlan("kilit", "sifre2", "Şifre (tekrar)", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"') + `<label class="al" for="rol">Üyelik türü<select id="rol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Veli (ebeveyn)</option><option value="ogretmen">Öğretmen</option></select><small id="rn"></small></label><label class="al ck" for="izin"><input type="checkbox" id="izin" name="izin" value="1" required><span id="it"></span></label><div id="gbot"></div><button class="pri">Kayıt ol</button>`;
+    : ikAlan("kisi", "ad", "Adı", 'maxlength="40" autocomplete="given-name"') + ikAlan("kisi", "soyad", "Soyadı", 'maxlength="40" autocomplete="family-name"') + ikAlan("kisi", "nick", "Nick (takma ad)", NICKK, "Herkes seni bu adla görür. Giriş yaparken de kullanabilirsin.").replace('class="not"', 'class="not" id="nn" aria-live="polite"') + eposta + gozlu(ikAlan("kilit", "sifre", "Şifre", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"', "En az 8 karakter. Kimseyle paylaşma.")) + ikAlan("kilit", "sifre2", "Şifre (tekrar)", 'type="password" minlength="8" maxlength="100" autocomplete="new-password"') + `<label class="al" for="rol">Üyelik türü<select id="rol" name="rol"><option value="ogrenci">Öğrenci</option><option value="ebeveyn">Veli (ebeveyn)</option><option value="ogretmen">Öğretmen</option></select><small id="rn"></small></label><label class="al ck" for="izin"><input type="checkbox" id="izin" name="izin" value="1" required><span id="it"></span></label><div id="gbot"></div><button class="pri">Kayıt ol</button>`;
   app.innerHTML = sahne(`<form id="gf">${sekmeler(unut ? null : kayit)}<h2>${unut ? "Şifreni yenile" : kayit ? "Aramıza katıl" : "Tekrar hoş geldin"}</h2>${icerik}<div class="fb" aria-live="polite"></div></form>`);
   if (bildirim && !sek) not(...bildirim);
   $("#sg").onclick = () => giris(); $("#sk").onclick = () => giris("kayit"); if ($("#su")) $("#su").onclick = () => giris("unut");
   if ($("#rol")) { const n = () => { const o = $("#rol").value; $("#rn").textContent = o === "ogrenci" ? "Öğrencinin kendi e-postası yoksa velisinin e-postası yazılabilir." : ""; $("#it").innerHTML = (o === "ogrenci" ? "Annem, babam veya velim bu kaydı biliyor ve izin veriyor. " : "18 yaşından büyüğüm. ") + `<a href="#gizlilik">Gizlilik metnini</a> okudum.`; }; $("#rol").onchange = n; n(); }
-  if ($("#sd")) $("#sd").onclick = async () => { const f = $("#gf .fb"); try { await yetki(SB.auth.resend({ type: "signup", email: $("#eposta").value.trim(), options: { emailRedirectTo: GERI } })); f.textContent = "Doğrulama e-postası yeniden gönderildi."; f.className = "fb g"; } catch (x) { f.textContent = x.message; f.className = "fb b"; } };
+  if ($("#sd")) $("#sd").onclick = async () => { const f = $("#gf .fb"); try { await yetki(SB.auth.resend({ type: "signup", email: sonPosta, options: { emailRedirectTo: GERI } })); f.textContent = "Doğrulama e-postası yeniden gönderildi."; f.className = "fb g"; } catch (x) { f.textContent = x.message; f.className = "fb b"; } };
   if (kayit && acik) {
     // Tuzak alan: insanlar görmez, otomatik doldurucular doldurur.
     $("#gf").insertAdjacentHTML("beforeend", '<input name="website" class="tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">');
     App.sohbet?.koruma.hazirla(); botKur();
   }
+  if ($("#nick")) { const n = $("#nick"), m = $("#nn"), ilk = m.textContent; n.oninput = () => { m.textContent = ilk; m.className = "not"; };
+    n.onchange = async () => { const k = n.value.trim(); if (!k) return; try { const j = await nick("bos", { k }); if (!m.isConnected || n.value.trim() !== k || j.hata === undefined) return; m.textContent = j.hata || "Bu nick boş, alabilirsin."; m.className = "fb " + (j.hata ? "b" : "g"); } catch {} }; }
   if (!kayit || acik) form($("#gf"), async v => {
     const email = (v.eposta || "").trim().toLowerCase();
     if (unut) { await yetki(SB.auth.resetPasswordForEmail(email, { redirectTo: GERI })); return "Bu adres kayıtlıysa birkaç dakika içinde e-posta gelecek. İstenmeyen klasörüne de bak."; }
     if (kayit) {
       if (v.sifre !== v.sifre2) throw new Hata("İki şifre aynı değil.");
       if (v.website) throw new Hata("Kayıt yapılamadı.");
+      const nj = await nick("bos", { k: v.nick.trim() }); if (nj.hata) { $("#nick").focus(); throw new Hata(nj.hata); }
       let bulmaca; try { bulmaca = await App.sohbet.koruma.al(); } catch (x) { throw new Hata(x.message); }
       try { await botSor(bulmaca); } catch (x) { App.sohbet.koruma.hazirla(); throw x; }
-      const d = await yetki(SB.auth.signUp({ email, password: v.sifre, options: { emailRedirectTo: GERI, data: { ad: v.ad.trim() + " " + v.soyad.trim(), rol: v.rol, ...bulmaca } } }));
+      const d = await yetki(SB.auth.signUp({ email, password: v.sifre, options: { emailRedirectTo: GERI, data: { ad: v.ad.trim() + " " + v.soyad.trim(), nick: v.nick.trim(), rol: v.rol, ...bulmaca } } }));
       if (d.user?.identities && !d.user.identities.length) throw new Hata('Bu e-posta adresi zaten kayıtlı. Giriş yapmayı veya "Şifremi unuttum"u dene.');
-      if (d.session) { await Promise.race([SB.functions.invoke("bildir", { body: { is: "gonder", kanal: "iletisim" } }).catch(() => {}), new Promise(t => setTimeout(t, 4000))]); await cikisYap(); bildirim = ["Kaydın alındı. Yönetici onaylayınca e-posta adresin ve şifrenle giriş yapabilirsin."]; giris(); return; }
-      $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(email)} adresine doğrulama bağlantısı gönderdik.</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return;
+      if (d.session) { await Promise.race([SB.functions.invoke("bildir", { body: { is: "gonder", kanal: "iletisim" } }).catch(() => {}), new Promise(t => setTimeout(t, 4000))]); await cikisYap(); bildirim = ["Kaydın alındı. Yönetici onaylayınca nick'in ya da e-posta adresin ve şifrenle giriş yapabilirsin."]; giris(); return; }
+      $("#gf").innerHTML = `<h2 style="margin-top:0">E-postanı kontrol et</h2><p>${esc(email)} adresine doğrulama bağlantısı gönderdik.</p><p class="tip">1. E-postadaki bağlantıya dokunarak hesabını doğrula.\n2. Yönetici üyeliğini onaylayınca e-posta alacaksın.\n3. Sonra nick'in ya da e-posta adresinle giriş yapabilirsin.</p><p class="not">E-posta gelmediyse istenmeyen (spam) klasörüne bak.</p><button type="button" id="gd">Giriş ekranına dön</button>`; $("#gd").onclick = () => giris(); return;
     }
-    try { await yetki(SB.auth.signInWithPassword({ email, password: v.sifre })); iceri(await uyeAl()); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
+    try { sonPosta = await girisPosta((v.eposta || "").trim(), v.sifre); await yetki(SB.auth.signInWithPassword({ email: sonPosta, password: v.sifre })); iceri(await uyeAl()); } catch (x) { if (x.dogrula && $("#sd")) $("#sd").hidden = false; throw x; }
     if (!Object.hasOwn(KONU, location.hash.slice(1))) location.hash = ""; App.git();
   });
 }
@@ -177,11 +190,11 @@ function kapali() {
 }
 function gizlilik() {
   app.innerHTML = `<div class="w nar"><a class="btn" href="#ana">Geri dön</a><h1 style="margin-top:18px">Gizlilik</h1><ul class="les" style="margin-top:18px">
-  <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, sitede geçirilen süre, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Yöneticiye yazdığın mesajlar ve istersen doldurduğun profil (takma ad, resim, sınıf, sevdiğin ders, hedefin, hakkında yazısı) da tutulur. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
+  <li><b>Hangi bilgiler tutulur?</b> Ad, soyad, nick (takma ad), e-posta adresi, geri çevrilemez biçimde saklanan şifre özeti, üyelik türü, son görülme zamanı, sitede geçirilen süre, çalışma ve dinleme süresi, çözülen soru sayısı, test sonuçları ve ders ilerlemesi. Yöneticiye yazdığın mesajlar ve istersen doldurduğun profil (resim, sınıf, sevdiğin ders, hedefin, hakkında yazısı) da tutulur. Telefon, adres, okul adı ve fotoğraf istenmez. E-posta yalnızca hesap doğrulama, onay bildirimi ve şifre yenileme için kullanılır.</li>
   <li><b>Neden tutulur?</b> Hesabı açmak, kaldığın yerden devam etmek ve ilerlemeyi göstermek için.</li>
   <li><b>Kim görür?</b> Sen ve yönetici. Yönetici şifreni göremez, gerekirse yenisini belirleyebilir. Bir öğretmenin veya ebeveynin takip kodunu yazarsan o kişi de görür. Bu bağı Profilim sayfasından istediğin an kaldırabilirsin. Diğer öğrenciler çalışmalarını ve profil ayrıntılarını göremez.</li>
   <li><b>Paylaşılır mı?</b> Bilgiler uygulamanın Supabase veritabanında durur, reklam için kullanılmaz ve satılmaz.</li>
-  <li><b>Üyeler arası mesajlar:</b> Onaylı üyeler birbirini adıyla bulabilir; adını, takma adını, üyelik türünü ve profil resmini görür. Mesajlar veritabanında saklanır; güvenlik için yönetici okuyabilir ve silebilir. Engelleme ve şikâyet her konuşmada vardır.</li>
+  <li><b>Üyeler arası mesajlar:</b> Onaylı üyeler birbirini nick'iyle ya da adıyla bulabilir; nick'ini, üyelik türünü ve profil resmini görür. Mesajlar veritabanında saklanır; güvenlik için yönetici okuyabilir ve silebilir. Engelleme ve şikâyet her konuşmada vardır.</li>
   <li><b>Sor Bilgin:</b> Sorun saklanmaz. Cevap önce uygulamadaki ders notlarından ve sözlükten bulunur. Bulunamazsa ya da "İnternette de ara" düğmesine dokunursan, sorunun anahtar sözcükleri Vikipedi'ye gönderilir; bunu Sor Bilgin sayfasından kapatabilirsin. "Google'da ara" bağlantısı Google'ı açar.</li>
   <li><b>Doğum günü, memleket, kan grubu:</b> Yazmak zorunlu değildir. Sen, yönetici ve seni takip eden öğretmenin ya da velin görür. Kutlamayı açık bırakırsan doğum gününde adın (yaşın değil) bütün üyelere gösterilir. Ana sayfada en yeni üyenin adı da görünür.</li>
   <li><b>Üyeler listesi ve dosyalar:</b> Onaylı üyeler listede birbirini görür ve mesajla resim ya da PDF (en çok 5 MB) gönderebilir. Dosyayı gönderen, alan ve yönetici açabilir. Uygulama sahibi istediği üyeyi listeden gizleyebilir.</li>
@@ -189,6 +202,7 @@ function gizlilik() {
   <li><b>Ziyaret sayımı:</b> Uygulamayı açan herkesin baktığı sayfa, cihaz türü, IP adresi ve açtığı sayfa sayısı tutulur. Giriş yapmamış ziyaretçi, cihazdaki rastgele bir numarayla sayılır; adı bilinmez. Hangi üyenin ve kaç ziyaretçinin hangi sayfada olduğunu üyeler görebilir. IP adresini yalnız yönetici görür. IP adresleri bu sayımda 2 gün, ziyaret kayıtları 90 gün saklanır; reklam ya da başka bir şirket için kullanılmaz.</li>
   <li><b>İstekler:</b> Yazdığın istekleri sen ve yönetici görür.</li>
   <li><b>Telefon bildirimi:</b> İstersen açarsın. Cihazının bildirim adresi saklanır; bildirim Google, Apple ya da tarayıcı üreticisinin servisinden geçer ve mesajın içeriğini taşımaz. Profilim ya da Mesajlar sayfasından kapatabilirsin.</li>
+  <li><b>Nick ile giriş:</b> Girişte nick yazarsan sunucu şifreni denetler ve doğruysa hesabını açar. Kötüye kullanımı önlemek için yanlış denemeler IP adresiyle 10 dakika tutulur.</li>
   <li><b>Şu an sitede:</b> Onaylı üyeler, sitede kimlerin olduğunu ve o an hangi sayfaya baktığını görebilir. Mesajların içeriği bu ekranda görünmez. Gizlenen üyeler başkalarına gösterilmez.</li>
   <li><b>Giriş kayıtları:</b> Giriş yaptığında cihaz türün (Android, iPhone, bilgisayar), IP adresin ve IP adresinden tahmin edilen şehir kaydedilir; son 30 giriş tutulur, yalnızca yönetici görür. Şehri bulmak için IP adresin GeoJS adlı servise sorulur. GPS konumu alınmaz.</li>
   <li><b>Kayıtta bot denetimi:</b> Kayıt formunda Google'ın "Ben robot değilim" kutusu çıkarsa bu kutu Google'dan gelir; Google tarayıcı bilgilerini ve IP adresini kendi <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">gizlilik politikasına</a> göre işler. Kutu yalnızca kayıt formunda açılır.</li>
@@ -202,7 +216,7 @@ function gizlilik() {
 function hesap(el) {
   if (!el?.isConnected) return;
   const u = App.uye, takip = u.rol === "ogretmen" || u.rol === "ebeveyn";
-  el.innerHTML = `<p>${esc(u.ad)}, ${ROL[u.rol]}, ${esc(u.kad)}</p><div class="say" id="oz"></div>
+  el.innerHTML = `<p>${esc(u.ad)}, ${ROL[u.rol]}, ${esc(u.kad)}</p>${u.nick ? `<p>Giriş yaparken nick'ini (<b>${esc(u.nick)}</b>) ya da e-posta adresini yazabilirsin.</p>` : ""}<div class="say" id="oz"></div>
   ${takip ? `<h2>Takip kodun</h2>${u.durum === "etkin" ? `<p>${u.rol === "ogretmen" ? "Öğrencilerin" : "Çocuğun"} bu kodu kendi Profilim sayfasına yazsın. Sonra çalışmalarını görebilirsin.</p><div class="row"><span class="big" style="font-size:44px;letter-spacing:3px">${esc(u.kod)}</span><button id="kp">Kopyala</button></div>` : `<p class="tip">Hesabın yönetici onayı bekliyor. Bu sırada dersleri kullanabilirsin.</p>`}` : ""}
   ${u.rol === "ogrenci" ? `<h2>Öğretmenim ve ailem</h2><div id="bg">${u.baglar.map(b => `<div class="cl row" style="margin-top:0"><b style="flex:1">${esc(b.ad)} (${esc(b.iliski || ROL[b.rol])})</b><button data-b="${esc(b.id)}">Bağı kaldır</button></div>`).join("") || "<p>Henüz kimse seni takip etmiyor.</p>"}</div><form id="kf">${alan("kod", "Takip kodu", 'maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"', "Yalnızca tanıdığın öğretmeninin veya ailenin verdiği kodu yaz. O kişi çalışma süreni ve test sonuçlarını görür.")}<button>Kodu ekle</button><div class="fb" aria-live="polite"></div></form>` : ""}
   <h2>Görünüm</h2>${App.gorunumKutu()}<h2>Uygulama</h2>${kurKutu() || "<p>Uygulama bu cihazda yüklü.</p>"}
@@ -231,7 +245,7 @@ async function uyeler() {
   function ciz() {
     if (!liste || !$("#ul")) return; const L = liste.l, a = ara.toLocaleLowerCase("tr").trim();
     $("#us").innerHTML = [["Çevrim içi", L.filter(cevrim).length], [y ? "Üye" : "Öğrenci", L.length], ["Bugünkü çalışma", dkYaz(L.reduce((n, u) => n + +u.bugun, 0))], ...(y ? [["Onay bekleyen", L.filter(u => u.durum === "bekliyor").length]] : [])].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join("");
-    const S = L.filter(u => (suz === "hepsi" || (suz === "acik" ? cevrim(u) : u.rol === suz || u.durum === suz)) && (!a || (u.ad + " " + u.kad).toLocaleLowerCase("tr").includes(a))).sort((p, q) => q.son - p.son);
+    const S = L.filter(u => (suz === "hepsi" || (suz === "acik" ? cevrim(u) : u.rol === suz || u.durum === suz)) && (!a || (u.ad + " " + u.kad + " " + (App.kisi?.kisa(u.id, u.ad) || "")).toLocaleLowerCase("tr").includes(a))).sort((p, q) => q.son - p.son);
     $("#ul").innerHTML = S.slice(0, 200).map(u => `<button class="uy" data-u="${esc(u.id)}"><span>${App.kisi?.avatar(u.id, u.ad) || ""} <span class="${cevrim(u) ? "on" : ""}">${App.kisi?.isim(u.id, u.ad, u.rol) || esc(u.ad)}</span><small>${ROL[u.rol]}${u.durum === "etkin" ? "" : ", " + DRM[u.durum].toLocaleLowerCase("tr")}. ${cevrim(u) ? "Çevrim içi" : "Son görülme: " + zaman(u.son)}</small></span><span>${dkYaz(u.bugun)}<small>bugün</small></span><span>${dkYaz(u.sn)}<small>toplam</small></span><span>${dkYaz(u.dinle)}<small>dinleme</small></span><span>${+u.cevap}<small>soru</small></span><span>${+u.test}<small>test</small></span><span>${yz(u.dogru, u.soru)}<small>başarı</small></span></button>${y && u.durum === "bekliyor" ? `<div class="row" style="margin:-2px 0 16px"><button class="pri" data-on="${esc(u.id)}">${esc(u.ad)} üyeliğini onayla</button><small>${esc(u.kad)}</small></div>` : ""}`).join("") + (S.length > 200 ? `<p>İlk 200 üye gösteriliyor. Kalan ${S.length - 200} üye için arama yap.</p>` : "") || (L.length ? "<p>Bu seçime uyan üye yok.</p>" : y ? "<p>Henüz üye yok.</p>" : App.uye.durum === "etkin" ? `<p>Henüz bağlı öğrenci yok. Takip kodun <b>${esc(App.uye.kod)}</b>. Öğrenci bu kodu Profilim sayfasına yazınca burada görünür.</p>` : "<p>Hesabın yönetici onayı bekliyor.</p>");
   }
   $("#ul").onclick = async e => { const o = e.target.closest("[data-on]"); if (o) { o.disabled = true; try { const j = await api("onay", { id: o.dataset.on }), posta = await onayPostasi(j.eposta); await al(); if (!posta) alert("Üyelik onaylandı ama bildirim e-postası gönderilemedi."); } catch (x) { o.disabled = false; o.textContent = x.message; } return; } const b = e.target.closest("[data-u]"); if (b) location.hash = "uye-" + b.dataset.u; };
