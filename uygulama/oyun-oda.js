@@ -12,46 +12,52 @@ const kodTemiz = s => String(s).toLocaleUpperCase("tr").replace(/İ/g, "I").repl
 const sayi = (x, en = 1e6) => Math.min(en, Math.max(0, Math.floor(+x) || 0));
 // Başka cihazdan gelen her bilgi süzülür.
 const mac = m => m && Object.hasOwn(OYUN, m.id) ? { tur: sayi(m.tur), id: m.id, z: sayi(m.z, 2), tohum: sayi(m.tohum, 2 ** 32) } : null;
-const kisi = (k, x) => ({ k, ad: String(x.ad || "Oyuncu").slice(0, 16), sira: sayi(x.sira, 9e15), kur: !!x.kur, puan: sayi(x.puan), sn: sayi(x.sn, 9999), tur: sayi(x.tur), bit: !!x.bit, gal: sayi(x.gal, 999), secim: mac(x.secim), mac: mac(x.mac) });
+const kisi = (k, x) => ({ k, ad: String(x.ad || "Oyuncu").slice(0, 16), uid: /^[0-9a-f-]{36}$/.test(x.uid) ? x.uid : "", sira: sayi(x.sira, 9e15), kur: !!x.kur, puan: sayi(x.puan), sn: sayi(x.sn, 9999), tur: sayi(x.tur), bit: !!x.bit, gal: sayi(x.gal, 999), gec: sayi(x.gec, 1e8), secim: mac(x.secim), mac: mac(x.mac) });
 
 const yolla = (event, payload) => { try { oda.kanal.send({ type: "broadcast", event, payload })?.catch?.(() => {}); } catch {} };
 function ayril() { if (!oda) return; if (oda.bagli && oda.ben.sira) yolla("a", { k: oda.ben.k }); const o = oda; oda = null; clearTimeout(o.zam); clearInterval(o.say); clearInterval(o.nabiz); durdur(); setTimeout(() => { try { SB().removeChannel(o.kanal); } catch {} }, 150); }
 addEventListener("hashchange", () => { if (oda && location.hash !== "#oda-" + oda.kod) ayril(); });
 
-const yay = hemen => { const o = oda; if (!o || !o.ben.sira) return; if (!hemen && o.zam) return; clearTimeout(o.zam); const g = () => { o.zam = 0; if (oda === o && o.bagli) yolla("d", o.ben); }; if (hemen) g(); else o.zam = setTimeout(g, 250); };
+const yay = hemen => { const o = oda; if (!o || !o.ben.sira) return; if (!hemen && o.zam) return; clearTimeout(o.zam); const g = () => { o.zam = 0; if (oda === o && o.bagli) yolla("d", { ...o.ben, gec: o.bas ? Date.now() - o.bas : 0 }); }; if (hemen) g(); else o.zam = setTimeout(g, 250); };
 const oyuncular = () => oda.kisiler.slice(0, EN_COK);
 const kurucu = () => oda.kisiler[0]?.k === oda.ben.k;
 
 function gir(kod, secim, cagrilan) {
   ayril();
-  const ben = { k: crypto.getRandomValues(new Uint32Array(2)).join("-"), ad: (App.uye?.ad || "Oyuncu").trim().split(/\s+/)[0].slice(0, 16), sira: 0, puan: 0, sn: 0, tur: 0, bit: true, gal: 0, secim: secim || null, mac: null };
+  const ben = { uid: App.uye?.id || "", k: crypto.getRandomValues(new Uint32Array(2)).join("-"), ad: (App.uye?.ad || "Oyuncu").trim().split(/\s+/)[0].slice(0, 16), sira: 0, puan: 0, sn: 0, tur: 0, bit: true, gal: 0, secim: secim || null, mac: null };
   const kanal = SB().channel("oyun-" + kod, { config: { presence: { key: ben.k } } }), o = oda = { kod, kanal, ben, kur: !!secim, kisiler: [], durumlar: {}, giden: new Set(), cagri: new Set(), cagrilan, bagli: false, durum: "bagla", tur: 0 };
-  app.innerHTML = `<div class="w nar oy oyz"><h1>Oyun odası</h1><div id="oda"><p>Odaya bağlanılıyor…</p></div></div>`;
+  app.innerHTML = `<div class="w nar oy oyz"><h1>Oyun odası</h1><div id="oda"></div></div>`;
+  // Oda beklemeden görünür; bağlantı arkadan kurulur.
+  if (secim) { ben.sira = Date.now(); o.durum = "lobi"; o.kisiler = [kisi(ben.k, { ...ben, kur: 1 })]; lobi(); }
+  else $("#oda").innerHTML = `<div class="oda-kod"><small>Oda kodu</small><b>${kod}</b></div><h2>Oyuncular</h2>${liste([kisi(ben.k, ben)], true)}<p>Odaya giriliyor…</p>`;
   kanal.on("broadcast", { event: "d" }, ({ payload: x }) => { if (oda !== o || !x || typeof x.k !== "string" || x.k === ben.k) return; if (Object.keys(o.durumlar).length > 20) o.durumlar = {}; o.durumlar[x.k] = x; esle(); });
   kanal.on("broadcast", { event: "a" }, ({ payload: x }) => { if (oda !== o || !x || x.k === ben.k) return; o.giden.add(x.k); esle(); });
   o.nabiz = setInterval(() => yay(true), 3000);
-  kanal.on("presence", { event: "sync" }, () => { if (oda !== o) return; esle(); if (!ben.sira && o.bagli && (secim || o.kisiler.length)) katil(); })/* boş liste geç gelmiş olabilir, beklenir */.subscribe(d => {
+  kanal.on("presence", { event: "sync" }, () => { if (oda !== o) return; esle(); if (!ben.sira && o.bagli && o.kisiler.length) katil(); })/* boş liste geç gelmiş olabilir, beklenir */.subscribe(d => {
     if (oda !== o) return;
-    if (d === "SUBSCRIBED") { o.bagli = true; if (ben.sira) { gorun(); yay(true); } else setTimeout(() => { if (oda === o && !ben.sira) katil(); }, secim ? 600 : 4000); }
-    else if (d === "CHANNEL_ERROR" || d === "TIMED_OUT") { o.bagli = false; if (!o.kisiler.length) { const el = $("#oda"); if (el) { el.innerHTML = `<p>Odaya bağlanılamadı. İnternetini kontrol edip yeniden dene.</p><button type="button" class="pri" id="od-y">Yeniden dene</button>`; $("#od-y").onclick = () => gir(kod, secim); } } }
+    if (d === "SUBSCRIBED") { o.bagli = o.oldu = true; if (ben.sira) { gorun(); yay(true); cagriGonder(); } else setTimeout(() => { if (oda === o && !ben.sira) katil(); }, 4000); }
+    else if (d === "CHANNEL_ERROR" || d === "TIMED_OUT") { o.bagli = false; if (!o.oldu) { const el = $("#oda"); if (el) { el.innerHTML = `<p>Odaya bağlanılamadı. İnternetini kontrol edip yeniden dene.</p><button type="button" class="pri" id="od-y">Yeniden dene</button>`; $("#od-y").onclick = () => gir(kod, secim); } } }
   });
 }
 // İlk gelen kurucudur; sonra gelenler sıraya girer. Kurucu çıkarsa sıradaki kurucu olur.
 function katil() { // Odadakilerin listesi gelince çağrılır.
-  const o = oda, m = Math.max(Date.now(), ...o.kisiler.map(x => x.sira + 1)); /* sıra: giriş saati */ if (o.kisiler.length >= EN_COK) { o.durum = "dolu"; return dolu(); } o.ben.sira = m; o.durum = "lobi"; o.giris = Date.now(); gorun(); yay(true); if (o.cagrilan) { const id = o.cagrilan; o.cagrilan = 0; davetEt(id).then(() => o.cagri.add(id), () => {}).then(() => { const el = $("#oda"); if (el && oda === o) { el.dataset.i = ""; ciz(); } }); } }
-const gorun = () => oda.kanal.track({ k: oda.ben.k, ad: oda.ben.ad, sira: oda.ben.sira, kur: oda.kur ? 1 : 0 }).catch(() => {});
+  const o = oda, m = Math.max(Date.now(), ...o.kisiler.map(x => x.sira + 1)); /* sıra: giriş saati */ if (o.kisiler.length >= EN_COK) { o.durum = "dolu"; return dolu(); } o.ben.sira = m; o.durum = "lobi"; gorun(); yay(true); }
+// Oyunlar sayfasından "Oyuna çağır" denmişse davet, oda bağlanınca gider.
+function cagriGonder() { const o = oda, id = o.cagrilan; if (!id) return; o.cagrilan = 0; davetEt(id).then(() => o.cagri.add(id), () => {}).then(() => { const el = $("#oda"); if (el && oda === o) { el.dataset.i = ""; ciz(); } }); }
+const gorun = () => oda.kanal.track({ k: oda.ben.k, uid: oda.ben.uid, ad: oda.ben.ad, sira: oda.ben.sira, kur: oda.kur ? 1 : 0 }).catch(() => {});
 function dolu() { const el = $("#oda"); ayril(); if (el) el.innerHTML = `<p>Bu oda dolu. Bir odada en çok ${EN_COK} kişi oynar.</p><a class="btn pri" href="#oyunlar">Oyunlara dön</a>`; }
 
 function esle() {
-  const o = oda, s = o.kanal.presenceState(), l = Object.entries(s).filter(([k]) => !o.giden.has(k)).map(([k, v]) => { const x = v[v.length - 1] || {}; return kisi(k, { ...(k === o.ben.k ? o.ben : o.durumlar[k]), ad: x.ad, sira: x.sira, kur: x.kur }); }).filter(x => x.sira);
+  const o = oda, s = o.kanal.presenceState(), l = Object.entries(s).filter(([k]) => !o.giden.has(k)).map(([k, v]) => { const x = v[v.length - 1] || {}; return kisi(k, { ...(k === o.ben.k ? o.ben : o.durumlar[k]), ad: x.ad, uid: x.uid, sira: x.sira, kur: x.kur }); }).filter(x => x.sira);
+  if (o.ben.sira && !l.some(x => x.k === o.ben.k)) l.push(kisi(o.ben.k, { ...o.ben, kur: o.kur }));
   const yeni = l.some(x => !o.kisiler.some(y => y.k === x.k));
   o.kisiler = l.sort((a, b) => b.kur - a.kur || a.sira - b.sira || (a.k < b.k ? -1 : 1));
   if (!o.ben.sira) return; if (yeni) yay(true); // yeni gelen odanın son halini hemen öğrenir
   const y = o.kisiler.findIndex(x => x.k === o.ben.k); if (y < 0) return; if (y >= EN_COK) return dolu();
   // Kurucunun seçimi ve başlattığı tur
   const s0 = o.kisiler[0]; if (!kurucu() && s0.secim) o.ben.secim = s0.secim;
-  const m = o.kisiler.map(x => x.mac).filter(Boolean).sort((a, b) => b.tur - a.tur)[0];
-  if (m && m.tur > o.tur) { o.tur = m.tur; if (!o.basladi && Date.now() - o.giris < 1500) o.durum = "bekle"; else return basla(m); }
+  const ms = o.kisiler.filter(x => x.mac).sort((a, b) => b.mac.tur - a.mac.tur)[0], m = ms?.mac;
+  if (m && m.tur > o.tur) { o.tur = m.tur; if (!o.basladi && ms.gec > 5000) o.durum = "bekle"; else return basla(m); }
   ciz();
 }
 function ciz() {
@@ -61,7 +67,8 @@ function ciz() {
   if (o.durum === "bekle" && !o.kisiler.some(x => x.tur === o.tur && !x.bit)) o.durum = "lobi";
   lobi();
 }
-const liste = l => `<ul class="oda-l">${l.map((x, i) => `<li style="--c:${RENK[i]}"><i>${esc(x.ad.charAt(0).toLocaleUpperCase("tr"))}</i><b>${esc(x.ad)}${x.k === oda.ben.k ? " (sen)" : ""}</b><small>${i ? "" : "Kurucu"}${x.gal ? ` 🏆 ${x.gal}` : ""}</small></li>`).join("")}</ul>`;
+const resim = x => App.kisi?.avatar ? App.kisi.avatar(x.uid, x.ad) : `<span class="av">${esc(x.ad.charAt(0))}</span>`;
+const liste = (l, bekle) => `<ul class="oda-l">${l.map((x, i) => `<li style="--c:${RENK[i]}">${resim(x)}<b>${esc(x.ad)}${x.k === oda.ben.k ? " (sen)" : ""}</b><small>${i || bekle ? "" : "Kurucu"}${x.gal ? ` 🏆 ${x.gal}` : ""}</small></li>`).join("")}</ul>`;
 function lobi() {
   const o = oda, el = $("#oda"); if (!el) return; const P = oyuncular(), k = kurucu(), s = o.ben.secim || { id: "bilgi", z: 0 }, imza = JSON.stringify([P.map(x => [x.k, x.ad, x.gal]), s, k, o.durum]);
   if (el.dataset.i === imza) return; el.dataset.i = imza;
@@ -92,18 +99,19 @@ async function cagirTikla(e, o) {
   const b = e.target.closest("[data-u]"); if (!b || b.disabled) return; b.disabled = true; b.textContent = "Çağrılıyor…";
   try { await davetEt(b.dataset.u); o.cagri.add(b.dataset.u); b.textContent = "Çağrıldı ✓"; setTimeout(() => { o.cagri.delete(b.dataset.u); if (b.isConnected) { b.disabled = false; b.textContent = "Yeniden çağır"; } }, 3e4); } catch (x) { b.disabled = false; b.textContent = x.message.slice(0, 60); }
 }
-const cevrimAl = async () => { const { data, error } = await SB().rpc("emir_canli"); if (error) throw error; return data.l.filter(x => x.id !== App.uye?.id && data.simdi - x.son < 150); };
+let sonListe = null;
+const cevrimAl = async () => { const { data, error } = await SB().rpc("emir_canli"); if (error) throw error; const l = data.l.filter(x => x.id !== App.uye?.id && data.simdi - x.son < 150); sonListe = [Date.now(), App.uye?.id, l]; return l; };
 const yuz = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? `<img class="av" src="${x.foto}" alt="">` : `<span class="av">${esc((x.nick || x.ad).charAt(0).toLocaleUpperCase("tr"))}</span>`;
 const ROLAD = { ogrenci: "Öğrenci", ebeveyn: "Veli", ogretmen: "Öğretmen", yonetici: "Yönetici" };
 /** Çevrim içi üyeleri el içinde gösterir ve 20 saniyede bir yeniler. o yoksa (Oyunlar sayfası) çağrı yeni oda açar. */
 function cevrim(el, o) {
-  const ciz = async () => {
-    let l; try { l = await cevrimAl(); } catch { if (el.isConnected) el.innerHTML = "<p>Liste şu an alınamadı.</p>"; return; }
+  const ciz = async hazir => {
+    let l = hazir; if (!l) try { l = await cevrimAl(); } catch { if (el.isConnected && !el.dataset.k) el.innerHTML = "<p>Liste şu an alınamadı.</p>"; return; }
     if (!el.isConnected) return; const im = JSON.stringify(l.map(x => [x.id, x.sayfa])); if (im === el.dataset.k) return; el.dataset.k = im;
     el.innerHTML = l.map(x => `<div class="oda-uye"><span class="yz">${yuz(x)}</span><span class="bl"><b>${esc(x.nick || x.ad)}</b><small>${ROLAD[x.rol] || ""}${/^(oyun|oda)-/.test(x.sayfa) ? " · Oyunda" : ""}</small></span><button type="button" class="pri" data-u="${esc(x.id)}" ${o?.cagri.has(x.id) ? "disabled" : ""}>${o ? (o.cagri.has(x.id) ? "Çağrıldı ✓" : "Davet et") : "Oyuna çağır"}</button></div>`).join("") || "<p>Şu an başka çevrim içi üye yok.</p>";
   };
   el.onclick = e => { if (o) return cagirTikla(e, o); const b = e.target.closest("[data-u]"); if (b) App.oda.ac("bilgi", 0, b.dataset.u); };
-  const z = setInterval(() => { if (!el.isConnected) clearInterval(z); else if (!document.hidden) ciz(); }, 2e4); ciz();
+  const z = setInterval(() => { if (!el.isConnected) clearInterval(z); else if (!document.hidden) ciz(); }, 2e4); if (sonListe && sonListe[1] === App.uye?.id && Date.now() - sonListe[0] < 9e4) ciz(sonListe[2]); ciz();
 }
 // Gelen çağrı: gönderenin adı kanaldan değil, sunucudaki çevrim içi listesinden okunur.
 let dinle = null, dinleyen = 0;
@@ -117,7 +125,7 @@ function cagriDinle() {
     const [ev, ha] = d.querySelectorAll("button"); ev.onclick = () => { d.remove(); location.hash = "oda-" + x.kod; }; ha.onclick = () => d.remove(); document.body.append(d); try { navigator.vibrate?.([80, 60, 80]); } catch {} setTimeout(() => d.remove(), 3e4);
   }).subscribe();
 }
-setTimeout(cagriDinle, 4000); setInterval(cagriDinle, 5000);
+setTimeout(cagriDinle, 1500); setInterval(cagriDinle, 5000);
 function uyeAra(o) {
   let zam; const g = $("#od-a"), el = $("#od-s"), rpc = async (i, v) => { const { data, error } = await SB().rpc("emir_sohbet", { i, v }); if (error) throw new Error(/^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene."); return data; };
   g.oninput = () => { clearTimeout(zam); const q = g.value.trim(); if (q.length < 2) { el.innerHTML = ""; return; } zam = setTimeout(async () => { try { const l = (await rpc("kisiler", { q })).l; if (g.value.trim() !== q) return; el.innerHTML = l.map(k => `<div class="cl row" style="margin-top:8px"><b style="flex:1;min-width:0">${esc(k.nick || k.ad)}</b><button type="button" data-u="${esc(k.id)}">Davet et</button></div>`).join("") || "<p>Bu adda üye yok.</p>"; } catch (x) { el.innerHTML = `<p>${esc(x.message)}</p>`; } }, 350); };
@@ -129,7 +137,7 @@ function yeniTur() {
   o.ben.mac = { tur: o.tur + 1, id: s.id, z: s.z, tohum: crypto.getRandomValues(new Uint32Array(1))[0] }; o.tur++; basla(o.ben.mac);
 }
 function basla(m) {
-  const o = oda, el = $("#oda"); if (!el) return; o.basladi = true; durdur(); clearInterval(o.say);
+  const o = oda, el = $("#oda"); if (!el) return; o.basladi = true; o.bas = Date.now(); durdur(); clearInterval(o.say);
   Object.assign(o.ben, { mac: m, tur: m.tur, puan: 0, sn: 0, bit: false }); o.durum = "say"; o.sayildi = false; o.oyuncu = oyuncular().map(x => x.k); yay(true);
   el.dataset.i = ""; let n = 3; const yaz = () => { el.innerHTML = `<div class="oda-say"><p>${OYUN[m.id][1]} ${OYUN[m.id][0]} · ${seviye(m.id)[m.z]}</p><b>${n}</b><p>Hazır ol!</p></div>`; }; yaz(); scrollTo(0, 0);
   o.say = setInterval(() => {
@@ -151,7 +159,7 @@ function sonuc() {
   if (!o.sayildi) { o.sayildi = true; if (ben && !tek && !berabere && o.ben.puan) { o.ben.gal++; yay(true); } }
   const k = kurucu(), im = "b" + JSON.stringify([l.map(x => [x.k, x.puan, x.sn]), k, oyuncular().map(x => [x.k, x.gal])]); if (el.dataset.i === im) return; el.dataset.i = im;
   el.innerHTML = `<div class="oy-son"><i>${berabere ? "🤝" : ben ? "🏆" : "👏"}</i><h2>${tek ? "Rakibin ayrıldı" : berabere ? "Berabere!" : ben ? "Kazandın!" : esc(l[0].ad) + " kazandı!"}</h2>${tek || berabere || ben ? "" : "<p>Güzel yarıştın. Bir tur daha?</p>"}</div>
-    <ol class="oda-s">${l.map((x, i) => `<li style="--c:${renk(x.k)}"><i>${["🥇", "🥈", "🥉"][i]}</i><b>${esc(x.ad)}${x.k === o.ben.k ? " (sen)" : ""}</b><span>${x.puan} puan<small> · ${sureYaz(x.sn)}</small></span></li>`).join("")}</ol>
+    <ol class="oda-s">${l.map((x, i) => `<li style="--c:${renk(x.k)}"><i>${["🥇", "🥈", "🥉"][i]}</i>${resim(x)}<b>${esc(x.ad)}${x.k === o.ben.k ? " (sen)" : ""}</b><span>${x.puan} puan<small> · ${sureYaz(x.sn)}</small></span></li>`).join("")}</ol>
     <div class="row">${k ? `<button type="button" class="pri" id="od-t" ${oyuncular().length < 2 ? "disabled" : ""}>Yeniden yarış</button><button type="button" id="od-l">Oyunu değiştir</button>` : `<p>Yeni turu kurucu başlatır.</p>`}<button type="button" id="od-c">Odadan çık</button></div>`;
   if ($("#od-t")) $("#od-t").onclick = yeniTur; if ($("#od-l")) $("#od-l").onclick = () => { o.durum = "lobi"; el.dataset.i = ""; lobi(); };
   $("#od-c").onclick = () => { ayril(); location.hash = "oyunlar"; };
