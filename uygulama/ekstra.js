@@ -162,12 +162,18 @@ async function kimAcik() {
 let kare_ = 0; new MutationObserver(() => { if (!kare_) kare_ = requestAnimationFrame(() => { kare_ = 0; boya(); kimAcik(); }); }).observe(document.body, { childList: true, subtree: true });
 setInterval(kimAcik, 45e3); setTimeout(kimAcik, 1500);
 
+// ---- Üst simgelerin küçük hareketi: 9 saniyede bir, kısa süre oynar; arada, gizli sekmede ve oyunda hiç çalışmaz (hızı ve pili etkilemez).
+// Logoya dokununca siyah beyaz olur, sonra rengi geri gelir.
+document.addEventListener("click", e => { const i = e.target.closest?.("header .logo")?.querySelector("img"); if (!i) return; i.classList.remove("gri"); void i.offsetWidth; i.classList.add("gri"); }, true);
+const kipirda = () => { const u = $("#ust"); if (document.hidden || !App.uye || document.documentElement.matches(".oyunda,.yonet,[data-hareket=az]") || matchMedia("(prefers-reduced-motion:reduce)").matches) return; u.classList.add("oyna"); setTimeout(() => u.classList.remove("oyna"), 2000); };
+setTimeout(kipirda, 2500); setInterval(kipirda, 9000);
+
 // ---- Yenilemede üst şerit hemen görünsün diye son hali saklanır.
 const serit = $("#ust nav"); let bekleyen;
 new MutationObserver(() => { clearTimeout(bekleyen); bekleyen = setTimeout(() => {
   if (!App.uye || !$("#ben")) return;
   const k = serit.cloneNode(true); k.querySelector("#dig")?.classList.remove("acik"); k.querySelectorAll("#ust details[open],#dig details[open]").forEach(x => x.removeAttribute("open")); k.querySelector("#kis")?.setAttribute("aria-expanded", "false"); k.querySelector("#md")?.setAttribute("aria-expanded", "false");
-  ayar.set("bilgin-ust7", k.innerHTML);
+  ayar.set("bilgin-ust8", k.innerHTML);
 }, 300); }).observe(serit, { childList: true, subtree: true, characterData: true });
 yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();

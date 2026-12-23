@@ -723,7 +723,7 @@ fieldset.iz,.iz{display:grid;grid-template-columns:38% minmax(0,1fr);margin:0;pa
 /* Üst bölüm: tek satır. Solda menü düğmesi ve logo, sağda ada. */
 header{background:var(--card);border-bottom:3px solid var(--vur);box-shadow:0 1px 4px #0002}
 header>nav{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;max-width:none;margin:0;min-height:56px;padding:6px max(10px,calc(50% - 538px))}
-header .logo{display:flex;align-items:center;gap:8px;min-width:0;flex:none;margin-right:auto;text-decoration:none}header .logo img{width:78px;height:auto;object-fit:contain}
+header .logo{display:flex;align-items:center;gap:8px;min-width:0;flex:none;margin-right:auto;text-decoration:none}header .logo img{width:77px;height:auto;object-fit:contain}
 #ust button#md,#ust button#dgk{display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:10px!important;background:none;box-shadow:none;color:var(--ink);cursor:pointer}#ust #md .sg{width:28px;height:28px}#ust button#md:hover,#ust button#dgk:hover{background:var(--bas)}#ust button#dgk{font-size:20px}
 #ust.macik{z-index:150}#dgg{position:fixed;inset:0;z-index:150;background:#0008;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}#ust.macik #dgg{opacity:1;visibility:visible}
 #dig{position:fixed;inset:0 auto 0 0;z-index:151;width:min(320px,86%);display:block;padding:0 0 calc(16px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;background:var(--card);transform:translateX(-102%);visibility:hidden;transition:transform .22s,visibility .22s}#dig.acik{transform:none;visibility:visible;box-shadow:4px 0 26px #0007}
@@ -737,7 +737,7 @@ header .logo{display:flex;align-items:center;gap:8px;min-width:0;flex:none;margi
 #ust #ada #adm{flex-direction:column;gap:1px;width:46px;text-decoration:none;font-size:11px;font-weight:800;line-height:1}#ust #ada #adm svg{width:20px;height:20px}#ada #adm .rozet{position:absolute;top:-5px;right:-3px}
 #ada #ben>span:not(.dotw){display:none}#ada #ben .av{max-width:100%}#ada #ben{position:relative;display:flex;align-items:center;margin:0;padding:0 5px;text-decoration:none;line-height:1.15}#ada #ben .av{width:34px;height:34px;border-radius:9px!important}
 @media(min-width:701px){#ust #ada #adm{flex-direction:row;gap:5px;width:auto!important;padding:0 10px!important;font-size:14px}#ada #ben{padding:0 6px 0 8px}}
-@media(max-width:560px){header>nav{gap:4px;padding-inline:4px}header .logo{flex:1 1 0;overflow:hidden}header .logo img{width:100%;max-width:78px;height:auto}#ust button#md{width:38px}#ust #ada :is(#zk button,#kis){width:35px}#ust #ada #adm{width:38px;font-size:10px}#ada #ben{padding:0 4px}}
+@media(max-width:560px){header>nav{gap:4px;padding-inline:4px}header .logo{flex:1 1 0;overflow:hidden}header .logo img{width:100%;max-width:77px;height:auto}#ust button#md{width:38px}#ust #ada :is(#zk button,#kis){width:35px}#ust #ada #adm{width:38px;font-size:10px}#ada #ben{padding:0 4px}}
 @media(max-width:374px){#ust #ada :is(#zk button,#kis){width:32px}#ust #ada #adm{width:34px}#ada #ben .av{width:30px;height:30px}#ada :is(#zk,#kis) svg{width:20px;height:20px}}
 /* Kişiselleştirme paneli */
 #kpg{position:fixed;inset:0;z-index:160;background:#0008}#kps{position:fixed;inset:0 0 0 auto;z-index:161;display:grid;grid-template-columns:56px minmax(0,1fr);width:min(400px,94%);background:var(--card);transform:translateX(102%);transition:transform .22s}#kps.acik{transform:none;box-shadow:-4px 0 26px #0007}
@@ -787,6 +787,17 @@ html{-webkit-tap-highlight-color:transparent}header .logo{user-select:none;-webk
 @media(max-width:560px){header>nav>:is(#ada,.logo),#menu>#md{zoom:calc(.9/var(--z))}}
 .shelf .spine{font-size:min(clamp(17px,2.4vw,25px),max(15px,2.6vh))}[data-font=rahat] .shelf .spine{font-size:min(clamp(14px,1.7vw,18px),max(13px,2.1vh));letter-spacing:0}
 @media(max-width:480px){#app #cs{grid-template-columns:1fr 1fr}#app #cs button{font-size:15px!important}}
-/* Palet simgesi: renkleri sırayla parlar, dokununca ve renk değişince döner. */
-#ada #kis svg{overflow:visible}#kis circle{transform-box:fill-box;transform-origin:center;animation:kisp 4s ease-in-out infinite;animation-delay:calc(var(--i)*.28s)}@keyframes kisp{0%,24%,to{transform:none}12%{transform:scale(1.55)}}
-#ust #ada #kis:active svg{scale:.88}#kis svg{transition:rotate .35s,scale .15s}@media(hover:hover){#kis:hover svg{rotate:18deg}}#kis[aria-expanded=true] svg,#kis.don svg{animation:kisd .55s ease-out}@keyframes kisd{from{rotate:-160deg;scale:.45}}
+/* Üst satır sola yaslı; simgelerin renkli bir parçası var. Hareket yalnız .oyna sınıfı varken sürer (ekstra.js). */
+header>nav{gap:2px;padding-left:max(4px,calc(50% - 538px))}#ust button#md{width:32px;justify-content:flex-start}#ust #md svg{width:26px;height:26px;overflow:visible}header .logo{justify-content:flex-start}
+@media(max-width:560px){header>nav{gap:0;padding-left:4px}#ust button#md{width:31px}}
+#ust #ada svg{overflow:visible}#ust #ada svg *,#md rect{transform-box:fill-box;transform-origin:center}#ust [data-z=zil] .k{stroke:#f0930b}#ust [data-z=zarf] .k{stroke:#2f8ad0}#ust [data-z=yenik] .k{stroke:#30a46c}#ust #adm .k{stroke:#e5484d}
+#md rect{transform-origin:left;transition:transform .25s}#md[aria-expanded=true] rect:nth-child(2){transform:scaleX(1.43)}
+#ust.oyna #md rect{animation:cizgi .8s ease-in-out calc(var(--s,0)*.13s)}#md rect:nth-child(2){--s:1}#md rect:nth-child(3){--s:2}@keyframes cizgi{45%{transform:scaleX(.35)}}
+#ust.oyna [data-z=zil] svg{transform-origin:50% 10%;animation:zil .9s ease-in-out .25s}@keyframes zil{20%{transform:rotate(15deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+#ust.oyna [data-z=zarf] .k{transform-origin:top;animation:kapak .7s ease-in-out .5s}@keyframes kapak{50%{transform:scaleY(.25)}}
+#ust.oyna [data-z=yenik] .k{transform-origin:left;animation:satir .7s ease-out .75s}@keyframes satir{0%{transform:scaleX(.1)}}
+#ust.oyna #kis circle{animation:kisp .6s ease-in-out calc(.9s + var(--i)*.12s)}@keyframes kisp{50%{transform:scale(1.6)}}
+#ust.oyna #adm .k{animation:onay .6s ease-out 1.3s}@keyframes onay{0%{transform:scale(.2)}60%{transform:scale(1.3)}}
+#ust #ada :is(button,#adm) svg{transition:scale .15s,rotate .35s}#ust #ada :is(button,#adm):active svg,#ust #md:active svg{scale:.86}@media(hover:hover){#kis:hover svg{rotate:18deg}#ust #ada :is(#zk button,#adm):hover svg{scale:1.12}}
+#kis[aria-expanded=true] svg,#kis.don svg{animation:kisd .55s ease-out}@keyframes kisd{from{rotate:-160deg;scale:.45}}
+header .logo:active img{filter:grayscale(1)}header .logo img.gri{animation:gri 1.1s ease-in-out}@keyframes gri{0%,55%{filter:grayscale(1)}to{filter:grayscale(0)}}
