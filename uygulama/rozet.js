@@ -42,16 +42,18 @@ let herkes = {}, herkesZaman = 0, kimin = null;
 try { herkes = JSON.parse(localStorage.getItem("emir-rozet")) || {}; } catch {}
 async function herkesYukle() {
   if (!App.uye) return; herkesZaman = Date.now();
-  try { const j = await cagir("emir_rozet", "hepsi"); herkes = {}; for (const x of j.l) herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol]; try { localStorage.setItem("emir-rozet", JSON.stringify(herkes)); } catch {} document.querySelectorAll(".dotw>.nsn").forEach(e => e.remove()); avatarlar(); } catch {}
+  try { const j = await cagir("emir_rozet", "hepsi"); herkes = {}; for (const x of j.l) herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol]; try { localStorage.setItem("emir-rozet", JSON.stringify(herkes)); } catch {} avatarlar(); } catch {}
 }
-// Her profil resminin sol üstüne küçük rozet.
+// Her profil resminin sol üstüne küçük rozet. Resimle birlikte çizilir (profil.js nokta); buradaki, yalnız eksik ya da değişmiş olanı düzeltir.
+App.rozetKose = id => {
+  const r = herkes[id] || (App.uye?.sahip && id === App.uye.id ? [0, 1, "yonetici"] : null); if (!r) return "";
+  const [s, sahip, rol] = r; return nisan(sahip ? "tac" : IM[s], sahip ? 7 : s, "kose").replace("<span ", `<span title="${sahip ? OZEL[0][2] : (AD[rol] || AD.ogrenci)[s]}" `);
+};
 function avatarlar() {
   document.querySelectorAll(".dotw[data-u]").forEach(w => {
-    if (w.querySelector(":scope>.nsn")) return;
-    const id = w.dataset.u, r = herkes[id] || (App.uye?.sahip && id === App.uye.id ? [0, 1, "yonetici"] : null); if (!r) return;
-    const [s, sahip, rol] = r, ad = sahip ? OZEL[0][2] : (AD[rol] || AD.ogrenci)[s];
-    w.insertAdjacentHTML("beforeend", nisan(sahip ? "tac" : IM[s], sahip ? 7 : s, "kose"));
-    w.lastElementChild.title = ad;
+    const e = w.querySelector(":scope>.nsn"), y = App.rozetKose(w.dataset.u); if (!y) return e?.remove();
+    if (!e) return w.insertAdjacentHTML("beforeend", y);
+    const t = document.createElement("template"); t.innerHTML = y; if (e.title !== t.content.firstChild.title) e.replaceWith(t.content.firstChild);
   });
 }
 async function sayilar(id) {
@@ -82,6 +84,7 @@ function cihaz() {
   const a = navigator.userAgent;
   return /Android/i.test(a) ? "android" : /iPhone|iPad|iPod/.test(a) || (/Macintosh/.test(a) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(a) ? "windows" : /Macintosh/.test(a) ? "mac" : /Linux|CrOS/.test(a) ? "linux" : "web";
 }
+App.cihazTur = cihaz;
 async function girisYaz() {
   const anahtar = "emir-giris-" + App.uye.id;
   try { if (sessionStorage.getItem(anahtar)) return; sessionStorage.setItem(anahtar, "1"); } catch {}

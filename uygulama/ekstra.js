@@ -60,7 +60,8 @@ function konumKutu(el) {
 
 // ---- Gece / gündüz
 const koyu = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const temaDugme = () => `<button type="button" class="gg" data-gg>${ciz(S[koyu() ? "gunes" : "ay"])}<span>${koyu() ? "Gündüz modu" : "Gece modu"}</span></button>`;
+const temaDugme = () => `<button type="button" class="gg" data-gg title="${koyu() ? "Gündüz modu" : "Gece modu"}">${ciz(S[koyu() ? "gunes" : "ay"])}<span>${koyu() ? "Gündüz modu" : "Gece modu"}</span></button>`;
+App.temaDugme = temaDugme;
 document.addEventListener("click", e => {
   const b = e.target.closest?.("[data-gg],[data-hava]"); if (!b) return;
   if (b.hasAttribute("data-gg")) { App.tema(koyu() ? "" : "dark"); document.querySelectorAll("[data-gg]").forEach(x => { x.outerHTML = temaDugme(); }); document.querySelector("[data-gg]")?.classList.add("don"); return; }
@@ -72,9 +73,7 @@ document.addEventListener("click", e => {
 function yerlestir() {
   const h = $(".hero .selam");
   if (h && !$("#hava")) { h.insertAdjacentHTML("afterend", `<div id="hava"></div>`); havaYaz($("#hava")); }
-  // Gece / gündüz düğmesi: menüde ve kendi profilinde
-  const d = $("#dig"); if (d && !d.querySelector("[data-gg]")) d.insertAdjacentHTML("beforeend", temaDugme());
-  const bk = /^#(profil|hesap)$/.test(location.hash) && app.querySelector("#bk"); if (bk && !app.querySelector("[data-gg]")) bk.insertAdjacentHTML("beforebegin", temaDugme());
+  if (App.uye) App.ada();
   const a = app.querySelector("[data-hava-ayar]"); if (a && !a.firstChild) konumKutu(a);
   goz();
   if (!alindi) bak();
@@ -131,7 +130,7 @@ async function rpc(i, v = {}) {
 }
 async function istek() {
   if (!App.parca?.SB || !App.uye) { app.innerHTML = `<div class="w nar"><h1>İstek</h1><p>İstek göndermek için giriş yapmalısın.</p></div>`; return; }
-  const yon = App.uye.rol === "yonetici";
+  const yon = App.izin("istek_cevap");
   app.innerHTML = `<div class="w nar"><h1>${yon ? "İstekler" : "İstek"}</h1>${yon ? "" : `<p>Görmek istediğin konuyu, özelliği ya da gördüğün hatayı yaz. Yönetici okuyup cevaplar.</p><form id="if"><label>İstek türü<select name="tur">${TUR.map(t => `<option>${t}</option>`).join("")}</select></label><label>İsteğin<textarea name="metin" rows="4" minlength="5" maxlength="600" required></textarea></label><button class="pri">Gönder</button><p class="fb" aria-live="polite"></p></form><h2>Gönderdiklerin</h2>`}<div id="il">Yükleniyor...</div></div>`;
   const yukle = async () => {
     const el = $("#il"); if (!el) return;
@@ -157,6 +156,7 @@ function boya() {
   if (!acikKim) return;
   document.querySelectorAll(".dotw").forEach(e => { const on = e.dataset.u === App.uye?.id || acikKim.has(e.dataset.u); e.classList.toggle("cv", on); e.classList.toggle("cd", !on && !!e.dataset.u); });
 }
+App.acikSinif = id => !acikKim || !id ? "" : id === App.uye?.id || acikKim.has(id) ? "cv" : "cd";
 async function kimAcik() {
   if (!App.uye || !App.parca?.SB || document.hidden || Date.now() - soruldu < 3e4) return;
   soruldu = Date.now(); const { data, error } = await App.parca.SB.rpc("emir_canli"); if (error) return;
@@ -169,8 +169,8 @@ setInterval(kimAcik, 45e3); setTimeout(kimAcik, 1500);
 const serit = $("#ust nav"); let bekleyen;
 new MutationObserver(() => { clearTimeout(bekleyen); bekleyen = setTimeout(() => {
   if (!App.uye || !$("#ben")) return;
-  const k = serit.cloneNode(true); k.querySelector("[data-gg]")?.remove(); const d = k.querySelector("#dig"); if (d) d.hidden = true; k.querySelector("#md")?.setAttribute("aria-expanded", "false");
-  ayar.set("bilgin-ust4", k.innerHTML);
+  const k = serit.cloneNode(true); const d = k.querySelector("#dig"); if (d) d.hidden = true; k.querySelector("#md")?.setAttribute("aria-expanded", "false");
+  ayar.set("bilgin-ust5", k.innerHTML);
 }, 300); }).observe(serit, { childList: true, subtree: true, characterData: true });
 yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();

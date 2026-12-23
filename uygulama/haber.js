@@ -6,6 +6,7 @@ if (SB) {
 const TUR = { duyuru: ["Duyuru", "#c2410c", "📣"], konu: ["Konu", "#1f73b7", "📘"], etkinlik: ["Etkinlik", "#7b4fb5", "🎉"], guncelleme: ["Güncelleme", "#1f7a4d", "✨"] };
 // Uygulamayla gelen bildirimler (tarih: UTC saniye)
 const SABIT = [
+  { id: "u7", tur: "guncelleme", baslik: "Kimler burada?", metin: "Çevrim içi üyeleri, bugün gelenleri ve en yeni üyeleri ana sayfanın altında görebilirsin. Gece / gündüz düğmesi de sağ üste taşındı.", bag: "canli", zaman: 1798052400 },
   { id: "u6", tur: "guncelleme", baslik: "Yeni giriş ekranı ve yeni simge", metin: "Giriş ekranı sadeleşti. Renk, tema ve yazı boyutunu Ayarlar sayfasından değiştirebilirsin.", bag: "gorunum", zaman: 1798048000 },
   { id: "u5", tur: "guncelleme", baslik: "Kitaplarım açıldı!", metin: "Kitapları ister oku, ister dinle. Kaldığın yer saklanır.", bag: "kitaplar", zaman: 1798022400 },
   { id: "u4", tur: "guncelleme", baslik: "Yeni masa oyunları: 101 Okey ve Kızma Birader", metin: "Boş yerlere robot oturur, arkadaşın gelince robotun yerini alır. Oyunlar artık rozet de kazandırıyor.", bag: "oyunlar", zaman: 1798022300 },
@@ -31,7 +32,7 @@ function okudum() {
 const D = [["zil", "Bildirimler"], ["zarf", "Mesajlar"], ["yenik", "Son konular"]];
 function kutu() {
   const nav = $("#ust nav"); if (!nav || !App.uye) return $("#zk")?.remove();
-  let k = $("#zk"); if (!k) { k = document.createElement("div"); k.id = "zk"; k.setAttribute("role", "group"); k.setAttribute("aria-label", "Bildirimler"); k.innerHTML = D.map(([d, a]) => `<button type="button" data-z="${d}" aria-label="${a}" title="${a}" aria-expanded="false">${simge(d)}</button>`).join(""); nav.append(k); }
+  let k = $("#zk"); if (!k) { k = document.createElement("div"); k.id = "zk"; k.setAttribute("role", "group"); k.setAttribute("aria-label", "Bildirimler"); k.innerHTML = D.map(([d, a]) => `<button type="button" data-z="${d}" aria-label="${a}" title="${a}" aria-expanded="false">${simge(d)}</button>`).join(""); App.ada().prepend(k); }
   ciz();
 }
 let mesaj = 0, yonetim = 0, bek = [];
@@ -79,8 +80,8 @@ addEventListener("hashchange", () => { kapat(); const h = location.hash.slice(1)
 // ---- Sayfalar
 const govde = m => esc(m).split(/\n{2,}/).map(p => `<p>${p.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, a => `<a href="${a}" target="_blank" rel="noopener noreferrer">${a}</a>`).replace(/\n/g, "<br>")}</p>`).join("");
 const bagAd = b => SAYFA.find(x => x[0] === b)?.[1] || (Object.hasOwn(KONU, b) ? KONU[b].ad : "");
-const kart = (x, tam) => { const t = TUR[x.tur] || TUR.duyuru, yon = App.uye.rol === "yonetici" && typeof x.id === "number"; return `<article class="hbr ${okunmadi(x) ? "yeni" : ""} ${x.onem ? "onem" : ""}" style="--c:${t[1]}"><div class="hbr-u"><em style="--c:${t[1]}">${t[2]} ${t[0]}</em><small>${gun(x.zaman)}${x.ad ? " · " + esc(x.ad.split(" ")[0]) : ""}${yon && x.goren !== null ? ` · ${+x.goren} kişi gördü` : ""}</small></div><h2>${tam ? esc(x.baslik) : `<a href="#duyuru-${x.id}">${esc(x.baslik)}</a>`}</h2>${tam ? govde(x.metin) : x.metin ? `<p>${esc(x.metin.slice(0, 140))}${x.metin.length > 140 ? "…" : ""}</p>` : ""}${tam && bagAd(x.bag) ? `<div class="row"><a class="btn pri" href="#${x.bag}">${esc(bagAd(x.bag))} sayfasını aç</a></div>` : ""}${tam && yon ? `<div class="row"><a class="btn" href="#yayinla-${x.id}">Düzenle</a><button type="button" class="teh" id="hsil">Sil</button></div>` : ""}</article>`; };
-function liste() { app.innerHTML = `<div class="w nar"><h1>Bildirimler ve duyurular</h1>${App.uye.rol === "yonetici" ? `<div class="row"><a class="btn pri" href="#yayinla">＋ Bildirim yayınla</a></div>` : ""}<div id="hbl">${hepsi().map(x => kart(x)).join("")}</div></div>`; setTimeout(() => { if (location.hash === "#duyurular") okudum(); }, 2500); }
+const kart = (x, tam) => { const t = TUR[x.tur] || TUR.duyuru, yon = App.izin("haber_yaz") && typeof x.id === "number"; return `<article class="hbr ${okunmadi(x) ? "yeni" : ""} ${x.onem ? "onem" : ""}" style="--c:${t[1]}"><div class="hbr-u"><em style="--c:${t[1]}">${t[2]} ${t[0]}</em><small>${gun(x.zaman)}${x.ad ? " · " + esc(x.ad.split(" ")[0]) : ""}${yon && x.goren !== null ? ` · ${+x.goren} kişi gördü` : ""}</small></div><h2>${tam ? esc(x.baslik) : `<a href="#duyuru-${x.id}">${esc(x.baslik)}</a>`}</h2>${tam ? govde(x.metin) : x.metin ? `<p>${esc(x.metin.slice(0, 140))}${x.metin.length > 140 ? "…" : ""}</p>` : ""}${tam && bagAd(x.bag) ? `<div class="row"><a class="btn pri" href="#${x.bag}">${esc(bagAd(x.bag))} sayfasını aç</a></div>` : ""}${tam && yon ? `<div class="row"><a class="btn" href="#yayinla-${x.id}">Düzenle</a><button type="button" class="teh" id="hsil">Sil</button></div>` : ""}</article>`; };
+function liste() { app.innerHTML = `<div class="w nar"><h1>Bildirimler ve duyurular</h1>${App.izin("haber_yaz") ? `<div class="row"><a class="btn pri" href="#yayinla">＋ Bildirim yayınla</a></div>` : ""}<div id="hbl">${hepsi().map(x => kart(x)).join("")}</div></div>`; setTimeout(() => { if (location.hash === "#duyurular") okudum(); }, 2500); }
 async function detay(id) {
   const bul = () => hepsi().find(x => String(x.id) === id); let x = bul(); if (!x) { app.innerHTML = `<div class="w nar"><h1>Bildirim</h1><p>Yükleniyor…</p></div>`; await yenile(true); if (location.hash !== "#duyuru-" + id) return; x = bul(); }
   if (!x) { app.innerHTML = `<div class="w nar"><h1>Bildirim</h1><p>Bu bildirim kaldırılmış.</p><p><a class="btn" href="#duyurular">Bütün bildirimler</a></p></div>`; return; }
@@ -89,7 +90,7 @@ async function detay(id) {
   const s = $("#hsil"); if (s) s.onclick = async () => { if (!confirm("Bu bildirim herkesten kaldırılsın mı?")) return; s.disabled = true; try { await rpc("sil", { id: String(x.id) }); await yenile(true); location.hash = "duyurular"; } catch (e) { s.disabled = false; alert(e.message); } };
 }
 async function yayinla(id) {
-  if (App.uye.rol !== "yonetici") { location.replace("#duyurular"); return; }
+  if (!App.izin("haber_yaz")) { location.replace("#duyurular"); return; }
   if (id && !hal().l.length) await yenile(true); const x = hal().l.find(x => String(x.id) === id) || { tur: "duyuru", baslik: "", metin: "", bag: "", onem: false };
   app.innerHTML = `<div class="w nar"><h1>${id ? "Bildirimi düzenle" : "Bildirim yayınla"}</h1>${H.kurulu === false ? `<p class="tip"><b>Bir kez kurulum gerekiyor:</b> Supabase'de SQL Editor'ü aç, <b>supabase/bildirim-oyun.sql</b> dosyasının içeriğini yapıştır ve çalıştır. Sonra buradan yayınlayabilirsin.</p>` : ""}
     <form id="hf" class="blok kutu"><fieldset class="hf-t"><legend>Türü</legend>${Object.entries(TUR).map(([k, [a, c, s]]) => `<label style="--c:${c}"><input type="radio" name="tur" value="${k}" ${k === x.tur ? "checked" : ""}><span>${s} ${a}</span></label>`).join("")}</fieldset>

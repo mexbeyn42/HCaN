@@ -10,55 +10,84 @@ async function rpc(i, v) {
 }
 const kurulum = x => esc(x.message) + (App.uye?.rol === "yonetici" && /kurulmadı/.test(x.message) ? " supabase/sosyal.sql dosyasını çalıştır." : "");
 
-// ---- Üyenin baktığı sayfa (yönetici canlı takip ekranında görür)
-let bekle, eksik = false;
+// ---- Bakılan sayfa: üye de ziyaretçi de bildirir (Şu an sitede ve Günlük ziyaretçiler). Ziyaretçi yalnız cihazdaki rastgele numarayla sayılır.
+let bekle, eksik = false, sonSayfa = null;
+const ziyaret = async (i, v) => { const { data, error } = await SB.rpc("emir_ziyaret", { i, v: v || {} }); if (!error) return data; throw Object.assign(new Error(error.code === "PGRST202" ? "Bu bölüm henüz kurulmadı." : /^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene."), { code: error.code }); };
 async function bildir() {
-  if (!SB || !App.uye || document.hidden || eksik) return;
-  const { error } = await SB.rpc("emir_sosyal", { i: "sayfa", v: { s: location.hash.slice(1) } });
-  if (error?.code === "PGRST202") eksik = true;
+  if (!SB || document.hidden) return; const s = location.hash.slice(1), k = (App.uye?.id || "") + s, h = k !== sonSayfa ? "1" : "0"; sonSayfa = k;
+  if (!eksik) try { await ziyaret("yaz", { k: App.cihazNo(), s, d: App.cihazTur?.() || "web", h }); return; } catch (x) { if (x.code !== "PGRST202") { sonSayfa = null; return; } eksik = true; }
+  if (App.uye) await SB.rpc("emir_sosyal", { i: "sayfa", v: { s } }); // sunucu dosyası henüz yenilenmediyse
 }
 const sonra = () => { clearTimeout(bekle); bekle = setTimeout(bildir, 1500); };
 addEventListener("hashchange", sonra); document.addEventListener("visibilitychange", sonra);
 setInterval(bildir, 6e4); setTimeout(bildir, 3000);
 
-const SAYFA = { "": "Ana sayfa", ana: "Ana sayfa", deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemesine bakıyor", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", sohbet: "Mesajlar", cevrim: "Çevrim içi listesi", uyeler: "Üye listesi", tarih: "Tarihte bugün", gorunum: "Ayarlar", canli: "Canlı takip", rehber: "Üyeler listesi", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler" };
-function sayfaAdi(h) {
-  if (h in SAYFA) return SAYFA[h];
+const SAYFA = { "": "Ana sayfa", ana: "Ana sayfa", deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", iller: "İller ve ilçeler", kitaplar: "Kitaplarım", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemesine bakıyor", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", istek: "İstekler", sohbet: "Mesajlar", cevrim: "Çevrim içi listesi", uyeler: "Üye listesi", tarih: "Tarihte bugün", gorunum: "Ayarlar", canli: "Şu anki ziyaretçiler", gunluk: "Günlük ziyaretçiler", rehber: "Üyeler listesi", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", gizlilik: "Gizlilik", duyurular: "Bildirimler", duyuru: "Bildirim okuyor", yayinla: "Bildirim yazıyor", yukle: "Uygulamayı yükle", kitap: "Bir kitaba bakıyor", oku: "Kitap okuyor", il: "Bir ilin haritası" };
+function sayfaAdi(h, ziyaretci) {
+  if (ziyaretci && /^(ana)?$/.test(h)) return "Giriş sayfası";
+  if (Object.hasOwn(SAYFA, h)) return SAYFA[h];
   const d = id => DERS.find(x => x.id === id), [bas, ...kalan] = h.split("-"), son = kalan.join("-");
-  if (KONU[h]) return "Konu: " + KONU[h].ad;
+  if (Object.hasOwn(KONU, h)) return "Konu: " + KONU[h].ad;
   if (d(h)) return d(h).ad + " dersi";
-  if (["sohbet", "iletisim"].includes(bas)) return SAYFA[bas];
-  if (["oyun", "oda"].includes(bas)) return "Oyun oynuyor";
+  if (["oyun", "oda"].includes(bas)) return "Oyun oynuyor" + (App.oyun?.OYUN[son] ? ": " + App.oyun.OYUN[son][0] : "");
   if (bas === "profil") return "Bir profile bakıyor";
   if (bas === "uye") return "Üye ayrıntısı";
-  const k = KONU[son] || d(son);
-  return k ? (/test/i.test(bas) ? "Test: " : /calis|alistir/i.test(bas) ? "Çalışma: " : "") + k.ad : bas === "deneme" ? "Deneme sınavı" : h;
+  if (kalan.length && bas !== "deneme" && Object.hasOwn(SAYFA, bas)) return SAYFA[bas];
+  const k = (Object.hasOwn(KONU, son) && KONU[son]) || d(son);
+  return k ? (/test/i.test(bas) ? "Test: " : /calis|alistir/i.test(bas) ? "Çalışma: " : "") + k.ad : bas === "deneme" ? "Deneme sınavı" : "Bilinmeyen bir sayfaya bakıyor";
 }
 
-let zaman = 0;
-const resim = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? App.kisi.nokta(x.id, `<img class="av" src="${x.foto}" alt="">`) : App.kisi.avatar(x.id, x.ad);
+let zaman = 0, sekme = "h";
+const CIHAZ = { android: "Android", ios: "iPhone / iPad", windows: "Windows", mac: "Mac", linux: "Linux", web: "Web" };
+const once = (simdi, z) => simdi - z < 70 ? "Az önce" : Math.round((simdi - z) / 60) + " dk önce", soru = b => `<span class="dotw"><span class="av zy" aria-hidden="true">${b ? "🤖" : "?"}</span></span>`;
+const zAd = x => x.bot ? `<b>${esc(x.bot)}</b> <small>robot</small>` : `<b>Ziyaretçi</b> <small>#${esc(x.no)}</small>`, ipY = x => x ? `<small class="ipa">${esc(x)}</small>` : "";
 async function canli() {
   clearInterval(zaman);
-  app.innerHTML = `<div class="w nar"><h1>Şu an sitede</h1><div id="cl"><p>Yükleniyor...</p></div>${App.uye.rol === "yonetici" ? `<p><a class="btn" href="#panel">Yönetici paneli</a></p>` : ""}</div>`;
-  const ciz = async () => {
-    const yon = App.uye.rol === "yonetici";
-    try {
-      const { data, error } = await SB.rpc("emir_canli");
-      let j = data;
-      if (error) {
-        if (error.code !== "PGRST202") throw new Error("Bağlanılamadı. Biraz sonra yeniden dene.");
-        if (!yon) throw new Error("Bu bölüm henüz kurulmadı.");
-        j = await rpc("canli");
-      }
-      const el = $("#cl"); if (!el || location.hash !== "#canli") return;
-      el.innerHTML = (error ? `<p class="tip">Bu ekranı bütün üyelere açmak için supabase/canli.sql dosyasını çalıştır.</p>` : "") + `<p><b>${j.l.length}</b> üye, <b>${+j.ziyaretci}</b> ziyaretçi.</p>` + (j.l.map(x => {
-        const ben = x.id === App.uye.id, git = yon ? "uye-" + x.id : ben ? "profil" : "profil-" + x.id;
-        return `<div class="cl uk" style="margin-top:8px"><a href="#${esc(git)}">${resim(x)}<span style="min-width:0">${App.kisi.isim(x.id, x.ad, x.rol)} <small>${ROL[x.rol]}${ben ? " (sen)" : ""}</small><br><b>${esc(sayfaAdi(x.sayfa))}</b><br><small>${j.simdi - x.son < 70 ? "şimdi" : Math.round((j.simdi - x.son) / 60) + " dk önce"}${x.sn == null ? "" : " · sitede toplam " + dkYaz(x.sn)}</small></span></a>${ben ? "" : `<div class="row"><a class="btn pri" href="#sohbet-${esc(x.id)}">Mesaj</a></div>`}</div>`;
-      }).join("") || "<p>Şu an kimse yok.</p>") + `<p class="not">Liste 20 saniyede bir yenilenir. Mesaj içerikleri burada görünmez.</p>`;
-    } catch (x) { if ($("#cl")) $("#cl").innerHTML = `<p class="tip">${kurulum(x)}</p>`; }
+  app.innerHTML = `<div class="w nar"><h1>Şu anki ziyaretçiler</h1><div class="sek" id="cs">${[["h", "Herkes"], ["u", "Üyeler"], ["z", "Ziyaretçiler"], ["r", "Robotlar"]].map(([k, a]) => `<button type="button" data-k="${k}" aria-pressed="${k === sekme}">${a} <span></span></button>`).join("")}</div><div id="cl"><p>Yükleniyor...</p></div><div class="row">${App.izin("ziyaret_gor") ? `<a class="btn" href="#gunluk">Günlük ziyaretçiler</a>` : ""}${App.uye.rol === "yonetici" ? `<a class="btn" href="#panel">Yönetici paneli</a>` : ""}</div></div>`;
+  let J = null;
+  const yaz = () => {
+    const el = $("#cl"), yon = App.uye.rol === "yonetici"; if (!el || !J) return; const Z = J.z || [], G = { u: J.l.length, z: Z.filter(x => !x.bot).length, r: Z.filter(x => x.bot).length }; G.h = G.u + G.z + G.r;
+    document.querySelectorAll("#cs button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.k === sekme); b.lastElementChild.textContent = G[b.dataset.k]; });
+    const L = [...(/[hu]/.test(sekme) ? J.l.map(x => [x.son, `<a class="usat" href="#${x.id === App.uye.id ? "profil" : (yon ? "uye-" : "profil-") + esc(x.id)}">${App.kisi.avatar(x.id, x.ad)}<span>${App.kisi.isim(x.id, x.ad, x.rol)}<small>${esc(sayfaAdi(x.sayfa))} · ${once(J.simdi, x.son)}</small></span>${ipY(J.ip?.[x.id])}</a>`]) : []), ...Z.filter(x => sekme === "h" || (sekme === "r") === !!x.bot && sekme !== "u").map(x => [x.son, `<div class="usat">${soru(x.bot)}<span>${zAd(x)}<small>${esc(sayfaAdi(x.sayfa, 1))} · ${once(J.simdi, x.son)} · ${CIHAZ[x.cihaz] || "Web"}</small></span>${ipY(x.ip)}</div>`])].sort((a, b) => b[0] - a[0]);
+    el.innerHTML = `<div class="ulist">${L.map(x => x[1]).join("") || `<p style="padding:0 12px">${sekme === "r" ? "Şu an robot yok. Arama motorlarının çoğu uygulamayı açmadan yalnız sayfayı okur; onlar burada görünmez." : "Şu an kimse yok."}</p>`}</div><p class="not">Liste 20 saniyede bir yenilenir.${yon ? " IP adreslerini yalnız yönetici görür." : ""}</p>`;
   };
+  const ciz = async () => {
+    try { try { J = await ziyaret("canli"); } catch (x) { if (x.code !== "PGRST202") throw x; const { data, error } = await SB.rpc("emir_canli"); if (error) throw x; J = data; } if (location.hash === "#canli") yaz(); }
+    catch (x) { if ($("#cl")) $("#cl").innerHTML = `<p class="tip">${kurulum(x)}</p>`; }
+  };
+  $("#cs").onclick = e => { const b = e.target.closest("button"); if (b) { sekme = b.dataset.k; yaz(); } };
   zaman = setInterval(() => { if (location.hash !== "#canli") clearInterval(zaman); else if (!document.hidden) ciz(); }, 2e4);
-  bildir(); ciz();
+  bildir().finally(ciz); ciz();
+}
+
+// ---- Günlük ziyaretçiler (yönetici ve yetki verdiği üyeler)
+let gunOnce = 0;
+async function gunluk() {
+  if (!App.izin("ziyaret_gor")) { app.innerHTML = `<div class="w nar"><div class="ypk">${simge("kilit")}<h1>Bu bölüm yetki ister</h1><p>Günlük ziyaretçileri yalnız yöneticinin yetki verdiği üyeler görür.</p><a class="btn pri" href="#ana">Ana sayfa</a></div></div>`; return; }
+  app.innerHTML = `<div class="w nar"><h1>Günlük ziyaretçiler</h1><div class="acu-s"><button type="button" id="ge">‹ Önceki gün</button><b id="gg"></b><button type="button" id="gs">Sonraki gün ›</button></div><div id="gl"><p>Yükleniyor...</p></div></div>`;
+  let j; try { j = await ziyaret("gunluk", { once: gunOnce }); await App.kisi.yukle(); } catch (x) { if ($("#gl")) $("#gl").innerHTML = x.code === "PGRST202" && App.uye.rol === "yonetici" ? App.yonetim.kur : `<p class="tip">${esc(x.message)}</p>`; return; }
+  if (!$("#gl")) return; const U = j.l.filter(x => x.id), Z = j.l.filter(x => !x.id), g = j.seri.find(x => x.gun === j.gun), hit = g ? +g.hit : j.l.filter(x => !x.bot).reduce((n, x) => n + +x.hit, 0), zs = g ? +g.ziyaretci : Z.filter(x => !x.bot).length, us = g ? +g.uye : U.length, sa = z => new Date(z * 1e3).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }), alt = x => `${sa(x.ilk)}${x.son - x.ilk > 59 ? " - " + sa(x.son) : ""} · ${+x.hit} sayfa · son: ${esc(sayfaAdi(x.sayfa, !x.id))}`;
+  $("#gg").textContent = gunOnce ? new Date(j.gun + "T12:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" }) : "Bugün"; $("#gs").disabled = !gunOnce; $("#ge").disabled = gunOnce >= 89; $("#ge").onclick = () => { gunOnce++; gunluk(); }; $("#gs").onclick = () => { gunOnce--; gunluk(); };
+  $("#gl").innerHTML = `<div class="say">${[["Tekil kişi", us + zs], ["Giriş yapan üye", us], ["Ziyaretçi", zs], ["Açılan sayfa", hit]].map(([a, b]) => `<div><b>${b.toLocaleString("tr-TR")}</b>${a}</div>`).join("")}</div><div class="grfl" id="gy"></div>
+  <h2>Giriş yapan üyeler</h2><div class="ulist">${U.map(x => `<a class="usat" href="#${App.uye.rol === "yonetici" ? "uye-" : "profil-"}${esc(x.id)}">${App.kisi.avatar(x.id, x.ad)}<span>${App.kisi.isim(x.id, x.ad, x.rol)}<small>${alt(x)}</small></span>${ipY(x.ip)}</a>`).join("") || '<p style="padding:0 12px">Kayıt yok.</p>'}</div>
+  <h2>Ziyaretçiler</h2><div class="ulist">${Z.map(x => `<div class="usat">${soru(x.bot)}<span>${zAd(x)}<small>${alt(x)} · ${CIHAZ[x.cihaz] || "Web"}</small></span>${ipY(x.ip)}</div>`).join("") || '<p style="padding:0 12px">Kayıt yok.</p>'}</div>
+  <p class="not">Tekil: her üye ve giriş yapmamış her cihaz günde bir kez sayılır. Robotlar${+j.robot ? ` (${+j.robot})` : ""} sayıya katılmaz. Kayıtlar 90 gün, IP adresleri 2 gün saklanır.</p>`;
+  App.yonetim.grafikler($("#gy"), j.seri);
+}
+
+// ---- Ana sayfanın altı: çevrim içi üyeler, bugün gelenler, günlük ziyaretçiler, en yeni üyeler
+function ozetCiz(j) {
+  const kok = $("#syc"); if (!kok || !j) return; const ad = x => `<a href="#${x.id === App.uye.id ? "profil" : "profil-" + esc(x.id)}">${App.kisi.isim(x.id, x.ad, x.rol)}</a>`, blok = (sg, a, ic, alt = "") => `<section class="ozk"><h3>${simge(sg)}${a}</h3><div>${ic}</div>${alt ? `<p>${alt}</p>` : ""}</section>`, n = x => (+x).toLocaleString("tr-TR");
+  const K = j.kisi, C = K?.filter(x => j.simdi - x.son < 150), T = K?.filter(x => x.b), g = j.gun;
+  const h = (K ? blok("cevrim", "Çevrim içi üyeler", (C.map(ad).join(", ") || "Şu an çevrim içi üye yok.") + (j.robot?.length ? `<br><small>Robotlar: ${j.robot.map(esc).join(", ")}</small>` : ""), `Toplam: ${n(C.length + +j.ziyaretci)} (üye: ${C.length}, ziyaretçi: ${n(j.ziyaretci)}) <a href="#canli">Kim nerede?</a>`) + blok("uyeler", "Bugün gelenler", T.map(ad).join(", ") || "Bugün henüz kimse gelmedi.", `Bugün ${T.length}, son 48 saatte ${K.length} üye.`) : "")
+    + (j.yeni ? blok("kisi", "En yeni üyeler", `<div class="yeniu">${j.yeni.map(x => `<a href="#${x.id === App.uye.id ? "profil" : "profil-" + esc(x.id)}" title="${esc(x.ad)}">${App.kisi.avatar(x.id, x.ad)}<span class="gizli">${esc(x.ad)}</span></a>`).join("")}</div>`) : "")
+    + (g ? blok("gunluk", "Günlük ziyaretçiler", `<div class="say">${[["Tekil", g.tekil], ["Üye", g.uye], ["Ziyaretçi", g.ziyaretci], ["Sayfa", g.hit]].map(([a, b]) => `<div><b>${n(b)}</b>${a}</div>`).join("")}</div>`, `Dün: ${n(g.dun)} tekil kişi. <a href="#gunluk">Ayrıntılar</a>`) : "");
+  let e = $("#ozt"); if (!e) { e = document.createElement("div"); e.id = "ozt"; kok.append(e); } if (e.ozet !== h) { e.ozet = h; e.innerHTML = h; }
+}
+const ozetK = () => "bilgin-ozet-" + App.uye.id;
+async function ozet() {
+  try { ozetCiz(JSON.parse(localStorage.getItem(ozetK()))); } catch {} // yenisi gelene kadar son hali
+  await bildir(); try { const j = await ziyaret("ozet"); try { localStorage.setItem(ozetK(), JSON.stringify(j)); } catch {} ozetCiz(j); } catch {}
 }
 
 // ---- Profildeki ek bilgiler
@@ -80,7 +109,7 @@ function sigdir() { const h = $("h1.selam"); if (!h) return; h.style.fontSize = 
 addEventListener("resize", sigdir);
 async function anaEk() {
   sigdir();
-  const kok = $("#syc"); if (!kok || kok.dataset.s || !App.uye) return; kok.dataset.s = 1;
+  const kok = $("#syc"); if (!kok || kok.dataset.s || !App.uye) return; kok.dataset.s = 1; ozet();
   const rol = App.uye.rol;
   let j; try { await document.fonts.ready; sigdir(); j = await rpc("ana"); } catch (x) { if (kok.isConnected) { $("#enyeni").textContent = "-"; if (rol === "yonetici" && /kurulmadı/.test(x.message)) kok.insertAdjacentHTML("beforeend", `<p class="tip">${kurulum(x)}</p>`); } return; }
   if (!kok.isConnected) return;
@@ -93,5 +122,6 @@ async function anaEk() {
 new MutationObserver(anaEk).observe(app, { childList: true });
 
 App.sosyal = { profil, sayfaAdi };
-Object.assign(App.sayfa, { canli });
+Object.assign(App.sayfa, { canli, gunluk });
+(App.konumEk ||= []).push(h => h === "gunluk" ? { yol: App.uye.rol === "yonetici" ? [["panel", "Yönetici paneli"]] : [], ad: "Günlük ziyaretçiler", alt: "Bugün gelen üyeler, tekil ziyaretçi ve açılan sayfa sayısı" } : null);
 }

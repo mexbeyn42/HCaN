@@ -3,5 +3,6 @@
     <string name="ad">Bilgin</string>
     <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://mexbeyn42.github.io\"}}]</string>
     <color name="zemin">#E9E9EA</color>
-    <color name="simge_zemin">#EAF6FF</color>
+    <color name="simge_zemin">#FFFFFF</color>
+    <style name="Acilis" parent="@android:style/Theme.Translucent.NoTitleBar" />
 </resources>

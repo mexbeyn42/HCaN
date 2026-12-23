@@ -7,12 +7,12 @@ const OKU = {
   "emir|uyeler": /^(panel|uyeler|cevrim)$/, "emir|uye": /^uye-/, "emir|ozet": /^(profil|hesap)$/,
   "emir_sohbet|konusmalar": /^(sohbet|bildirim)$/, "emir_sohbet|mesajlar": /^sohbet-/, "emir_sohbet|denetim": /^sohbet-denetim$/, "emir_sohbet|kart": /^profil-/,
   "emir_ek|konusmalar": /^iletisim$/, "emir_ek|mesajlar": /^iletisim/, "emir_rehber|liste": /^rehber$/, "emir_istek|liste": /^istek$/, "emir_canli|": /^canli$/,
-  "emir_profil|al": /^(profil|hesap)/, "emir_profil|hepsi": /^(panel|rehber)$/, "emir_profil|panel": /^panel$/,
+  "emir_profil|al": /^(profil|hesap)/, "emir_profil|hepsi": /^(panel|rehber)/, "emir_profil|panel": /^panel/,
   "emir_sosyal|bilgi": /^(profil|hesap)/, "emir_aile|liste": /^(profil|hesap)/, "emir_rozet|ben": /^(profil|hesap)/, "emir_sayac|sure": /^(profil|hesap|uye-)/,
-  "emir_yonet|bilgi": /^uye-/, "emir_yonet|duyuru": /^panel$/, "emir_uye|al": /^uye-/, "emir_bag|liste": /^uye-/, "emir_giris|gecmis": /^uye-/, "emir_giris|son": /^panel$/,
+  "emir_yonet|bilgi": /^uye-/, "emir_yonet|duyuru": /^panel/, "emir_uye|al": /^uye-/, "emir_bag|liste": /^uye-/, "emir_giris|gecmis": /^uye-/, "emir_giris|son": /^panel/,
 };
 const GIZLI = /^emir_(sohbet\|(mesajlar|denetim)|ek\|mesajlar|giris\|)/; // cihaza yazılmaz
-const SESSIZ = /^(emir\|(nabiz|ben|acik|test|ilerleme-(al|yaz))|emir_sosyal\|(sayfa|ana)|emir_sohbet\|yetim|emir_sayac\|(nabiz|toplam)|emir_\w+\|okunmamis|emir_haber\||emir_(goruntu|begeni|bildirim|koruma|ayar|bot)\||emir_rozet\|hepsi|emir_sohbet\|kisiler|emir_giris\|)/; // listeleri değiştirmeyen işlemler
+const SESSIZ = /^(emir\|(nabiz|ben|acik|test|ilerleme-(al|yaz))|emir_sosyal\|(sayfa|ana)|emir_sohbet\|yetim|emir_sayac\|(nabiz|toplam)|emir_\w+\|okunmamis|emir_haber\||emir_(goruntu|begeni|bildirim|koruma|ayar|bot|ziyaret|panel)\||emir_rozet\|hepsi|emir_sohbet\|kisiler|emir_giris\|)/; // listeleri değiştirmeyen işlemler
 let l = new Map(), sahibi = null, yazma = 0, gezinme = Date.now(), dokunma = 0, dokundu = false, bekleyen = 0, fark = 0, zam = 0;
 const sayfa = () => location.hash.slice(1);
 function hazirla() {
@@ -88,7 +88,7 @@ let bekle; const ana = h => /^(ana)?$/.test(h);
 new MutationObserver(() => { clearTimeout(bekle); bekle = setTimeout(() => {
   const h = sayfa(); if (!App.uye || $yaz()) return;
   const sil = k => { try { localStorage.removeItem(k); } catch {} };
-  if (/^((sohbet|iletisim|uye|profil|oyun|oda)-|gizlilik)/.test(h) || app.querySelector("#soru,#tek,.acilis") || /ükleniyor/.test(app.textContent)) return ana(h) || sil("bilgin-sayfa");
+  if (/^((sohbet|iletisim|uye|profil|oyun|oda)-|gizlilik|panel|gunluk)/.test(h) || app.querySelector("#soru,#tek,.acilis") || /ükleniyor/.test(app.textContent)) return ana(h) || sil("bilgin-sayfa");
   const v = app.innerHTML, k = document.getElementById("konum"); if (v.length > 4e5) return;
   try { ana(h) ? localStorage.setItem("bilgin-ana", v) : localStorage.setItem("bilgin-sayfa", JSON.stringify([h, v, k && !k.hidden ? [k.innerHTML, k.getAttribute("style")] : 0])); } catch { sil("bilgin-sayfa"); }
 }, 700); }).observe(app, { childList: true, subtree: true });
