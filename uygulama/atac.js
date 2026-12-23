@@ -1,4 +1,4 @@
-// Ataç: ara sıra sağ altta çıkan küçük arkadaş. Bilgi verir, hâl hatır sorar, dokununca sevinir. Admin sayfalarında ve oyun sürerken çıkmaz.
+// Ataç: ara sıra sağ altta çıkan küçük arkadaş. Bilgi verir, seçili yerin havasına göre öğüt verir, hâl hatır sorar, dokununca sevinir. Admin sayfalarında ve oyun sürerken çıkmaz.
 // Vektör çizimdir, resim dosyası kullanmaz. Görünmediği zaman sayfada hiçbir öğesi yoktur, bir zamanlayıcıdan başka iş yapmaz.
 {
 const { $, ayar, met, esc } = App, HAREKET = ["selam", "zipla", "don", "dusun", "oku"], sec = l => l[Math.floor(Math.random() * l.length)],
@@ -35,6 +35,29 @@ const CAN = [
   () => ({ s: "Bu uygulamayı <b>CaN</b> yaptı. Beğendin mi?", h: "selam", d: [["Çok beğendim", ["Yaşasın! CaN duyarsa çok sevinir."], "sev"], ["Fena değil", ["Daha iyi olsun diye fikrini yaz, CaN okur."], "istek"]] }),
   () => ({ s: "CaN beni de bu uygulamayı da özenle yaptı. Aklına gelen bir fikir var mı?", h: "zipla", d: [["Fikrim var", "#istek"], ["Böyle güzel", ["Sağ ol! Bunu duymak ne hoş."], "sev"]] })];
 const SAAT = () => { const s = new Date().getHours(), a = hitap(); return s < 5 || s >= 22 ? { s: `Saat geç oldu${a}. Uyku, öğrendiklerini aklına yerleştirir.`, h: "dusun", d: [["Birazdan yatarım", ["Şimdiden iyi geceler!"]]] } : s < 11 ? { s: `Günaydın${a}! Kahvaltını yaptın mı?`, h: "selam", d: [["Yaptım", ["Süper, enerjin tamam!"]], ["Yapmadım", ["Önce kahvaltı, sonra ders!"]]] } : s < 17 ? { s: `İyi günler${a}! Nasıl gidiyor?`, h: "selam", d: [["İyi gidiyor", ["Böyle devam!"]], ["Zorlanıyorum", ["Küçük adımlarla git: önce bir konu, sonra bir test."]]] } : { s: `İyi akşamlar${a}! Bugünün tekrarını yaptın mı?`, h: "oku", d: [["Yaptım", ["Aferin sana!"]], ["Yapmadım", ["On dakika bile yeter. Hadi!"]]] }; };
+// Hava: seçili yerin şu anki durumu ve yarını. Veri ekstra.js'te 30 dakikada bir yenilenir; burada yalnız yorumlanır.
+let hv = null, havaZ = 0, havaDendi = 0, havaKn = ""; const havaIste = () => { const kn = ayar.get("emir-konum") || ""; if (kn !== havaKn) { havaKn = kn; hv = null; havaZ = 0; } if (acik() && App.havaAl && Date.now() - havaZ > 6e5) { havaZ = Date.now(); App.havaAl().then(x => { if (kn !== havaKn) return; hv = x; if (!x) havaZ -= 48e4; }); } };
+const KAR = c => c >= 71 && c <= 77 || c === 85 || c === 86, YAGMUR = c => c >= 51 && c <= 67 || c >= 80 && c <= 82, FIRTINA = c => c >= 95;
+const TAMAM = [["Tamam", ["Aferin! Kendine iyi bak.", "Anlaştık!", "Aklın hep başında!"]]];
+function havaSozleri({ yer, h }) {
+  const s = h.s, c = s.weather_code, d = Math.round(s.temperature_2m), his = Math.round(s.apparent_temperature ?? d), ru = s.wind_speed_10m || 0, gun = s.is_day, b = `<b>${esc(yer)}, ${d}°.</b> `, L = [], ek = (s, h, d = TAMAM) => L.push({ s: b + s, h, d });
+  if (FIRTINA(c)) ek(sec(["Gök gürültülü fırtına var. İçeride kal, ağaç altında durma!", "Şimşek çakıyor! Dışarı çıkma, pencereden izlemek daha güvenli."]), "dusun");
+  else if (KAR(c)) ek(sec(["Kar yağıyor! Eldivenini, bereni ve botunu unutma. Yerler kaygan olabilir.", "Kar var! Kardan adam yaparsan bana da selam söyle. Ama önce sıkı giyin."]), "zipla", [["Yaşasın kar!", ["Yaşasın! Ellerin üşürse hemen içeri gir."]]]);
+  else if (YAGMUR(c)) ek(sec(["Hava yağmurlu. Şemsiyeni al ve dikkatli ol, yollar kaygan.", "Yağmur yağıyor. Şemsiyen yanında mı? Karşıya geçerken iyice bak.", "Yağmur var. Ben ıslanırsam paslanırım, sen de şemsiyeni al!"]), "dusun", [["Aldım", ["Harika! Su birikintilerine dikkat."]], ["Almadım", ["Çıkmadan almayı unutma, hasta olma!"]]]);
+  else if (c === 45 || c === 48) ek("Hava sisli. Yolda parlak renkler giy ki sürücüler seni görsün.", "dusun");
+  if (!L.length || his <= 0) { // sıcaklık: yağış yoksa ya da çok soğuksa
+    if (his <= 0) ek(sec([`Dışarısı buz gibi! Dışarı çıkarken kat kat giyin, bereni tak.`, "Brr, çok soğuk! Atkını, bereni ve eldivenini unutma."]), "dusun");
+    else if (his <= 10) ek(sec(["Hava soğuk. Dışarı çıkarken iyi giyin.", "Hava serin mi serin. Montunun fermuarını çek!"]), "selam");
+    else if (his <= 17) ek("Hava biraz serin. Yanına bir hırka al.", "selam");
+    else if (his <= 27) c <= 2 && gun ? ek(sec(["Hava çok güzel! Dersten sonra biraz dışarıda oyna.", "Güneş seni çağırıyor. Biraz hareket, zihne iyi gelir."]), "zipla", [["Çıkacağım", ["İyi eğlenceler! Büyüklerine haber vermeyi unutma."]], ["Sonra", ["Olur, ben hatırlatırım."]]]) : ek("Hava tam kıvamında: ne sıcak ne soğuk.", "selam");
+    else if (his <= 33) ek(sec(["Hava sıcak. Bol su iç, şapkanı tak.", "Hava sıcak! Dışarıda gölgeyi seç."]), "selam");
+    else ek("Hava çok sıcak! Öğle güneşine çıkma, sık sık su iç.", "dusun");
+  }
+  if (ru >= 35 && !FIRTINA(c)) ek("Rüzgâr çok kuvvetli. Şapkanı tut, ben de kâğıtları tutayım!", "don");
+  const y = h.g?.weather_code?.[1], dk = h.g?.temperature_2m_min?.[1], yk = h.g?.temperature_2m_max?.[1];
+  if (new Date().getHours() >= 16 && y != null && yk != null) { const a = `Yarın ${esc(yer)} için ${Math.round(dk)}° ile ${Math.round(yk)}° arası bekleniyor. `; L.push({ s: a + (FIRTINA(y) ? "Fırtına olabilir, dikkatli ol." : KAR(y) ? "Kar görünüyor! Botlarını hazırla." : YAGMUR(y) ? "Yağmur görünüyor. Şemsiyeni çantana şimdiden koy." : yk <= 10 ? "Sıcak tutan giysilerini akşamdan hazırla." : yk > 30 ? "Suluğunu doldurmayı unutma." : "Güzel bir gün olacak gibi."), h: "oku", d: TAMAM }); }
+  return L;
+}
 /** Konu sayfasında o konunun, başka yerde rastgele bir konunun bilgisi. */
 function bilgi(k) {
   if (k) { const l = [...kisa(k.ip), ...kisa(k.a)]; return l.length ? { s: "<b>Aklında olsun:</b> " + met(l[(sira * 7 + 3) % l.length]) } : { s: "Takıldığın yeri bir kez daha oku, sonra çalışmaya geç.", d: [["Çalışmaya geç", "calis"]] }; }
@@ -43,7 +66,8 @@ function bilgi(k) {
 }
 function soz() {
   const k = konu(); if (sonKonu !== (k?.id || "")) sonKonu = k?.id || "";
-  const n = sira++; if (n % 9 === 5) return sec(CAN)(); if (n % 7 === 3) return SAAT(); if (k && n % 4 === 2) return { s: "Bu konuyu okuduysan kendini deneyelim mi?", d: [["Teste geç", "test"]] };
+  havaIste(); const n = sira++; const hl = hv && Date.now() - hv.h.z < 72e5 ? havaSozleri(hv) : []; if (!havaDendi && hl.length || hl.length && n % 6 === 4) { havaDendi++; return hl[(havaDendi - 1) % hl.length]; }
+  if (n % 9 === 5) return sec(CAN)(); if (n % 7 === 3) return SAAT(); if (k && n % 4 === 2) return { s: "Bu konuyu okuduysan kendini deneyelim mi?", d: [["Teste geç", "test"]] };
   return n % 2 ? bilgi(k) : sec(SOHBET)();
 }
 function karsila() {
@@ -61,7 +85,7 @@ function yaz(x) {
   const m = e.querySelector(".at-m"); m.innerHTML = `<p>${x.s}</p>${cevap.length ? `<div class="at-d">${cevap.map(([a], i) => `<button type="button" data-at="${i}">${a}</button>`).join("")}</div>` : ""}<button type="button" class="at-x" data-at="kapat" aria-label="Ataç'ı gönder">✕</button>`;
   sure(cevap.length > 1 ? 16 : 13);
 }
-const kur = sn => { clearTimeout(saat); saat = setTimeout(() => { if (uygun() && !$("#atac")) { yaz(bekleyen ? karsila() : soz()); bekleyen = null; kur(45 + Math.random() * 30); } else kur($("#atac") ? 15 : 8); }, sn * 1000); };
+const kur = sn => { havaIste(); clearTimeout(saat); saat = setTimeout(() => { if (uygun() && !$("#atac")) { yaz(bekleyen ? karsila() : soz()); bekleyen = null; kur(45 + Math.random() * 30); } else kur($("#atac") ? 15 : 8); }, sn * 1000); };
 /** Sevilince: yanakları kızarır, gözleri kısılır, kalpler uçar. */
 const SEVGI = ["Hihi, gıdıklandım!", "Ay, utandım şimdi!", "Çok hoşuma gitti!", "Biraz daha, biraz daha!", "Sen ne tatlısın!", "En sevdiğim arkadaşım sensin!", "Kıpkırmızı oldum, bak!"];
 function sev(sozlu = true) {
@@ -83,7 +107,7 @@ document.addEventListener("click", e => {
 });
 // Sayfa değişince eski söz gider (cevap beklenen karşılama kalır), kısa süre sonra yenisi gelebilir.
 let son = 0; addEventListener("hashchange", () => { if (!acik() || konu() || sonKonu) git_(); if (Date.now() - son > 4e4 && Date.now() > susma) { son = Date.now(); kur(9); } });
-App.atac = () => acik() && yaz(soz()); App.atacSev = sev;
+App.atacHava = havaSozleri; App.atac = () => acik() && yaz(soz()); App.atacSev = sev;
 /** Giriş yapınca hemen, uygulama günün ilk açılışında biraz sonra karşılar. */
 App.atacKarsila = giris => { if (ayar.get("bilgin-atac") === "kapali") return; const g = new Date().toDateString() + (App.uye?.id || ""); if (!giris && ayar.get("bilgin-selam") === g) return; ayar.set("bilgin-selam", g); bekleyen = true; susma = 0; kur(giris ? 1.5 : 4); };
 kur(12);
