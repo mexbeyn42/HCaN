@@ -258,7 +258,8 @@ window.App = { ikonGeldi, band, tema: v => { ayar.set("sinif4-tema", v); gorunum
   bagla(kimlik, d) { clearTimeout(zam); depo = null; AN = "sinif4-v1" + (kimlik ? "-" + kimlik : ""); yukle(); depo = d; },
   basla() {
     addEventListener("hashchange", () => git());
-    const ac = d => { git(); if (d?.sinav?.l?.every(m => SORU[m.k])) { sinav = d.sinav; sinavCiz(); } if (!App.uye) baglan(); };
+    const ac = d => { git(!app.dataset.son); delete app.dataset.son; // son hal zaten ekrandaysa giriş canlandırması yok
+      if (d?.sinav?.l?.every(m => SORU[m.k])) { sinav = d.sinav; sinavCiz(); } if (!App.uye) baglan(); };
     window.claude?.hot?.snapshot?.(() => ({ sinav }));
     window.claude?.hot?.ready ? window.claude.hot.ready(ac) : ac(window.claude?.hot?.data);
   } };
