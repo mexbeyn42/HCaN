@@ -78,7 +78,8 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 ## Android APK
 - `supabase/yonetim.sql` : yönetici panelinin **Yetkiler**, **Karşılama** ve **Güvenlik** sekmeleri. Bütün SQL dosyalarından sonra bir kez çalıştırılır; `mesaj-koruma.sql` yeniden çalıştırılırsa ardından bu da yeniden çalıştırılır (Google doğrulaması kayıt tetikleyicisindedir). Google anahtarları panelden girilir; gizli anahtar yalnız veritabanında durur, depoya konmaz.
 - `supabase/sunucu.sql` : paneldeki **Sunucu durumu** sayfası (veritabanı ve dosya deposu boyutu, kayıt sayıları). `yonetim.sql`'den sonra bir kez çalıştırılır; hiçbir kaydı değiştirmez.
-- `supabase/bakim.sql` : üyelerin profil resimlerinin birbirine görünmesi (`emir_foto`) ve Admin'deki **Temizlik** sayfası (`emir_temizlik`). `sunucu.sql`'den sonra bir kez çalıştırılır; çalıştırmak hiçbir şey silmez.
+- `supabase/bakim.sql` : üyelerin profil resimlerinin birbirine görünmesi (`emir_foto`). `sunucu.sql`'den sonra bir kez çalıştırılır; çalıştırmak hiçbir şey silmez.
+- `supabase/alan.sql` : Admin'deki **Supabase alanı** ve **Temizlik** sayfaları (`emir_alan`, `emir_temizlik`). `bakim.sql`'den sonra bir kez çalıştırılır; çalıştırmak hiçbir şey silmez.
 - `.github/workflows/temizlik.yml` : yayın dalının eski sürümlerini, derleme artıklarını ve GitHub önbelleğini siler. Yalnız elle başlatılır (Actions > Temizlik > Run workflow).
 - `android/` : uygulamayı tam ekran açan Android projesi. GitHub Actions ("APK derle") imzasız APK üretir.
 - İmzalama depo dışında yapılır (`zipalign`, `apksigner`); imza anahtarı depoya konmaz. Yeni sürümde `versionCode` artırılır, aynı anahtarla imzalanır ve `uygulama/Bilgin.apk` güncellenir.

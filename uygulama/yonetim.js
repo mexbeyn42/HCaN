@@ -99,7 +99,7 @@ const MENU = [
   ["Kullanıcılar", "kisi", [["uyeler", "Kullanıcıları listele", "Ara, düzenle, yeni üye ekle.", "rehber"], ["bekleyen", "Onay bekleyenler", "Yeni kayıtları incele.", "kisi"]]],
   ["Gruplar ve izinler", "rehber", [["gruplar", "Kullanıcı grupları", "Yeni grup aç, düzenle.", "rehber"], "İzinler", ["izinler", "Kullanıcı grubu izinleri", "Grup seç; Evet, Hayır ya da Asla.", "katman"], ["kisi", "Kullanıcı izinleri", "Tek bir üyeye özel izin.", "kisi"], ["oyunlar", "Oyun izinleri", "Hangi oyun kime açık.", "oyunlar"], ["analiz", "İzin analizi yap", "Bir üye neye, neden girebiliyor.", "ara"], "Yöneticiler", ["yetkili", "Yetki verilen üyeler", "Yönetici olmadan yetki alanlar.", "bayrak"], ["yonetici", "Yöneticiler", "Tam yetkililer.", "kilit"]]],
   ["Ziyaretçiler", "gunluk", [["#canli", "Şu anki ziyaretçiler", "Kim, hangi sayfaya bakıyor.", "cevrim"], ["#gunluk", "Günlük ziyaretçiler", "Tekil ziyaretçi, giriş yapan üyeler ve sayfalar.", "gunluk"]]],
-  ["Sunucu durumu", "sunucu", [["sunucu", "Sunucu durumu", "Kaplanan ve boş alan, sürümler, dosyalar.", "sunucu"], ["temizlik", "Temizlik", "Artık kayıtları ve önbellek kalıntılarını sil, yer aç.", "temizlik"]]],
+  ["Sunucu durumu", "sunucu", [["sunucu", "Sunucu durumu", "Kaplanan ve boş alan, sürümler, dosyalar.", "sunucu"], ["supabase", "Supabase alanı", "Veritabanı ve dosyalar neyle dolu; seçerek temizle.", "katman"], ["temizlik", "Temizlik", "Artık kayıtları ve önbellek kalıntılarını sil, yer aç.", "temizlik"]]],
   ["İstatistikler", "ilerleme", [["istatistik", "Çalışma istatistikleri", "En çok çalışanlar ve son testler.", "ilerleme"]]],
   ["Kayıtlar", "tarih", [["girisler", "Giriş kayıtları", "Cihaz, IP ve konum.", "tarih"], ["islem", "Yönetici işlemleri", "Panelde yapılan değişiklikler.", "ayarla"]]]
 ];
@@ -118,7 +118,7 @@ const saat = z => new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", mo
 const kok = document.documentElement, IZ = "bilgin-yonet", renk_ = document.querySelector("meta[name=theme-color]"), eskiRenk = renk_?.content;
 function cubukKur() {
   if ($("#acc")) return; const d = document.createElement("div"); d.id = "acw";
-  d.innerHTML = `<div id="acc"><button type="button" id="acm" aria-label="Admin menüsü" aria-expanded="false" aria-controls="acn">${simge("menu")}</button><a href="#panel" aria-label="Admin ana sayfası">${simge("ana")}</a><b>Admin</b><a href="#panel-sunucu" aria-label="Sunucu durumu">${simge("sunucu")}</a><a href="#panel-uyeler" aria-label="Üye ara">${simge("ara")}</a><a href="#ana" class="acx">${simge("cikis")}<span>Uygulama</span></a></div><nav id="acn" aria-label="Admin menüsü"><div class="acn-b"><b>Menü</b><button type="button" id="ack" aria-label="Menüyü kapat">✕</button></div>${MENU.map(m => `<details name="acn"><summary>${simge(m[1])}<span>${m[0]}</span>${ok}</summary><div>${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}" data-o="${o[0]}">${o[1]}</a>` : `<b>${o}</b>`).join("")}</div></details>`).join("")}</nav><div id="acg"></div>`;
+  d.innerHTML = `<div id="acc"><button type="button" id="acm" aria-label="Admin menüsü" aria-expanded="false" aria-controls="acn">${simge("menu")}</button><a href="#panel" aria-label="Admin ana sayfası">${simge("ana")}</a><b>Admin</b><a href="#panel-sunucu" aria-label="Sunucu durumu">${simge("sunucu")}</a><a href="#panel-uyeler" aria-label="Üye ara">${simge("ara")}</a><a href="#ana" class="acx" aria-label="Uygulamaya dön">${simge("cikis")}<span>Uygulama</span></a></div><nav id="acn" aria-label="Admin menüsü"><div class="acn-b"><b>Menü</b><button type="button" id="ack" aria-label="Menüyü kapat">✕</button></div>${MENU.map(m => `<details name="acn"><summary>${simge(m[1])}<span>${m[0]}</span>${ok}</summary><div>${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}" data-o="${o[0]}">${o[1]}</a>` : `<b>${o}</b>`).join("")}</div></details>`).join("")}</nav><div id="acg"></div>`;
   app.before(d); const n = $("#acn"), ac = a => { n.classList.toggle("acik", a); $("#acg").classList.toggle("acik", a); $("#acm").setAttribute("aria-expanded", a); if (a) $("#ack").focus({ preventScroll: true }); };
   $("#acm").onclick = () => ac(!n.classList.contains("acik")); $("#ack").onclick = $("#acg").onclick = () => ac(false); n.onkeydown = e => { if (e.key === "Escape") { ac(false); $("#acm").focus(); } }; d.kapat = () => ac(false);
 }
@@ -231,7 +231,7 @@ function saglik(j, g, ek) {
   const s = L.some(x => x[0] === "kotu") ? "kotu" : L.some(x => x[0] === "orta") ? "orta" : "iyi";
   return blok("Sunucu sağlığı", `<div class="sgl" data-h="${s}">${simge("nabiz")}<b>${{ iyi: "Her şey yolunda", orta: "Göz atman gereken bir yer var", kotu: "Sorun var" }[s]}</b></div><div class="sgl-l">${L.map(([h, a, b]) => `<div data-h="${h}"><small>${a}</small><b>${b}</b><span>${{ iyi: "✓ İyi", orta: "! Dikkat", kotu: "✕ Kötü" }[h]}</span></div>`).join("")}</div><p class="blk-i"><a href="#panel-sunucu">Ayrıntılı rapor</a> · <a href="#panel-temizlik">Temizlik</a></p>`);
 }
-const kur3 = kur2.replace(SQL2, "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/bakim.sql");
+const kur3 = kur2.replace(SQL2, "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/alan.sql");
 // Katmansız yazı kalmasın: Admin sayfalarındaki başlık ve altındakiler beyaz bir bölüme alınır.
 function katman(k) {
   let b = null; for (const c of [...k.childNodes]) {
@@ -242,6 +242,15 @@ function katman(k) {
 }
 new MutationObserver(() => { if (kok.classList.contains("yonet")) document.querySelectorAll("#yp,#app>.w:not(.uyes,:has(#yp))").forEach(katman); }).observe(app, { childList: true, subtree: true });
 
+/** Artık kayıtlar: işaretlenen bölümler silinir. Sunucuda eski sürüm varsa (k yok) hepsi birlikte silinir. */
+async function artikS(sil) {
+  const e = $("#tms"); let j; try { j = await rpc(sil ? "sil" : "say", sil?.length ? { l: sil } : {}, "emir_temizlik"); if (sil) { const n = j.n; j = await rpc("say", {}, "emir_temizlik"); j.s = n; } } catch (x) { if (e?.isConnected) e.innerHTML = /kurulmadı/.test(x.message) ? kur3 : `<p class="blk-i">${esc(x.message)}</p>`; return; } if (!e?.isConnected) return;
+  const sec = j.l.some(x => x.k), n_ = x => (+x).toLocaleString("tr-TR");
+  e.innerHTML = (j.s != null ? `<p class="blk-ok">${j.s ? n_(j.s) + " artık kayıt silindi." : "Silinecek bir şey kalmamıştı."}</p>` : "") + j.l.map(x => sec ? `<label class="art"><input type="checkbox" value="${esc(x.k)}"${+x.n ? " checked" : " disabled"}><span>${esc(x.ad)}</span><b>${n_(x.n)}</b><small>${+x.n ? boy(+x.b) : "temiz"}</small></label>` : ds(esc(x.ad), n_(x.n))).join("") + '<p class="blk-i">Üyelere, mesajlara, test sonuçlarına ve ders ilerlemesine dokunulmaz. Açılan yer yeni kayıtlar için kullanılır; ölçülen boyut hemen küçülmeyebilir.</p><p class="blk-i"><button type="button" class="pri"></button></p>';
+  const b = e.querySelector("button"), secili = () => [...e.querySelectorAll("input:checked")].map(x => x.value), yaz_ = () => { const s = secili(), t = sec ? j.l.reduce((a, x) => a + (s.includes(x.k) ? +x.n : 0), 0) : +j.n; b.disabled = !t; b.textContent = t ? n_(t) + " artık kaydı sil" : +j.n ? "Bir bölüm seç" : "Temiz, silinecek kayıt yok"; };
+  yaz_(); e.onchange = yaz_; b.onclick = () => { const s = secili(); b.disabled = true; b.textContent = "Siliniyor…"; artikS(s); };
+}
+
 // ---- Sayfalar
 const PP = () => App.panelParca;
 Object.assign(SEKME, {
@@ -250,29 +259,41 @@ Object.assign(SEKME, {
     if (!P) panelAl().then(() => { if ($("#aco")) $("#aco").innerHTML = ozellikler(); }).catch(() => {});
     const kz = $("#acz"), yaz_ = (j, u) => { if (kz.isConnected) kz.innerHTML = `<div class="say">${[["Üye", u?.l.length], ["Çevrim içi", u?.l.filter(x => u.simdi - x.son < 150).length], ["Onay bekleyen", u?.l.filter(x => x.durum === "bekliyor").length], ["Bugün tekil", j && +j.seri[29].uye + +j.seri[29].ziyaretci]].map(([a, b]) => `<div><b>${b ?? "…"}</b>${a}</div>`).join("")}</div>`; };
     let J, U; yaz_(); uyeler().then(u => yaz_(J, U = u)).catch(() => {});
-    olcum(yp, (j, g, ek) => { $("#acs").innerHTML = saglik(j, g, ek); $("#acd").innerHTML = blok("Alan kullanımı", olcekler(j, g) + '<p class="blk-i"><a href="#panel-temizlik">Artık verileri temizle</a></p>') + (j ? olaylar(j) : ""); });
+    olcum(yp, (j, g, ek) => { $("#acs").innerHTML = saglik(j, g, ek); $("#acd").innerHTML = blok("Alan kullanımı", olcekler(j, g) + '<p class="blk-i"><a href="#panel-supabase">Supabase ayrıntıları ve temizliği</a> · <a href="#panel-temizlik">Bütün temizlik</a></p>') + (j ? olaylar(j) : ""); });
     try { J = await rpc("gunluk", {}, "emir_ziyaret"); if (!yp.isConnected) return; yaz_(J, U); grafikler($("#acy"), J.seri); } catch (x) { if ($("#acy")) $("#acy").outerHTML = /kurulmadı/.test(x.message) ? kur : `<p class="tip">${esc(x.message)}</p>`; }
   },
   bolum(yp, a) { const m = MENU[+a] || MENU[0]; yp.innerHTML = `<div class="blk lst">${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}">${simge(o[3])}<span><b>${o[1]}</b><small>${o[2]}</small></span></a>` : `<h2>${o}</h2>`).join("")}</div>`; },
   async sunucu(yp) {
     let bellek = null; navigator.storage?.estimate?.().then(e => { bellek = e.usage; }).catch(() => {});
-    await olcum(yp, (j, g, ek) => { yp.innerHTML = blok("Alan kullanımı", (ek || "") + olcekler(j, g) + '<p class="blk-i">Sınırlar Supabase ve GitHub Pages\'in ücretsiz planına göredir. GitHub depo sınırı bir öneridir.</p><p class="blk-i"><a class="btn pri" href="#panel-temizlik">Artık verileri temizle</a></p>')
+    await olcum(yp, (j, g, ek) => { yp.innerHTML = blok("Alan kullanımı", (ek || "") + olcekler(j, g) + '<p class="blk-i">Sınırlar Supabase ve GitHub Pages\'in ücretsiz planına göredir. GitHub depo sınırı bir öneridir.</p><p class="blk-i"><a class="btn pri" href="#panel-supabase">Supabase ayrıntıları ve temizliği</a> <a class="btn" href="#panel-temizlik">Bütün temizlik</a></p>')
       + (j ? blok("Sunucu ortamı raporu", `<p class="blk-ok">Sunucu çalışıyor, cevap süresi ${j.ms} ms.</p>` + ds("Veritabanı sürümü:", "PostgreSQL " + esc(j.surum.split(" ")[0])) + ds("Son açılışı:", saat(j.baslama)) + ds("Açık bağlantı:", `${j.bagli} / ${j.enbagli}`) + ds("Veritabanı önbellek isabeti:", j.isabet == null ? "–" : "%" + (+j.isabet).toLocaleString("tr-TR")) + (g ? ds("Son yayın:", saat(Date.parse(g.son) / 1e3)) : "") + ds("Güvenli bağlantı (HTTPS):", location.protocol === "https:" ? "Evet" : "Hayır") + ds("Çevrimdışı önbellek:", navigator.serviceWorker?.controller ? "Açık" : "Kapalı") + (bellek != null ? ds("Bu cihazda kapladığı yer:", boy(bellek)) : "")) + olaylar(j)
         + blok("En çok yer kaplayan kayıtlar", (j.tablo || []).map(t => ds(TABLO[t.ad] || esc(t.ad), boy(+t.b))).join("")) : "") + (g ? blok("Sitedeki dosyalar", g.tur.map(([a, b]) => ds(a, boy(b))).join("")) : ""); });
   },
+  /** Supabase: doluluk, hangi kayıt ne kadar yer kaplıyor, artık kayıtlar ve kullanılmayan dosyalar. */
+  async supabase(yp) {
+    const PRJ = "https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy", n_ = x => (+x).toLocaleString("tr-TR");
+    yp.innerHTML = `<div id="sba">${blok("Doluluk", '<p class="blk-i">Ölçülüyor…</p>')}</div>` + blok("Artık kayıtları temizle", '<div id="tms"><p class="blk-i">Sayılıyor…</p></div>') + '<div id="sbd"></div><div id="sbt"></div>' + blok("Supabase'de aç", `<p class="blk-i"><a href="${PRJ}/database/tables" target="_blank" rel="noopener">Tablolar</a> · <a href="${PRJ}/storage/buckets" target="_blank" rel="noopener">Dosyalar</a> · <a href="${EDITOR}" target="_blank" rel="noopener">SQL Editor</a> · <a href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noopener">Kullanım ve sınırlar</a></p>`);
+    artikS();
+    const ciz = async not => {
+      let j, ek = ""; try { j = await rpc("al", {}, "emir_alan"); } catch (x) { ek = /kurulmadı/.test(x.message) ? kur3 : `<p class="blk-i">${esc(x.message)}</p>`; j = await sunucuAl().catch(() => null); } if (!yp.isConnected) return;
+      const T = j?.tablo || [], top = T.reduce((a, t) => a + +t.b, 0), sat = t => `<tr><td>${TABLO[t.ad] || esc(t.ad)}</td><td>${t.n == null ? "–" : n_(t.n)}</td><td>${boy(+t.b)}</td></tr>`, tab = l => `<table class="blk-t sbt"><tr><th>Kayıt</th><th>Satır</th><th>Boyut</th></tr>${l.map(sat).join("")}</table>`;
+      $("#sba").innerHTML = blok("Doluluk", ek + (j ? olcek("Veritabanı", +j.vt, 500 * MB, "", PRJ + "/database/tables") + olcek("Dosya deposu", +j.dosya.b, 1024 * MB, n_(j.dosya.n) + " dosya", PRJ + "/storage/buckets") + (j.bos ? ds("Uygulamanın kayıtları:", boy(T.filter(t => t.ad.startsWith("public.")).reduce((a, t) => a + +t.b, 0))) + ds("Üyelik ve oturum sistemi:", boy(T.filter(t => t.ad.startsWith("auth.")).reduce((a, t) => a + +t.b, 0))) + ds("Supabase'in kendi dosyaları:", boy(Math.max(0, j.vt - top))) : "") + '<p class="blk-i">Sınırlar ücretsiz plana göredir. Supabase\'in kendi dosyaları silinemez; boş bir projede de yer kaplar.</p>' : ""));
+      if (!j) return;
+      $("#sbt").innerHTML = blok("Hangi kayıt ne kadar yer kaplıyor?", tab(T.slice(0, 10)) + (T.length > 10 ? `<details class="sbm"><summary>Kalan ${T.length - 10} kaydı göster${ok}</summary>${tab(T.slice(10))}</details>` : "") + (j.bos ? '<p class="blk-i">Satır sayıları yaklaşıktır.</p>' : ""));
+      if (j.bos) { const n = +j.bos.n;
+        $("#sbd").innerHTML = blok("Kullanılmayan dosyalar", (not ? `<p class="blk-ok">${not}</p>` : "") + ds("Mesajı silinmiş dosya:", n_(n)) + ds("Kapladığı yer:", boy(+j.bos.b)) + `<p class="blk-i">Mesajlarda duran resim ve PDF'lere dokunulmaz.</p><p class="blk-i"><button type="button" class="pri"${n ? "" : " disabled"}>${n ? n_(n) + " dosyayı sil" : "Temiz, silinecek dosya yok"}</button></p>`);
+        $("#sbd button").onclick = async x => { const b = x.target; b.disabled = true; b.textContent = "Siliniyor…"; let s = 0; try { for (let i = 0; i < 20; i++) { const y = await rpc("yetim", {}, "emir_sohbet"); if (!y.l?.length) break; const { data, error } = await SB.storage.from("ek").remove(y.l); if (error) throw error; if (!data?.length) break; s += data.length; } ciz(s ? n_(s) + " dosya silindi." : "Dosyalar silinemedi, biraz sonra yeniden dene."); } catch (h) { b.disabled = false; b.textContent = "Silinemedi, yeniden dene"; } };
+      }
+    };
+    await ciz();
+  },
   /** Sunucudaki artık kayıtlar, bu cihazdaki önbellek ve GitHub'daki eski yayınlar. */
   async temizlik(yp) {
-    yp.innerHTML = blok("Sunucudaki artık kayıtlar", '<div id="tms"><p class="blk-i">Sayılıyor…</p></div>') + blok("Bu cihazdaki önbellek", '<div id="tmc"><p class="blk-i">Ölçülüyor…</p></div>') + blok("GitHub", '<div id="tmg"><p class="blk-i">Bakılıyor…</p></div>');
-    const sun = async i => {
-      const e = $("#tms"); let j; try { j = await rpc(i, {}, "emir_temizlik"); } catch (x) { if (e?.isConnected) e.innerHTML = /kurulmadı/.test(x.message) ? kur3 : `<p class="blk-i">${esc(x.message)}</p>`; return; } if (!e?.isConnected) return;
-      if (i === "sil") { const n = j.n; j = { l: j.l.map(x => ({ ...x, n: 0 })), n: 0, s: n }; }
-      e.innerHTML = (j.s != null ? `<p class="blk-ok">${j.s ? j.s.toLocaleString("tr-TR") + " artık kayıt silindi." : "Silinecek bir şey kalmamıştı."}</p>` : "") + j.l.map(x => ds(esc(x.ad), (+x.n).toLocaleString("tr-TR"))).join("") + `<p class="blk-i">Üyelere, mesajlara, test sonuçlarına ve ders ilerlemesine dokunulmaz. Açılan yer yeni kayıtlar için kullanılır; ölçülen boyut hemen küçülmeyebilir.</p><p class="blk-i"><button type="button" class="pri" ${j.n ? "" : "disabled"}>${j.n ? j.n.toLocaleString("tr-TR") + " artık kaydı sil" : "Temiz, silinecek kayıt yok"}</button></p>`;
-      e.querySelector("button").onclick = x => { x.target.disabled = true; x.target.textContent = "Siliniyor…"; sun("sil"); };
-    };
+    yp.innerHTML = blok("Supabase'deki artık kayıtlar", '<div id="tms"><p class="blk-i">Sayılıyor…</p></div><p class="blk-i"><a href="#panel-supabase">Supabase ayrıntıları ve dosyalar</a></p>') + blok("Bu cihazdaki önbellek", '<div id="tmc"><p class="blk-i">Ölçülüyor…</p></div>') + blok("GitHub", '<div id="tmg"><p class="blk-i">Bakılıyor…</p></div>');
     const est = await navigator.storage?.estimate?.().catch(() => null); if (!yp.isConnected) return;
     $("#tmc").innerHTML = ds("Kapladığı yer:", est ? boy(est.usage) : "–") + '<p class="blk-i">Eski sayfa kopyaları silinir, uygulama en yeni hâliyle yeniden iner. Oturumun, ilerlemen ve ayarların kalır.</p><p class="blk-i"><button type="button" class="pri">Önbelleği temizle ve yenile</button></p>';
     $("#tmc button").onclick = async x => { x.target.disabled = true; x.target.textContent = "Temizleniyor…"; await onbellekSil(); location.reload(); };
-    sun("say");
+    artikS();
     let n = null; try { const r = await fetch(GH + "/commits?sha=gh-pages&per_page=1", { credentials: "omit", referrerPolicy: "no-referrer" }); if (r.ok) n = +(r.headers.get("link")?.match(/page=(\d+)>; rel="last"/)?.[1] || 1); } catch {}
     if ($("#tmg")) $("#tmg").innerHTML = ds("Saklanan eski yayın:", n == null ? "şu an sayılamadı" : (n - 1).toLocaleString("tr-TR")) + `<p class="blk-i">Eski yayınlar, derleme artıkları ve GitHub önbelleği silinir. Yayındaki site ve kaynak kod değişmez.</p><p class="blk-i">GitHub, silme iznini yalnız hesabının sahibine verir. Açılan sayfada <b>Run workflow</b> düğmesine, sonra yeşil <b>Run workflow</b> düğmesine dokun.</p><p class="blk-i"><a class="btn pri" href="https://github.com/mexbeyn42/HCaN/actions/workflows/temizlik.yml" target="_blank" rel="noopener">GitHub'ı temizle</a></p>`;
   },
