@@ -74,7 +74,7 @@ ek(`
 - Müzelerde eserlere dokunulmaz.
 ? Sarı ile mavi karışınca hangi renk olur? | yeşil | mor | turuncu | kahverengi
 ? Kırmızı ile sarı karışınca hangi renk olur? | turuncu | yeşil | mor | pembe
-? Hangisi sıcak renktir? | turuncu | mavi | yeşil | mor
+? Dağ, deniz ve orman gibi doğa görünümlerini konu alan resme ne denir? | peyzaj | portre | natürmort | karikatür
 ? Müzede doğru davranış hangisidir? | eserlere dokunmadan incelemek | koşmak | yemek yemek | eserlere yazı yazmak
 ## sn-muzik
 - Notalar: do, re, mi, fa, sol, la, si.

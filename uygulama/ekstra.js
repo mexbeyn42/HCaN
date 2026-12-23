@@ -172,12 +172,6 @@ new MutationObserver(() => { clearTimeout(bekleyen); bekleyen = setTimeout(() =>
   const k = serit.cloneNode(true); k.querySelector("[data-gg]")?.remove(); const d = k.querySelector("#dig"); if (d) d.hidden = true; k.querySelector("#md")?.setAttribute("aria-expanded", "false");
   ayar.set("bilgin-ust", k.innerHTML);
 }, 300); }).observe(serit, { childList: true, subtree: true, characterData: true });
-// Ana sayfanın son hali de saklanır (index.html açılışta gösterir); çıkışta silinir.
-let anaBekle;
-new MutationObserver(() => { clearTimeout(anaBekle); anaBekle = setTimeout(() => {
-  if (!App.uye || !/^#?(ana)?$/.test(location.hash) || !app.querySelector(".shelf") || $("#ara")?.value) return;
-  const h = app.innerHTML; if (h.length < 4e5) ayar.set("bilgin-ana", h);
-}, 700); }).observe(app, { childList: true, subtree: true });
 yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();
 })();

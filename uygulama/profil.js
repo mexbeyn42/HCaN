@@ -80,7 +80,7 @@ async function profil(id) {
       <label class="al" for="hedef">Hedefim<input id="hedef" name="hedef" maxlength="120" value="${esc(p.hedef)}"></label>
       <label class="al" for="hakkinda">Hakkımda<textarea id="hakkinda" name="hakkinda" maxlength="300" rows="3">${esc(p.hakkinda)}</textarea><small>Adres, telefon ve okul adı yazma. Takma adını ve resmini mesajlaşmada bütün üyeler görür; diğer ayrıntıları sen, yönetici ve seni takip eden öğretmenin ya da velin görür.</small></label>
       <button class="pri">Profili kaydet</button><div class="fb" aria-live="polite"></div></form></section></div><div id="t-ayar" hidden><div id="bk"></div></div>`);
-  atim().then(() => sureYaz($("#sr"), p.id));
+  sureYaz($("#sr"), p.id);
   // Kendi profilinde ek bilgiler formu, profil formunun altında durur.
   if (benim) {
     $("#t-bilgi").append($("#ekb")); $("#ekb").className = "blok kutu"; $("#t-ayar").append($("#hsb"), $("#hs")); App.sohbet.bildirimKutu($("#bk"));
@@ -279,11 +279,13 @@ async function sayilar() {
   const kart = (i, a, b, id) => `<div class="kr">${simge(i)}<span>${a}<b ${id ? `id="${id}"` : ""}>${b}</b></span></div>`;
   app.insertAdjacentHTML("beforeend", `<div id="syc" class="w"><div class="kr genis">${simge("ilerleme")}<span>Şu anda uygulamamızda<b><span id="c-akt">…</span> kullanıcı aktif</b><small id="c-ay"></small></span><a class="btn" href="#canli">Çevrim içi kullanıcılar</a></div>
   <div class="krlar">${kart("sozluk", "Konular", T.length)}${kart("deneme", "Sorular", T.reduce((n, t) => n + t.s.length, 0).toLocaleString("tr-TR"))}${kart("rehber", "Kullanıcılar", "…", "c-uye")}${kart("profil", "Son üye", "…", "enyeni")}${kart("yanlislar", "Çözülen testler", "…", "c-test")}${kart("sohbet", "Sözlük maddesi", soz.toLocaleString("tr-TR"))}</div></div>`);
-  const kok = $("#syc"); await atim();
-  let j; try { j = await rpc("emir_sayac", "toplam"); } catch (x) { if (kok.isConnected) ["#c-akt", "#c-uye", "#c-test"].forEach(s => { kok.querySelector(s).textContent = "-"; }); return; }
-  if (!kok.isConnected) return;
-  kok.querySelector("#c-akt").textContent = +j.cevrim + +j.ziyaretci; kok.querySelector("#c-ay").textContent = `${+j.cevrim} üye, ${+j.ziyaretci} ziyaretçi`;
-  kok.querySelector("#c-uye").textContent = +j.uye; kok.querySelector("#c-test").textContent = +j.test;
+  const kok = $("#syc");
+  const yaz = j => { if (!kok.isConnected) return; kok.querySelector("#c-akt").textContent = +j.cevrim + +j.ziyaretci; kok.querySelector("#c-ay").textContent = `${+j.cevrim} üye, ${+j.ziyaretci} ziyaretçi`; kok.querySelector("#c-uye").textContent = +j.uye; kok.querySelector("#c-test").textContent = +j.test; };
+  try { yaz(JSON.parse(localStorage.getItem("emir-toplam"))); } catch {} // yenisi gelene kadar son sayılar
+  await atim();
+  let j; try { j = await rpc("emir_sayac", "toplam"); } catch (x) { if (kok.isConnected) ["#c-akt", "#c-uye", "#c-test"].forEach(s => { const e = kok.querySelector(s); if (e.textContent === "…") e.textContent = "-"; }); return; }
+  try { localStorage.setItem("emir-toplam", JSON.stringify(j)); } catch {}
+  yaz(j);
 }
 
 // Ana sayfada üstte duyuru, en altta bugünün tarihi ve o gün olanlar

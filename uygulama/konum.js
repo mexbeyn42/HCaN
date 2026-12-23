@@ -1,7 +1,7 @@
 // Her sayfanın üstündeki konum yolu ve başlık kutusu; konulardaki beğen (kalp) düğmesi.
 {
 const app_ = document.getElementById("app");
-const kutu = document.createElement("div"); kutu.id = "konum"; kutu.hidden = true; app_.before(kutu);
+let kutu = document.getElementById("konum"); if (!kutu) { kutu = document.createElement("div"); kutu.id = "konum"; kutu.hidden = true; app_.before(kutu); }
 const AD = { deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemem", gorunum: "Ayarlar", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", istek: "İstek", sohbet: "Mesajlar", cevrim: "Çevrim içi", uyeler: "Üyeler", rehber: "Üyeler", tarih: "Tarihte bugün", canli: "Canlı takip", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", bildirim: "Bildirimler", yukle: "Uygulamayı yükle", gizlilik: "Gizlilik" };
 const KALP = `<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 16 2.5 12.4 2.5 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.3c0 3.5-2.5 7.1-9.5 11.6z"/></svg>`;
 

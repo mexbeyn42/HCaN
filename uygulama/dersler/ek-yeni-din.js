@@ -30,9 +30,9 @@ ek(`
 ## din-peygamber
 - Hz. Muhammed 571 yılında Mekke'de doğdu.
 - Güvenilirliği nedeniyle ona "el-Emin" denirdi.
-? Hz. Muhammed nerede doğdu? | Mekke | Medine | Kudüs | Taif
+? Hz. Muhammed hangi yıl doğdu? | 571 | 610 | 622 | 632
 ? Hz. Muhammed'in annesinin adı nedir? | Âmine | Hatice | Fatıma | Halime
-? Hz. Muhammed'in babasının adı nedir? | Abdullah | Ebu Talib | Abdülmuttalib | Hamza
+? Güvenilirliği nedeniyle Hz. Muhammed'e ne denirdi? | el-Emin | es-Sıddık | el-Faruk | Zinnureyn
 ? Ona sütannelik yapan kimdir? | Halime | Âmine | Hatice | Ayşe
 ## din-temizlik
 - Temizlik hem sağlığımız hem ibadetlerimiz için önemlidir.
