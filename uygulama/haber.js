@@ -38,7 +38,7 @@ function kutu() {
 // Kısık bildirim sesi: ses dosyası yok, tarayıcı üretir. Mesaj "pıt", bildirim iki yumuşak nota.
 let sesK = null, sonSes = 0;
 /** [başlangıç frekansı, bitiş frekansı, gecikme, süre, yükseklik] */
-const NOTA = { mesaj: [[620, 1150, 0, .09, .16], [1240, 1240, .07, .12, .05]], zil: [[784, 784, 0, .28, .1], [1175, 1175, .11, .4, .09]] };
+const NOTA = { mesaj: [[620, 1150, 0, .11, .36], [1240, 1240, .07, .15, .12]], zil: [[784, 784, 0, .3, .24], [1175, 1175, .11, .42, .21]] };
 function sesHazir() { try { sesK ||= new (window.AudioContext || window.webkitAudioContext)(); } catch {} return sesK; }
 async function cal(tur, dene) {
   if (!dene && (App.ayar.get("bilgin-ses") === "kapali" || document.hidden || Ses.durum === "oku" || Date.now() - sonSes < 6000 || navigator.userActivation && !navigator.userActivation.hasBeenActive)) return false;
