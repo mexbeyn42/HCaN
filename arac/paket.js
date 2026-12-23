@@ -13,7 +13,7 @@ if (!h.includes(ad)) throw new Error("index.html içinde <!--paket--> yok");
 fs.writeFileSync(path.join(k, "index.html"), h);
 // sw.js: her dosyanın özeti yazılır; değişmeyen dosya yeniden indirilmez.
 const f = path.join(k, "sw.js"), s = fs.readFileSync(f, "utf8"), o = {};
-const gez = d => { for (const x of fs.readdirSync(path.join(k, d), { withFileTypes: true })) { const p = d ? d + "/" + x.name : x.name; if (x.isDirectory()) { if (["yazi", "ikon"].includes(p)) gez(p); } else if (/\.(js|css|svg|png|webp|woff2|webmanifest)$/.test(p) && p !== "sw.js" && !l.some(m => m[1] === p)) o[p] = oz(fs.readFileSync(path.join(k, p))); } };
+const gez = d => { for (const x of fs.readdirSync(path.join(k, d), { withFileTypes: true })) { const p = d ? d + "/" + x.name : x.name; if (x.isDirectory()) { if (["yazi", "ikon", "kitap"].includes(p)) gez(p); } else if (/\.(js|css|svg|png|webp|woff2|webmanifest|json)$/.test(p) && p !== "sw.js" && !l.some(m => m[1] === p)) o[p] = oz(fs.readFileSync(path.join(k, p))); } };
 gez("");
 const y = s.replace("/*OZET*/{}", () => JSON.stringify(o)); if (y === s) throw new Error("sw.js içinde özet yeri yok");
 fs.writeFileSync(f, y); console.log(ad, l.length + " betik");

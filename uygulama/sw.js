@@ -13,7 +13,7 @@ self.addEventListener("install", e => e.waitUntil((async () => {
   };
   const s = await al("./"), h = await s.clone().text(), st = await getir("stil.css"), css = await st.clone().text();
   await c.put("./", s); await c.put("stil.css", st);
-  const l = ["kapak.svg", "harita-veri.js", ...["turkce", "matematik", "fen", "sosyal", "ingilizce", "din", "insan", "trafik", "sanat"].map(d => `makale-${d}.js`), ...h.matchAll(/(?:src|href)="([\w\/.-]+\.(?:js|css|png|webp|webmanifest))"/g), ...css.matchAll(/url\(([\w\/.-]+\.woff2)\)/g)].map(m => typeof m === "string" ? m : m[1]);
+  const l = [...Object.keys(OZET).filter(f => f.startsWith("kitap/")), "kapak.svg", "harita-veri.js", ...["turkce", "matematik", "fen", "sosyal", "ingilizce", "din", "insan", "trafik", "sanat"].map(d => `makale-${d}.js`), ...h.matchAll(/(?:src|href)="([\w\/.-]+\.(?:js|css|png|webp|webmanifest))"/g), ...css.matchAll(/url\(([\w\/.-]+\.woff2)\)/g)].map(m => typeof m === "string" ? m : m[1]);
   await Promise.all([...new Set(l)].filter(f => f !== "stil.css").map(async f => c.put(f, await getir(f))));
   await c.put("ozet.json", new Response(JSON.stringify(OZET)));
   await self.skipWaiting();

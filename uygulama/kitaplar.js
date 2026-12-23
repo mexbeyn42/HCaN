@@ -21,7 +21,7 @@ async function raf() {
   const G = L.filter(k => !tur || (tur === "♥" ? S.b.includes(k.id) : k.tur === tur));
   app.innerHTML = `<div class="w"><h1>Kitaplarım</h1>${suren.length && !tur ? `<h2>Kaldığın yerden sürdür</h2><div class="ksur">${suren.slice(0, 3).map(k => `<a href="#oku-${k.id}" style="--c:${k.renk}"><i>${k.simge}</i><span><b>${esc(k.ad)}</b><small>${S.y[k.id][0] + 1}. bölüm · %${yuzde(k, S.y[k.id])}</small></span><em>Sürdür ›</em></a>`).join("")}</div>` : ""}
     <div class="arac"><input type="search" id="kara" placeholder="Kitap ya da yazar ara" aria-label="Kitap ara"><div class="serit">${[["", "Hepsi"], ...T.map(t => [t, t]), ["♥", "♥ Beğendiklerim"]].map(([k, a]) => `<button type="button" data-t="${k}" aria-pressed="${k === tur}">${a}</button>`).join("")}</div></div>
-    <div class="kraf">${G.map(kart).join("") || "<p>Burada henüz kitap yok.</p>"}</div><p class="not">Kitapların telif süresi dolmuştur ya da metinleri Bilgin için yeniden yazılmıştır; hepsi ücretsizdir.</p></div>`;
+    <div class="kraf">${G.map(kart).join("") || "<p>Burada henüz kitap yok.</p>"}</div><p class="not">Kitapların telif süresi dolmuştur ya da metinleri Bilgin için yeniden yazılmıştır; hepsi ücretsizdir. Kaynaklar her kitabın sayfasında yazar.</p></div>`;
   app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tur = b.dataset.t; raf(); });
   $("#kara").oninput = e => { const q = e.target.value.trim().toLocaleLowerCase("tr"); app.querySelectorAll(".kk").forEach((a, i) => a.hidden = !!q && !(G[i].ad + " " + G[i].yazar).toLocaleLowerCase("tr").includes(q)); };
 }
