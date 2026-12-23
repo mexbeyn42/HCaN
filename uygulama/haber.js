@@ -35,11 +35,31 @@ function kutu() {
   let k = $("#zk"); if (!k) { k = document.createElement("div"); k.id = "zk"; k.setAttribute("role", "group"); k.setAttribute("aria-label", "Bildirimler"); k.innerHTML = D.map(([d, a]) => `<button type="button" data-z="${d}" aria-label="${a}" title="${a}" aria-expanded="false">${simge(d)}</button>`).join(""); App.ada().prepend(k); }
   ciz();
 }
+// Kısık bildirim sesi: ses dosyası yok, tarayıcı üretir. Mesaj "pıt", bildirim iki yumuşak nota.
+let sesK = null, sonSes = 0;
+/** [başlangıç frekansı, bitiş frekansı, gecikme, süre, yükseklik] */
+const NOTA = { mesaj: [[620, 1150, 0, .09, .16], [1240, 1240, .07, .12, .05]], zil: [[784, 784, 0, .28, .1], [1175, 1175, .11, .4, .09]] };
+function sesHazir() { try { sesK ||= new (window.AudioContext || window.webkitAudioContext)(); } catch {} return sesK; }
+async function cal(tur, dene) {
+  if (!dene && (App.ayar.get("bilgin-ses") === "kapali" || document.hidden || Ses.durum === "oku" || Date.now() - sonSes < 6000 || navigator.userActivation && !navigator.userActivation.hasBeenActive)) return false;
+  const k = sesHazir(); if (!k) return false; sonSes = Date.now();
+  try {
+    await k.resume(); const t = k.currentTime + .02;
+    for (const [a, b, g, s, y] of NOTA[tur]) { const o = k.createOscillator(), v = k.createGain(); o.type = "sine"; o.frequency.setValueAtTime(a, t + g); o.frequency.exponentialRampToValueAtTime(b, t + g + s * .6); v.gain.setValueAtTime(0, t + g); v.gain.linearRampToValueAtTime(y, t + g + .008); v.gain.exponentialRampToValueAtTime(.0001, t + g + s); o.connect(v).connect(k.destination); o.start(t + g); o.stop(t + g + s + .02); }
+    setTimeout(() => { if (Date.now() - sonSes > 900) k.suspend().catch(() => {}); }, 1000); return true;
+  } catch { return false; }
+}
+// Telefonlar sesi ancak ilk dokunuştan sonra açar.
+document.addEventListener("click", () => { const k = App.uye && sesHazir(); if (k && k.state === "suspended") k.resume().then(() => k.suspend()).catch(() => {}); }, { once: true });
+// Sayılar artınca çalar; giriş yapılan ilk saniyelerdeki eski bildirimler ses çıkarmaz.
+let once_ = null;
+function sesBak(z, m) { const kim = App.uye.id; if (once_?.kim !== kim) once_ = { kim, z, m, t: Date.now() }; else { if (Date.now() - once_.t > 6000) { if (m > once_.m) cal("mesaj"); else if (z > once_.z) cal("zil"); } once_.z = z; once_.m = m; } }
+
 let mesaj = 0, yonetim = 0, bek = [];
 function ciz() {
   const k = $("#zk"); if (!k || !App.uye) return; const R = App.sohbet.rozetKoy, z = hepsi().filter(okunmadi).length + bek.length;
   for (const [d, n, a] of [["zil", z, "okunmamış bildirim"], ["zarf", mesaj, "okunmamış mesaj"]]) { const b = k.querySelector(`[data-z=${d}]`), e = D.find(x => x[0] === d)[1] + (n ? `, ${n} ${a}` : ""); R(b, n, "rz"); if (b.getAttribute("aria-label") !== e) b.setAttribute("aria-label", e); }
-  const t = z + mesaj; if (ciz.t !== t) { ciz.t = t; if (t) navigator.setAppBadge?.(t)?.catch(() => {}); else navigator.clearAppBadge?.()?.catch(() => {}); }
+  sesBak(z, mesaj); const t = z + mesaj; if (ciz.t !== t) { ciz.t = t; if (t) navigator.setAppBadge?.(t)?.catch(() => {}); else navigator.clearAppBadge?.()?.catch(() => {}); }
 }
 function isaretle(n, y, b) { mesaj = App.acikMi?.("sohbet") === false ? 0 : n; yonetim = y; bek = b; if (App.uye) { if (!$("#zk")) kutu(); else ciz(); } }
 
@@ -109,7 +129,7 @@ const kapi = App.kapi;
 App.kapi = h => { if (kapi(h)) return true; if (!App.uye) return false; let m = h.match(/^duyuru-(\w{1,12})$/); if (m) { detay(m[1]); return true; } m = h.match(/^yayinla-(\d{1,12})$/); if (m) { yayinla(m[1]); return true; } return false; };
 Object.assign(App.sayfa, { duyurular: liste, yayinla: () => yayinla() });
 (App.konumEk ||= []).push(h => /^(duyuru|yayinla)-/.test(h) ? { yol: [["duyurular", "Bildirimler"]], ad: app.querySelector("h1")?.textContent } : null);
-App.haber = { isaretle, kutu };
+App.haber = { isaretle, kutu, cal };
 new MutationObserver(() => { if (App.uye && !$("#zk")) kutu(); }).observe($("#ust nav"), { childList: true });
 new MutationObserver(anaSerit).observe(app, { childList: true });
 setInterval(yenile, 5e3); setTimeout(() => { if (App.uye) { kutu(); yenile(true); } }, 1200); document.addEventListener("visibilitychange", () => yenile());

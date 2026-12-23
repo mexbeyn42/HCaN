@@ -130,7 +130,7 @@ function cagriDinle() {
   dinle = SB().channel("cagri-" + id).on("broadcast", { event: "c" }, async ({ payload: x }) => {
     if (!x || !/^[A-Z0-9]{6}$/.test(x.kod) || !Object.hasOwn(OYUN, x.oyun) || App.acikMi?.("oda") === false || !oynanir(x.oyun) || oda?.kod === x.kod || $("#cagri") || app.querySelector("#soru,#tek")) return;
     let k; try { k = (await cevrimAl()).find(y => y.id === x.id); } catch {} if (!k || $("#cagri")) return;
-    const d = document.createElement("div"); d.id = "cagri"; d.setAttribute("role", "alertdialog"); d.setAttribute("aria-label", "Oyun daveti");
+    App.haber?.cal("zil"); const d = document.createElement("div"); d.id = "cagri"; d.setAttribute("role", "alertdialog"); d.setAttribute("aria-label", "Oyun daveti");
     d.innerHTML = `<span class="yz">${yuz(k)}</span><p><b>${esc(k.nick || k.ad)}</b> seni oyuna çağırıyor<small>${OYUN[x.oyun][1]} ${OYUN[x.oyun][0]}</small></p><div><button type="button" class="pri">Katıl</button><button type="button">Şimdi değil</button></div>`;
     const [ev, ha] = d.querySelectorAll("button"); ev.onclick = () => { d.remove(); location.hash = "oda-" + x.kod; }; ha.onclick = () => d.remove(); document.body.append(d); try { navigator.vibrate?.([80, 60, 80]); } catch {} setTimeout(() => d.remove(), 3e4);
   }).subscribe();

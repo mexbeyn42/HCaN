@@ -8,6 +8,7 @@ const AYARLAR = [
   ["Yazı tipi", "bilgin-font", [["", "Yuvarlak"], ["sade", "Sade"], ["rahat", "Rahat okuma"]]],
   ["Zemin", "bilgin-zemin", [["", "Renkli desen"], ["duz", "Düz renk"], ["beyaz", "Beyaz / siyah"]]],
   ["Köşeler", "bilgin-kose", [["keskin", "Keskin"], ["", "Az yuvarlak"], ["yuvarlak", "Yuvarlak"]]],
+  ["Bildirim sesi", "bilgin-ses", [["", "Açık"], ["kapali", "Kapalı"]]],
   ["Hareketler", "bilgin-hareket", [["", "Açık"], ["az", "Kapalı"]]],
   ["Konulardaki yardımcı (Ataç)", "bilgin-atac", [["", "Açık"], ["kapali", "Kapalı"]]]
 ];
@@ -35,7 +36,7 @@ document.addEventListener("click", e => {
   const b = t.closest?.("#kps button"); if (!b) return;
   if ("kap" in b.dataset) kapat(); else if (b.dataset.skm) { sekme = b.dataset.skm; ciz(); }
   else if ("sifir" in b.dataset) { for (const k of ["sinif4-tema", "sinif4-renk", ...AYARLAR.map(a => a[1]), "emir-konum", "emir-hava"]) AY.set(k, ""); App.ayarYaz(); uygula(); ciz(); $("#kps [data-sifir]").textContent = "İlk hâline döndü"; }
-  else if (b.dataset.k) { AY.set(b.dataset.k, b.dataset.v); App.ayarYaz(); uygula(); $("#kps").querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", al(x.dataset.k) === x.dataset.v)); }
+  else if (b.dataset.k) { AY.set(b.dataset.k, b.dataset.v); App.ayarYaz(); if (b.dataset.k === "bilgin-ses" && !b.dataset.v) App.haber?.cal("mesaj", true); uygula(); $("#kps").querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", al(x.dataset.k) === x.dataset.v)); }
 });
 document.addEventListener("keydown", e => {
   const p = $("#kps"); if (!p) return; if (e.key === "Escape") return kapat(); if (e.key !== "Tab") return;

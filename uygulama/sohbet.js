@@ -49,12 +49,12 @@ async function konusma(id) {
   clearInterval(zamanlayici);
   app.innerHTML = `<div class="w nar"><div id="sb"></div><div id="sm" class="konusma"><p>Yükleniyor...</p></div>
     <form id="sf"><label class="al" for="sy">Mesajın<textarea id="sy" name="metin" rows="3" maxlength="500"></textarea></label><label class="al" for="sd2" id="dl" hidden>Resim ya da PDF ekle (en çok 5 MB)<input id="sd2" type="file" accept="image/*,application/pdf"></label><button class="pri">Gönder</button><div class="fb" aria-live="polite"></div></form><div class="row" id="se"></div></div>`;
-  const adres = location.hash; let imza = "", engelledim = false;
+  const adres = location.hash; let imza = "", engelledim = false, sonGelen = -1;
   const ciz = async () => {
     let j; try { j = await rpc("mesajlar", { id }); } catch (x) { if (location.hash === adres && !imza) { $("#sm").innerHTML = `<p class="tip">${kurulum(x)}</p>`; $("#sf").hidden = true; } return; }
     if (location.hash !== adres || !$("#sm")) return;
     $("#dl").hidden = !(j.dosya || (j.dosya === false && App.uye.rol === "yonetici"));
-    const yeni = JSON.stringify([j.l, j.engelledim]); if (yeni === imza) return; imza = yeni; engelledim = j.engelledim;
+    const yeni = JSON.stringify([j.l, j.engelledim]); if (yeni === imza) return; const gelen = Math.max(0, ...j.l.filter(m => !m.benim).map(m => +m.id)); if (sonGelen >= 0 && gelen > sonGelen) App.haber?.cal("mesaj"); sonGelen = gelen; imza = yeni; engelledim = j.engelledim;
     $("#sb").innerHTML = `<div class="pk">${resim(j.kisi)}<div><h2 style="margin:0">${ad(j.kisi)}</h2><small>${ROL[j.kisi.rol]}</small></div></div>`;
     $("#sm").innerHTML = j.l.map(m => `<div class="balon ${m.benim ? "benim" : ""}">${m.metin ? `<p>${esc(m.metin)}</p>${davet(m.metin)}` : ""}${ekKutu(m)}<small>${saat(m.zaman)}${m.benim ? "" : m.sikayet ? " · şikâyet edildi" : ` · <button type="button" class="kucuk" data-no="${+m.id}">Şikâyet et</button>`}</small></div>`).join("") || "<p>İlk mesajı sen yaz.</p>";
     $("#se").innerHTML = j.kisi.rol === "yonetici" ? "" : `<button type="button" id="en">${engelledim ? "Engeli kaldır" : "Bu üyeyi engelle"}</button>`;
