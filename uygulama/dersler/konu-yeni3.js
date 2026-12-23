@@ -44,7 +44,7 @@ e 25×4=100; 50×2=100; 125×8=1000
 d 36 × 10 = 360 eder. | D
 b 299 + 1 = ___ | 300
 ## mt-zu-mantik | Mantık ve Akıl Oyunları
-r akis | Düşün | =Verileni yaz; =Dene; =Kontrol et
+r akis | Düşün | =1:Verileni yaz; =2:Dene; =3:Kontrol et
 - Akıl sorularında verilen bilgiler tek tek incelenir, olmayan seçenekler elenir.
 - Geriye doğru çalışmak işe yarar: sonuçtan başlayıp işlemleri tersine çevir.
 ! "Bir sayının 2 katının 5 fazlası 17" ise sayı: (17 - 5) ÷ 2 = 6.

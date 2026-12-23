@@ -80,7 +80,7 @@ r yan | Kaynaklar | sun:Güneş; wind-face:Rüzgâr; water-wave:Su
 d Kömür hiç tükenmez. | Y
 b Rüzgârdan elektrik üreten yapıya rüzgâr ___ denir. | türbini/santrali/gülü
 ## fn-bk-canli | Canlıların Yaşam Döngüsü
-r akis | Kelebek | =Yumurta; =Tırtıl; =Koza; =Kelebek
+r akis | Kelebek | =1:Yumurta; =2:Tırtıl; =3:Koza; =4:Kelebek
 - Canlılar doğar, büyür, çoğalır ve ölür.
 - Kelebek yumurta, tırtıl, koza ve ergin evrelerinden geçer. Kurbağa yumurtadan iribaş olarak çıkar.
 ! Bu değişime başkalaşım denir.
@@ -105,7 +105,7 @@ r yan | Anlamlar | =neden:çünkü; =amaç:-mek için; =koşul:-se, -sa
 d "Lütfen kapıyı kapatır mısın?" bir ricadır. | D
 b Bir şartı bildiren cümleye ___ cümlesi denir. | koşul/şart
 ## tr-dd-sozcuk | Sözlük Sırası
-r akis | Sıralama | =a; =b; =c; =ç
+r akis | Sıralama | =a:1; =b:2; =c:3; =ç:4
 - Türk alfabesinde 29 harf vardır: 8 ünlü, 21 ünsüz.
 - Sözlükte sözcükler ilk harfe göre; ilk harfler aynıysa sonraki harflere göre sıralanır.
 ! c'den sonra ç, o'dan sonra ö, s'den sonra ş gelir.
