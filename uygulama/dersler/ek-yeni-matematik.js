@@ -53,9 +53,9 @@ ek(`
 ## mat-simetri
 - Simetri doğrusu bir şekli, katlayınca üst üste gelen iki eş parçaya ayırır.
 - Karenin 4, dikdörtgenin 2 simetri doğrusu vardır.
-? Karenin kaç simetri doğrusu vardır? | 4 | 2 | 1 | 6
+? Dairenin kaç simetri doğrusu vardır? | sayısız | 1 | 2 | 4
 ? Hangi büyük harfin dikey simetri doğrusu vardır? | A | F | G | R
-? Eşkenar üçgenin kaç simetri doğrusu vardır? | 3 | 1 | 2 | 4
+? Simetri doğrusu bir şekli ikiye ayırıyor. Bir parçanın uzunluğu 10 cm ise öteki parçanınki kaç cm'dir? | 10 | 5 | 20 | 15
 ? Simetri doğrusundan 3 birim uzaktaki noktanın simetriği doğrudan kaç birim uzaktadır? | 3 | 6 | 1 | 0
 ## mat-veri
 - Sütun grafiğinde sütunun yüksekliği sayıyı gösterir.

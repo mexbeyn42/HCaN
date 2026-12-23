@@ -230,7 +230,7 @@ ek(`
 ? [[dik 12 8]]Çevresi kaç cm'dir? | 40 | 43 | 41 | 50 = 2 × (12 + 8).
 ## mat-alan
 ? [[alan 5 6]]Alanı kaç birim karedir? | 30 | 28 | 29 | 33 = 5 × 6.
-? [[alan 5 4]]Alanı kaç birim karedir? | 20 | 23 | 19 | 22 = 5 × 4.
+? [[alan 9 2]]Alanı kaç birim karedir? | 18 | 11 | 22 | 16 = 9 × 2.
 ? [[alan 4 2]]Alanı kaç birim karedir? | 8 | 6 | 11 | 9 = 4 × 2.
 ? [[alan 6 4]]Alanı kaç birim karedir? | 24 | 27 | 22 | 34 = 6 × 4.
 ? [[alan 3 5]]Alanı kaç birim karedir? | 15 | 25 | 18 | 17 = 3 × 5.
@@ -319,7 +319,7 @@ ek(`
 ? [[aci 25]]25 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
 ? [[aci 80]]80 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
 ? [[aci 150]]150 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
-? [[aci 45]]45 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
+? [[aci 110]]110 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı
 ? [[aci 15]]15 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
 ? [[aci 55]]55 derecelik bu açının türü nedir? | dar açı | dik açı | geniş açı | doğru açı
 ? [[aci 100]]100 derecelik bu açının türü nedir? | geniş açı | dar açı | dik açı | doğru açı

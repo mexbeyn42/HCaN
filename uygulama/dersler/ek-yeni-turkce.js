@@ -46,7 +46,7 @@ ek(`
 - İyi bir başlık kısadır ve konuyu yansıtır.
 ? "Kitap okuyan çocukların sözcük dağarcığı gelişir, hayal gücü artar." cümlesinin ana fikri nedir? | Kitap okumak yararlıdır. | Çocuklar oyun oynamalıdır. | Kitaplar pahalıdır. | Hayal kurmak yorucudur.
 ? Ağaç dikmeyi anlatan bir metne en uygun başlık hangisidir? | Geleceğe Bir Fidan | Deniz Macerası | Uzay Yolculuğu | Mutfakta Bir Gün
-? Ana fikri bulmak için hangi soru sorulur? | Yazar ne öğretmek istiyor? | Metin kaç satır? | Yazar kaç yaşında? | Kitap kaç lira?
+? Metnin konusunu bulmak için hangi soru sorulur? | Metin neden söz ediyor? | Metin kaç sayfa? | Yazar kaç yaşında? | Kitap kaç lira?
 ? Bir metnin konusu genellikle nasıl ifade edilir? | birkaç sözcükle | sayfalarca | yalnız sayıyla | resimle
 ## tr-hikaye
 - Hikâyenin dört temel unsuru olay, yer, zaman ve kişilerdir.
@@ -59,7 +59,7 @@ ek(`
 - Hikâye edici metinde olay anlatılır, bilgilendirici metinde bilgi verilir, şiirde duygular dizelerle anlatılır.
 - Tabloda bilgiyi bulmak için önce satır ve sütun başlıklarını oku.
 ? Arıların nasıl bal yaptığını anlatan metin hangi türdedir? | bilgilendirici | masal | şiir | fıkra
-? Şiirin her bir satırına ne denir? | dize | paragraf | cümle | başlık
+? Yazarın başından geçen bir olayı yıllar sonra anlattığı yazı türü nedir? | anı | fabl | haber | masal
 ? Dizelerin oluşturduğu kümeye ne denir? | kıta | sayfa | bölüm | sütun
 ? Güldürürken düşündüren kısa anlatılara ne denir? | fıkra | ansiklopedi | dilekçe | tarif
 ## tr-hece-ek
@@ -93,10 +93,10 @@ ek(`
 ## tr-noktalama
 - Soru cümlelerinin sonuna soru işareti, sevinç ve korku bildirenlerin sonuna ünlem konur.
 - Eş görevli sözcükler virgülle ayrılır.
-? "Manavdan elma ... armut ve muz aldım." boşluğa hangisi gelir? | virgül | nokta | ünlem | iki nokta
+? "Ankara ( ) ya gittik." cümlesinde boşluğa hangi işaret gelir? | kesme işareti | virgül | nokta | kısa çizgi
 ? "Eyvah, geç kaldım" cümlesinin sonuna ne konur? | ünlem | soru işareti | virgül | kesme işareti
 ? Konuşma çizgisi ne zaman kullanılır? | karşılıklı konuşmalarda satır başında | sayılardan sonra | adres yazarken | her cümle sonunda
-? "Şunları al ... süt, yumurta, ekmek." boşluğa hangisi gelir? | iki nokta (:) | nokta (.) | soru işareti (?) | ünlem (!)
+? Satır sonuna sığmayan sözcük bölünürken hangi işaret kullanılır? | kısa çizgi | uzun çizgi | virgül | iki nokta
 ## tr-yazma
 - Mektupta tarih, hitap, asıl bölüm, selam ve imza bulunur.
 - Davetiyede etkinliğin adı, günü, saati ve yeri mutlaka yazılır.

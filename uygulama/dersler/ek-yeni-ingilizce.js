@@ -2,17 +2,17 @@ ek(`
 ## ing-rules
 - "Be quiet, please." sessiz olun demektir.
 - Olumsuz kural "Don't" ile başlar: Don't run in the classroom.
-? "Sit down" ne demektir? | otur | ayağa kalk | koş | yaz
+? "Stand up" ne demektir? | ayağa kalk | otur | sessiz ol | kapıyı kapat
 ? "Raise your hand" ne demektir? | elini kaldır | elini yıka | kapıyı aç | sus
 ? "Don't shout" ne demektir? | bağırma | bağır | koşma | gülme
 ? "Open your book" ne demektir? | kitabını aç | kitabını kapat | kitabını ver | kitabını al
 ## ing-nation
 - "Where are you from?" nerelisin diye sorar.
 - Ülke adı "Turkey", milliyet "Turkish" olur.
-? "I am from Germany." diyen kişinin milliyeti nedir? | German | Germany | English | French
-? Japan ülkesinin milliyeti hangisidir? | Japanese | Japaner | Japish | Japanian
+? She is from Spain. She is ___. | Spanish | Spain | Turkish | English
+? İngilizcede millet adları nasıl yazılır? | büyük harfle başlar | küçük harfle başlar | tırnak içinde yazılır | kısaltılarak yazılır
 ? "She is Italian." cümlesinde kişi nerelidir? | Italy | India | Iran | Iraq
-? "Where are you from?" sorusuna uygun cevap hangisidir? | I'm from Turkey. | I'm ten. | I'm fine. | My name is Ali.
+? "Where is he from?" ne sorar? | nereli olduğunu | kaç yaşında olduğunu | adının ne olduğunu | neyi sevdiğini
 ## ing-can
 - "I can swim." yüzebilirim, "I can't swim." yüzemem demektir.
 - Soru yaparken "Can" başa gelir: Can you cook?
@@ -24,7 +24,7 @@ ek(`
 - "I like reading." okumayı severim demektir.
 - Hoşlanmadığımız şey için "I don't like" deriz.
 ? "playing chess" ne demektir? | satranç oynamak | top oynamak | ip atlamak | yüzmek
-? "I don't like fishing." ne demektir? | balık tutmayı sevmem | balık tutmayı severim | balık yemeyi severim | balığım yok
+? "Yüzmeyi severim." hangisidir? | I like swimming. | I don't like swimming. | Do you like swimming? | She likes swimming.
 ? "What do you do in your free time?" ne sorar? | boş zamanında ne yaparsın | kaç yaşındasın | saat kaç | nerede yaşarsın
 ? "listening to music" ne demektir? | müzik dinlemek | müzik aleti almak | şarkı yazmak | konsere gitmek
 ## ing-day
@@ -51,9 +51,9 @@ ek(`
 ## ing-clothes
 - "What are you wearing?" ne giyiyorsun demektir.
 - Havayı sorarken "What's the weather like?" deriz.
-? "It's rainy. Take your ___." | umbrella | sunglasses | shorts | swimsuit
+? It's cold. Put on your ___. | coat | shorts | sunglasses | T-shirt
 ? "coat" ne demektir? | palto | etek | çorap | şapka
-? "It's sunny." ne demektir? | hava güneşli | hava karlı | hava rüzgârlı | hava sisli
+? "It's snowy" ne demektir? | hava karlı | hava güneşli | hava rüzgârlı | hava yağmurlu
 ? "shoes" ne demektir? | ayakkabı | eldiven | atkı | gömlek
 ## ing-friends
 - "He" erkek, "she" kız için kullanılır.
@@ -61,7 +61,7 @@ ek(`
 ? "tall" ne demektir? | uzun boylu | kısa boylu | zayıf | genç
 ? "He has got curly hair." ne demektir? | kıvırcık saçı var | düz saçı var | kısa boylu | gözlüklü
 ? "Ayşe is my friend. ___ is ten." | She | He | It | They
-? "young" sözcüğünün zıttı hangisidir? | old | tall | short | slim
+? "straight hair" ne demektir? | düz saç | kıvırcık saç | kısa saç | sarı saç
 ## ing-food
 - "Would you like some juice?" meyve suyu ister misin demektir.
 - "Yes, please." evet lütfen, "No, thanks." hayır teşekkürler demektir.

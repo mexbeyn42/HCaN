@@ -3,14 +3,14 @@ ek(`
 - Kimlik kartında ad, soyad, doğum tarihi ve kimlik numarası bulunur.
 - Kronoloji, olayları oluş sırasına göre dizmektir.
 ? Hangisi resmî kimlik belgesidir? | kimlik kartı | sinema bileti | market fişi | davetiye
-? Olayları oluş sırasına göre dizmeye ne denir? | kronoloji | coğrafya | ekonomi | arkeoloji
-? Yurt dışına çıkarken hangi belge gerekir? | pasaport | karne | kütüphane kartı | diploma
+? Olayları tarihleriyle bir çizgi üzerinde gösteren araç hangisidir? | zaman şeridi | kroki | pusula | sütun grafiği
+? Araç kullanan kişinin hangi belgesi olmalıdır? | sürücü belgesi | pasaport | karne | kütüphane kartı
 ? Hangisi kimlik kartında yazar? | doğum tarihi | en sevdiği renk | boy sırası | arkadaş adı
 ## sos-farklilik
 - Her insanın ilgi ve yetenekleri farklıdır.
 - Farklılıklara saygı duymak birlikte yaşamayı kolaylaştırır.
-? Resim yapmayı çok iyi başarmak neyi gösterir? | bir yeteneği | bir hastalığı | bir kuralı | bir meslek belgesini
-? Farklı düşünen arkadaşımıza nasıl davranmalıyız? | saygıyla dinlemeliyiz | alay etmeliyiz | küsmeliyiz | sözünü kesmeliyiz
+? Yapmaktan hoşlandığımız şeye ne denir? | ilgi | yetenek | görev | kural
+? Üyelerinin yetenekleri farklı olan bir grupta iş nasıl paylaşılmalıdır? | herkes güçlü yanıyla katkı sağlamalı | bütün işi bir kişi yapmalı | kimse çalışmamalı | işi hep en küçük olan yapmalı
 ? İlgi alanını keşfetmenin yolu hangisidir? | farklı etkinlikleri denemek | hiç denememek | yalnız izlemek | başkasını taklit etmek
 ? Empati ne demektir? | kendini başkasının yerine koymak | yarışmayı kazanmak | hızlı koşmak | ezberlemek
 ## sos-kultur
@@ -23,16 +23,16 @@ ek(`
 ## sos-milli-mucadele
 - Atatürk 19 Mayıs 1919'da Samsun'a çıktı.
 - Türkiye Büyük Millet Meclisi 23 Nisan 1920'de Ankara'da açıldı.
-? Atatürk, Millî Mücadele'yi başlatmak için hangi şehre çıktı? | Samsun | İzmir | Konya | Edirne
+? TBMM hangi yıl açıldı? | 1920 | 1919 | 1922 | 1923
 ? TBMM hangi şehirde açıldı? | Ankara | İstanbul | Sivas | Erzurum
-? Cumhuriyet hangi tarihte ilan edildi? | 29 Ekim 1923 | 23 Nisan 1920 | 30 Ağustos 1922 | 19 Mayıs 1919
-? Cephaneye kağnısıyla yardım ederken hayatını kaybeden kadın kahraman kimdir? | Şerife Bacı | Halide Edip | Nene Hatun | Sabiha Gökçen
+? Büyük Taarruz hangi yıl zaferle sonuçlandı? | 1922 | 1919 | 1920 | 1923
+? Kahramanmaraş savunmasıyla anılan kahraman kimdir? | Sütçü İmam | Şahin Bey | Kâzım Karabekir | Şerife Bacı
 ## sos-yon
 - Güneş doğudan doğar, batıdan batar.
 - Krokide bir yer kuş bakışı, yaklaşık olarak çizilir.
 ? Güneş'in doğduğu yön hangisidir? | doğu | batı | kuzey | güney
 ? Yüzünü doğuya dönen kişinin arkasında hangi yön vardır? | batı | doğu | kuzey | güney
-? Yön bulmaya yarayan alet hangisidir? | pusula | termometre | terazi | kronometre
+? Ağaçların yosunlu tarafı genellikle hangi yönü gösterir? | kuzey | güney | doğu | batı
 ? Bir yerin kuş bakışı basit çizimine ne denir? | kroki | tablo | grafik | afiş
 ## sos-cevre
 - Dağ, ova, plato ve vadi başlıca yer şekilleridir.
@@ -40,19 +40,19 @@ ek(`
 ? Çevresine göre alçakta kalan geniş düzlüğe ne denir? | ova | dağ | tepe | vadi
 ? Akarsuyun açtığı uzun çukura ne denir? | vadi | plato | ada | yarımada
 ? Hava olaylarını inceleyen bilim dalı hangisidir? | meteoroloji | arkeoloji | jeoloji | astronomi
-? Üç tarafı denizle çevrili kara parçasına ne denir? | yarımada | ada | göl | körfez
+? Dört tarafı suyla çevrili kara parçasına ne denir? | ada | yarımada | ova | vadi
 ## sos-afet
 - Deprem, sel, heyelan ve çığ doğal afetlerdendir.
 - Deprem sırasında "çök, kapan, tutun" hareketi yapılır.
-? Deprem anında ne yapılmalıdır? | çök, kapan, tutun | asansöre binmek | balkona koşmak | pencereye yaklaşmak
+? Dağ yamacından kopan kar kütlesinin kaymasına ne denir? | çığ | sel | heyelan | erozyon
 ? Acil yardım için hangi numara aranır? | 112 | 100 yıl | 444 | 123
-? Afet çantasında hangisi bulunmalıdır? | su, el feneri ve ilk yardım malzemesi | oyun konsolu | ağır mobilya | buzdolabı
+? Şimşek çakıp yıldırım düşerken nerede durmak tehlikelidir? | ağaç altında | evin içinde | okul binasında | alışveriş merkezinde
 ? Aşırı yağıştan sonra suların taşmasına ne denir? | sel | çığ | deprem | kuraklık
 ## sos-teknoloji
 - Teknoloji hayatı kolaylaştırır; bilinçli kullanılmazsa zarar verebilir.
 - Tekerlek, yazı, matbaa ve ampul önemli buluşlardandır.
 ? Kitapların hızla çoğaltılmasını sağlayan buluş hangisidir? | matbaa | pusula | teleskop | termometre
-? Teknolojiyi doğru kullanan davranış hangisidir? | ekran süresini sınırlamak | gece boyu oyun oynamak | tanımadığına bilgi vermek | şifresini herkese söylemek
+? Telefonu icat etmesiyle tanınan mucit kimdir? | Graham Bell | Thomas Edison | Cezerî | Wright Kardeşler
 ? Uzağı yakın gösteren alet hangisidir? | teleskop | mikroskop | pusula | barometre
 ? İnternette tanımadığın biri adresini isterse ne yaparsın? | vermem ve büyüğüme söylerim | hemen veririm | fotoğraf da yollarım | buluşmaya giderim
 ## sos-ekonomi
@@ -68,19 +68,19 @@ ek(`
 ? Buğday yetiştirmek hangi ekonomik faaliyettir? | tarım | turizm | sanayi | ticaret
 ? Ham maddenin fabrikada ürüne dönüştürülmesi hangisidir? | sanayi | tarım | balıkçılık | ormancılık
 ? Arı yetiştiriciliğine ne denir? | arıcılık | seracılık | bağcılık | dokumacılık
-? Binaların planını çizen meslek hangisidir? | mimar | avukat | eczacı | pilot
+? Zonguldak en çok hangi madenle tanınır? | taş kömürü | altın | bor | mermer
 ## sos-vatandas
 - Haklarımız olduğu gibi sorumluluklarımız da vardır.
 - Çocukların eğitim, sağlık, oyun ve korunma hakkı vardır.
-? Hangisi çocuk hakkıdır? | eğitim almak | araba kullanmak | oy kullanmak | işte çalıştırılmak
+? Çocuk Haklarına Dair Sözleşme hangi tarihte kabul edildi? | 20 Kasım 1989 | 23 Nisan 1920 | 29 Ekim 1923 | 19 Mayıs 1919
 ? Hangisi bir sorumluluğumuzdur? | odamızı toplamak | kural bozmak | çöpü yere atmak | sırayı atlamak
 ? Bağımsızlığımızın simgesi hangisidir? | bayrağımız | okul çantası | futbol topu | takvim
 ? İstiklal Marşı'nın şairi kimdir? | Mehmet Akif Ersoy | Osman Zeki Üngör | Namık Kemal | Orhan Veli
 ## sos-dunya
 - Türkiye'nin komşuları: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Nahçıvan (Azerbaycan), İran, Irak ve Suriye.
 - Her ülkenin kendine özgü kültürü vardır.
-? Hangisi Türkiye'nin komşusudur? | Gürcistan | Japonya | Fransa | Mısır
-? Türkiye'nin güneyindeki komşulardan biri hangisidir? | Suriye | Bulgaristan | Gürcistan | Yunanistan
+? Dünyada kaç kıta vardır? | 7 | 4 | 5 | 10
+? Başkenti Taşkent olan Türk cumhuriyeti hangisidir? | Özbekistan | Azerbaycan | Kazakistan | Kırgızistan
 ? Türkiye'nin kuzeybatısındaki komşu hangisidir? | Bulgaristan | İran | Irak | Suriye
 ? Azerbaycan'ın başkenti hangisidir? | Bakü | Tiflis | Tahran | Atina
 `);

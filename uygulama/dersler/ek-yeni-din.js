@@ -10,7 +10,7 @@ ek(`
 - İslam; inanç, ibadet ve güzel ahlaktan oluşur.
 - Allah'ın birliğine inanmak İslam'ın temelidir.
 ? Hangisi bir ibadettir? | namaz kılmak | top oynamak | resim yapmak | uyumak
-? Oruç hangi ayda tutulur? | Ramazan | Muharrem | Recep | Safer
+? İmanın şartı kaçtır? | 6 | 5 | 4 | 3
 ? İslam'ın şartı kaçtır? | 5 | 6 | 4 | 3
 ? Hangisi güzel ahlaka örnektir? | doğru sözlü olmak | yalan söylemek | alay etmek | hakkını yemek
 ## din-kuran
@@ -31,7 +31,7 @@ ek(`
 - Hz. Muhammed 571 yılında Mekke'de doğdu.
 - Güvenilirliği nedeniyle ona "el-Emin" denirdi.
 ? Hz. Muhammed hangi yıl doğdu? | 571 | 610 | 622 | 632
-? Hz. Muhammed'in annesinin adı nedir? | Âmine | Hatice | Fatıma | Halime
+? Hz. Muhammed'in Mekke'den Medine'ye göç etmesine ne denir? | hicret | hac | umre | miraç
 ? Güvenilirliği nedeniyle Hz. Muhammed'e ne denirdi? | el-Emin | es-Sıddık | el-Faruk | Zinnureyn
 ? Ona sütannelik yapan kimdir? | Halime | Âmine | Hatice | Ayşe
 ## din-temizlik

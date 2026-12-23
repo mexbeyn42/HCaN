@@ -4,7 +4,7 @@ ek(`
 - İnsan olmak; düşünmek, duygularını ifade etmek ve sorumluluk almaktır.
 ? İnsanların doğuştan sahip olduğu haklara ne denir? | insan hakları | okul kuralları | oyun hakları | trafik işaretleri
 ? Hangisi insana değer vermeyi gösterir? | dinlemek ve saygı duymak | alay etmek | dışlamak | ad takmak
-? İnsanları diğer canlılardan ayıran özelliklerden biri hangisidir? | konuşup düşünebilmesi | nefes alması | büyümesi | beslenmesi
+? İnsan haklarının "devredilemez" olması ne demektir? | başkasına verilemez | parayla satılabilir | yalnız yetişkinlere aittir | her yıl yenilenir
 ? Engelli bir arkadaşımıza nasıl davranmalıyız? | eşit ve saygılı | görmezden gelerek | acıyarak alay ederek | oyuna almayarak
 ## ih-hak
 - Özgürlüğümüz başkasının hakkının başladığı yerde sınırlanır.
@@ -40,7 +40,7 @@ ek(`
 ? Hangisi iyi bir yurttaş davranışıdır? | ortak eşyaları korumak | park bankını kırmak | çöp atmak | sırayı bozmak
 ? Kızılay hangi alanda çalışır? | yardım ve kan bağışı | film yapımı | trafik cezası | spor yorumculuğu
 ? Ağaçlandırma çalışmasına katılmak neye örnektir? | toplumsal sorumluluk | israf | ayrımcılık | kural ihlali
-? Vergiler ne için kullanılır? | okul, yol, hastane gibi kamu hizmetleri | yalnız bir kişinin oyuncakları | hiçbir şey | yalnız süsler
+? Ülkeyi yönetecek kişileri yurttaşlar nasıl belirler? | seçimde oy kullanarak | kura çekerek | yaşa bakarak | yarışma yaparak
 ## tf-yaya
 - Karşıya geçmeden önce dur, sola, sağa, tekrar sola bak.
 - Yaya geçidi, üst geçit ve alt geçit güvenli geçiş yerleridir.
@@ -51,9 +51,9 @@ ek(`
 ## tf-yolcu
 - Araçta her zaman emniyet kemeri takılır.
 - Çocuklar arka koltukta oturur; bisiklete binerken kask takılır.
-? Çocuklar arabada nerede oturmalıdır? | arka koltukta | ön koltukta | bagajda | sürücünün kucağında
+? Otomobilde küçük çocuklar için boyuna ve kilosuna uygun ne kullanılmalıdır? | çocuk koltuğu | yastık | tabure | battaniye
 ? Bisiklete binerken hangisi şarttır? | kask | parmak arası terlik | kulaklık | şemsiye
-? Servisten inince ne yapılmalıdır? | araç uzaklaşınca karşıya geçmek | aracın hemen önünden koşmak | arkasından fırlamak | yolda oynamak
+? Bisikletin önündeki ışık ne renk olmalıdır? | beyaz | kırmızı | yeşil | mavi
 ? Yolculukta hangisi yanlıştır? | pencereden sarkmak | kemer takmak | sessizce oturmak | kapıyı kaldırım tarafından açmak
 ## tf-ilkyardim
 - Kazada önce kendi güvenliğini sağla, sonra bir büyüğe haber ver ve 112'yi ara.
@@ -66,28 +66,28 @@ ek(`
 - Toplu taşıma kullanmak trafik yoğunluğunu ve hava kirliliğini azaltır.
 - Kara, hava, deniz ve demir yolu başlıca ulaşım türleridir.
 ? Tren hangi ulaşım türüne girer? | demir yolu | hava yolu | deniz yolu | boru hattı
-? Hangisi çevreyi en az kirletir? | bisiklet | otomobil | kamyon | motosiklet
-? Otobüste yaşlı birine ne yapmak nazik davranıştır? | yer vermek | yol kapatmak | yüksek sesle müzik açmak | itmek
-? Vapur hangi yolu kullanır? | deniz yolu | kara yolu | demir yolu | hava yolu
+? Kaldırımdaki sarı kabartmalı yol kimler içindir? | görme engelliler | bisikletliler | sürücüler | satıcılar
+? Hangisi toplu taşıma aracıdır? | metro | otomobil | motosiklet | bisiklet
+? Uçak hangi ulaşım türüne girer? | hava yolu | kara yolu | deniz yolu | demir yolu
 ## sn-gorsel
 - Ana renkler kırmızı, sarı ve mavidir.
 - Müzelerde eserlere dokunulmaz.
-? Sarı ile mavi karışınca hangi renk olur? | yeşil | mor | turuncu | kahverengi
+? Desenli, sırlı ve fırında pişirilen duvar süsleme sanatımız hangisidir? | çini | ebru | hat | minyatür
 ? Kırmızı ile sarı karışınca hangi renk olur? | turuncu | yeşil | mor | pembe
 ? Dağ, deniz ve orman gibi doğa görünümlerini konu alan resme ne denir? | peyzaj | portre | natürmort | karikatür
-? Müzede doğru davranış hangisidir? | eserlere dokunmadan incelemek | koşmak | yemek yemek | eserlere yazı yazmak
+? Güzel yazı yazma sanatımıza ne denir? | hat | ebru | çini | tezhip
 ## sn-muzik
 - Notalar: do, re, mi, fa, sol, la, si.
 - İstiklal Marşı okunurken hazır ol duruşunda durulur.
 ? "Sol" notasından sonra hangisi gelir? | la | fa | si | do
-? İstiklal Marşı'nın bestecisi kimdir? | Osman Zeki Üngör | Mehmet Akif Ersoy | Âşık Veysel | Barış Manço
-? Hangisi vurmalı çalgıdır? | davul | flüt | keman | ney
-? Hangisi telli çalgıdır? | bağlama | zurna | darbuka | kaval
+? Notaların yazıldığı beş çizgiye ne denir? | porte | beste | ritim | nakarat
+? Hangisi üflemeli çalgıdır? | ney | davul | bağlama | keman
+? "Piano" sesin gürlüğü için ne anlatır? | hafif | kuvvetli | hızlı | kalın
 ## sn-beden
 - Oyuna başlamadan önce ısınma hareketleri yapılır.
 - Spor sonrası soğuma ve su içme unutulmamalıdır.
-? Spora başlamadan önce ne yapılır? | ısınma | uyuma | ağır yemek | soğuk duş
-? Oyunda kaybedince doğru davranış hangisidir? | kazananı kutlamak | kavga etmek | topu saklamak | küsüp bağırmak
+? Isınma hareketleri neyi azaltır? | sakatlanmayı | gücü | neşeyi | dikkati
+? Hareket ederken en uygun içecek hangisidir? | su | kola | kahve | enerji içeceği
 ? Hangisi takım sporudur? | voleybol | halter | yüksek atlama | tek kişilik jimnastik
 ? Ata sporumuz sayılan güreş türü hangisidir? | yağlı güreş | masa tenisi | buz pateni | golf
 `);

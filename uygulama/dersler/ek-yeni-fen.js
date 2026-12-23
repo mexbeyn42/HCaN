@@ -9,9 +9,9 @@ ek(`
 ## fen-dunya
 - Dünya'nın şekli küreye benzer.
 - Dünya'nın Güneş çevresindeki dolanımı sırasında 6 saatlik fazlalıklar birikir ve 4 yılda bir gün eder.
-? Gece ve gündüzün oluşmasının nedeni nedir? | Dünya'nın kendi ekseninde dönmesi | Dünya'nın dolanması | Ay'ın dönmesi | bulutlar
+? Güneş'in doğudan doğup batıdan batıyor gibi görünmesinin nedeni nedir? | Dünya'nın batıdan doğuya dönmesi | Güneş'in Dünya çevresinde dönmesi | Ay'ın Güneş'i çekmesi | bulutların hareket etmesi
 ? Dünya kendi ekseni etrafındaki bir dönüşü ne kadar sürede tamamlar? | 24 saat | 12 saat | 1 hafta | 365 gün
-? Dünya hangi yönde döner? | batıdan doğuya | doğudan batıya | kuzeyden güneye | güneyden kuzeye
+? Dünya'nın şekli hangisine benzer? | küre | küp | koni | silindir
 ? Artık yıl kaç gündür? | 366 | 365 | 360 | 367
 ## fen-besin
 - Proteinler büyüme ve onarımda, karbonhidrat ve yağlar enerji vermede görevlidir.
@@ -38,14 +38,14 @@ ek(`
 - Mıknatısın iki kutbu vardır: N ve S.
 - Aynı kutuplar birbirini iter, zıt kutuplar birbirini çeker.
 ? İki mıknatısın N kutupları yaklaştırılırsa ne olur? | birbirini iter | birbirini çeker | yapışır | erir
-? Mıknatıs hangisini çeker? | demir çivi | tahta kaşık | plastik şişe | kâğıt
-? Mıknatısın çekim etkisi en çok nerededir? | kutuplarında | ortasında | her yerde sıfırdır | yalnız kenarında
+? Mıknatıs hangisini çekmez? | bakır tel | demir toka | demir vida | çelik ataş
+? Buzdolabı kapağının kapalı kalmasını ne sağlar? | kapaktaki mıknatıs | yapıştırıcı | kapaktaki pil | soğuk hava
 ? Pusulanın iğnesi neden yön gösterir? | iğne mıknatıstır | iğne ağırdır | iğne boyalıdır | iğne plastiktir
 ## fen-madde-ozellik
 - Maddeleri renk, koku, tat, sertlik, esneklik, pürüzlülük gibi özellikleriyle ayırt ederiz.
 - Bilmediğimiz bir maddeyi asla tatmamalı ve doğrudan koklamamalıyız.
-? Hangisi esnek bir maddedir? | paket lastiği | cam | tuğla | taş
-? Suda yüzen madde hangisidir? | tahta parçası | demir bilye | taş | anahtar
+? Hangisi yumuşak bir maddedir? | pamuk | taş | cam | demir
+? Hangisi suda batar? | demir çivi | mantar tıpa | tahta kaşık | plastik top
 ? Bilinmeyen bir sıvı için doğru davranış hangisidir? | tatmamak ve büyüklere haber vermek | tadına bakmak | derin koklamak | ele dökmek
 ? Hangi özellik dokunarak anlaşılır? | pürüzlülük | renk | parlaklık | şeffaflık
 ## fen-kutle
@@ -72,7 +72,7 @@ ek(`
 ## fen-isik
 - Gereğinden fazla ve yanlış yöne verilen ışık, ışık kirliliğine neden olur.
 - Güneş doğal, ampul yapay ışık kaynağıdır.
-? Hangisi doğal ışık kaynağıdır? | yıldız | mum | el feneri | ampul
+? Hangisi ışık kaynağı değildir? | Ay | Güneş | yanan mum | yanan ampul
 ? Sokak lambalarının ışığı nereye yönelmelidir? | yere | gökyüzüne | evlerin içine | her yöne
 ? Işık kirliliği neyi zorlaştırır? | yıldızları görmeyi | nefes almayı her zaman | su içmeyi | yürümeyi
 ? Ampulü geliştirmesiyle tanınan mucit kimdir? | Edison | Newton | Pasteur | Graham Bell
@@ -86,15 +86,15 @@ ek(`
 ## fen-cevre
 - İhtiyacımız kadar tüketmek kaynakları korur.
 - Geri dönüşüm; kâğıt, cam, metal ve plastiğin yeniden kullanılmasını sağlar.
-? Hangisi geri dönüştürülebilir? | cam şişe | yemek artığı | kirli peçete | toz
-? Diş fırçalarken musluk nasıl olmalıdır? | kapalı | açık | yarım açık | sürekli akar
-? Kâğıt tasarrufu neyi korur? | ağaçları | taşları | bulutları | yıldızları
+? Yeni alınan ürün bozulursa ücretsiz onarım için hangi belge gerekir? | garanti belgesi | kimlik kartı | karne | davetiye
+? Paketli yiyecek alırken hangisi mutlaka kontrol edilmelidir? | son kullanma tarihi | paketin rengi | ürünün reklamı | raftaki yeri
+? Atıkları azaltmanın üç adımı hangisidir? | azalt, yeniden kullan, geri dönüştür | al, kullan, at | topla, yak, göm | seç, sakla, unut
 ? Boş odada yanan lamba için ne yapmalıyız? | söndürmeliyiz | yakılı bırakmalıyız | üstünü örtmeliyiz | başka lamba yakmalıyız
 ## fen-elektrik
 - Basit devrede pil, ampul, anahtar ve kablo bulunur.
 - Devre açıksa ampul yanmaz, kapalıysa yanar. Prizle asla deney yapılmaz.
-? Devreyi açıp kapatmaya yarayan eleman hangisidir? | anahtar | pil | ampul | kablo
-? Devrede elektrik enerjisini sağlayan hangisidir? | pil | anahtar | duy | kablo kılıfı
+? Sağlam bir devrede anahtar kapatılınca ne olur? | akım geçer, ampul yanar | akım kesilir, ampul söner | pil dolar | kablo kısalır
+? Ampulün devredeki görevi nedir? | ışık vermek | enerji sağlamak | devreyi açıp kapatmak | kabloyu tutmak
 ? Kablo kopuksa ampul ne olur? | yanmaz | daha parlak yanar | renk değiştirir | yanıp söner
-? Güvenli deney için hangisi kullanılır? | pil | ev prizi | ıslak kablo | açık sigorta kutusu
+? Pilin yerleştirildiği parçaya ne denir? | pil yatağı | duy | anahtar | priz
 `);
