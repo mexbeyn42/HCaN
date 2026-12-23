@@ -464,7 +464,7 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 
 /* Betikler inerken görünen açılış ekranı; hızlı açılışta hiç görünmez */
 .acilis{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;animation:acilis .2s .3s forwards}
-.acilis img{border-radius:22px}.acilis b{font-size:26px}
+.acilis img{border-radius:0}.acilis b{font-size:26px}
 .acilis i{width:130px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line) 35%,var(--soft) 50%,var(--line) 65%) 0/300% 100%;animation:acilis-c 1.2s linear infinite}
 @keyframes acilis{to{opacity:1}}@keyframes acilis-c{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.acilis i{animation:none}}
@@ -538,4 +538,4 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 #app .w form:has(>.q){padding:12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:4px}#app .w .row:has(>b:first-child):not(.cl *):not(form *){padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
 #app .w .row>p{margin:0;max-width:none;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
 /* Logo: Tek Bilgin Okul */
-header .logo img,#ust .logo img{width:50px;height:50px;border-radius:11px}@media(max-width:480px){header .logo img{width:46px;height:46px}}@media(max-width:350px){header .logo img{width:38px;height:38px}}
+header .logo img,#ust .logo img{width:50px;height:50px;border-radius:0}@media(max-width:480px){header .logo img{width:46px;height:46px}}@media(max-width:350px){header .logo img{width:38px;height:38px}}
