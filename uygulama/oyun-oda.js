@@ -1,4 +1,6 @@
-// 2-3 kişilik oyun odası. Supabase Realtime "presence" kullanır; veritabanına hiçbir şey yazılmaz.
+// 2-3 kişilik oyun odası (Supabase Realtime); veritabanına hiçbir şey yazılmaz.
+// "Presence" yalnız kimin odada olduğunu taşır ve girişte bir kez yazılır (sunucu sık yazmayı sınırlar).
+// Puan, başlama, bitiş gibi her şey "broadcast" ile gider; kaçan mesaj 3 saniyede bir yinelenir.
 // Herkes aynı tohumla aynı oyunu kendi ekranında oynar; ad, puan ve durum odadakilere anlık gider.
 {
 const { $, app, esc } = App, SB = () => App.parca?.SB;
@@ -12,43 +14,44 @@ const sayi = (x, en = 1e6) => Math.min(en, Math.max(0, Math.floor(+x) || 0));
 const mac = m => m && Object.hasOwn(OYUN, m.id) ? { tur: sayi(m.tur), id: m.id, z: sayi(m.z, 2), tohum: sayi(m.tohum, 2 ** 32) } : null;
 const kisi = (k, x) => ({ k, ad: String(x.ad || "Oyuncu").slice(0, 16), sira: sayi(x.sira), puan: sayi(x.puan), sn: sayi(x.sn, 9999), tur: sayi(x.tur), bit: !!x.bit, gal: sayi(x.gal, 999), secim: mac(x.secim), mac: mac(x.mac) });
 
-function ayril() { if (!oda) return; const o = oda; oda = null; clearTimeout(o.zam); clearInterval(o.say); durdur(); try { SB().removeChannel(o.kanal); } catch {} }
+const yolla = (event, payload) => { try { oda.kanal.send({ type: "broadcast", event, payload })?.catch?.(() => {}); } catch {} };
+function ayril() { if (!oda) return; if (oda.bagli && oda.ben.sira) yolla("a", { k: oda.ben.k }); const o = oda; oda = null; clearTimeout(o.zam); clearInterval(o.say); clearInterval(o.nabiz); durdur(); setTimeout(() => { try { SB().removeChannel(o.kanal); } catch {} }, 150); }
 addEventListener("hashchange", () => { if (oda && location.hash !== "#oda-" + oda.kod) ayril(); });
 
-const yay = hemen => { const o = oda; if (!o) return; clearTimeout(o.zam); const g = () => { o.son = Date.now(); if (oda === o && o.bagli) o.kanal.track(o.ben).catch(() => {}); }; const b = 2000 - (Date.now() - (o.son || 0)); hemen || b <= 0 ? g() : o.zam = setTimeout(g, b); };
-const yolla = (event, payload) => { try { oda.kanal.send({ type: "broadcast", event, payload })?.catch?.(() => {}); } catch {} };
-const puanYolla = () => { const o = oda; if (o.pz) return; o.pz = setTimeout(() => { o.pz = 0; if (oda === o) yolla("p", { k: o.ben.k, tur: o.tur, puan: o.ben.puan }); }, 250); };
+const yay = hemen => { const o = oda; if (!o || !o.ben.sira) return; if (!hemen && o.zam) return; clearTimeout(o.zam); const g = () => { o.zam = 0; if (oda === o && o.bagli) yolla("d", o.ben); }; if (hemen) g(); else o.zam = setTimeout(g, 250); };
 const oyuncular = () => oda.kisiler.slice(0, EN_COK);
 const kurucu = () => oda.kisiler[0]?.k === oda.ben.k;
 
 function gir(kod, secim) {
   ayril();
   const ben = { k: crypto.getRandomValues(new Uint32Array(2)).join("-"), ad: (App.uye?.ad || "Oyuncu").trim().split(/\s+/)[0].slice(0, 16), sira: 0, puan: 0, sn: 0, tur: 0, bit: true, gal: 0, secim: secim || null, mac: null };
-  const kanal = SB().channel("oyun-" + kod, { config: { presence: { key: ben.k } } }), o = oda = { kod, kanal, ben, kisiler: [], bagli: false, durum: "bagla", tur: 0, canli: {} };
+  const kanal = SB().channel("oyun-" + kod, { config: { presence: { key: ben.k } } }), o = oda = { kod, kanal, ben, kisiler: [], durumlar: {}, giden: new Set(), bagli: false, durum: "bagla", tur: 0 };
   app.innerHTML = `<div class="w nar oy"><h1>Oyun odası</h1><div id="oda"><p>Odaya bağlanılıyor…</p></div></div>`;
-  // Puan ve başlama işareti "broadcast" ile hemen gider; presence kalıcı durumu taşır.
-  kanal.on("broadcast", { event: "p" }, ({ payload: x }) => { if (oda !== o || !x) return; const y = o.kisiler.find(a => a.k === x.k); if (!y || y.k === ben.k) return; o.canli[x.k] = [sayi(x.tur), sayi(x.puan)]; tablo(); });
-  kanal.on("broadcast", { event: "b" }, ({ payload: x }) => { const m = mac(x); if (oda === o && m && ben.sira && m.tur > o.tur && o.yeniGeldi === false) { o.tur = m.tur; basla(m); } });
-  kanal.on("presence", { event: "sync" }, () => { if (oda === o) esle(); }).subscribe(d => {
+  kanal.on("broadcast", { event: "d" }, ({ payload: x }) => { if (oda !== o || !x || typeof x.k !== "string" || x.k === ben.k) return; if (Object.keys(o.durumlar).length > 20) o.durumlar = {}; o.durumlar[x.k] = x; esle(); });
+  kanal.on("broadcast", { event: "a" }, ({ payload: x }) => { if (oda !== o || !x || x.k === ben.k) return; o.giden.add(x.k); esle(); });
+  o.nabiz = setInterval(() => yay(true), 3000);
+  kanal.on("presence", { event: "sync" }, () => { if (oda !== o) return; esle(); if (!ben.sira && o.bagli) katil(); }).subscribe(d => {
     if (oda !== o) return;
-    if (d === "SUBSCRIBED") { o.bagli = true; if (ben.sira) yay(true); else setTimeout(() => { if (oda === o && !ben.sira) { katil(); } }, 500); }
+    if (d === "SUBSCRIBED") { o.bagli = true; if (ben.sira) { gorun(); yay(true); } else setTimeout(() => { if (oda === o && !ben.sira) katil(); }, secim ? 600 : 5000); }
     else if (d === "CHANNEL_ERROR" || d === "TIMED_OUT") { o.bagli = false; if (!o.kisiler.length) { const el = $("#oda"); if (el) { el.innerHTML = `<p>Odaya bağlanılamadı. İnternetini kontrol edip yeniden dene.</p><button type="button" class="pri" id="od-y">Yeniden dene</button>`; $("#od-y").onclick = () => gir(kod, secim); } } }
   });
 }
 // İlk gelen kurucudur; sonra gelenler sıraya girer. Kurucu çıkarsa sıradaki kurucu olur.
-function katil() { const o = oda, m = Math.max(0, ...o.kisiler.map(x => x.sira)); if (o.kisiler.length >= EN_COK) { o.durum = "dolu"; return dolu(); } o.ben.sira = m + 1; o.durum = "lobi"; yay(true); }
+function katil() { // Odadakilerin listesi gelince çağrılır.
+  const o = oda, m = Math.max(0, ...o.kisiler.map(x => x.sira)); if (o.kisiler.length >= EN_COK) { o.durum = "dolu"; return dolu(); } o.ben.sira = m + 1; o.durum = "lobi"; o.giris = Date.now(); gorun(); yay(true); }
+const gorun = () => oda.kanal.track({ k: oda.ben.k, ad: oda.ben.ad, sira: oda.ben.sira }).catch(() => {});
 function dolu() { const el = $("#oda"); ayril(); if (el) el.innerHTML = `<p>Bu oda dolu. Bir odada en çok ${EN_COK} kişi oynar.</p><a class="btn pri" href="#oyunlar">Oyunlara dön</a>`; }
 
 function esle() {
-  const o = oda, s = o.kanal.presenceState(), l = Object.entries(s).map(([k, v]) => kisi(k, v.at(-1) || {})).filter(x => x.sira);
+  const o = oda, s = o.kanal.presenceState(), l = Object.entries(s).filter(([k]) => !o.giden.has(k)).map(([k, v]) => { const x = v[v.length - 1] || {}; return kisi(k, { ...(k === o.ben.k ? o.ben : o.durumlar[k]), ad: x.ad, sira: x.sira }); }).filter(x => x.sira);
+  const yeni = l.some(x => !o.kisiler.some(y => y.k === x.k));
   o.kisiler = l.sort((a, b) => a.sira - b.sira || (a.k < b.k ? -1 : 1));
-  if (!o.ben.sira) return;
+  if (!o.ben.sira) return; if (yeni) yay(true); // yeni gelen odanın son halini hemen öğrenir
   const y = o.kisiler.findIndex(x => x.k === o.ben.k); if (y < 0) return; if (y >= EN_COK) return dolu();
   // Kurucunun seçimi ve başlattığı tur
   const s0 = o.kisiler[0]; if (!kurucu() && s0.secim) o.ben.secim = s0.secim;
   const m = o.kisiler.map(x => x.mac).filter(Boolean).sort((a, b) => b.tur - a.tur)[0];
-  if (m && m.tur > o.tur) { o.tur = m.tur; if (o.yeniGeldi !== false) o.durum = "bekle"; else return basla(m); }
-  o.yeniGeldi = false;
+  if (m && m.tur > o.tur) { o.tur = m.tur; if (!o.basladi && Date.now() - o.giris < 1500) o.durum = "bekle"; else return basla(m); }
   ciz();
 }
 function ciz() {
@@ -84,22 +87,22 @@ function uyeAra(o) {
 }
 function yeniTur() {
   const o = oda, s = o.ben.secim || { id: "bilgi", z: 0 }; if (oyuncular().length < 2) return;
-  o.ben.mac = { tur: o.tur + 1, id: s.id, z: s.z, tohum: crypto.getRandomValues(new Uint32Array(1))[0] }; o.tur++; yolla("b", o.ben.mac); basla(o.ben.mac);
+  o.ben.mac = { tur: o.tur + 1, id: s.id, z: s.z, tohum: crypto.getRandomValues(new Uint32Array(1))[0] }; o.tur++; basla(o.ben.mac);
 }
 function basla(m) {
-  const o = oda, el = $("#oda"); if (!el) return; o.yeniGeldi = false; durdur(); clearInterval(o.say);
+  const o = oda, el = $("#oda"); if (!el) return; o.basladi = true; durdur(); clearInterval(o.say);
   Object.assign(o.ben, { mac: m, tur: m.tur, puan: 0, sn: 0, bit: false }); o.durum = "say"; o.sayildi = false; o.oyuncu = oyuncular().map(x => x.k); yay(true);
   el.dataset.i = ""; let n = 3; const yaz = () => { el.innerHTML = `<div class="oda-say"><p>${OYUN[m.id][1]} ${OYUN[m.id][0]} · ${seviye(m.id)[m.z]}</p><b>${n}</b><p>Hazır ol!</p></div>`; }; yaz(); scrollTo(0, 0);
   o.say = setInterval(() => {
     if (oda !== o) return clearInterval(o.say); if (--n) return yaz(); clearInterval(o.say); o.durum = "oyun";
     el.innerHTML = `<div class="oda-tablo" aria-label="Puan durumu"></div><div id="od-oy"></div>`;
     baslat($("#od-oy"), { id: m.id, z: m.z, tohum: m.tohum, cik: () => { ayril(); location.hash = "oyunlar"; },
-      puan(p) { o.ben.puan = p; tablo(); puanYolla(); yay(); },
+      puan(p) { o.ben.puan = p; tablo(); yay(); },
       son({ p, sn }) { if (oda !== o || o.tur !== m.tur) return; Object.assign(o.ben, { puan: p, sn, bit: true }); o.durum = "bitti"; document.body.classList.remove("oyunda"); yay(true); sonuc(); } });
     tablo();
   }, 1000);
 }
-const sirali = () => { const o = oda; return o.kisiler.filter(x => x.tur === o.tur).map(x => { if (x.k === o.ben.k) return { ...x, ...o.ben }; const c = o.canli[x.k]; return !x.bit && c?.[0] === o.tur ? { ...x, puan: c[1] } : x; }).slice(0, EN_COK).sort((a, b) => b.puan - a.puan || a.sn - b.sn); };
+const sirali = () => { const o = oda; return o.kisiler.map(x => x.k === o.ben.k ? { ...x, ...o.ben } : x).filter(x => x.tur === o.tur).slice(0, EN_COK).sort((a, b) => b.puan - a.puan || a.sn - b.sn); };
 const renk = k => RENK[Math.max(0, oda.kisiler.findIndex(x => x.k === k)) % 3];
 function tablo() { const el = app.querySelector(".oda-tablo"); if (el) el.innerHTML = sirali().map((x, i) => `<span style="--c:${renk(x.k)}" class="${x.k === oda.ben.k ? "ben" : ""}"><b>${i + 1}. ${esc(x.ad)}</b> ${x.puan}${x.bit ? " ✓" : ""}</span>`).join(""); }
 function sonuc() {
