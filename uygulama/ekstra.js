@@ -59,13 +59,9 @@ function konumKutu(el) {
   };
 }
 
-// ---- Gece / gündüz
-const koyu = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const temaDugme = () => `<button type="button" class="gg" data-gg title="${koyu() ? "Gündüz modu" : "Gece modu"}">${ciz(S[koyu() ? "gunes" : "ay"])}<span>${koyu() ? "Gündüz modu" : "Gece modu"}</span></button>`;
-App.temaDugme = temaDugme; App.konumKutu = konumKutu;
+App.konumKutu = konumKutu;
 document.addEventListener("click", e => {
-  const b = e.target.closest?.("[data-gg],[data-hava]"); if (!b) return;
-  if (b.hasAttribute("data-gg")) { App.tema(koyu() ? "" : "dark"); document.querySelectorAll("[data-gg]").forEach(x => { x.outerHTML = temaDugme(); }); document.querySelector("[data-gg]")?.classList.add("don"); return; }
+  const b = e.target.closest?.("[data-hava]"); if (!b) return;
   if (b.dataset.hava === "varsayilan") { ayar.set("emir-konum", ""); App.ayarYaz(); havaTaze(); konumKutu(b.closest("[data-hava-ayar]")); }
   else { ayar.set("emir-hava", null); const el = $("#hava"); if (el) havaYaz(el); }
 });
@@ -171,7 +167,7 @@ const serit = $("#ust nav"); let bekleyen;
 new MutationObserver(() => { clearTimeout(bekleyen); bekleyen = setTimeout(() => {
   if (!App.uye || !$("#ben")) return;
   const k = serit.cloneNode(true); k.querySelector("#dig")?.classList.remove("acik"); k.querySelectorAll("#ust details[open],#dig details[open]").forEach(x => x.removeAttribute("open")); k.querySelector("#kis")?.setAttribute("aria-expanded", "false"); k.querySelector("#md")?.setAttribute("aria-expanded", "false");
-  ayar.set("bilgin-ust6", k.innerHTML);
+  ayar.set("bilgin-ust7", k.innerHTML);
 }, 300); }).observe(serit, { childList: true, subtree: true, characterData: true });
 yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();

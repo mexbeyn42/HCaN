@@ -42,8 +42,8 @@ function tazele() {
   document.querySelectorAll(".nk[data-n]").forEach(n => { const k = profiller[n.dataset.n]?.nick; if (k && n.textContent !== k) n.textContent = k; });
 }
 /** Sağ üstteki tek çerçeve: bildirim kutusu, gece / gündüz düğmesi ve profil resmi. */
-App.ada = () => { let a = $("#ada"); if (!a) { a = document.createElement("div"); a.id = "ada"; $("#ust nav").append(a); } if (!a.querySelector("[data-gg]") && App.temaDugme) a.insertAdjacentHTML("beforeend", App.temaDugme());
-  if (!a.querySelector("#kis")) a.insertAdjacentHTML("beforeend", `<button type="button" id="kis" data-kis aria-label="Kişiselleştirme" title="Kişiselleştirme" aria-expanded="false">${simge("palet")}</button>`);
+App.ada = () => { let a = $("#ada"); if (!a) { a = document.createElement("div"); a.id = "ada"; $("#ust nav").append(a); }
+  if (!a.querySelector("#kis")) a.insertAdjacentHTML("beforeend", `<button type="button" id="kis" data-kis aria-label="Kişiselleştirme" title="Kişiselleştirme" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 2-2 0-1.200-.8-1.500-.8-2.500 0-.9.7-1.500 1.800-1.500h2a4 4 0 0 0 4-4C21 6.500 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>${[[7.2, 12, "#e5484d"], [9.3, 7.900, "#f5a524"], [14, 7.300, "#30a46c"], [17.300, 10.800, "#3b82f6"]].map(([x, y, c], i) => `<circle cx="${x}" cy="${y}" r="1.700" fill="${c}" style="--i:${i}"/>`).join("")}</svg></button>`);
   // Admin girişi yalnız yöneticide, profil resminin solunda.
   const y = App.uye?.rol === "yonetici", m = a.querySelector("#adm"); if (!y) m?.remove(); else if (!m) a.insertAdjacentHTML("beforeend", `<a id="adm" href="#panel" title="Admin">${simge("kalkan")}<span>Admin</span></a>`); return a; };
 // Üst şeritte kendi resmin ve takma adın

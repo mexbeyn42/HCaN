@@ -60,7 +60,7 @@ function iceri(j) {
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
   menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle(); App.bellekIsit?.(); App.ayarAl?.();
 }
-function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust6", null); ayarla("bilgin-kapali", null); $("#kpl")?.remove(); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
+function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust7", null); ayarla("bilgin-kapali", null); $("#kpl")?.remove(); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
 
 // ---- Çalışma süresi: sekme açık, konu ya da test ekranında ve son 3 dakikada hareket varsa sayılır. Süreyi sunucu ölçer.
 let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });

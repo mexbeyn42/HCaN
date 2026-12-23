@@ -28,7 +28,7 @@ function ac() {
   ciz(); void $("#kps").offsetWidth; $("#kps").classList.add("acik"); $("#kpg").classList.add("acik"); $("#kis")?.setAttribute("aria-expanded", "true"); $("#kps [data-kap]").focus({ preventScroll: true });
 }
 function kapat() { const p = $("#kps"); if (!p) return; p.remove(); $("#kpg").remove(); $("#kis")?.setAttribute("aria-expanded", "false"); donus?.isConnected && donus.focus({ preventScroll: true }); }
-const uygula = () => { App.gorunum(); document.querySelectorAll("[data-gg]").forEach(x => { x.outerHTML = App.temaDugme(); }); };
+const uygula = () => { App.gorunum(); const k = $("#kis"); if (k) { k.classList.remove("don"); void k.offsetWidth; k.classList.add("don"); } };
 document.addEventListener("click", e => {
   const t = e.target; if (t.closest?.("[data-kis]")) { e.preventDefault(); return $("#kps") ? kapat() : ac(); } if (t.id === "kpg") return kapat();
   const b = t.closest?.("#kps button"); if (!b) return;
