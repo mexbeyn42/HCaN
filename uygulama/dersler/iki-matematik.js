@@ -68,7 +68,7 @@ b 95 sayısı en yakın yüzlüğe yuvarlanınca ___ olur. | 100
 ? 18 + 25 + 82 işlemini en kolay nasıl yaparız? | 100 + 25 | 43 + 80 | 18 + 100 | 25 + 18 = Önce 18 + 82 = 100, sonra 25 eklenir: 125.
 ? 37 + 56 = 56 + ? | 37 | 93 | 19 | 56 = Toplananların yeri değişse de sonuç aynı kalır.
 ? 250 + 750 kaç eder? | 1 000 | 900 | 1 100 | 500 = 25 + 75 = 100 olduğu gibi 250 + 750 = 1.000.
-? Hangisinde değişme özelliği vardır? | 6 + 9 = 9 + 6 | 9 - 6 = 6 - 9 | 6 x 0 = 6 | 9 + 1 = 9
+? Hangisinde değişme özelliği vardır? | 6 + 9 = 9 + 6 | 9 + 0 = 9 | 9 - 6 = 6 - 9 | (6 + 9) + 1 = Toplananların yeri değişince sonuç değişmez: ikisi de 15.
 ? (20 + 30) + 50 sonucu kaçtır? | 100 | 80 | 1000 | 50 = 20 + 30 = 50; 50 + 50 = 100.
 d Toplamada sayıların yeri değişirse sonuç değişmez. | D
 b Bir sayıya sıfır eklenirse sonuç ___ kalır. | aynı
