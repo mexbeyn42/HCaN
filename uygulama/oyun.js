@@ -333,6 +333,12 @@ function bilgi(o) {
 
 const ZOR = ["Kolay", "Orta", "Zor"];
 const OYUN = {
+  okey: ["Okey", "🀄", "Masa", "Taş çek, taş at; perlerini diz, elini ilk bitiren kazansın.", null, [0, 0, 0]],
+  domino: ["Domino", "🁫", "Masa", "Uçlardaki sayıya uyan taşı koy, taşlarını ilk sen bitir.", null, [0, 0, 0]],
+  esli: ["Sırayla Eşini Bul", "🎴", "Masa", "Aynı masada sırayla kart açın; eşi bulan bir daha oynar.", null, [0, 0, 0], ["16 kart", "20 kart", "24 kart"]],
+  fetih: ["Türkiye Fethi", "🚩", "Masa", "Aynı soruyu birlikte cevaplayın; doğru bilen haritada yeni iller alır.", null, [0, 0, 0], ["Karışık", "Matematik ve fen", "Sözel dersler"]],
+  bilgim: ["Bilgi Masası", "🙋", "Masa", "Soru herkese aynı anda gelir. İlk doğru cevap çok puan alır.", null, [0, 0, 0], ["Karışık", "Matematik ve fen", "Sözel dersler"]],
+  islemm: ["İşlem Masası", "✖️", "Masa", "Aynı işlemi aynı anda görün; en hızlı ve doğru yapan öne geçsin.", null, [0, 0, 0]],
   bulmaca: ["Kare Bulmaca", "🧩", "Bulmaca", "Tanımı oku, sözcüğü karelere yaz. Sözcükler birbirini keser.", bulmaca, [300, 420, 540]],
   avi: ["Kelime Avı", "🔎", "Bulmaca", "Harflerin arasına gizlenen sözcükleri çizerek bul.", avi, [180, 210, 240]],
   hafiza: ["Eşini Bul", "🃏", "Bulmaca", "Kartları aç, birbirine uyan iki kartı aklında tut.", hafiza, [120, 160, 200]],
@@ -366,6 +372,7 @@ function baslat(el, ops) {
     kutu: saha, r: uretec(ops.tohum), z: ops.z, tus: null, bitti: () => bit || !saha.isConnected, kalan: () => Math.max(0, Math.round((son - Date.now()) / 1000)),
     ekle(n) { if (bit) return; puan = Math.max(0, puan + n); P.textContent = puan; P.classList.remove("zip"); void P.offsetWidth; P.classList.add("zip"); ops.puan?.(puan); },
     say(m, kotu) { mesaj.textContent = m; mesaj.className = "oy-mesaj gor" + (kotu ? " k" : ""); clearTimeout(mz); mz = setTimeout(() => mesaj.className = "oy-mesaj", kotu ? 2600 : 1300); },
+    hizlan(n) { if (o.kalan() > n) { son = Date.now() + n * 1000; return true; } },
     bitir() { if (bit) return; const sn = sure - o.kalan(); bit = true; temizle(); setTimeout(() => ops.son({ p: puan, sn }), 500); }
   };
   const tik = setInterval(() => { if (!saha.isConnected) return durdur(); const k = o.kalan(), y = sureYaz(k); if (S.textContent !== y) S.textContent = y; S.classList.toggle("az", k <= 10); if (!k) { o.say("Süre doldu!", 1); o.bitir(); } }, 250);
@@ -380,7 +387,7 @@ function durdur() { simdiki?.kapat(); simdiki = null; document.body.classList.re
 addEventListener("hashchange", () => { if (!/^#(oyun|oda)-/.test(location.hash)) durdur(); });
 
 // ---- Sayfalar
-const GRUPLAR = [["Bulmaca", "Bulmaca oyunları", "#7b4fb5"], ["Sayı", "Sayı oyunları", "#1f73b7"], ["Harita", "Harita oyunları", "#1f7a4d"], ["Bilgi", "Yarışma oyunları", "#b8650b"]];
+const GRUPLAR = [["Masa", "Birlikte oynanan masa oyunları", "#0f766e"], ["Bulmaca", "Bulmaca oyunları", "#7b4fb5"], ["Sayı", "Sayı oyunları", "#1f73b7"], ["Harita", "Harita oyunları", "#1f7a4d"], ["Bilgi", "Yarışma oyunları", "#b8650b"]];
 const karo = (id, i) => { const [ad, si, g, ac] = OYUN[id], r = rekorlar(), en = Math.max(0, ...[0, 1, 2].map(z => r[id + z] || 0)); return `<a class="oy-karo" href="#oyun-${id}" style="--c:${GRUPLAR.find(x => x[0] === g)[2]};--i:${i}"><i aria-hidden="true">${si}</i><b>${ad}</b><small>${ac}</small>${en ? `<em>En iyi: ${en}</em>` : ""}</a>`; };
 function liste() {
   durdur();
@@ -390,11 +397,11 @@ function liste() {
 const zSec = (id, z) => `<div class="row oy-z" role="group" aria-label="Seviye">${seviye(id).map((a, i) => `<button type="button" class="chip" data-z="${i}" aria-pressed="${i === z}">${a}</button>`).join("")}</div>`;
 let sonZ = {};
 function oyunS(id) {
-  durdur(); const [ad, si, g, ac, , s] = OYUN[id], z = sonZ[id] ?? 0, r = rekorlar()[id + z];
-  app.innerHTML = `<div class="w nar oyz"><h1>${ad}</h1><div class="oy-kapak" style="--c:${GRUPLAR.find(x => x[0] === g)[2]}"><i aria-hidden="true">${si}</i><p>${ac}</p><small>Süre: ${sureYaz(s[z])}${r ? ` · En iyi puanın: ${r}` : ""}</small></div>${zSec(id, z)}
-    <div class="oy-mod"><button type="button" class="pri" id="oy1">Tek başına oyna</button>${App.oda ? `<button type="button" id="cok">Arkadaşınla yarış (2–3 kişi)</button>` : ""}</div><div class="row"><a class="btn" href="#oyunlar">‹ Bütün oyunlar</a></div></div>`;
+  durdur(); const [ad, si, g, ac, , s] = OYUN[id], ms = g === "Masa", z = sonZ[id] ?? 0, r = rekorlar()[id + z];
+  app.innerHTML = `<div class="w nar oyz"><h1>${ad}</h1><div class="oy-kapak" style="--c:${GRUPLAR.find(x => x[0] === g)[2]}"><i aria-hidden="true">${si}</i><p>${ac}</p><small>${ms ? "4 kişilik masa · boş yerlere robot oturur" : "Süre: " + sureYaz(s[z])}${r ? ` · En iyi puanın: ${r}` : ""}</small></div>${zSec(id, z)}
+    <div class="oy-mod"><button type="button" class="pri" id="oy1">${ms ? "Robotlarla hemen oyna" : "Tek başına oyna"}</button>${App.oda ? `<button type="button" id="cok">${ms ? "Masa kur, arkadaşlarını çağır" : "Arkadaşlarınla yarış (2–4 kişi)"}</button>` : ""}</div><div class="row"><a class="btn" href="#oyunlar">‹ Bütün oyunlar</a></div></div>`;
   app.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { sonZ[id] = +b.dataset.z; oyunS(id); });
-  $("#oy1").onclick = () => tekli(id, z); if ($("#cok")) $("#cok").onclick = () => App.oda.ac(id, z);
+  $("#oy1").onclick = () => ms ? App.masa.tekMasa(id, z) : tekli(id, z); if ($("#cok")) $("#cok").onclick = () => App.oda.ac(id, z);
 }
 function tekli(id, z) {
   app.innerHTML = `<div class="w nar oy oyz"></div>`; const el = app.firstChild, basa = () => tekli(id, z);
@@ -408,8 +415,8 @@ Object.assign(App.sayfa, { oyunlar: liste });
 const kapi = App.kapi;
 App.kapi = h => {
   if (kapi(h)) return true;
-  const m = h.match(/^oyun-(\w+)$/); if (m && Object.hasOwn(OYUN, m[1])) { oyunS(m[1]); return true; }
+  const m = h.match(/^oyun-(\w+)$/); if (m && Object.hasOwn(OYUN, m[1])) { oyunS(m[1]); if (App.oyun.hemen) { const [i, z] = App.oyun.hemen; App.oyun.hemen = null; if (i === m[1]) tekli(i, z); } return true; }
   return false;
 };
-App.oyun = { OYUN, baslat, durdur, seviye, sureYaz, rekorYaz, uretec, _: { bulmacaKur, sudokuKur, hedefKur } };
+App.oyun = { ESLER, titre, oyunS, hemen: null, hizlan: (n, m) => { if (simdiki?.hizlan(n)) simdiki.say(m); }, OYUN, baslat, durdur, seviye, sureYaz, rekorYaz, uretec, _: { bulmacaKur, sudokuKur, hedefKur } };
 }
