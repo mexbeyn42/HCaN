@@ -169,7 +169,7 @@ function bankadan(s) {
   }
 }
 
-const TEHLIKE = /kendime zarar|kendimi öldür|intihar|ölmek isti|yaşamak istemi|dövüyor|dövdü|bana vur|zorbalı|korkuyorum|dokunuyor|dokundu|tehdit/;
+const TEHLIKE = /kendime zarar|kendimi (öldür|kes|as)|öldür(mek isti|eceğim|ücem|ecem|meyi)|öldürürüm|intihar|ölmek isti|ölsem|keşke ölse|yaşamak istemi|canıma kıy|zarar ver(mek|eceğ|iyor)|kaçırıl|takip ediyor|beni (döv|vur)|dövüyor|dövdü|bana vur|zorbalı|korkuyorum|dokunuyor|dokundu|tehdit/;
 // ---- İnternet: uygulamada cevap yoksa Vikipedi ve Vikisözlük'ten bakar. Google sonuçları için güvenli arama bağlantısı verir.
 // Aramaya yalnızca sorunun anahtar sözcükleri gider; kişisel bilgi içeren soru hiç gönderilmez.
 const UYGUNSUZ = /(?:^|[^\p{L}])(seks(?!ek)|porn|erotik|mastürb|penis|vajina|tecavüz|fuhuş|uyuşturucu|esrar(?!\p{L})|eroin|kokain|kumar|bahis|bomba yap|silah yap|intihar)/u;

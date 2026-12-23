@@ -20,7 +20,7 @@ const YUZ = { coskulu: "gulen", neseli: "", sakin: "", uzgun: "uzgun", uykulu: "
 // ---- Sırayla değil, düşünerek seçer: son konuştuğu üç türe dönmez, türün bekleme süresine ve söylenmişliğe bakar.
 let sonTur = [];
 function sozSec(turler) {
-  const s = Date.now(), v = b(); let aday = turler.filter(t => s - (v.k[t.ad] || 0) > (t.dk || 0) * 6e4 && !sonTur.includes(t.ad));
+  const s = Date.now(), v = b(); let aday = turler.filter(t => s - (v.k[t.ad] || 0) > (t.dk || 0) * 6e4 && !sonTur.slice(t.sik ? -1 : -3).includes(t.ad));
   while (aday.length) {
     let r = Math.random() * aday.reduce((n, t) => n + t.p, 0), t = aday.find(t => (r -= t.p) < 0) || aday[0]; aday = aday.filter(x => x !== t);
     for (let i = 0; i < 8; i++) { let x; try { x = t.al(); } catch { break; } if (!x) break; if (x.hep || taze(x.s)) { v.k[t.ad] = s; sonTur = [...sonTur, t.ad].slice(-3); soylendi(x.s); return x; } }
@@ -134,6 +134,10 @@ const cesit = l => { const t = l.filter(x => x !== sonCevap); return sonCevap = 
 const HALIM = { coskulu: ["Havalara uçuyorum! Belim bükük ama ruhum dümdüz.", "Bomba gibiyim! Bugün kâğıtlar bile gülümsüyor."], neseli: ["İyiyim, teşekkür ederim! Ya sen?", "Keyfim yerinde. Seninle yazışmak güzel.", "Çok iyiyim! Az önce iki sayfayı barıştırdım."], sakin: ["Sakinim. Biraz düşünceliyim.", "İdare ediyorum. Bir şaka olsa açılırım."], uzgun: ["Biraz durgunum. Ama yazman iyi geldi.", "Pek keyfim yoktu, sen gelince düzeldi."], uykulu: ["Uykum var ama senin için gözümü açtım.", "Esniyorum… Haaaf… Ama iyiyim."] };
 // [desen, cevaplar ya da işlev, ruh hâli, keyif]
 const NIYET = [
+  [/(patron|müdürüm|şefim)/, ["Emret patron! Bugün ne yapıyoruz?", "Sen patronsun, ben ataç. Güzel ekibiz!", "Baş üstüne patron! Çayın şekerli mi olsun?", "Patron sensin tabii! Zam konusunu sonra konuşuruz."], "gulen", 4], [/(sarıl|kucakla)/, ["Kocaman sarıldım! Tel gibi ama sıcacık.", "Gel buraya! Ohh, dünyanın en iyi kucağı."], "ask", 5], [/(beni mutlu et|moral ver|motive|övgü|bana güzel)/, ["Sen vazgeçmeyen birisin. Bunu buraya kadar gelmenden anlıyorum!", "İyi kalpli olduğunu nereden mi biliyorum? Bir ataçla bile konuşuyorsun!", "Bugün bir adım attın ya, işte o adım çok değerli."], "gururlu", 5],
+  [/(koş(u|alım| bandı)|koşar mısın)/, () => App.atacSahne("kosu"), "", 4], [/(basket|potaya|üçlük)/, () => App.atacSahne("basket"), "", 4], [/(futbol|top oyna|maç yap|gol at|penaltı)/, () => App.atacSahne("futbol"), "", 4], [/dondurma/, () => App.atacSahne("dondurma"), "", 4],
+  [/(korsan|astronot|kahraman|dedektif|sihirbaz|profesör|itfaiyeci|şövalye|kaşif|kâşif|kedi ol|popçu|dansçı|usta ol|kılığına gir|karakter)/, m => App.atacKarakterAc(m), "", 5], [/(arkadaşların|kalem arkadaş|silgiyi çağır|kalemi çağır|cetveli çağır|uçlu|pıtır|santim nerede|yaprak nerede|notçuk)/, m => App.atacKarakterAc(m, 1), "", 5],
+  [/(bu sayfa(da|yı|dan)|sayfadan sor|konudan sor|burada ne)/, () => App.sayfaSoz() || { s: "Bu sayfada anlatacak bir şey bulamadım. Bir konu ya da harita açarsan hemen okurum!" }, "", 4],
   [/(kıyafet|şapka|elbise|giyin|gözlük (değiş|tak)|üstünü değiş)/, () => App.atacKiyafet(), "", 3], [/kopya/, () => App.atacKopya(), "", 1], [/((seni|ataç|ataçı|ataci) .*kapat|benden kurtul|senden (sıkıldım|kurtul)|seni kapat|çok konuşuyorsun|gelme artık)/, () => App.atacKapatma(), "", -3],
   [/(tatil|plaj|deniz(e gid| kenar)|güneşlen)/, () => App.atacSahne("plaj"), "", 4], [/((yemek|pizza|köfte) (ye|ısmarla)|bana yemek)/, () => App.atacSahne("yemek"), "", 4], [/(bilardo)/, () => App.atacSahne("bilardo"), "", 4], [/(bowling|bovling|borlin)/, () => App.atacSahne("bowling"), "", 4], [/((kitap|roman) oku)/, () => App.atacSahne("kitap"), "", 4], [/(oyun oyna$|konsol)/, () => App.atacSahne("oyun"), "", 4], [/(resim (yap|çiz)|boya yap)/, () => App.atacSahne("resim"), "", 4], [/(spor yap|halter|egzersiz)/, () => App.atacSahne("spor"), "", 4], [/(kamp|çadır)/, () => App.atacSahne("kamp"), "", 4], [/(gitar|şarkı söyle|müzik (yap|çal)|çal bakalım)/, () => App.atacSahne("muzik"), "", 4], [/(balık (tut|av))/, () => App.atacSahne("balik"), "", 4],
   [/^(merhaba|selam|selamun ?aleyküm|slm|hey|alo|günaydın|tünaydın|iyi (günler|akşamlar))/, () => cesit([`Merhaba${adi() ? " " + adi() : ""}! Ne konuşalım?`, "Selam! Ben de seni bekliyordum.", "Merhaba! Bugün aklında ne var?", "Hoş geldin! Soru mu, sohbet mi?"]), "gulen", 3],
@@ -181,11 +185,22 @@ async function bilgiBul(m) {
   return { s: `${/^\d|=/.test(met) && met.length < 60 ? "" : sec(SUNU) + "\n"}${esc(met)}${ag && met !== c.m ? "\nKaynak: Vikipedi" : ""}`, h: "oku", e: "gozluk", d: (c.baglar || []).slice(0, 2).map(([h, a]) => [esc(a), "#" + h]) };
 }
 /** Yazılana cevap. Dönen: bir söz. */
+/** “Konya'nın plakası kaç?”, “42 neresi?”, “Sivas hangi bölgede?”, “İzmir'in kaç ilçesi var?” */
+async function ilCevap(s) {
+  const no = s.match(/^(\d{1,2}) (plaka|neresi|hangi il|nerenin)/), ad = (App.ilListesi || []).map(x => x[0]).filter(x => new RegExp("(^| )" + x.toLocaleLowerCase("tr")).test(s)).sort((a, b) => b.length - a.length)[0];
+  if (!no && !(ad && /(plaka|bölge|ilçe|nerede|neresi|hakkında|anlat)/.test(s))) return null;
+  try { await App.haritaVeri.yukle(); } catch { return null; }
+  const I = HARITA.tr.il, k = no ? String(+no[1]) : Object.keys(I).find(k => I[k][0] === ad); if (!I[k]) return no ? { s: "Plakalar 01 ile 81 arasındadır. Bu bizim oralardan değil!", r: "saskin" } : null;
+  const x = I[k][0], H = App.haritaVeri, b = H.BOLGE[H.ILBOLGE[k]]?.[0], p = k.padStart(2, "0"), bilgi = App.ilListesi.find(y => y[0] === x)?.[1] || "";
+  return { s: no ? `<b>${p}</b> plaka <b>${x}</b> ilinindir. ${esc(bilgi)}` : /ilçe/.test(s) ? `<b>${x}</b> ilçelerini haritada tek tek gösterebilirim. Bakalım mı?` : /plaka/.test(s) ? `<b>${x}</b> plakası <b>${p}</b>.` : `<b>${x}</b>${b ? `, ${b} Bölgesi'ndedir` : ""}; plakası ${p}. ${esc(bilgi)}`, h: "oku", d: [["Haritada göster", "#il-" + p]] };
+}
 async function cevapVer(m) {
   const s = sade(m); if (!s) return { s: "Bir şey yazmadın ki!" };
   if (App.tehlikeli?.(s)) { bekler = null; return { s: esc((await App.cevapla(m)).m), r: "" , e: "" }; }
   if (bekler === "sayi") { const n = parseInt(s.match(/\d+/)?.[0], 10); if (n) { deneme++; if (n === tuttum) { bekler = null; keyf(8); return { s: `Bildin! ${tuttum}! Tam ${deneme} denemede.`, r: "ask", h: "", d: [["Yine oynayalım", () => ({ s: tutSayi() })]] }; } return { s: n < tuttum ? cesit(["Daha büyük!", "Yukarı çık!", "Büyüt biraz."]) : cesit(["Daha küçük!", "Aşağı in!", "Küçült biraz."]), h: "dusun", r: "" }; } bekler = null; }
   if (bekler === "hal") { bekler = null; if (/^(iyi|ben de|süper|harika|bomba)/.test(s)) { keyf(5); return { s: cesit(["Çok sevindim! O zaman keyifli bir şey yapalım.", "Harika! İkimiz de iyiyiz."]), r: "gulen", d: [["Bilmece", bilmece], ["Hikâye", hikaye]] }; } }
+  const tk = App.atacTakimCevap?.(s); if (tk) return tk;
+  const il = await ilCevap(s); if (il) return il;
   const h = s.match(/(benim )?en sevdiğim (renk|hayvan|mevsim|ders|yemek|oyun|kitap|takım)/); if (h && / (ne|neydi|hangisi|hangisiydi)( |$)|hatırlıyor/.test(s)) { const v = b().t[h[2]]; return { s: v ? `Tabii hatırlıyorum: <b>${esc(v)}</b>!` : "Bunu bana hiç söylemedin. Söylersen aklıma yazarım." , r: v ? "gulen" : "" }; }
   const t = s.match(/en sevdiğim (renk|hayvan|mevsim|ders|yemek|oyun|kitap|takım) (.+)/); if (t) { b().t[t[1]] = t[2].slice(0, 30); keyf(4); kaydet(); return { s: `${sec(["Aklıma yazdım", "Bunu unutmam", "Ne güzel"])}: en sevdiğin ${t[1]} <b>${esc(t[2].slice(0, 30))}</b>.`, r: "gulen" }; }
   if (/(adım ne|ben kimim)/.test(s)) return { s: adi() ? `Sen <b>${adi()}</b>'sin tabii! Unutur muyum?` : "Giriş yaparsan adını bilirim.", r: "gulen" };
@@ -197,5 +212,5 @@ async function cevapVer(m) {
   if (/^[\p{L}\s]{1,3}$/u.test(s)) return { s: cesit(["Hımm?", "Biraz daha yazsan?", "Devamını getir bakalım."]), h: "dusun" };
   return bilgiBul(m);
 }
-App.zeka = { b, keyf, hal, taze, soylendi, sozSec, soru, bilmece, hikaye, siir, teker, dogruMu, islem, banka, ingilizce, deyim, tani, hatirla, durum, cevapVer, YUZ, kaydet };
+App.zeka = { soruYap, esanlam, zit, sozler, b, keyf, hal, taze, soylendi, sozSec, soru, bilmece, hikaye, siir, teker, dogruMu, islem, banka, ingilizce, deyim, tani, hatirla, durum, cevapVer, YUZ, kaydet };
 }
