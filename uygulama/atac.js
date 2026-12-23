@@ -1,7 +1,7 @@
-// Ataç: ara sıra sağ altta çıkan küçük arkadaş. Bilgi verir, seçili yerin havasına göre öğüt verir, hâl hatır sorar, dokununca sevinir. Admin sayfalarında ve oyun sürerken çıkmaz.
+// Ataç: ara sıra sağ altta çıkan küçük arkadaş. Bilgi verir, seçili yerin havasına göre öğüt verir, hâl hatır sorar, dokununca sevinir. Yazılanlara cevap verir. Admin sayfalarında, test ve oyun sürerken çıkmaz.
 // Vektör çizimdir, resim dosyası kullanmaz. Görünmediği zaman sayfada hiçbir öğesi yoktur, bir zamanlayıcıdan başka iş yapmaz.
 {
-const { $, ayar, met, esc } = App, HAREKET = ["selam", "zipla", "don", "dusun", "oku"], sec = l => l[Math.floor(Math.random() * l.length)],
+const { $, ayar, met, esc, zeka: Z } = App, HAREKET = ["selam", "zipla", "don", "dusun", "oku"], sec = l => l[Math.floor(Math.random() * l.length)],
   TEL = "M23.200 53C22.800 64 23 80 32.600 80 42 80 39.500 68 38.500 60 37.500 48 41 32 44.500 20 47 10 41 3.400 31.400 3.400 21 3.400 18 12 15 22 10 34 9 44 9.400 54 10 76 18 103.600 35 103.600 50 103.600 52 90 51 78 50 66 48 58 55.600 48.400", CIZIM = `<svg viewBox="-5 -4 72 112" width="68" height="106" aria-hidden="true"><defs><radialGradient id="at-gz" cx=".4" cy=".32" r=".75"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfcfd4"/></radialGradient></defs><g class="at-e at-gn"><circle cx="66" cy="-14" r="9" fill="#ffc53a"/><path d="M66-29v-5M66 1v5M51-14h-5M81-14h5M55.500-24.500l-3.500-3.500M76.500-24.500l3.500-3.500M76.500-3.500l3.500 3.500" stroke="#ffc53a" stroke-width="3" stroke-linecap="round"/></g><g class="at-b"><g class="at-e at-sm"><path d="M31-34V66q0 7 6 7t6-6" fill="none" stroke="#7b4b2a" stroke-width="3.400" stroke-linecap="round"/><g class="at-sk"><path d="M-14-2C-12-26 8-37 31-37S74-26 76-2q-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0z" fill="#e8425f" stroke="#a81f3b" stroke-width="1.500" stroke-linejoin="round"/><path d="M1-2C4-20 16-33 31-37 46-33 58-20 61-2q-7-6-15 0-7-6-15 0-7-6-15 0-7-6-15 0z" fill="#ff8198"/><path d="M16-2C18-18 24-31 31-37 38-31 44-18 46-2q-7-6-15 0-7-6-15 0z" fill="#e8425f"/><circle cx="31" cy="-38" r="2.500" fill="#a81f3b"/></g></g><g fill="none" stroke-linecap="round"><path d="${TEL}" stroke="#6f7076" stroke-width="6"/><path d="${TEL}" stroke="#96979d" stroke-width="4.400"/><path d="${TEL}" stroke="#b9babf" stroke-width="1.500" transform="translate(-.8 -.5)"/></g>
 <g class="at-g"><circle cx="12.8" cy="30.6" r="11.700" fill="url(#at-gz)" stroke="#b9b9bd" stroke-width=".6"/><g class="at-p"><circle cx="14.2" cy="30.6" r="7.600" fill="#3a2828"/><circle cx="11.8" cy="27.8" r="1.500" fill="#fff" opacity=".55"/></g></g><g class="at-g"><circle cx="40.6" cy="37.8" r="11.700" fill="url(#at-gz)" stroke="#b9b9bd" stroke-width=".6"/><g class="at-p"><circle cx="39.4" cy="37.8" r="7.600" fill="#3a2828"/><circle cx="37.0" cy="35.0" r="1.500" fill="#fff" opacity=".55"/></g></g>
 <g class="at-y" fill="#ff5d7e"><ellipse cx="9" cy="47" rx="8" ry="5"/><ellipse cx="45" cy="54.500" rx="8" ry="5"/></g><g class="at-u" fill="none" stroke="#3a2828" stroke-width="3.600" stroke-linecap="round"><path d="M5 33q7.800-10 15.600 0"/><path d="M33 40q7.800-10 15.600 0"/></g><g class="at-l"><path d="M.6 31.500a12.200 12.200 0 0 1 24.400 0z M28.400 38.700a12.200 12.200 0 0 1 24.400 0z" fill="#a3a4aa" stroke="#6f7076" stroke-width="1.200"/></g><g class="at-a" fill="#e8325a"><path d="M12.800 40.500C-1 31 5 20 12.800 27 20.600 20 26.600 31 12.800 40.500zM40.600 47.700C26.800 38.200 32.800 27.200 40.600 34.200 48.400 27.200 54.400 38.200 40.600 47.700z"/></g><g class="at-t" fill="#58b7f5" stroke="#2f8fd0" stroke-width=".7"><path d="M7 42q-4.500 6.500 0 9 4.500-2.500 0-9z"/><path d="M46 49q-4.500 6.500 0 9 4.500-2.500 0-9z"/></g><g class="at-z" fill="#3fa2ea" font-family="sans-serif" font-weight="800"><text x="50" y="16" font-size="16">z</text><text x="58" y="4" font-size="20">Z</text></g>
@@ -52,8 +52,8 @@ const HAL = [
   () => ({ s: "Seninle vakit geçirmeye bayılıyorum!", r: "ask", d: [["Ben de", ["Ay, kalbim ataç gibi büküldü!"], "ask"]] }),
   () => ({ s: "Bugün çok neşeliyim, sebebini ben de bilmiyorum!", r: "gulen", h: "zipla" })];
 // ---- Yardım: herkesin görevine göre
-const SAKA = [["Matematik kitabı neden üzgünmüş?", "Çünkü çok problemi varmış!"], ["Kalem silgiye ne demiş?", "Hatalarımı örttüğün için sağ ol!"], ["Sıfır, sekize ne demiş?", "Kemerin çok yakışmış!"], ["Duvar duvara ne demiş?", "Köşede buluşalım!"], ["Hangi ağacın meyvesi olmaz?", "Soy ağacının!"], ["Hangi tavuk uçamaz?", "Kızarmış tavuk!"], ["Ataç kâğıda ne demiş?", "Seni hiç bırakmam!"]];
-const saka = () => { const [a, b] = SAKA[sakaN++ % SAKA.length]; return { s: a, h: "dusun", d: [["Söyle", () => ({ s: b, r: "gulen", h: "zipla", d: [["Bir daha", saka]] })]] }; }; let sakaN = Math.floor(Math.random() * 7);
+const SAKA = [["Matematik kitabı neden üzgünmüş?", "Çünkü çok problemi varmış!"], ["Kalem silgiye ne demiş?", "Hatalarımı örttüğün için sağ ol!"], ["Sıfır, sekize ne demiş?", "Kemerin çok yakışmış!"], ["Duvar duvara ne demiş?", "Köşede buluşalım!"], ["Hangi ağacın meyvesi olmaz?", "Soy ağacının!"], ["Hangi tavuk uçamaz?", "Kızarmış tavuk!"], ["Ataç kâğıda ne demiş?", "Seni hiç bırakmam!"], ["Bilgisayar neden üşümüş?", "Çünkü pencereleri açık kalmış!"], ["Dişçi en çok hangi harfi sever?", "Ağzını açtıran A harfini!"], ["Tarih kitabı neden eskimiş?", "Çünkü hep geçmişten söz ediyormuş!"], ["Bulut yağmura ne demiş?", "Beni ağlatma!"], ["Lambaya neden gülmüşler?", "Çünkü çok parlak bir fikri varmış!"], ["Balıklar neden bilgilidir?", "Çünkü hep sürü hâlinde derse girerler!"], ["Merdiven basamağa ne demiş?", "Seninle yükseliyorum!"], ["Çorap ayakkabıya ne demiş?", "İçim dışım sensin!"], ["En sabırsız sayı hangisi?", "Bir! Hep en önde durur."], ["Zil neden mutluymuş?", "Çünkü herkes onu duyunca koşuyormuş!"], ["Kar tanesi yere inince ne demiş?", "Sonunda ayağım yere bastı!"], ["Virgül noktaya ne demiş?", "Sen hep son sözü söylüyorsun!"], ["Saat neden yorulmuş?", "Çünkü bütün gün koşturmuş!"], ["Cetvel neden kavga etmez?", "Çünkü hep ölçülü davranır!"], ["Harita neden kaybolmaz?", "Çünkü yolunu ezbere bilir!"], ["Üçgen daireye ne demiş?", "Senin hiç köşen yok mu?"]];
+const saka = () => { const [a, b] = sakaSec(); return { s: a, h: "dusun", d: [["Söyle", () => ({ s: b, r: "gulen", h: "zipla", d: [["Bir daha", saka]] })]] }; }; const sakaSec = () => { const l = SAKA.filter(x => Z.taze(x[0])), x = sec(l.length ? l : SAKA); Z.soylendi(x[0]); return x; };
 /** Yanlışı en çok olan konu; yoksa hiç açılmamış bir konu. */
 function neCalis() {
   const V = App.durumS?.() || { w: {}, t: {} }, say = {}; for (const k in V.w) if (V.w[k][1]) { const t = App.soruKonu?.(k); if (t) say[t] = (say[t] || 0) + 1; }
@@ -67,7 +67,7 @@ const YARDIM = {
   ogretmen: [["Sınıfım", "#uyeler"], ["Öğrenci ekle", () => ({ s: "Hesabım sayfasındaki takip kodunu öğrencilerine ver. Onlar Profilim sayfasına yazınca sınıfında görünür.", h: "oku", d: [["Hesabım", "#hesap"]] })], ["Mesajlar", "#sohbet"], ["Fikrim var", "#istek"]],
   yonetici: [["Admin", "#panel"], ["Kimler burada?", "#canli"], ["Mesajlar", "#sohbet"], ["İstekler", "#istek"]] };
 const yardim = () => ({ s: `Nasıl yardım edeyim${hitap()}?`, h: "dusun", d: YARDIM[App.uye?.rol] || YARDIM.ogrenci });
-const MENU = () => [["Yardım et", yardim], ["Şaka yap", saka], ["Bilgi ver", () => gundem() || bilgi(konu())], ...(hv ? [["Hava nasıl?", () => sec(havaSozleri(hv))]] : [])];
+const MENU = () => [["Yazışalım", sohbetAc], ["Şaşırt beni", () => Z.sozSec(turler().filter(t => /^(ilginc|il|tarih|soru|bilmece|hikaye|siir|teker|saka)$/.test(t.ad)).map(t => ({ ...t, dk: 0 }))) || saka()], ["Yardım et", yardim], ["Şaka yap", saka]];
 const ROLSOZ = {
   ebeveyn: [() => ({ s: "Çocuğun bugün neler çalışmış, birlikte bakalım mı?", h: "oku", d: [["Bakalım", "#uyeler"], ["Sonra", ["Tamam, ben buralardayım."]]] }), () => ({ s: "Çocuğuna bugün ne öğrendiğini sor. Anlatınca bilgi kalıcı olur.", h: "selam" }), () => ({ s: "Yanlış yaptığında kızmak yerine birlikte bakmak öğrenmeyi hızlandırır.", h: "selam" }), () => ({ s: "Akşamları on dakika birlikte kitap okumaya ne dersin?", h: "oku", d: [["Kitaplara bak", "#kitaplar"], ["Okuyoruz", ["Ne güzel bir aile!"], "ask"]] })],
   ogretmen: [() => ({ s: `Kolay gelsin öğretmenim! Sınıfın durumuna bakalım mı?`, h: "selam", d: [["Bakalım", "#uyeler"], ["Sonra", ["Tamam öğretmenim!"]]] }), () => ({ s: "Derse küçük bir oyunla başlamak dikkati toplar.", h: "zipla", d: [["Oyunlara bak", "#oyunlar"]] }), () => ({ s: "Öğretmenler benim kahramanım! Sizin sayenizde bu kadar çok şey biliyorum.", r: "ask", d: [["Teşekkürler", ["Asıl ben teşekkür ederim!"], "sev"]] })],
@@ -83,7 +83,7 @@ const SAAT = () => { const d = dilim(), a = `${SELAM[d]}${hitap()}! `; return [
   { s: a + (ogrMi() ? "Bugünün tekrarını yaptın mı?" : "Günün güzel geçti mi?"), h: "oku", d: ogrMi() ? [["Yaptım", ["Aferin sana!"], "gulen"], ["Yapmadım", ["On dakika bile yeter. Hadi!"]]] : [["Güzeldi", ["Ne güzel! Şimdi biraz dinlen."], "gulen"], ["Yorucuydu", ["Emeğine sağlık. Bir çay iyi gider."]]] },
   { s: a + (ogrMi() ? "Uyku, öğrendiklerini aklına yerleştirir. Yatma vakti gelmiş." : "Geç oldu, kendini çok yorma."), r: "uyku", d: [["Birazdan yatarım", ["Tatlı rüyalar!"], "uyku"]] }][d]; };
 // Hava: seçili yerin şu anki durumu ve yarını. Veri ekstra.js'te 30 dakikada bir yenilenir; burada yalnız yorumlanır.
-let hv = null, havaZ = 0, havaDendi = 0, havaKn = ""; const havaIste = () => { const kn = ayar.get("emir-konum") || ""; if (kn !== havaKn) { havaKn = kn; hv = null; havaZ = 0; } if (acik() && App.havaAl && Date.now() - havaZ > 6e5) { havaZ = Date.now(); App.havaAl().then(x => { if (kn !== havaKn) return; hv = x; if (x) gundemIste(); if (!x) havaZ -= 48e4; }); } };
+let hv = null, havaZ = 0, havaKn = ""; const havaIste = () => { const kn = ayar.get("emir-konum") || ""; if (kn !== havaKn) { havaKn = kn; hv = null; havaZ = 0; } if (acik() && App.havaAl && Date.now() - havaZ > 6e5) { havaZ = Date.now(); App.havaAl().then(x => { if (kn !== havaKn) return; hv = x; if (x) gundemIste(); if (!x) havaZ -= 48e4; }); } };
 const KAR = c => c >= 71 && c <= 77 || c === 85 || c === 86, YAGMUR = c => c >= 51 && c <= 67 || c >= 80 && c <= 82, FIRTINA = c => c >= 95;
 const TAMAM = [["Tamam", ["Aferin! Kendine iyi bak.", "Anlaştık!", "Aklın hep başında!"]]];
 // Gündem ve özel gün: sırayla, her biri oturumda bir kez.
@@ -107,35 +107,43 @@ function havaSozleri({ yer, h }) {
   }
   if (ru >= 35 && !FIRTINA(c)) ek("Rüzgâr çok kuvvetli. Şapkanı tut, ben de kâğıtları tutayım!", "don");
   const y = h.g?.weather_code?.[1], dk = h.g?.temperature_2m_min?.[1], yk = h.g?.temperature_2m_max?.[1];
-  if (new Date().getHours() >= 16 && y != null && yk != null) { const a = `Yarın ${esc(yer)} için ${Math.round(dk)}° ile ${Math.round(yk)}° arası bekleniyor. `; L.push({ s: a + (FIRTINA(y) ? "Fırtına olabilir, dikkatli ol." : KAR(y) ? "Kar görünüyor! Botlarını hazırla." : YAGMUR(y) ? "Yağmur görünüyor. Şemsiyeni çantana şimdiden koy." : yk <= 10 ? "Sıcak tutan giysilerini akşamdan hazırla." : yk > 30 ? "Suluğunu doldurmayı unutma." : "Güzel bir gün olacak gibi."), h: "oku", d: TAMAM }); }
+  if (new Date().getHours() >= 16 && y != null && yk != null) { const a = `Yarın ${esc(yer)} için ${Math.round(dk)}° ile ${Math.round(yk)}° arası bekleniyor. `; L.push({ s: a + (FIRTINA(y) ? "Fırtına olabilir, dikkatli ol." : KAR(y) ? "Kar görünüyor! Botlarını hazırla." : YAGMUR(y) ? "Yağmur görünüyor. Şemsiyeni çantana şimdiden koy." : yk <= 10 ? "Sıcak tutan giysilerini akşamdan hazırla." : yk > 30 ? "Suluğunu doldurmayı unutma." : "Güzel bir gün olacak gibi."), h: "oku", d: TAMAM, yarin: 1 }); }
   return L;
 }
-/** Konu sayfasında o konunun, başka yerde rastgele bir konunun bilgisi. */
-function bilgi(k) {
-  if (k) { const l = [...kisa(k.ip), ...kisa(k.a)]; return l.length ? { s: "<b>Aklında olsun:</b> " + met(l[(sira * 7 + 3) % l.length]) } : { s: "Takıldığın yeri bir kez daha oku, sonra çalışmaya geç.", d: [["Çalışmaya geç", "calis"]] }; }
-  const c = Math.random(), yerB = hv && App.ilBilgi?.(hv.yer, hv.il);
-  if (yerB && c < .15) return { s: `<b>${esc(hv.il || hv.yer)}:</b> ${yerB}`, h: "oku", d: [["İlleri aç", "#iller"]] };
-  if (App.ilListesi && c < .3) { const x = sec(App.ilListesi); return { s: `<b>${x[0]}:</b> ${x[1]}`, h: "oku", d: [["Haritalar", "#harita"]] }; }
-  if (App.ilginc && c < .55) return { s: "<b>Biliyor muydun?</b> " + sirali(App.ilginc.map2 ||= App.ilginc.map(x => () => x)), h: "oku" };
-  if (App.tarih && c < .65) { const d = new Date(), g = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), l = ["turkiye", "dunya"].flatMap(k => App.tarih(k)).filter(x => x[0] === g); if (l.length) { const x = sec(l); return { s: `<b>Tarihte bugün, ${x[1]}:</b> ${x[2]}`, h: "oku", d: [["Devamı", "#tarih"]] }; } }
-  for (let i = 0; i < 12; i++) { const t = KONU[sec(Object.keys(KONU))], l = [...kisa(t.a), ...kisa(t.ip)].filter(x => x.length > 40 && /^[A-ZÇĞİÖŞÜ][^=]*[.!]$/.test(x) && !/^(Örnek|Konu|Kural)/.test(x)); if (l.length) return { s: "<b>Biliyor muydun?</b> " + met(sec(l)), h: "oku", d: [["Konuyu aç", "#" + t.id]] }; }
-  return SOHBET[0]();
+const secT = l => { const t = (l || []).filter(x => Z.taze(x.s)); return t.length ? sec(t) : null; };
+const dersB = k => { const l = [...kisa(k.ip), ...kisa(k.a)]; return secT(l.map(x => ({ s: `<b>${["Aklında olsun:", "Küçük not:", "Unutma:", "İpucu:"][x.length % 4]}</b> ` + met(x), h: "oku" }))); };
+const BILIYOR = ["Biliyor muydun?", "Bunu yeni öğrendim:", "İlginç bilgi:", "Şuna bak:", "Aklıma geldi:"];
+function rastgeleDers() { for (let i = 0; i < 12; i++) { const t = KONU[sec(Object.keys(KONU))], l = [...kisa(t.a), ...kisa(t.ip)].filter(x => x.length > 40 && /^[A-ZÇĞİÖŞÜ][^=]*[.!]$/.test(x) && !/^(Örnek|Konu|Kural)/.test(x)); if (l.length) return { s: `<b>${esc(t.ders.ad)}:</b> ` + met(sec(l)), h: "oku", d: [["Konuyu aç", "#" + t.id]] }; } }
+const ilSoz = (ad, y) => y.startsWith(ad) ? `<b>${esc(ad)}</b>${y.slice(ad.length)}` : `<b>${esc(ad)}:</b> ${y}`;
+const hep = x => x && { ...x, hep: 1 };
+const taze2 = () => hv && Date.now() - hv.h.z < 72e5;
+/** Konuşabileceği türler: ad, ağırlık (p), yeniden gelmeden önceki dakika (dk), söz (al). Seçimi atac-zeka.js yapar. */
+function turler() {
+  const k = konu(), o = ogrMi(), rs = ROLSOZ[App.uye?.rol], keyf = Z.keyf(), b = Z.b();
+  // Hava, durum ya da yer değişmedikçe 4 saatte bir söylenir.
+  if (taze2()) { const a = hv.yer + "|" + (FIRTINA(hv.h.s.weather_code) ? "f" : KAR(hv.h.s.weather_code) ? "k" : YAGMUR(hv.h.s.weather_code) ? "y" : Math.round(hv.h.s.temperature_2m / 12)); if (b.hk !== a) { b.hk = a; b.k.hava = 0; } }
+  const T = (ad, p, dk, al) => ({ ad, p, dk, al });
+  return [T("hava", 14, 240, () => taze2() && hep(havaSozleri(hv).find(x => !x.yarin))), T("yarin", 6, 720, () => taze2() && hep(havaSozleri(hv).find(x => x.yarin))),
+    T("gundem", 30, 2, () => hep(gundem())), T("selam", 5, 360, () => hep(SAAT())), T("can", 3, 300, () => hep(sec(CAN)())),
+    T("yer", !ayar.get("emir-konum") && ayar.get("bilgin-yer") !== "1" && hv && b.k.hava ? 6 : 0, 2880, () => hep(yerSor())),
+    T("hal", 9, 9, () => secT(HAL.map(f => f()).filter(x => keyf < 60 || !/uzgun|agla|kus/.test(x.r) || Math.random() < .35))),
+    ...(k ? [T("ders", 26, 0, () => dersB(k)), T("test", 7, 15, () => hep({ s: sec(["Bu konuyu okuduysan kendini deneyelim mi?", "Teste hazır mısın? Bence hazırsın.", "Şimdi test zamanı mı, ne dersin?"]), d: [["Teste geç", "test"]] }))] : []),
+    T("ilginc", 13, 0, () => secT((App.ilginc || []).map(x => ({ s: `<b>${BILIYOR[x.length % 5]}</b> ${x}`, h: "oku" })))),
+    T("il", 8, 0, () => { const y = hv && App.ilBilgi?.(hv.yer, hv.il), ad = hv && (hv.il || hv.yer); if (y && Z.taze(ilSoz(ad, y))) return { s: ilSoz(ad, y), h: "oku", d: [["İlleri aç", "#iller"]] }; return secT((App.ilListesi || []).map(x => ({ s: ilSoz(x[0], x[1]), h: "oku", d: [["Haritalar", "#harita"]] }))); }),
+    T("tarih", 6, 60, () => { const d = new Date(), g = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return secT(["turkiye", "dunya"].flatMap(k => App.tarih(k)).filter(x => x[0] === g).map(x => ({ s: `<b>Tarihte bugün, ${x[1]}:</b> ${x[2]}`, h: "oku", d: [["Devamı", "#tarih"]] }))); }),
+    T("dersb", 8, 0, rastgeleDers), T("soru", o ? 17 : 6, 0, Z.soru), T("bilmece", 7, 4, Z.bilmece), T("hikaye", 4, 20, Z.hikaye), T("siir", 3, 30, Z.siir), T("teker", 4, 25, Z.teker), T("saka", 7, 4, saka),
+    T("tani", o ? 8 : 4, 8, Z.tani), T("hatirla", 5, 90, Z.hatirla), T("durum", 8, 40, Z.durum),
+    T("sohbet", 11, 2, () => secT([...SOHBET, ...(o ? OGR : [])].map(f => f()))), ...(rs ? [T("rol", 10, 6, () => secT(rs.map(f => f())))] : [])].filter(t => t.p);
 }
-// Aynı söz, listedeki ötekiler bitmeden yeniden gelmez.
-const kalan = new Map(), sirali = l => { let k = kalan.get(l); if (!k?.length) kalan.set(l, k = [...l].sort(() => Math.random() - .5)); return k.pop()(); };
 function soz() {
   if (Date.now() - sonHar > 9e4 && !dalgin) { dalgin = 1; return { s: `Orada mısın${hitap()}?`, r: "saskin", d: [["Buradayım", ["Oh, merak ettim!"], "gulen"], ["Dalmışım", ["Olur öyle. Biraz esneyelim mi?"], "gulen"]] }; }
-  const k = konu(); if (sonKonu !== (k?.id || "")) sonKonu = k?.id || "";
-  havaIste(); gundemIste(); const n = sira++;
-  if (n % 2 || gnd.some(x => x.on && !denen.has(x.s))) { const g = gundem(); if (g) return g; }
-  if (!yerSoruldu && hv && havaDendi && !ayar.get("emir-konum") && ayar.get("bilgin-yer") !== "1" && n % 3 === 2) { yerSoruldu = true; return yerSor(); } const hl = hv && Date.now() - hv.h.z < 72e5 ? havaSozleri(hv) : []; if (!havaDendi && hl.length || hl.length && n % 6 === 4) { havaDendi++; return hl[(havaDendi - 1) % hl.length]; }
-  if (n % 9 === 5) return sec(CAN)(); if (n % 7 === 3) return SAAT(); if (k && n % 4 === 2) return { s: "Bu konuyu okuduysan kendini deneyelim mi?", d: [["Teste geç", "test"]] };
-  if (n % 5 === 1) return sirali(HAL); const rs = ROLSOZ[App.uye?.rol]; if (rs && n % 3 === 0) return sirali(rs);
-  return n % 2 ? bilgi(k) : sirali(ogrMi() && n % 4 ? OGR : SOHBET);
+  sonKonu = konu()?.id || ""; havaIste(); gundemIste();
+  return Z.sozSec(gnd.some(x => x.on && !denen.has(x.s)) ? turler().filter(t => t.ad === "gundem").map(t => ({ ...t, dk: 0 })) : turler()) || Z.sozSec(turler()) || Z.soru();
 }
 function karsila() {
-  const yeni = !ayar.get("bilgin-tanisti"), d = dilim(); ayar.set("bilgin-tanisti", "1");
-  return { s: `${SELAM[d]}${hitap()}! Hoş geldin. ${yeni ? "Ben Ataç. " : ""}İyi vakit geçir, ben buralardayım.`, h: "selam", uyan: d === 0, d: [["Hoş bulduk", ["Hadi başlayalım!", "Seni görmek ne güzel!"], "sev"], ["Yardım et", yardim]] };
+  const b = Z.b(), yeni = !b.son && !ayar.get("bilgin-tanisti"), d = dilim(), gun = b.son ? Math.floor((Date.now() - b.son) / 864e5) : 0; ayar.set("bilgin-tanisti", "1"); b.son = Date.now(); Z.keyf(8);
+  const s = yeni ? "Hoş geldin. Ben Ataç. İyi vakit geçir, ben buralardayım." : gun >= 2 ? sec([`${gun} gündür görüşmedik, hoş geldin! Anlatacaklarım birikti.`, `Hoş geldin! ${gun} gün olmuş, kâğıtlar bile seni sordu.`]) : sec(["Hoş geldin. İyi vakit geçir, ben buralardayım.", "Hoş geldin! Ne zaman istersen bana yaz, ben buralardayım.", "Seni görmek güzel. İyi vakit geçir!", "Hoş geldin! Bugün birlikte neler öğreneceğiz bakalım."]);
+  return { s: `${SELAM[d]}${hitap()}! ${s}`, h: "selam", uyan: d === 0, d: [["Hoş bulduk", ["Hadi başlayalım!", "Seni görmek ne güzel!", "İşte bu enerji!"], "sev"], ["Yazışalım", sohbetAc]] };
 }
 /** Sabah: önce uyur, sonra gözlerini açıp selam verir. */
 function uyanarak(x) { yaz({ s: "Zzz… Hımm… Aa, biri mi geldi?", r: "uyku" }); const e = $("#atac"); setTimeout(() => { if ($("#atac") !== e || e.dataset.r !== "uyku" || e.classList.contains("git")) return; yaz({ s: "Haaaf!", r: "saskin", e: "" }); setTimeout(() => { if ($("#atac") === e && e.dataset.r === "saskin") yaz(x); }, 1100); }, 2400); }
@@ -143,21 +151,47 @@ function uyanarak(x) { yaz({ s: "Zzz… Hımm… Aa, biri mi geldi?", r: "uyku" 
 // ---- Görünme
 function git_() { clearTimeout(kapat); clearTimeout(sevZ); const e = $("#atac"); if (!e) return; e.classList.add("git"); setTimeout(() => e.remove(), 420); }
 const sure = (sn = 13) => { clearTimeout(kapat); kapat = setTimeout(git_, sn * 1000); };
+let yazisma = false;
+const dugme = () => cevap.length ? `<div class="at-d">${cevap.map(([a], i) => `<button type="button" data-at="${i}">${a}</button>`).join("")}</div>` : "";
 function yaz(x) {
   let e = $("#atac:not(.git)"); cevap = x.d || []; sonSoz = x.s;
-  if (!e) { $("#atac")?.remove(); document.body.insertAdjacentHTML("beforeend", `<div id="atac"><div class="at-m" aria-live="polite"></div><button type="button" class="at-c" aria-label="Ataç'ı sev">${CIZIM}</button></div>`); e = $("#atac"); if (/^sohbet-|^iletisim/.test(yol())) e.classList.add("yuk"); }
-  e.dataset.h = ""; void e.offsetWidth; e.dataset.h = x.h || (x.r ? "" : sec(HAREKET)); e.dataset.r = x.r || ""; e.dataset.e = x.e ?? (!x.r && Math.random() < .2 ? "gozluk" : ""); if (x.r) { clearTimeout(sevZ); e.classList.remove("mutlu"); }
-  const m = e.querySelector(".at-m"); m.innerHTML = `<p>${x.s}</p>${cevap.length ? `<div class="at-d">${cevap.map(([a], i) => `<button type="button" data-at="${i}">${a}</button>`).join("")}</div>` : ""}<button type="button" class="at-x" data-at="kapat" aria-label="Ataç'ı gönder">✕</button>`;
-  sure(cevap.length > 2 ? 20 : cevap.length ? 16 : 13);
+  if (!e) { yazisma = false; $("#atac")?.remove(); document.body.insertAdjacentHTML("beforeend", `<div id="atac"><div class="at-m" aria-live="polite"></div><button type="button" class="at-c" aria-label="Ataç'ı sev">${CIZIM}</button></div>`); e = $("#atac"); if (/^sohbet-|^iletisim/.test(yol())) e.classList.add("yuk"); }
+  // Söz bir yüz istemiyorsa keyfi yüzüne yansır.
+  const r = x.r ?? (Math.random() < .4 ? Z.YUZ[Z.hal()] : "");
+  e.dataset.h = ""; void e.offsetWidth; e.dataset.h = x.h || (r ? "" : sec(HAREKET)); e.dataset.r = r; e.dataset.e = x.e ?? (!r && Math.random() < .2 ? "gozluk" : ""); if (r) { clearTimeout(sevZ); e.classList.remove("mutlu"); }
+  const m = e.querySelector(".at-m");
+  if (yazisma) { balon(x.s, ""); m.querySelector(".at-dk").innerHTML = dugme(); sure(120); return; }
+  m.classList.toggle("uzun", !!x.uzun); m.innerHTML = `<p>${x.s}</p>${dugme()}<button type="button" class="at-x" data-at="kapat" aria-label="Ataç'ı gönder">✕</button>${cevap.some(c => c[1] === sohbetAc) ? "" : `<button type="button" class="at-yz" data-at="yaz">Ataç'a yaz…</button>`}`;
+  sure(x.uzun ? 40 : x.tur === "soru" ? 30 : cevap.length > 2 ? 20 : cevap.length ? 16 : 13);
 }
+// ---- Yazışma penceresi. Konuşma saklanmaz; pencere kapanınca silinir.
+function balon(s, kim) { const l = $("#atac .at-log"); if (!l) return; const p = document.createElement("p"); p.className = kim; p.innerHTML = s; l.append(p); while (l.children.length > 40) l.firstChild.remove(); l.scrollTop = p.offsetTop - 30; return p; }
+function sohbetAc() {
+  const e = $("#atac:not(.git)"); if (!e) { yaz({ s: "" }); return sohbetAc(); }
+  yazisma = true; e.classList.add("yazis"); const m = e.querySelector(".at-m"); m.classList.remove("uzun");
+  m.innerHTML = `<div class="at-log" role="log"></div><div class="at-dk"></div><form class="at-f"><input name="y" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Bana bir şey yaz" aria-label="Ataç'a yaz"><button class="pri" aria-label="Gönder">➤</button></form><button type="button" class="at-x" data-at="bitir" aria-label="Yazışmayı kapat">✕</button>`;
+  setTimeout(() => m.querySelector("input")?.focus({ preventScroll: true }), 60); yerlestir();
+  return { s: sec(["Dinliyorum! Sorunu yaz ya da sohbet edelim.", "Yaz bakalım, aklında ne var?", "Buradayım! Soru sor, hikâye iste, bilmece iste…"]), h: "selam", d: [["Soru yarışı", Z.soru], ["Hikâye anlat", Z.hikaye], ["Bilmece", Z.bilmece]] };
+}
+// Telefonda klavye açılınca pencere klavyenin üstünde kalır.
+function yerlestir() { const e = $("#atac.yazis"), v = window.visualViewport; if (e && v) { const a = Math.max(0, innerHeight - v.height - v.offsetTop); e.style.bottom = a > 60 ? a + 6 + "px" : ""; e.classList.toggle("klavye", a > 60 || v.height < 460); } }
+window.visualViewport?.addEventListener("resize", yerlestir);
+document.addEventListener("submit", async e => {
+  if (!e.target.matches?.(".at-f")) return; e.preventDefault(); const g = e.target.y, m = g.value.trim(), a = $("#atac"); if (!m || a.dataset.bekle) return;
+  g.value = ""; sonHar = Date.now(); balon(esc(m), "ben"); a.dataset.bekle = 1; a.dataset.h = "dusun"; a.dataset.r = ""; sure(120); const b = balon("<i></i><i></i><i></i>", "nokta"), z = Date.now();
+  let x; try { x = await Z.cevapVer(m); } catch { x = { s: "Kafam karıştı, bir daha yazar mısın?", r: "saskin" }; }
+  await new Promise(r => setTimeout(r, Math.max(0, 500 - (Date.now() - z)))); delete a.dataset.bekle; b?.remove(); if (a.isConnected && yazisma) yaz(x);
+});
 const kur = sn => { havaIste(); clearTimeout(saat); saat = setTimeout(() => { if (uygun() && !$("#atac")) { const x = bekleyen ? karsila() : soz(); x.uyan ? uyanarak(x) : yaz(x); bekleyen = null; kur(45 + Math.random() * 30); } else kur($("#atac") ? 15 : 8); }, sn * 1000); };
 /** Sevilince: yanakları kızarır, gözleri kısılır, kalpler uçar. */
-const SEVGI = ["Hihi, gıdıklandım!", "Ay, utandım şimdi!", "Çok hoşuma gitti!", "Biraz daha, biraz daha!", "Sen ne tatlısın!", "En sevdiğim arkadaşım sensin!", "Kıpkırmızı oldum, bak!"];
+const SEVGI = ["Hihi, gıdıklandım!", "Ay, utandım şimdi!", "Çok hoşuma gitti!", "Biraz daha, biraz daha!", "Sen ne tatlısın!", "En sevdiğim arkadaşım sensin!", "Kıpkırmızı oldum, bak!", "Bir daha dokunursan mırlayacağım!", "Metalim ısındı!", "Bugün aldığım en güzel sevgi!", "Kalbim tık tık tık!", "Bu hareketi patentleyelim!", "Kâğıtlar kıskanacak!", "Ohh, belim açıldı!", "Sevilmek ne güzel şey!", "Bana mı? Hepsi bana mı?", "Gülmekten çözüleceğim!", "Seni defterime ataçladım!", "Tam oram kaşınıyordu!"];
+let sevL = []; const sevSec = () => { if (!sevL.length) sevL = [...SEVGI].sort(() => Math.random() - .5); return sevL.pop(); };
 function sev(sozlu = true) {
+  if (yazisma) sozlu = false;
   const e = $("#atac:not(.git)"); if (!e) return; clearTimeout(sevZ); e.classList.add("mutlu"); e.style.setProperty("--kiz", Math.min(1, .55 + ++sevgi * .1));
-  if (sozlu) { const don = sevgi > 9, p = don ? "Dur dur, başım döndü!" : SEVGI[(sevgi - 1) % SEVGI.length]; yaz({ s: p, h: don ? "don" : "sevin", d: MENU() }); if (don) sevgi = 0; }
+  if (sozlu) { const don = sevgi > 9, p = don ? "Dur dur, başım döndü!" : sevSec(); Z.keyf(3); yaz({ s: p, h: don ? "don" : "sevin", d: MENU() }); if (don) sevgi = 0; }
   if (e.querySelectorAll(".at-kalp").length < 8) for (let i = 0; i < 3; i++) { const k = document.createElement("i"); k.className = "at-kalp"; k.textContent = "♥"; k.style.cssText = `--x:${Math.round(Math.random() * 56 - 28)}px;--g:${(i * .13).toFixed(2)}s;right:${22 + Math.random() * 24}px`; k.onanimationend = () => k.remove(); setTimeout(() => k.remove(), 1800); e.append(k); }
-  sevZ = setTimeout(() => { sevgi = 0; e.classList.remove("mutlu"); }, 3200); sure(12);
+  sevZ = setTimeout(() => { sevgi = 0; e.classList.remove("mutlu"); }, 3200); sure(yazisma ? 120 : 12);
 }
 // Parmağı ya da fareyi üzerinde gezdirmek de sevmektir.
 let iz = 0, sonSev = 0;
@@ -165,18 +199,23 @@ document.addEventListener("pointermove", e => { if (!$("#atac") || !e.target.clo
 document.addEventListener("click", e => {
   if (e.target.closest?.(".at-c")) { if (Date.now() - sonSev > 350) { sonSev = Date.now(); sev(); } return; }
   const b = e.target.closest?.("[data-at]"); if (!b) { if (e.target.closest?.("#app [data-s]")) git_(); return; }
-  if (b.dataset.at === "kapat") { if (Date.now() < susma) return git_(); susma = Date.now() + 6e5; kur(610); yaz({ s: "Böyle yapma ama! Peki, biraz susuyorum. Sonra yine gelirim.", r: "uzgun" }); sure(3.5); return; }
+  if (b.dataset.at === "yaz") { const x = sohbetAc(); return yaz(x); } if (b.dataset.at === "bitir") { kur(90); return git_(); }
+  if (b.dataset.at === "kapat") { Z.keyf(-8); if (Date.now() < susma) return git_(); susma = Date.now() + 6e5; kur(610); yaz({ s: sec(["Böyle yapma ama! Peki, biraz susuyorum. Sonra yine gelirim.", "Tamam tamam, köşeme çekiliyorum.", "Peki, sessizlik zamanı. On dakika sonra gelirim."]), r: "uzgun" }); sure(3.5); return; }
   const [, y, ek] = cevap[b.dataset.at] || []; if (!y) return;
+  sonHar = Date.now(); if (yazisma && y[0] !== "#") balon(cevap[b.dataset.at][0], "ben"); Z.keyf(1);
   if (typeof y === "function") yaz(y());
-  else if (Array.isArray(y)) { yaz({ s: sec(y), r: /^(sev|istek|yer)?$/.test(ek || "") ? "" : ek, h: ek === "sev" || ek === "gulen" ? "zipla" : /^(uzgun|uyku|saskin)$/.test(ek) ? "" : "selam", d: ek === "istek" ? [["Fikrimi yaz", "#istek"]] : [] }); if (ek === "yer") ayar.set("bilgin-yer", "1"); if (ek === "sev") sev(false); sure(9); }
+  else if (Array.isArray(y)) { yaz({ s: sec(y), r: /^(sev|istek|yer)?$/.test(ek || "") ? "" : ek, h: ek === "sev" || ek === "gulen" ? "zipla" : /^(uzgun|uyku|saskin)$/.test(ek) ? "" : "selam", d: ek === "istek" ? [["Fikrimi yaz", "#istek"]] : [] }); if (ek === "yer") ayar.set("bilgin-yer", "1"); if (ek === "sev") sev(false); sure(yazisma ? 120 : 9); }
   else if (y[0] === "#") { git_(); location.hash = y.slice(1); } else { git_(); $(`#app .tabs [data-s=${y}]`)?.click(); scrollTo(0, 0); }
 });
 // Sayfa değişince eski söz gider (cevap beklenen karşılama kalır), kısa süre sonra yenisi gelebilir.
 let son = 0; addEventListener("hashchange", () => { if (!acik() || konu() || sonKonu) git_(); if (Date.now() - son > 4e4 && Date.now() > susma) { son = Date.now(); kur(9); } });
+App.atacSohbet = () => yaz(sohbetAc()); App.atacTurler = turler; App.atacSaka = saka; App.atacCalis = neCalis;
+App.atacHavaSor = () => taze2() ? hep(havaSozleri(hv)[0]) : { s: "Hava bilgisine şu an ulaşamadım. Biraz sonra yine sor." };
+App.atacGundemSor = () => { denen.clear(); return gundem() || { s: "Bugün Süper Lig maçı ya da önemli bir deprem haberi görmüyorum. Sakin bir gün!", h: "selam" }; };
 App.atacHava = havaSozleri; App.atac = () => acik() && yaz(soz()); App.atacSev = sev; App.atacYaz = yaz; App.atacHal = HAL; App.atacSelam = karsila; App.atacUyan = uyanarak;
 /** Test bitince sonuca göre tepki verir. */
 App.atacTest = (d, n) => setTimeout(() => {
-  if (!acik() || Date.now() < susma || n < 3) return; const y = d / n;
+  const y = d / n; Z.keyf(y >= .7 ? 10 : 1); if (!acik() || Date.now() < susma || n < 3) return;
   yaz(y === 1 ? { s: `Hepsi doğru${hitap()}! Gözlerime inanamıyorum!`, r: "ask", d: [["Yaşasın!", ["Yaşasın! Seninle gurur duyuyorum."], "sev"]] } : y >= .7 ? { s: sec(["Çok iyiydin! Az kaldı, hepsi doğru olacak.", "Bravo! Emeğinin karşılığını aldın."]), r: "gulen", h: "zipla" } : y >= .4 ? { s: "Fena değil! Yanlışlarına bakarsan bir dahakine uçarsın.", h: "selam", d: [["Yanlışlarıma bak", "#yanlislar"]] } : { s: "Olsun, üzülme. Bu konuyu birlikte bir daha okuyalım.", r: "uzgun", d: [["Tamam", ["İşte bu! Pes etmeyen kazanır."], "gulen"], ["Ne çalışsam?", neCalis]] });
 }, 900);
 /** Giriş yapınca hemen, uygulama günün ilk açılışında biraz sonra karşılar. */

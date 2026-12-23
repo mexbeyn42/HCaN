@@ -200,9 +200,11 @@ App.internet = async m => {
 };
 App.aranabilir = m => !!aramaSozu(m);
 App.tarih = k => TARIH[k].trim().split("\n").map(l => l.split("|"));
+App.tehlikeli = m => TEHLIKE.test(sade(m)) || UYGUNSUZ.test(sade(m));
 App.cevapla = async m => {
   const s = sade(m).trim();
   if (TEHLIKE.test(s)) return { m: "Bunu yazman çok iyi oldu. Yalnız değilsin ve bu senin suçun değil. Hemen güvendiğin bir büyüğüne (annene, babana ya da öğretmenine) anlat. Acil bir tehlike varsa 112'yi ara." };
+  if (UYGUNSUZ.test(s)) return { m: "Bu konuda konuşamam. Merak ettiğin bir şey varsa annene, babana ya da öğretmenine sor." };
   if (/^(merhaba|selam|günaydın|iyi günler|iyi akşamlar)[\s!.,]*(emir)?[\s!.]*$/.test(s)) return { m: "Merhaba! Ders sorusu, işlem ya da sözcük sorabilirsin. \"Neler sorabilirim\" yazarsan anlatırım." };
   if (/^(teşekkür|sağ ?ol)/.test(s)) return { m: "Rica ederim. Başka sorun olursa buradayım." };
   const yardim = () => { const y = /(nasıl|nerede|nereden|unuttum|değiş|ekle|neler|kimsin|yardım|nedir bu|yapabilir)/.test(s) && YARDIM.find(x => x[0].test(s)); return y ? { m: y[1], baglar: y[2] } : null; };
