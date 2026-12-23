@@ -536,3 +536,4 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 #app .w>.fb.g{background:var(--okbg);border-color:var(--ok)}#app .w>.fb.b{background:var(--nobg);border-color:var(--red)}
 #app #ue{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
 #app .w form:has(>.q){padding:12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:4px}#app .w .row:has(>b:first-child):not(.cl *):not(form *){padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+#app .w .row>p{margin:0;max-width:none;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:4px}
