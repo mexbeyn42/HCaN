@@ -91,13 +91,15 @@ const SEKME = {
 
 // ---- Kabuk: mavi çubuk, sol menü (telefonda soldan açılır), sayfa
 const MENU = [
-  ["Kurulumlar", "gorunum", [["ayarlar", "Genel ayarlar", "Duyuru, yeni kayıt"], ["karsilama", "Karşılama ve bakım", "Giriş ekranı yazısı, bakım modu"], ["guvenlik", "Güvenlik ve önbellek", "Google bot doğrulaması, hız"]]],
-  ["İçerik ve duyurular", "yenik", [["#yayinla", "Bildirim yayınla", "Üyelerin ziline gider"], ["#duyurular", "Yayınlanan bildirimler", "Düzenle, sil"], ["#istek", "Üye istekleri", "Oku ve cevapla"]]],
-  ["İletişim yolları", "sohbet", [["#iletisim", "Yönetime yazılanlar", "Üyelerin sana mesajları"], ["#sohbet-denetim", "Mesaj denetimi", "Şikâyet edilen mesajlar"]]],
-  ["Kullanıcılar", "kisi", [["uyeler", "Kullanıcıları listele", "Ara, düzenle, yeni üye ekle"], ["bekleyen", "Onay bekleyenler", "Yeni kayıtlar"], ["#canli", "Şu anki ziyaretçiler", "Kim, hangi sayfada"]]],
-  ["Gruplar ve izinler", "rehber", [["gruplar", "Kullanıcı grupları", "Yeni grup aç, düzenle"], "İzinler", ["izinler", "Kullanıcı grubu izinleri", "Grup seç; Evet, Hayır ya da Asla"], ["kisi", "Kullanıcı izinleri", "Tek bir üyeye özel izin"], ["oyunlar", "Oyun izinleri", "Hangi oyun kime açık"], ["analiz", "İzin analizi yap", "Bir üye neye, neden girebiliyor"], "Yöneticiler", ["yetkili", "Yetki verilen üyeler", "Yönetici olmadan yetki alanlar"], ["yonetici", "Yöneticiler", "Tam yetkililer"]]],
-  ["İstatistik ve araçlar", "ilerleme", [["istatistik", "Çalışma istatistikleri", "En çok çalışanlar, son testler"]]],
-  ["Kayıtlar", "tarih", [["#gunluk", "Günlük ziyaretçiler", "Tekil ziyaretçi, üyeler, sayfalar"], ["girisler", "Giriş kayıtları", "Cihaz, IP, konum"], ["islem", "Yönetici işlemleri", "Panelde yapılan değişiklikler"]]]
+  ["Kurulumlar", "ayarla", [["ayarlar", "Genel ayarlar", "Duyuru ve yeni üye kaydı.", "gorunum"], ["karsilama", "Karşılama ve bakım", "Giriş ekranındaki yazı; uygulamayı geçici olarak kapatma.", "kilit"], ["guvenlik", "Güvenlik ve önbellek", "Google bot doğrulaması ve hız ayarları.", "kalkan"]]],
+  ["İçerik ve duyurular", "yenik", [["#yayinla", "Bildirim yayınla", "Üyelerin ziline giden duyuru yaz.", "bayrak"], ["#duyurular", "Yayınlanan bildirimler", "Düzenle ya da sil.", "katman"], ["#istek", "Üye istekleri", "Üyelerin yazdığı istekleri oku ve cevapla.", "istek"]]],
+  ["İletişim yolları", "sohbet", [["#iletisim", "Yönetime yazılanlar", "Üyelerin sana gönderdiği mesajlar.", "sohbet"], ["#sohbet-denetim", "Mesaj denetimi", "Şikâyet edilen mesajlar.", "ara"]]],
+  ["Kullanıcılar", "kisi", [["uyeler", "Kullanıcıları listele", "Ara, düzenle, yeni üye ekle.", "rehber"], ["bekleyen", "Onay bekleyenler", "Yeni kayıtları incele.", "kisi"]]],
+  ["Gruplar ve izinler", "rehber", [["gruplar", "Kullanıcı grupları", "Yeni grup aç, düzenle.", "rehber"], "İzinler", ["izinler", "Kullanıcı grubu izinleri", "Grup seç; Evet, Hayır ya da Asla.", "katman"], ["kisi", "Kullanıcı izinleri", "Tek bir üyeye özel izin.", "kisi"], ["oyunlar", "Oyun izinleri", "Hangi oyun kime açık.", "oyunlar"], ["analiz", "İzin analizi yap", "Bir üye neye, neden girebiliyor.", "ara"], "Yöneticiler", ["yetkili", "Yetki verilen üyeler", "Yönetici olmadan yetki alanlar.", "bayrak"], ["yonetici", "Yöneticiler", "Tam yetkililer.", "kilit"]]],
+  ["Ziyaretçiler", "gunluk", [["#canli", "Şu anki ziyaretçiler", "Kim, hangi sayfaya bakıyor.", "cevrim"], ["#gunluk", "Günlük ziyaretçiler", "Tekil ziyaretçi, giriş yapan üyeler ve sayfalar.", "gunluk"]]],
+  ["Sunucu durumu", "sunucu", [["sunucu", "Sunucu durumu", "Kaplanan ve boş alan, sürümler, dosyalar.", "sunucu"]]],
+  ["İstatistikler", "ilerleme", [["istatistik", "Çalışma istatistikleri", "En çok çalışanlar ve son testler.", "ilerleme"]]],
+  ["Kayıtlar", "tarih", [["girisler", "Giriş kayıtları", "Cihaz, IP ve konum.", "tarih"], ["islem", "Yönetici işlemleri", "Panelde yapılan değişiklikler.", "ayarla"]]]
 ];
 const yer = k => k[0] === "#" ? k : "#panel-" + k, ogeler = m => m[2].filter(Array.isArray), bul = k => { const m = MENU.find(m => ogeler(m).some(o => o[0] === k)); return m && { grup: m, oge: ogeler(m).find(o => o[0] === k) }; };
 const ok = `<svg class="sg ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -110,15 +112,50 @@ const satirU = (x, h, alt, sag = "") => `<a class="usat" href="${h}">${App.kisi.
 const suz = (kutu, sec, l) => { kutu.oninput = () => { const q = duz(kutu.value); l().querySelectorAll(sec).forEach(e => { e.hidden = !!q && !duz(e.dataset.f || e.textContent).includes(q); }); }; };
 const saat = z => new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
-function kabuk(k, arg) {
-  const b = bul(YUV[k] || k);
-  app.innerHTML = `<div class="acp"><div class="acp-c"><button type="button" id="acm" aria-expanded="false" aria-controls="acn">${simge("menu")}<span>Menü</span></button><a href="#panel" aria-label="Panel ana sayfası">${simge("ana")}</a><b>Yönetici paneli</b><a href="#panel-guvenlik" aria-label="Güvenlik">${simge("gorunum")}</a><a href="#panel-uyeler" aria-label="Üye ara">${simge("ara")}</a></div>
-  <nav id="acn" aria-label="Panel menüsü"><div class="acn-b"><b>Menü</b><button type="button" id="ack" aria-label="Menüyü kapat">✕</button></div>${MENU.map(m => `<details name="acn"${m === b?.grup ? " open" : ""}><summary>${simge(m[1])}<span>${m[0]}</span>${ok}</summary><div>${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}"${o === b?.oge ? ' aria-current="page"' : ""}>${o[1]}</a>` : `<b>${o}</b>`).join("")}</div></details>`).join("")}</nav><div id="acg"></div>
-  <div class="acp-i"><h1 class="konum-gizli">${b ? b.oge[1] : "Yönetici paneli"}</h1><div id="yp"><p>Yükleniyor...</p></div></div></div>`;
-  const n = $("#acn"), ac = a => { n.classList.toggle("acik", a); $("#acg").classList.toggle("acik", a); $("#acm").setAttribute("aria-expanded", a); if (a) $("#ack").focus({ preventScroll: true }); };
-  $("#acm").onclick = () => ac(!n.classList.contains("acik")); $("#ack").onclick = $("#acg").onclick = () => ac(false); n.onkeydown = e => { if (e.key === "Escape") { ac(false); $("#acm").focus(); } };
-  return $("#yp");
+// Panelin kendi çerçevesi: uygulamanın üst şeridi ve alt bölümü gizlenir, yerine mavi çubuk ve sol menü gelir (stil.css .yonet).
+const kok = document.documentElement, IZ = "bilgin-yonet", renk_ = document.querySelector("meta[name=theme-color]"), eskiRenk = renk_?.content;
+function cubukKur() {
+  if ($("#acc")) return; const d = document.createElement("div"); d.id = "acw";
+  d.innerHTML = `<div id="acc"><button type="button" id="acm" aria-label="Panel menüsü" aria-expanded="false" aria-controls="acn">${simge("menu")}</button><a href="#panel" aria-label="Panel ana sayfası">${simge("ana")}</a><b>Yönetim</b><a href="#panel-sunucu" aria-label="Sunucu durumu">${simge("sunucu")}</a><a href="#panel-uyeler" aria-label="Üye ara">${simge("ara")}</a><a href="#ana" class="acx">${simge("cikis")}<span>Uygulama</span></a></div><nav id="acn" aria-label="Panel menüsü"><div class="acn-b"><b>Menü</b><button type="button" id="ack" aria-label="Menüyü kapat">✕</button></div>${MENU.map(m => `<details name="acn"><summary>${simge(m[1])}<span>${m[0]}</span>${ok}</summary><div>${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}" data-o="${o[0]}">${o[1]}</a>` : `<b>${o}</b>`).join("")}</div></details>`).join("")}</nav><div id="acg"></div>`;
+  app.before(d); const n = $("#acn"), ac = a => { n.classList.toggle("acik", a); $("#acg").classList.toggle("acik", a); $("#acm").setAttribute("aria-expanded", a); if (a) $("#ack").focus({ preventScroll: true }); };
+  $("#acm").onclick = () => ac(!n.classList.contains("acik")); $("#ack").onclick = $("#acg").onclick = () => ac(false); n.onkeydown = e => { if (e.key === "Escape") { ac(false); $("#acm").focus(); } }; d.kapat = () => ac(false);
 }
+/** Her sayfa geçişinde çağrılır. Panelden açılan uygulama sayfaları (ziyaretçiler, istekler, üye) da panel çerçevesinde kalır. */
+App.cerceve = h => {
+  const ic = yon() && (/^panel(-|$)/.test(h) || kok.classList.contains("yonet") && (!!bul("#" + h) || /^uye-/.test(h)));
+  kok.classList.toggle("yonet", ic); if (renk_) renk_.content = ic ? "#0f578a" : eskiRenk; try { ic ? sessionStorage.setItem(IZ, "#" + h) : sessionStorage.removeItem(IZ); } catch {}
+  if (!ic) return $("#acw")?.remove(); cubukKur(); $("#acw").kapat();
+  const k = h.match(/^panel-([a-z]+)/)?.[1], o = /^uye-/.test(h) ? "uyeler" : k ? YUV[k] || k : "#" + h, g = k === "bolum" ? MENU[+h.split("-")[2]] : bul(o)?.grup;
+  document.querySelectorAll("#acn [data-o]").forEach(a => { a.dataset.o === o ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+  document.querySelectorAll("#acn details").forEach((d, i) => { d.open = MENU[i] === g; });
+};
+function kabuk(k) {
+  const b = bul(YUV[k] || k); App.cerceve(location.hash.slice(1) || "panel");
+  app.innerHTML = `<div class="acp-i"><h1 class="konum-gizli">${b ? b.oge[1] : "Yönetici paneli"}</h1><div id="yp"><p>Yükleniyor...</p></div></div>`; return $("#yp");
+}
+
+// ---- Sunucu durumu: Supabase (emir_sunucu) ve GitHub'ın herkese açık bilgileri
+const GH = "https://api.github.com/repos/mexbeyn42/HCaN", SQL2 = "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/sunucu.sql", MB = 1048576;
+const boy = b => b >= 1024 * MB ? (b / MB / 1024).toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " GB" : b >= MB ? (b / MB).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " MB" : Math.ceil(b / 1024).toLocaleString("tr-TR") + " KB";
+const blok = (ad, ic, ek = "") => `<section class="blk"><h2>${ad}${ek}</h2>${ic}</section>`, ds = (a, b) => `<div class="blk-s"><span>${a}</span><b>${b}</b></div>`;
+const kur2 = `<div class="blk-i"><b>Bu bölüm için küçük bir kurulum gerekiyor.</b><br>1. <a href="${SQL2}" target="_blank" rel="noopener">Kurulum dosyasını aç</a>, tamamını kopyala.<br>2. <a href="${EDITOR}" target="_blank" rel="noopener">SQL Editor'ü aç</a>, yapıştır, <b>Run</b>'a bas.<br>3. Bu sayfayı yenile.</div>`;
+const olcek = (ad, b, sinir, not, bag) => { const y = b / sinir * 100, h = y >= 90 ? "kot" : y >= 70 ? "dik" : ""; return `<div class="olc ${h}"><p><b>${ad}</b><span>${boy(b)} / ${boy(sinir)}</span></p><div class="olc-c" role="meter" aria-label="${ad}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${y.toFixed(1)}"><i style="width:${Math.min(100, Math.max(.6, y))}%"></i></div><small>%${y.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} dolu · ${boy(Math.max(0, sinir - b))} boş${h ? " · Yer azalıyor" : ""}${not ? " · " + not : ""} · <a href="${bag}" target="_blank" rel="noopener">Aç</a></small></div>`; };
+/** GitHub saatte 60 sorguya izin verir; cevap 15 dakika saklanır. */
+async function github() {
+  const s = oku("bilgin-github"); if (s.z > Date.now() - 9e5) return s;
+  const al_ = async y => { const r = await fetch(GH + y, { credentials: "omit", referrerPolicy: "no-referrer" }); if (!r.ok) throw new Error("GitHub " + r.status); return r.json(); };
+  const [d, a] = await Promise.all([al_(""), al_("/git/trees/gh-pages?recursive=1")]), t = {}; let b = 0, n = 0;
+  for (const x of a.tree) if (x.type === "blob") { const u = (x.path.match(/\.(\w+)$/) || [, "diğer"])[1].toLowerCase(), g = /^(png|jpg|webp|svg)$/.test(u) ? "Resimler" : u === "js" ? "Betikler (js)" : u === "apk" ? "Android uygulaması (apk)" : u === "woff2" ? "Yazı tipleri" : /^(html|css)$/.test(u) ? "Sayfa ve biçim (html, css)" : "Diğer"; t[g] = (t[g] || 0) + x.size; b += x.size; n++; }
+  const o = { z: Date.now(), depo: d.size * 1024, son: d.pushed_at, site: b, n, tur: Object.entries(t).sort((x, y) => y[1] - x[1]) }; yaz("bilgin-github", JSON.stringify(o)); return o;
+}
+const sunucuAl = async () => { const t = performance.now(), j = await rpc("al", {}, "emir_sunucu"); j.ms = Math.round(performance.now() - t); return j; };
+const olcekler = (j, g) => (j === undefined ? '<p class="blk-i">Veritabanı ölçülüyor…</p>' : !j ? "" : olcek("Veritabanı (Supabase)", +j.vt, 500 * MB, "", "https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy/database/tables") + olcek("Dosya deposu (Supabase)", +j.dosya.b, 1024 * MB, j.dosya.n + " dosya", "https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy/storage/buckets"))
+  + (g === undefined ? '<p class="blk-i">GitHub ölçülüyor…</p>' : !g ? '<p class="blk-i">GitHub\'a şu an ulaşılamadı. Biraz sonra yeniden aç.</p>' : olcek("GitHub deposu", g.depo, 1024 * MB, "bütün sürümler", "https://github.com/mexbeyn42/HCaN") + olcek("Yayındaki site (GitHub Pages)", g.site, 1024 * MB, g.n + " dosya", "https://mexbeyn42.github.io/HCaN/"));
+const OLAY = [["giris", "Üye girişleri", "#panel-girisler"], ["kayit", "Yeni kayıtlar", "#panel-uyeler"], ["islem", "Yönetici işlemleri", "#panel-islem"], ["mesaj", "Üyeler arası mesajlar", "#sohbet-denetim"], ["sikayet", "Şikâyet edilen mesajlar", "#sohbet-denetim"], ["istek", "Üye istekleri", "#istek"]];
+const olaylar = j => blok("Günlüğe kaydedilen etkinlikler", `<table class="blk-t"><tr><th>Türü</th><th>Son gün</th><th>Hafta</th><th>Ay</th><th></th></tr>${OLAY.map(([k, a, h]) => `<tr><td>${a}</td>${j.olay[k].map(n => `<td>${(+n).toLocaleString("tr-TR")}</td>`).join("")}<td><a href="${h}">Görüntüle</a></td></tr>`).join("")}</table>`);
+/** İki kaynağı ayrı ayrı bekler: biri gecikse de öteki hemen görünür. */
+function olcum(yp, ciz) { let j, g, eksik; const c = () => { if (yp.isConnected) ciz(j, g, eksik); }; c(); return Promise.all([sunucuAl().then(x => { j = x; }, x => { j = null; eksik = /kurulmadı/.test(x.message) ? kur2 : `<p class="blk-i">${esc(x.message)}</p>`; }).then(c), github().then(x => { g = x; }, () => { g = null; }).then(c)]); }
+const TABLO = { "public.goruntu": "Konu görüntülenmeleri", "public.goruntu_son": "Son açılan konular", "public.nerede": "Çevrim içi durumu", "public.sure": "Uygulamada geçen süre", "public.bulmaca": "Kayıt soruları", "public.begeni": "Beğeniler", "public.engel": "Engellenen üyeler", "public.izin": "İzinler", "public.push_abone": "Telefon bildirimi aboneleri", "public.ek_bilgi": "Kişisel bilgiler", "auth.identities": "Giriş yolları", "public.tekil": "Ziyaret kayıtları", "public.uye": "Üyeler", "public.ozel": "Üyeler arası mesajlar", "public.profil": "Profiller ve resimleri", "public.giris": "Giriş kayıtları", "public.sonuc": "Test sonuçları", "public.gun": "Çalışma süreleri", "public.haber": "Bildirimler", "public.istek": "İstekler", "public.mesaj": "Yönetime yazılanlar", "public.panel_kayit": "Yönetici işlemleri", "storage.objects": "Dosya listesi", "auth.users": "Giriş hesapları", "auth.sessions": "Açık oturumlar", "auth.refresh_tokens": "Oturum anahtarları", "auth.audit_log_entries": "Oturum günlüğü" };
 
 // ---- İzin sayfası (grup, ek grup ya da tek üye)
 const oyunAd = k => App.oyun.OYUN[k], BASLIK = () => [["Genel izinler", B.map(([k, ad, ac]) => [k, ad, ac])], ["Masa oyunları (tek tek)", oyunlar(true).map(k => ["oyun-" + k, `${oyunAd(k)[1]} ${oyunAd(k)[0]}`, oyunAd(k)[3]])], ["Tek başına oyunlar (tek tek)", oyunlar(false).map(k => ["oyun-" + k, `${oyunAd(k)[1]} ${oyunAd(k)[0]}`, oyunAd(k)[3]])], ["Yetkili izinleri", YETKI]];
@@ -166,12 +203,19 @@ const grafikler = (el, seri) => { el.innerHTML = "<div></div><div></div>"; cizgi
 const PP = () => App.panelParca;
 Object.assign(SEKME, {
   async "" (yp) {
-    yp.innerHTML = `<form id="acf" class="acf"><input type="search" name="q" placeholder="Kullanıcı adı, e-posta, IP…" aria-label="Kullanıcı ara"><button class="pri">Ara</button></form><div id="acz"></div><div id="acy" class="grfl"></div><div class="kar">${MENU.map(m => `<a href="${yer(ogeler(m)[0][0])}" data-m="${m[0]}">${simge(m[1])}<b>${m[0]}</b></a>`).join("")}</div>`;
+    yp.innerHTML = `<form id="acf" class="acf"><label for="acq">Kullanıcı ara:</label><div><input type="search" id="acq" name="q" placeholder="Kullanıcı adı, e-posta, IP…"></div><p><button class="pri">${simge("ara")}Ara</button></p></form><div id="acz"></div>${blok("İstatistikler", '<div id="acy" class="grfl"><p class="blk-i">Yükleniyor…</p></div>')}<div class="kar">${MENU.map((m, i) => `<a href="${ogeler(m).length > 1 ? "#panel-bolum-" + i : yer(ogeler(m)[0][0])}">${simge(m[1])}<b>${m[0]}</b></a>`).join("")}</div><div id="acd"></div>`;
     $("#acf").onsubmit = e => { e.preventDefault(); PP().ara(e.target.q.value.trim()); location.hash = "#panel-uyeler"; };
-    yp.querySelectorAll("[data-m]").forEach(a => a.onclick = e => { const m = MENU.find(m => m[0] === a.dataset.m); if (ogeler(m).length < 2) return; e.preventDefault(); const acik = a.nextElementSibling?.matches(".kar-a"); yp.querySelector(".kar-a")?.remove(); if (!acik) a.insertAdjacentHTML("afterend", `<div class="kar-a">${ogeler(m).map(o => `<a href="${yer(o[0])}"><b>${o[1]}</b><small>${o[2]}</small></a>`).join("")}</div>`); });
     const kz = $("#acz"), yaz_ = (j, u) => { if (kz.isConnected) kz.innerHTML = `<div class="say">${[["Üye", u?.l.length], ["Çevrim içi", u?.l.filter(x => u.simdi - x.son < 150).length], ["Onay bekleyen", u?.l.filter(x => x.durum === "bekliyor").length], ["Bugün tekil", j && +j.seri[29].uye + +j.seri[29].ziyaretci]].map(([a, b]) => `<div><b>${b ?? "…"}</b>${a}</div>`).join("")}</div>`; };
     let J, U; yaz_(); uyeler().then(u => yaz_(J, U = u)).catch(() => {});
+    olcum(yp, (j, g, ek) => { $("#acd").innerHTML = blok("Sunucu durumu", (ek || "") + olcekler(j, g) + '<p class="blk-i"><a href="#panel-sunucu">Ayrıntılı rapor</a></p>') + (j ? olaylar(j) : ""); });
     try { J = await rpc("gunluk", {}, "emir_ziyaret"); if (!yp.isConnected) return; yaz_(J, U); grafikler($("#acy"), J.seri); } catch (x) { if ($("#acy")) $("#acy").outerHTML = /kurulmadı/.test(x.message) ? kur : `<p class="tip">${esc(x.message)}</p>`; }
+  },
+  bolum(yp, a) { const m = MENU[+a] || MENU[0]; yp.innerHTML = `<div class="blk lst">${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}">${simge(o[3])}<span><b>${o[1]}</b><small>${o[2]}</small></span></a>` : `<h2>${o}</h2>`).join("")}</div>`; },
+  async sunucu(yp) {
+    let bellek = null; navigator.storage?.estimate?.().then(e => { bellek = e.usage; }).catch(() => {});
+    await olcum(yp, (j, g, ek) => { yp.innerHTML = blok("Alan kullanımı", (ek || "") + olcekler(j, g) + '<p class="blk-i">Sınırlar Supabase ve GitHub Pages\'in ücretsiz planına göredir. GitHub depo sınırı bir öneridir.</p>')
+      + (j ? blok("Sunucu ortamı raporu", `<p class="blk-ok">Sunucu çalışıyor, cevap süresi ${j.ms} ms.</p>` + ds("Veritabanı sürümü:", "PostgreSQL " + esc(j.surum.split(" ")[0])) + ds("Son açılışı:", saat(j.baslama)) + ds("Açık bağlantı:", `${j.bagli} / ${j.enbagli}`) + ds("Veritabanı önbellek isabeti:", j.isabet == null ? "–" : "%" + (+j.isabet).toLocaleString("tr-TR")) + (g ? ds("Son yayın:", saat(Date.parse(g.son) / 1e3)) : "") + ds("Güvenli bağlantı (HTTPS):", location.protocol === "https:" ? "Evet" : "Hayır") + ds("Çevrimdışı önbellek:", navigator.serviceWorker?.controller ? "Açık" : "Kapalı") + (bellek != null ? ds("Bu cihazda kapladığı yer:", boy(bellek)) : "")) + olaylar(j)
+        + blok("En çok yer kaplayan kayıtlar", (j.tablo || []).map(t => ds(TABLO[t.ad] || esc(t.ad), boy(+t.b))).join("")) : "") + (g ? blok("Sitedeki dosyalar", g.tur.map(([a, b]) => ds(a, boy(b))).join("")) : ""); });
   },
   async ayarlar(yp) { const u = await uyeler(); if (yp.isConnected) PP().ayar(yp, u); },
   async istatistik(yp) { const u = await uyeler(); if (yp.isConnected) PP().ist(yp, u); },
@@ -218,7 +262,7 @@ async function panelS(h) {
 }
 Object.assign(App.sayfa, { panel: () => panelS("panel") });
 const kapi = App.kapi; App.kapi = h => { if (kapi(h)) return true; if (App.uye && /^panel-/.test(h)) { panelS(h); return true; } return false; };
-(App.konumEk ||= []).push(h => { if (!/^panel-/.test(h)) return null; const k = h.split("-")[1], b = bul(YUV[k] || k); if (!b) return null; const alt = YUV[k] && $("#yp .acb")?.textContent; return { yol: [["panel", "Yönetici paneli"], ...(alt ? [["panel-" + YUV[k], b.oge[1]]] : [])], ad: alt || b.oge[1], alt: alt ? "" : b.oge[2], renk: "#0f578a" }; });
+(App.konumEk ||= []).push(h => { if (!/^panel-/.test(h)) return null; const k = h.split("-")[1]; if (k === "bolum") return { yol: [["panel", "Yönetici paneli"]], ad: (MENU[+h.split("-")[2]] || MENU[0])[0], alt: "", renk: "#0f578a" }; const b = bul(YUV[k] || k); if (!b) return null; const alt = YUV[k] && $("#yp .acb")?.textContent; return { yol: [["panel", "Yönetici paneli"], ...(alt ? [["panel-" + YUV[k], b.oge[1]]] : [])], ad: alt || b.oge[1], alt: alt ? "" : b.oge[2], renk: "#0f578a" }; });
 
 App.yonetim = {
   grafikler, kur, rpc,

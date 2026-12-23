@@ -229,6 +229,7 @@ function git(kaydir = true) {
   clearInterval(sayac); Ses.dur(); Ses.degis = null; sinav = null; const h = location.hash.slice(1), s = DERS.find(x => x.id === h);
   menuIsaret(); menuAc(false);
   document.documentElement.classList.remove("kapida"); // karşılama ekranı kendisi ekler
+  App.cerceve?.(h);
   if (App.engel?.(h) || App.kapi?.(h)) { if (kaydir) scrollTo(0, 0); return; }
   if (s) dersS(s); else if (Object.hasOwn(KONU, h)) konuS(KONU[h], sekIstek || "anlat"); else ({ deneme, yanlislar, ilerleme, gorunum: gorunumS, ...App.sayfa }[h] || ana)();
   sekIstek = "";

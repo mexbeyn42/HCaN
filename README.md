@@ -77,6 +77,7 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 
 ## Android APK
 - `supabase/yonetim.sql` : yönetici panelinin **Yetkiler**, **Karşılama** ve **Güvenlik** sekmeleri. Bütün SQL dosyalarından sonra bir kez çalıştırılır; `mesaj-koruma.sql` yeniden çalıştırılırsa ardından bu da yeniden çalıştırılır (Google doğrulaması kayıt tetikleyicisindedir). Google anahtarları panelden girilir; gizli anahtar yalnız veritabanında durur, depoya konmaz.
+- `supabase/sunucu.sql` : paneldeki **Sunucu durumu** sayfası (veritabanı ve dosya deposu boyutu, kayıt sayıları). `yonetim.sql`'den sonra bir kez çalıştırılır; hiçbir kaydı değiştirmez.
 - `android/` : uygulamayı tam ekran açan Android projesi. GitHub Actions ("APK derle") imzasız APK üretir.
 - İmzalama depo dışında yapılır (`zipalign`, `apksigner`); imza anahtarı depoya konmaz. Yeni sürümde `versionCode` artırılır, aynı anahtarla imzalanır ve `uygulama/Bilgin.apk` güncellenir.
 - 1.1 sürümü yeni bir anahtarla imzalandı; 1.0 kurulu telefonda önce eski uygulama kaldırılır. Doğrulama dosyasında iki parmak izi de durur.
