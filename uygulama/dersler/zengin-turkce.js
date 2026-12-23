@@ -25,7 +25,7 @@ ek(`
 ? Hangi sözcük tahmin bildirir? | galiba | çünkü | bu yüzden | kesinlikle = "Galiba" söylenenden emin olmadığımızı gösterir.
 ## tr-dd-sozcuk
 ? "Koşuyordu" sözcüğü sözlükte nasıl aranır? | koşmak | koşuyor | koşucu | koşular = Eylemler sözlükte "-mak, -mek" ekiyle yer alır.
-? Sözlükte hangisi önce gelir? | cam | çanta | çiçek | dal = "C" harfi "ç" ve "d"den önce gelir.
+? Sözlük sırasında "çanta, cam, dal, çiçek" sözcüklerinden ilki hangisidir? | cam | çanta | çiçek | dal = Alfabede c, ç'den ve d'den önce gelir.
 ## tr2-kok
 ? Hangisi "bil" kökünden türemiştir? | bilim | bilye | bilek | bilezik = Bilim, bilmekle ilgilidir; ötekilerin anlam bağı yoktur.
 ? Türkçede ekler sözcüğün neresine gelir? | sonuna | başına | ortasına | üstüne = Türkçe sondan eklemeli bir dildir.
@@ -54,13 +54,13 @@ ek(`
 ? "Cad." neyin kısaltmasıdır? | cadde | cami | canlı | cam = Adreslerde "Atatürk Cad." biçiminde görürüz.
 ? Türkiye Cumhuriyeti nasıl kısaltılır? | T.C. | TÜC | T-C | Tür. = Noktayla yazılan özel bir kısaltmadır.
 ## tr2-kesme
-? Hangisi doğru yazılmıştır? | Ankaralı | Ankara'lı | ankaralı | Ankara lı = "-lı" yapım ekidir, kesmeyle ayrılmaz.
+? "Ankara" sözcüğüne "-lı" yapım eki nasıl eklenir? | Ankaralı | Ankara'lı | ankaralı | Ankara lı = Yapım ekleri kesme işaretiyle ayrılmaz, büyük harf korunur.
 ? "1923 te" nasıl yazılmalıdır? | 1923'te | 1923te | 1923 de | 1923-te = Rakamla yazılan sayının eki kesmeyle ayrılır.
 ## tr2-sik-hata
-? Hangisi doğru yazılmıştır? | şoför | şöför | şofor | soför = İlk hecede "o", ikinci hecede "ö" vardır.
+? Araba süren kişiye verilen adın doğru yazımı hangisidir? | şoför | şöför | şofor | soför = Sözcükte önce o, sonra ö vardır: şoför.
 ? Hangisi bitişik yazılır? | birçok | her şey | hiç kimse | ya da = Birçok, birkaç, hiçbir ve biraz bitişik yazılır.
 ## tr2-buyukunlu
-? Hangisi büyük ünlü uyumuna uyar? | arkadaş | kitap | kalem | telefon = Bütün ünlüleri "a"dır, yani kalındır.
+? Bütün ünlüleri kalın olan sözcük hangisidir? | arkadaş | kitap | kalem | telefon = a, ı, o, u kalın ünlüdür; "arkadaş" yalnız a ile kurulmuştur.
 ? Hangi sözcükte uyum aranmaz? | göz | gözlük | kapı | pencere = Tek hecelidir, karşılaştıracak ikinci ünlü yoktur.
 ## tr2-fabl
 ? "Tavşan ile Kaplumbağa" fablında yarışı kim kazanır? | kaplumbağa | tavşan | tilki | aslan = Tavşan uyurken kaplumbağa durmadan yürümüştür.

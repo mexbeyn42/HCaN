@@ -61,7 +61,7 @@ ek(`
 ? 3 yıl 5 ay kaç aydır? | 41 | 35 | 36 | 45 = 3 × 12 = 36; 36 + 5 = 41.
 ## mt2-kg
 ? Kamyonlar nerede tartılır? | kantarda | mutfak terazisinde | cetvelde | iletkide = Kantar, çok ağır yükleri tartan büyük terazidir.
-? 3 ton kaç kilogramdır? | 3.000 | 300 | 30 | 30.000 = 1 ton 1.000 kilogramdır.
+? 5 ton kaç kilogramdır? | 5.000 | 500 | 50 | 50.000 = 1 ton 1.000 kilogramdır: 5 × 1.000 = 5.000.
 ## mt2-litre
 ? 1.500 mL limonata 250 mL'lik kaç bardağı doldurur? | 6 | 5 | 4 | 8 = 1.500 ÷ 250 = 6.
 ? Dakikada 6 litre su akıtan musluk 3 dakikada kaç litre akıtır? | 18 | 9 | 12 | 36 = 3 × 6 = 18.

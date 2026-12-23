@@ -198,7 +198,7 @@ d "Gelirmisin?" yazımı doğrudur. | Y
 ? Hangi cümlede "de / da" doğru yazılmıştır? | Ablam da resim yapıyor. | Ablamda resim yapıyor. | Okul da kaldım. | Bende geliyorum. = Buradaki "da" "dahi" anlamındadır, bu yüzden ayrı yazılır.
 ? Hangi soru doğru yazılmıştır? | Kahvaltı yaptın mı? | Kahvaltı yaptınmı? | Kahvaltı yaptınmı | Kahvaltı yaptın mı. = Soru eki "mı" her zaman ayrı yazılır.
 ? "Masada___ kalem kimin?" boşluğa ne gelir? | ki (bitişik) | ki (ayrı) | de (ayrı) | mi (ayrı) = "Masadaki" sözcüğünde "-ki" ektir ve bitişik yazılır.
-? Hangi cümlede yazım yanlışı vardır? | Bende seninle geleceğim. | Bende iki kalem var. | Ben de geleceğim. | Kalem bende. = "Ben de" dahi anlamındadır, ayrı yazılır.
+? Hangi cümlede "de" yanlış yazılmıştır? | Bende seninle geleceğim. | Bende iki kalem var. | Ben de geleceğim. | Kalem bende. = "Dahi, bile" anlamındaki "de" ayrı yazılır: Ben de seninle geleceğim.
 ? "Öyle güzel ___ bakmaya doyamadım." boşluğa ne gelir? | ki | de | mi | -ki = Bağlaç olan "ki" ayrı yazılır: "Öyle güzel ki bakmaya doyamadım."
 ## tr-noktalama | Noktalama işaretleri
 - Nokta (.): Tamamlanan cümlenin sonuna, sıra bildiren sayılara (4. sınıf) ve bazı kısaltmalara konur.

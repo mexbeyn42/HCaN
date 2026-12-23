@@ -57,7 +57,7 @@ r yan | Zaman birimleri | =1 sa:60 dk; =1 dk:60 sn; =1 yıl:12 ay
 ? 3 hafta kaç gündür? | 21 | 14 | 30 | 37 = 1 hafta 7 gündür: 3 × 7 = 21.
 ? 1 yıl 6 ay kaç aydır? | 18 | 16 | 7 | 24 = 1 yıl 12 aydır: 12 + 6 = 18.
 ? 14.45'ten 15.15'e kaç dakika vardır? | 30 | 70 | 45 | 15 = 15.00'e 15 dakika, sonra 15 dakika daha: 30.
-? Artık yıl kaç gündür? | 366 | 365 | 360 | 364 = Şubat 29 gün çektiği için bir gün fazladır.
+? Artık yıl kaç yılda bir gelir? | 4 | 2 | 10 | 7 = Dört yılda bir şubat 29 gün çeker, o yıl 366 gün olur.
 ? Şubat ayı hangi mevsimdedir? | kış | ilkbahar | yaz | sonbahar = Kış ayları aralık, ocak ve şubattır.
 e 1 saat=60 dakika; 1 gün=24 saat; 1 yıl=12 ay
 d Bir dakika 100 saniyedir. | Y
@@ -75,7 +75,7 @@ r yan | Gökyüzü | sun:Güneş; globe-showing-europe-africa:Dünya; crescent-m
 ? Güneş'e en yakın gezegen hangisidir? | Merkür | Venüs | Mars | Dünya = Sıra Güneş'ten başlar: Merkür, Venüs, Dünya, Mars.
 ? Güneş sisteminin en büyük gezegeni hangisidir? | Jüpiter | Satürn | Dünya | Neptün = İçine bütün öteki gezegenler sığabilir.
 ? Ay nedir? | Dünya'nın uydusu | bir yıldız | bir gezegen | bir bulut = Uydu, bir gezegenin çevresinde dolanan gök cismidir.
-? Gece ve gündüzün oluşma nedeni nedir? | Dünya'nın kendi etrafında dönmesi | Ay'ın büyümesi | Güneş'in sönmesi | bulutların hareketi = Güneş'e bakan yüz gündüz, karanlık yüz gecedir.
+? Dünya'nın Güneş'e dönük yüzünde ne yaşanır? | gündüz | gece | tutulma | deprem = Işık alan yüzde gündüz, ışık almayan yüzde gece olur.
 ? Kızıl gezegen olarak bilinen hangisidir? | Mars | Venüs | Satürn | Uranüs = Toprağındaki pas onu kırmızı gösterir.
 e Güneş=yıldız; Dünya=gezegen; Ay=uydu
 d Ay kendi ışığını üretir. | Y
@@ -107,7 +107,7 @@ r yan | Yer şekilleri | mountain:Dağ; national-park:Ova; water-wave:Deniz
 ? Ankara hangi bölgededir? | İç Anadolu | Marmara | Ege | Karadeniz = Başkentimiz ülkenin iç kesimindedir, denize kıyısı yoktur.
 ? İstanbul'un büyük bölümü hangi bölgededir? | Marmara | Akdeniz | Ege | İç Anadolu = İstanbul, Marmara Denizi ile Karadeniz arasındadır.
 ? En çok yağış alan bölgemiz hangisidir? | Karadeniz | İç Anadolu | Güneydoğu Anadolu | Doğu Anadolu = Dağlar denizden gelen nemli havayı tutar, bol yağış olur.
-? Türkiye'nin en yüksek dağı hangisidir? | Ağrı Dağı | Erciyes | Uludağ | Kaçkar = 5.137 metre yüksekliğindedir ve Ağrı ilindedir.
+? Ağrı Dağı hangi bölgemizdedir? | Doğu Anadolu | Ege | Marmara | Akdeniz = Ağrı Dağı, Doğu Anadolu Bölgesi'nde Ağrı ile Iğdır illeri arasındadır.
 ? En uzun kıyısı bakımından ülkemizin iç denizi hangisidir? | Marmara | Akdeniz | Ege | Karadeniz = Marmara Denizi'nin her yanı Türkiye topraklarıdır.
 e Ege=İzmir; Akdeniz=Antalya; Karadeniz=Trabzon
 d Türkiye'nin başkenti İstanbul'dur. | Y

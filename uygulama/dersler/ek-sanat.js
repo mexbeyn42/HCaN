@@ -13,7 +13,7 @@ r yan | Çalgılar | drum:vurmalı: davul; guitar:telli: gitar; violin:yaylı: k
 ? Hangi çalgı yayla çalınır? | keman | gitar | davul | flüt = Yay kemanın tellerine sürtülür.
 ? "Si" notasından önce hangi nota gelir? | la | do | sol | re = Sıra: fa, sol, la, si.
 ? Ninni genellikle nasıl söylenir? | hafif ve yavaş | çok gür ve hızlı | bağırarak | marş gibi = Ninni bebeği sakinleştirip uyutmak içindir.
-? İstiklal Marşı'nın şairi kimdir? | Mehmet Âkif Ersoy | Osman Zeki Üngör | Ziya Gökalp | Yunus Emre = Sözlerini Mehmet Âkif Ersoy yazdı, Osman Zeki Üngör besteledi.
+? İstiklal Marşı okunurken nasıl durulur? | ayakta ve hareketsiz | oturarak | yürüyerek | konuşarak = Millî marşımıza saygımızı ayakta, hareketsiz durarak gösteririz.
 ## sn-beden
 r akis | Doğru sıra | person-running:Isın; soccer-ball:Oyna; person-in-lotus-position:Esne ve soğu; potable-water:Su iç
 ? Spordan sonra ne yapılmalıdır? | soğuma ve esneme | hemen yatmak | çok hızlı koşmak | hiçbir şey = Soğuma, kalp atışını yavaş yavaş normale döndürür.

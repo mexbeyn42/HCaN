@@ -151,7 +151,7 @@ b Harekete karşı koyan yüzey kuvvetine ___ kuvveti denir. | sürtünme
 ! Ay'da zıplasan Dünya'dakinden çok daha yükseğe çıkarsın.
 ? Atılan taşın yere düşmesinin nedeni nedir? | yer çekimi | rüzgâr | sürtünme | ışık = Dünya her şeyi kendine doğru çeker.
 ? Ağırlık ne ile ölçülür? | dinamometre | termometre | cetvel | iletki = Dinamometre kuvvet ölçer; ağırlık da bir kuvvettir.
-? Kütle ne ile ölçülür? | terazi | pusula | saat | metre = Ağırlığı ise dinamometre ölçer.
+? Ağırlık hangi araçla ölçülür? | dinamometre | pusula | saat | metre = Dinamometre kuvveti ölçer; ağırlık da yer çekimi kuvvetidir.
 ? Ay'da ağırlığımız nasıl olur? | azalır | artar | aynı kalır | sıfırdan büyük artar = Ay'ın çekimi Dünya'nınkinin yaklaşık altıda biridir.
 ? Yağmur damlaları neden aşağı iner? | yer çekimi | mıknatıs | ses | gölge = Dünya damlaları kendine çeker.
 ? Kütle yerden yere değişir mi? | hayır | evet, her yerde | yalnız gece | yalnız yazın = Kütle madde miktarıdır; değişen ağırlıktır.
@@ -178,7 +178,7 @@ b Eğimli yüzeyden oluşan basit araca eğik ___ denir. | düzlem
 - Buharlaştırma: suda çözünen tuzu geri kazandırır.
 ! Zeytinyağı ile su karışmaz; üstte kalan yağ ayrılabilir.
 ? Un ile iri tanecikler nasıl ayrılır? | eleme | buharlaştırma | mıknatıs | dondurma = Un elekten geçer, iri taneler üstte kalır.
-? Demir tozu ile kum nasıl ayrılır? | mıknatıs | süzme | eleme yağla | ısıtma = Mıknatıs demiri çeker, kum yerinde kalır.
+? Karışımdan mıknatısla hangisi çekilip alınabilir? | demir tozu | talaş | tuz | kum = Mıknatıs demiri çeker; talaşı, tuzu ve kumu çekmez.
 ? Tuzlu sudan tuz nasıl elde edilir? | suyu buharlaştırarak | süzerek | eleyerek | mıknatısla = Su uçar, tuz kabın dibinde kalır.
 ? Haşlanmış makarna sudan nasıl ayrılır? | süzme | eleme | mıknatıs | yakma = Süzgeç makarnayı tutar, su akar.
 ? Zeytinyağı suyun neresinde durur? | üstünde | dibinde | çözünür | kaybolur = Zeytinyağı suya karışmaz ve sudan hafiftir.
@@ -220,7 +220,7 @@ b Sıcaklığı ölçen araca ___ denir. | termometre
 - Ay ışık kaynağı değildir; Güneş'ten aldığı ışığı yansıtır.
 - Gözümüz ışık olmadan göremez.
 ! Güneş'e doğrudan bakmak gözlere kalıcı zarar verir.
-? Hangisi doğal ışık kaynağıdır? | yıldız | fener | ampul | mum = Yıldızlar kendi ışığını üretir; Güneş de bir yıldızdır.
+? Kendi ışığını üreten canlı hangisidir? | ateş böceği | kelebek | serçe | karınca = Ateş böceği doğal bir ışık kaynağıdır.
 ? Ay neden parlak görünür? | Güneş ışığını yansıtır | kendi ışığı vardır | içinde ateş vardır | elektrik kullanır = Ay kendisi ışık üretmez.
 ? Hangisi yapay ışık kaynağıdır? | masa lambası | Güneş | ateş böceği | yıldırım = Yapay, insan yapımı demektir.
 ? Ayna ışık kaynağı mıdır? | hayır, yansıtır | evet | yalnız gündüz | yalnız gece üretir = Ayna kendi ışığını üretmez.
@@ -234,7 +234,7 @@ b Kendi ışığını üreten cisimlere ışık ___ denir. | kaynağı
 - Kaynaktan uzaklaştıkça ses zayıflar.
 - Yüksek ses işitmeye zarar verebilir; kulaklığı kısık sesle kullanmalıyız.
 ! İpli bardak telefonu ile sesin katıda yayılışını deneyebilirsin.
-? Ses nasıl oluşur? | titreşimle | ışıkla | gölgeyle | ısıyla yalnız = Davulun derisi titrer, bu titreşim kulağımıza gelir.
+? Çalan bir davulun derisine dokununca ne hissedilir? | titreşim | soğukluk | ışık | ıslaklık = Ses, maddelerin titreşmesiyle oluşur.
 ? Ses nerede yayılamaz? | boşlukta | havada | suda | demirde = Boşlukta sesi taşıyacak madde yoktur.
 ? Kaynaktan uzaklaşınca ses nasıl duyulur? | zayıf | güçlü | aynı | daha yakın = Ses yayıldıkça gücünü yitirir.
 ? İşitme organımız hangisidir? | kulak | göz | burun | dil = Kulaktaki zar titreşir, bilgi beyne gider.
@@ -293,7 +293,7 @@ b Atıkların işlenip yeniden kullanılmasına geri ___ denir. | dönüşüm
 ? Hangisi yenilenebilir kaynaktır? | rüzgâr | kömür | petrol | doğal gaz = Rüzgâr, güneş ve su kullanmakla bitmez.
 ? Hangisi tükenebilir? | petrol | güneş | rüzgâr | akarsu = Petrol, kömür ve doğal gaz kullandıkça azalır.
 ? Tasarruf için ne yapılmalı? | boş odada lambayı kapatmak | tüm ışıkları açmak | televizyonu gece açık bırakmak | pencere açıkken ısıtmak = Kimse yokken yanan lamba enerjiyi boşa harcar.
-? Güneş panelleri ne üretir? | elektrik | süt | kâğıt | taş = Çatılarda gördüğümüz paneller güneş ışığını kullanır.
+? Güneş enerjisi nasıl bir enerji kaynağıdır? | yenilenebilir | tükenen | kirleten | yapay = Güneş her gün doğar, enerjisi kullanmakla bitmez.
 ? Hidroelektrik santraller neyi kullanır? | suyu | kömürü | odunu | petrolü = Akan suyun gücü çarkları çevirip elektrik üretir.
 ? Gündüz odayı aydınlatmak için en iyisi? | perdeyi açmak | iki lamba yakmak | mum yakmak | fener tutmak = Gün ışığı bedavadır ve göze uygundur.
 d Güneş enerjisi yenilenebilir bir kaynaktır. | D
@@ -324,9 +324,9 @@ yeniKonu("fen", `
 - Satürn halkalarıyla, Mars kızıl rengiyle tanınır.
 - Bilim insanları uzayı teleskop, uydu ve uzay araçlarıyla inceler.
 ! Gezegen sırasını "Me-Ve-Dü-Ma-Jü-Sa-Ur-Ne" diye ezberleyebilirsin.
-? Güneş sisteminde kaç gezegen vardır? | 8 | 5 | 10 | 12 = En yakın Merkür, en uzak Neptün'dür.
+? Güneş sistemindeki en büyük gezegen hangisidir? | Jüpiter | Dünya | Mars | Merkür = Jüpiter, öteki yedi gezegenin hepsinden büyüktür.
 ? En büyük gezegen hangisidir? | Jüpiter | Merkür | Dünya | Mars = İçine 1.000'den fazla Dünya sığar.
-? Güneş'e en yakın gezegen hangisidir? | Merkür | Venüs | Neptün | Satürn = Merkür aynı zamanda en küçük gezegendir.
+? Güneş'e en uzak gezegen hangisidir? | Neptün | Merkür | Venüs | Satürn = Sıralamada Merkür birinci, Neptün sekizinci ve sonuncudur.
 ? Kızıl gezegen hangisidir? | Mars | Uranüs | Jüpiter | Venüs = Yüzeyindeki paslı toprak kırmızı görünür.
 ? Halkalarıyla ünlü gezegen? | Satürn | Merkür | Dünya | Mars = Halkaları buz ve kaya parçalarından oluşur.
 ? Uzağı görmeye yarayan araç nedir? | teleskop | mikroskop | termometre | pusula = Mikroskop çok küçükleri, teleskop uzaktakileri gösterir.

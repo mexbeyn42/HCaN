@@ -36,7 +36,7 @@ ek(`
 ? Cumhuriyetten önce ülkeyi kim yönetirdi? | padişah | cumhurbaşkanı | vali | muhtar = Yönetim babadan oğula geçerdi.
 ? Ankara hangi yıl başkent oldu? | 1923 | 1919 | 1938 | 1453 = Cumhuriyetin ilanından birkaç gün önce, 13 Ekim'de.
 ## sb2-zaman-seridi
-? Hangisi daha eskidir? | MÖ 3000 | MÖ 1000 | MS 500 | MS 1453 = MÖ'de sayı büyüdükçe daha eskiye gidilir.
+? Zaman şeridinde en başta hangi tarih yer alır? | MÖ 3000 | MÖ 1000 | MS 500 | MS 1453 = Milattan önceki yıllarda sayı büyüdükçe tarih eskir.
 ? Tarih çağları hangi buluşla başlar? | yazı | telefon | uçak | televizyon = Yazıdan önceki döneme tarih öncesi denir.
 ## sb2-gelenek
 ? Köylülerin işi birlikte yapmasına ne denir? | imece | bütçe | hutbe | kongre = Tarla ve yol işleri böyle kolaylaşır.

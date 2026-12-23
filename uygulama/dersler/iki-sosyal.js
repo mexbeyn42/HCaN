@@ -35,11 +35,11 @@ b İstanbul'u fetheden padişah Fatih Sultan ___ tir. | Mehmet/Mehmed
 - 30 Ağustos 1922'de Büyük Zafer kazanıldı.
 - 29 Ekim 1923'te Cumhuriyet ilan edildi; Atatürk ilk cumhurbaşkanı oldu.
 ! Atatürk 23 Nisan'ı çocuklara armağan etmiştir.
-? Atatürk Samsun'a hangi tarihte çıktı? | 19 Mayıs 1919 | 23 Nisan 1920 | 29 Ekim 1923 | 30 Ağustos 1922 = Bu tarih Millî Mücadele'nin başlangıcı sayılır.
+? Cumhuriyet hangi tarihte ilan edildi? | 29 Ekim 1923 | 23 Nisan 1920 | 19 Mayıs 1919 | 30 Ağustos 1922 = 29 Ekim'i her yıl Cumhuriyet Bayramı olarak kutlarız.
 ? TBMM nerede açıldı? | Ankara | İstanbul | Sivas | Erzurum = 23 Nisan 1920'de açıldı.
 ? Cumhuriyet ne zaman ilan edildi? | 29 Ekim 1923 | 19 Mayıs 1919 | 18 Mart 1915 | 23 Nisan 1920 = Her yıl 29 Ekim'i bayram olarak kutlarız.
 ? 30 Ağustos hangi bayramdır? | Zafer Bayramı | Cumhuriyet Bayramı | Gençlik ve Spor Bayramı | Çocuk Bayramı = 1922'de Büyük Taarruz zaferle sonuçlandı.
-? İlk cumhurbaşkanımız kimdir? | Mustafa Kemal Atatürk | İsmet İnönü | Fevzi Çakmak | Kâzım Karabekir = Cumhuriyet'in ilan edildiği gün seçildi.
+? Cumhuriyet'te yöneticileri kim seçer? | halk | padişah | komşu ülkeler | saray = Cumhuriyet, halkın kendi yöneticilerini seçtiği yönetim biçimidir.
 ? 19 Mayıs hangi bayramdır? | Atatürk'ü Anma, Gençlik ve Spor Bayramı | Zafer Bayramı | Çocuk Bayramı | Cumhuriyet Bayramı = Atatürk'ün 1919'da Samsun'a çıkışını anarız.
 d TBMM 23 Nisan 1920'de açıldı. | D
 b 29 Ekim 1923'te ___ ilan edildi. | Cumhuriyet
@@ -136,7 +136,7 @@ b Haritadaki işaretlerin açıklandığı kutuya ___ denir. | lejant/açıklama
 - Geceleri Kutup Yıldızı kuzeyi gösterir.
 ! Ara yönler: kuzeydoğu, güneydoğu, güneybatı, kuzeybatı.
 ? Pusulanın ibresi hangi yönü gösterir? | kuzey | güney | doğu | batı = İbre mıknatıstır ve kuzey-güney doğrultusunda durur.
-? Güneş'in doğduğu yön hangisidir? | doğu | batı | kuzey | güney = Battığı yön ise batıdır.
+? Güneş hangi yönden batar? | batı | doğu | kuzey | güney = Güneş doğudan doğar, batıdan batar.
 ? Kutup Yıldızı hangi yönü gösterir? | kuzey | güney | batı | doğu = Geceleri pusula yoksa bu yıldızdan yararlanırız.
 ? Kuzey ile doğu arasındaki ara yön nedir? | kuzeydoğu | güneybatı | kuzeybatı | güneydoğu = Önce kuzey, sonra doğu söylenir.
 ? Yüzün kuzeye dönükse sağın neresidir? | doğu | batı | güney | kuzey = Solumuz batı, arkamız güneydir.
@@ -149,7 +149,7 @@ b Yön bulmaya yarayan ibreli araca ___ denir. | pusula
 - Akarsuların açtığı derin yataklara vadi denir.
 - Karanın denize uzanan parçası burun, denizin karaya sokulan kısmı körfezdir.
 ! Ülkemizin en yüksek dağı Ağrı Dağı'dır (5 137 m).
-? Türkiye'nin en yüksek dağı hangisidir? | Ağrı Dağı | Erciyes | Uludağ | Kaçkar = Yüksekliği 5.137 metredir.
+? Ağrı Dağı'nın yüksekliği yaklaşık kaç metredir? | 5.137 | 1.137 | 2.543 | 8.848 = 5.137 metreyle ülkemizin en yüksek dağıdır.
 ? Akarsuyun açtığı çukur uzun yere ne denir? | vadi | plato | ova | burun = Vadinin tabanında çoğunlukla akarsu bulunur.
 ? Yüksekteki geniş düzlüğe ne denir? | plato | körfez | vadi | delta yok = Ova alçakta, plato yüksektedir.
 ? Denizin karaya sokulan bölümü nedir? | körfez | burun | yarımada | tepe = İzmit ve Edremit körfezleri buna örnektir.
@@ -177,7 +177,7 @@ b Uzun yıllar boyunca görülen hava durumuna ___ denir. | iklim
 - Sarsıntı bitince merdivenden sakin inilir, asansör kullanılmaz.
 - Deprem çantasında su, dayanıklı yiyecek, fener, düdük, ilk yardım malzemesi bulunur.
 ! Ailenle toplanma alanınızı önceden belirleyin.
-? Deprem anında ne yapılır? | çök, kapan, tutun | koşup merdivene | asansöre binme | balkona çıkma = Başımızı koruyup sarsıntının bitmesini bekleriz.
+? Sınıftayken deprem olursa nereye çöküp tutunmalısın? | sağlam bir sıranın yanına | pencerenin önüne | merdivene | asansöre = Çök, kapan, tutun: camdan uzak dur, merdivene ve asansöre yönelme.
 ? Deprem sonrası hangisi kullanılmaz? | asansör | merdiven | ayakkabı | fener = Elektrik kesilirse asansörde kalabiliriz.
 ? Deprem çantasında hangisi olmalı? | düdük | cam vazo | dondurma | ütü = Çantada su, el feneri ve ilk yardım malzemesi de bulunmalıdır.
 ? Toplanma alanı neden belirlenir? | aile buluşabilsin diye | oyun oynamak için | alışveriş için | park etmek için = Telefon çalışmasa da herkes nerede buluşacağını bilir.
@@ -224,7 +224,7 @@ b Satın alan ve kullanan kişiye ___ denir. | tüketici
 ? Haftada 20 lira biriktiren 5 haftada kaç lira biriktirir? | 100 | 25 | 80 | 120 = 5 × 20 = 100.
 ? Gider gelirden fazlaysa ne olur? | borç | birikim | kâr | hediye = Kazandığımızdan çok harcarsak başkasından para isteriz.
 ? Hangisi gelirdir? | maaş | elektrik faturası | kira ödemesi | market harcaması = Maaş, çalışmanın karşılığında kazanılan paradır.
-? Hangisi giderdir? | su faturası | harçlık almak | maaş | satıştan kazanç = Fatura ödediğimiz, yani harcadığımız paradır.
+? Ailenin ödediği su faturası bütçede nereye yazılır? | gidere | gelire | birikime | harçlığa = Cepten çıkan para giderdir, eve giren para gelirdir.
 ? Birikim ne işe yarar? | ileride ihtiyaçlar için kullanılır | parayı yok eder | borç yapar | hiçbir işe = Beklenmedik bir durumda işimize yarar.
 d Bütçe yapmak parayı düzenli kullanmayı sağlar. | D
 b Biriktirilen paranın konduğu kutuya ___ denir. | kumbara
@@ -234,7 +234,7 @@ b Biriktirilen paranın konduğu kutuya ___ denir. | kumbara
 - Kendi hakkımızı kullanırken başkasının hakkını çiğnememeliyiz.
 - Çocuk Hakları Sözleşmesi Birleşmiş Milletler tarafından 1989'da kabul edilmiştir.
 ! 20 Kasım Dünya Çocuk Hakları Günü'dür.
-? Hangisi çocuk hakkıdır? | eğitim görmek | araba kullanmak | oy vermek | çalıştırılmak = Eğitim, oyun ve sağlık çocuk haklarındandır.
+? Oyun oynamak ve dinlenmek çocuklar için nedir? | hak | suç | ceza | meslek = Her çocuğun oyun oynama ve dinlenme hakkı vardır.
 ? Hangisi sorumluluktur? | ödevini yapmak | oyun oynamak | sevilmek | korunmak = Sorumluluk, yerine getirmemiz gereken görevdir.
 ? Çocuk Hakları Günü ne zaman? | 20 Kasım | 29 Ekim | 1 Ocak | 30 Ağustos = Sözleşme 20 Kasım 1989'da kabul edildi.
 ? Sınıfta sırayla konuşmak neyi korur? | herkesin söz hakkını | zili | tahtayı | pencereyi = Herkesin düşüncesini söyleme hakkı vardır.

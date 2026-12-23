@@ -21,7 +21,7 @@ b Sözcüğün anlamlı en küçük parçasına ___ denir. | kök
 - Yazılışı aynı, anlamı farklı sözcükler eş seslidir: yüz (sayı), yüz (surat), yüz (yüzmek).
 - Bir sözcüğün anlamını cümleden anlarız. Bu yüzden sözcüğü tek başına değil, cümle içinde düşün.
 ! Olumsuzluk zıt anlam değildir: "güldü" sözünün zıttı "ağladı"dır, "gülmedi" değildir.
-? "Cevap" sözcüğünün eş anlamlısı hangisidir? | yanıt | soru | ödev | söz = Yanıt, soruya verilen karşılıktır.
+? "Okul" sözcüğünün eş anlamlısı hangisidir? | mektep | sınıf | defter | öğrenci = Mektep, okulun eski adıdır; ikisi aynı anlama gelir.
 ? "Cömert" sözcüğünün zıt anlamlısı hangisidir? | cimri | zengin | iyi | yoksul = Cömert paylaşmayı sever, cimri vermek istemez.
 ? Hangisinde "yüz" sözcüğü sayı anlamındadır? | Kumbaramda yüz lira var. | Yüzünü yıka. | Denizde yüz. | Yüzü güldü. = "Kaç lira?" sorusunun cevabıdır.
 ? "Sene" sözcüğünün eş anlamlısı nedir? | yıl | ay | gün | hafta = İkisi de on iki aylık süreyi anlatır.
@@ -78,7 +78,7 @@ b Bilgi almak için kurulan cümleye ___ cümlesi denir. | soru
 - Neden-sonuç cümlesinde neden gerçekleşmiştir: "Yağmur yağdığı için maç ertelendi."
 - "-se/-sa, ise, ancak, yeter ki" koşul; "için, diye, amacıyla" amaç ya da neden bildirir.
 ! "İçin" görünce sor: Henüz istenen bir şey mi (amaç), olmuş bir şey mi (neden)?
-? Hangisi koşul cümlesidir? | Erken kalkarsan otobüse yetişirsin. | Geç kaldığı için üzüldü. | Okumak için kitap aldı. | Hava soğuktu. = Yetişmek, erken kalkma koşuluna bağlıdır.
+? "Yetişirsin" sonucu hangi cümlede bir koşula bağlanmıştır? | Erken kalkarsan otobüse yetişirsin. | Yarın otobüse yetişirsin. | Sen her zaman yetişirsin. | Koşarak otobüse yetişirsin. = "-sa / -se" eki koşul bildirir: Yetişmek erken kalkmaya bağlıdır.
 ? Hangisinde amaç vardır? | Sağlıklı olmak için spor yapıyor. | Hasta olduğu için gelmedi. | Gelirse görüşürüz. | Çok yorulmuş. = "Hangi amaçla spor yapıyor?" sorusunun cevabı sağlıklı olmaktır.
 ? "Kar yağdığı için okullar tatil oldu." cümlesi neyi bildirir? | neden-sonuç | amaç | koşul | karşılaştırma = Karın yağması neden, tatil sonuçtur.
 ? "Yeter ki" sözü hangisini kurar? | koşul | soru | neden | ünlem = Örnek: "Sana veririm, yeter ki dikkatli kullan."
@@ -122,7 +122,7 @@ b Konuyu tanıtan ilk cümleye ___ cümlesi denir. | giriş
 - Ölçü kısaltmalarına nokta konmaz: m, cm, kg, L.
 ! "vs." vesaire, "örn." örneğin demektir.
 ? "TDK" neyin kısaltmasıdır? | Türk Dil Kurumu | Türk Demir Kurumu | Tüm Dersler Kitabı | Türkiye Doğa Kulübü = Büyük harfler, adındaki sözcüklerin ilk harfleridir.
-? Hangisi doğru yazılmıştır? | kg | kg. | Kg. | KG. = Kilogramın kısaltması küçük harfle ve noktasız yazılır.
+? "Kilogram" sözcüğünün kısaltması hangisidir? | kg | kg. | Kg. | KG. = Ölçü birimlerinin kısaltması küçük harfle ve noktasız yazılır.
 ? "Doktor" nasıl kısaltılır? | Dr. | DR | dk | Dt = Unvan kısaltması büyük harfle başlar, sonuna nokta konur.
 ? "vb." ne demektir? | ve benzeri | ve bunlar | var bir | ve başka biri = Örnek: "elma, armut vb. meyveler", yani bunlara benzer meyveler.
 ? "Sokak" sözcüğünün kısaltması hangisidir? | Sok. | Sk | SOKK | so = Adreslerde kullanılır: Gül Sok. No: 5.
@@ -135,7 +135,7 @@ b "Türkiye Büyük Millet Meclisi" kısaltması ___ olur. | TBMM
 - Kurum adlarına gelen ekler ayrılmaz: Türk Dil Kurumuna, Türkiye Büyük Millet Meclisine.
 - Cins adlara gelen ekler ayrılmaz: kediye, masanın, okulda.
 ! Yapım eki ve ondan sonraki ekler ayrılmaz: Ankaralı, Türkçenin.
-? Hangisi doğrudur? | İzmir'e gittik. | İzmire gittik. | İz'mire gittik. | izmir'e gittik. = İzmir özel addır, "-e" eki kesmeyle ayrılır.
+? Hangi cümlede kesme işareti doğru yerdedir? | İzmir'e gittik. | İzmire gittik. | İz'mire gittik. | izmir'e gittik. = Özel ada gelen çekim eki, adın hemen sonunda kesmeyle ayrılır.
 ? Hangisinde kesme işareti yanlıştır? | Kedi'ye süt verdim. | Ali'nin kalemi | 7'de kalk. | Bursa'dan geldi. = Burada "kedi" cins addır; doğrusu "Kediye"dir.
 ? "Saat 3 te" nasıl yazılmalıdır? | 3'te | 3te | 3-te | 3.te = Sayılara gelen ekler kesme işaretiyle ayrılır.
 ? "Türk Dil Kurumu" adına "-na" eki nasıl eklenir? | kesmesiz: Türk Dil Kurumuna | kesmeyle: Türk Dil Kurumu'na | çizgiyle: Türk Dil Kurumu-na | noktayla: Türk Dil Kurumu.na = Kurum adlarına gelen ekler kesmeyle ayrılmaz.
@@ -149,7 +149,7 @@ b Özel adlara gelen çekim ekleri ___ işaretiyle ayrılır. | kesme
 - "Birçok, biraz, birkaç" bitişik; "her şey, bir şey" ayrı yazılır.
 - Doğrusu "sürpriz, tıraş, kirpik, kılavuz, makine, egzoz"dur.
 ! Emin olmadığın sözcüğü sözlükten kontrol et.
-? Hangisi doğru yazılmıştır? | yanlış | yalnış | yannış | yanlş = "Yanılmak" sözcüğünden gelir: önce "n", sonra "l".
+? "Doğru" sözcüğünün zıddı nasıl yazılır? | yanlış | yalnış | yannış | yanlş = Sözcük "yanılmak" ile ilgilidir, n önce gelir: yanlış.
 ? "Zil çalınca ___ sınıfa girdi." boşluğuna hangisi gelir? | herkes | herkez | her kez | hergez = Sözcüğün sonu "z" değil "s" ile yazılır.
 ? Hangisi ayrı yazılır? | her şey | biraz | birkaç | birçok = "Şey" sözcüğü her zaman ayrı yazılır: bir şey, her şey.
 ? "Evde ___ kaldım." boşluğuna hangisi gelir? | yalnız | yanlız | yalnıs | yannız = "Yalın" sözcüğüyle ilgilidir: önce "l", sonra "n".
@@ -234,12 +234,12 @@ b Resmî makama istek bildiren yazıya ___ denir. | dilekçe
 - Dize sonlarındaki ses benzerliğine kafiye (uyak) denir: "bahar - kuşlar var".
 - Şiirin ana duygusu, okurken içimizde uyanan histir: sevgi, özlem, sevinç, hüzün.
 ! Şiiri vurgu ve duraklara dikkat ederek, yüksek sesle okumayı dene.
-? Şiirin her bir satırına ne denir? | dize | paragraf | cümle başı | başlık = Dizeye mısra da denir.
+? Şiirde dizelerin oluşturduğu kümeye ne denir? | kıta | paragraf | başlık | sözlük = Dört dizelik kümelere dörtlük de denir.
 ? Dört dizelik bölüme ne denir? | dörtlük | ikilik | paragraf | sayfa = Dörtlük adını dört dizeden alır.
 ? Kafiye nedir? | dize sonlarındaki ses benzerliği | şiirin adı | şairin imzası | noktalama = Kafiyeye uyak da denir.
 ? Hangi sözcükler kafiyelidir? | yol - kol | yol - ev | su - taş | gün - ay = İkisi de "-ol" sesiyle biter.
 ? "Anneciğim, kokunu özledim." dizesinde hangi duygu vardır? | özlem | öfke | korku | şaşkınlık = "Özledim" sözcüğü duyguyu açıkça bildirir.
-? Şiir yazan kişiye ne denir? | şair | ressam | besteci | mimar = Şairin yazdığı metne şiir denir.
+? Dize sonlarındaki ses benzerliğine ne denir? | uyak | başlık | nokta | paragraf = Uyak (kafiye) şiire ahenk verir.
 d Şiir her zaman uzun paragraflarla yazılır. | Y
 b Şiirde dize sonlarındaki ses benzerliğine ___ denir. | kafiye/uyak
 ## tr2-medya | Haber, Reklam ve Medya Okuma
@@ -262,7 +262,7 @@ b Bir ürünü tanıtıp sattırmak için hazırlanan mesaja ___ denir. | reklam
 - Konuşurken ses tonumuzu ayarlar, sözcükleri doğru söyler, göz teması kurarız.
 - Söz almak için parmak kaldırmak ve sırayı beklemek nezaket kuralıdır.
 ! Anlamadığın yeri sormaktan çekinme; soru sormak öğrenmenin parçasıdır.
-? İyi bir dinleyici ne yapar? | sözü kesmeden dinler | sürekli konuşur | başka yere bakar | gürültü yapar = Söz kesilirse hem anlatan üzülür hem konu kaçar.
+? Dinlerken anlamadığın bir yer olursa ne yapmalısın? | Konuşma bitince sormalıyım | Hemen sözü kesmeliyim | Dinlemeyi bırakmalıyım | Yanımdakiyle konuşmalıyım = Soru, konuşanın sözü bitince sorulur; böylece kimsenin sözü kesilmez.
 ? Söz almak için ne yapılır? | parmak kaldırılır | bağırılır | masaya vurulur | ayağa fırlanır = Böylece herkes sırayla konuşur.
 ? Not almanın yararı nedir? | unutmayı azaltır | sesi yükseltir | dersi bitirir | kalemi büyütür = Yazdığımız bilgiye sonra yeniden bakabiliriz.
 ? Konuşurken hangisi doğrudur? | göz teması kurmak | yere bakıp mırıldanmak | arkasını dönmek | çok hızlı söylemek = Göz teması, dinleyenle ilgilendiğimizi gösterir.

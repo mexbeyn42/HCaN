@@ -49,7 +49,7 @@ b Yan yana ya da yakın oturanlara ___ denir. | komşu
 - Kurban Bayramı'nda kurban eti ihtiyaç sahipleriyle paylaşılır.
 - Bayramlarda küslükler giderilir, büyükler ziyaret edilir.
 ! Kandil gecelerinde insanlar dua eder ve birbirini arar.
-? Oruç hangi ayda tutulur? | Ramazan | Muharrem | Ocak | Haziran = Ramazan, hicri takvimin dokuzuncu ayıdır.
+? Ramazan ayında gün batımında yenen yemeğe ne denir? | iftar | sahur | kahvaltı | ikindi = Oruç iftarla açılır, sahurla başlar.
 ? Et paylaşımının öne çıktığı bayram hangisidir? | Kurban Bayramı | Ramazan Bayramı | Zafer Bayramı | Cumhuriyet Bayramı = Kurban eti ihtiyaç sahipleriyle, komşularla paylaşılır.
 ? Bayramda ne yapılır? | büyükler ziyaret edilir | küsülür | kavga edilir | kapı açılmaz = Ziyaretler aile bağlarını güçlendirir.
 ? Orucun açıldığı yemeğe ne denir? | iftar | sahur | kahvaltı | ziyafet yok = İftar akşam ezanıyla başlar.
@@ -206,7 +206,7 @@ b Görme engellilerin dokunarak okuduğu yazı ___ alfabesidir. | Braille
 - Savaş, afet ve yoksulluk bu haklara ulaşmayı zorlaştırabilir.
 - Dayanışma kampanyaları ihtiyaç sahiplerine destek olur.
 ! Temiz su her insanın hakkıdır.
-? Hangisi temel ihtiyaçtır? | barınma | oyun konsolu | marka ayakkabı | tatil uçağı = Barınma, içinde yaşanacak güvenli bir yerdir.
+? Ev, bizim hangi ihtiyacımızı karşılar? | barınma | eğlence | ulaşım | haberleşme = Barınma; beslenme ve giyinme gibi temel bir ihtiyaçtır.
 ? Çocuğun ihtiyaçlarından öncelikle kim sorumludur? | aile ve devlet | arkadaşı | komşunun çocuğu | kendisi tek başına = Aile yetersiz kalırsa devlet destek olur.
 ? Afette evini kaybedene ne gerekir? | barınak ve destek | ceza | alay | yarışma = Çadır, battaniye ve sıcak yemek ilk ihtiyaçlardır.
 ? Aşı ve muayene hangi hakla ilgilidir? | sağlık | oyun | oy verme | mülk satma = Aşı ve muayene hastalıktan korur.
@@ -223,7 +223,7 @@ yeniKonu("trafik", `
 - Mavi yuvarlak levhalar uyulması gereken yönü ya da zorunluluğu gösterir.
 - Sekizgen kırmızı levha "DUR" demektir.
 ! Okul geçidi levhasını gören sürücü yavaşlamalıdır.
-? "DUR" levhası hangi şekildedir? | sekizgen | üçgen | kare | daire yeşil = Sekiz kenarlı tek levhadır, uzaktan tanınır.
+? Kırmızı, sekizgen trafik levhası ne anlatır? | dur | park et | hızlan | okul var = Sekiz kenarlı tek levha "Dur" levhasıdır, uzaktan tanınır.
 ? Tehlike uyarı levhaları çoğunlukla nasıldır? | üçgen | sekizgen | beşgen | yıldız = Üçgen levha "dikkat et" der.
 ? Kırmızı çerçeveli yuvarlak levha ne bildirir? | yasak | müjde | park zorunluluğu yok | çocuk oyunu = Örnek: "Girilmez" ve "Park etmek yasaktır" levhaları.
 ? Okul geçidine yaklaşan sürücü ne yapmalı? | yavaşlamalı | hızlanmalı | korna çalıp geçmeli | şerit değiştirmeli = Çocuklar birden yola çıkabilir.
@@ -296,8 +296,8 @@ b Güzel yazı yazma sanatına ___ sanatı denir. | hat
 - Vurmalı çalgılar: davul, def, darbuka, zil.
 - Bağlama halk müziğimizin temel çalgılarındandır.
 ! Evdeki kaşık ve kutularla ritim tutabilirsin.
-? Hangisi üflemeli çalgıdır? | ney | davul | bağlama | keman = Ney kamıştan yapılır.
-? Hangisi vurmalı çalgıdır? | darbuka | flüt | kanun | ud = Vurmalı çalgılar elle ya da çubukla çalınır.
+? Zurna ve kaval nasıl çalınır? | üfleyerek | vurarak | yayla | tele dokunarak = İkisi de üflemeli çalgıdır, ses hava üflenince çıkar.
+? Davul, darbuka ve def hangi çalgı grubundandır? | vurmalı | üflemeli | telli | yaylı = Bu çalgılardan vurarak ses çıkarılır.
 ? Hangisi telli çalgıdır? | kanun | zurna | def | zil = Kanun, dizde ya da masada parmakla çalınır.
 ? Halk müziğinde en yaygın telli çalgı hangisidir? | bağlama | arp | trompet | piyano = Bağlamaya saz da denir.
 ? Keman ne ile çalınır? | yay | tokmak | üfleyerek | pedal = Yay tellere sürtülünce ses çıkar.
@@ -310,7 +310,7 @@ b Telli, üflemeli ve ___ olmak üzere çalgı türleri vardır. | vurmalı
 - Adil oyun (fair play): kurallara uymak, rakibe ve hakeme saygı göstermektir.
 - Uygun ayakkabı ve giysi giyilir; su içilir.
 ! Kazanmak kadar güzel oynamak da önemlidir.
-? Spordan önce ne yapılır? | ısınma | ağır yemek | uyku | hemen en hızlı koşu = Isınma kasları harekete hazırlar.
+? Isınma hareketleri en çok neyi önler? | sakatlanmayı | acıkmayı | terlemeyi | susamayı = Isınan kaslar esner, zorlanınca kolay incinmez.
 ? Fair play ne demektir? | adil ve saygılı oyun | hile | yalnız kazanmak | kavga = "Fair" adil, "play" oyun demektir.
 ? Maç bitince ne yapmak güzeldir? | rakibi tebrik etmek | yuhalamak | topu saklamak | küsmek = Rakip olmadan oyun da olmaz.
 ? Isınma neyi azaltır? | sakatlanma riskini | su ihtiyacını sıfırlar | takım sayısını | süreyi = Isınan kaslar kolay incinmez.
@@ -344,12 +344,12 @@ yeniKonu("sanat", `
 - Kırmızı, turuncu, sarı sıcak; mavi, yeşil, mor soğuk renklerdir.
 - Beyaz eklemek rengi açar, siyah eklemek koyulaştırır.
 ! İki ana rengi az az karıştırarak farklı tonlar elde etmeyi dene.
-? Hangisi ana renktir? | mavi | yeşil | turuncu | mor = Ana renkler kırmızı, sarı ve mavidir.
-? Sarı ile mavi karışınca ne olur? | yeşil | mor | turuncu | kahverengi = İki ana renkten bir ara renk oluşur.
+? Başka renkler karıştırılarak elde edilemeyen renk hangisidir? | sarı | yeşil | turuncu | mor = Kırmızı, sarı ve mavi ana renktir; ötekiler bunların karışımıdır.
+? Mor elde etmek için hangi iki renk karıştırılır? | kırmızı ve mavi | sarı ve mavi | kırmızı ve sarı | yeşil ve sarı = Kırmızı ve mavi moru, sarı ve mavi yeşili verir.
 ? Kırmızı ile sarı ne verir? | turuncu | yeşil | mor | gri = Portakal bu renktedir.
-? Hangisi soğuk renktir? | mavi | kırmızı | sarı | turuncu = Mavi, yeşil ve mor soğuk renklerdir.
+? Deniz ve buz resminde en çok hangi tür renkler kullanılır? | soğuk renkler | sıcak renkler | yalnız sarı | yalnız kırmızı = Mavi ve tonları serinlik duygusu veren soğuk renklerdir.
 ? Rengi açmak için ne eklenir? | beyaz | siyah | kahverengi | lacivert = Siyah eklenince ise koyulaşır.
-? Hangisi sıcak renktir? | turuncu | mavi | mor | yeşil = Kırmızı, sarı ve turuncu sıcak renklerdir.
+? Hangi renk grubu sıcak renklerden oluşur? | kırmızı, turuncu, sarı | mavi, mor, yeşil | mavi, yeşil, sarı | mor, mavi, kırmızı = Güneşi ve ateşi hatırlatan renkler sıcak renktir.
 d Mor, kırmızı ve mavinin karışımıdır. | D
 b Kırmızı, sarı ve maviye ___ renk denir. | ana
 `);

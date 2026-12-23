@@ -135,7 +135,7 @@ b Problem çözerken ilk adım problemi dikkatle ___ tır. | okumak
 - Birim kesirlerde payda büyüdükçe parça küçülür: 1/8, 1/4'ten küçüktür.
 - Parçalar eş değilse kesirden söz edilemez.
 ! Pizzayı ne kadar çok kişi paylaşırsa dilim o kadar küçülür.
-? Hangisi birim kesirdir? | 1/7 | 7/1 | 3/4 | 2/5 = Payı 1 olan kesir birim kesirdir.
+? Bir bütün 6 eş parçaya bölündü. Bir parçasını gösteren birim kesir hangisidir? | 1/6 | 6/1 | 5/6 | 6/6 = Birim kesirde pay 1'dir, payda parça sayısını gösterir.
 ? En büyük birim kesir hangisidir? | 1/2 | 1/3 | 1/5 | 1/10 = Payda küçüldükçe parça büyür; yarım en büyüğüdür.
 ? 1/6 ile 1/9 için hangisi doğrudur? | 1/6 > 1/9 | 1/9 > 1/6 | eşittirler | toplanamaz = 9 parçaya bölünen bütünün parçası, 6'ya bölünenden küçüktür.
 ? 12 bilyenin 1/4'ü kaçtır? | 3 | 4 | 8 | 6 = 12 ÷ 4 = 3.
@@ -264,7 +264,7 @@ b Üç kenarı da eşit üçgene ___ üçgen denir. | eşkenar
 ! Her kare aynı zamanda özel bir dikdörtgendir.
 ? Kenarı 9 cm olan karenin çevresi kaç cm'dir? | 36 | 18 | 81 | 27 = 4 × 9 = 36.
 ? Kenarları 8 cm ve 5 cm olan dikdörtgenin çevresi kaçtır? | 26 | 13 | 40 | 21 = 2 × (8 + 5) = 26.
-? Çevresi 48 cm olan karenin bir kenarı kaç cm'dir? | 12 | 24 | 16 | 8 = 48 ÷ 4 = 12.
+? Çevresi 36 cm olan karenin bir kenarı kaç cm'dir? | 9 | 12 | 18 | 6 = Karenin 4 kenarı eşittir: 36 ÷ 4 = 9.
 ? Dikdörtgende kaç dik açı vardır? | 4 | 2 | 1 | 0 = Dört köşesinin hepsi 90 derecedir.
 ? Kenarı 6 cm olan karenin alanı kaç birim karedir (1 cm'lik karelerle)? | 36 | 24 | 12 | 60 = 6 × 6 = 36.
 ? Uzun kenarı 10, çevresi 30 olan dikdörtgenin kısa kenarı kaçtır? | 5 | 10 | 20 | 15 = İki uzun kenar 20 eder; 30 - 20 = 10, 10 ÷ 2 = 5.
@@ -276,8 +276,8 @@ b Bir şeklin etrafının uzunluğuna ___ denir. | çevre
 - Silindirin iki daire tabanı ve bir eğri yüzü vardır; köşesi yoktur.
 - Koninin bir daire tabanı ve tepe noktası; kürenin yalnız eğri yüzeyi vardır.
 ! Kibrit kutusu, konserve kutusu ve top gibi eşyaları cisimlerle eşleştir.
-? Küpün kaç yüzü vardır? | 6 | 4 | 8 | 12 = Küpün yüzlerinin hepsi eş karedir.
-? Küpün kaç köşesi vardır? | 8 | 6 | 12 | 4 = Üstte 4, altta 4 köşesi vardır.
+? Küpün bütün yüzleri hangi şekildedir? | kare | üçgen | daire | beşgen = Küpün 6 yüzü de birbirine eş karedir.
+? Küpün kaç ayrıtı vardır? | 12 | 8 | 6 | 4 = İki yüzün birleştiği çizgiye ayrıt denir, küpte 12 tanedir.
 ? Konserve kutusu hangi cisme benzer? | silindir | küp | koni | küre = Altı ve üstü daire, yanı eğridir.
 ? Top hangi cisimdir? | küre | silindir | prizma | koni = Kürenin köşesi ve ayrıtı yoktur, yuvarlanır.
 ? Dikdörtgenler prizmasının kaç ayrıtı vardır? | 12 | 8 | 6 | 10 = Üstte 4, altta 4, yanlarda 4 ayrıtı vardır.

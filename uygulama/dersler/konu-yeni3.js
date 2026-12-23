@@ -11,7 +11,7 @@ r yan | Şiirin parçaları | =dize:bir satır; =dörtlük:dört dize; =kafiye:s
 ? Dört dizeden oluşan bölüme ne ad verilir? | dörtlük | paragraf | beyit | nakarat = Dört dize bir dörtlük eder.
 ? Dize sonlarındaki ses benzerliği nedir? | uyak | özet | ana fikir | ön ad = Uyağın öteki adı kafiyedir.
 ? Şiir yazan kişiye ne denir? | şair | ressam | besteci | heykeltıraş = Hikâye ve roman yazana yazar, şiir yazana şair denir.
-? İstiklâl Marşı'nın şairi kimdir? | Mehmet Akif Ersoy | Yahya Kemal Beyatlı | Orhan Veli Kanık | Ziya Gökalp = Besteleyen Osman Zeki Üngör'dür.
+? Mehmet Âkif Ersoy'un yazdığı millî marşımız hangisidir? | İstiklâl Marşı | Gençlik Marşı | Onuncu Yıl Marşı | İzmir Marşı = Şiiri Mehmet Âkif Ersoy yazdı, besteleyen Osman Zeki Üngör'dür.
 e dize=mısra; uyak=kafiye; şair=şiir yazan
 d Şiirde satırlara dize denir. | D
 b Dört dizelik bölüme ___ denir. | dörtlük

@@ -24,7 +24,7 @@ ek(`
 ? Hutbe caminin hangi bölümünde okunur? | minberde | mihrapta | minarede | şadırvanda = Minber merdivenli, yüksek bir yerdir.
 ? Namazda dönülen yöne ne denir? | kıble | kürsü | kubbe | kandil = Mekke'deki Kâbe'nin yönüdür.
 ## dn2-dua
-? Kur'an'ın en kısa suresi hangisidir? | Kevser | Bakara | Fâtiha | Nâs = En uzunu ise Bakara suresidir.
+? Kevser suresi kaç ayettir? | 3 | 7 | 10 | 286 = Üç ayetiyle Kur'an'ın en kısa suresidir.
 ? Sınavı için dua eden öğrenci başka ne yapmalıdır? | çalışmalı | yalnız beklemeli | uyumalı | sınava girmemeli = Dua çalışmanın yerini tutmaz.
 ## dn2-yardim
 ? Ramazan ayında verilen yardımın adı nedir? | fitre | hac | ezan | hutbe = İhtiyacı olanlar da bayramı sevinçle karşılar.

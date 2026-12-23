@@ -6,7 +6,7 @@ r yan | Gerçek mi, hayal mi? | school:Okula giden çocuk; fox:Konuşan tilki
 - Yaşanabilecek olaylar gerçek, yaşanması mümkün olmayanlar hayal ürünüdür.
 - Masallarda ve fabllarda hayal ürünü ögeler çok bulunur: konuşan hayvanlar, uçan halılar gibi.
 ! "Ali okula yürüdü." gerçek; "Ali bulutların üstünde yürüdü." hayal ürünüdür.
-? Hangisi hayal ürünüdür? | Tilki kargaya güzel sözler söyledi. | Karga ağaca kondu. | Tilki ormanda dolaştı. | Karganın ağzında peynir vardı. = Tilki gerçekte konuşamaz.
+? Masaldaki hangi cümle gerçek hayatta olamaz? | Tilki kargaya güzel sözler söyledi. | Karga ağaca kondu. | Tilki ormanda dolaştı. | Karganın ağzında peynir vardı. = Hayvanlar insan gibi konuşamaz, bu hayal ürünüdür.
 ? Hangisi gerçek olabilir? | Ayşe bahçeye fidan dikti. | Ağaç Ayşe'ye teşekkür etti. | Güneş gülerek el salladı. | Kalem kendi kendine yazdı. = Fidan dikmek herkesin yapabileceği bir iştir.
 ? Konuşan hayvanların olduğu, sonunda ders veren kısa öykülere ne denir? | fabl | anı | haber | mektup = "Ağustos Böceği ile Karınca" bir fabldır.
 ? Hangisi masal ögesidir? | sihirli değnek | otobüs durağı | okul çantası | sınıf tahtası = Gerçekte sihir yoktur, masallarda bulunur.
@@ -142,7 +142,7 @@ r akis | My day | alarm-clock:wake up; bread:breakfast; school:school; bed:go to
 - Wake up: uyanmak. Have breakfast: kahvaltı yapmak. Go to school: okula gitmek.
 - Do homework: ödev yapmak. Go to bed: yatmak.
 ! "I wake up at seven o'clock." (Saat yedide uyanırım.)
-? "Have breakfast" ne demektir? | kahvaltı yapmak | ödev yapmak | uyumak | okula gitmek = "Breakfast" sabah kahvaltısıdır.
+? "Wash my face" ne demektir? | yüzümü yıkamak | dişimi fırçalamak | saçımı taramak | elimi kurulamak = "Wash" yıkamak, "face" yüz demektir.
 ? "Ödev yapmak" İngilizce nasıl söylenir? | do homework | go to bed | wake up | play games = "Homework" ödev demektir.
 ? "I go to bed at nine." cümlesi ne anlatır? | Saat dokuzda yatarım. | Saat dokuzda uyanırım. | Saat dokuzda yemek yerim. | Saat dokuzda okula giderim. = "Go to bed" yatmak, "nine" dokuz demektir.
 e wake up=uyanmak; go to school=okula gitmek; go to bed=yatmak
@@ -210,7 +210,7 @@ ek(`
 ? Kullanmadığın sağlam oyuncaklar için en iyisi hangisidir? | ihtiyacı olana vermek | çöpe atmak | kırmak | yakmak = Eşya yeniden kullanılır, bir çocuk da sevinir.
 ## sb-at-butce
 ? 100 lirası olan biri 65 liralık harcama yaparsa kaç lirası kalır? | 35 | 45 | 165 | 25 = 100 - 65 = 35.
-? Alışverişe çıkmadan önce ne yapmak israfı azaltır? | ihtiyaç listesi hazırlamak | aç karnına gitmek | reklamları izlemek | en pahalıyı seçmek = Listede olmayan gereksiz şeyleri almayız.
+? İhtiyaç listesi ne işe yarar? | gereksiz alışverişi önler | fiyatları düşürür | parayı çoğaltır | reklam yapar = Listeye bağlı kalan kişi yalnız gerekeni alır, bütçesini korur.
 ? Satın alınan ürün için satıcıdan hangisi istenir? | fiş ya da fatura | kimlik | karne | davetiye = Bozuk ürünü geri verirken belge gerekir.
 ? Hangisi giderdir? | elektrik faturası | maaş | kira geliri | satıştan kazanılan para = Gider harcanan, gelir kazanılan paradır.
 ## sb-at-teknoloji
