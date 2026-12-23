@@ -800,4 +800,4 @@ header>nav{gap:2px;padding-left:max(4px,calc(50% - 538px))}#ust button#md{width:
 #ust.oyna #adm .k{animation:onay .6s ease-out 1.3s}@keyframes onay{0%{transform:scale(.2)}60%{transform:scale(1.3)}}
 #ust #ada :is(button,#adm) svg{transition:scale .15s,rotate .35s}#ust #ada :is(button,#adm):active svg,#ust #md:active svg{scale:.86}@media(hover:hover){#kis:hover svg{rotate:18deg}#ust #ada :is(#zk button,#adm):hover svg{scale:1.12}}
 #kis[aria-expanded=true] svg,#kis.don svg{animation:kisd .55s ease-out}@keyframes kisd{from{rotate:-160deg;scale:.45}}
-header .logo:active img{filter:grayscale(1)}header .logo img.gri{animation:gri 1.1s ease-in-out}@keyframes gri{0%,55%{filter:grayscale(1)}to{filter:grayscale(0)}}
+header .lo{display:grid;flex:0 1 77px}header .lo img{grid-area:1/1;clip-path:inset(0 33% 0 0)}header .lo .gc{clip-path:inset(0 0 0 67%);transform-origin:83.3% 50.4%}header .logo:active .lo{filter:grayscale(1)}header .lo.gri .gc{animation:tur .9s cubic-bezier(.45,0,.3,1)}@keyframes tur{to{transform:rotate(360deg)}}header .lo.gri{animation:gri 1.1s ease-in-out}@keyframes gri{0%,55%{filter:grayscale(1)}to{filter:grayscale(0)}}

@@ -163,8 +163,8 @@ let kare_ = 0; new MutationObserver(() => { if (!kare_) kare_ = requestAnimation
 setInterval(kimAcik, 45e3); setTimeout(kimAcik, 1500);
 
 // ---- Üst simgelerin küçük hareketi: 9 saniyede bir, kısa süre oynar; arada, gizli sekmede ve oyunda hiç çalışmaz (hızı ve pili etkilemez).
-// Logoya dokununca siyah beyaz olur, sonra rengi geri gelir.
-document.addEventListener("click", e => { const i = e.target.closest?.("header .logo")?.querySelector("img"); if (!i) return; i.classList.remove("gri"); void i.offsetWidth; i.classList.add("gri"); }, true);
+// Logoya dokununca siyah beyaz olur, güç simgesi bir tur döner, sonra rengi geri gelir.
+document.addEventListener("click", e => { const i = e.target.closest?.("header .logo")?.querySelector(".lo"); if (!i) return; i.classList.remove("gri"); void i.offsetWidth; i.classList.add("gri"); }, true);
 const kipirda = () => { const u = $("#ust"); if (document.hidden || !App.uye || document.documentElement.matches(".oyunda,.yonet,[data-hareket=az]") || matchMedia("(prefers-reduced-motion:reduce)").matches) return; u.classList.add("oyna"); setTimeout(() => u.classList.remove("oyna"), 2000); };
 setTimeout(kipirda, 2500); setInterval(kipirda, 9000);
 
