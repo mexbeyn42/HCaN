@@ -19,6 +19,9 @@ const CIZ = {
   kulak: '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>',
   saat: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
   takvim: '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 15l2.500 2 5-4"/>',
+  kol: '<path d="M7 8h10a5 5 0 0 1 5 5c0 5-3 6-5 3l-1-1.500H8L7 16c-2 3-5 2-5-3a5 5 0 0 1 5-5zM7 10.500v3M5.500 12h3M16 11h.01M18 13h.01"/>',
+  madalya: '<circle cx="12" cy="15" r="5.500"/><path d="M8.500 10.500 5 3h5l2 4 2-4h5l-3.500 7.500M12 12.500v5M10.500 14l1.500-1.500"/>',
+  pusula: '<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/>',
   bag: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.500"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 15c3-.5 6 1 6 4"/>',
 };
 const RENK = [["#8b95a7", "#5d6779"], ["#35a7e0", "#0d6fb0"], ["#e8b32a", "#b57e05"], ["#e4574f", "#b3261e"], ["#e44f93", "#ad1a63"], ["#b05ae0", "#7a22b0"], ["#46b86a", "#1e7d44"], ["#ffc83d", "#e07b00"]];
@@ -31,8 +34,8 @@ const AD = {
   yonetici: ["Yeni Yönetici", "Aktif Yönetici", "Düzenli Yönetici", "Deneyimli Yönetici", "Uzman Yönetici", "Usta Yönetici", "Yıldız Yönetici", "Efsane Yönetici"],
 };
 const OZEL = [["tac", 7, "Kurucu", "Bilgin'in kurucusu"], ["elmas", 5, "Tam Yetkili", "Bütün yönetim yetkileri"]];
-const FAAL = [["Test ustası", "kupa", "çözülen test", m => m.test, [1, 10, 50]], ["Soru avcısı", "hedef", "cevaplanan soru", m => m.cevap, [50, 500, 2000]], ["İyi dinleyici", "kulak", "dakika dinleme", m => Math.floor(m.dinle / 60), [10, 60, 300]], ["Okur", "kitap", "okunan konu", m => m.konu, [5, 25, 100]], ["Zaman ustası", "saat", "dakika sitede", m => Math.floor(m.sn / 60), [30, 300, 1500]], ["Devamlı", "takvim", "aktif gün", m => m.gun, [3, 15, 60]], ["Bağ kuran", "bag", "bağlantı", m => m.bag, [1, 3, 10]]];
-const puan = m => Math.floor(m.sn / 60) + Math.floor(m.dinle / 60) + m.cevap + m.test * 20 + m.konu * 10 + m.gun * 15;
+const FAAL = [["Test ustası", "kupa", "çözülen test", m => m.test, [1, 10, 50]], ["Soru avcısı", "hedef", "cevaplanan soru", m => m.cevap, [50, 500, 2000]], ["İyi dinleyici", "kulak", "dakika dinleme", m => Math.floor(m.dinle / 60), [10, 60, 300]], ["Okur", "kitap", "okunan konu", m => m.konu, [5, 25, 100]], ["Zaman ustası", "saat", "dakika sitede", m => Math.floor(m.sn / 60), [30, 300, 1500]], ["Devamlı", "takvim", "aktif gün", m => m.gun, [3, 15, 60]], ["Bağ kuran", "bag", "bağlantı", m => m.bag, [1, 3, 10]], ["Oyun kurdu", "kol", "bitirilen oyun", m => m.oyun, [5, 50, 200]], ["Oyun şampiyonu", "madalya", "kazanılan oyun", m => m.galip, [1, 20, 100]], ["Oyun kâşifi", "pusula", "farklı oyun", m => m.cesit, [3, 10, 20]]];
+const puan = m => Math.floor(m.sn / 60) + Math.floor(m.dinle / 60) + m.cevap + m.test * 20 + m.konu * 10 + m.gun * 15 + m.oyun * 2 + m.galip * 5;
 const seviye = p => ESIK.reduce((s, e, i) => p >= e ? i : s, 0);
 
 let herkes = {}, herkesZaman = 0, kimin = null;
@@ -63,10 +66,12 @@ async function profilRozet(el, id) {
   const m = await sayilar(id); if (!el.isConnected || el.dataset.u !== id) return;
   const r = herkes[id];
   if (!m) { el.innerHTML = r ? `<section class="blok"><h2>Rozeti</h2><ol class="yol"><li>${nisan(r[1] ? "tac" : IM[r[0]], r[1] ? 7 : r[0])}<span><b>${r[1] ? OZEL[0][2] : AD[r[2]][r[0]]}</b></span></li></ol></section>` : ""; return; }
-  for (const k of ["sn", "dinle", "cevap", "test", "konu", "gun", "bag"]) m[k] = +m[k] || 0;
+  // Kendi oyunların cihazdan da okunur: sunucudaki sayım geriden gelebilir.
+  const oy = id === App.uye.id && App.oku().oy; if (oy) { m.oyun = Math.max(+m.oyun || 0, oy.n); m.galip = Math.max(+m.galip || 0, oy.g); m.cesit = Math.max(+m.cesit || 0, oy.l.length); }
+  for (const k of ["sn", "dinle", "cevap", "test", "konu", "gun", "bag", "oyun", "galip", "cesit"]) m[k] = +m[k] || 0;
   const p = puan(m), s = seviye(p), adlar = AD[m.rol] || AD.ogrenci;
   el.innerHTML = (m.sahip ? `<section class="blok"><h2>Özel rozetler</h2><ol class="yol">${OZEL.map(([c, k, a, n]) => `<li>${nisan(c, k)}<span><b>${a}</b><small>${n}</small></span></li>`).join("")}</ol></section>` : "")
-    + `<section class="blok"><h2>Rozet ilerlemesi · ${p} puan</h2><ol class="yol">${adlar.map((a, i) => `<li class="${i <= s ? "" : "yok"}">${nisan(IM[i], i)}<span><b>${a}</b><small>${i <= s ? "Kazanıldı" : ESIK[i] + " puanda"}</small></span></li>`).join("")}</ol><p class="not">Puan: her dakika çalışma ve dinleme 1, her soru 1, okunan konu 10, aktif gün 15, test 20.</p></section>`
+    + `<section class="blok"><h2>Rozet ilerlemesi · ${p} puan</h2><ol class="yol">${adlar.map((a, i) => `<li class="${i <= s ? "" : "yok"}">${nisan(IM[i], i)}<span><b>${a}</b><small>${i <= s ? "Kazanıldı" : ESIK[i] + " puanda"}</small></span></li>`).join("")}</ol><p class="not">Puan: her dakika çalışma ve dinleme 1, her soru 1, okunan konu 10, aktif gün 15, test 20, biten oyun 2, kazanılan oyun 5 puan daha.</p></section>`
     + `<section class="blok"><h2>Başarı rozetleri</h2><div class="faal">${FAAL.map(([a, c, b, f, e]) => { const n = f(m), k = e.filter(x => n >= x).length; return `<div class="${k ? "" : "yok"}">${nisan(c, k === 3 ? 7 : k === 2 ? 2 : 1)}<b>${a}</b><small>${["Bronz için", "Bronz", "Gümüş", "Altın"][k]} · ${n}${k < 3 ? "/" + e[k] : ""} ${b}</small></div>`; }).join("")}</div></section>`;
 }
 

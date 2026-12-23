@@ -26,7 +26,7 @@ const Ses = {
   baslat(ogeler, ing) { this.dur(); this.sira = ogeler.flatMap(([el, m]) => this.parca(m, ing).map(([x, d]) => ({ el, x, d }))); this.i = 0; this.devam(); },
   devam() { if (!this.sira.length) return; this.durum = "oku"; this.no++; this.soyle(this.no); this.degis?.(); },
   soyle(no) {
-    if (no !== this.no || this.durum !== "oku") return; const p = this.sira[this.i]; this.isaret(p?.el); if (!p) return this.dur();
+    if (no !== this.no || this.durum !== "oku") return; const p = this.sira[this.i]; this.isaret(p?.el); if (!p) { const f = this.sonra; this.dur(); return f?.(); }
     const u = new SpeechSynthesisUtterance(p.x), v = p.d === "en" ? this.sesler().find(v => /^en/i.test(v.lang)) : this.turkce();
     u.lang = p.d === "en" ? "en-US" : "tr-TR"; if (v) u.voice = v; u.rate = this.hiz; 
     let bitti = false; const son = () => { if (bitti || no !== this.no) return; bitti = true; this.i++; this.soyle(no); };
@@ -35,7 +35,7 @@ const Ses = {
   },
   isaret(el) { document.querySelectorAll(".oku").forEach(x => x.classList.remove("oku")); if (el) { el.classList.add("oku"); const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) el.scrollIntoView({ block: "center", behavior: "smooth" }); } },
   duraklat() { this.durum = "bekle"; this.no++; speechSynthesis.cancel(); this.degis?.(); },
-  dur() { if (!this.var()) return; this.durum = "dur"; this.no++; this.i = 0; speechSynthesis.cancel(); this.isaret(); this.degis?.(); },
+  dur() { this.sonra = null; if (!this.var()) return; this.durum = "dur"; this.no++; this.i = 0; speechSynthesis.cancel(); this.isaret(); this.degis?.(); },
   // Bir bölümün üstüne okuma çubuğu koyar. al(): [[öğe, metin], ...]
   cubuk(kutu, al, ing) {
     if (!this.var()) { kutu.innerHTML = "<p>Bu tarayıcı sesli okumayı desteklemiyor.</p>"; return; }

@@ -225,7 +225,7 @@ function masa(el, ops) {
     const a = G.adim?.(s.o, dt, robotMu, z); if (a !== undefined && a !== false && (a || !G.ayni ? a : true)) return void isle(a);
     if (a === 0 && !G.ayni) return; // eş değilse kartlar görünürken beklenir
     if (!G.ayni) {
-      const k = s.o.sira, r = robotMu(k), uy = s.k[k].uy; if (dt > (r ? 750 + s.ev * 397 % 800 : (uy > 1 ? 3 : G.sure) * 1000 + 300)) { const x = G.hamle(s.o, k, G.robot(s.o, k, r ? z : 1), dt); if (x !== false) { if (!r) s.k[k].uy = uy + 1; isle(x); return; } }
+      const k = s.o.sira, r = robotMu(k), uy = s.k[k].uy; if (dt > (r ? (750 + s.ev * 397 % 800) * (G.hiz || 1) : (uy > 1 ? 3 : G.sure) * 1000 + 300)) { const x = G.hamle(s.o, k, G.robot(s.o, k, r ? z : 1), dt); if (x !== false) { if (!r) s.k[k].uy = uy + 1; isle(x); return; } }
     }
     if (Date.now() - sonY > 2500) gonder();
   }
@@ -243,7 +243,7 @@ function masa(el, ops) {
     const si2 = s.tur + "-" + sr; if (si2 !== sonSira) { sonSira = si2; if (sr === b) titre(45); }
     if (!o.bit) { son.innerHTML = ""; return; }
     const l = [0, 1, 2, 3].sort((x, y) => P[y] - P[x]), kz = l.filter(k => P[k] === P[l[0]]), ben = kz.includes(b), im = JSON.stringify([s.tur, s.k.map(x => x.k), ops.ev()]);
-    if (!bildi) { bildi = true; document.body.classList.remove("oyunda"); ops.bitti?.(ben && kz.length === 1); setTimeout(() => son.scrollIntoView({ block: "center", behavior: "smooth" }), 400); } if (son.dataset.i === im && son.innerHTML) return; son.dataset.i = im;
+    if (!bildi) { bildi = true; App.oyunSay(id, ben && kz.length === 1); document.body.classList.remove("oyunda"); ops.bitti?.(ben && kz.length === 1); setTimeout(() => son.scrollIntoView({ block: "center", behavior: "smooth" }), 400); } if (son.dataset.i === im && son.innerHTML) return; son.dataset.i = im;
     son.innerHTML = `<div class="oy-son"><i>${kz.length > 1 && ben ? "🤝" : ben ? "🏆" : "👏"}</i><h2>${kz.length > 1 ? "Berabere!" : ben ? "Kazandın!" : esc(adi(kz[0])) + " kazandı!"}</h2><p>${esc(G.son(o, k => s.k[k].ad))}</p></div><ol class="oda-s">${l.map((k, i) => `<li style="--c:${RENK[k]}"><i>${["🥇", "🥈", "🥉", "4."][i]}</i>${s.k[k].k ? ops.resim(s.k[k]) : `<span class="av">🤖</span>`}<b>${esc(adi(k))}</b><span>${G.yaz ? G.yaz(P[k]) : `${P[k]} ${G.birim}`}</span></li>`).join("")}</ol><div class="row">${ops.ev() ? `<button type="button" class="pri" data-s="y">Yeniden oyna</button>${ops.degis ? `<button type="button" data-s="d">Oyunu değiştir</button>` : ""}` : "<p>Yeni eli masanın kurucusu başlatır.</p>"}<button type="button" data-s="c">Masadan kalk</button></div>`;
     son.onclick = e => { const d = e.target.closest("[data-s]")?.dataset.s; if (!d) return; kapat(); d === "y" ? ops.yeniden() : d === "d" ? ops.degis() : ops.cik(); };
   }
@@ -266,5 +266,5 @@ function tekMasa(id, z) {
   app.innerHTML = `<div class="w nar oy oyz"></div>`; const u = App.uye, ben = { k: "ben", ad: (u?.ad || "Sen").split(" ")[0], uid: u?.id || "" };
   masa(app.firstChild, { id, z, tur: 1, ben, kisiler: () => [ben], ev: () => true, resim: x => App.kisi?.avatar && u ? App.kisi.avatar(u.id, x.ad) : `<span class="av">🙂</span>`, cik: () => App.oyun.oyunS(id), yeniden: () => tekMasa(id, z) });
 }
-App.masa = { MASA, masa, tekMasa, KOLTUK, RENK, _: { perle, bitiren, ciftMi, temiz, okeyMi } };
+App.masa = { MASA, masa, tekMasa, KOLTUK, RENK, _: { perle, bitiren, ciftMi, temiz, okeyMi, tRenk, tSayi, deger, yakinlik, dortlu, sonraki, onceki, enCok, R, T_AD, ROBOT } };
 }

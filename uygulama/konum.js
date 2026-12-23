@@ -2,7 +2,7 @@
 {
 const app_ = document.getElementById("app");
 let kutu = document.getElementById("konum"); if (!kutu) { kutu = document.createElement("div"); kutu.id = "konum"; kutu.hidden = true; app_.before(kutu); }
-const AD = { deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemem", gorunum: "Ayarlar", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", istek: "İstek", sohbet: "Mesajlar", cevrim: "Çevrim içi", uyeler: "Üyeler", rehber: "Üyeler", tarih: "Tarihte bugün", canli: "Canlı takip", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", bildirim: "Bildirimler", yukle: "Uygulamayı yükle", gizlilik: "Gizlilik" };
+const AD = { deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemem", gorunum: "Ayarlar", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", istek: "İstek", sohbet: "Mesajlar", cevrim: "Çevrim içi", uyeler: "Üyeler", rehber: "Üyeler", tarih: "Tarihte bugün", canli: "Canlı takip", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", bildirim: "Bildirimler", kitaplar: "Kitaplarım", duyurular: "Bildirimler ve duyurular", yayinla: "Bildirim yayınla", yukle: "Uygulamayı yükle", gizlilik: "Gizlilik" };
 const KALP = `<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 16 2.5 12.4 2.5 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.3c0 3.5-2.5 7.1-9.5 11.6z"/></svg>`;
 
 // ---- Beğeniler
@@ -36,6 +36,7 @@ const yazi = e => e ? (e.querySelector(":scope > span:last-child") || e).textCon
 function bilgi() {
   const h = location.hash.slice(1), ders = DERS.find(d => d.id === h), t = Object.hasOwn(KONU, h) ? KONU[h] : null;
   if (!App.uye) return null;
+  let ek = null; if (!ders && !t) for (const f of App.konumEk || []) if (ek = f(h)) break;
   if ((!h || h === "ana") && !app_.querySelector("#soru, #tek")) return null; // ana sayfada yol kutusu yok
   const yol = [["ana", "Ana Sayfa"]];
   let h1 = app_.querySelector(".band h1") || app_.querySelector(".w > h1:first-child");
@@ -53,6 +54,8 @@ function bilgi() {
   } else if (ders) {
     const k = ders.u.flatMap(u => u.k); ad = ders.ad; renk = ders.renk;
     alt = `${ders.u.length} ünite · ${k.length} konu · ${k.reduce((n, x) => n + x.s.length, 0)} soru`;
+  } else if (ek) {
+    yol.push(...ek.yol); ad = ek.ad || "Bilgin"; alt = ek.alt || ""; renk = ek.renk || renk;
   } else {
     const uye = h.startsWith("uye-"), ic = /^sohbet[-/]/.test(h), kok = uye ? "rehber" : ic ? "sohbet" : h;
     // Üye sayfasında yol, geldiğin listeye döner; konuşmada Mesajlar'a.

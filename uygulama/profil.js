@@ -176,7 +176,7 @@ async function hesapKutu(el, u, yet) {
 
 let sekme = "uye", pAra = "";
 async function panel() {
-  app.innerHTML = `<div class="w"><h1>Yönetici paneli</h1><div class="row" id="ps">${[["uye", "Üyeler"], ["ayar", "Ayarlar"], ["ist", "İstatistik"]].map(([k, a]) => `<button data-s="${k}" aria-pressed="${k === sekme}">${a}</button>`).join("")}</div><div id="yp"><p>Yükleniyor...</p></div></div>`;
+  app.innerHTML = `<div class="w"><h1>Yönetici paneli</h1><div class="row" id="ps">${[["uye", "Üyeler"], ["ayar", "Ayarlar"], ["ist", "İstatistik"]].map(([k, a]) => `<button data-s="${k}" aria-pressed="${k === sekme}">${a}</button>`).join("")}<a class="btn" href="#yayinla">Bildirim yayınla</a></div><div id="yp"><p>Yükleniyor...</p></div></div>`;
   $("#ps").onclick = e => { const b = e.target.closest("[data-s]"); if (!b) return; sekme = b.dataset.s; panel(); };
   const yp = $("#yp");
   let u; try { u = await rpc("emir", "uyeler"); await yukle(); } catch (x) { yp.textContent = x.message; return; }

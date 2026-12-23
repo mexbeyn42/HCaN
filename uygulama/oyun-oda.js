@@ -172,7 +172,7 @@ function sonuc() {
   const o = oda, el = $("#oda"); if (!el) return; const l = sirali(), surer = l.filter(x => !x.bit);
   if (surer.length) { const im = "s" + JSON.stringify(l.map(x => [x.k, x.puan, x.bit])); if (el.dataset.i !== im) { el.dataset.i = im; el.innerHTML = `<div class="oy-son"><i>⏳</i><h2>Bitirdin!</h2><b>${o.ben.puan}</b><p>puan. ${surer.map(x => esc(x.ad)).join(" ve ")} hâlâ oynuyor…</p></div><div class="oda-tablo"></div>`; tablo(); } return; }
   const tek = l.length < 2, berabere = !tek && l[0].puan === l[1].puan && l[0].sn === l[1].sn, ben = l[0]?.k === o.ben.k;
-  if (!o.sayildi) { o.sayildi = true; if (ben && !tek && !berabere && o.ben.puan) { o.ben.gal++; yay(true); } }
+  if (!o.sayildi) { o.sayildi = true; App.oyunSay(o.ben.mac?.id || "yaris", ben && !tek && !berabere && o.ben.puan > 0); if (ben && !tek && !berabere && o.ben.puan) { o.ben.gal++; yay(true); } }
   const k = kurucu(), im = "b" + JSON.stringify([l.map(x => [x.k, x.puan, x.sn]), k, oyuncular().map(x => [x.k, x.gal])]); if (el.dataset.i === im) return; el.dataset.i = im;
   el.innerHTML = `<div class="oy-son"><i>${berabere ? "🤝" : ben ? "🏆" : "👏"}</i><h2>${tek ? "Rakibin ayrıldı" : berabere ? "Berabere!" : ben ? "Kazandın!" : esc(l[0].ad) + " kazandı!"}</h2>${tek || berabere || ben ? "" : "<p>Güzel yarıştın. Bir tur daha?</p>"}</div>
     <ol class="oda-s">${l.map((x, i) => `<li style="--c:${renk(x.k)}"><i>${["🥇", "🥈", "🥉", "4."][i]}</i>${resim(x)}<b>${esc(x.ad)}${x.k === o.ben.k ? " (sen)" : ""}</b><span>${x.puan} puan<small> · ${sureYaz(x.sn)}</small></span></li>`).join("")}</ol>

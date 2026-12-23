@@ -144,15 +144,13 @@ async function ekleriAc(el) {
 const ekKutu = m => m.dosya ? `<div class="ek" data-ek="${esc(m.dosya)}" data-ad="${esc(m.dosya_ad)}">Dosya yükleniyor...</div>` : "";
 
 // ---- Okunmamış mesaj sayısı: profil resminde kırmızı rakam; mesaj okunana kadar kalır.
-let yeni = 0, yonetim = 0, kimde = null, bakiliyor = false;
+let bekleyen = []; let yeni = 0, yonetim = 0, kimde = null, bakiliyor = false;
 try { const s = JSON.parse(localStorage.getItem("emir-okunmamis")); if (s) { kimde = s.kim; yeni = +s.yeni || 0; yonetim = +s.yonetim || 0; } } catch {}
 const rozetKoy = (el, n, sinif) => { if (!el) return; let b = el.querySelector("." + sinif); if (!n) { b?.remove(); return; } if (!b) el.insertAdjacentHTML("beforeend", `<b class="rozet ${sinif}"></b>`), b = el.lastElementChild; const t = n > 99 ? "99+" : String(n); if (b.textContent !== t) b.textContent = t; };
 function isaretle() {
   const n = yeni + yonetim;
-  rozetKoy($("#ben"), n, "r3");
   rozetKoy($('#app a.btn[href="#sohbet"]'), yeni, "r4");
-  $("#ben")?.setAttribute("aria-label", n ? `Profilim, ${n} okunmamış mesaj` : "Profilim");
-  if (n) navigator.setAppBadge?.(n)?.catch(() => {}); else navigator.clearAppBadge?.()?.catch(() => {});
+  $("#ben")?.setAttribute("aria-label", "Profilim"); App.haber?.isaretle(n, yonetim, bekleyen);
 }
 async function sayiYenile() {
   if (!SB || !App.uye) { kimde = null; yeni = yonetim = 0; return; }
@@ -168,7 +166,7 @@ async function sayiYenile() {
 new MutationObserver(isaretle).observe($("#menu").parentElement, { childList: true, subtree: true });
 new MutationObserver(isaretle).observe(app, { childList: true, subtree: true });
 // Yönetici: onay bekleyen üye olunca uyarı çıkar; dokununca üyenin onay sayfası açılır.
-let bekleyen = [], sonBakis = 0;
+let sonBakis = 0;
 function bekleyenYaz() {
   const n = bekleyen.length; let k = $("#onayb");
   rozetKoy($('#menu a[href="#panel"]'), n, "r5");
@@ -182,11 +180,12 @@ async function bekleyenBak(zorla) {
   if (document.hidden || (!zorla && Date.now() - sonBakis < 25e3)) return bekleyenYaz();
   sonBakis = Date.now();
   const r = await SB.rpc("emir", { i: "uyeler", v: {} }); if (!r.error) bekleyen = r.data.l.filter(x => x.durum === "bekliyor");
-  bekleyenYaz();
+  bekleyenYaz(); isaretle();
 }
 setInterval(bekleyenBak, 7000); setTimeout(bekleyenBak, 2000);
 document.addEventListener("visibilitychange", () => bekleyenBak(true));
 addEventListener("hashchange", () => setTimeout(() => bekleyenBak(true), 800));
+
 // Telefon bildirimine dokununca: onay bekleyen varsa onun sayfası, yoksa mesajlar.
 App.sayfa.bildirim = async () => {
   app.innerHTML = `<div class="w nar"><p>Yükleniyor...</p></div>`; await bekleyenBak(true);
@@ -277,7 +276,7 @@ const koruma = {
   }
 };
 
-App.sohbet = { kart, koruma, ozet, bildirimKutu, haberVer };
+App.sohbet = { rozetKoy, satir, saat, sayi: () => [yeni + yonetim, yonetim, bekleyen], kart, koruma, ozet, bildirimKutu, haberVer };
 Object.assign(App.sayfa, { sohbet: liste, rehber });
 const kapi = App.kapi;
 App.kapi = h => {

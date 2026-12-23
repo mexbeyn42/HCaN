@@ -335,6 +335,8 @@ const ZOR = ["Kolay", "Orta", "Zor"];
 const OYUN = {
   okey: ["Okey", "🀄", "Masa", "Taş çek, taş at; perlerini diz, elini ilk bitiren kazansın.", null, [0, 0, 0]],
   domino: ["Domino", "🁫", "Masa", "Uçlardaki sayıya uyan taşı koy, taşlarını ilk sen bitir.", null, [0, 0, 0]],
+  okey101: ["101 Okey", "🎲", "Masa", "Perlerini topla, elini masaya aç; yerdeki perlere taş ekle ve ilk bitiren ol.", null, [0, 0, 0], ["51 ile aç", "81 ile aç", "101 ile aç"]],
+  kizma: ["Kızma Birader", "🎯", "Masa", "Zar at, piyonlarını yürüt, rakibini yolla; bütün piyonlarını ilk sen eve götür.", null, [0, 0, 0], ["2 piyon", "3 piyon", "4 piyon"]],
   esli: ["Sırayla Eşini Bul", "🎴", "Masa", "Aynı masada sırayla kart açın; eşi bulan bir daha oynar.", null, [0, 0, 0], ["16 kart", "20 kart", "24 kart"]],
   fetih: ["Türkiye Fethi", "🚩", "Masa", "Aynı soruyu birlikte cevaplayın; doğru bilen haritada yeni iller alır.", null, [0, 0, 0], ["Karışık", "Matematik ve fen", "Sözel dersler"]],
   bilgim: ["Bilgi Masası", "🙋", "Masa", "Soru herkese aynı anda gelir. İlk doğru cevap çok puan alır.", null, [0, 0, 0], ["Karışık", "Matematik ve fen", "Sözel dersler"]],
@@ -406,7 +408,7 @@ function oyunS(id) {
 function tekli(id, z) {
   app.innerHTML = `<div class="w nar oy oyz"></div>`; const el = app.firstChild, basa = () => tekli(id, z);
   baslat(el, { id, z, tohum: Math.random() * 2 ** 32, cik: () => oyunS(id), son({ p, sn }) {
-    if (!el.isConnected) return; document.body.classList.remove("oyunda"); const yeni = rekorYaz(id, z, p), en = rekorlar()[id + z] || p;
+    if (!el.isConnected) return; document.body.classList.remove("oyunda"); const yeni = rekorYaz(id, z, p); App.oyunSay(id, yeni && p > 0); const en = rekorlar()[id + z] || p;
     el.innerHTML = `<div class="oy-son">${yeni && p ? `<i>🏅</i><h2>Yeni rekor!</h2>` : `<i>${OYUN[id][1]}</i><h2>${p ? "Oyun bitti" : "Bu sefer olmadı"}</h2>`}<b>${p}</b><p>puan · süre ${sureYaz(sn)} · en iyi puanın ${en}</p><div class="row"><button type="button" class="pri" id="tk">Yeniden oyna</button><a class="btn" href="#oyunlar">Başka oyun</a></div></div>`;
     $("#tk").onclick = basa; $("#tk").focus();
   } });
@@ -418,5 +420,5 @@ App.kapi = h => {
   const m = h.match(/^oyun-(\w+)$/); if (m && Object.hasOwn(OYUN, m[1])) { oyunS(m[1]); if (App.oyun.hemen) { const [i, z] = App.oyun.hemen; App.oyun.hemen = null; if (i === m[1]) tekli(i, z); } return true; }
   return false;
 };
-App.oyun = { ESLER, titre, oyunS, hemen: null, hizlan: (n, m) => { if (simdiki?.hizlan(n)) simdiki.say(m); }, OYUN, baslat, durdur, seviye, sureYaz, rekorYaz, uretec, _: { bulmacaKur, sudokuKur, hedefKur } };
+App.oyun = { say: (id, b) => App.oyunSay(id, b), ESLER, titre, oyunS, hemen: null, hizlan: (n, m) => { if (simdiki?.hizlan(n)) simdiki.say(m); }, OYUN, baslat, durdur, seviye, sureYaz, rekorYaz, uretec, _: { bulmacaKur, sudokuKur, hedefKur } };
 }
