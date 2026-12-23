@@ -793,4 +793,4 @@ fieldset.iz,.iz{display:grid;grid-template-columns:38% minmax(0,1fr);margin:0;pa
 .yonet .acp-i{padding-top:12px}.yonet .blk .grfl{margin:0;gap:0}.yonet .blk .grf{border:0;background:none}#acz .say{gap:1px;margin:0 0 16px;background:var(--line);border-block:1px solid var(--line)}#acz .say>div{background:var(--card);border:0;box-shadow:none}
 @media(max-width:899px){.yonet #yp{padding-inline:12px}.yonet #yp :is(.blk,.acf),#acz{margin-inline:-12px}.yonet #app>.w{padding-inline:12px}}
 .yonet #app #cs button{font-size:clamp(11.5px,3.1vw,15px);padding-inline:2px}.yonet #app #cs span{margin-left:3px}
-.yonet .uyes>details.ac{padding:0}.yonet .uyes details.ac>summary{border:0!important;box-shadow:none!important;padding:12px 14px;margin:0}.yonet .uyes>details.ac>:not(summary){margin-inline:12px}
+#app .uyes details.ac{padding:0}#app .uyes details.ac>summary{border:0!important;box-shadow:none!important;padding:12px 14px;margin:0}#app .uyes details.ac>:not(summary){margin-inline:12px}
