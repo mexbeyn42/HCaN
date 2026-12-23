@@ -1,0 +1,56 @@
+# Bilgin: bu dosya yalnız bulunduğu klasörü etkiler. Üst klasördeki WordPress kuralları burada çalışmaz.
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+AddType application/manifest+json .webmanifest
+AddType application/vnd.android.package-archive .apk
+AddType font/woff2 .woff2
+AddType image/webp .webp
+AddType text/javascript .js
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# SSL sertifikası doğrulama adresi serbest kalsın
+RewriteRule ^\.well-known/ - [L]
+# Klasör ana site üzerinden (www.tkbilgin.com/...) açılırsa alt alan adına gider
+RewriteCond %{HTTP_HOST} ^(www\.tkbilgin\.com|tkbilgin\.com|www\.bilgin\.tkbilgin\.com)$ [NC]
+RewriteRule ^(.*)$ https://bilgin.tkbilgin.com/$1 [R=302,L,NE]
+# Her zaman güvenli bağlantı
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https [NC]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=302,L,NE]
+# Nokta ile başlayan dosyalar, sunucu ayarları, yardımcı kodlar ve yüklenen dosyalar dışarıdan açılmaz
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^api/(?!(index\.php)?$) - [F,L]
+RewriteRule \.(sql|log|bak|ini|zip|sh|dat)$ - [F,NC,L]
+# Klasör içeriği listelenmez
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteCond %{REQUEST_FILENAME}/index.php !-f
+RewriteRule ^ - [F,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), geolocation=(), payment=(), usb=()"
+Header always set Strict-Transport-Security "max-age=86400"
+# TEST SÜRÜMÜ: arama motorlarına girmesin. Yayına geçince aşağıdaki satırı sil.
+Header always set X-Robots-Tag "noindex, nofollow"
+<FilesMatch "\.(js|css|webp|png|jpg|svg|woff2|json|webmanifest|apk|txt)$">
+Header set Cache-Control "public, max-age=3600"
+</FilesMatch>
+<FilesMatch "^paket-[0-9a-f]+\.js$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(woff2|webp|png)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+<FilesMatch "(\.html|^sw\.js|^manifest\.webmanifest)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

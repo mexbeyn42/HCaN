@@ -1,0 +1,78 @@
+// uygulama/ kopyasını kendi sunucumuza uyarlar. Aranan yazı bulunamazsa durur: uygulama değişince yama sessizce bozulmasın.
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const YENI = "https://bilgin.tkbilgin.com/", ESKI = "https://mexbeyn42.github.io/HCaN/";
+const gez = (k, d = "") => fs.readdirSync(path.join(k, d), { withFileTypes: true }).flatMap(x => x.isDirectory() ? gez(k, path.join(d, x.name)) : [path.join(d, x.name)]);
+if (process.argv[2] === "denetle") {
+  const k = process.argv[3], kotu = [];
+  for (const f of gez(k)) if (/\.(js|html|css|webmanifest)$/.test(f)) for (const m of fs.readFileSync(path.join(k, f), "utf8").matchAll(/.{0,60}(supabase|github|HCaN|PostgreSQL|SQL Editor|kurulum\.sql).{0,60}/gi)) if (!/window\.supabase|npm paketi|hcan kim/.test(m[0])) kotu.push(f + ": " + m[0]);
+  const h = fs.readFileSync(path.join(k, "index.html"), "utf8"), izin = h.match(/script-src [^;]*/)[0];
+  for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) if (!izin.includes(crypto.createHash("sha256").update(m[1]).digest("base64"))) kotu.push("satır içi betik izinli değil");
+  if (kotu.length) { console.error("KALANLAR:\n" + kotu.join("\n")); process.exit(1); } console.log("denetim tamam"); process.exit(0);
+}
+const K = process.argv[2], oku = f => fs.readFileSync(path.join(K, f), "utf8"), yaz = (f, s) => fs.writeFileSync(path.join(K, f), s);
+/** l: [aranan, yeni, birden çok olabilir mi] */
+function yama(f, l) {
+  let s = oku(f);
+  for (const [a, b, cok] of l) {
+    const n = typeof a === "string" ? s.split(a).length - 1 : [...s.matchAll(new RegExp(a.source, "g" + a.flags.replace("g", "")))].length;
+    if (!n || n > 1 && !cok) throw new Error(`${f}: ${n} kez bulundu: ${a}`);
+    s = typeof a === "string" ? s.split(a).join(b) : s.replace(a, () => b);
+  }
+  yaz(f, s);
+}
+/** bas'tan son'a kadar olan yeri (son hariç) değiştirir. */
+function ara(f, bas, son, yeni) { const s = oku(f), i = s.indexOf(bas), j = s.indexOf(son, i + 1); if (i < 0 || j < 0 || s.indexOf(bas, i + 1) >= 0) throw new Error(`${f}: aralık bulunamadı: ${bas}`); yaz(f, s.slice(0, i) + yeni + s.slice(j)); }
+
+const acik = oku("ayar.js").match(/yonetici: \{ x: "[^"]+", y: "[^"]+" \}/)[0];
+yaz("ayar.js", `// Sunucu bağlantısı: uygulamanın yanındaki api klasörü.
+// yonetici: mesajla onayda kullanılan açık anahtar. Gizli yarısı yalnızca yöneticidedir, buraya yazılmaz.
+const AYAR = { url: new URL("api/", document.baseURI).href, anahtar: "yerel", ${acik} };
+`);
+fs.unlinkSync(path.join(K, "supabase.js"));
+yama("index.html", [
+  [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
+  [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
+]);
+for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
+yama("sw.js", [
+  ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
+  [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],
+]);
+
+const EKSIK = "Sunucudaki dosyalar eksik; uygulamayı FTP ile yeniden yükle.";
+for (const f of fs.readdirSync(K).filter(f => f.endsWith(".js"))) {
+  const s = oku(f), y = s.replace(/(Ayrıntılı bölümler için|Süre sayacı için|Bağlı kişiler için|Resim, bilgi ve e-posta değiştirmek için)? ?(SQL Editor'de )?supabase\/kurulum\.sql dosyasını( SQL Editor'de)?( bir kez)? çalıştır\./g, m => (/^ /.test(m) ? " " : "") + EKSIK)
+    .replace(/<b>Bir kez kurulum gerekiyor:<\/b> Supabase'de SQL Editor'ü aç,.*?Sonra buradan yayınlayabilirsin\./, EKSIK)
+    // Yalnız açıklama satırları
+    .replace(/^ *\/\/ .*(supabase|github).*$/gim, m => m.replace(/ \(supabase\/kurulum\.sql\)| \(metni Supabase'deki "Magic Link" şablonunda\)|;? ?bağlantı ayar\.js içindedir/g, "").replace(/ Sunucu tarafı: supabase\/kurulum\.sql\./, "").replace(/^\/\/ Sunucu tarafı: supabase\/kurulum\.sql\./, "// Sunucu tarafı: api klasörü.").replace(/Supabase Realtime/, "kısa aralıklı yoklama").replace(/Supabase'de/, "sunucuda").replace(/Supabase/g, "Sunucu"));
+  if (y !== s) yaz(f, y);
+}
+yama("uyelik.js", [
+  ["Bilgiler uygulamanın Supabase veritabanında durur", "Bilgiler bu sitenin kendi sunucusundaki veritabanında durur"],
+  [`download="Bilgin.apk">APK indir ve yükle</a></p><ol>`, `download="Bilgin.apk">APK indir ve yükle</a></p><p class="tip"><b>Test sürümü:</b> Bu APK henüz eski adresi açar. Yeni adresi denemek için aşağıdaki Chrome yolunu kullan.</p><ol>`],
+  // E-postadaki bağlantı önce oturuma çevrilir; olmazsa nedeni yazılır.
+  [`  const tur = GELEN.get("type"); let mesaj = "", hata = 0;`, `  const tur = GELEN.get("type"); let mesaj = "", hata = 0;\n  if (SB && GELEN.get("access_token")) { await SB.auth.getSession(); const h = SB.auth.baglantiSorunu(); if (h) { GELEN.delete("access_token"); GELEN.set("error", h); } }`],
+  [`"Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`, `GELEN.get("error") === "ag" ? "İnternet bağlantısı yok. Bağlanınca e-postadaki bağlantıya yeniden dokun." : "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`],
+]);
+
+// ---- Yönetim paneli: Supabase ve GitHub yerine bu sunucunun ölçümleri
+const P = "yonetim.js";
+yama(P, [
+  [/, YOL = "https:\/\/github\.com[^"]*", EDITOR = "[^"]*"/, ""], [/const kur = `[^`]*`;/, `const kur = \`<div class="tip"><b>${EKSIK}</b></div>\`;`], [/const kur2 = `[^`]*`;/, `const kur2 = \`<div class="blk-i"><b>${EKSIK}</b></div>\`;`],
+  [`const GH = "https://api.github.com/repos/mexbeyn42/HCaN", SQL2 = YOL, MB = 1048576;`, "const MB = 1048576;"],
+  [`["supabase", "Supabase alanı"`, `["veritabani", "Veritabanı alanı"`], [`#panel-supabase">Supabase ayrıntıları`, `#panel-veritabani">Veritabanı ayrıntıları`, 1], ["|github|", "|"],
+  ["const olcek = (ad, b, sinir, not, bag) => {", `const olcek = (ad, b, sinir, not) => { if (!sinir) return ds(ad + ":", boy(b) + (not ? " · " + not : ""));`], [` · <a href="\${bag}" target="_blank" rel="noopener">Aç</a></small>`, "</small>"],
+  ["github().then(x => { g = x; }, () => { g = null; }).then(c)", "null"], ["sunucuAl().then(x => { j = x; }, x => { j = null; eksik", "sunucuAl().then(x => { j = x; g = x.site; }, x => { j = null; g = null; eksik"], ["/** İki kaynağı ayrı ayrı bekler: biri gecikse de öteki hemen görünür. */\n", ""],
+  ["vt = j.vt / (500 * MB) * 100, bag", "vt = j.sinir.vt ? j.vt / j.sinir.vt * 100 : null, yer_ = j.site.b + j.dosya.b, bag"], [`[d(vt, 70, 90), "Veritabanı doluluğu"`, `vt == null ? ["iyi", "Veritabanı", boy(j.vt)] : [d(vt, 70, 90), "Veritabanı doluluğu"`],
+  [`if (g !== undefined) L.push(g ? [d(g.site / (1024 * MB) * 100, 70, 90), "Yayındaki site", boy(g.site)] : ["orta", "GitHub", "şu an ulaşılamadı"]);`, `L.push([j.sinir.alan ? d(yer_ / j.sinir.alan * 100, 70, 90) : "iyi", "Site ve ekler", boy(yer_)]);`],
+  [`Sınırlar Supabase ve GitHub Pages\\'in ücretsiz planına göredir. GitHub depo sınırı bir öneridir.`, `Hosting paketinin sınırlarını api/ayar.php dosyasına yazarsan burada doluluk çubuğu çıkar.`],
+  [`"PostgreSQL " + esc(j.surum.split(" ")[0]))`, `(/maria/i.test(j.surum) ? "MariaDB " : "MySQL ") + esc(j.surum.split("-")[0])) + ds("PHP sürümü:", esc(j.php))`], [`ds("Son yayın:", saat(Date.parse(g.son) / 1e3))`, `ds("Uygulama dosyaları:", saat(g.son))`],
+  ["/** Supabase: doluluk,", "/** Veritabanı: doluluk,"], ["async supabase(yp) {", "async veritabani(yp) {"], [`const PRJ = "https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy", n_ =`, "const n_ ="], [/ \+ blok\("Supabase'de aç", `[^`]*`\)/, ""],
+  [`olcek("Veritabanı", +j.vt, 500 * MB, "", PRJ + "/database/tables") + olcek("Dosya deposu", +j.dosya.b, 1024 * MB, n_(j.dosya.n) + " dosya", PRJ + "/storage/buckets")`, `olcek("Veritabanı", +j.vt, j.sinir.vt, "") + olcek("Mesaj ekleri", +j.dosya.b, 0, n_(j.dosya.n) + " dosya")`],
+  [` + ds("Supabase'in kendi dosyaları:", boy(Math.max(0, j.vt - top)))`, ""], [` + '<p class="blk-i">Sınırlar ücretsiz plana göredir. Supabase\\'in kendi dosyaları silinemez; boş bir projede de yer kaplar.</p>'`, ""],
+  [`blok("Supabase'deki artık kayıtlar"`, `blok("Veritabanındaki artık kayıtlar"`], [` + blok("GitHub", '<div id="tmg"><p class="blk-i">Bakılıyor…</p></div>')`, ""],
+  ["/** Sunucudaki artık kayıtlar, bu cihazdaki önbellek ve GitHub'daki eski yayınlar. */", "/** Sunucudaki artık kayıtlar ve bu cihazdaki önbellek. */"],
+]);
+ara(P, "/** GitHub saatte 60 sorguya izin verir", "const sunucuAl = ", "");
+ara(P, "const olcekler = (j, g) =>", "const OLAY = ", `const olcekler = (j, g) => j === undefined ? '<p class="blk-i">Sunucu ölçülüyor…</p>' : !j ? "" : olcek("Veritabanı", +j.vt, j.sinir.vt, "") + olcek("Site ve mesaj ekleri", j.site.b + j.dosya.b, j.sinir.alan, (j.site.n + j.dosya.n).toLocaleString("tr-TR") + " dosya");\n`);
+ara(P, "    let n = null; try { const r = await fetch(GH", "  },\n  async ayarlar(yp)", "");
