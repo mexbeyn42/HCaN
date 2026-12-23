@@ -13,7 +13,7 @@ for (const i of EK) {
   if (i.startsWith('flag-')) { const b = BAY[ULKE[i.slice(5)]]; b ? out[i] = `<svg viewBox="0 0 512 512" width="32" height="32">${b.body.replace(/(id="|url\(#|href="#)/g, '$1' + i)}</svg>` : yok.add(i); continue; }
   const x = set.icons[i] || set.icons[set.aliases?.[i]?.parent]; x ? out[i] = x.body : yok.add(i); }
 if (yok.size) console.log("BULUNAMAYAN RESİM:", [...yok].join(" "));
-fs.writeFileSync(U + "ikonlar.js", "// Fluent Emoji Flat, Microsoft, MIT lisansı. Bayraklar: circle-flags, MIT lisansı\nconst IKON = {\n" + Object.entries(out).map(([k, v]) => JSON.stringify(k) + ":" + JSON.stringify(v)).join(",\n") + "\n};\n");
+fs.writeFileSync(U + "ikonlar.js", "// Fluent Emoji Flat, Microsoft, MIT lisansı. Bayraklar: circle-flags, MIT lisansı\nconst IKON = {\n" + Object.entries(out).map(([k, v]) => JSON.stringify(k) + ":" + JSON.stringify(v)).join(",\n") + "\n};\nwindow.App?.ikonGeldi();\n");
 let s = 7; vm.runInContext("Math.random=()=>0", c); c.Math; vm.runInContext("{let s=12345;Math.random=()=>(s=(s*1103515245+12345)%2147483648)/2147483648}", c);
 const n = x => String(x).replace(/\B(?=(\d{3})+$)/g, "."), rnd = a => a[(s = (s * 48271) % 2147483647) % a.length];
 let m = "// arac/uret.js ile üretildi, elle değiştirme\nek(`\n";

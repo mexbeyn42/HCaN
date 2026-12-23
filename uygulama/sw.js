@@ -1,21 +1,33 @@
 // Statik yayın (GitHub Pages) için önbellek: önce cihazdaki kopya (bekleme olmasın).
 // Her yayında sürüm değişir; yeni dosyalar arkadan indirilir ve bir sonraki açılışta kullanılır.
-const SURUM = "__SURUM__", AD = "emir-" + SURUM;
+const SURUM = "__SURUM__", AD = "emir-" + SURUM, OZET = /*OZET*/{}; // özetleri arac/paket.js yazar
 self.addEventListener("install", e => e.waitUntil((async () => {
-  const c = await caches.open(AD), al = async f => { const r = await fetch(f + "?v=" + SURUM, { cache: "reload" }); if (!r.ok) throw new Error(f + " " + r.status); return r; };
-  const h = await (await al("./")).text(), css = await (await al("stil.css")).text();
+  const c = await caches.open(AD);
+  const al = async (f, o) => { const r = await fetch(...(o ? [f] : [f + "?v=" + SURUM, { cache: "reload" }])); if (!r.ok) throw new Error(f + " " + r.status); return r; };
+  // Özeti değişmeyen dosya önceki sürümün önbelleğinden kopyalanır, yeniden indirilmez.
+  const once = [];
+  for (const k of await caches.keys()) if (k.startsWith("emir-") && k !== AD) { const o = await caches.open(k), z = await o.match("ozet.json"); if (z) once.push([o, await z.json()]); }
+  const getir = async f => {
+    if (OZET[f]) for (const [o, z] of once) if (z[f] === OZET[f]) { const r = await o.match(f); if (r) return r; }
+    return al(f, /^paket-/.test(f));
+  };
+  const s = await al("./"), h = await s.clone().text(), st = await getir("stil.css"), css = await st.clone().text();
+  await c.put("./", s); await c.put("stil.css", st);
   const l = ["kapak.svg", "harita-veri.js", ...h.matchAll(/(?:src|href)="([\w\/.-]+\.(?:js|css|png|webp|webmanifest))"/g), ...css.matchAll(/url\(([\w\/.-]+\.woff2)\)/g)].map(m => typeof m === "string" ? m : m[1]);
-  await Promise.all(["./", ...new Set(l)].map(async f => c.put(f, await al(f))));
+  await Promise.all([...new Set(l)].filter(f => f !== "stil.css").map(async f => c.put(f, await getir(f))));
+  await c.put("ozet.json", new Response(JSON.stringify(OZET)));
   await self.skipWaiting();
 })()));
 self.addEventListener("activate", e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith("emir-") && k !== AD) await caches.delete(k);
+  // Bir önceki sürüm durur: o sırada açık olan sayfa eski dosyalarını bulabilsin.
+  const l = (await caches.keys()).filter(k => k.startsWith("emir-") && k !== AD);
+  for (const k of l.slice(0, -1)) await caches.delete(k);
   await self.clients.claim();
 })()));
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith((async () => {
-    const c = await caches.open(AD), var_ = await c.match(e.request, { ignoreSearch: true });
+    const c = await caches.open(AD), var_ = await c.match(e.request, { ignoreSearch: true }) || (/\/paket-\w+\.js$/.test(e.request.url) && await caches.match(e.request));
     if (var_) return var_;
     const r = await fetch(e.request); if (r.ok && !e.request.url.includes("?")) e.waitUntil(c.put(e.request, r.clone()));
     return r;

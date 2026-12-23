@@ -21,7 +21,9 @@ const CIZ = {
 };
 const met = s => esc(s).replace(/\[\[(\w+)([^\]]*)\]\]/g, (_, n, a) => CIZ[n](...a.trim().split(/\s+/).filter(Boolean).map(Number)));
 
-const ikon = i => i[0] === "=" ? `<b>${esc(i.slice(1))}</b>` : `<svg viewBox="0 0 32 32" width="62" height="62" aria-hidden="true">${IKON[i] || ""}</svg>`;
+const ikon = i => i[0] === "=" ? `<b>${esc(i.slice(1))}</b>` : `<svg viewBox="0 0 32 32" width="62" height="62" aria-hidden="true">${typeof IKON === "undefined" ? `<g data-ik="${esc(i)}"/>` : IKON[i] || ""}</svg>`;
+// Resimler ayrı ve arkadan iner; sayfa onlardan önce çizildiyse yerleri sonradan dolar.
+const ikonGeldi = () => document.querySelectorAll("[data-ik]").forEach(g => { g.parentNode.innerHTML = IKON[g.dataset.ik] || ""; });
 const resim = r => r.c ? `<figure class="res">${met(r.c)}</figure>` : `<figure class="res"><figcaption>${esc(r.b)}</figcaption><div>${r.l.map(([i, e]) => `<span>${ikon(i)}${esc(e)}</span>`).join(r.tur === "akis" ? "<i></i>" : "")}</div></figure>`;
 
 // ---- Görünüm: tema ve yazı boyu
@@ -250,7 +252,7 @@ const yazi = (h, l) => () => { app.innerHTML = `<div class="w nar"><h1>${h}</h1>
 const KILAVUZ = yazi("Kullanım rehberi", [["Ders çalışma", ["Ana sayfada bir <b>kitaba</b> dokun, konuyu seç.", "<b>Konu</b> sekmesinde oku ya da dinle; <b>Çalışma</b> ve <b>Test</b> sekmeleriyle pekiştir.", "Üstteki <b>büyüteç</b> ile bütün konularda arama yap."]], ["Ayarlar", ["Menüden <b>Gece modu</b>nu aç ya da kapat.", "<b>Ayarlar</b>dan renk, yazı ve simge boyutunu değiştir.", "Konu sayfasında ses ve konuşma hızını seç."]], ["İletişim", ["<b>Üyeler</b>den bir kişiyi seçip mesaj gönder.", "Sorun ve önerilerini <b>İstek</b> bölümüne yaz."]]]);
 const YENILIK = yazi("Güncellemeler", [["Aralık 2026", ["Arama üst panele taşındı; üst panel artık sabit.", "Gri, siyah ve beyaz yeni görünüm.", "Konu sayısı iki katına çıktı; anlatımlar örneklerle uzatıldı.", "Alt bölüme rehber, forum, e-posta ve sosyal medya bağlantıları eklendi."]]]);
 // uyelik.js bu nesneyi kullanır; sunucu yoksa uygulama üyeliksiz çalışır.
-window.App = { band, tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, katla, uye: null, sayfa: { kilavuz: KILAVUZ, yenilikler: YENILIK }, birles, bos, esle,
+window.App = { ikonGeldi, band, tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, katla, uye: null, sayfa: { kilavuz: KILAVUZ, yenilikler: YENILIK }, birles, bos, esle,
   oku: () => S, ders: () => /^(?!ana$|$)/.test(location.hash.slice(1)) && (!!sinav || Object.hasOwn(KONU, location.hash.slice(1))),
   yuzde: (d, s) => { const y = S; S = { ...bos(), ...d }; const p = yuzde(s); S = y; return p; },
   bagla(kimlik, d) { clearTimeout(zam); depo = null; AN = "sinif4-v1" + (kimlik ? "-" + kimlik : ""); yukle(); depo = d; },

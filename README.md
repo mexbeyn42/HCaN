@@ -8,6 +8,7 @@ Adres: https://mexbeyn42.github.io/HCaN/
 - `uygulama/` : uygulamanın kendisi (GitHub Pages'te yayınlanır)
 - `supabase/` : üyelik ve kayıtlar için veritabanı kurulumu
 - `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
+- `arac/paket.js` : yayında bütün betikleri tek dosyada birleştirir ve önbellek özetlerini yazar (`yayinla.sh` çağırır)
 - `arac/paylas.js` : konu paylaşım sayfaları ve önizleme resimleri (konu eklenince yeniden çalıştır)
 - `arac/ikon.js`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
 

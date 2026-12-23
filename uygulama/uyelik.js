@@ -263,30 +263,43 @@ const not = (m, hata) => { const f = $("#gf .fb"); if (f) { f.textContent = m; f
   if (ACIK) return; /* yerel.js başlatır */ if (!SB) return App.basla();
   const tur = GELEN.get("type"); let mesaj = "", hata = 0;
   if (GELEN.get("error")) { mesaj = "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1; }
-  const session = (await SB.auth.getSession()).data.session;
-  if (GELEN.get("access_token") || GELEN.get("error")) history.replaceState(null, "", GERI);
-  if (session && tur === "recovery") { yenileme = true; return App.basla(); }
-  const eski = al("sinif4-uye");
-  if (session && eski && !GELEN.get("access_token")) {
-    // Açılışta bekletme: kayıtlı üyeyle hemen çiz, sunucu denetimi arkadan yapılır.
-    if (document.readyState === "loading") await new Promise(t => addEventListener("DOMContentLoaded", t));
+  const eski = al("sinif4-uye"), kayitli = al(`sb-${new URL(AYAR.url).hostname.split(".")[0]}-auth-token`);
+  // Bütün betikler hazır olunca çizilir (uyelik.js'ten sonra gelenler de gerekir).
+  if (document.readyState !== "complete") await new Promise(t => addEventListener("DOMContentLoaded", t, { once: true }));
+  if (eski && kayitli && !GELEN.get("access_token") && !GELEN.get("error")) {
+    // Açılışta bekletme: kayıtlı üyeyle hemen çiz; oturum yenileme ve sunucu denetimi arkadan yapılır.
     App.uye = eski; App.bagla(eski.id, null); menuCiz(); App.kisi?.ust(); App.basla();
+    let deneme = 0;
     const dene = async () => {
-      try { acik = (await api("ben")).acik; iceri(await uyeAl()); }
-      catch (x) { if (x.ag) return addEventListener("online", dene, { once: true }); await cikisYap(); bildirim = [x.message, 1]; disari(); }
+      try {
+        const { data, error } = await SB.auth.getSession();
+        if (!data.session) { if (error?.name === "AuthRetryableFetchError") throw AG(); throw new Hata("Oturumun kapanmış. Yeniden giriş yap."); }
+        acik = (await api("ben")).acik; iceri(await uyeAl());
+      } catch (x) {
+        if (!App.uye) return;
+        if (x.ag) { const t = setTimeout(tekrar, Math.min(3e5, 15e3 * 2 ** deneme++)); function tekrar() { clearTimeout(t); removeEventListener("online", tekrar); dene(); } return addEventListener("online", tekrar); }
+        await cikisYap(); bildirim = [x.message, 1]; disari();
+      }
     };
     return dene();
   }
+  const session = (await SB.auth.getSession()).data.session;
+  if (GELEN.get("access_token") || GELEN.get("error")) history.replaceState(null, "", GERI);
+  if (session && tur === "recovery") { yenileme = true; return App.basla(); }
   if (session) {
     try { acik = (await api("ben")).acik; iceri(await uyeAl()); }
     catch (x) { if (x.ag && eski) { App.uye = eski; App.bagla(eski.id, null); menuCiz(); addEventListener("online", async () => { try { iceri(await uyeAl()); } catch (y) { if (!y.ag) disari(); } }, { once: true }); } else { await cikisYap(); ayarla("sinif4-uye", null); mesaj = tur === "signup" ? "E-posta adresin doğrulandı. " + x.message : x.message; hata = tur !== "signup"; } }
   } else if (eski && !navigator.onLine) { App.uye = eski; App.bagla(eski.id, null); menuCiz(); }
-  else { ayarla("sinif4-uye", null); try { acik = (await api("acik")).acik; } catch {} }
+  else { ayarla("sinif4-uye", null); api("acik").then(j => { acik = j.acik; }, () => {}); } // giriş ekranı cevabı beklemez
   if (mesaj) bildirim = [mesaj, hata];
   App.basla();
 })();
 // yerel.js aynı ekran parçalarını kullanır.
 App.parca = { hesap, ayriIstemci: () => window.supabase.createClient(AYAR.url, AYAR.anahtar, { auth: { persistSession: false, autoRefreshToken: false, storageKey: "emir-yeni-uye" } }), SB, form, ikAlan, tanitim, kurKutu, kutular, dkYaz, Hata };
 // Korumalı çerçevelerde serviceWorker'a erişmek hata verebilir; uygulama onsuz da çalışır.
-try { if (document.querySelector("link[rel=manifest]")) navigator.serviceWorker?.register("sw.js").catch(() => {}); } catch {}
+try { if (document.querySelector("link[rel=manifest]")) {
+  // Önbellek, sayfa tam açıldıktan sonra kurulur; ilk açılışın indirmesini yavaşlatmaz.
+  const kur_ = () => setTimeout(() => navigator.serviceWorker?.register("sw.js").catch(() => {}), 2500);
+  document.readyState === "complete" ? kur_() : addEventListener("load", kur_, { once: true });
+} } catch {}
 }

@@ -461,3 +461,10 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 /* Sor Bilgin hazır soruları: tek satır */
 .hzlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
 #app .hzlar .hz{margin:0;width:100%;min-width:0;min-height:42px;padding:6px 4px;font-size:clamp(11.5px,3.4vw,15px);white-space:nowrap}
+
+/* Betikler inerken görünen açılış ekranı; hızlı açılışta hiç görünmez */
+.acilis{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;animation:acilis .2s .3s forwards}
+.acilis img{border-radius:22px}.acilis b{font-size:26px}
+.acilis i{width:130px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line) 35%,var(--soft) 50%,var(--line) 65%) 0/300% 100%;animation:acilis-c 1.2s linear infinite}
+@keyframes acilis{to{opacity:1}}@keyframes acilis-c{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.acilis i{animation:none}}
