@@ -1,5 +1,6 @@
 [{
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target": {"namespace": "android_app", "package_name": "com.tkbilgin.bilgin",
-    "sha256_cert_fingerprints": ["B9:46:CF:14:07:39:7D:CF:76:A4:6D:66:E6:F9:8D:0A:78:EA:DC:5C:E9:AF:93:0A:64:3D:F8:B7:A9:CF:02:8B"]}
+    "sha256_cert_fingerprints": ["B9:46:CF:14:07:39:7D:CF:76:A4:6D:66:E6:F9:8D:0A:78:EA:DC:5C:E9:AF:93:0A:64:3D:F8:B7:A9:CF:02:8B",
+      "8D:EB:E4:7A:E9:6C:A3:34:E9:15:1B:24:3C:49:67:79:FB:96:41:39:9B:31:0D:08:FE:F5:3B:82:14:5D:E6:2A"]}
 }]
