@@ -5,6 +5,7 @@ const RENK = [["", "Mavi", "#215c8c", "#2f8ad0"], ["amber", "Turuncu", "#a85d00"
 const TEMA = [["auto", "Cihazla aynı", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h4M12 12h9M12 17h5"/>'], ["", "Açık", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'], ["dark", "Koyu", '<path d="M20.500 14A8.500 8.500 0 0 1 10 3.500 8.500 8.500 0 1 0 20.500 14z"/>'], ["saat", "Gece koyu", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
 const AYARLAR = [
   ["Ataç (konuşan arkadaş)", "bilgin-atac", [["", "Sık gelsin"], ["az", "Arada bir"], ["kapali", "Kapalı"]], "Sayfalarda gezen, konuşan, soru soran Ataç. Sıkılırsan buradan kapat; istediğin zaman geri çağır."],
+  ["İftar, kandil ve bayram haberi", "bilgin-takvim", [["", "Açık"], ["sahur", "Sahur da olsun"], ["kapali", "Kapalı"]], "Saatler seçtiğin yere göre hesaplanır. Uygulama kapalıyken de gelmesi için Mesajlar sayfasından telefon bildirimini aç."],
   ["Yazı ve simge boyutu", "sinif4-yazi", [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]],
   ["Yazı tipi", "bilgin-font", [["", "Yuvarlak"], ["sade", "Sade"], ["rahat", "Rahat okuma"]]],
   ["Zemin", "bilgin-zemin", [["", "Renkli desen"], ["duz", "Düz renk"], ["beyaz", "Beyaz / siyah"]]],
@@ -36,7 +37,7 @@ document.addEventListener("click", e => {
   const b = t.closest?.("#kps button"); if (!b) return;
   if ("kap" in b.dataset) kapat(); else if (b.dataset.skm) { sekme = b.dataset.skm; ciz(); }
   else if ("sifir" in b.dataset) { for (const k of ["sinif4-tema", "sinif4-renk", ...AYARLAR.map(a => a[1]), "emir-konum", "emir-hava"]) AY.set(k, ""); App.ayarYaz(); uygula(); ciz(); $("#kps [data-sifir]").textContent = "İlk hâline döndü"; }
-  else if (b.dataset.k) { AY.set(b.dataset.k, b.dataset.v); App.ayarYaz(); if (b.dataset.k === "bilgin-atac") App.atacAyar?.(b.dataset.v); if (b.dataset.k === "bilgin-ses" && !b.dataset.v) App.haber?.cal("mesaj", true); uygula(); $("#kps").querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", al(x.dataset.k) === x.dataset.v)); }
+  else if (b.dataset.k) { AY.set(b.dataset.k, b.dataset.v); App.ayarYaz(); if (b.dataset.k === "bilgin-takvim") App.takvimYaz?.(true); if (b.dataset.k === "bilgin-atac") App.atacAyar?.(b.dataset.v); if (b.dataset.k === "bilgin-ses" && !b.dataset.v) App.haber?.cal("mesaj", true); uygula(); $("#kps").querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", al(x.dataset.k) === x.dataset.v)); }
 });
 document.addEventListener("keydown", e => {
   const p = $("#kps"); if (!p) return; if (e.key === "Escape") return kapat(); if (e.key !== "Tab") return;

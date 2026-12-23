@@ -119,8 +119,6 @@ Gökkuşağını görmek için Güneş'in arkanda olması gerekir.`.split("\n");
 const GUN = `12-12|Tutum, Yatırım ve Türk Malları Haftası başladı! Kumbarana bir şey attın mı?
 12-21|Bu gece yılın en uzun gecesi. Yarından sonra günler uzamaya başlar.
 12-27|Atatürk 27 Aralık 1919'da Ankara'ya geldi.
-12-31|Yılın son günü! Yeni yılın için bir dilek tut.|gulen
-01-01|Mutlu yıllar! Yeni yılda bol bol gülelim.|ask
 02-28|Bugün Sivil Savunma Günü. Acil durumda aranacak numara: 112.
 03-08|Bugün Dünya Kadınlar Günü. Annenin, ablanın, öğretmeninin gününü kutla!|ask
 03-12|İstiklal Marşı 12 Mart 1921'de kabul edildi. Şairi Mehmet Âkif Ersoy'dur.
@@ -131,29 +129,16 @@ const GUN = `12-12|Tutum, Yatırım ve Türk Malları Haftası başladı! Kumbar
 04-02|Bugün Dünya Otizm Farkındalık Günü. Farklılıklar bizi zenginleştirir.
 04-07|Bugün Dünya Sağlık Günü. Ellerini yıkadın mı?
 04-22|Bugün Dünya Günü! Gezegenimiz için bugün bir çöpü geri dönüşüme at.
-04-23|23 Nisan Ulusal Egemenlik ve Çocuk Bayramı'n kutlu olsun! Bugün senin günün!|ask
-05-01|Bugün Emek ve Dayanışma Günü. Çalışan herkesin eline sağlık!
-05-19|19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı kutlu olsun!|ask
 06-05|Bugün Dünya Çevre Günü. Doğaya bir iyilik yapalım!
 06-21|Bugün yılın en uzun gündüzü. Güneş hiç batmak istemiyor!|gulen
-07-15|Bugün Demokrasi ve Millî Birlik Günü.
-08-30|30 Ağustos Zafer Bayramı kutlu olsun!|ask
 10-04|Bugün Hayvanları Koruma Günü. Sokaktaki dostlarına bir kap su koy.|ask
 10-13|Ankara 13 Ekim 1923'te başkent oldu. Bugün onun yıl dönümü!
-10-29|29 Ekim Cumhuriyet Bayramı kutlu olsun!|ask
-11-10|Bugün 10 Kasım. Atatürk'ü saygı ve özlemle anıyoruz.|uzgun
 11-20|Bugün Dünya Çocuk Hakları Günü. Oynamak, öğrenmek ve korunmak senin hakkın!|gulen
 11-24|Bugün Öğretmenler Günü! Öğretmenine teşekkür etmeyi unutma.|ask
 12-03|Bugün Dünya Engelliler Günü. Engelleri birlikte kaldıralım.
 12-10|Bugün Dünya İnsan Hakları Günü. Herkes eşit haklarla doğar.
 2027-01-22|Bugün karne günü! Kaç aldığın değil, ne kadar çabaladığın önemli.|gulen
-2027-02-08|İkinci dönem ve Ramazan ayı bugün başlıyor. Hayırlı, başarılı günler!|gulen
-2027-03-09|Ramazan Bayramı'n kutlu olsun! Büyüklerini aramayı unutma.|ask
-2027-03-10|Ramazan Bayramı'n kutlu olsun! Şekerleri yedikten sonra dişlerini fırçala.|gulen
-2027-03-11|Ramazan Bayramı'n kutlu olsun!|ask
-2027-05-16|Kurban Bayramı'n kutlu olsun! Paylaşmak ne güzel.|ask
-2027-05-17|Kurban Bayramı'n kutlu olsun!|ask
-2027-05-18|Kurban Bayramı'n kutlu olsun!|ask
+2027-02-08|İkinci dönem bugün başlıyor. Başarılar!|gulen
 2027-06-25|Bugün karne günü ve yaz tatili başlıyor! Yaşasın!|gulen`.split("\n").map(x => x.split("|"));
 const ag = d => String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), pazar = (d, ay, n) => d.getMonth() === ay && d.getDay() === 0 && Math.ceil(d.getDate() / 7) === n;
 App.ozelGun = (d = new Date()) => {

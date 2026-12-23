@@ -38,7 +38,13 @@ self.addEventListener("fetch", e => {
 self.addEventListener("push", e => e.waitUntil((async () => {
   const acik = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).some(c => c.visibilityState === "visible");
   // Uygulama ekrandaysa uygulama içi bildirim yeter. Apple cihazlar her seferinde bildirim ister.
-  if (acik && !/iPhone|iPad|Macintosh/.test(navigator.userAgent)) return;
+  const gorunur = acik && !/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  // Vakti gelen iftar, kandil ya da bayram haberi varsa yazısı cihazdaki plandan okunur (sunucu yalnız uyandırır).
+  try {
+    const c = await caches.open("bilgin-plan"), r = await c.match("plan.json"), L = r ? await r.json() : [], s = Date.now() / 1000, x = L.filter(x => !x.g && x.t <= s + 60 && x.t > s - 300).pop();
+    if (x) { x.g = 1; await c.put("plan.json", new Response(JSON.stringify(L))); if (gorunur) return; return await self.registration.showNotification(x.b, { body: x.m, icon: "ikon/okul3-192.png", badge: "ikon/okul3-192.png", tag: "plan-" + x.t }); }
+  } catch {}
+  if (gorunur) return;
   await self.registration.showNotification("Bilgin", { body: "Yeni bildirimin var.", icon: "ikon/okul3-192.png", badge: "ikon/okul3-192.png", tag: "emir-mesaj", renotify: true });
 })()));
 self.addEventListener("notificationclick", e => {

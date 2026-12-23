@@ -199,6 +199,7 @@ async function cevapVer(m) {
   if (App.tehlikeli?.(s)) { bekler = null; return { s: esc((await App.cevapla(m)).m), r: "" , e: "" }; }
   if (bekler === "sayi") { const n = parseInt(s.match(/\d+/)?.[0], 10); if (n) { deneme++; if (n === tuttum) { bekler = null; keyf(8); return { s: `Bildin! ${tuttum}! Tam ${deneme} denemede.`, r: "ask", h: "", d: [["Yine oynayalım", () => ({ s: tutSayi() })]] }; } return { s: n < tuttum ? cesit(["Daha büyük!", "Yukarı çık!", "Büyüt biraz."]) : cesit(["Daha küçük!", "Aşağı in!", "Küçült biraz."]), h: "dusun", r: "" }; } bekler = null; }
   if (bekler === "hal") { bekler = null; if (/^(iyi|ben de|süper|harika|bomba)/.test(s)) { keyf(5); return { s: cesit(["Çok sevindim! O zaman keyifli bir şey yapalım.", "Harika! İkimiz de iyiyiz."]), r: "gulen", d: [["Bilmece", bilmece], ["Hikâye", hikaye]] }; } }
+  const zm = App.takvim?.cevap(s); if (zm) return zm;
   const tk = App.atacTakimCevap?.(s); if (tk) return tk;
   const il = await ilCevap(s); if (il) return il;
   const h = s.match(/(benim )?en sevdiğim (renk|hayvan|mevsim|ders|yemek|oyun|kitap|takım)/); if (h && / (ne|neydi|hangisi|hangisiydi)( |$)|hatırlıyor/.test(s)) { const v = b().t[h[2]]; return { s: v ? `Tabii hatırlıyorum: <b>${esc(v)}</b>!` : "Bunu bana hiç söylemedin. Söylersen aklıma yazarım." , r: v ? "gulen" : "" }; }

@@ -46,6 +46,12 @@ Koruma açıkken Supabase panelindeki "Add user" düğmesi de reddedilir; üyeyi
 2. İşlevin ayarlarında **Verify JWT** seçeneğini kapat ve kaydet (kimlik denetimi kodun içinde yapılır).
 3. Uygulamada **Mesajlar** > **Bildirimleri aç** > **Deneme bildirimi gönder**.
 
+### İftar, kandil ve bayram haberi (bir kez)
+1. `supabase/haber.sql` içeriğini SQL Editor'de çalıştır.
+2. `bildir` işlevinin kodunu `supabase/functions/bildir/index.ts` ile değiştirip yeniden **Deploy** et.
+
+Dinî günler `uygulama/takvim.js` içindedir; her yıl Diyanet takvimi açıklanınca yeni yılın günleri eklenir.
+
 ## Android APK
 - `.github/workflows/temizlik.yml` : yayın dalının eski sürümlerini, derleme artıklarını ve GitHub önbelleğini siler. Yalnız elle başlatılır (Actions > Temizlik > Run workflow).
 - `android/` : uygulamayı tam ekran açan Android projesi. GitHub Actions ("APK derle") imzasız APK üretir.

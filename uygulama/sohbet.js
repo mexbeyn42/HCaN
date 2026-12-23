@@ -214,13 +214,13 @@ async function ac() {
   let a = await reg.pushManager.getSubscription();
   if (a && String(new Uint8Array(a.options.applicationServerKey || [])) !== String(bayt(k))) { await a.unsubscribe(); a = null; }
   a ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bayt(k) });
-  await kaydet(a);
+  await kaydet(a); App.takvimYaz?.(true);
 }
 async function bildirimKutu(el) {
   if (!el) return;
   if (!olur()) { el.innerHTML = /iPhone|iPad/.test(navigator.userAgent) ? `<p class="tip">iPhone'da kapalıyken bildirim için: Safari'de Paylaş > "Ana Ekrana Ekle" yap, sonra uygulamayı o simgeden aç.</p>` : `<p class="not">Bu tarayıcı kapalıyken bildirim göndermeyi desteklemiyor.</p>`; return; }
   const acik = Notification.permission === "granted" && !!(await abonelik().catch(() => null));
-  el.innerHTML = `<div class="cl"><p style="margin:0 0 8px"><b>Telefon bildirimi: ${acik ? "açık" : "kapalı"}</b><br><small>Uygulama kapalıyken yeni mesaj ya da onay bekleyen üye olursa haber verilir.</small></p><div class="row" style="margin:0">${acik ? `<button type="button" data-b="dene">Deneme bildirimi gönder</button><button type="button" data-b="kapat">Kapat</button>` : `<button type="button" class="pri" data-b="ac">Bildirimleri aç</button>`}</div><p class="fb" aria-live="polite"></p></div>`;
+  el.innerHTML = `<div class="cl"><p style="margin:0 0 8px"><b>Telefon bildirimi: ${acik ? "açık" : "kapalı"}</b><br><small>Uygulama kapalıyken yeni mesaj gelince, iftar vaktinde, kandil ve bayramlarda haber verilir.</small></p><div class="row" style="margin:0">${acik ? `<button type="button" data-b="dene">Deneme bildirimi gönder</button><button type="button" data-b="kapat">Kapat</button>` : `<button type="button" class="pri" data-b="ac">Bildirimleri aç</button>`}</div><p class="fb" aria-live="polite"></p></div>`;
   el.onclick = async e => {
     const b = e.target.closest("[data-b]"); if (!b) return; const m = el.querySelector(".fb"); b.disabled = true; m.className = "fb"; m.textContent = "Bekle...";
     try {

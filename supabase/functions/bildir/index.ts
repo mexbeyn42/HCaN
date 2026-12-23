@@ -27,11 +27,11 @@ async function anahtar() {
   return await rpc("anahtar-yaz", { genel: b64(await crypto.subtle.exportKey("raw", k.publicKey)), ozel: await crypto.subtle.exportKey("jwk", k.privateKey) });
 }
 
-async function yolla(adres: string, a: { genel: string; ozel: JsonWebKey }) {
+async function yolla(adres: string, a: { genel: string; ozel: JsonWebKey }, omur = 86400) {
   const k = await crypto.subtle.importKey("jwk", a.ozel, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
   const govde = metin({ typ: "JWT", alg: "ES256" }) + "." + metin({ aud: new URL(adres).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: "https://mexbeyn42.github.io/HCaN/" });
   const imza = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, k, new TextEncoder().encode(govde));
-  const r = await fetch(adres, { method: "POST", headers: { Authorization: `vapid t=${govde}.${b64(imza)}, k=${a.genel}`, TTL: "86400", Urgency: "high" }, redirect: "manual", signal: AbortSignal.timeout(10000) });
+  const r = await fetch(adres, { method: "POST", headers: { Authorization: `vapid t=${govde}.${b64(imza)}, k=${a.genel}`, TTL: String(omur), Urgency: "high" }, redirect: "manual", signal: AbortSignal.timeout(10000) });
   await r.body?.cancel();
   // Abonelik iptal edilmişse kayıt silinir.
   if (r.status === 404 || r.status === 410) await rpc("sil", { e: adres });
@@ -41,10 +41,18 @@ async function yolla(adres: string, a: { genel: string; ozel: JsonWebKey }) {
 Deno.serve(async (istek) => {
   if (istek.method === "OPTIONS") return new Response("ok", { headers: BASLIK });
   try {
+    const v = await istek.json().catch(() => ({}));
+    // Zamanlanmış haber (iftar, kandil, bayram): veritabanındaki zamanlayıcı kendi jetonuyla çağırır. Yazıyı cihaz kendisi yazar.
+    if (v.is === "zaman") {
+      const { l } = await rpc("zaman", { jeton: typeof v.jeton === "string" ? v.jeton : "" });
+      if (!l.length) return cevap({ gonderildi: 0 });
+      const a = await anahtar(); let n = 0;
+      for (let i = 0; i < l.length; i += 50) n += (await Promise.all(l.slice(i, i + 50).map((e: string) => yolla(e, a, 240).catch(() => 0)))).filter((d) => d >= 200 && d < 300).length;
+      return cevap({ gonderildi: n });
+    }
     const jeton = (istek.headers.get("authorization") ?? "").replace(/^Bearer /i, "");
     const { data } = await db.auth.getUser(jeton);
     if (!data?.user) return cevap({ hata: "Giriş gerekli." }, 401);
-    const v = await istek.json().catch(() => ({}));
     const a = await anahtar();
     if (v.is === "anahtar") return cevap({ k: a.genel });
     const kanal = v.is === "deneme" ? "deneme" : v.kanal === "iletisim" ? "iletisim" : "ozel";

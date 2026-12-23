@@ -14,7 +14,7 @@ ${k.on}<g class="at-e at-br"><path d="M12 6Q13-14 31-14T50 6z" fill="#d63a4b"/><
 <g class="at-s" fill="#f5a524" font-family="sans-serif" font-weight="800" font-size="24"><text x="54" y="18">?</text></g><g class="at-e at-yg" stroke="#58b7f5" stroke-width="2" stroke-linecap="round"><path d="M-16-30l-3 9"/><path d="M6-46l-3 9"/><path d="M34-50l-3 9"/><path d="M62-42l-3 9"/><path d="M80-24l-3 9"/></g><g class="at-e at-kr" fill="#fff" stroke="#8fb9dc" stroke-width=".8"><circle cx="-24" cy="-8" r="3"/><circle cx="-2" cy="-30" r="2.500"/><circle cx="22" cy="-26" r="3"/><circle cx="50" cy="-30" r="2.500"/><circle cx="66" cy="-6" r="3"/></g>
 <g class="at-e at-ka"><g><circle cx="-24" cy="92" r="13" fill="#fff" stroke="#a9c7de" stroke-width="1.200"/></g><g><circle cx="-24" cy="74" r="9.500" fill="#fff" stroke="#a9c7de" stroke-width="1.200"/><path d="M-33 73l-8-6M-15 73l8-6" stroke="#7b4b2a" stroke-width="1.800" stroke-linecap="round"/><circle cx="-24" cy="72" r="1.200"/><circle cx="-24" cy="77" r="1.200"/></g><g><circle cx="-24" cy="60" r="7.500" fill="#fff" stroke="#a9c7de" stroke-width="1.200"/><circle cx="-26.500" cy="58.500" r="1.100"/><circle cx="-21.500" cy="58.500" r="1.100"/><path d="M-24 60.500l7 1.500-7 1z" fill="#f28c28"/><path d="M-32 54h16M-29 53v-8h10v8z" fill="#2b2f3a" stroke="#2b2f3a" stroke-width="1.600"/></g></g>`, TANIM = `<defs><radialGradient id="at-gz" cx=".4" cy=".32" r=".75"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#cfcfd4"/></radialGradient></defs>`,
   figur = k => `<svg viewBox="-5 -4 72 112" width="68" height="106" aria-hidden="true">${TANIM}${GOVDE(k)}</svg>`, sahneSvg = x => `<svg viewBox="0 0 200 130" width="200" height="130" aria-hidden="true">${TANIM}<g class="sn-arka">${x.a}</g><g transform="${x.b}">${GOVDE(App.atacGiyin(x.k))}</g><g class="sn-on">${x.o}</g></svg>`;
-let sonYol = null, saat, kapat, susma = 0, sira = Math.floor(Math.random() * 4), sonKonu = "", cevap = [], sevgi = 0, sevZ = 0, bekleyen = null, sonSoz = "";
+let sonUyku = 0, sonTakvim = 0, sonYol = null, saat, kapat, susma = 0, sira = Math.floor(Math.random() * 4), sonKonu = "", cevap = [], sevgi = 0, sevZ = 0, bekleyen = null, sonSoz = "";
 const yol = () => location.hash.slice(1), adi = () => esc(App.uye ? App.kisi?.kisa(App.uye.id, App.uye.ad) || "" : ""), LAKAP = ["patron", "ortak", "şampiyon", "dostum", "kaptan", "canım arkadaşım"], hitap = () => { const r = App.uye?.rol, a = adi(); return Math.random() < .5 || !a ? ", " + (r === "ogretmen" && Math.random() < .5 ? "öğretmenim" : sec(LAKAP)) : ", " + a; };
 const konu = () => { const k = KONU[yol()]; return k && $("#app .konu #ic .mak:not(.bekle)") ? k : null; };
 const acik = () => ayar.get("bilgin-atac") !== "kapali" && !document.documentElement.classList.contains("kapida") && !/^(panel|cevrim)/.test(yol()) && !(App.uye?.rol === "yonetici" && /^uye/.test(yol())) && (!/^(oyun|oda)-/.test(yol()) || !!$("#app :is(.oy-mod,.oy-son)"));
@@ -180,11 +180,16 @@ function turler() {
     T("tani", o ? 8 : 4, 8, Z.tani), T("hatirla", 5, 90, Z.hatirla), T("durum", 8, 40, Z.durum),
     { ...T("sayfa", 42, 0, () => App.sayfaSoz()), sik: 1 }, T("karakter", 15, 4, () => { const k = Object.keys(App.atacKarakterler); for (let i = 0; i < 6; i++) { const x = secT(App.atacKarakterSoz(sec(k))); if (x) return x; } return null; }), T("takim", 5, 240, () => hep(takimSoz())), T("samimi", 11, 4, () => secT(SAMIMI.map(f => f()))),
     T("sahne", 15, 3, () => { const [ad, l] = sec(Object.entries(SAHNE)), x = secT(l.map(f => f())); return x && { ...x, sahne: ad }; }), T("takil", 9, 5, () => secT(TAKIL.map(f => f()))), T("kapatma", ayar.get("bilgin-kapatma") ? 2 : 1, 4320, () => { ayar.set("bilgin-kapatma", "1"); return hep(kapatma()); }),
-    T("sohbet", 11, 2, () => secT([...SOHBET, ...(o ? OGR : [])].map(f => f()))), ...(rs ? [T("rol", 10, 6, () => secT(rs.map(f => f())))] : [])].filter(t => t.p);
+    T("sohbet", 11, 2, () => secT([...SOHBET, ...(o ? OGR : [])].map(f => f()))), ...(rs ? [T("rol", 10, 6, () => secT(rs.map(f => f())))] : [])].filter(t => t.p && !(App.takvim?.ciddi() && /^(sahne|karakter|takil|saka|takim|teker|bilmece|sohbet|kapatma)$/.test(t.ad)));
 }
 function soz() {
   if (Date.now() - sonHar > 9e4 && !dalgin) { dalgin = 1; return { s: `Orada mısın${hitap()}?`, r: "saskin", d: [["Buradayım", ["Oh, merak ettim!"], "gulen"], ["Dalmışım", ["Olur öyle. Biraz esneyelim mi?"], "gulen"]] }; }
   sonKonu = konu()?.id || ""; havaIste(); gundemIste();
+  // Saat ve takvim önce gelir: 21.00'den sonra öğrenciye uyku, özel günde kutlama.
+  const TK = App.takvim, tz = Date.now(); if (TK) {
+    if (TK.gece() && tz - sonUyku > (TK.gec ? 9e4 : 12e4)) { const x = TK.uyku(); if (x) { sonUyku = tz; return x; } }
+    if (tz - sonTakvim > (TK.ozel() ? 15e4 : 9e5)) { const x = TK.soz(); if (x && (sonTakvim ? Math.random() < .75 : true)) { sonTakvim = tz; Z.soylendi(x.s); return x; } }
+  }
   // Yeni açılan sayfada çoğu zaman önce o sayfadan söz eder; kitap okurken yalnız sayfadan konuşur.
   if (sonYol !== yol() || /^oku-/.test(yol())) { const ilk = sonYol !== yol(); sonYol = yol(); const x = (!ilk || Math.random() < .7) && App.sayfaSoz(); if (x) { Z.soylendi(x.s); return x; } }
   return Z.sozSec(gnd.some(x => x.on && !denen.has(x.s)) ? turler().filter(t => t.ad === "gundem").map(t => ({ ...t, dk: 0 })) : turler()) || Z.sozSec(turler()) || Z.soru();
@@ -192,6 +197,9 @@ function soz() {
 function karsila() {
   const b = Z.b(), yeni = !b.son && !ayar.get("bilgin-tanisti"), d = dilim(), gun = b.son ? Math.floor((Date.now() - b.son) / 864e5) : 0; ayar.set("bilgin-tanisti", "1"); b.son = Date.now(); Z.keyf(8);
   const s = yeni ? "Hoş geldin. Ben Ataç. İyi vakit geçir, ben buralardayım." : gun >= 2 ? sec([`${gun} gündür görüşmedik, hoş geldin! Anlatacaklarım birikti.`, `Hoş geldin! ${gun} gün olmuş, kâğıtlar bile seni sordu.`]) : sec(["Hoş geldin. İyi vakit geçir, ben buralardayım.", "Hoş geldin! Ne zaman istersen bana yaz, ben buralardayım.", "Seni görmek güzel. İyi vakit geçir!", "Hoş geldin! Bugün birlikte neler öğreneceğiz bakalım."]);
+  // Gece giren öğrenciyi uykuya yollar, özel günde selamdan sonra kutlar.
+  const TK = App.takvim; if (TK?.gece()) { const x = TK.uyku(); if (x) { sonUyku = Date.now(); return { ...x, s: `${SELAM[d]}${hitap()}! ${x.s}` }; } }
+  if (TK?.ozel()) { const x = TK.soz(); if (x) { sonTakvim = Date.now(); Z.soylendi(x.s); return { ...x, s: `${SELAM[d]}${hitap()}! ${x.s}` }; } }
   return { s: `${SELAM[d]}${hitap()}! ${s}`, h: "selam", uyan: d === 0, d: [["Hoş bulduk", ["Hadi başlayalım!", "Seni görmek ne güzel!", "İşte bu enerji!"], "sev"], ["Yazışalım", sohbetAc]] };
 }
 /** Sabah: önce uyur, sonra gözlerini açıp selam verir. */

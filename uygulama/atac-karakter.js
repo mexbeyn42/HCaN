@@ -14,6 +14,7 @@ Object.assign(SAPKA, {
   uyku: r => `<path d="M11 5Q14-16 34-18q22-2 30 22-10-10-16-6 2 2 3 6-20-8-40 0z" fill="${r}"/><path d="M9 4q22-10 44 0v6q-22-9-44 0z" fill="#fff"/><circle cx="65" cy="7" r="4.600" fill="#fff"/><g fill="#fff"><circle cx="24" cy="-8" r="1.800"/><circle cx="36" cy="-11" r="1.800"/><circle cx="47" cy="-6" r="1.800"/></g>`,
   sombrero: r => `<path d="M-14 2Q-6 12 31 11T76 2Q60 6 48 3L43-20q-12-7-24 0L14 3Q2 6-14 2z" fill="#e9b44c" stroke="#b97f22" stroke-width="1.200"/><path d="M16-4q15 6 30 0l1 6q-16 6-32 0z" fill="${r}"/><path d="M-8 6q3-3 6 0t6 0M58 7q3-3 6 0t6-1" stroke="${r}" stroke-width="1.800" fill="none"/>`,
   kedi: r => `<path d="M10 6L6-18l15 11zM52 6l4-24-15 11z" fill="${r}"/><path d="M11 1L9.500-11l8 6zM51 1l1.500-12-8 6z" fill="#ffd6e0"/><path d="M9 6Q31-10 53 6" fill="none" stroke="${r}" stroke-width="4"/>`,
+  noel: () => `<path d="M10 4Q14-22 36-24q24 0 30 26-10-12-20-9 4 3 6 9-20-8-42-2z" fill="#d6232f"/><path d="M7 3q24-10 48 0v8q-24-9-48 0z" fill="#fff" stroke="#dfe3ea"/><circle cx="66" cy="4" r="6" fill="#fff" stroke="#dfe3ea"/>`,
   huni: r => `<path d="M14 4L29-30h5L48 4z" fill="#ff8a2b"/><path d="M20-10h23l3 7H17zM25-21h13l2.500 6H22.500z" fill="#fff"/><path d="M6 3h50v5H6z" fill="#e06f10"/>`,
 });
 Object.assign(GOZLUK, {
@@ -34,6 +35,7 @@ Object.assign(GIYSI, {
   salopet: r => `<path d="M12 60q19 9 38 0l12 8-5 10-7-3v5H12v-5l-7 3-5-10z" fill="#fff4d6"/><path d="M18 62l4 14h18l4-14 5 2-3 14 4 2v22q-19 6-38 0V80l4-2-3-14z" fill="${r}"/><circle cx="22" cy="77" r="2" fill="#ffd23f"/><circle cx="40" cy="77" r="2" fill="#ffd23f"/><path d="M24 84h14v8q-7 4-14 0z" fill="none" stroke="#fff" stroke-opacity=".7"/>`,
   kasif: r => `<path d="M11 59l12 3 8 9 8-9 12-3 11 9-5 12-6-3v25q-20 6-40 0V77l-6 3-5-12z" fill="#c9ab6f" stroke="#94783f" stroke-width="1.200"/><path d="M16 79h10v8H16zM36 79h10v8H36z" fill="none" stroke="#94783f" stroke-width="1.400"/><path d="M22 61q9 10 18 0l-4 11h-10z" fill="${r}"/>`,
   yagmurluk: () => `<path d="M10 59q21 10 42 0l12 10-4 15-7-2v24q-22 6-44 0V82l-7 2-4-15z" fill="#ffd23f" stroke="#d9a51a" stroke-width="1.200"/><path d="M31 66v40" stroke="#d9a51a" stroke-width="1.600"/><path d="M27 76h8M27 86h8M27 96h8" stroke="#7b4b2a" stroke-width="2.600" stroke-linecap="round"/>`,
+  noel: () => `<path d="M10 59q21 10 42 0l12 10-5 14-7-3v24q-21 7-42 0V80l-7 3-5-14z" fill="#d6232f"/><path d="M31 65v39" stroke="#fff" stroke-width="6"/><path d="M10 86q21 6 42 0v7q-21 6-42 0z" fill="#23262e"/><rect x="25" y="86" width="12" height="9" rx="1.500" fill="none" stroke="#ffd23f" stroke-width="2.400"/><path d="M8 50q4 24 22 26 20 0 25-22-5 6-12 3-6 6-12 0-6 4-11-3-6 3-12-4z" fill="#fff" stroke="#dfe3ea"/>`,
   tutu: r => `<path d="M16 60q15 7 30 0l-3 22H19z" fill="${r}"/><path d="M18 80h26l18 15q-6 5-11 1-6 6-13 1-7 6-14 0-7 5-13-1-5 4-11-1z" fill="${r}" fill-opacity=".55" stroke="${r}"/>`,
 });
 // ---- Arkadaşların gövdeleri (telin yerine çizilir)
