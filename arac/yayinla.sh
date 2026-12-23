@@ -14,8 +14,9 @@ node arac/paket.js "$kl"
 git fetch -q --depth=5 origin gh-pages
 # Eski index.html birkaç dakika daha tarayıcı önbelleğinde kalabilir: bir önceki yayının ve son 1 saattekilerin paketi de durur.
 for c in $( (git rev-list -1 FETCH_HEAD; git rev-list -4 --since="1 hour ago" FETCH_HEAD) | sort -u); do
-  p=$(git show "$c:index.html" | grep -o 'paket-[0-9a-f]*\.js' | head -1 || true)
-  if [ -n "$p" ] && [ ! -f "$kl/$p" ]; then git show "$c:$p" > "$kl/$p"; fi
+  for p in $(git show "$c:index.html" | grep -o 'paket-[0-9a-f]*\.js' | sort -u || true); do
+    [ -f "$kl/$p" ] || git show "$c:$p" > "$kl/$p"
+  done
 done
 export GIT_INDEX_FILE="$(mktemp -u)"
 gd="$(git rev-parse --absolute-git-dir)"

@@ -2,7 +2,7 @@
 {
 const { $, app, esc } = App, { SB, form, dkYaz } = App.parca;
 const ROL = { ogrenci: "Öğrenci", ebeveyn: "Veli", ogretmen: "Öğretmen", yonetici: "Yönetici" };
-let profiller = {}, kimin = null, fotolar = {}, fotoYok = false, fotoZ = 0; const sorulan = new Set(), sira = []; try { fotolar = JSON.parse(localStorage.getItem("bilgin-foto")) || {}; } catch {}
+let profiller = {}, fotolar = {}, fotoYok = false, fotoZ = 0; const sorulan = new Set(), sira = []; try { fotolar = JSON.parse(localStorage.getItem("bilgin-foto")) || {}; } catch {}
 async function rpc(fn, i, v) {
   const { data, error } = await SB.rpc(fn, { i, v: v || {} });
   if (!error) return data;
@@ -79,7 +79,7 @@ async function kare(dosya) {
 
 // Çalışma özeti ve başarı rozetleri (cihazdaki ilerlemeden)
 function basari() {
-  const S = App.oku(), t = Object.values(S.t || {}), okunan = t.filter(x => x.o).length, gecen = t.filter(x => x.b >= 60).length, tam = t.filter(x => x.b === 100).length, deneme = (S.d || []).length;
+  const S = App.oku(), t = Object.values(S.t || {}), okunan = t.filter(x => x.o).length, gecen = t.filter(x => x.b >= 60).length;
   const notlar = t.filter(x => x.b >= 0).map(x => x.b), ort = notlar.length ? Math.round(notlar.reduce((a, b) => a + b, 0) / notlar.length) : 0;
   return `<div class="ozet"><div><b>${okunan}</b>okunan konu</div><div><b>${gecen}</b>geçilen test</div><div><b>%${ort}</b>test ortalaması</div></div>
   <section class="blok"><h2>Derslere göre</h2><div class="dil">${DERS.map(d => { const y = App.yuzde(S, d); return `${d.ad} · %${y}<div class="bar" style="--c:${d.renk}"><i style="width:${y}%"></i></div>`; }).join("")}</div></section>`;

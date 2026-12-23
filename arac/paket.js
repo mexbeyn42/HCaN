@@ -8,14 +8,15 @@ const oz = b => crypto.createHash("sha256").update(b).digest("hex").slice(0, 10)
 let h = fs.readFileSync(path.join(k, "index.html"), "utf8");
 const l = [...h.matchAll(/<script src="([\w\/.-]+\.js)"><\/script>\n?/g)];
 if (l.length < 40) throw new Error("index.html içinde betikler bulunamadı");
-const js = l.map(m => `// ${m[1]}\n` + fs.readFileSync(path.join(k, m[1]), "utf8")).join("\n;\n"), kisa = kucult(js, "js"), ad = `paket-${oz(kisa)}.js`;
-fs.writeFileSync(path.join(k, ad), kisa);
+// İki paket: dersler ve kütüphane seyrek değişir, uygulama sık değişir. Küçük bir güncellemede yalnız ikincisi iner.
+const son = l.findIndex(m => m[1] === "ses.js"); if (son < 30) throw new Error("ses.js sırası beklenmedik");
+const adlar = [l.slice(0, son), l.slice(son)].map(g => { const kisa = kucult(g.map(m => `// ${m[1]}\n` + fs.readFileSync(path.join(k, m[1]), "utf8")).join("\n;\n"), "js"), a = `paket-${oz(kisa)}.js`; fs.writeFileSync(path.join(k, a), kisa); return a; }), ad = adlar.join(" ");
 // Pakete giren betikler yayında ikinci kez durmaz.
 for (const m of l) { h = h.replace(m[0], ""); fs.unlinkSync(path.join(k, m[1])); }
-h = h.replace("<!--paket-->", () => `<script defer src="${ad}"></script>`);
-if (!h.includes(ad)) throw new Error("index.html içinde <!--paket--> yok");
+h = h.replace("<!--paket-->", () => adlar.map(a => `<script defer src="${a}"></script>`).join("\n"));
+if (!adlar.every(a => h.includes(a))) throw new Error("index.html içinde <!--paket--> yok");
 fs.writeFileSync(path.join(k, "index.html"), h);
-const kalan = d => { for (const x of fs.readdirSync(path.join(k, d), { withFileTypes: true })) { const p = path.join(d, x.name); if (x.isDirectory()) kalan(p); else if (/\.(js|css)$/.test(p) && p !== "sw.js" && p !== ad && p !== "supabase.js") fs.writeFileSync(path.join(k, p), kucult(fs.readFileSync(path.join(k, p), "utf8"), p.split(".").pop())); } };
+const kalan = d => { for (const x of fs.readdirSync(path.join(k, d), { withFileTypes: true })) { const p = path.join(d, x.name); if (x.isDirectory()) kalan(p); else if (/\.(js|css)$/.test(p) && p !== "sw.js" && !adlar.includes(p) && p !== "supabase.js") fs.writeFileSync(path.join(k, p), kucult(fs.readFileSync(path.join(k, p), "utf8"), p.split(".").pop())); } };
 kalan("");
 // sw.js: her dosyanın özeti yazılır; değişmeyen dosya yeniden indirilmez.
 const f = path.join(k, "sw.js"), s = fs.readFileSync(f, "utf8"), o = {};

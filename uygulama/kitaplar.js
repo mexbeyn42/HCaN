@@ -2,7 +2,7 @@
 // Kitap metinleri arac/kitap.py ile kitap/*.json olarak üretilir; yalnız açılınca yüklenir.
 {
 const { $, app, esc } = App;
-let L = null, D = {}, tur = "", acikK = null, kilit = null;
+let L = null, D = {}, tur = "", kilit = null;
 const al = async f => { const r = await fetch("kitap/" + f + ".json"); if (!r.ok) throw 0; return r.json(); };
 const liste = async () => L ||= await al("liste"), metin = async id => D[id] ||= await al(id);
 const ad = () => "bilgin-kitap-" + (App.uye?.id || "konuk"), bos = () => ({ y: {}, b: [], f: 19, z: "", h: 1 });

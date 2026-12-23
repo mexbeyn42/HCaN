@@ -112,7 +112,7 @@ function uretec() {
 const kiyafet = () => { const y = yol(), d = KONU[y]?.ders || DERS.find(x => x.id === y); return d ? DERSKIY[d.id] : KIYAFET.find(x => x[0].test(y))?.[1]; };
 /** Açık sayfadan bir söz ya da soru; sayfada uygun bir şey yoksa null. */
 App.sayfaSoz = () => { for (const f of kar(uretec())) { let x; try { x = f(); } catch { continue; } if (x?.s && (x.tur === "soru" || Z.taze(x.s))) { const g = kiyafet(); return { ...x, giy: x.giy || g || undefined, hep: x.tur === "soru" }; } } return null; };
-App.sayfaVar = () => uretec().length > 0;
+
 // ---- Yapılanlara tepki
 const TEPKI = [
   ['#kps [data-k="sinif4-tema"][data-v="dark"]', ["Işıkları kim kapattı? Gözlerim parlıyor mu?", "Gece modu! Fısıldayarak konuşayım."], "saskin"], ['#kps [data-k="sinif4-tema"][data-v=""]', ["Oh, güneş açtı!", "Gözlerim kamaştı! Güneş gözlüğüm nerede?"], "gulen"], ['#kps [data-k="sinif4-renk"]', ["Bu renk sana çok yakıştı!", "Vay, içim açıldı! Ben de boyanayım mı?"], "gulen"],

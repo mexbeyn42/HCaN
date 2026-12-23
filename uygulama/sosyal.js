@@ -1,7 +1,6 @@
 // Ek profil bilgileri, doğum günü kutlaması, en yeni üye ve yöneticinin canlı takip ekranı.
 {
-const { $, app, esc } = App, { SB, form, dkYaz } = App.parca;
-const ROL = { ogrenci: "Öğrenci", ebeveyn: "Veli", ogretmen: "Öğretmen", yonetici: "Yönetici" };
+const { $, app, esc } = App, { SB, form } = App.parca;
 const KAN = ["A Rh+", "A Rh-", "B Rh+", "B Rh-", "AB Rh+", "AB Rh-", "0 Rh+", "0 Rh-"];
 async function rpc(i, v) {
   const { data, error } = await SB.rpc("emir_sosyal", { i, v: v || {} });

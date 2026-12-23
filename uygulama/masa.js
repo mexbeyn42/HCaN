@@ -2,7 +2,7 @@
 // Masayı bir cihaz yürütür (ev sahibi); durumun tamamı odadakilere gider, o ayrılırsa sıradaki kaldığı yerden sürdürür.
 // Süresi dolan oyuncunun yerine kendiliğinden oynanır; kimse kimseyi beklemez. Ağ kısmı oyun-oda.js'tedir.
 {
-const { $, app, esc, SORU } = App, { OYUN, uretec, ESLER, titre } = App.oyun;
+const { app, esc, SORU } = App, { OYUN, uretec, ESLER, titre } = App.oyun;
 const KOLTUK = 4, RENK = ["#1f73b7", "#c2410c", "#7b4fb5", "#1f7a4d"], ROBOT = ["Robot Çevik", "Robot Bilge", "Robot Minik", "Robot Zeki"];
 const R = uretec(crypto.getRandomValues(new Uint32Array(1))[0]);
 const dortlu = f => Array.from({ length: KOLTUK }, (_, i) => f(i)), sonraki = k => (k + 1) % KOLTUK, onceki = k => (k + KOLTUK - 1) % KOLTUK;
@@ -178,7 +178,7 @@ const soruOyunu = (n, sn, sec, guc, fetih) => ({
   bilgi(o, k) { const p = this.puan(o)[k]; return `${p} ${this.birim}`; }, isaret: (o, k) => o.faz ? o.art[k] ? `+${o.art[k]}` : "✗" : o.c[k] ? "✓" : "",
   son: () => fetih ? "En çok il alan Türkiye'yi fethetti." : "Bütün sorular bitti.",
   ciz(el, o, c) {
-    const s = soruAc(o.x), ben = o.c[c.ben], im = o.i + "/" + o.faz, Y = c.yerel; if (Y.im !== o.i) { Y.im = o.i; Y.cevap = null; } const benim = ben ? ben[0] : Y.cevap;
+    const s = soruAc(o.x), ben = o.c[c.ben], Y = c.yerel; if (Y.im !== o.i) { Y.im = o.i; Y.cevap = null; } const benim = ben ? ben[0] : Y.cevap;
     if (fetih && !el.querySelector(".ms-har")) el.innerHTML = `<div class="ms-har"><svg viewBox="${haritam.tr.kutu.join(" ")}" role="img" aria-label="Oyuncuların illeri">${Object.entries(haritam.tr.il).map(([p, [, y]]) => `<path d="${y}" data-k="${p}"></path>`).join("")}</svg></div><div class="ms-so"></div>`;
     if (fetih) el.querySelectorAll("path").forEach(p => { const i = +p.dataset.k, k = o.il[i - 1]; p.style.fill = k < 0 ? "" : RENK[k]; p.classList.toggle("yeni", o.faz === 1 && o.yeni.includes(i)); });
     (fetih ? el.querySelector(".ms-so") : el).innerHTML = o.bit ? "" : `<p class="oy-soru"><small>Soru ${o.i + 1} / ${n}</small> ${s.q}</p><div class="opts oy-sk">${s.o.map((t, i) => { const kim = o.faz ? [0, 1, 2, 3].filter(k => o.c[k] && o.c[k][0] === i) : []; return `<button type="button" data-c="${i}" class="${o.faz ? i === s.d ? "g" : benim === i ? "b" : "" : benim === i ? "ms-sec" : ""}" ${o.faz || benim !== null && benim !== undefined ? "disabled" : ""}><span>${typeof t === "number" ? t : t}</span>${kim.map(k => `<i class="ms-kim" style="--c:${RENK[k]}">${esc(c.ad(k).replace("Robot ", "").charAt(0))}</i>`).join("")}</button>`; }).join("")}</div><p class="ms-yaz">${o.faz ? esc(s.y || (benim === s.d ? "Doğru bildin!" : "Doğru cevap yeşil olan.")) : benim !== null && benim !== undefined ? "Cevabın alındı. Birazdan açılıyor…" : "<b>Herkes aynı anda oynuyor.</b> İlk doğru cevap daha çok kazandırır."}</p>`;

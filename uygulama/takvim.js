@@ -15,7 +15,6 @@ function gunes(e, b, g, aci, yon) {
 const dk = t => t && new Date(Math.round(t / 6e4) * 6e4);
 /** Diyanet'in yöntemi: imsak 18 derece, akşam gün batımı + 7 dakika. Yayımlanan saatlerle karşılaştırıldı (İstanbul, Ankara, Erzurum). */
 const vakit = (e, b, g) => ({ imsak: dk(gunes(e, b, g, -18, -1)), aksam: dk(gunes(e, b, g, -.833, 1) + 7 * 6e4) });
-App.vakitAl = vakit;
 
 // ---- Günler. Dinî günler Diyanet'in 2027 takvimindendir; her yıl yenisi eklenir (sonrası tahmin edilmez).
 const { ayar, esc, zeka: Z } = App, sec = l => l[Math.floor(Math.random() * l.length)], iki = n => String(n).padStart(2, "0");
@@ -67,7 +66,7 @@ async function planYaz(zorla) {
     const { error } = await App.parca.SB.rpc("emir_bildirim", { i: "plan", v: { e: a.endpoint, z: L.map(x => x.t) } }); if (!error) ayar.set("bilgin-plan", iz);
   } catch {}
 }
-App.takvimPlan = plan; App.takvimYaz = planYaz; setTimeout(planYaz, 9000); setInterval(planYaz, 36e5); addEventListener("bilgin-takvim", () => planYaz(true));
+App.takvimYaz = planYaz; setTimeout(planYaz, 9000); setInterval(planYaz, 36e5); addEventListener("bilgin-takvim", () => planYaz(true));
 
 // ---- Uygulama açıkken: vakti gelince Ataç söyler; sayfa arka plandaysa telefona bildirim düşer.
 const OKU = [["Hayırlı iftarlar", ["Allah kabul etsin! Afiyet olsun.", "Sana da! Bir hurma da benim için."], "gulen"]];

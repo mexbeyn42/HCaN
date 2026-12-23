@@ -158,7 +158,7 @@ const NIYET = [
   [/(kızgınım|sinirliyim|çok kızdım)/, ["Kızmak normaldir. Ona kadar say, su iç, sonra ne olduğunu sakince anlat.", "Ben kızınca kıvrılırım, sonra yavaşça açılırım. Derin nefes iyi gelir."], "", 0],
   [/(mutluyum|çok iyiyim|süperim|sevindim|yaşasın)/, ["Yaşasın! Sevincin bana da geçti!", "Bu çok güzel bir haber! Ne oldu, anlatsana."], "gulen", 8],
   [/^(iyiyim|iyi|ben de iyiyim|fena değil|eh işte|şöyle böyle)/, ["Buna sevindim!", "Güzel! O zaman bir şeyler yapalım.", "İyi olmana sevindim. Bugün ne öğrendin?"], "gulen", 4],
-  [/(yorgunum|yoruldum|uykum var)/, ["Yorulduysan mola ver. Dinlenmek de çalışmanın parçası.", "O zaman gözlerini bir dakika kapat. Ben nöbet tutarım."], "uyku", 0],
+  [/(yorgunum|yoruldum|uykum var)/, () => ({ s: cesit(["Yorulduysan mola ver. Dinlenmek de çalışmanın parçası.", "O zaman gözlerini bir dakika kapat. Ben nöbet tutarım."]), d: [["Çay ver", App.yetenek.cay], ["Mola hareketi", App.yetenek.mola]] }), "uyku", 0],
   [/(acıktım|karnım aç|yemek|ne yesem)/, ["Bir elma ya da birkaç ceviz iyi gelir. Ben yalnız kâğıt kırıntısı yerim!", "Beynin de yakıt ister. Kahvaltı yaptın mı?"], "", 1],
   [/(sınavım var|yarın sınav|yazılım var|sınavdan)/, () => ({ s: cesit(["Başaracaksın! Kısa bir tekrar yapalım mı?", "Heyecan normaldir. Önce zor konulara bak, erken yat."]), h: "oku", d: [["Soru sor", banka], ["Deneme çöz", "#deneme"]] }), "", 2],
   [/(doğum günüm)/, ["İyi ki doğdun! Pastadan bana da bir dilim ayır.", "Mutlu yıllar! Dileğini tuttun mu?"], "ask", 10],
@@ -168,7 +168,7 @@ const NIYET = [
   [/(fıkra|şaka|güldür|komik)/, () => App.atacSaka(), "", 3], [/(bilmece)/, bilmece, "", 2], [/(hik[aâ]ye|masal|öykü (anlat|yaz))/, hikaye, "", 2], [/(şiir|mani) ?(yaz|oku|söyle)?$/, siir, "", 2], [/(tekerleme)/, teker, "", 2], [/(doğru mu yanlış mı|doğru yanlış)/, dogruMu, "", 1],
   [/(soru sor|beni sına|yarış|quiz|oyun oynayalım)/, soru, "", 2], [/(sayı tut|tahmin oyunu|sayı tahmin)/, () => tutSayi(), "", 2], [/(başka|bir (tane )?daha|devam)$/, () => sonIs ? sonIs() : soru(), "", 1],
   [/(hava nasıl|hava durumu|yağmur yağacak|kar yağacak|kaç derece)/, () => App.atacHavaSor(), "", 0], [/(maç var|derbi|süper lig|deprem|gündem|bugün ne (var|oldu)|haberler)/, () => App.atacGundemSor(), "", 0],
-  [/(ne çalışayım|ne çalışsam|hangi konu)/, () => App.atacCalis(), "", 1], [/^(yardım|ne yapabilirsin|neler yapabilirsin)/, () => ({ s: "Şunları yaparım: sorunu cevaplarım, işlem yaparım, sözcük anlamı bulurum; bilmece, hikâye, şiir, tekerleme, şaka ve soru yarışı bilirim. Hava ile maçları da sorabilirsin.", d: [["Soru yarışı", soru], ["Hikâye", hikaye], ["Bilmece", bilmece]] }), "", 0],
+  [/(ne çalışayım|ne çalışsam|hangi konu)/, () => App.atacCalis(), "", 1], [/^(yardım|ne yapabilirsin|neler yapabilirsin)/, () => ({ s: "Şunları yaparım: sorunu cevaplarım, işlem yaparım, sözcük anlamı bulurum; bilmece, hikâye, şiir, tekerleme, şaka ve soru yarışı bilirim. Çay koyarım, görev veririm, odak saati kurarım, taş kâğıt makas ve kelime oyunu oynarım. Başkentleri, gezegenleri, havayı, iftarı da sorabilirsin.", d: [["Soru yarışı", soru], ["Hikâye", hikaye], ["Bilmece", bilmece]] }), "", 0],
   [/(beni unut|hafızanı sil)/, () => { B = { d: {}, k: {}, keyf: 65, t: {}, son: Date.now(), seri: 0 }; kaydet(); return "Tamam, hakkında aklımda tuttuklarımı bu cihazdan sildim. Yeniden tanışalım mı?"; }, "saskin", 0],
   [/(en sevdiğin (renk|yemek|ders|hayvan|oyun|kitap))/, m => ({ renk: "Gümüş rengi! Bir de gökyüzü mavisi.", yemek: "Kâğıt helva! Adında kâğıt var ya.", ders: "Hepsi! Ama geometri başka: kıvrımlarım yüzünden.", hayvan: "Kirpi. O da benim gibi biraz metalik duruyor.", oyun: "Kelime Avı. Harfleri yan yana tutmayı severim.", kitap: "Çok sayfalı olanlar. Tutacak yer çok!" })[m.match(/renk|yemek|ders|hayvan|oyun|kitap/)[0]], "gulen", 2],
   [/^(evet|olur|tamam|hı hı|tabii|peki)$/, () => sonIs ? sonIs() : "Süper! Ne yapalım: bilmece, hikâye, soru?", "gulen", 1], [/^(hayır|yok|istemem|olmaz)$/, ["Peki, sen nasıl istersen.", "Tamam. Başka ne konuşalım?"], "", 0]];
@@ -199,6 +199,7 @@ async function cevapVer(m) {
   if (App.tehlikeli?.(s)) { bekler = null; return { s: esc((await App.cevapla(m)).m), r: "" , e: "" }; }
   if (bekler === "sayi") { const n = parseInt(s.match(/\d+/)?.[0], 10); if (n) { deneme++; if (n === tuttum) { bekler = null; keyf(8); return { s: `Bildin! ${tuttum}! Tam ${deneme} denemede.`, r: "ask", h: "", d: [["Yine oynayalım", () => ({ s: tutSayi() })]] }; } return { s: n < tuttum ? cesit(["Daha büyük!", "Yukarı çık!", "Büyüt biraz."]) : cesit(["Daha küçük!", "Aşağı in!", "Küçült biraz."]), h: "dusun", r: "" }; } bekler = null; }
   if (bekler === "hal") { bekler = null; if (/^(iyi|ben de|süper|harika|bomba)/.test(s)) { keyf(5); return { s: cesit(["Çok sevindim! O zaman keyifli bir şey yapalım.", "Harika! İkimiz de iyiyiz."]), r: "gulen", d: [["Bilmece", bilmece], ["Hikâye", hikaye]] }; } }
+  const yt = App.atacYetenek?.(s); if (yt) return yt;
   const zm = App.takvim?.cevap(s); if (zm) return zm;
   const tk = App.atacTakimCevap?.(s); if (tk) return tk;
   const il = await ilCevap(s); if (il) return il;

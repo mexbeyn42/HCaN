@@ -119,7 +119,7 @@ const COGRAFI = {
   ova: ["Ovalar ve platolar", [["Çukurova", 36.95, 35.3, 9, "Seyhan ve Ceyhan'ın oluşturduğu delta ovasıdır."], ["Konya Ovası", 37.9, 32.8, 9, "Geniş bir tahıl ambarıdır."], ["Bafra Ovası", 41.6, 35.95, 10, "Kızılırmak'ın deltasıdır."], ["Çarşamba Ovası", 41.24, 36.68, 10, "Yeşilırmak'ın deltasıdır."], ["Harran Ovası", 36.95, 39.0, 9, "GAP ile sulanan verimli bir ovadır."], ["Gediz Ovası", 38.6, 27.6, 10, "Üzümüyle tanınır."], ["Taşeli Platosu", 36.6, 33.0, 8, "Toroslarda kireçli, yüksek bir düzlüktür."], ["Erzurum-Kars Platosu", 40.4, 42.6, 8, "Büyükbaş hayvancılık yapılır."]]]
 };
 let yer = 0, gorunum = "k";
-const GIRIS = [["dag", "Dağlar", "Google uydu haritası", "dag", "#7a4a26"], ["gol", "Göller", "Göl ve barajlar", "gol", "#1f5f99"], ["su", "Akarsular", "Irmaklarımız", "gol", "#1d7482"], ["ova", "Ovalar ve platolar", "Düzlükler", "ova", "#6d6a1f"], ["komsu", "Komşularımız", "Sekiz kara komşusu", "iletisim", "#8b2f3f"], ["dunya", "Dünya", "Kıtalar ve ülkeler", "sosyal", "#5b4b9a"]];
+const GIRIS = [["dag", "Dağlar", "Google uydu haritası", "dag", "#7a4a26"], ["gol", "Göller", "Göl ve barajlar", "gol", "#1f5f99"], ["su", "Akarsular", "Irmaklarımız", "akarsu", "#1d7482"], ["ova", "Ovalar ve platolar", "Düzlükler", "ova", "#6d6a1f"], ["komsu", "Komşularımız", "Sekiz kara komşusu", "bayrak", "#8b2f3f"], ["dunya", "Dünya", "Kıtalar ve ülkeler", "sosyal", "#5b4b9a"]];
 const ust = () => { const g = GIRIS.find(g => g[0] === sekme); return App.band(g[4], `<button type="button" id="hg">‹ Haritalar</button>`, `${simge(g[3])}<span>${g[1]}</span>`, ""); };
 const geri = () => { $("#hg").onclick = () => { sekme = ""; harita(); }; };
 function giris2() {

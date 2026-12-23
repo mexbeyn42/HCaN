@@ -1,7 +1,7 @@
 // Oyunlar: bulmaca, sayı, harita ve bilgi oyunları. Her oyun tohumla kurulur; aynı tohum herkese aynı oyunu verir (oyun-oda.js bunu kullanır).
 {
 const { $, app, esc } = App;
-const BY = s => s.toLocaleUpperCase("tr"), KY = s => s.toLocaleLowerCase("tr");
+const BY = s => s.toLocaleUpperCase("tr");
 const ALFABE = [..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"];
 // Tohumlu rastgele sayı üreteci
 const uretec = t => { t >>>= 0; const f = () => { t = t + 0x6d2b79f5 >>> 0; let x = Math.imul(t ^ t >>> 15, t | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; };
@@ -37,7 +37,7 @@ function bulmacaKur(r, adet, enUzun, B = 10) {
     }
     if (!iyi || L.length > iyi.L.length) iyi = { L, g }; if (iyi.L.length === adet) break;
   }
-  const { L, g } = iyi, X = L.flatMap(o => [o.x, o.x + (o.yat ? o.w.length - 1 : 0)]), Y = L.flatMap(o => [o.y, o.y + (o.yat ? 0 : o.w.length - 1)]), mx = Math.min(...X), my = Math.min(...Y);
+  const { L } = iyi, X = L.flatMap(o => [o.x, o.x + (o.yat ? o.w.length - 1 : 0)]), Y = L.flatMap(o => [o.y, o.y + (o.yat ? 0 : o.w.length - 1)]), mx = Math.min(...X), my = Math.min(...Y);
   for (const o of L) { o.x -= mx; o.y -= my; }
   L.sort((a, b) => a.y - b.y || a.x - b.x); const no = {}; let n = 0; for (const o of L) o.no = no[[o.x, o.y]] ||= ++n;
   return { L, en: Math.max(...X) - mx + 1, boy: Math.max(...Y) - my + 1 };

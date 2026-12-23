@@ -8,9 +8,10 @@ Adres: https://mexbeyn42.github.io/HCaN/
 - `uygulama/` : uygulamanın kendisi (GitHub Pages'te yayınlanır)
 - `supabase/kurulum.sql` : bütün veritabanı tek dosyada. Yeni projede bir kez çalıştırılır; kurulu olanda yeniden çalıştırmak kayıt silmez.
 - `supabase/temizlik.sql` : süresi geçmiş kayıtları siler, tabloları sıkıştırır ve açılan yeri yazar. İstendiğinde çalıştırılır.
+- `supabase/dizin.sql` : üyeye göre aramaları hızlandıran dizinler (kurulum.sql içinde de vardır).
 - `supabase/functions/bildir` : telefon bildirimi gönderen işlev
 - `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
-- `arac/paket.js` : yayında bütün betikleri tek dosyada birleştirir ve önbellek özetlerini yazar, betikleri ve stil dosyasını küçültür (`yayinla.sh` çağırır; Node ve internet ister)
+- `arac/paket.js` : yayında betikleri iki pakette birleştirir (seyrek değişen dersler, sık değişen uygulama) ve önbellek özetlerini yazar, betikleri ve stil dosyasını küçültür (`yayinla.sh` çağırır; Node ve internet ister)
 - `arac/resim.py` : yayındaki resimleri görüntüyü bozmadan küçültür (`yayinla.sh` çağırır; eklentileri yoksa atlanır)
 - `arac/paylas.js` : konu paylaşım sayfaları ve önizleme resimleri (konu eklenince yeniden çalıştır)
 - `arac/ikon.py`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir

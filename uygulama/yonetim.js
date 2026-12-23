@@ -192,7 +192,7 @@ function izinS(yp, kim, ad, not) {
 // ---- Çizgi grafik: dokununca o günün sayıları
 const gunAd = (g, u) => new Date(g + "T12:00").toLocaleDateString("tr-TR", u ? { day: "numeric", month: "long", weekday: "long" } : { day: "numeric", month: "short" });
 function cizgi(el, baslik, L, S) {
-  const W = Math.max(280, el.clientWidth - 24), H = 190, sol = 34, alt = 24, n = L.length, enc = Math.max(4, ...L.flatMap(x => S.map(s => +x[s[0]]))), ad = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1e3, 2e3, 5e3, 1e4, 2e4, 5e4].find(a => enc / a <= 4) || enc / 4, ust = Math.ceil(enc / ad) * ad, X = i => sol + i * (W - sol - 10) / (n - 1), Y = v => 10 + (1 - v / ust) * (H - alt - 10);
+  const W = Math.max(280, el.clientWidth - 24), H = 190, alt = 24, n = L.length, enc = Math.max(4, ...L.flatMap(x => S.map(s => +x[s[0]]))), ad = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1e3, 2e3, 5e3, 1e4, 2e4, 5e4].find(a => enc / a <= 4) || enc / 4, ust = Math.ceil(enc / ad) * ad, sol = Math.max(34, ust.toLocaleString("tr-TR").length * 8 + 10), X = i => sol + i * (W - sol - 10) / (n - 1), Y = v => 10 + (1 - v / ust) * (H - alt - 10);
   el.className = "grf"; el.innerHTML = `<h3>${baslik}</h3>${S.length > 1 ? `<p class="grf-l">${S.map(s => `<span><i style="background:var(${s[2]})"></i>${s[1]}</span>`).join("")}</p>` : ""}<div class="grf-c"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${baslik}, son ${n} gün" tabindex="0">${Array.from({ length: Math.round(ust / ad) + 1 }, (_, i) => `<path class="iz_" d="M${sol} ${Y(i * ad)}H${W - 10}"/><text x="${sol - 6}" y="${Y(i * ad) + 4}" text-anchor="end">${(i * ad).toLocaleString("tr-TR")}</text>`).join("")}${L.map((x, i) => (n - 1 - i) % 7 ? "" : `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === n - 1 ? "end" : "middle"}">${gunAd(x.gun)}</text>`).join("")}${S.map(s => `<path d="M${L.map((x, i) => X(i).toFixed(1) + " " + Y(+x[s[0]]).toFixed(1)).join("L")}" fill="none" stroke="var(${s[2]})" stroke-width="2" stroke-linejoin="round"/>`).join("")}<g class="grf-i" hidden><path/>${S.map(s => `<circle r="4.5" fill="var(${s[2]})"/>`).join("")}</g></svg><div class="grf-t" hidden></div></div>
   <details><summary>Tablo olarak göster</summary><table><tr><th>Gün</th>${S.map(s => `<th>${s[1]}</th>`).join("")}</tr>${[...L].reverse().map(x => `<tr><td>${gunAd(x.gun)}</td>${S.map(s => `<td>${(+x[s[0]]).toLocaleString("tr-TR")}</td>`).join("")}</tr>`).join("")}</table></details>`;
   const v = el.querySelector("svg"), im = v.querySelector(".grf-i"), t = el.querySelector(".grf-t"); let son = n - 1;
@@ -235,7 +235,7 @@ function saglik(j, g, ek) {
 function katman(k) {
   let b = null; for (const c of [...k.childNodes]) {
     if (c.nodeType === 8 || c.nodeType === 3 && !c.textContent.trim()) continue; const t = c.nodeType === 1 ? c : null;
-    if (t?.matches(".blk,.kar,h1,.konum-gizli,[id^=ac],.sek,.iz-k,:has(>.blk)") || t && !t.childNodes.length) { if (t.matches(".blk,.kar,[id^=ac],.sek,:has(>.blk)")) b = null; continue; }
+    if (t?.matches(".blk,.kar,h1,.konum-gizli,[id^=ac],.sek,.iz-k,:has(>.blk)") || t && !t.childNodes.length && t.tagName !== "INPUT") { if (t.matches(".blk,.kar,[id^=ac],.sek,:has(>.blk)")) b = null; continue; }
     if (t?.tagName === "H2" || !b) { b = document.createElement("section"); b.className = "blk ktm"; c.before(b); } b.append(c);
   }
 }

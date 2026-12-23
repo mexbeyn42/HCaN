@@ -1,7 +1,7 @@
 // Rozetler ve giriş cihazı.
 (() => {
 if (!window.App?.parca) return;
-const { $, app, esc } = App, { SB } = App.parca;
+const { app, esc } = App, { SB } = App.parca;
 if (!SB) return;
 const cagir = async (fn, i, v) => { const { data, error } = await SB.rpc(fn, { i, v: v || {} }); if (error) throw Object.assign(new Error(error.message), { code: error.code }); return data; };
 

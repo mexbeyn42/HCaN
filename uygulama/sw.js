@@ -9,6 +9,8 @@ self.addEventListener("install", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith("emir-") && k !== AD) { const o = await caches.open(k), z = await o.match("ozet.json"); if (z) once.push([o, await z.json()]); }
   const getir = async f => {
     if (OZET[f]) for (const [o, z] of once) if (z[f] === OZET[f]) { const r = await o.match(f); if (r) return r; }
+    // Paketin adı içeriğinin özetidir: adı aynıysa yeniden indirilmez.
+    if (/^paket-/.test(f)) for (const [o] of once) { const r = await o.match(f); if (r) return r; }
     return al(f, /^paket-/.test(f));
   };
   const s = await al("./"), h = await s.clone().text(), st = await getir("stil.css"), css = await st.clone().text();
