@@ -166,17 +166,19 @@ function konuS(t, sek = "anlat") {
     return;
   }
   // Çalışma
+  // Kendi alıştırması olmayan konuda (soru bankaları) sorular konunun sorularından gelir.
+  let son; const uret = URET[t.id] || (t.e.length + t.b.length + t.d.length || !t.s.length ? null : () => { let q; do q = t.s[Math.floor(Math.random() * t.s.length)]; while (q === son && t.s.length > 1); son = q; return { q: q.q, a: q.o[0], w: q.o.slice(1), y: q.y }; });
   let kalan = 0; const bitti = () => { if (--kalan) return; tk(t.id).c = 1; kaydet(); $("#bit").innerHTML = `<div class="tip"><b>Bütün çalışmayı tamamladın!</b></div><button class="pri" id="tt">Teste geç</button>`; $("#tt").onclick = test; };
-  ic.innerHTML = (URET[t.id] ? `<h2 style="margin-top:0">İşlem alıştırması</h2><p>5 doğru cevap ver. Sorular her seferinde değişir, istediğin kadar çözebilirsin.</p><div id="ur"></div>` : "") + (t.e.length ? `<h2>Eşleştir</h2><p>Soldan birini seç, sonra sağdaki eşine dokun.</p><div class="mt"><div>${kar(t.e).map(p => `<button data-l="${esc(p[0])}">${met(p[0])}</button>`).join("")}</div><div>${kar(t.e).map(p => `<button data-r="${esc(p[1])}">${met(p[1])}</button>`).join("")}</div></div>` : "") +
+  ic.innerHTML = (uret ? `<h2 style="margin-top:0">${URET[t.id] ? "İşlem alıştırması" : "Alıştırma"}</h2><p>5 doğru cevap ver. Sorular her seferinde değişir, istediğin kadar çözebilirsin.</p><div id="ur"></div>` : "") + (t.e.length ? `<h2>Eşleştir</h2><p>Soldan birini seç, sonra sağdaki eşine dokun.</p><div class="mt"><div>${kar(t.e).map(p => `<button data-l="${esc(p[0])}">${met(p[0])}</button>`).join("")}</div><div>${kar(t.e).map(p => `<button data-r="${esc(p[1])}">${met(p[1])}</button>`).join("")}</div></div>` : "") +
     (t.b.length ? `<h2>Boşluğu doldur</h2>${t.b.map((b, i) => `<form class="cl" data-b="${i}"><label for="b${i}">${met(b[0])}</label><div class="row"><input id="b${i}" autocomplete="off" autocapitalize="off"><button>Kontrol et</button></div><div class="fb" aria-live="polite"></div></form>`).join("")}` : "") +
     (t.d.length ? `<h2>Doğru mu, yanlış mı?</h2>${t.d.map((d, i) => `<div class="cl" data-d="${i}">${met(d[0])}<div class="row"><button data-v="1">Doğru</button><button data-v="0">Yanlış</button></div><div class="fb" aria-live="polite"></div></div>`).join("")}` : "") + `<div id="bit" style="margin-top:20px"></div>`;
   const geri = (f, d, m) => { f.className = "fb " + (d ? "g" : "b"); f.textContent = m; };
-  if (URET[t.id]) {
+  if (uret) {
     kalan++; let n = 0; const u = $("#ur");
     const yeni = odak => {
-      const g = URET[t.id](); let c = 0;
+      const g = uret(); let c = 0;
       u.innerHTML = `<form><label class="q" for="uc" style="display:block">${met(g.q)}</label>${g.w ? `<div class="opts">${kar([g.a, ...g.w]).map(o => `<button type="button" data-o="${esc(o)}">${met(o)}</button>`).join("")}</div>` : `<div class="row"><input id="uc" autocomplete="off" inputmode="${/\D/.test(g.a) ? "text" : "numeric"}"><button>Kontrol et</button></div>`}<div class="fb" aria-live="polite"></div><div class="row"><button type="button" id="yn">${"Başka soru"}</button><b>Doğru sayısı: ${n}</b></div></form>`;
-      const bak = v => { if (c) return; c = 1; App.cevap?.(); const d = String(v).replace(/[\s.]/g, "") === String(g.a).replace(/[\s.]/g, ""); if (d && ++n === 5) bitti(); geri(u.querySelector(".fb"), d, (d ? "Doğru! " : `Olmadı. Doğru cevap: ${g.a}. `) + (g.y || "")); u.querySelector("b:last-child").textContent = "Doğru sayısı: " + n; $("#yn").textContent = "Sıradaki soru"; $("#yn").focus(); };
+      const bak = v => { if (c) return; c = 1; App.cevap?.(); const d = String(v).replace(/[\s.]/g, "") === String(g.a).replace(/[\s.]/g, ""); if (d && ++n === 5) bitti(); u.querySelectorAll("[data-o]").forEach(b => { b.disabled = true; if (b.dataset.o === String(g.a)) b.className = "g"; else if (b.dataset.o === String(v)) b.className = "b"; }); geri(u.querySelector(".fb"), d, (d ? "Doğru! " : `Olmadı. Doğru cevap: ${g.a}. `) + (g.y || "")); u.querySelector("b:last-child").textContent = "Doğru sayısı: " + n; $("#yn").textContent = "Sıradaki soru"; $("#yn").focus(); };
       u.firstChild.onsubmit = e => { e.preventDefault(); if ($("#uc")?.value.trim()) bak($("#uc").value); };
       u.querySelectorAll("[data-o]").forEach(b => b.onclick = () => bak(b.dataset.o)); $("#yn").onclick = () => yeni(true);
       if (odak) $("#uc")?.focus();

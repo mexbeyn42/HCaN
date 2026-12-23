@@ -245,7 +245,7 @@ header{background:var(--card);border-bottom:3px solid var(--vur);box-shadow:0 1p
 .list>a>span:first-of-type{flex:1;text-align:left}
 
 /* Sabit üst bar ve arama paneli */
-html{scroll-padding-top:74px}
+html{scroll-padding-top:74px;overflow-x:clip}
 #ust{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center}
 #ust>nav{flex:1;min-width:0;margin:0 0 0 auto;max-width:1056px}
 /* Ana sayfa: hızlı kartlar ve düğmeler */
@@ -500,6 +500,8 @@ button.pri,.btn.pri{background-image:linear-gradient(#ffffff1f,#0000001f)}
 .oy-bul button{position:relative;min-height:0;padding:0;border:1px solid var(--soft);border-radius:4px;background:var(--card);font-size:clamp(15px,5vw,22px);box-shadow:none}.oy-bul small{position:absolute;left:2px;top:0;font-size:9.5px;color:var(--soft)}
 .oy-bul .sat{background:color-mix(in srgb,#f0a020 22%,var(--card))}.oy-bul .sec{outline:3px solid #f0a020;z-index:1}
 .oy-klavye{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.oy-klavye button{min-height:42px;padding:0;border-width:1px;border-radius:6px;background:var(--card);box-shadow:none}.oy-klavye .gen{grid-column:span 2;font-size:11.5px;line-height:1.1}
+/* Kısa ekranda bulmaca ve harfleri birlikte görünsün */
+@media (max-height:740px){.oy-bul{max-width:min(calc(var(--n)*46px),max(250px,calc(100svh - 410px)));margin-bottom:8px}.oy-klavye button{min-height:35px}}
 .oy-avi{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;max-width:480px;margin:0 auto;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 .oy-avi span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(15px,5vw,22px);border-radius:6px;border:1px solid transparent}.oy-avi .sec{background:#f0a020;color:#111}
 .oy-liste{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.oy-liste span{padding:3px 10px;background:var(--card);border:1px solid var(--line);border-radius:20px;font-weight:700;font-size:14.5px}.oy-liste .tam{text-decoration:line-through}
