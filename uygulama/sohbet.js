@@ -14,6 +14,9 @@ const ad = k => `<span class="nk nk-${ROL[k.rol] ? k.rol : "ogrenci"}">${esc(k.n
 const saat = z => new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const satir = (k, alt, ek = "") => `<a class="cl row" style="margin-top:8px;text-decoration:none" href="#sohbet-${esc(k.id)}">${resim(k)}<span style="flex:1;min-width:0">${ad(k)}<br><small>${alt}</small></span>${ek}</a>`;
 
+// Oyun daveti içeren mesajda katılma düğmesi (oyun-oda.js "Oda kodu: XXXXXX" yazar)
+const davet = m => { const k = /Oda kodu: ([A-Z2-9]{6})(?![A-Z0-9])/.exec(m)?.[1]; return k ? `<p><a class="btn pri" href="#oda-${k}">Oyuna katıl</a></p>` : ""; };
+
 // Profilini görme yetkin olmayan üyenin kısa kartı
 async function kart(el, id) {
   try {
@@ -53,7 +56,7 @@ async function konusma(id) {
     $("#dl").hidden = !(j.dosya || (j.dosya === false && App.uye.rol === "yonetici"));
     const yeni = JSON.stringify([j.l, j.engelledim]); if (yeni === imza) return; imza = yeni; engelledim = j.engelledim;
     $("#sb").innerHTML = `<div class="pk">${resim(j.kisi)}<div><h2 style="margin:0">${ad(j.kisi)}</h2><small>${ROL[j.kisi.rol]}</small></div></div>`;
-    $("#sm").innerHTML = j.l.map(m => `<div class="balon ${m.benim ? "benim" : ""}">${m.metin ? `<p>${esc(m.metin)}</p>` : ""}${ekKutu(m)}<small>${saat(m.zaman)}${m.benim ? "" : m.sikayet ? " · şikâyet edildi" : ` · <button type="button" class="kucuk" data-no="${+m.id}">Şikâyet et</button>`}</small></div>`).join("") || "<p>İlk mesajı sen yaz.</p>";
+    $("#sm").innerHTML = j.l.map(m => `<div class="balon ${m.benim ? "benim" : ""}">${m.metin ? `<p>${esc(m.metin)}</p>${davet(m.metin)}` : ""}${ekKutu(m)}<small>${saat(m.zaman)}${m.benim ? "" : m.sikayet ? " · şikâyet edildi" : ` · <button type="button" class="kucuk" data-no="${+m.id}">Şikâyet et</button>`}</small></div>`).join("") || "<p>İlk mesajı sen yaz.</p>";
     $("#se").innerHTML = j.kisi.rol === "yonetici" ? "" : `<button type="button" id="en">${engelledim ? "Engeli kaldır" : "Bu üyeyi engelle"}</button>`;
     if ($("#en")) $("#en").onclick = async () => { if (!engelledim && !confirm("Bu üye sana mesaj gönderemesin mi?")) return; try { await rpc("engelle", { id, ac: engelledim ? "1" : "0" }); imza = ""; ciz(); } catch (x) { $("#sf .fb").textContent = x.message; } };
     ekleriAc($("#sm")).then(() => scrollTo(0, document.body.scrollHeight));

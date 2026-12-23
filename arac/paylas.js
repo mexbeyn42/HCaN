@@ -1,5 +1,5 @@
 // Paylaşım sayfaları ve önizleme resimleri. Kullanım: NODE_PATH=$(npm root -g) node arac/paylas.js
-// Her konu için uygulama/p/<konu>.html ve uygulama/paylas/<konu>.jpg, ana bağlantı için ikon/onizleme2.jpg üretir.
+// Her konu için uygulama/p/<konu>.html ve uygulama/paylas/<konu>.jpg, ana bağlantı için ikon/onizleme3.jpg üretir.
 const fs = require("fs"), vm = require("vm"), path = require("path"), { chromium } = require("playwright");
 const kok = path.join(__dirname, "..", "uygulama"), ADRES = "https://mexbeyn42.github.io/HCaN/";
 const oku = f => fs.readFileSync(path.join(kok, f), "utf8");
@@ -9,11 +9,11 @@ vm.runInContext(liste.map(oku).join("\n;\n") + "\n;this.D = DERS; this.S = KSIM"
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tur = ["latin", "latin-ext"].map((k, i) => `@font-face{font-family:Y${i};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(kok, "yazi", `nunito-${k}-800-normal.woff2`)).toString("base64")});font-weight:800}`).join("");
 const css = `<style>${tur}*{margin:0;box-sizing:border-box}body{font-family:Y0,Y1,sans-serif;font-weight:800;color:#fff}</style>`;
-const isaret = "data:image/png;base64," + fs.readFileSync(path.join(kok, "ikon/bilgin2-512.png")).toString("base64");
+const isaret = "data:image/png;base64," + fs.readFileSync(path.join(kok, "ikon/okul-512.png")).toString("base64");
 (async () => {
   const b = await chromium.launch(), s = await b.newPage({ viewport: { width: 1200, height: 630 } });
   await s.setContent(`${css}<div style="width:1200px;height:630px;background:#eaf6ff;display:flex;align-items:center;gap:60px;padding:0 70px;color:#103452"><img src="${isaret}" style="width:430px;height:430px"><div><div style="font-size:120px;line-height:1">Bilgin</div><div style="font-size:46px;margin-top:20px">4. sınıfın bütün dersleri<br>tek yerde</div></div></div>`);
-  await s.evaluate(() => document.fonts.ready); await s.screenshot({ path: path.join(kok, "ikon/onizleme2.jpg"), type: "jpeg", quality: 85 });
+  await s.evaluate(() => document.fonts.ready); await s.screenshot({ path: path.join(kok, "ikon/onizleme3.jpg"), type: "jpeg", quality: 85 });
   for (const d of ["p", "paylas"]) { fs.rmSync(path.join(kok, d), { recursive: true, force: true }); fs.mkdirSync(path.join(kok, d)); }
   await s.setViewportSize({ width: 800, height: 420 }); let n = 0;
   for (const d of c.D) for (const t of d.u.flatMap(u => u.k)) {

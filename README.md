@@ -10,7 +10,7 @@ Adres: https://mexbeyn42.github.io/HCaN/
 - `arac/yayinla.sh` : `uygulama/` klasörünü `gh-pages` dalına gönderip yayınlar
 - `arac/paket.js` : yayında bütün betikleri tek dosyada birleştirir ve önbellek özetlerini yazar (`yayinla.sh` çağırır)
 - `arac/paylas.js` : konu paylaşım sayfaları ve önizleme resimleri (konu eklenince yeniden çalıştır)
-- `arac/ikon.js`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
+- `arac/ikon.py`, `arac/uret.js` : ikonları, resimleri ve sabit matematik sorularını üretir
 
 ## Üyelik kurulumu (bir kez)
 1. https://supabase.com adresinde ücretsiz hesap aç, **New project** de.

@@ -165,4 +165,5 @@ async function harita() {
     + `<p class="not">Harita üzerinde bir yere dokun, bilgisi açılsın. İklim ve bitki örtüsü il il, genel hatlarıyla gösterilir.</p>`;
 }
 Object.assign(App.sayfa, { harita });
+App.haritaVeri = { yukle, BOLGE, ILBOLGE, KOMSU, KITA, UL }; // oyun.js kullanır
 }

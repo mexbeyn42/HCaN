@@ -137,7 +137,7 @@ function ana() {
   <div class="w"><div id="ap"><label for="ara">${simge("ara")}</label><input id="ara" type="search" placeholder="Konu ara: kesir, mıknatıs…" aria-label="Konu ara" autocomplete="off"><div id="bul"></div></div><div class="hizli"><a class="hk ana" href="#${(son || DERS[0].u[0].k[0]).id}"><i>${simge((son || DERS[0].u[0].k[0]).ders.id)}</i><span><small>${son ? "Kaldığın yer" : "İlk konuyla başla"}</small><b>${esc((son || DERS[0].u[0].k[0]).ad)}</b><em>${(son || DERS[0].u[0].k[0]).ders.ad}</em></span></a>
   <a class="hk" href="#deneme"><i>${simge("deneme")}</i><span><small>Kendini sına</small><b>Deneme çöz</b><em>Karışık sorular</em></span></a></div>
   ${App.kurKutu?.() ? `<a class="btn yukle" href="#yukle">⬇ Uygulamayı telefona yükle</a>` : ""}
-  <div class="karolar kisa">${[["harita", "Haritalar"], ["sozluk", "Sözlük"], ["sor", "Sor Bilgin", 1], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sohbet", "Mesajlar", 1], ["rehber", "Üyeler", 1], ["istek", "İstek", 1]].filter(x => !x[2] || App.uye).map(([h, a], i) => `<a class="karo" href="#${h}" style="--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div>
+  <div class="karolar kisa">${[["oyunlar", "Oyunlar"], ["harita", "Haritalar"], ["sozluk", "Sözlük"], ["sor", "Sor Bilgin", 1], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sohbet", "Mesajlar", 1], ["istek", "İstek", 1]].filter(x => !x[2] || App.uye).map(([h, a], i) => `<a class="karo" href="#${h}" style="--i:${i}">${simge(h)}<b>${a}</b></a>`).join("")}</div>
   <section class="blok"><h2>${simge("sozluk")}Ders kitapları</h2>${DERS.map(s => { const t = s.u.flatMap(u => u.k), p = yuzde(s); return `<a class="dugum" href="#${s.id}" style="--c:${s.renk}"><span class="dugum-i">${rozet(s)}</span><span class="dugum-g"><b>${s.ad}</b><small>Ünite: ${s.u.length} · Konu: ${t.length} · Soru: ${t.reduce((n, x) => n + x.s.length, 0)} · %${p}</small>${cubuk(p, s.renk)}<span class="un">${s.u.slice(0, 4).map(u => `<i>${esc(u.ad)}</i>`).join("")}${s.u.length > 4 ? `<i>+${s.u.length - 4} ünite</i>` : ""}</span></span></a>`; }).join("")}<p>Toplam konu: ${Object.keys(KONU).length} · Toplam soru: ${Object.values(KONU).reduce((n, t) => n + t.s.length, 0)}</p></section></div>`;
   araBagla();
 }
@@ -154,10 +154,16 @@ function konuS(t, sek = "anlat") {
   app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => (Ses.dur(), b.dataset.s === "test" ? test() : konuS(t, b.dataset.s)));
   const test = () => basla(t.s, { ad: "Konu testi", don: t.id, konu: t.id, n: 10, tekrar: t.id }), ic = $("#ic");
   if (sek === "anlat") {
-    ic.innerHTML = `${t.r.length ? resim(t.r[0]) : ""}<ul class="les">${t.a.map(a => `<li>${met(a).replace(/^([^:<&]{3,30}:)/, "<b>$1</b>")}</li>`).join("")}</ul>${t.r.length > 1 ? `<div style="margin-top:18px">${t.r.slice(1).map(resim).join("")}</div>` : ""}${t.ip.map(a => `<div class="tip">${met(a)}</div>`).join("")}${t.ev.length ? `<h2>Defterine ve evde</h2><ul class="les">${t.ev.map(a => `<li>${met(a)}</li>`).join("")}</ul>` : ""}<div class="row"><button class="pri" id="cc">Çalışmaya geç</button>${sn ? `<a class="btn" href="#${sn.id}">Sonraki konu: ${esc(sn.ad)}</a>` : ""}</div>`;
-    const oge = [...ic.querySelectorAll(".les>li,.tip")], yazi = [...t.a, ...t.ip, ...t.ev];
-    Ses.cubuk(app.querySelector(".band .ses"), () => [[app.querySelector("h1"), t.ad + "."], ...oge.map((el, i) => [el, yazi[i]]).filter(x => Ses.temiz(x[1]))], s.id === "ingilizce");
-    $("#cc").onclick = () => { konuS(t, "calis"); scrollTo(0, 0); }; return;
+    const ciz = () => {
+      const m = YAZI[t.id] || "", bas = a => met(a).replace(/^([^:<&]{3,30}:)/, "<b>$1</b>"), n = yeniNotlar(t.a, m);
+      const liste = (b, l) => l.length ? `<p><b>${b}</b></p><ul>${l.map(a => `<li>${bas(a)}</li>`).join("")}</ul>` : "";
+      ic.innerHTML = `<article class="mak">${t.r.length ? resim(t.r[0]) : ""}${m ? yaziCiz(m, met) : ""}${t.r.slice(1).map(resim).join("")}${liste(m ? "Örnekler ve notlar" : "Konu notları", n)}${liste("İpuçları", t.ip)}${liste("Defterine ve evde", t.ev)}</article><div class="row"><button class="pri" id="cc">Çalışmaya geç</button>${sn ? `<a class="btn" href="#${sn.id}">Sonraki konu: ${esc(sn.ad)}</a>` : ""}</div>`;
+      $("#cc").onclick = () => { konuS(t, "calis"); scrollTo(0, 0); };
+    };
+    // Yazı cihazda hazır değilse kısa bir an beklenir; sayfa sonradan yer değiştirmesin.
+    if (YAZI[t.id]) ciz(); else { ic.innerHTML = `<article class="mak bekle" role="status">Konu açılıyor…</article>`; yaziYukle(s.id).then(() => ic.isConnected && ciz()); }
+    Ses.cubuk(app.querySelector(".band .ses"), () => [[app.querySelector("h1"), t.ad + "."], ...[...ic.querySelectorAll(".mak>p,.mak>ul>li")].map(el => { const k = el.cloneNode(true); k.querySelectorAll("svg").forEach(x => x.remove()); return [el, k.textContent]; }).filter(x => Ses.temiz(x[1]))], s.id === "ingilizce");
+    return;
   }
   // Çalışma
   let kalan = 0; const bitti = () => { if (--kalan) return; tk(t.id).c = 1; kaydet(); $("#bit").innerHTML = `<div class="tip"><b>Bütün çalışmayı tamamladın!</b></div><button class="pri" id="tt">Teste geç</button>`; $("#tt").onclick = test; };
@@ -211,7 +217,7 @@ function yanlislar() {
 }
 function ilerleme() {
   const h = Object.values(KONU), n = h.filter(t => S.t[t.id]?.b >= 60).length;
-  app.innerHTML = `<div class="w nar"><h1>İlerlemem</h1><div class="big" style="margin-top:20px">${n} / ${h.length}</div><p>konunun testinde en az %60 aldın.</p><h2>Derslere göre</h2><p>Konuyu okumak, çalışmayı bitirmek ve testi geçmek çubuğu doldurur.</p>${DERS.map(s => { const p = yuzde(s); return `<div style="margin:14px 0"><b>${s.ad}</b> %${p}${cubuk(p, s.renk)}</div>`; }).join("")}
+  app.innerHTML = `<div class="w nar"><h1>İlerlemem</h1><div class="big" style="margin-top:20px">${n} / ${h.length}</div><p>konunun testinde en az %60 aldın.</p><h2>Derslere göre</h2><p>Konuyu okumak, çalışmayı bitirmek ve testi geçmek çubuğu doldurur.</p>${DERS.map(s => { const p = yuzde(s); return `<div class="cl" style="margin:8px 0"><b>${s.ad}</b> %${p}${cubuk(p, s.renk)}</div>`; }).join("")}
   <h2>Son denemeler</h2>${S.d.length ? `<ul class="les">${S.d.slice(-10).reverse().map(d => `<li><b>${d.d} / ${d.n}</b> ${esc(d.ad)}, ${new Date(d.z).toLocaleDateString("tr-TR", { day: "numeric", month: "long" })}</li>`).join("")}</ul>` : "<p>Henüz deneme çözmedin.</p>"}</div>`;
 }
 let sekIstek = "";
@@ -242,17 +248,17 @@ const menuIsaret = () => {
 // Konu arama: ana sayfada, kitapların altında.
 function araBagla() {
   const g = $("#ara"), c = $("#bul");
-  g.oninput = () => { const a = kucuk(g.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
+  g.oninput = () => { const a = kucuk(g.value); const r = a.length < 2 ? [] : Object.values(KONU).filter(t => kucuk(t.ad + " " + t.a.join(" ") + " " + (YAZI[t.id] || "").replace(/\*\*/g, "")).includes(a)).sort((p, q) => kucuk(q.ad).includes(a) - kucuk(p.ad).includes(a)).slice(0, 12);
     c.innerHTML = r.length ? `<div class="list">${r.map(t => `<a href="#${t.id}"><span>${KSIM[t.id] || ""} ${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("")}</div>` : a.length > 1 ? `<p class="yok">Bu sözcükle bir konu bulunamadı.</p>` : ""; };
   g.onkeydown = e => { if (e.key === "Enter") $("#bul a")?.click(); else if (e.key === "Escape") { g.value = ""; g.oninput(); } };
 }
 document.addEventListener("click", e => { if (e.target.closest?.("#md")) menuAc($("#dig").hidden); else menuAc(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
 const yazi = (h, l) => () => { app.innerHTML = `<div class="w nar"><h1>${h}</h1>${l.map(([a, m]) => `<section class="blok"><h2>${a}</h2><ul class="dil">${m.map(x => `<li>${x}</li>`).join("")}</ul></section>`).join("")}<div class="row"><a class="btn pri" href="#ana">Ana sayfa</a><a class="btn" href="#istek">İstek yaz</a></div></div>`; };
-const KILAVUZ = yazi("Kullanım rehberi", [["Ders çalışma", ["Ana sayfada bir <b>kitaba</b> dokun, konuyu seç.", "<b>Konu</b> sekmesinde oku ya da dinle; <b>Çalışma</b> ve <b>Test</b> sekmeleriyle pekiştir.", "Üstteki <b>büyüteç</b> ile bütün konularda arama yap."]], ["Ayarlar", ["Menüden <b>Gece modu</b>nu aç ya da kapat.", "<b>Ayarlar</b>dan renk, yazı ve simge boyutunu değiştir.", "Konu sayfasında ses ve konuşma hızını seç."]], ["İletişim", ["<b>Üyeler</b>den bir kişiyi seçip mesaj gönder.", "Sorun ve önerilerini <b>İstek</b> bölümüne yaz."]]]);
-const YENILIK = yazi("Güncellemeler", [["Aralık 2026", ["Arama üst panele taşındı; üst panel artık sabit.", "Gri, siyah ve beyaz yeni görünüm.", "Konu sayısı iki katına çıktı; anlatımlar örneklerle uzatıldı.", "Alt bölüme rehber, forum, e-posta ve sosyal medya bağlantıları eklendi."]]]);
+const KILAVUZ = yazi("Kullanım rehberi", [["Ders çalışma", ["Ana sayfada bir <b>kitaba</b> dokun, konuyu seç.", "<b>Konu</b> sekmesinde oku ya da dinle; <b>Çalışma</b> ve <b>Test</b> sekmeleriyle pekiştir.", "Üstteki <b>büyüteç</b> ile bütün konularda arama yap."]], ["Oyunlar", ["Ana sayfadan ya da menüden <b>Oyunlar</b>ı aç; oyunu ve seviyeyi seç.", "<b>Tek başına oyna</b> ya da <b>Arkadaşınla yarış</b>: oda kodunu paylaş veya üyeyi adıyla çağır.", "Bir odada en çok 3 kişi oynar. Herkese aynı oyun gelir; en çok puanı alan kazanır."]], ["Ayarlar", ["Menüden <b>Gece modu</b>nu aç ya da kapat.", "<b>Ayarlar</b>dan renk, yazı ve simge boyutunu değiştir.", "Konu sayfasında ses ve konuşma hızını seç."]], ["İletişim", ["<b>Üyeler</b>den bir kişiyi seçip mesaj gönder.", "Sorun ve önerilerini <b>İstek</b> bölümüne yaz."]]]);
+const YENILIK = yazi("Güncellemeler", [["Aralık 2026", ["Konular tek sütunda, makale gibi ve daha ayrıntılı anlatılıyor; 20 yeni konu ve yüzlerce yeni soru geldi.", "Oyunlar açıldı: bulmaca, sayı, harita ve bilgi oyunları. Tek başına ya da 2-3 üye birlikte oynanır.", "Uygulamanın simgesi yenilendi.", "Arama üst panele taşındı; üst panel artık sabit.", "Gri, siyah ve beyaz yeni görünüm.", "Konu sayısı iki katına çıktı; anlatımlar örneklerle uzatıldı.", "Alt bölüme rehber, forum, e-posta ve sosyal medya bağlantıları eklendi."]]]);
 // uyelik.js bu nesneyi kullanır; sunucu yoksa uygulama üyeliksiz çalışır.
-window.App = { ikonGeldi, band, tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, katla, uye: null, sayfa: { kilavuz: KILAVUZ, yenilikler: YENILIK }, birles, bos, esle,
+window.App = { met, ikonGeldi, band, tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, katla, uye: null, sayfa: { kilavuz: KILAVUZ, yenilikler: YENILIK }, birles, bos, esle,
   oku: () => S, ders: () => /^(?!ana$|$)/.test(location.hash.slice(1)) && (!!sinav || Object.hasOwn(KONU, location.hash.slice(1))),
   yuzde: (d, s) => { const y = S; S = { ...bos(), ...d }; const p = yuzde(s); S = y; return p; },
   bagla(kimlik, d) { clearTimeout(zam); depo = null; AN = "sinif4-v1" + (kimlik ? "-" + kimlik : ""); yukle(); depo = d; },

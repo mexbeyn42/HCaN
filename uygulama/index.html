@@ -13,8 +13,8 @@ try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document
 <!--paket-->
 <script async fetchpriority="low" src="ikonlar.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="ikon/bilgin2-192.png">
-<link rel="apple-touch-icon" href="ikon/bilgin2-apple-180.png">
+<link rel="icon" type="image/png" href="ikon/okul-192.png">
+<link rel="apple-touch-icon" href="ikon/okul-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Bilgin">
 <meta name="theme-color" content="#e9e9ea">
 <meta name="description" content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler.">
@@ -23,7 +23,7 @@ try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document
 <meta property="og:title" content="Bilgin · 4. sınıf ders uygulaması">
 <meta property="og:description" content="Konular, sesli anlatım, testler ve denemeler. Telefona yüklenir.">
 <meta property="og:url" content="https://mexbeyn42.github.io/HCaN/">
-<meta property="og:image" content="https://mexbeyn42.github.io/HCaN/ikon/onizleme2.jpg">
+<meta property="og:image" content="https://mexbeyn42.github.io/HCaN/ikon/onizleme3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,7 +36,7 @@ try { let t = localStorage.getItem("sinif4-tema") || "light"; const k = document
 // Giriş yapmış üyenin üst şeridi ve profil resmi, betikler yüklenmeden yerinde durur.
 try { const h = localStorage.getItem("bilgin-ust"); if (h && localStorage.getItem("sinif4-uye")) { const u = document.getElementById("ust"); u.firstElementChild.innerHTML = h; u.hidden = false; } } catch {}
 </script>
-<main id="app"><div class="acilis" role="status"><img src="ikon/bilgin2-192.png" alt="" width="96" height="96"><b>Bilgin</b><i></i><span class="gizli">Açılıyor</span></div></main>
+<main id="app"><div class="acilis" role="status"><img src="ikon/okul-192.png" alt="" width="96" height="96"><b>Bilgin</b><i></i><span class="gizli">Açılıyor</span></div></main>
 <script>
 // Üyenin sayfası, betikler yüklenene kadar son görülen haliyle durur.
 try { if (localStorage.getItem("sinif4-uye")) { const a = document.getElementById("app"), ana = /^#?(ana)?$/.test(location.hash), s = ana ? 0 : JSON.parse(localStorage.getItem("bilgin-sayfa")), h = ana ? localStorage.getItem("bilgin-ana") : s && "#" + s[0] === location.hash && s[1];
@@ -86,6 +86,16 @@ try { if (localStorage.getItem("sinif4-uye")) { const a = document.getElementByI
 <script src="dersler/iki-diger.js"></script>
 <script src="dersler/uzun-1.js"></script>
 <script src="dersler/uzun-2.js"></script>
+<script src="dersler/zengin-turkce.js"></script>
+<script src="dersler/zengin-matematik.js"></script>
+<script src="dersler/zengin-fen.js"></script>
+<script src="dersler/zengin-sosyal.js"></script>
+<script src="dersler/zengin-ingilizce.js"></script>
+<script src="dersler/zengin-din.js"></script>
+<script src="dersler/zengin-insan.js"></script>
+<script src="dersler/zengin-trafik.js"></script>
+<script src="dersler/zengin-sanat.js"></script>
+<script src="makale.js"></script>
 <script src="ses.js"></script>
 <script src="uygulama.js"></script>
 <script src="supabase.js"></script>
@@ -99,6 +109,8 @@ try { if (localStorage.getItem("sinif4-uye")) { const a = document.getElementByI
 <script src="ek.js"></script>
 <script src="profil.js"></script>
 <script src="harita.js"></script>
+<script src="oyun.js"></script>
+<script src="oyun-oda.js"></script>
 <script src="sohbet.js"></script>
 <script src="rozet.js"></script>
 <script src="sosyal.js"></script>

@@ -16,7 +16,7 @@ e dize=mısra; uyak=kafiye; şair=şiir yazan
 d Şiirde satırlara dize denir. | D
 b Dört dizelik bölüme ___ denir. | dörtlük
 ## tr-oa-ozet | Özetleme ve Soru Sorma
-r akis | Özet çıkarma | =Oku; =Önemlileri işaretle; =Kendi cümlelerinle yaz
+r akis | Özet çıkarma | =1:Oku; =2:Önemlileri işaretle; =3:Kendi cümlelerinle yaz
 - Özet, metnin önemli yerlerini kendi cümlelerimizle kısaca anlatmaktır.
 - Özette ayrıntılar ve kendi yorumumuz bulunmaz; olaylar sırasıyla verilir.
 ! Her paragrafı tek cümleyle anlatıp cümleleri birleştir.

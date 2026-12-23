@@ -14,6 +14,9 @@ App.sozlukYukle = () => buyukSoz ||= new Promise(ok => { const x = document.crea
 const ABC = { tr: "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ", en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" };
 const IKON = d => `<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const YILDIZ = IKON('<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>'), SESI = IKON('<path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/>');
+const sirali = {}, SAYFADA = 40; // sıralı listeler bir kez hazırlanır; bir sayfada 40 madde
+// 1 … 4 5 6 … 20 biçiminde sayfa düğmeleri
+const sayfalar = (n, s) => { if (n < 2) return ""; const l = [...new Set([1, ...(s < 4 ? [2, 3, 4] : s > n - 3 ? [n - 3, n - 2, n - 1] : [s - 1, s, s + 1]), n])].filter(x => x > 0 && x <= n); return `<nav class="syf" aria-label="Sayfalar"><button data-s="${s - 1}" aria-label="Önceki sayfa" ${s < 2 ? "disabled" : ""}>‹</button>${l.map((x, i) => (i && x - l[i - 1] > 1 ? `<i>…</i>` : "") + `<button data-s="${x}" aria-label="${x}. sayfa" ${x === s ? 'aria-current="page"' : ""}>${x}</button>`).join("")}<button data-s="${s + 1}" aria-label="Sonraki sayfa" ${s === n ? "disabled" : ""}>›</button></nav>`; };
 let tur = "turkce", aranan = "", harf = "", grup = "";
 const GRUP = [
   ["kelime", "Kelime Sözlükleri", "Türkçe, eş ve zıt anlamlı", "sozluk", "#a85d00", ["turkce", "esanlam", "zit"]],
@@ -42,31 +45,31 @@ function sozluk() {
   app.innerHTML = App.band(g[4], `<button type="button" id="sg">‹ Sözlükler</button>`, `${simge(g[3])}<span>${g[1]}</span>`, "") + `<div class="w nar" id="sk"></div>`;
   $("#sg").onclick = () => { grup = ""; aranan = harf = ""; sozluk(); };
   if (!soz && !sozluk.denendi) { $("#sk").innerHTML = "<p>Sözlük yükleniyor...</p>"; const g0 = grup; App.sozlukYukle().then(() => { sozluk.denendi = !soz; if (grup === g0 && $("#sk") && location.hash === "#sozluk") sozluk(); sozluk.denendi = false; }); return; }
-  const L = (tur === "hepsi" ? Object.keys(SOZLUK).flatMap(satir) : tur === "fav" ? favlar().map(f => Object.keys(SOZLUK).flatMap(satir).find(x => x[2] + "|" + x[0] === f)).filter(Boolean) : satir(tur));
-  const sirala = new Intl.Collator(dil).compare; if (tur !== "fav") L.sort((a, b) => sirala(a[0], b[0]));
+  const hazir = tur !== "fav" && sirali[tur + !!soz], L = hazir || (tur === "hepsi" ? Object.keys(SOZLUK).flatMap(satir) : tur === "fav" ? favlar().map(f => Object.keys(SOZLUK).flatMap(satir).find(x => x[2] + "|" + x[0] === f)).filter(Boolean) : satir(tur));
+  const sirala = new Intl.Collator(dil).compare; if (tur !== "fav" && !hazir) { L.sort((a, b) => sirala(a[0], b[0])); sirali[tur + !!soz] = L; }
   const ilk = k => k.charAt(0).toLocaleUpperCase(dil).replace("Â", "A").replace("Î", "İ").replace("Û", "U");
   const var_ = new Set(L.map(x => ilk(x[0]))), harfler = tur === "hepsi" || tur === "fav" ? [] : [...ABC[dil]].filter(h => var_.has(h));
   $("#sk").innerHTML = `<div class="arac">${g[5].length > 1 ? `<div class="serit">${g[5].map(k => `<button data-t="${k}" aria-pressed="${k === tur}">${T[k]}</button>`).join("")}</div>` : ""}
   <input id="sa" type="search" aria-label="Sözlükte ara" placeholder="Aradığın sözcüğü yaz" value="${esc(aranan)}">
   ${harfler.length ? `<div class="serit harfler" aria-label="Harfler">${harfler.map(h => `<button data-h="${h}" aria-pressed="${h === harf}">${h}</button>`).join("")}</div>` : ""}
   <div class="alt"><span id="sn" role="status"></span>${tur === "hepsi" || tur === "fav" ? "" : `<button id="st">Test çöz</button>`}</div></div><div id="sl"></div>`;
-  let kac = 40;
+  let syf = 1;
   const ciz = () => {
     const a = sade(aranan), F = favlar();
     const S = a ? L.filter(([k, v, t]) => sade(k).includes(a) || ((t === "ingilizce" || tur === "hepsi") && sade(v).includes(a))).sort((p, q) => (sade(q[0]) === a) - (sade(p[0]) === a) || sade(q[0]).startsWith(a) - sade(p[0]).startsWith(a))
       : harf ? L.filter(x => ilk(x[0]) === harf) : tur === "hepsi" ? [] : L;
     $("#sn").textContent = S.length ? S.length.toLocaleString("tr-TR") + " madde" : tur === "hepsi" && !a ? "Bütün sözlüklerde aramak için yazmaya başla." : "";
-    $("#sl").innerHTML = (S.slice(0, kac).map(([k, v, t]) => { const f = F.includes(t + "|" + k); return `<div class="madde"><span><b>${esc(k)}</b> ${esc(v)}${tur === "hepsi" || tur === "fav" ? `<small>${T[t]}</small>` : ""}</span><button data-f="${esc(t + "|" + k)}" aria-pressed="${f}" aria-label="${esc(k)} sözünü sakla" title="Sakla">${YILDIZ}</button>${Ses.var() ? `<button data-o="${esc(k)}" data-a="${esc(v)}" data-d="${t}" aria-label="${esc(k)} sözünü dinle" title="Dinle">${SESI}</button>` : ""}</div>`; }).join("")
-      + (S.length > kac ? `<div class="row"><button id="dg">Daha fazla göster (${S.length - kac})</button></div>` : "")) || (tur === "fav" ? "<p>Henüz sakladığın sözcük yok. Bir sözcüğün yanındaki yıldıza dokun.</p>" : tur === "hepsi" && !a ? "" : `<p>Bulunamadı. <a href="#sor">Sor Bilgin'e yazabilirsin.</a></p>`);
+    $("#sl").innerHTML = (S.slice((syf - 1) * SAYFADA, syf * SAYFADA).map(([k, v, t]) => { const f = F.includes(t + "|" + k); return `<div class="madde"><span><b>${esc(k)}</b> ${esc(v)}${tur === "hepsi" || tur === "fav" ? `<small>${T[t]}</small>` : ""}</span><button data-f="${esc(t + "|" + k)}" aria-pressed="${f}" aria-label="${esc(k)} sözünü sakla" title="Sakla">${YILDIZ}</button>${Ses.var() ? `<button data-o="${esc(k)}" data-a="${esc(v)}" data-d="${t}" aria-label="${esc(k)} sözünü dinle" title="Dinle">${SESI}</button>` : ""}</div>`; }).join("")
+      + sayfalar(Math.ceil(S.length / SAYFADA), syf)) || (tur === "fav" ? "<p>Henüz sakladığın sözcük yok. Bir sözcüğün yanındaki yıldıza dokun.</p>" : tur === "hepsi" && !a ? "" : `<p>Bulunamadı. <a href="#sor">Sor Bilgin'e yazabilirsin.</a></p>`);
   };
   if ($("#st")) $("#st").onclick = () => sozTest(T[tur] + " testi", SOZLER(tur).filter(x => x[1].length < 90));
   ciz();
-  $("#sa").oninput = e => { aranan = e.target.value; harf = ""; app.querySelectorAll("[data-h]").forEach(x => x.setAttribute("aria-pressed", "false")); kac = 40; ciz(); };
-  app.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { harf = harf === b.dataset.h ? "" : b.dataset.h; aranan = $("#sa").value = ""; kac = 40; app.querySelectorAll("[data-h]").forEach(x => x.setAttribute("aria-pressed", x.dataset.h === harf)); ciz(); });
+  $("#sa").oninput = e => { aranan = e.target.value; harf = ""; app.querySelectorAll("[data-h]").forEach(x => x.setAttribute("aria-pressed", "false")); syf = 1; ciz(); };
+  app.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { harf = harf === b.dataset.h ? "" : b.dataset.h; aranan = $("#sa").value = ""; syf = 1; app.querySelectorAll("[data-h]").forEach(x => x.setAttribute("aria-pressed", x.dataset.h === harf)); ciz(); });
   app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tur = b.dataset.t; aranan = harf = ""; sozluk(); });
   $("#sl").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "dg") { kac += 60; return ciz(); }
+    if (b.dataset.s) { syf = +b.dataset.s; ciz(); scrollTo(0, Math.max(0, $("#sl").getBoundingClientRect().top + scrollY - document.getElementById("ust").offsetHeight - 8)); return; }
     if (b.dataset.f) { const F = favlar(), i = F.indexOf(b.dataset.f); i < 0 ? F.push(b.dataset.f) : F.splice(i, 1); try { localStorage.setItem(FAV, JSON.stringify(F.slice(-500))); } catch {} b.setAttribute("aria-pressed", i < 0); return; }
     if (b.dataset.d === "ingilizce") oku(b, [b.dataset.o], true); else oku(b, [b.dataset.o + ". " + b.dataset.a]);
   };

@@ -21,13 +21,14 @@ const sonra = () => { clearTimeout(bekle); bekle = setTimeout(bildir, 1500); };
 addEventListener("hashchange", sonra); document.addEventListener("visibilitychange", sonra);
 setInterval(bildir, 6e4); setTimeout(bildir, 3000);
 
-const SAYFA = { "": "Ana sayfa", ana: "Ana sayfa", deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemesine bakıyor", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", sohbet: "Mesajlar", cevrim: "Çevrim içi listesi", uyeler: "Üye listesi", tarih: "Tarihte bugün", gorunum: "Ayarlar", canli: "Canlı takip", rehber: "Üyeler listesi", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler" };
+const SAYFA = { "": "Ana sayfa", ana: "Ana sayfa", deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemesine bakıyor", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", sohbet: "Mesajlar", cevrim: "Çevrim içi listesi", uyeler: "Üye listesi", tarih: "Tarihte bugün", gorunum: "Ayarlar", canli: "Canlı takip", rehber: "Üyeler listesi", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler" };
 function sayfaAdi(h) {
   if (h in SAYFA) return SAYFA[h];
   const d = id => DERS.find(x => x.id === id), [bas, ...kalan] = h.split("-"), son = kalan.join("-");
   if (KONU[h]) return "Konu: " + KONU[h].ad;
   if (d(h)) return d(h).ad + " dersi";
   if (["sohbet", "iletisim"].includes(bas)) return SAYFA[bas];
+  if (["oyun", "oda"].includes(bas)) return "Oyun oynuyor";
   if (bas === "profil") return "Bir profile bakıyor";
   if (bas === "uye") return "Üye ayrıntısı";
   const k = KONU[son] || d(son);

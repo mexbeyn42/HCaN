@@ -88,7 +88,7 @@ let bekle; const ana = h => /^(ana)?$/.test(h);
 new MutationObserver(() => { clearTimeout(bekle); bekle = setTimeout(() => {
   const h = sayfa(); if (!App.uye || $yaz()) return;
   const sil = k => { try { localStorage.removeItem(k); } catch {} };
-  if (/^((sohbet|iletisim|uye|profil)-|gizlilik)/.test(h) || app.querySelector("#soru,#tek,.acilis") || /ükleniyor/.test(app.textContent)) return ana(h) || sil("bilgin-sayfa");
+  if (/^((sohbet|iletisim|uye|profil|oyun|oda)-|gizlilik)/.test(h) || app.querySelector("#soru,#tek,.acilis") || /ükleniyor/.test(app.textContent)) return ana(h) || sil("bilgin-sayfa");
   const v = app.innerHTML, k = document.getElementById("konum"); if (v.length > 4e5) return;
   try { ana(h) ? localStorage.setItem("bilgin-ana", v) : localStorage.setItem("bilgin-sayfa", JSON.stringify([h, v, k && !k.hidden ? [k.innerHTML, k.getAttribute("style")] : 0])); } catch { sil("bilgin-sayfa"); }
 }, 700); }).observe(app, { childList: true, subtree: true });
