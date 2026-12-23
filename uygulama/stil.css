@@ -783,3 +783,4 @@ header .logo{display:flex;align-items:center;gap:8px;min-width:0;flex:none;margi
 /* Dokununca çıkan mavi şerit yok; klavyeyle gezenin odak çizgisi durur. */
 html{-webkit-tap-highlight-color:transparent}header .logo{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}header .logo:is(:hover,:active,:focus:not(:focus-visible)){background:none;outline:0;box-shadow:none}header .logo:active img{opacity:.75}
 .yonet #konum nav:not(:has(a)){display:none}
+#app .hv-bos{max-width:none}
