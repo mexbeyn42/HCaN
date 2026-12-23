@@ -139,8 +139,8 @@ async function kayit(s) {
       if (x.length) return { m: x.slice(0, 3).map(x => `${x.ad} (${x.rol}): bugün ${dkYaz(x.bugun)}, toplam ${dkYaz(x.sn)} çalışma, ${+x.cevap} soru, ${+x.test} test`).join("\n"), baglar: x.slice(0, 3).map(x => ["uye-" + x.id, x.ad + " ayrıntıları"]) };
     }
     if (/çevrim ?içi/.test(s)) return { m: acik.length ? `Şu an ${acik.length} kişi çevrim içi: ${acik.map(x => x.ad).join(", ")}` : "Şu an kimse çevrim içi değil.", baglar: [["cevrim", "Çevrim içi"]] };
-    if (/onay bekle/.test(s)) { const b = L.filter(x => x.durum === "bekliyor"); return { m: b.length ? `${b.length} kişi onay bekliyor: ${b.map(x => x.ad).join(", ")}` : "Onay bekleyen yok.", baglar: [["panel", "Panel"]] }; }
-    if (sayim) return { m: `Toplam ${L.length} üye: ${["ogrenci", "ebeveyn", "ogretmen", "yonetici"].map(r => `${L.filter(x => x.rol === r).length} ${{ ogrenci: "öğrenci", ebeveyn: "veli", ogretmen: "öğretmen", yonetici: "yönetici" }[r]}`).join(", ")}.`, baglar: [["panel", "Panel"]] };
+    if (/onay bekle/.test(s)) { const b = L.filter(x => x.durum === "bekliyor"); return { m: b.length ? `${b.length} kişi onay bekliyor: ${b.map(x => x.ad).join(", ")}` : "Onay bekleyen yok.", baglar: [["panel", "Admin"]] }; }
+    if (sayim) return { m: `Toplam ${L.length} üye: ${["ogrenci", "ebeveyn", "ogretmen", "yonetici"].map(r => `${L.filter(x => x.rol === r).length} ${{ ogrenci: "öğrenci", ebeveyn: "veli", ogretmen: "öğretmen", yonetici: "yönetici" }[r]}`).join(", ")}.`, baglar: [["panel", "Admin"]] };
   } catch { return { m: "Kayıtlara şu an ulaşılamadı." }; }
 }
 function uygulama(s) {

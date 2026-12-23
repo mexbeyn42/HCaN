@@ -1,0 +1,42 @@
+# Yönetici panelindeki "GitHub'ı temizle" düğmesi bu sayfayı açar. Yalnız elle başlatılır.
+# Yayın dalının (gh-pages) eski sürümlerini, derleme artıklarını ve önbellekleri siler. Kaynak kod (main) ve yayındaki site değişmez.
+name: Temizlik
+on:
+  workflow_dispatch:
+    inputs:
+      deneme:
+        description: "Yalnız say, hiçbir şey silme"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency: temizlik
+jobs:
+  temizle:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      DENEME: ${{ inputs.deneme }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: gh-pages, fetch-depth: 0 }
+      - name: Eski yayınları tek sürüme indir
+        run: |
+          echo "Yayın sürümü: $(git rev-list --count HEAD)"
+          [ "$DENEME" = true ] && exit 0
+          eski=$(git rev-parse HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          yeni=$(git commit-tree "HEAD^{tree}" -m "$(git log -1 --format=%s)")
+          git push --force-with-lease=gh-pages:$eski origin "$yeni:refs/heads/gh-pages"
+      - name: Derleme artıkları ve önbellek
+        run: |
+          sinir=$(date -u -d '1 day ago' +%FT%TZ)
+          gh api "repos/$R/actions/artifacts?per_page=100" --jq ".artifacts[] | select(.created_at < \"$sinir\") | .id" > artik.txt
+          gh api "repos/$R/actions/caches?per_page=100" --jq '.actions_caches[].id' > onbellek.txt
+          echo "Derleme artığı: $(wc -l < artik.txt), önbellek: $(wc -l < onbellek.txt)"
+          [ "$DENEME" = true ] && exit 0
+          while read -r n; do gh api -X DELETE "repos/$R/actions/artifacts/$n" || true; done < artik.txt
+          while read -r n; do gh api -X DELETE "repos/$R/actions/caches/$n" || true; done < onbellek.txt

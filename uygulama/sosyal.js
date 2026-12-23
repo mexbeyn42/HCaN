@@ -22,7 +22,7 @@ const sonra = () => { clearTimeout(bekle); bekle = setTimeout(bildir, 1500); };
 addEventListener("hashchange", sonra); document.addEventListener("visibilitychange", sonra);
 setInterval(bildir, 6e4); setTimeout(bildir, 3000);
 
-const SAYFA = { "": "Ana sayfa", ana: "Ana sayfa", deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", iller: "İller ve ilçeler", kitaplar: "Kitaplarım", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemesine bakıyor", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", istek: "İstekler", sohbet: "Mesajlar", cevrim: "Çevrim içi listesi", uyeler: "Üye listesi", tarih: "Tarihte bugün", gorunum: "Ayarlar", canli: "Şu anki ziyaretçiler", gunluk: "Günlük ziyaretçiler", rehber: "Üyeler listesi", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", gizlilik: "Gizlilik", duyurular: "Bildirimler", duyuru: "Bildirim okuyor", yayinla: "Bildirim yazıyor", yukle: "Uygulamayı yükle", kitap: "Bir kitaba bakıyor", oku: "Kitap okuyor", il: "Bir ilin haritası" };
+const SAYFA = { "": "Ana sayfa", ana: "Ana sayfa", deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", iller: "İller ve ilçeler", kitaplar: "Kitaplarım", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemesine bakıyor", profil: "Profil", hesap: "Profil", panel: "Admin", iletisim: "İletişim", istek: "İstekler", sohbet: "Mesajlar", cevrim: "Çevrim içi listesi", uyeler: "Üye listesi", tarih: "Tarihte bugün", gorunum: "Ayarlar", canli: "Şu anki ziyaretçiler", gunluk: "Günlük ziyaretçiler", rehber: "Üyeler listesi", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", gizlilik: "Gizlilik", duyurular: "Bildirimler", duyuru: "Bildirim okuyor", yayinla: "Bildirim yazıyor", yukle: "Uygulamayı yükle", kitap: "Bir kitaba bakıyor", oku: "Kitap okuyor", il: "Bir ilin haritası" };
 function sayfaAdi(h, ziyaretci) {
   if (ziyaretci && /^(ana)?$/.test(h)) return "Giriş sayfası";
   if (Object.hasOwn(SAYFA, h)) return SAYFA[h];
@@ -43,7 +43,7 @@ const once = (simdi, z) => simdi - z < 70 ? "Az önce" : Math.round((simdi - z) 
 const zAd = x => x.bot ? `<b>${esc(x.bot)}</b> <small>robot</small>` : `<b>Ziyaretçi</b> <small>#${esc(x.no)}</small>`, ipY = x => x ? `<small class="ipa">${esc(x)}</small>` : "";
 async function canli() {
   clearInterval(zaman);
-  app.innerHTML = `<div class="w nar"><h1>Şu anki ziyaretçiler</h1><div class="sek" id="cs">${[["h", "Herkes"], ["u", "Üyeler"], ["z", "Ziyaretçiler"], ["r", "Robotlar"]].map(([k, a]) => `<button type="button" data-k="${k}" aria-pressed="${k === sekme}">${a} <span></span></button>`).join("")}</div><div id="cl"><p>Yükleniyor...</p></div><div class="row">${App.izin("ziyaret_gor") ? `<a class="btn" href="#gunluk">Günlük ziyaretçiler</a>` : ""}${App.uye.rol === "yonetici" ? `<a class="btn" href="#panel">Yönetici paneli</a>` : ""}</div></div>`;
+  app.innerHTML = `<div class="w nar"><h1>Şu anki ziyaretçiler</h1><div class="sek" id="cs">${[["h", "Herkes"], ["u", "Üyeler"], ["z", "Ziyaretçiler"], ["r", "Robotlar"]].map(([k, a]) => `<button type="button" data-k="${k}" aria-pressed="${k === sekme}">${a} <span></span></button>`).join("")}</div><div id="cl"><p>Yükleniyor...</p></div><div class="row">${App.izin("ziyaret_gor") ? `<a class="btn" href="#gunluk">Günlük ziyaretçiler</a>` : ""}${App.uye.rol === "yonetici" ? `<a class="btn" href="#panel">Admin</a>` : ""}</div></div>`;
   let J = null;
   const yaz = () => {
     const el = $("#cl"), yon = App.uye.rol === "yonetici"; if (!el || !J) return; const Z = J.z || [], G = { u: J.l.length, z: Z.filter(x => !x.bot).length, r: Z.filter(x => x.bot).length }; G.h = G.u + G.z + G.r;
@@ -84,10 +84,15 @@ function ozetCiz(j) {
     + (g ? blok("gunluk", "Günlük ziyaretçiler", `<div class="say">${[["Tekil", g.tekil], ["Üye", g.uye], ["Ziyaretçi", g.ziyaretci], ["Sayfa", g.hit]].map(([a, b]) => `<div><b>${n(b)}</b>${a}</div>`).join("")}</div>`, `Dün: ${n(g.dun)} tekil kişi. <a href="#gunluk">Ayrıntılar</a>`) : "");
   let e = $("#ozt"); if (!e) { e = document.createElement("div"); e.id = "ozt"; kok.append(e); } if (e.ozet !== h) { e.ozet = h; e.innerHTML = h; }
 }
+// Sunucu sağlığı: ana sayfadaki sorgunun cevap süresinden; ek istek yapılmaz.
+const SAG = [[600, "iyi", "Çok iyi"], [1500, "iyi", "İyi"], [4000, "orta", "Yavaş"], [Infinity, "kotu", "Çok yavaş"]];
+App.saglik = ms => ms == null ? ["kotu", "Ulaşılamıyor"] : SAG.find(x => ms < x[0]).slice(1);
+App.saglikKart = () => `<${App.uye?.rol === "yonetici" ? 'a href="#panel-sunucu"' : "div"} class="kr genis sag" id="c-sag" role="status">${simge("nabiz")}<span>Sunucu sağlığı<b>Ölçülüyor…</b><small></small></span><i class="sag-c" aria-hidden="true"><u></u><u></u><u></u><u></u></i></${App.uye?.rol === "yonetici" ? "a" : "div"}>`;
+function saglikYaz(ms) { const e = $("#c-sag"); if (!e) return; const [k, a] = App.saglik(ms); e.dataset.h = k; e.dataset.n = ms == null ? 0 : ms < 600 ? 4 : ms < 1500 ? 3 : ms < 4000 ? 2 : 1; e.querySelector("b").textContent = a; e.querySelector("small").textContent = ms == null ? (navigator.onLine ? "Sunucu cevap vermedi. Dersler yine de açılır." : "İnternet bağlantın yok. Dersler yine de açılır.") : `Cevap süresi ${(ms / 1e3).toLocaleString("tr-TR", { maximumFractionDigits: 2 })} sn`; }
 const ozetK = () => "bilgin-ozet-" + App.uye.id;
 async function ozet() {
   try { ozetCiz(JSON.parse(localStorage.getItem(ozetK()))); } catch {} // yenisi gelene kadar son hali
-  await bildir(); try { const j = await ziyaret("ozet"); try { localStorage.setItem(ozetK(), JSON.stringify(j)); } catch {} ozetCiz(j); } catch {}
+  await bildir(); const t = performance.now(); try { const j = await ziyaret("ozet"); saglikYaz(performance.now() - t); try { localStorage.setItem(ozetK(), JSON.stringify(j)); } catch {} ozetCiz(j); } catch (x) { saglikYaz(x.code || x.status ? performance.now() - t : null); }
 }
 
 // ---- Profildeki ek bilgiler
@@ -104,14 +109,11 @@ async function profil(el, id, benim) {
   form(el.querySelector("#ef"), async v => { await rpc("bilgi-yaz", v); return "Kaydedildi."; });
 }
 
-// ---- Ana sayfa: tek satır selam, en yeni üye, tıklanabilir çevrim içi kutusu, doğum günü kutlaması
-function sigdir() { const h = $("h1.selam"); if (!h) return; h.style.fontSize = ""; let p = parseFloat(getComputedStyle(h).fontSize); while (h.scrollWidth > h.clientWidth && p > 11) h.style.fontSize = (p -= 0.5) + "px"; }
-addEventListener("resize", sigdir);
+// ---- Ana sayfa: en yeni üye, tıklanabilir çevrim içi kutusu, doğum günü kutlaması
 async function anaEk() {
-  sigdir();
   const kok = $("#syc"); if (!kok || kok.dataset.s || !App.uye) return; kok.dataset.s = 1; ozet();
   const rol = App.uye.rol;
-  let j; try { await document.fonts.ready; sigdir(); j = await rpc("ana"); } catch (x) { if (kok.isConnected) { $("#enyeni").textContent = "-"; if (rol === "yonetici" && /kurulmadı/.test(x.message)) kok.insertAdjacentHTML("beforeend", `<p class="tip">${kurulum(x)}</p>`); } return; }
+  let j; try { j = await rpc("ana"); } catch (x) { if (kok.isConnected) { $("#enyeni").textContent = "-"; if (rol === "yonetici" && /kurulmadı/.test(x.message)) kok.insertAdjacentHTML("beforeend", `<p class="tip">${kurulum(x)}</p>`); } return; }
   if (!kok.isConnected) return;
   $("#enyeni").textContent = j.yeni || "-";
   if (j.dogum.length) {
@@ -123,5 +125,5 @@ new MutationObserver(anaEk).observe(app, { childList: true });
 
 App.sosyal = { profil, sayfaAdi };
 Object.assign(App.sayfa, { canli, gunluk });
-(App.konumEk ||= []).push(h => h === "gunluk" ? { yol: App.uye.rol === "yonetici" ? [["panel", "Yönetici paneli"]] : [], ad: "Günlük ziyaretçiler", alt: "Bugün gelen üyeler, tekil ziyaretçi ve açılan sayfa sayısı" } : null);
+(App.konumEk ||= []).push(h => h === "gunluk" ? { yol: App.uye.rol === "yonetici" ? [["panel", "Admin"]] : [], ad: "Günlük ziyaretçiler", alt: "Bugün gelen üyeler, tekil ziyaretçi ve açılan sayfa sayısı" } : null);
 }

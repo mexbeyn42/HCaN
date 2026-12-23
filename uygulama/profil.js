@@ -2,7 +2,7 @@
 {
 const { $, app, esc } = App, { SB, form, dkYaz } = App.parca;
 const ROL = { ogrenci: "Öğrenci", ebeveyn: "Veli", ogretmen: "Öğretmen", yonetici: "Yönetici" };
-let profiller = {}, kimin = null;
+let profiller = {}, kimin = null, fotolar = {}, fotoYok = false, fotoZ = 0; const sorulan = new Set(), sira = []; try { fotolar = JSON.parse(localStorage.getItem("bilgin-foto")) || {}; } catch {}
 async function rpc(fn, i, v) {
   const { data, error } = await SB.rpc(fn, { i, v: v || {} });
   if (!error) return data;
@@ -11,7 +11,7 @@ async function rpc(fn, i, v) {
 const resimMi = f => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f || "");
 // Rozet ve çevrim içi noktası resimle birlikte çizilir; sonradan eklenip yanıp sönmez.
 const nokta = (id, ic) => `<span class="dotw ${App.acikSinif?.(id) || ""}" data-u="${esc(id || "")}">${ic}<i class="nokta"></i>${App.rozetKose?.(id) || ""}</span>`;
-const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto; return nokta(id, resimMi(f) ? `<img class="av ${b}" src="${f}" alt="">` : `<span class="av ${b}" aria-hidden="true">${esc((ad || "?").trim().charAt(0).toLocaleUpperCase("tr"))}</span>`); };
+const avatar = (id, ad, b = "") => { const f = profiller[id]?.foto ?? fotolar[id]; if (f === undefined || !profiller[id]) fotoIste(id); return nokta(id, resimMi(f) ? `<img class="av ${b}" src="${f}" alt="">` : `<span class="av ${b}" aria-hidden="true">${esc((ad || "?").trim().charAt(0).toLocaleUpperCase("tr"))}</span>`); };
 /** Grubun renginde takma ad (yoksa ad). Yöneticide asıl ad da yanında yazar. */
 const isim = (id, ad, rol) => { const n = profiller[id]?.nick, y = App.uye?.rol === "yonetici"; return `<span data-n="${esc(id || "")}" class="nk nk-${ROL[rol] ? rol : "ogrenci"}">${esc(n || ad)}</span>${n && y && n !== ad ? ` <small>(${esc(ad)})</small>` : ""}`; };
 async function yukle() {
@@ -20,17 +20,32 @@ async function yukle() {
     const b = profiller[App.uye?.id]; try { b ? localStorage.setItem("emir-ben", JSON.stringify(b)) : localStorage.removeItem("emir-ben"); } catch {}
     tazele(); ust(); } catch { istenen = null; }
 }
+// Öteki üyelerin resimleri: ekranda adı geçen ve resmi bilinmeyen üyeler toplanıp bir kerede istenir (supabase/bakim.sql).
+function fotoIste(id) {
+  if (!SB || !App.uye || fotoYok || !id || sorulan.has(id)) return; sorulan.add(id); sira.push(id); clearTimeout(fotoZ); fotoZ = setTimeout(fotoAl, 120);
+}
+async function fotoAl() {
+  const kim = App.uye?.id, l = sira.splice(0, 40); if (!kim || !l.length) return; const { data, error } = await SB.rpc("emir_foto", { v: { l } }); if (kim !== App.uye?.id) return;
+  if (error) { if (error.code === "PGRST202") fotoYok = true; else l.forEach(x => sorulan.delete(x)); return; }
+  let d = false; for (const id of l) { const f = data[id] || ""; if ((fotolar[id] || "") !== f) { d = true; if (f) fotolar[id] = f; else delete fotolar[id]; } } if (d) { tazele(); fotoSakla(); }
+  if (sira.length) fotoAl();
+}
+// Son görülen resimler saklanır ki açılışta önce baş harf çıkmasın.
+const fotoSakla = () => { let b = 0; const o = {}; for (const [k, f] of Object.entries(fotolar).reverse()) if ((b += f.length) < 6e5) o[k] = f; try { localStorage.setItem("bilgin-foto", JSON.stringify(o)); } catch {} };
 let istenen = null; // profil resimleri bu üye için istendi mi
 // Sayfa, resimler sunucudan gelmeden çizilmiş olabilir (yenileme): ekrandaki baş harfler ve adlar güncellenir.
 function tazele() {
   document.querySelectorAll(".dotw[data-u]").forEach(w => {
-    const f = profiller[w.dataset.u]?.foto, a = w.querySelector(":scope>span.av"); if (!a || !resimMi(f)) return;
+    const f = profiller[w.dataset.u]?.foto ?? fotolar[w.dataset.u], a = w.querySelector(":scope>span.av"); if (!a || !resimMi(f)) return;
     const img = document.createElement("img"); img.className = a.className; img.alt = ""; img.src = f; a.replaceWith(img);
   });
   document.querySelectorAll(".nk[data-n]").forEach(n => { const k = profiller[n.dataset.n]?.nick; if (k && n.textContent !== k) n.textContent = k; });
 }
 /** Sağ üstteki tek çerçeve: bildirim kutusu, gece / gündüz düğmesi ve profil resmi. */
-App.ada = () => { let a = $("#ada"); if (!a) { a = document.createElement("div"); a.id = "ada"; $("#ust nav").append(a); } if (!a.querySelector("[data-gg]") && App.temaDugme) a.insertAdjacentHTML("beforeend", App.temaDugme()); return a; };
+App.ada = () => { let a = $("#ada"); if (!a) { a = document.createElement("div"); a.id = "ada"; $("#ust nav").append(a); } if (!a.querySelector("[data-gg]") && App.temaDugme) a.insertAdjacentHTML("beforeend", App.temaDugme());
+  if (!a.querySelector("#kis")) a.insertAdjacentHTML("beforeend", `<button type="button" id="kis" data-kis aria-label="Kişiselleştirme" title="Kişiselleştirme" aria-expanded="false">${simge("palet")}</button>`);
+  // Admin girişi yalnız yöneticide, profil resminin solunda.
+  const y = App.uye?.rol === "yonetici", m = a.querySelector("#adm"); if (!y) m?.remove(); else if (!m) a.insertAdjacentHTML("beforeend", `<a id="adm" href="#panel" title="Admin">${simge("kalkan")}<span>Admin</span></a>`); return a; };
 // Üst şeritte kendi resmin ve takma adın
 function ust() {
   const u = App.uye, eski = $("#ben"); if (!u) return eski?.remove();
@@ -161,7 +176,7 @@ async function bagKutu(el, u) {
   };
 }
 
-// ---- Yönetici paneli
+// ---- Admin
 const tarih = z => z ? new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "hiç";
 const kutu = l => `<div class="say">${l.map(([a, b]) => `<div><b>${b}</b>${a}</div>`).join("")}</div>`;
 const rastgele = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("");
@@ -275,6 +290,7 @@ async function sayilar() {
   const T = Object.values(KONU), soz = Object.values(SOZLUK_SAYI).reduce((n, x) => n + x, 0);
   const kart = (i, a, b, id) => `<div class="kr">${simge(i)}<span>${a}<b ${id ? `id="${id}"` : ""}>${b}</b></span></div>`;
   app.insertAdjacentHTML("beforeend", `<div id="syc" class="w"><div class="kr genis">${simge("ilerleme")}<span>Şu anda uygulamamızda<b><span id="c-akt">…</span> kullanıcı aktif</b><small id="c-ay"></small></span><a class="btn" href="#canli">Çevrim içi kullanıcılar</a></div>
+  ${App.saglikKart?.() || ""}
   <div class="krlar">${kart("sozluk", "Konular", T.length)}${kart("deneme", "Sorular", T.reduce((n, t) => n + t.s.length, 0).toLocaleString("tr-TR"))}${kart("rehber", "Kullanıcılar", "…", "c-uye")}${kart("profil", "Son üye", "…", "enyeni")}${kart("yanlislar", "Çözülen testler", "…", "c-test")}${kart("sohbet", "Sözlük maddesi", soz.toLocaleString("tr-TR"))}</div></div>`);
   const kok = $("#syc");
   const yaz = j => { if (!kok.isConnected) return; kok.querySelector("#c-akt").textContent = +j.cevrim + +j.ziyaretci; kok.querySelector("#c-ay").textContent = `${+j.cevrim} üye, ${+j.ziyaretci} ziyaretçi`; kok.querySelector("#c-uye").textContent = +j.uye; kok.querySelector("#c-test").textContent = +j.test; };
@@ -318,7 +334,7 @@ App.uyeDuzen = async (el, m) => {
   form(el.querySelector("#uf3"), async v => { await rpc("emir_uye", "eposta", { id: m.id, eposta: v.eposta }); m.kad = v.eposta.trim().toLowerCase(); return "E-posta değişti. Üye artık yeni adresle giriş yapar."; });
 };
 App.panelParca = { uye: uyeSekme, ayar: ayarSekme, ist: istSekme, ara: q => q === undefined ? pAra : pAra = q };
-App.kisi = { kare, nokta, avatar, isim, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; $("#ada")?.remove(); } };
+App.kisi = { kare, nokta, avatar, isim, yukle, ust, bagKutu, hesapKutu, sureYaz, sifirla: () => { profiller = {}; fotolar = {}; sorulan.clear(); try { localStorage.removeItem("bilgin-foto"); } catch {} $("#ada")?.remove(); } };
 Object.assign(App.sayfa, { profil: () => profil(), hesap: () => { profil(); $("#hsb")?.scrollIntoView(); } });
 const kapi = App.kapi;
 App.kapi = h => {

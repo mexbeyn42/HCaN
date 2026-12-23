@@ -169,7 +169,7 @@ new MutationObserver(isaretle).observe(app, { childList: true, subtree: true });
 let sonBakis = 0;
 function bekleyenYaz() {
   const n = bekleyen.length; let k = $("#onayb");
-  rozetKoy($('#menu a[href="#panel"]'), n, "r5");
+  rozetKoy($('#ada a[href="#panel"]'), n, "r5");
   if (!n || location.hash === "#uye-" + bekleyen[0]?.id) { k?.remove(); return; }
   if (!k) { k = document.createElement("a"); k.id = "onayb"; k.setAttribute("role", "status"); document.body.append(k); }
   k.href = n === 1 ? "#uye-" + bekleyen[0].id : "#panel";

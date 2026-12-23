@@ -30,17 +30,26 @@ const resim = r => r.c ? `<figure class="res">${met(r.c)}</figure>` : `<figure c
 // Başlıkları açılır bölümlere çevirir (ayar ve üye düzenleme sayfaları derli toplu olsun).
 function katla(el, acik = 0) { [...el.children].filter(x => x.tagName === "H2").forEach((h, i) => { const d = document.createElement("details"), s = document.createElement("summary"); d.className = "ac"; d.open = i < acik; s.innerHTML = h.innerHTML; d.append(s); while (h.nextSibling && h.nextSibling.nodeName !== "H2" && h.nextSibling.dataset?.ayri === undefined) d.append(h.nextSibling); h.replaceWith(d); }); }
 const ayar = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v === "" ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-function gorunum() { let t = ayar.get("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = ayar.get("sinif4-renk"); if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; if (r) k.dataset.renk = r; else delete k.dataset.renk; k.style.setProperty("--z", { k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9); }
+function gorunum() { let t = ayar.get("sinif4-tema") || "light"; const k = document.documentElement, sa = new Date().getHours(), r = ayar.get("sinif4-renk"); if (t === "saat") t = sa >= 7 && sa < 19 ? "light" : "dark"; if (t === "auto") delete k.dataset.theme; else k.dataset.theme = t; if (r) k.dataset.renk = r; else delete k.dataset.renk; for (const x of ["font", "zemin", "kose", "hareket"]) { const v = ayar.get("bilgin-" + x); if (v) k.dataset[x] = v; else delete k.dataset[x]; } k.style.setProperty("--z", { k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9); }
 gorunum();
 setInterval(gorunum, 6e4);
-const gorunumKutu = () => { const t = ayar.get("sinif4-tema") || "", r = ayar.get("sinif4-renk") || "", y = ayar.get("sinif4-yazi") || ""; const d = (ad, sg, s, v, l) => `<section class="blok ay"><h2>${simge(sg)}${ad}</h2><div class="row">${l.map(([k, a, r]) => `<button data-g="${s}" data-v="${k}" aria-pressed="${k === v}">${r ? `<i style="background:${r}"></i>` : ""}${a}</button>`).join("")}</div></section>`;
-  return d("Tema", "gorunum", "sinif4-tema", t, [["", "Açık"], ["dark", "Koyu"], ["saat", "Saate göre (gece koyu)"], ["auto", "Cihazla aynı"]]) + d("Vurgu rengi", "katman", "sinif4-renk", /^(turuncu|mavi)$/.test(r) ? "" : r, [["", "Mavi", "#2f8ad0"], ["amber", "Turuncu", "#f2930d"], ["yesil", "Yeşil", "#3aa976"], ["mor", "Mor", "#8d6fd6"], ["gri", "Gri", "#4a4a4a"]]) + d("Boyut (yazı ve simgeler)", "ara", "sinif4-yazi", y, [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]) + `<section class="blok ay" data-hava-ayar></section>` + (App.uye ? `<section class="blok ay"><h2>${simge("kalkan")}Gizlilik</h2><div><a class="giz" href="#gizlilik">Hangi bilgiler tutulur, kim görür?</a></div></section>` : ""); };
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-g]"); if (!b) return; ayar.set(b.dataset.g, b.dataset.v); gorunum(); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+// Kişiselleştirme ayarları sağ üstteki panelde toplanır (kisisel.js); burada yalnız kapısı durur.
+const gorunumKutu = () => `<section class="blok ay"><h2>${simge("palet")}Kişiselleştirme</h2><div><p>Renk, gece modu, yazı boyutu, yazı tipi, zemin, köşeler ve hava durumu konumu tek yerde.</p><button type="button" class="pri" data-kis>Kişiselleştirmeyi aç</button></div></section>` + (App.uye ? `<section class="blok ay"><h2>${simge("kalkan")}Gizlilik</h2><div><a class="giz" href="#gizlilik">Hangi bilgiler tutulur, kim görür?</a></div></section>` : "");
+// Ayarlar hesapla birlikte taşınır: en son değiştirilen kazanır, her cihazda aynı görünür.
+const AYK = ["sinif4-tema", "sinif4-renk", "sinif4-yazi", "bilgin-font", "bilgin-zemin", "bilgin-kose", "bilgin-hareket", "emir-konum"];
+const ayarOku = () => Object.fromEntries(AYK.map(k => [k, ayar.get(k)]).filter(x => x[1]));
+const ayarYaz = () => { S.ay = { z: Date.now(), v: ayarOku() }; kaydet(); };
+function ayarEsle() {
+  if (!S.ay) { const v = ayarOku(); if (Object.keys(v).length) S.ay = { z: Date.now(), v }; return; }
+  const v = S.ay.v || {}; let d = false; for (const k of AYK) { const y = typeof v[k] === "string" ? v[k].slice(0, 300) : ""; if ((ayar.get(k) || "") !== y) { ayar.set(k, y); d = true; if (k === "emir-konum") ayar.set("emir-hava", ""); } }
+  if (d) { gorunum(); document.querySelectorAll("[data-gg]").forEach(x => { x.outerHTML = App.temaDugme(); }); App.kisisel?.ciz(); }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && depo && Date.now() - sonEs > 6e4) esle(); });
 
 // ---- Kayıt: cihazda hemen, hesapta arkadan. Birleştirme hiçbir ilerlemeyi geri almaz.
 let AN = "sinif4-v1"; const bos = () => ({ t: {}, w: {}, d: [], son: ["", 0] });
 let S = bos(); const yukle = () => { S = bos(); try { S = { ...S, ...JSON.parse(localStorage.getItem(AN)) }; } catch {} }; yukle();
-let depo = null, zam = 0, mesgul = false, kirli = false;
+let sonEs = 0, depo = null, zam = 0, mesgul = false, kirli = false;
 const kopya = x => JSON.parse(JSON.stringify(x));
 function birles(a, b) {
   const r = kopya(a);
@@ -48,6 +57,7 @@ function birles(a, b) {
   for (const k in b.w || {}) if (!r.w[k] || b.w[k][0] > r.w[k][0]) r.w[k] = kopya(b.w[k]);
   const v = new Set(r.d.map(x => x.z)); r.d = r.d.concat(kopya((b.d || []).filter(x => !v.has(x.z)))).sort((x, y) => x.z - y.z).slice(-100);
   if (b.oy) { const x = r.oy || {}; r.oy = { n: Math.max(+x.n || 0, +b.oy.n || 0), g: Math.max(+x.g || 0, +b.oy.g || 0), l: [...new Set([...(x.l || []), ...(b.oy.l || [])])].slice(0, 60) }; }
+  if ((b.ay?.z || 0) > (r.ay?.z || 0)) r.ay = kopya(b.ay);
   if ((b.son?.[1] || 0) > r.son[1]) r.son = [...b.son];
   return r;
 }
@@ -58,6 +68,7 @@ async function esle() {
     kirli = false; const n = await d.get(); if (d !== depo || an !== AN) return;
     if (n.exists) S = birles(S, n.data());
     else if (n.metadata?.fromCache) return;
+    sonEs = Date.now(); ayarEsle();
     try { localStorage.setItem(AN, JSON.stringify(S)); } catch {}
     if (!n.exists || JSON.stringify(birles(n.data(), S)) !== JSON.stringify(birles(n.data(), n.data()))) await d.set(kopya(S));
   } catch { kirli = true; } finally { mesgul = false; if (kirli) { clearTimeout(zam); zam = setTimeout(esle, 15000); } }
@@ -133,8 +144,7 @@ function sonuc() {
 // ---- Sayfalar
 function ana() {
   const y = [74, 88, 80, 94, 72, 84, 97, 76, 90], son = KONU[S.son[0]];
-  app.innerHTML = `<div class="hero"><div><h1 class="selam">${App.uye ? `Merhaba ${esc(App.uye.ad.split(" ")[0])}, ` : ""}${App.uye ? "b" : "B"}ugün hangi kitabı açalım?</h1>
-  <div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%;--i:${i}">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
+  app.innerHTML = `<div class="hero"><div><div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%;--i:${i}">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
   <div class="w"><div id="ap"><label for="ara">${simge("ara")}</label><input id="ara" type="search" placeholder="Konu ara: kesir, mıknatıs…" aria-label="Konu ara" autocomplete="off"><div id="bul"></div></div><div class="hizli"><a class="hk ana" href="#${(son || DERS[0].u[0].k[0]).id}"><i>${simge((son || DERS[0].u[0].k[0]).ders.id)}</i><span><small>${son ? "Kaldığın yer" : "İlk konuyla başla"}</small><b>${esc((son || DERS[0].u[0].k[0]).ad)}</b><em>${(son || DERS[0].u[0].k[0]).ders.ad}</em></span></a>
   <a class="hk" href="#deneme"><i>${simge("deneme")}</i><span><small>Kendini sına</small><b>Deneme çöz</b><em>Karışık sorular</em></span></a></div>
   ${App.kurKutu?.() ? `<a class="btn yukle" href="#yukle">⬇ Uygulamayı telefona yükle</a>` : ""}
@@ -236,19 +246,16 @@ function git(kaydir = true) {
   if (kaydir) { scrollTo(0, 0); app.classList.remove("gec"); void app.offsetWidth; app.classList.add("gec"); }
 }
 const gorunumS = () => { app.innerHTML = `<div class="w nar"><h1>Ayarlar</h1>${gorunumKutu()}</div>`; };
-// Üst şeritte az sayıda ana bağlantı; kalanlar "Menü" düğmesinin altında.
-const menu = (l, diger) => {
-  const bag = ([h, a]) => `<a href="#${h}">${simge(h)}<span>${a}</span></a>`;
-  const an = JSON.stringify([l, diger]); if ($("#menu").dataset.k === an && $("#menu").firstChild) return menuIsaret();
-  $("#menu").dataset.k = an;
-  $("#menu").innerHTML = l.map(bag).join("") + (diger?.length ? `<button type="button" id="md" aria-expanded="false" aria-controls="dig">${simge("menu")}<span>Menü</span></button><div id="dig" hidden>${diger.map(bag).join("")}</div>` : "");
+// Logonun solundaki üç çizgi, soldan açılan menü. Öge: [adres, ad] ya da [ad, simge, [[adres, ad], ...]] (açılır grup).
+const menu = l => {
+  const m = $("#menu"), an = JSON.stringify(l), bag = ([h, a]) => `<a href="#${h}">${simge(h)}<span>${a}</span></a>`; if (m.dataset.k === an && m.firstChild) return menuIsaret(); m.dataset.k = an;
+  m.innerHTML = l.length ? `<button type="button" id="md" aria-label="Menü" aria-expanded="false" aria-controls="dig">${simge("menu")}</button><div id="dgg"></div><nav id="dig" aria-label="Menü"><div class="dig-b"><b>Menü</b><button type="button" id="dgk" aria-label="Menüyü kapat">✕</button></div>${l.map(x => Array.isArray(x[2]) ? `<details name="dig"><summary>${simge(x[1])}<span>${x[0]}</span>${simge("asagi")}</summary><div>${x[2].map(bag).join("")}</div></details>` : bag(x)).join("")}</nav>` : "";
   menuIsaret();
 };
-const menuAc = ac => { const d = $("#dig"); if (!d) return; d.hidden = !ac; $("#md").setAttribute("aria-expanded", ac); };
+const menuAc = ac => { const d = $("#dig"); if (!d || d.classList.contains("acik") === ac) return; d.classList.toggle("acik", ac); $("#ust").classList.toggle("macik", ac); $("#md").setAttribute("aria-expanded", ac); if (ac) { const a = d.querySelector("details:has([aria-current])"); if (a) a.open = true; $("#dgk").focus({ preventScroll: true }); } };
 const menuIsaret = () => {
   const h = "#" + (location.hash.slice(1) || "ana");
   document.querySelectorAll("#menu a").forEach(a => a.hash === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  $("#md")?.classList.toggle("secili", !!$("#dig [aria-current]"));
 };
 // Konu arama: ana sayfada, kitapların altında.
 function araBagla() {
@@ -257,15 +264,18 @@ function araBagla() {
     c.innerHTML = r.length ? `<div class="list">${r.map(t => `<a href="#${t.id}"><span>${KSIM[t.id] || ""} ${esc(t.ad)}</span><small>${t.ders.ad}</small></a>`).join("")}</div>` : a.length > 1 ? `<p class="yok">Bu sözcükle bir konu bulunamadı.</p>` : ""; };
   g.onkeydown = e => { if (e.key === "Enter") $("#bul a")?.click(); else if (e.key === "Escape") { g.value = ""; g.oninput(); } };
 }
-document.addEventListener("click", e => { if (e.target.closest?.("#md")) menuAc($("#dig").hidden); else menuAc(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
+document.addEventListener("click", e => {
+  const t = e.target; if (t.closest?.("#md")) return menuAc(!$("#dig").classList.contains("acik")); if (!t.closest?.("#dig") || t.closest("#dgk,#dig a")) menuAc(false);
+  if (t.closest?.("#ust .logo")) { e.preventDefault(); if (/^#?(ana)?$/.test(location.hash)) git(); else location.hash = "#ana"; } // logo her yerden ana sayfaya döner
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#dig")?.classList.contains("acik")) { menuAc(false); $("#md").focus(); } });
 const yazi = (h, l) => () => { app.innerHTML = `<div class="w nar"><h1>${h}</h1>${l.map(([a, m]) => `<section class="blok"><h2>${a}</h2><ul class="dil">${m.map(x => `<li>${x}</li>`).join("")}</ul></section>`).join("")}<div class="row"><a class="btn pri" href="#ana">Ana sayfa</a><a class="btn" href="#istek">İstek yaz</a></div></div>`; };
-const KILAVUZ = yazi("Kullanım rehberi", [["Ders çalışma", ["Ana sayfada bir <b>kitaba</b> dokun, konuyu seç.", "<b>Konu</b> sekmesinde oku ya da dinle; <b>Çalışma</b> ve <b>Test</b> sekmeleriyle pekiştir.", "Üstteki <b>büyüteç</b> ile bütün konularda arama yap."]], ["Oyunlar", ["Ana sayfadan ya da menüden <b>Oyunlar</b>ı aç; oyunu ve seviyeyi seç.", "<b>Tek başına oyna</b> ya da <b>Arkadaşınla yarış</b>: çevrim içi üyelerden birini davet et ya da oda kodunu paylaş.", "Bir odada en çok 4 kişi oynar. Masa oyunlarında boş yerlere robot oturur."]], ["Ayarlar", ["Sağ üstteki <b>ay / güneş</b> düğmesiyle gece modunu aç ya da kapat.", "<b>Ayarlar</b>dan ya da <b>Profilim</b>den renk, yazı ve simge boyutunu değiştir.", "Konu sayfasında ses ve konuşma hızını seç."]], ["İletişim", ["<b>Üyeler</b>den bir kişiyi seçip mesaj gönder.", "Sorun ve önerilerini <b>İstek</b> bölümüne yaz."]]]);
-const YENILIK = yazi("Güncellemeler", [["Aralık 2026", ["Birden çok konuda tekrar eden 52 soru yenilendi.", "Ayarlar sayfası yenilendi; gri kalan yerler renklendi. İstersen Ayarlar\'dan vurgu rengini Gri yapabilirsin.", "Bildirimler, gece / gündüz düğmesi ve profil resmin sağ üstte tek kutuda toplandı.", "Ana sayfanın altında çevrim içi üyeler, bugün gelenler ve en yeni üyeler var.", "Şu anki ziyaretçiler: üyeler ve ziyaretçiler hangi sayfada, birlikte görünür.", "Giriş ve kayıt ekranı baştan tasarlandı; görünüm ayarları artık yalnızca Profil ve Ayarlar sayfasında.", "Uygulamanın yeni simgesi geldi.", "Üst panele zil, mesaj ve son konular kutusu geldi; duyurular zilin altında açılıyor.", "Yeni masa oyunları: 101 Okey ve Kızma Birader. Oyunlar artık rozet ve puan kazandırıyor.", "Fiziki, siyasi ve coğrafi büyük haritalar; 81 ilin ilçe haritaları.", "Kitaplarım açıldı: kitapları oku ya da dinle.", "Konular tek sütunda, makale gibi ve daha ayrıntılı anlatılıyor; 20 yeni konu ve yüzlerce yeni soru geldi.", "Oyunlar açıldı: bulmaca, sayı, harita ve bilgi oyunları. Tek başına ya da 2-3 üye birlikte oynanır; çevrim içi üyeler oyuna çağrılabilir.", "Arama üst panele taşındı; üst panel artık sabit.", "Gri, siyah ve beyaz yeni görünüm.", "Konu sayısı iki katına çıktı; anlatımlar örneklerle uzatıldı.", "Alt bölüme rehber, forum, e-posta ve sosyal medya bağlantıları eklendi."]]]);
+const KILAVUZ = yazi("Kullanım rehberi", [["Ders çalışma", ["Ana sayfada bir <b>kitaba</b> dokun, konuyu seç.", "<b>Konu</b> sekmesinde oku ya da dinle; <b>Çalışma</b> ve <b>Test</b> sekmeleriyle pekiştir.", "Üstteki <b>büyüteç</b> ile bütün konularda arama yap."]], ["Oyunlar", ["Ana sayfadan ya da sol üstteki üç çizgiden <b>Oyunlar</b>ı aç; oyunu ve seviyeyi seç.", "<b>Tek başına oyna</b> ya da <b>Arkadaşınla yarış</b>: çevrim içi üyelerden birini davet et ya da oda kodunu paylaş.", "Bir odada en çok 4 kişi oynar. Masa oyunlarında boş yerlere robot oturur."]], ["Ayarlar", ["Sağ üstteki <b>ay / güneş</b> düğmesiyle gece modunu aç ya da kapat.", "Onun yanındaki <b>palet</b> düğmesiyle renk, yazı boyutu, yazı tipi ve zemini seç. Seçimlerin bütün cihazlarında aynı görünür.", "Konu sayfasında ses ve konuşma hızını seç."]], ["İletişim", ["<b>Üyeler</b>den bir kişiyi seçip mesaj gönder.", "Sorun ve önerilerini <b>İstek</b> bölümüne yaz."]]]);
+const YENILIK = yazi("Güncellemeler", [["Aralık 2026", ["Üst bölüm tek satır oldu: menü, logonun solundaki üç çizgiden açılıyor.", "Kişiselleştirme paneli geldi: renk, yazı tipi, zemin, köşeler. Seçimlerin bütün cihazlarında aynı.", "Üyelerin profil resimleri artık herkese görünüyor.", "Birden çok konuda tekrar eden 52 soru yenilendi.", "Ayarlar sayfası yenilendi; gri kalan yerler renklendi. İstersen Ayarlar\'dan vurgu rengini Gri yapabilirsin.", "Bildirimler, gece / gündüz düğmesi ve profil resmin sağ üstte tek kutuda toplandı.", "Ana sayfanın altında çevrim içi üyeler, bugün gelenler ve en yeni üyeler var.", "Şu anki ziyaretçiler: üyeler ve ziyaretçiler hangi sayfada, birlikte görünür.", "Giriş ve kayıt ekranı baştan tasarlandı; görünüm ayarları artık yalnızca Profil ve Ayarlar sayfasında.", "Uygulamanın yeni simgesi geldi.", "Üst panele zil, mesaj ve son konular kutusu geldi; duyurular zilin altında açılıyor.", "Yeni masa oyunları: 101 Okey ve Kızma Birader. Oyunlar artık rozet ve puan kazandırıyor.", "Fiziki, siyasi ve coğrafi büyük haritalar; 81 ilin ilçe haritaları.", "Kitaplarım açıldı: kitapları oku ya da dinle.", "Konular tek sütunda, makale gibi ve daha ayrıntılı anlatılıyor; 20 yeni konu ve yüzlerce yeni soru geldi.", "Oyunlar açıldı: bulmaca, sayı, harita ve bilgi oyunları. Tek başına ya da 2-3 üye birlikte oynanır; çevrim içi üyeler oyuna çağrılabilir.", "Arama üst panele taşındı; üst panel artık sabit.", "Gri, siyah ve beyaz yeni görünüm.", "Konu sayısı iki katına çıktı; anlatımlar örneklerle uzatıldı.", "Alt bölüme rehber, forum, e-posta ve sosyal medya bağlantıları eklendi."]]]);
 // uyelik.js bu nesneyi kullanır; sunucu yoksa uygulama üyeliksiz çalışır.
 // Bitirilen oyunlar rozetler için sayılır: n oyun, g kazanılan, l denenen oyunlar.
 const oyunSay = (id, kazandi) => { const x = S.oy ||= { n: 0, g: 0, l: [] }; x.n++; if (kazandi) x.g++; if (!x.l.includes(id)) x.l.push(id); kaydet(); };
-window.App = { oyunSay, SORU, met, ikonGeldi, band, tema: v => { ayar.set("sinif4-tema", v); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, katla, uye: null, sayfa: { kilavuz: KILAVUZ, yenilikler: YENILIK }, birles, bos, esle,
+window.App = { ayar, ayarYaz, gorunum, menuAc, oyunSay, SORU, met, ikonGeldi, band, tema: v => { ayar.set("sinif4-tema", v); ayarYaz(); gorunum(); }, $, app, esc, git, menu, ikon, cubuk, gorunumKutu, katla, uye: null, sayfa: { kilavuz: KILAVUZ, yenilikler: YENILIK }, birles, bos, esle,
   oku: () => S, ders: () => /^(?!ana$|$)/.test(location.hash.slice(1)) && (!!sinav || Object.hasOwn(KONU, location.hash.slice(1))),
   yuzde: (d, s) => { const y = S; S = { ...bos(), ...d }; const p = yuzde(s); S = y; return p; },
   bagla(kimlik, d) { clearTimeout(zam); depo = null; AN = "sinif4-v1" + (kimlik ? "-" + kimlik : ""); yukle(); depo = d; },

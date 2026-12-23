@@ -46,8 +46,13 @@ function menuCiz() {
   if (ACIK) return App.menu([["oyunlar", "Oyunlar"], ["deneme", "Deneme"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ["sozluk", "Sözlük"], ["gorunum", "Ayarlar"]]);
   if (!u) return App.menu([]);
   const y = u.rol === "yonetici";
-  App.menu([["ana", "Dersler"], ["oyunlar", "Oyunlar"], ["rehber", "Üyeler"], ["sohbet", "Mesajlar"], y ? ["panel", "Panel"] : ["sor", "Sor Bilgin"]],
-    [["kitaplar", "Kitaplarım"], ["deneme", "Deneme"], ["harita", "Haritalar"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"], ...(y ? [["sor", "Sor Bilgin"]] : []), ...(App.izin?.("ziyaret_gor") ? [["gunluk", "Günlük ziyaretçiler"]] : []), ["istek", App.izin?.("istek_cevap") ? "İstekler" : "İstek"], ["iletisim", "İletişim"], ...(y || u.rol === "ogrenci" ? [] : [["cevrim", "Çevrim içi"], ["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"]]), ["gorunum", "Ayarlar"], ["profil", "Profilim"]]);
+  App.menu([["ana", "Ana sayfa"], ["Dersler", "sozluk", DERS.map(d => [d.id, d.ad])], ["oyunlar", "Oyunlar"],
+    ["Testler", "deneme", [["deneme", "Deneme sınavları"], ["yanlislar", "Yanlışlarım"], ["ilerleme", "İlerlemem"]]],
+    ["Kitaplık", "kitaplar", [["kitaplar", "Kitaplarım"], ["sozluk", "Sözlük"], ["harita", "Haritalar"], ["tarih", "Tarihte bugün"], ["sor", "Sor Bilgin"]]],
+    ["Üyeler", "rehber", [["rehber", "Üye listesi"], ["sohbet", "Mesajlar"], ["canli", "Şu an sitede"], ...(App.izin?.("ziyaret_gor") ? [["gunluk", "Günlük ziyaretçiler"]] : []), ...(y || u.rol === "ogrenci" ? [] : [["uyeler", u.rol === "ogretmen" ? "Sınıfım" : "Çocuğum"], ["cevrim", "Çevrim içi olanlar"]])]],
+    ["duyurular", "Bildirimler"],
+    ["Yardım", "istek", [["istek", App.izin?.("istek_cevap") ? "İstekler" : "İstek yaz"], ["iletisim", "İletişim"], ["kilavuz", "Kullanım rehberi"], ["yenilikler", "Güncellemeler"], ["gizlilik", "Gizlilik"]]],
+    ["profil", "Profilim"], ["gorunum", "Ayarlar"]]);
 }
 App.menuCiz = menuCiz;
 function iceri(j) {
@@ -55,7 +60,7 @@ function iceri(j) {
   App.bagla(j.uye.id, { get: async () => { const r = await api("ilerleme-al"); return { exists: !!r.v, data: () => JSON.parse(r.v), metadata: {} }; }, set: v => api("ilerleme-yaz", { v: JSON.stringify(v) }) });
   menuCiz(); const once = JSON.stringify(App.oku()); App.kisi?.ust(); App.esle().then(() => { if (once !== JSON.stringify(App.oku()) && ["", "ana", "ilerleme"].includes(location.hash.slice(1))) App.git(false); }); nabiz(); kuyrukGonder(); App.ek?.rozet(); App.kisi?.yukle(); App.bellekIsit?.(); App.ayarAl?.();
 }
-function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust5", null); ayarla("bilgin-kapali", null); $("#kpl")?.remove(); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
+function disari() { const id = App.uye?.id; App.uye = null; ayarla("sinif4-uye", null); ayarla("bilgin-ust6", null); ayarla("bilgin-kapali", null); $("#kpl")?.remove(); ayarla("bilgin-ana", null); ayarla("bilgin-sayfa", null); App.bellekSil?.(); ayarla("emir-ben", null); ayarla("emir-okunmamis", null); if (id) { ayarla("sinif4-v1-" + id, null); } App.bagla(null, null); menuCiz(); App.kisi?.sifirla(); location.hash = ""; App.git(); }
 
 // ---- Çalışma süresi: sekme açık, konu ya da test ekranında ve son 3 dakikada hareket varsa sayılır. Süreyi sunucu ölçer.
 let hareket = Date.now(); for (const x of ["pointerdown", "keydown", "scroll", "touchstart"]) addEventListener(x, () => { hareket = Date.now(); }, { passive: true });
@@ -86,7 +91,7 @@ const UA = navigator.userAgent, IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh
 const ICI = /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(UA);
 const CHROME_AC = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
 function kurAdim() {
-  if (AND) return `<p><a class="btn pri" href="Bilgin.apk?v=5" download="Bilgin.apk">APK indir ve yükle</a></p><ol><li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li><li>İnen <b>Bilgin.apk</b> dosyasına dokun.</li><li>Telefon sorarsa "bu kaynaktan yüklemeye izin ver"i aç (bir büyüğünle).</li><li><b>Yükle</b>'ye dokun.</li></ol><p>Ya da Chrome ile:</p>` + (ICI || /SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR|Firefox/.test(UA) ? `<p class="tip">Eski Android uyarısı almamak için Google Chrome ile yükle.</p><p><a class="btn pri" href="${CHROME_AC}">Chrome ile aç</a></p>` : "") + `<ol><li>Chrome'da aç.</li><li>Sağ üstteki üç noktaya dokun.</li><li><b>Uygulamayı yükle</b>'yi seç.</li></ol>`;
+  if (AND) return `<p><a class="btn pri" href="Bilgin.apk?v=6" download="Bilgin.apk">APK indir ve yükle</a></p><ol><li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li><li>İnen <b>Bilgin.apk</b> dosyasına dokun.</li><li>Telefon sorarsa "bu kaynaktan yüklemeye izin ver"i aç (bir büyüğünle).</li><li><b>Yükle</b>'ye dokun.</li></ol><p>Ya da Chrome ile:</p>` + (ICI || /SamsungBrowser|MiuiBrowser|HuaweiBrowser|OPR|Firefox/.test(UA) ? `<p class="tip">Eski Android uyarısı almamak için Google Chrome ile yükle.</p><p><a class="btn pri" href="${CHROME_AC}">Chrome ile aç</a></p>` : "") + `<ol><li>Chrome'da aç.</li><li>Sağ üstteki üç noktaya dokun.</li><li><b>Uygulamayı yükle</b>'yi seç.</li></ol>`;
   if (IOS) return (ICI || /CriOS|FxiOS|EdgiOS/.test(UA) ? `<p class="tip">Bu bağlantıyı Safari'de açman gerekiyor.</p>` : "") + `<ol><li>Safari'de <b>Paylaş</b> düğmesine dokun.</li><li><b>Ana Ekrana Ekle</b>'yi seç.</li><li><b>Ekle</b>'ye dokun.</li></ol>`;
   return `<p><b>Android:</b> Chrome > üç nokta > "Uygulamayı yükle".</p><p><b>iPhone:</b> Safari > Paylaş > "Ana Ekrana Ekle".</p><p><b>Bilgisayar:</b> adres çubuğundaki yükle simgesine tıkla.</p>`;
 }

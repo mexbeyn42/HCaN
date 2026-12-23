@@ -43,8 +43,9 @@ function havaCiz(el, k, h) {
   el.innerHTML = `<details class="hv ${h.s.is_day ? "gun" : "gece"}"${acik ? " open" : ""}><summary><span class="hv-s">${ciz(S[s])}</span><b>${derece(h.s.temperature_2m)}</b><strong>${esc(yer(k))}</strong><small>${ad}</small></summary>
   <p class="hv-ek">Hissedilen ${derece(h.s.apparent_temperature)} · nem %${Math.round(h.s.relative_humidity_2m)} · rüzgâr ${Math.round(h.s.wind_speed_10m)} km/sa</p>
   <div class="hv-gun">${h.g.time.slice(0, 4).map((t, i) => `<span><small>${i ? new Date(t + "T12:00").toLocaleDateString("tr-TR", { weekday: "short" }) : "Bugün"}</small>${ciz(S[durum(h.g.weather_code[i])[0]])}<small><b>${derece(h.g.temperature_2m_max[i])}</b> ${derece(h.g.temperature_2m_min[i])}</small></span>`).join("")}</div>
-  <p class="hv-alt"><a href="#gorunum">Konumu değiştir</a><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></details>`;
+  <p class="hv-alt"><a href="#gorunum" data-kis>Konumu değiştir</a><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p></details>`;
 }
+const havaTaze = () => { const h = $("#hava"); if (h) havaYaz(h); };
 function konumKutu(el) {
   el.innerHTML = `<h2>${simge("bayrak")}Hava durumu konumu</h2><p>Şimdi: <b>${esc(yer(konum()))}</b></p><form class="row" data-konum><input type="search" name="q" placeholder="İlçe ya da il yaz" aria-label="İlçe ya da il" maxlength="60" required><button class="pri">Ara</button></form><div class="hv-liste" aria-live="polite"></div>${ayar.get("emir-konum") ? `<div class="row"><button type="button" data-hava="varsayilan">Konya / Hüyük'e dön</button></div>` : ""}`;
   el.querySelector("form").onsubmit = async e => {
@@ -53,7 +54,7 @@ function konumKutu(el) {
       const r = (await getir(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=tr&format=json`)).results || [];
       l.innerHTML = r.length ? "" : "<p>Bu adla bir yer bulunamadı.</p>";
       for (const x of r) { const b = document.createElement("button"); b.type = "button"; b.textContent = [x.name, x.admin2 && x.admin2 !== x.name ? x.admin2 : "", x.admin1, x.country_code !== "TR" ? x.country : ""].filter(Boolean).join(", ");
-        b.onclick = () => { ayar.set("emir-konum", JSON.stringify({ ad: x.name, il: x.admin1 || "", e: x.latitude, b: x.longitude })); konumKutu(el); }; l.append(b); }
+        b.onclick = () => { ayar.set("emir-konum", JSON.stringify({ ad: x.name, il: x.admin1 || "", e: x.latitude, b: x.longitude })); App.ayarYaz(); havaTaze(); konumKutu(el); }; l.append(b); }
     } catch { l.textContent = "Arama yapılamadı. İnternet bağlantını kontrol et."; }
   };
 }
@@ -61,18 +62,18 @@ function konumKutu(el) {
 // ---- Gece / gündüz
 const koyu = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 const temaDugme = () => `<button type="button" class="gg" data-gg title="${koyu() ? "Gündüz modu" : "Gece modu"}">${ciz(S[koyu() ? "gunes" : "ay"])}<span>${koyu() ? "Gündüz modu" : "Gece modu"}</span></button>`;
-App.temaDugme = temaDugme;
+App.temaDugme = temaDugme; App.konumKutu = konumKutu;
 document.addEventListener("click", e => {
   const b = e.target.closest?.("[data-gg],[data-hava]"); if (!b) return;
   if (b.hasAttribute("data-gg")) { App.tema(koyu() ? "" : "dark"); document.querySelectorAll("[data-gg]").forEach(x => { x.outerHTML = temaDugme(); }); document.querySelector("[data-gg]")?.classList.add("don"); return; }
-  if (b.dataset.hava === "varsayilan") { ayar.set("emir-konum", null); konumKutu(b.closest("[data-hava-ayar]")); }
+  if (b.dataset.hava === "varsayilan") { ayar.set("emir-konum", ""); App.ayarYaz(); havaTaze(); konumKutu(b.closest("[data-hava-ayar]")); }
   else { ayar.set("emir-hava", null); const el = $("#hava"); if (el) havaYaz(el); }
 });
 
 // Sayfa her çizildiğinde eksik parçaları yerleştirir.
 function yerlestir() {
-  const h = $(".hero .selam");
-  if (h && !$("#hava")) { h.insertAdjacentHTML("afterend", `<div id="hava"></div>`); havaYaz($("#hava")); }
+  const h = $(".hero .shelf");
+  if (h && !$("#hava")) { h.insertAdjacentHTML("beforebegin", `<div id="hava"></div>`); havaYaz($("#hava")); }
   if (App.uye) App.ada();
   const a = app.querySelector("[data-hava-ayar]"); if (a && !a.firstChild) konumKutu(a);
   goz();
@@ -169,8 +170,8 @@ setInterval(kimAcik, 45e3); setTimeout(kimAcik, 1500);
 const serit = $("#ust nav"); let bekleyen;
 new MutationObserver(() => { clearTimeout(bekleyen); bekleyen = setTimeout(() => {
   if (!App.uye || !$("#ben")) return;
-  const k = serit.cloneNode(true); const d = k.querySelector("#dig"); if (d) d.hidden = true; k.querySelector("#md")?.setAttribute("aria-expanded", "false");
-  ayar.set("bilgin-ust5", k.innerHTML);
+  const k = serit.cloneNode(true); k.querySelector("#dig")?.classList.remove("acik"); k.querySelectorAll("#ust details[open],#dig details[open]").forEach(x => x.removeAttribute("open")); k.querySelector("#kis")?.setAttribute("aria-expanded", "false"); k.querySelector("#md")?.setAttribute("aria-expanded", "false");
+  ayar.set("bilgin-ust6", k.innerHTML);
 }, 300); }).observe(serit, { childList: true, subtree: true, characterData: true });
 yerlestir(); bak();
 if (location.hash === "#istek" && App.uye) istek();

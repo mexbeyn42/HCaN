@@ -64,6 +64,8 @@ const rpc = async (i, v, fn = "emir_ayar") => { const { data, error, status } = 
 const kur = `<div class="tip"><b>Kurulum dosyası yenilendi, bir kez daha çalıştırılması gerekiyor.</b> Önceki ayarların silinmez.<br>1. <a href="${YOL}" target="_blank" rel="noopener">Kurulum dosyasını aç</a>, tamamını kopyala.<br>2. <a href="${EDITOR}" target="_blank" rel="noopener">SQL Editor'ü aç</a>, yapıştır, <b>Run</b>'a bas.<br>3. Bu sayfayı yenile.</div>`;
 const hazir = async yp => { await al(); if (!yp.isConnected) return false; if (al.yok) { yp.innerHTML = kur; return false; } return true; };
 const dg = (ad, ac, etiket) => `<label class="ac-k"><input type="checkbox" role="switch" name="${ad}" ${ac ? "checked" : ""} aria-label="${etiket}"><i></i></label>`;
+// Yalnız yeniden üretilebilen kopyalar silinir; oturum, ilerleme, ayarlar ve bekleyen kayıtlar kalır.
+async function onbellekSil() { try { for (const k of await caches.keys()) await caches.delete(k); for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch {} try { for (const k of Object.keys(localStorage)) if (/^(bilgin-(ana|sayfa|bellek|ozet-.*|github|foto|ust\d|sayac)|emir-(hava|toplam))$/.test(k)) localStorage.removeItem(k); } catch {} }
 const SEKME = {
   async karsilama(yp) {
     if (!await hazir(yp)) return; const s = A.site;
@@ -85,7 +87,7 @@ const SEKME = {
     if ($("#gk")) $("#gk").onclick = async e => { try { await rpc("bot", {}); SEKME.guvenlik(yp); } catch (x) { e.target.textContent = x.message; } };
     const n = performance.getEntriesByType("navigation")[0], e = await navigator.storage?.estimate?.().catch(() => null), h = $("#yh"); if (!h) return;
     h.innerHTML = `Bu açılış: <b>${n ? (n.domContentLoadedEventEnd / 1e3).toFixed(1).replace(".", ",") + " sn" : "-"}</b>. Cihazda kapladığı yer: <b>${e ? (e.usage / 1048576).toFixed(1).replace(".", ",") + " MB" : "-"}</b>. Çevrimdışı kopya: <b>${navigator.serviceWorker?.controller ? "hazır" : "yok"}</b>.`;
-    $("#yo").onclick = async x => { x.target.disabled = true; x.target.textContent = "Yenileniyor…"; try { for (const k of await caches.keys()) await caches.delete(k); for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch {} location.reload(); };
+    $("#yo").onclick = async x => { x.target.disabled = true; x.target.textContent = "Yenileniyor…"; await onbellekSil(); location.reload(); };
   }
 };
 
@@ -97,7 +99,7 @@ const MENU = [
   ["Kullanıcılar", "kisi", [["uyeler", "Kullanıcıları listele", "Ara, düzenle, yeni üye ekle.", "rehber"], ["bekleyen", "Onay bekleyenler", "Yeni kayıtları incele.", "kisi"]]],
   ["Gruplar ve izinler", "rehber", [["gruplar", "Kullanıcı grupları", "Yeni grup aç, düzenle.", "rehber"], "İzinler", ["izinler", "Kullanıcı grubu izinleri", "Grup seç; Evet, Hayır ya da Asla.", "katman"], ["kisi", "Kullanıcı izinleri", "Tek bir üyeye özel izin.", "kisi"], ["oyunlar", "Oyun izinleri", "Hangi oyun kime açık.", "oyunlar"], ["analiz", "İzin analizi yap", "Bir üye neye, neden girebiliyor.", "ara"], "Yöneticiler", ["yetkili", "Yetki verilen üyeler", "Yönetici olmadan yetki alanlar.", "bayrak"], ["yonetici", "Yöneticiler", "Tam yetkililer.", "kilit"]]],
   ["Ziyaretçiler", "gunluk", [["#canli", "Şu anki ziyaretçiler", "Kim, hangi sayfaya bakıyor.", "cevrim"], ["#gunluk", "Günlük ziyaretçiler", "Tekil ziyaretçi, giriş yapan üyeler ve sayfalar.", "gunluk"]]],
-  ["Sunucu durumu", "sunucu", [["sunucu", "Sunucu durumu", "Kaplanan ve boş alan, sürümler, dosyalar.", "sunucu"]]],
+  ["Sunucu durumu", "sunucu", [["sunucu", "Sunucu durumu", "Kaplanan ve boş alan, sürümler, dosyalar.", "sunucu"], ["temizlik", "Temizlik", "Artık kayıtları ve önbellek kalıntılarını sil, yer aç.", "temizlik"]]],
   ["İstatistikler", "ilerleme", [["istatistik", "Çalışma istatistikleri", "En çok çalışanlar ve son testler.", "ilerleme"]]],
   ["Kayıtlar", "tarih", [["girisler", "Giriş kayıtları", "Cihaz, IP ve konum.", "tarih"], ["islem", "Yönetici işlemleri", "Panelde yapılan değişiklikler.", "ayarla"]]]
 ];
@@ -112,11 +114,11 @@ const satirU = (x, h, alt, sag = "") => `<a class="usat" href="${h}">${App.kisi.
 const suz = (kutu, sec, l) => { kutu.oninput = () => { const q = duz(kutu.value); l().querySelectorAll(sec).forEach(e => { e.hidden = !!q && !duz(e.dataset.f || e.textContent).includes(q); }); }; };
 const saat = z => new Date(z * 1e3).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
-// Panelin kendi çerçevesi: uygulamanın üst şeridi ve alt bölümü gizlenir, yerine mavi çubuk ve sol menü gelir (stil.css .yonet).
+// Admin'in kendi çerçevesi: uygulamanın üst şeridi ve alt bölümü gizlenir, yerine mavi çubuk ve sol menü gelir (stil.css .yonet).
 const kok = document.documentElement, IZ = "bilgin-yonet", renk_ = document.querySelector("meta[name=theme-color]"), eskiRenk = renk_?.content;
 function cubukKur() {
   if ($("#acc")) return; const d = document.createElement("div"); d.id = "acw";
-  d.innerHTML = `<div id="acc"><button type="button" id="acm" aria-label="Panel menüsü" aria-expanded="false" aria-controls="acn">${simge("menu")}</button><a href="#panel" aria-label="Panel ana sayfası">${simge("ana")}</a><b>Yönetim</b><a href="#panel-sunucu" aria-label="Sunucu durumu">${simge("sunucu")}</a><a href="#panel-uyeler" aria-label="Üye ara">${simge("ara")}</a><a href="#ana" class="acx">${simge("cikis")}<span>Uygulama</span></a></div><nav id="acn" aria-label="Panel menüsü"><div class="acn-b"><b>Menü</b><button type="button" id="ack" aria-label="Menüyü kapat">✕</button></div>${MENU.map(m => `<details name="acn"><summary>${simge(m[1])}<span>${m[0]}</span>${ok}</summary><div>${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}" data-o="${o[0]}">${o[1]}</a>` : `<b>${o}</b>`).join("")}</div></details>`).join("")}</nav><div id="acg"></div>`;
+  d.innerHTML = `<div id="acc"><button type="button" id="acm" aria-label="Admin menüsü" aria-expanded="false" aria-controls="acn">${simge("menu")}</button><a href="#panel" aria-label="Admin ana sayfası">${simge("ana")}</a><b>Admin</b><a href="#panel-sunucu" aria-label="Sunucu durumu">${simge("sunucu")}</a><a href="#panel-uyeler" aria-label="Üye ara">${simge("ara")}</a><a href="#ana" class="acx">${simge("cikis")}<span>Uygulama</span></a></div><nav id="acn" aria-label="Admin menüsü"><div class="acn-b"><b>Menü</b><button type="button" id="ack" aria-label="Menüyü kapat">✕</button></div>${MENU.map(m => `<details name="acn"><summary>${simge(m[1])}<span>${m[0]}</span>${ok}</summary><div>${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}" data-o="${o[0]}">${o[1]}</a>` : `<b>${o}</b>`).join("")}</div></details>`).join("")}</nav><div id="acg"></div>`;
   app.before(d); const n = $("#acn"), ac = a => { n.classList.toggle("acik", a); $("#acg").classList.toggle("acik", a); $("#acm").setAttribute("aria-expanded", a); if (a) $("#ack").focus({ preventScroll: true }); };
   $("#acm").onclick = () => ac(!n.classList.contains("acik")); $("#ack").onclick = $("#acg").onclick = () => ac(false); n.onkeydown = e => { if (e.key === "Escape") { ac(false); $("#acm").focus(); } }; d.kapat = () => ac(false);
 }
@@ -131,7 +133,7 @@ App.cerceve = h => {
 };
 function kabuk(k) {
   const b = bul(YUV[k] || k); App.cerceve(location.hash.slice(1) || "panel");
-  app.innerHTML = `<div class="acp-i"><h1 class="konum-gizli">${b ? b.oge[1] : "Yönetici paneli"}</h1><div id="yp"><p>Yükleniyor...</p></div></div>`; return $("#yp");
+  app.innerHTML = `<div class="acp-i"><h1 class="konum-gizli">${b ? b.oge[1] : "Admin"}</h1><div id="yp"><p>Yükleniyor...</p></div></div>`; return $("#yp");
 }
 
 // ---- Sunucu durumu: Supabase (emir_sunucu) ve GitHub'ın herkese açık bilgileri
@@ -199,23 +201,80 @@ function cizgi(el, baslik, L, S) {
 }
 const grafikler = (el, seri) => { el.innerHTML = "<div></div><div></div>"; cizgi(el.children[0], "Günlük tekil kişiler", seri, [["uye", "Giriş yapan üye", "--g1"], ["ziyaretci", "Ziyaretçi", "--g2"]]); cizgi(el.children[1], "Açılan sayfa", seri, [["hit", "Sayfa", "--g1"]]); };
 
+
+// ---- Site özellikleri (ana sayfadaki liste): [simge, ad, kısa sayı, açıklama, izin adı, [[adres, yazı], ...]]
+const OZELLIK = () => { const n = x => x.toLocaleString("tr-TR"), K = Object.values(KONU), O = Object.keys(App.oyun.OYUN); return [
+  ["sozluk", "Dersler ve konular", n(K.length) + " konu", "Resimli anlatım, sesli okuma ve çalışma bölümü.", "", [["ana", "Derslere git"], ["panel-istatistik", "Çalışma istatistikleri"]]],
+  ["deneme", "Testler ve deneme sınavları", n(K.reduce((a, k) => a + k.s.length, 0)) + " soru", "Konu testi, ders ve genel deneme; yanlışlar ayrıca saklanır.", "deneme", [["deneme", "Denemelere git"], ["panel-izinler", "Kimler görebilir"]]],
+  ["oyunlar", "Oyunlar ve masa oyunları", O.length + " oyun", "Tek başına, robotlarla ya da üyelerle birlikte.", "", [["oyunlar", "Oyunlara git"], ["panel-oyunlar", "Oyun izinleri"]]],
+  ["kitaplar", "Kitaplarım", "", "Okunan ve sesli dinlenen kitaplar.", "kitaplar", [["kitaplar", "Kitaplara git"], ["panel-izinler", "Kimler görebilir"]]],
+  ["ara", "Sözlük", n(Object.values(SOZLUK_SAYI).reduce((a, x) => a + x, 0)) + " madde", "Türkçe, İngilizce, deyim ve terim sözlükleri.", "sozluk", [["sozluk", "Sözlüğe git"], ["panel-izinler", "Kimler görebilir"]]],
+  ["harita", "Haritalar", "81 il", "Fiziki, siyasi ve coğrafi haritalar, illerin ilçeleri.", "harita", [["harita", "Haritalara git"], ["panel-izinler", "Kimler görebilir"]]],
+  ["sor", "Sor Bilgin", "", "Soruya ders notlarından, sözlükten ve Vikipedi'den cevap.", "sor", [["sor", "Aç"], ["panel-izinler", "Kimler görebilir"]]],
+  ["sohbet", "Üyeler arası mesajlar", "", "Yazı, resim ve PDF; engelleme ve şikâyet.", "sohbet", [["sohbet", "Mesajlara git"], ["sohbet-denetim", "Mesaj denetimi"]]],
+  ["zil", "Bildirimler", "", "Zil kutusu, duyurular ve telefon bildirimi.", "", [["yayinla", "Bildirim yayınla"], ["duyurular", "Yayınlananlar"]]],
+  ["rehber", "Üyeler ve gruplar", "", "Öğrenci, veli, öğretmen; ek gruplar ve izinler.", "rehber", [["panel-uyeler", "Üyeleri yönet"], ["panel-gruplar", "Grupları yönet"]]],
+  ["yildiz", "Rozetler ve puanlar", "", "Çalıştıkça ve oynadıkça kazanılan rozetler.", "", [["profil", "Rozetlerini gör"]]],
+  ["gunluk", "Ziyaretçi sayacı", "", "Tekil ziyaretçi, çevrim içi üyeler, arama robotları.", "", [["gunluk", "Günlük ziyaretçiler"], ["canli", "Şu an sitede"]]],
+  ["istek", "İstek kutusu", "", "Üyeler istek yazar, sen cevaplarsın.", "istek", [["istek", "İstekleri aç"]]],
+  ["palet", "Kişiselleştirme", "8 renk", "Renk, gece modu, yazı tipi, zemin; bütün cihazlarda aynı.", "", [["gorunum", "Ayarlara git"]]],
+  ["kalkan", "Kayıt koruması", App.botAnahtar ? "Google açık" : "Google kapalı", "Bot bulmacası, yönetici onayı ve Google doğrulaması.", "", [["panel-guvenlik", "Güvenlik ayarları"], ["panel-bekleyen", "Onay bekleyenler"]]],
+  ["pusula", "Android uygulaması ve çevrimdışı kullanım", "", "Telefona kurulur; internet yokken dersler açılır.", "", [["yukle", "Yükleme sayfası"]]]
+]; };
+const ozellikler = () => blok(`Site özellikleri`, `<div class="ozl">${OZELLIK().map(([s, ad, n, ac, iz, l]) => { const k = iz && P ? GRUP.filter(g => (P.izin[g[0]]?.[iz] || "evet") !== "evet").map(g => g[1]) : []; return `<div class="ozr"><i>${simge(s)}</i><div><b>${ad}</b>${n ? ` <em>${n}</em>` : ""}<p>${ac}</p>${k.length ? `<small class="hay">Kapalı: ${k.join(", ")}</small>` : ""}</div><details><summary aria-label="${ad}: seçenekler">${simge("ayarla")}${ok}</summary><div>${l.map(([h, a]) => `<a href="#${h}">${a}</a>`).join("")}</div></details></div>`; }).join("")}</div>`, `<small>${OZELLIK().length}</small>`);
+document.addEventListener("click", e => { document.querySelectorAll(".ozr details[open]").forEach(d => { if (!d.contains(e.target) || e.target.closest(".ozr a")) d.open = false; }); });
+/** Sunucu sağlığı: her satır iyi / orta / kötü; genel sonuç en kötü satırdır. */
+function saglik(j, g, ek) {
+  if (ek && j === null) return blok("Sunucu sağlığı", ek); if (j === undefined) return blok("Sunucu sağlığı", '<p class="blk-i">Ölçülüyor…</p>');
+  const d = (x, o, k) => x >= k ? "kotu" : x >= o ? "orta" : "iyi", vt = j.vt / (500 * MB) * 100, bag = j.bagli / j.enbagli * 100, L = [[App.saglik(j.ms)[0], "Cevap süresi", j.ms + " ms"], [d(vt, 70, 90), "Veritabanı doluluğu", "%" + vt.toLocaleString("tr-TR", { maximumFractionDigits: 1 })], [d(bag, 70, 90), "Açık bağlantı", `${j.bagli} / ${j.enbagli}`]];
+  if (g !== undefined) L.push(g ? [d(g.site / (1024 * MB) * 100, 70, 90), "Yayındaki site", boy(g.site)] : ["orta", "GitHub", "şu an ulaşılamadı"]);
+  const s = L.some(x => x[0] === "kotu") ? "kotu" : L.some(x => x[0] === "orta") ? "orta" : "iyi";
+  return blok("Sunucu sağlığı", `<div class="sgl" data-h="${s}">${simge("nabiz")}<b>${{ iyi: "Her şey yolunda", orta: "Göz atman gereken bir yer var", kotu: "Sorun var" }[s]}</b></div><div class="sgl-l">${L.map(([h, a, b]) => `<div data-h="${h}"><small>${a}</small><b>${b}</b><span>${{ iyi: "✓ İyi", orta: "! Dikkat", kotu: "✕ Kötü" }[h]}</span></div>`).join("")}</div><p class="blk-i"><a href="#panel-sunucu">Ayrıntılı rapor</a> · <a href="#panel-temizlik">Temizlik</a></p>`);
+}
+const kur3 = kur2.replace(SQL2, "https://github.com/mexbeyn42/HCaN/raw/refs/heads/main/supabase/bakim.sql");
+// Katmansız yazı kalmasın: Admin sayfalarındaki başlık ve altındakiler beyaz bir bölüme alınır.
+function katman(k) {
+  let b = null; for (const c of [...k.childNodes]) {
+    if (c.nodeType === 8 || c.nodeType === 3 && !c.textContent.trim()) continue; const t = c.nodeType === 1 ? c : null;
+    if (t?.matches(".blk,.kar,h1,.konum-gizli,[id^=ac],.sek,.iz-k,:has(>.blk)") || t && !t.childNodes.length) { if (t.matches(".blk,.kar,[id^=ac],.sek,:has(>.blk)")) b = null; continue; }
+    if (t?.tagName === "H2" || !b) { b = document.createElement("section"); b.className = "blk ktm"; c.before(b); } b.append(c);
+  }
+}
+new MutationObserver(() => { if (kok.classList.contains("yonet")) document.querySelectorAll("#yp,#app>.w:not(.uyes,:has(#yp))").forEach(katman); }).observe(app, { childList: true, subtree: true });
+
 // ---- Sayfalar
 const PP = () => App.panelParca;
 Object.assign(SEKME, {
   async "" (yp) {
-    yp.innerHTML = `<form id="acf" class="acf"><label for="acq">Kullanıcı ara:</label><div><input type="search" id="acq" name="q" placeholder="Kullanıcı adı, e-posta, IP…"></div><p><button class="pri">${simge("ara")}Ara</button></p></form><div id="acz"></div>${blok("İstatistikler", '<div id="acy" class="grfl"><p class="blk-i">Yükleniyor…</p></div>')}<div class="kar">${MENU.map((m, i) => `<a href="${ogeler(m).length > 1 ? "#panel-bolum-" + i : yer(ogeler(m)[0][0])}">${simge(m[1])}<b>${m[0]}</b></a>`).join("")}</div><div id="acd"></div>`;
-    $("#acf").onsubmit = e => { e.preventDefault(); PP().ara(e.target.q.value.trim()); location.hash = "#panel-uyeler"; };
+    yp.innerHTML = `<div id="acz"></div><div id="acs"></div>${blok("İstatistikler", '<div id="acy" class="grfl"><p class="blk-i">Yükleniyor…</p></div>')}<div class="kar">${MENU.map((m, i) => `<a href="${ogeler(m).length > 1 ? "#panel-bolum-" + i : yer(ogeler(m)[0][0])}">${simge(m[1])}<b>${m[0]}</b></a>`).join("")}</div><div id="aco">${ozellikler()}</div><div id="acd"></div>`;
+    if (!P) panelAl().then(() => { if ($("#aco")) $("#aco").innerHTML = ozellikler(); }).catch(() => {});
     const kz = $("#acz"), yaz_ = (j, u) => { if (kz.isConnected) kz.innerHTML = `<div class="say">${[["Üye", u?.l.length], ["Çevrim içi", u?.l.filter(x => u.simdi - x.son < 150).length], ["Onay bekleyen", u?.l.filter(x => x.durum === "bekliyor").length], ["Bugün tekil", j && +j.seri[29].uye + +j.seri[29].ziyaretci]].map(([a, b]) => `<div><b>${b ?? "…"}</b>${a}</div>`).join("")}</div>`; };
     let J, U; yaz_(); uyeler().then(u => yaz_(J, U = u)).catch(() => {});
-    olcum(yp, (j, g, ek) => { $("#acd").innerHTML = blok("Sunucu durumu", (ek || "") + olcekler(j, g) + '<p class="blk-i"><a href="#panel-sunucu">Ayrıntılı rapor</a></p>') + (j ? olaylar(j) : ""); });
+    olcum(yp, (j, g, ek) => { $("#acs").innerHTML = saglik(j, g, ek); $("#acd").innerHTML = blok("Alan kullanımı", olcekler(j, g) + '<p class="blk-i"><a href="#panel-temizlik">Artık verileri temizle</a></p>') + (j ? olaylar(j) : ""); });
     try { J = await rpc("gunluk", {}, "emir_ziyaret"); if (!yp.isConnected) return; yaz_(J, U); grafikler($("#acy"), J.seri); } catch (x) { if ($("#acy")) $("#acy").outerHTML = /kurulmadı/.test(x.message) ? kur : `<p class="tip">${esc(x.message)}</p>`; }
   },
   bolum(yp, a) { const m = MENU[+a] || MENU[0]; yp.innerHTML = `<div class="blk lst">${m[2].map(o => Array.isArray(o) ? `<a href="${yer(o[0])}">${simge(o[3])}<span><b>${o[1]}</b><small>${o[2]}</small></span></a>` : `<h2>${o}</h2>`).join("")}</div>`; },
   async sunucu(yp) {
     let bellek = null; navigator.storage?.estimate?.().then(e => { bellek = e.usage; }).catch(() => {});
-    await olcum(yp, (j, g, ek) => { yp.innerHTML = blok("Alan kullanımı", (ek || "") + olcekler(j, g) + '<p class="blk-i">Sınırlar Supabase ve GitHub Pages\'in ücretsiz planına göredir. GitHub depo sınırı bir öneridir.</p>')
+    await olcum(yp, (j, g, ek) => { yp.innerHTML = blok("Alan kullanımı", (ek || "") + olcekler(j, g) + '<p class="blk-i">Sınırlar Supabase ve GitHub Pages\'in ücretsiz planına göredir. GitHub depo sınırı bir öneridir.</p><p class="blk-i"><a class="btn pri" href="#panel-temizlik">Artık verileri temizle</a></p>')
       + (j ? blok("Sunucu ortamı raporu", `<p class="blk-ok">Sunucu çalışıyor, cevap süresi ${j.ms} ms.</p>` + ds("Veritabanı sürümü:", "PostgreSQL " + esc(j.surum.split(" ")[0])) + ds("Son açılışı:", saat(j.baslama)) + ds("Açık bağlantı:", `${j.bagli} / ${j.enbagli}`) + ds("Veritabanı önbellek isabeti:", j.isabet == null ? "–" : "%" + (+j.isabet).toLocaleString("tr-TR")) + (g ? ds("Son yayın:", saat(Date.parse(g.son) / 1e3)) : "") + ds("Güvenli bağlantı (HTTPS):", location.protocol === "https:" ? "Evet" : "Hayır") + ds("Çevrimdışı önbellek:", navigator.serviceWorker?.controller ? "Açık" : "Kapalı") + (bellek != null ? ds("Bu cihazda kapladığı yer:", boy(bellek)) : "")) + olaylar(j)
         + blok("En çok yer kaplayan kayıtlar", (j.tablo || []).map(t => ds(TABLO[t.ad] || esc(t.ad), boy(+t.b))).join("")) : "") + (g ? blok("Sitedeki dosyalar", g.tur.map(([a, b]) => ds(a, boy(b))).join("")) : ""); });
+  },
+  /** Sunucudaki artık kayıtlar, bu cihazdaki önbellek ve GitHub'daki eski yayınlar. */
+  async temizlik(yp) {
+    yp.innerHTML = blok("Sunucudaki artık kayıtlar", '<div id="tms"><p class="blk-i">Sayılıyor…</p></div>') + blok("Bu cihazdaki önbellek", '<div id="tmc"><p class="blk-i">Ölçülüyor…</p></div>') + blok("GitHub", '<div id="tmg"><p class="blk-i">Bakılıyor…</p></div>');
+    const sun = async i => {
+      const e = $("#tms"); let j; try { j = await rpc(i, {}, "emir_temizlik"); } catch (x) { if (e?.isConnected) e.innerHTML = /kurulmadı/.test(x.message) ? kur3 : `<p class="blk-i">${esc(x.message)}</p>`; return; } if (!e?.isConnected) return;
+      if (i === "sil") { const n = j.n; j = { l: j.l.map(x => ({ ...x, n: 0 })), n: 0, s: n }; }
+      e.innerHTML = (j.s != null ? `<p class="blk-ok">${j.s ? j.s.toLocaleString("tr-TR") + " artık kayıt silindi." : "Silinecek bir şey kalmamıştı."}</p>` : "") + j.l.map(x => ds(esc(x.ad), (+x.n).toLocaleString("tr-TR"))).join("") + `<p class="blk-i">Üyelere, mesajlara, test sonuçlarına ve ders ilerlemesine dokunulmaz. Açılan yer yeni kayıtlar için kullanılır; ölçülen boyut hemen küçülmeyebilir.</p><p class="blk-i"><button type="button" class="pri" ${j.n ? "" : "disabled"}>${j.n ? j.n.toLocaleString("tr-TR") + " artık kaydı sil" : "Temiz, silinecek kayıt yok"}</button></p>`;
+      e.querySelector("button").onclick = x => { x.target.disabled = true; x.target.textContent = "Siliniyor…"; sun("sil"); };
+    };
+    const est = await navigator.storage?.estimate?.().catch(() => null); if (!yp.isConnected) return;
+    $("#tmc").innerHTML = ds("Kapladığı yer:", est ? boy(est.usage) : "–") + '<p class="blk-i">Eski sayfa kopyaları silinir, uygulama en yeni hâliyle yeniden iner. Oturumun, ilerlemen ve ayarların kalır.</p><p class="blk-i"><button type="button" class="pri">Önbelleği temizle ve yenile</button></p>';
+    $("#tmc button").onclick = async x => { x.target.disabled = true; x.target.textContent = "Temizleniyor…"; await onbellekSil(); location.reload(); };
+    sun("say");
+    let n = null; try { const r = await fetch(GH + "/commits?sha=gh-pages&per_page=1", { credentials: "omit", referrerPolicy: "no-referrer" }); if (r.ok) n = +(r.headers.get("link")?.match(/page=(\d+)>; rel="last"/)?.[1] || 1); } catch {}
+    if ($("#tmg")) $("#tmg").innerHTML = ds("Saklanan eski yayın:", n == null ? "şu an sayılamadı" : (n - 1).toLocaleString("tr-TR")) + `<p class="blk-i">Eski yayınlar, derleme artıkları ve GitHub önbelleği silinir. Yayındaki site ve kaynak kod değişmez.</p><p class="blk-i">GitHub, silme iznini yalnız hesabının sahibine verir. Açılan sayfada <b>Run workflow</b> düğmesine, sonra yeşil <b>Run workflow</b> düğmesine dokun.</p><p class="blk-i"><a class="btn pri" href="https://github.com/mexbeyn42/HCaN/actions/workflows/temizlik.yml" target="_blank" rel="noopener">GitHub'ı temizle</a></p>`;
   },
   async ayarlar(yp) { const u = await uyeler(); if (yp.isConnected) PP().ayar(yp, u); },
   async istatistik(yp) { const u = await uyeler(); if (yp.isConnected) PP().ist(yp, u); },
@@ -262,7 +321,7 @@ async function panelS(h) {
 }
 Object.assign(App.sayfa, { panel: () => panelS("panel") });
 const kapi = App.kapi; App.kapi = h => { if (kapi(h)) return true; if (App.uye && /^panel-/.test(h)) { panelS(h); return true; } return false; };
-(App.konumEk ||= []).push(h => { if (!/^panel-/.test(h)) return null; const k = h.split("-")[1]; if (k === "bolum") return { yol: [["panel", "Yönetici paneli"]], ad: (MENU[+h.split("-")[2]] || MENU[0])[0], alt: "", renk: "#0f578a" }; const b = bul(YUV[k] || k); if (!b) return null; const alt = YUV[k] && $("#yp .acb")?.textContent; return { yol: [["panel", "Yönetici paneli"], ...(alt ? [["panel-" + YUV[k], b.oge[1]]] : [])], ad: alt || b.oge[1], alt: alt ? "" : b.oge[2], renk: "#0f578a" }; });
+(App.konumEk ||= []).push(h => { if (!/^panel-/.test(h)) return null; const k = h.split("-")[1]; if (k === "bolum") return { yol: [["panel", "Admin"]], ad: (MENU[+h.split("-")[2]] || MENU[0])[0], alt: "", renk: "#0f578a" }; const b = bul(YUV[k] || k); if (!b) return null; const alt = YUV[k] && $("#yp .acb")?.textContent; return { yol: [["panel", "Admin"], ...(alt ? [["panel-" + YUV[k], b.oge[1]]] : [])], ad: alt || b.oge[1], alt: alt ? "" : b.oge[2], renk: "#0f578a" }; });
 
 App.yonetim = {
   grafikler, kur, rpc,

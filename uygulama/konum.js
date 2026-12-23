@@ -2,7 +2,7 @@
 {
 const app_ = document.getElementById("app");
 let kutu = document.getElementById("konum"); if (!kutu) { kutu = document.createElement("div"); kutu.id = "konum"; kutu.hidden = true; app_.before(kutu); }
-const AD = { deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemem", gorunum: "Ayarlar", profil: "Profil", hesap: "Profil", panel: "Yönetici paneli", iletisim: "İletişim", istek: "İstek", sohbet: "Mesajlar", cevrim: "Çevrim içi", uyeler: "Üyeler", rehber: "Üyeler", tarih: "Tarihte bugün", canli: "Şu anki ziyaretçiler", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", bildirim: "Bildirimler", kitaplar: "Kitaplarım", duyurular: "Bildirimler ve duyurular", yayinla: "Bildirim yayınla", yukle: "Uygulamayı yükle", gizlilik: "Gizlilik" };
+const AD = { deneme: "Deneme sınavları", sozluk: "Sözlük", harita: "Haritalar", oyunlar: "Oyunlar", sor: "Sor Bilgin", yanlislar: "Yanlışlarım", ilerleme: "İlerlemem", gorunum: "Ayarlar", profil: "Profil", hesap: "Profil", panel: "Admin", iletisim: "İletişim", istek: "İstek", sohbet: "Mesajlar", cevrim: "Çevrim içi", uyeler: "Üyeler", rehber: "Üyeler", tarih: "Tarihte bugün", canli: "Şu anki ziyaretçiler", kilavuz: "Kullanım rehberi", yenilikler: "Güncellemeler", bildirim: "Bildirimler", kitaplar: "Kitaplarım", duyurular: "Bildirimler ve duyurular", yayinla: "Bildirim yayınla", yukle: "Uygulamayı yükle", gizlilik: "Gizlilik" };
 const KALP = `<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 16 2.5 12.4 2.5 8.9A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.3c0 3.5-2.5 7.1-9.5 11.6z"/></svg>`;
 
 // ---- Beğeniler
@@ -33,7 +33,13 @@ document.addEventListener("click", e => {
 
 // ---- Konum yolu ve başlık kutusu
 const yazi = e => e ? (e.querySelector(":scope > span:last-child") || e).textContent.trim() : "";
+// Admin çerçevesinde "Ana Sayfa" Admin'in ana sayfasıdır; uygulamaya sağ üstteki "Uygulama" düğmesiyle dönülür.
 function bilgi() {
+  const x = bilgi_(); if (!x || !document.documentElement.classList.contains("yonet")) return x;
+  if (location.hash === "#panel") return { ...x, yol: [], ad: "Ana Sayfa", alt: "Admin", renk: "#0f578a" };
+  return { ...x, yol: [["panel", "Ana Sayfa"], ...x.yol.filter(y => y[0] !== "panel" && y[0] !== "ana")] };
+}
+function bilgi_() {
   const h = location.hash.slice(1), ders = DERS.find(d => d.id === h), t = Object.hasOwn(KONU, h) ? KONU[h] : null;
   if (!App.uye) return null;
   let ek = null; if (!ders && !t) for (const f of App.konumEk || []) if (ek = f(h)) break;
@@ -59,7 +65,7 @@ function bilgi() {
   } else {
     const uye = h.startsWith("uye-"), ic = /^sohbet[-/]/.test(h), kok = uye ? "rehber" : ic ? "sohbet" : h;
     // Üye sayfasında yol, geldiğin listeye döner; konuşmada Mesajlar'a.
-    if (uye) { yol.push(App.uye.rol === "yonetici" ? ["panel", "Yönetici paneli"] : ["rehber", "Üyeler"]); ad = app_.querySelector(".pk h2 .nk")?.textContent || "Üye"; }
+    if (uye) { yol.push(App.uye.rol === "yonetici" ? ["panel", "Admin"] : ["rehber", "Üyeler"]); ad = app_.querySelector(".pk h2 .nk")?.textContent || "Üye"; }
     if (ic) yol.push(["sohbet", "Mesajlar"]);
     if (ic) ad = h === "sohbet-denetim" ? "Mesaj denetimi" : app_.querySelector("#sb .pk h2")?.textContent || "Konuşma";
     // Sözlük ve harita içindeki alt sayfa: bir üstü, o bölümün girişidir.
