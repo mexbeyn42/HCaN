@@ -52,7 +52,7 @@ function esle() {
   if (o.ben.sira && !l.some(x => x.k === o.ben.k)) l.push(kisi(o.ben.k, { ...o.ben, kur: o.kur }));
   const yeni = l.some(x => !o.kisiler.some(y => y.k === x.k));
   o.kisiler = l.sort((a, b) => b.kur - a.kur || a.sira - b.sira || (a.k < b.k ? -1 : 1));
-  if (!o.ben.sira) return; if (yeni) yay(true); // yeni gelen odanın son halini hemen öğrenir
+  if (!o.ben.sira) return; if (yeni) { yay(true); if (o.kisiler.some(x => x.uid && !fotolar[x.uid])) cevrimAl().then(() => { if (oda === o) ciz(); }, () => {}); } // yeni gelen odanın son halini hemen öğrenir
   const y = o.kisiler.findIndex(x => x.k === o.ben.k); if (y < 0) return; if (y >= EN_COK) return dolu();
   // Kurucunun seçimi ve başlattığı tur
   const s0 = o.kisiler[0]; if (!kurucu() && s0.secim) o.ben.secim = s0.secim;
@@ -67,10 +67,12 @@ function ciz() {
   if (o.durum === "bekle" && !o.kisiler.some(x => x.tur === o.tur && !x.bit)) o.durum = "lobi";
   lobi();
 }
-const resim = x => App.kisi?.avatar ? App.kisi.avatar(x.uid, x.ad) : `<span class="av">${esc(x.ad.charAt(0))}</span>`;
+// Resim: üyenin profil resmi (çevrim içi listesinden), yoksa adının baş harfi
+const fotolar = {};
+const resim = x => fotolar[x.uid] && App.kisi?.nokta ? App.kisi.nokta(x.uid, `<img class="av" src="${fotolar[x.uid]}" alt="">`) : App.kisi?.avatar ? App.kisi.avatar(x.uid, x.ad) : `<span class="av">${esc(x.ad.charAt(0))}</span>`;
 const liste = (l, bekle) => `<ul class="oda-l">${l.map((x, i) => `<li style="--c:${RENK[i]}">${resim(x)}<b>${esc(x.ad)}${x.k === oda.ben.k ? " (sen)" : ""}</b><small>${i || bekle ? "" : "Kurucu"}${x.gal ? ` 🏆 ${x.gal}` : ""}</small></li>`).join("")}</ul>`;
 function lobi() {
-  const o = oda, el = $("#oda"); if (!el) return; const P = oyuncular(), k = kurucu(), s = o.ben.secim || { id: "bilgi", z: 0 }, imza = JSON.stringify([P.map(x => [x.k, x.ad, x.gal]), s, k, o.durum]);
+  const o = oda, el = $("#oda"); if (!el) return; const P = oyuncular(), k = kurucu(), s = o.ben.secim || { id: "bilgi", z: 0 }, imza = JSON.stringify([P.map(x => [x.k, x.ad, x.gal, !!fotolar[x.uid]]), s, k, o.durum]);
   if (el.dataset.i === imza) return; el.dataset.i = imza;
   const arama = $("#od-a")?.value || "", [ad, si, , ac] = OYUN[s.id];
   el.innerHTML = `<div class="oda-kod"><small>Oda kodu</small><b>${o.kod}</b><button type="button" id="od-p">Kodu paylaş</button></div>
@@ -100,7 +102,7 @@ async function cagirTikla(e, o) {
   try { await davetEt(b.dataset.u); o.cagri.add(b.dataset.u); b.textContent = "Çağrıldı ✓"; setTimeout(() => { o.cagri.delete(b.dataset.u); if (b.isConnected) { b.disabled = false; b.textContent = "Yeniden çağır"; } }, 3e4); } catch (x) { b.disabled = false; b.textContent = x.message.slice(0, 60); }
 }
 let sonListe = null;
-const cevrimAl = async () => { const { data, error } = await SB().rpc("emir_canli"); if (error) throw error; const l = data.l.filter(x => x.id !== App.uye?.id && data.simdi - x.son < 150); sonListe = [Date.now(), App.uye?.id, l]; return l; };
+const cevrimAl = async () => { const { data, error } = await SB().rpc("emir_canli"); if (error) throw error; const l = data.l.filter(x => x.id !== App.uye?.id && data.simdi - x.son < 150); for (const x of data.l) if (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "")) fotolar[x.id] = x.foto; sonListe = [Date.now(), App.uye?.id, l]; return l; };
 const yuz = x => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.foto || "") ? `<img class="av" src="${x.foto}" alt="">` : `<span class="av">${esc((x.nick || x.ad).charAt(0).toLocaleUpperCase("tr"))}</span>`;
 const ROLAD = { ogrenci: "Öğrenci", ebeveyn: "Veli", ogretmen: "Öğretmen", yonetici: "Yönetici" };
 /** Çevrim içi üyeleri el içinde gösterir ve 20 saniyede bir yeniler. o yoksa (Oyunlar sayfası) çağrı yeni oda açar. */
