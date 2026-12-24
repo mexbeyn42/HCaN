@@ -5,7 +5,7 @@ namespace TekBilgin\Tema\Admin\Controller;
 use XF\Admin\Controller\AbstractController;
 use XF\Mvc\ParameterBag;
 
-/** Yönetim menüsündeki kısa yol: varsayılan temanın "Tek Bilgin" ayar sayfasını açar. */
+/** Yönetim menüsündeki kısa yollar: varsayılan temanın "Tek Bilgin" ayar sayfalarını açar. */
 class Tema extends AbstractController
 {
 	protected function preDispatchController($action, ParameterBag $params)
@@ -15,7 +15,17 @@ class Tema extends AbstractController
 
 	public function actionIndex()
 	{
+		return $this->ac('tbTema');
+	}
+
+	public function actionOnek()
+	{
+		return $this->ac('tbOnek');
+	}
+
+	protected function ac(string $grup)
+	{
 		$tema = $this->app->em()->find('XF:Style', $this->options()->defaultStyleId);
-		return $this->redirect($this->buildLink('styles/style-properties/group', $tema, ['group' => 'tbTema']), '');
+		return $this->redirect($this->buildLink('styles/style-properties/group', $tema, ['group' => $grup]), '');
 	}
 }

@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="option_group.tbRozet" version_id="1020070" version_string="1.2.0"><![CDATA[Tek Rozet]]></phrase>
-  <phrase title="option_group_description.tbRozet" version_id="1020070" version_string="1.2.0"><![CDATA[On başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.]]></phrase>
-  <phrase title="option.tbRozetGrup" version_id="1020070" version_string="1.2.0"><![CDATA[Özel rozet verilen gruplar]]></phrase>
-  <phrase title="option_explain.tbRozetGrup" version_id="1020070" version_string="1.2.0"><![CDATA[grup numarası=rozet adı, virgülle ayrılır.]]></phrase>
-  <phrase title="cron_entry.tbRozetSaatlik" version_id="1020070" version_string="1.2.0"><![CDATA[Tek Rozet: saatlik sayım]]></phrase>
+  <phrase title="option_group.tbRozet" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Rozet]]></phrase>
+  <phrase title="option_group_description.tbRozet" version_id="1030070" version_string="1.3.0"><![CDATA[On başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.]]></phrase>
+  <phrase title="option.tbRozetMini" version_id="1030070" version_string="1.3.0"><![CDATA[Mesajda kaç rozet görünsün]]></phrase>
+  <phrase title="option_explain.tbRozetMini" version_id="1030070" version_string="1.3.0"><![CDATA[0 yazılırsa mesajlarda rozet çıkmaz.]]></phrase>
+  <phrase title="option.tbRozetDuzey" version_id="1030070" version_string="1.3.0"><![CDATA[Mesajda hangi düzeyler görünsün]]></phrase>
+  <phrase title="option_explain.tbRozetDuzey" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbRozetPuan" version_id="1030070" version_string="1.3.0"><![CDATA[Profilde puan yazsın]]></phrase>
+  <phrase title="option_explain.tbRozetPuan" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbRozetKonu" version_id="1030070" version_string="1.3.0"><![CDATA[Profilde çok okunan konu sayısı]]></phrase>
+  <phrase title="option_explain.tbRozetKonu" version_id="1030070" version_string="1.3.0"><![CDATA[0 yazılırsa liste çıkmaz.]]></phrase>
+  <phrase title="option.tbRozetOncu" version_id="1030070" version_string="1.3.0"><![CDATA[Öncü üye rozeti ilk kaç üyeye]]></phrase>
+  <phrase title="option_explain.tbRozetOncu" version_id="1030070" version_string="1.3.0"><![CDATA[0 yazılırsa bu rozet kalkar.]]></phrase>
+  <phrase title="option.tbRozetGrup" version_id="1030070" version_string="1.3.0"><![CDATA[Özel rozet verilen gruplar]]></phrase>
+  <phrase title="option_explain.tbRozetGrup" version_id="1030070" version_string="1.3.0"><![CDATA[grup numarası=rozet adı, virgülle ayrılır.]]></phrase>
+  <phrase title="cron_entry.tbRozetSaatlik" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Rozet: saatlik sayım]]></phrase>
 </phrases>

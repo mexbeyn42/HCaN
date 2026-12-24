@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbPaylas" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbTema" display_order="10"/>
+  </option>
+  <option option_id="tbPaylasResim" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>https://www.tkbilgin.com/wp-content/uploads/2026/12/tekbilgin-kapak.webp</default_value>
+    <relation group_id="tbTema" display_order="20"/>
+  </option>
+  <option option_id="tbPaylasEn" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>200</default_value>
+    <edit_format_params>min=0
+max=1200
+step=50</edit_format_params>
+    <relation group_id="tbTema" display_order="30"/>
+  </option>
+  <option option_id="tbPaylasDis" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbTema" display_order="40"/>
+  </option>
+  <option option_id="tbPaylasHaric" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbTema" display_order="50"/>
+  </option>
+  <option option_id="tbPaylasKart" edit_format="radio" data_type="string" advanced="0">
+    <default_value>summary_large_image</default_value>
+    <edit_format_params>summary_large_image=Büyük resim
+summary=Küçük resim</edit_format_params>
+    <relation group_id="tbTema" display_order="60"/>
+  </option>
+</options>

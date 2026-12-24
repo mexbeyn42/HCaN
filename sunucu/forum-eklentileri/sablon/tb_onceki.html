@@ -1,0 +1,19 @@
+<xf:macro id="kutu" arg-konu="!" arg-yer="!">
+<xf:set var="$o" value="{$xf.options}" />
+<xf:if is="$o.tbOs && ($o.tbOsYer ?: 'ilk') == $yer">
+	<xf:set var="$tbO" value="{{ tb_komsu($konu) }}" />
+	<xf:if is="$tbO">
+	<xf:css src="tb_benzer.less" />
+	<nav class="tby{{ $yer == 'ilk' ? '' : ' block' }}{{ $o.tbOsMobil ? '' : ' tby--g' }}" aria-label="Diğer konular">
+		<xf:foreach loop="$tbO" key="$y" value="$x"><xf:macro id="kart" arg-x="{$x}" arg-y="{$y}" /></xf:foreach>
+	</nav>
+	</xf:if>
+</xf:if>
+</xf:macro>
+<xf:macro id="kart" arg-x="!" arg-y="!">
+	<xf:set var="$o" value="{$xf.options}" />
+	<a href="{{ link('threads', $x.t) }}" class="tby-k tby-{$y}">
+		<xf:if is="$o.tbOsResim"><span class="tby-r"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="" width="84" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></span></xf:if>
+		<span class="tby-m"><small>{{ $y == 'once' ? $o.tbOsOnceki : $o.tbOsSonraki }}</small><b>{$x.t.title}</b><xf:if is="$o.tbOsBilgi"><span>{$x.t.username} · {{ date($x.t.post_date, 'd.m.Y') }}</span></xf:if></span>
+	</a>
+</xf:macro>

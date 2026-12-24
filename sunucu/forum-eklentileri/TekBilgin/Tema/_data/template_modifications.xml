@@ -14,12 +14,17 @@
   </modification>
   <modification type="public" template="thread_view" modification_key="tb_seo_konu" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<xf:set var="\$ldJson"\s+value=.*?/>)#s]]></find>
-    <replace><![CDATA[$1<xf:if is="$ldJson"><xf:set var="$ldJson" value="{{ tb_seo_konu($ldJson, $thread, $xfskinsOgImg) }}" /></xf:if>]]></replace>
+    <replace><![CDATA[$1<xf:if is="$ldJson"><xf:set var="$ldJson" value="{{ tb_seo_konu($ldJson, $thread, $tbPy.url) }}" /></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_paylas" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:set var="$fpSnippet"]]></find>
+    <replace><![CDATA[<xf:set var="$tbPy" value="{{ tb_paylas($thread, $firstPost) }}" /><xf:if is="$tbPy.url"><xf:head option="metaOgImage"><meta property="og:image" content="{$tbPy.url}" /><xf:if is="$tbPy.en"><meta property="og:image:width" content="{$tbPy.en}" /><meta property="og:image:height" content="{$tbPy.boy}" /></xf:if><meta property="og:image:alt" content="{$thread.title}" /><meta name="twitter:image" content="{$tbPy.url}" /></xf:head></xf:if>
+<xf:set var="$fpSnippet"]]></replace>
   </modification>
   <modification type="public" template="thread_view" modification_key="tb_seo_makale" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<xf:page option="ldJsonHtml">]]></find>
     <replace><![CDATA[<xf:macro id="metadata_macros::metadata" arg-type="article" arg-shareUrl="{{ link('canonical:threads', $thread) }}" arg-canonicalUrl="{{ link('canonical:threads', $thread, {'page': $page}) }}" arg-description="{{ snippet($firstPost.message, 0, {'stripBbCode': true}) }}" />
-<xf:head option="tbKart"><meta name="twitter:card" content="summary_large_image" /></xf:head>
+<xf:head option="tbKart"><meta name="twitter:card" content="{{ $xf.options.tbPaylasKart ?: 'summary_large_image' }}" /></xf:head>
 <xf:head option="tbMakale"><meta property="article:published_time" content="{{ date($thread.post_date, 'c') }}" />
 <meta property="article:modified_time" content="{{ date($thread.last_post_date, 'c') }}" />
 <meta property="article:section" content="{$forum.title}" />
@@ -91,19 +96,19 @@
   </modification>
   <modification type="public" template="node_list_forum" modification_key="tb_bolum_simge_forum" description="[Tek Tema]" execution_order="1100" enabled="1" action="preg_replace">
     <find><![CDATA[#<img src="\{\{ base_url\(\$iconValue\) \}\}"[^>]*/>#]]></find>
-    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="36" height="36" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
+    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="{{ property('tbSimgeBoy') ?: 36 }}" height="{{ property('tbSimgeBoy') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
   </modification>
   <modification type="public" template="node_list_link_forum" modification_key="tb_bolum_simge_link_forum" description="[Tek Tema]" execution_order="1100" enabled="1" action="preg_replace">
     <find><![CDATA[#<img src="\{\{ base_url\(\$iconValue\) \}\}"[^>]*/>#]]></find>
-    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="36" height="36" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
+    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="{{ property('tbSimgeBoy') ?: 36 }}" height="{{ property('tbSimgeBoy') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
   </modification>
   <modification type="public" template="node_list_page" modification_key="tb_bolum_simge_page" description="[Tek Tema]" execution_order="1100" enabled="1" action="preg_replace">
     <find><![CDATA[#<img src="\{\{ base_url\(\$iconValue\) \}\}"[^>]*/>#]]></find>
-    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="36" height="36" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
+    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="{{ property('tbSimgeBoy') ?: 36 }}" height="{{ property('tbSimgeBoy') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
   </modification>
   <modification type="public" template="node_list_search_forum" modification_key="tb_bolum_simge_search_forum" description="[Tek Tema]" execution_order="1100" enabled="1" action="preg_replace">
     <find><![CDATA[#<img src="\{\{ base_url\(\$iconValue\) \}\}"[^>]*/>#]]></find>
-    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="36" height="36" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
+    <replace><![CDATA[<img src="{{ property('tbGriSimge') ? base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') : base_url($iconValue) }}" width="{{ property('tbSimgeBoy') ?: 36 }}" height="{{ property('tbSimgeBoy') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace('gri/','')" />]]></replace>
   </modification>
   <modification type="public" template="node_list_forum" modification_key="tb_bolum_aciklama" description="[Tek Tema]" execution_order="990" enabled="1" action="preg_replace">
     <find><![CDATA[#<a href="\{\{ link\(\'forums\', \$node\) \}\}" data-xf-init=.*?</h3>.*?(?=\s*<div class="node-meta">)#s]]></find>
@@ -127,8 +132,8 @@
   <modification type="public" template="node_list_category" modification_key="tb_bolum_baslik" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<h2 class="block-header">\s*(<a href="[^\n]*</a>)\s*(?:<xf:if is="\{\$node\.description\}">[^\n]*</xf:if>\s*)?</h2>\s*<div class="block-body">(.*?)</div>\s*</div>\s*</div>\s*</xf:macro>#s]]></find>
     <replace><![CDATA[<xf:set var="$tbK" value="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />
-			<xf:set var="$tbA" value="{{ !property('tbDaralt') || !is_toggled('_node-' . $node.node_id) }}" />
-			<h2 class="block-header tbc"><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg>
+			<xf:set var="$tbA" value="{{ !property('tbDaralt') || tb_kat_acik($node.node_id) }}" />
+			<h2 class="block-header tbc"><xf:if is="property('tbKatSimge')"><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg></xf:if>
 				<div class="block-header--left">$1<xf:if is="property('tbAciklama') && $node.description"><span class="block-desc">{$node.description|raw}</span></xf:if></div>
 				<xf:if is="property('tbDaralt')"><span class="collapseTrigger collapseTrigger--block{{ $tbA ? ' is-active' : '' }}" role="button" tabindex="0" aria-label="Aç veya kapat" data-xf-click="toggle" data-target=".block--category{$node.node_id} .block-body" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_node-{$node.node_id}"></span></xf:if>
 			</h2>
@@ -164,7 +169,11 @@
   </modification>
   <modification type="public" template="bb_code_tag_spoiler" modification_key="tb_spoiler" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#\{\{ phrase\(\'spoiler\'\) \}\}<xf:if is="\$title">: (<span class="bbCodeSpoiler-button-title">\{\$title\}</span>)</xf:if>#]]></find>
-    <replace><![CDATA[<xf:if is="property('tbSpoiler')"><xf:if is="$title">$1<xf:else />{{ phrase('see_more') }}</xf:if><xf:else />{{ phrase('spoiler') }}<xf:if is="$title">: $1</xf:if></xf:if>]]></replace>
+    <replace><![CDATA[<xf:if is="property('tbSpoiler')"><xf:if is="$title">$1<xf:else />{{ property('tbSpoilerYazi') ?: phrase('see_more') }}</xf:if><xf:else />{{ phrase('spoiler') }}<xf:if is="$title">: $1</xf:if></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="bb_code_tag_spoiler" modification_key="tb_spoiler_acik" description="[Tek Tema]" execution_order="1010" enabled="1" action="preg_replace">
+    <find><![CDATA[#class="bbCodeSpoiler-(button|content)(?=["{])#]]></find>
+    <replace><![CDATA[$0{{ property('tbSpoilerAcik') ? ' is-active' : '' }}]]></replace>
   </modification>
   <modification type="public" template="forum_view" modification_key="tb_konu_ac_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<xf:pageaction if="\$forum\.canCreateThread\(\).*?</xf:pageaction>#s]]></find>
@@ -179,10 +188,10 @@
   </modification>
   <modification type="public" template="forum_view" modification_key="tb_sabit_bar" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<div class="structItemContainer-group structItemContainer-group--sticky">)#]]></find>
-    <replace><![CDATA[$1<xf:macro id="tb_tema_ek::bar" arg-tur="sabit" />]]></replace>
+    <replace><![CDATA[$1<xf:macro id="tb_tema_ek::bar" arg-tur="sabit" arg-n="{$stickyThreads|count}" />]]></replace>
   </modification>
   <modification type="public" template="forum_view" modification_key="tb_normal_bar" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<div class="structItemContainer-group js-threadList">)(\s*<xf:if is="\$threads is not empty">)#]]></find>
-    <replace><![CDATA[<xf:if is="$stickyThreads is not empty"><xf:macro id="tb_tema_ek::bar" arg-tur="normal" /></xf:if>$1$2]]></replace>
+    <replace><![CDATA[<xf:if is="$stickyThreads is not empty"><xf:macro id="tb_tema_ek::bar" arg-tur="normal" arg-n="{$total}" /></xf:if>$1$2]]></replace>
   </modification>
 </template_modifications>

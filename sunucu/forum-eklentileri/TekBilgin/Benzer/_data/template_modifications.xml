@@ -3,6 +3,14 @@
   <modification type="public" template="thread_view" modification_key="tb_benzer" description="[Tek Benzer Konular]" execution_order="10" enabled="1" action="str_replace">
     <find><![CDATA[<xf:extension id="below_quick_reply"></xf:extension>]]></find>
     <replace><![CDATA[<xf:extension id="below_quick_reply"></xf:extension>
-<xf:include template="tb_benzer" />]]></replace>
+<xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="ust" /><xf:include template="tb_benzer" /><xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="alt" />]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_onceki" description="[Tek Benzer Konular]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:extension id="messages_block_body_after_post"></xf:extension>]]></find>
+    <replace><![CDATA[<xf:extension id="messages_block_body_after_post"></xf:extension><xf:if is="$post.post_id == $thread.first_post_id"><xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="ilk" /></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_onceki_sabit" description="[Tek Benzer Konular]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:extension id="above_messages_below_pinned"></xf:extension>]]></find>
+    <replace><![CDATA[<xf:extension id="above_messages_below_pinned"></xf:extension><xf:if is="$pinnedPost && $page == 1"><xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="ilk" /></xf:if>]]></replace>
   </modification>
 </template_modifications>

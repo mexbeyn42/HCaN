@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_rozet_profil" version_id="1020070" version_string="1.2.0"><![CDATA[<xf:set var="$tbR" value="{{ tb_rozet($user) }}" />
+  <template type="public" title="tb_rozet_profil" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:set var="$tbR" value="{{ tb_rozet($user) }}" />
 <xf:if is="$tbR">
 <xf:css src="tb_rozet.less" />
 <xf:set var="$tbS" value="{{ base_url('js/tekbilgin/rozet.svg?v=2') }}" />
 <div class="tbr">
-	<h3>Başarı rozetleri <small>{$tbR.kazanilan}/10 · {$tbR.puan|number} puan</small></h3>
+	<h3>Başarı rozetleri <small>{$tbR.kazanilan}/10<xf:if is="$xf.options.tbRozetPuan"> · {$tbR.puan|number} puan</xf:if></small></h3>
 	<ul class="tbr-g">
 		<xf:foreach loop="$tbR.rozet" value="$x"><li class="tbr-d{$x.d}"><i class="tbr-i tbrr-{$x.k} tbr-d{$x.d}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i><div class="tbr-y"><b>{$x.ad}</b><span>{{ $x.duzey ?: 'Bronz için' }} · {$x.yazi}</span></div><div class="tbr-c"><i style="width:{$x.yuzde}%"></i></div></li></xf:foreach>
 	</ul>
-	<xf:set var="$tbK" value="{{ tb_uye_konu($user) }}" />
+	<xf:set var="$tbK" value="{{ $xf.options.tbRozetKonu ? tb_uye_konu($user, $xf.options.tbRozetKonu) : [] }}" />
 	<xf:if is="$tbK">
 		<h3>En çok okunan konuları</h3>
 		<ul class="tbr-k"><xf:foreach loop="$tbK" value="$t"><li><a href="{{ link('threads', $t) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><span><xf:fa icon="fa-eye" /> {$t.view_count|number_short} · <xf:fa icon="fa-comment" /> {$t.reply_count|number_short}</span></li></xf:foreach></ul>
@@ -17,7 +17,7 @@
 </div>
 </xf:if>
 ]]></template>
-  <template type="public" title="tb_rozet_mini" version_id="1020070" version_string="1.2.0"><![CDATA[<xf:if is="$user.user_id">
+  <template type="public" title="tb_rozet_mini" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:if is="$user.user_id">
 	<xf:set var="$tbR" value="{{ tb_rozet($user, true) }}" />
 	<xf:if is="$tbR">
 		<xf:css src="tb_rozet.less" />
@@ -25,7 +25,7 @@
 	</xf:if>
 </xf:if>
 ]]></template>
-  <template type="public" title="tb_rozet.less" version_id="1020070" version_string="1.2.0"><![CDATA[.tbr-i { --a: #1f73b7; --c: #6b7683; position: relative; flex: 0 0 auto; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-bottom: 3px solid var(--c); border-radius: 3px; background: var(--a); color: #fff; }
+  <template type="public" title="tb_rozet.less" version_id="1030070" version_string="1.3.0"><![CDATA[.tbr-i { --a: #1f73b7; --c: #6b7683; position: relative; flex: 0 0 auto; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-bottom: 3px solid var(--c); border-radius: 3px; background: var(--a); color: #fff; }
 .tbr-i svg { width: 58%; height: 58%; }
 // her rozetin kendi rengi, alt çizgi düzeyi gösterir
 .tbrr-k { --a: #b3470f; }

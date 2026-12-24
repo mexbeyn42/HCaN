@@ -6,17 +6,20 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
-		$templater->addFunction('tb_benzer', function ($t, &$escape, $konu)
+		foreach (['tb_benzer' => 'getir', 'tb_komsu' => 'komsu'] AS $ad => $is)
 		{
-			try
+			$templater->addFunction($ad, function ($t, &$escape, $konu) use ($is)
 			{
-				return $konu instanceof \XF\Entity\Thread ? Liste::getir($konu) : [];
-			}
-			catch (\Throwable $e)
-			{
-				\XF::logException($e, false, 'Benzer konular: ');
-				return [];
-			}
-		});
+				try
+				{
+					return $konu instanceof \XF\Entity\Thread ? Liste::$is($konu) : [];
+				}
+				catch (\Throwable $e)
+				{
+					\XF::logException($e, false, 'Benzer konular: ');
+					return [];
+				}
+			});
+		}
 	}
 }

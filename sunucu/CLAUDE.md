@@ -1,6 +1,7 @@
 # Sunucu klasörü: çalışma ayarı
 
 ## Az token harcama
+- Önce içeri bak: depo, bu dosya, eldeki betikler. Dışarıdan bilgi çekme ve canlıdan döküm alma en son çare.
 - Çıktıyı kıs: `| head -40`, `| cut -c1-200`; sayfa kaynağı, şablon ya da günlük bütün hâlde ekrana basılmaz, aranan parça alınır.
 - Bir dosya bir kez okunur; büyük dosyada önce `grep -n`, sonra yalnız ilgili satırlar.
 - İşler tek komutta toplanır, bağımsız olanlar aynı anda çalışır.
@@ -25,11 +26,13 @@
 - `android/chrome/` Chrome tabanlı üç uygulama (`yap.sh`) · `android/bagimsiz/` Chrome'suz sürümler · `logo/` K işareti düzeltilmiş logo
 
 ## Durum (24 Aralık 2026, akşam)
-- Yayında: Tek Tema 1.2.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer dört eklenti 1.2.0, Tek Download 1.0.9, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 96, konu 96, blog 98.
+- Yayında: Tek Tema 1.3.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer dört eklenti 1.3.0, Tek Kalkan 1.1.0 (artık kurulu eklenti; önceden kayıtları sahipsizdi, "Yüklenebilir" görünüyordu), Tek Download 1.0.9, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 96, konu 96, blog 98.
 - Stil 15'in `extra.less` dosyasının sonunda yalnız `include('tb_tema.less')` vardır. Ana renkler stil 15'in paletindedir. Tarih biçimi `d.m.Y`.
 - Yalnız pasif, kaldırılmadı: BassMan/SpoilerTitle, HeBeLe/ForumCategory, JUM/WHV, XENMS/UserAvatarBorder, XenGenTr/XGTGlobalikonSistemi, XenGenTr/XGTSabitNormalKonuBari, XFSkins/MatchedThreads, XenGenTr/XGTOnekTasarimlari. Görevlerini kendi eklentilerimiz yapar.
 - Yapısal veri `TekBilgin/Tema/Seo.php`: ana sayfa kurum ve site, bölümde konu listesi, konuda resim ve güncelleme tarihi. Gizli kelime konmaz (Google cezası). Benzer konu sekmeleri JavaScript kullanmaz; anahtar kelimeler kapalı `details` içindedir.
-- XFSkins/OpenGraphImage konu sayfasındaki `metadata_macros::metadata` satırını siler; `tb_seo_makale` onu geri basar. Kaldırma.
+- XFSkins/OpenGraphImage ve PrevNextThread pasif (silinmedi). Yerlerine: paylaşım resmi `Tema/Paylas.php` (Seçenekler > Tek Tema), önceki/sonraki konu `Benzer/Liste.php komsu()` + `tb_onceki`. OpenGraphImage yeniden açılırsa `metadata_macros::metadata` satırını siler; `tb_seo_makale` onu geri basar, kaldırma.
+- Ön ek ve afiş renk/simge/hareket ayarı: Görünüm > Ön Ek ve Afiş Ayarları (`O_OZ`). LESS özel değişkenine renk `--z: @xf-ad` diye yazılır, `var(--xf-ad)` yalnız HSL sayıları verir. Şablonda `a || b ? x : y` parantezsiz yanlış çalışır.
+- VirusTotal: kayıtlı hesabın günlük hakkı 1 istek (normali 500); 254 dosya sırada. Kod sağlam, çözüm hesap tarafında.
 - Telefonda bölüm satırında son konular gizlidir (ayar: tbKonuMobil). Konu bilgisi satırı ilk mesajın üstündedir (`tb_tema_ek::konubilgi`).
 - Yedek: `~/bilgin-tasima/24aralik-gece-oncesi`, `25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
 - Etiketsiz 153 eski konuya anahtar kelime eklendi. "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.

@@ -1,0 +1,1346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="tbOnBicim" group_name="tbOnek" title="Köşeler" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekGenel" display_order="10">
+    <value><![CDATA["2px"]]></value>
+    <value_parameters><![CDATA[0=Köşeli
+2px=Az yuvarlak
+6px=Yuvarlak
+99px=Hap]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnDolgu" group_name="tbOnek" title="Dolgu" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekGenel" display_order="20">
+    <value><![CDATA["dolu"]]></value>
+    <value_parameters><![CDATA[dolu=Dolu renk
+acik=Açık zemin, renkli yazı
+cerceve=Yalnız çerçeve]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnParlak" group_name="tbOnek" title="Hafif parlaklık ve alt gölge" description="" property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="30">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbOnBoy" group_name="tbOnek" title="Ön ek yüksekliği (piksel)" description="16 ile 30 arası." property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="40">
+    <value><![CDATA[19]]></value>
+  </style_property>
+  <style_property property_name="tbOnPunto" group_name="tbOnek" title="Ön ek yazı boyu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="50">
+    <value><![CDATA[11]]></value>
+  </style_property>
+  <style_property property_name="tbOnBuyuk" group_name="tbOnek" title="Yazı büyük harf olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="60">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbOnSimge" group_name="tbOnek" title="Simge görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="70">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbOnTek" group_name="tbOnek" title="Telefonda konu listesinde yalnız simge kalsın" description="Başlıklara daha çok yer açar." property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="80">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbOnHareket" group_name="tbOnek" title="Simgenin hareketi" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekGenel" display_order="90">
+    <value><![CDATA["salla"]]></value>
+    <value_parameters><![CDATA[salla=Sallanma
+nabiz=Büyüyüp küçülme
+zipla=Zıplama
+don=Dönme
+yok=Hareketsiz]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnSure" group_name="tbOnek" title="Hareketin süresi (saniyenin onda biri)" description="24 yazılırsa 2,4 saniye." property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="100">
+    <value><![CDATA[24]]></value>
+  </style_property>
+  <style_property property_name="tbOnSurekli" group_name="tbOnek" title="Listede de sürekli oynasın" description="Kapalıyken listede iki kez oynar ve durur." property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="110">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbOnS1" group_name="tbOnek" title="Nasıl Yapılır?: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek1" display_order="120">
+    <value><![CDATA["wrench"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ1" group_name="tbOnek" title="Nasıl Yapılır?: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek1" display_order="130">
+    <value><![CDATA[{"default": "#f7b500"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY1" group_name="tbOnek" title="Nasıl Yapılır?: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek1" display_order="140">
+    <value><![CDATA["#1d1500"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS2" group_name="tbOnek" title="Nedir?: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek2" display_order="150">
+    <value><![CDATA["book-open"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ2" group_name="tbOnek" title="Nedir?: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek2" display_order="160">
+    <value><![CDATA[{"default": "#c62828"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY2" group_name="tbOnek" title="Nedir?: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek2" display_order="170">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS3" group_name="tbOnek" title="Root: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek3" display_order="180">
+    <value><![CDATA["key-round"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ3" group_name="tbOnek" title="Root: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek3" display_order="190">
+    <value><![CDATA[{"default": "#9bc31c"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY3" group_name="tbOnek" title="Root: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek3" display_order="200">
+    <value><![CDATA["#1d1500"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS4" group_name="tbOnek" title="Yardım: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek4" display_order="210">
+    <value><![CDATA["life-buoy"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ4" group_name="tbOnek" title="Yardım: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek4" display_order="220">
+    <value><![CDATA[{"default": "#1b7a2b"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY4" group_name="tbOnek" title="Yardım: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek4" display_order="230">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS5" group_name="tbOnek" title="Duyuru: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek5" display_order="240">
+    <value><![CDATA["megaphone"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ5" group_name="tbOnek" title="Duyuru: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek5" display_order="250">
+    <value><![CDATA[{"default": "#b71c1c"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY5" group_name="tbOnek" title="Duyuru: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek5" display_order="260">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS6" group_name="tbOnek" title="Fix: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek6" display_order="270">
+    <value><![CDATA["bandage"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ6" group_name="tbOnek" title="Fix: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek6" display_order="280">
+    <value><![CDATA[{"default": "#b3470f"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY6" group_name="tbOnek" title="Fix: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek6" display_order="290">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS7" group_name="tbOnek" title="Rom: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek7" display_order="300">
+    <value><![CDATA["cpu"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ7" group_name="tbOnek" title="Rom: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek7" display_order="310">
+    <value><![CDATA[{"default": "#1c2430"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY7" group_name="tbOnek" title="Rom: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek7" display_order="320">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS8" group_name="tbOnek" title="Wallpaper: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek8" display_order="330">
+    <value><![CDATA["image"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ8" group_name="tbOnek" title="Wallpaper: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek8" display_order="340">
+    <value><![CDATA[{"default": "#12b5e5"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY8" group_name="tbOnek" title="Wallpaper: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek8" display_order="350">
+    <value><![CDATA["#1d1500"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS9" group_name="tbOnek" title="TWRP: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek9" display_order="360">
+    <value><![CDATA["rotate-ccw"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ9" group_name="tbOnek" title="TWRP: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek9" display_order="370">
+    <value><![CDATA[{"default": "#66707d"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY9" group_name="tbOnek" title="TWRP: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek9" display_order="380">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS10" group_name="tbOnek" title="Kernel: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek10" display_order="390">
+    <value><![CDATA["layers"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ10" group_name="tbOnek" title="Kernel: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek10" display_order="400">
+    <value><![CDATA[{"default": "#37474f"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY10" group_name="tbOnek" title="Kernel: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek10" display_order="410">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS11" group_name="tbOnek" title="Magisk: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek11" display_order="420">
+    <value><![CDATA["wand-sparkles"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ11" group_name="tbOnek" title="Magisk: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek11" display_order="430">
+    <value><![CDATA[{"default": "#0f8b84"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY11" group_name="tbOnek" title="Magisk: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek11" display_order="440">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS12" group_name="tbOnek" title="İpuçları: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek12" display_order="450">
+    <value><![CDATA["lightbulb"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ12" group_name="tbOnek" title="İpuçları: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek12" display_order="460">
+    <value><![CDATA[{"default": "#c2450a"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY12" group_name="tbOnek" title="İpuçları: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek12" display_order="470">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS13" group_name="tbOnek" title="Farklar: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek13" display_order="480">
+    <value><![CDATA["git-compare"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ13" group_name="tbOnek" title="Farklar: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek13" display_order="490">
+    <value><![CDATA[{"default": "#b8094f"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY13" group_name="tbOnek" title="Farklar: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek13" display_order="500">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS14" group_name="tbOnek" title="Driver: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek14" display_order="510">
+    <value><![CDATA["usb"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ14" group_name="tbOnek" title="Driver: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek14" display_order="520">
+    <value><![CDATA[{"default": "#3a1c9e"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY14" group_name="tbOnek" title="Driver: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek14" display_order="530">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS15" group_name="tbOnek" title="Program: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek15" display_order="540">
+    <value><![CDATA["app-window"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ15" group_name="tbOnek" title="Program: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek15" display_order="550">
+    <value><![CDATA[{"default": "#a32424"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY15" group_name="tbOnek" title="Program: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek15" display_order="560">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS16" group_name="tbOnek" title="Haber: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek16" display_order="570">
+    <value><![CDATA["newspaper"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ16" group_name="tbOnek" title="Haber: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek16" display_order="580">
+    <value><![CDATA[{"default": "#7424b4"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY16" group_name="tbOnek" title="Haber: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek16" display_order="590">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnS17" group_name="tbOnek" title="Uygulama: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="Onek17" display_order="600">
+    <value><![CDATA["smartphone"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZ17" group_name="tbOnek" title="Uygulama: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek17" display_order="610">
+    <value><![CDATA[{"default": "#15508f"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnY17" group_name="tbOnek" title="Uygulama: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek17" display_order="620">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnSKurucu" group_name="tbOnek" title="Kurucu afişi: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="OnekKurucu" display_order="630">
+    <value><![CDATA["crown"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZKurucu" group_name="tbOnek" title="Kurucu afişi: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="OnekKurucu" display_order="640">
+    <value><![CDATA[{"default": "#b71c1c"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnYKurucu" group_name="tbOnek" title="Kurucu afişi: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekKurucu" display_order="650">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnSModerator" group_name="tbOnek" title="Moderatör afişi: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="OnekModerator" display_order="660">
+    <value><![CDATA["shield-check"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZModerator" group_name="tbOnek" title="Moderatör afişi: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="OnekModerator" display_order="670">
+    <value><![CDATA[{"default": "#1b7a2b"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnYModerator" group_name="tbOnek" title="Moderatör afişi: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekModerator" display_order="680">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnSPremium" group_name="tbOnek" title="Premium afişi: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="OnekPremium" display_order="690">
+    <value><![CDATA["gem"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZPremium" group_name="tbOnek" title="Premium afişi: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="OnekPremium" display_order="700">
+    <value><![CDATA[{"default": "#f7b500"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnYPremium" group_name="tbOnek" title="Premium afişi: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekPremium" display_order="710">
+    <value><![CDATA["#1d1500"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnSKayitli" group_name="tbOnek" title="Kayıtlı üye afişi: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="OnekKayitli" display_order="720">
+    <value><![CDATA["user-check"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZKayitli" group_name="tbOnek" title="Kayıtlı üye afişi: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="OnekKayitli" display_order="730">
+    <value><![CDATA[{"default": "#4a5a70"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnYKayitli" group_name="tbOnek" title="Kayıtlı üye afişi: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekKayitli" display_order="740">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnSMisafir" group_name="tbOnek" title="Misafir afişi: simge" description="" property_type="value" value_type="select" has_variations="0" value_group="OnekMisafir" display_order="750">
+    <value><![CDATA["user"]]></value>
+    <value_parameters><![CDATA[wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnZMisafir" group_name="tbOnek" title="Misafir afişi: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="OnekMisafir" display_order="760">
+    <value><![CDATA[{"default": "#5d6673"}]]></value>
+  </style_property>
+  <style_property property_name="tbOnYMisafir" group_name="tbOnek" title="Misafir afişi: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekMisafir" display_order="770">
+    <value><![CDATA["#fff"]]></value>
+    <value_parameters><![CDATA[#fff=Beyaz
+#1d1500=Koyu]]></value_parameters>
+  </style_property>
+</style_properties>

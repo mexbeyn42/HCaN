@@ -20,12 +20,23 @@ class Anahtar
 			$option->error('VirusTotal anahtarı 64 harf ve rakamdan oluşur. Baştan sona kopyalayıp yeniden yapıştır.', $option->option_id);
 			return false;
 		}
+		$hak = '';
+		if ($deger !== '')
+		{
+			[$kod, $gunluk] = Tarayici::vt()->hak($deger);
+			if ($kod === 401 || $kod === 404)
+			{
+				$option->error('VirusTotal bu anahtarı tanımadı. Hesabındaki API anahtarını yeniden kopyala.', $option->option_id);
+				return false;
+			}
+			$hak = $gunluk === null ? '' : ', günlük hak ' . $gunluk;
+		}
 		if (!Tarayici::vt()->anahtarYaz($deger))
 		{
 			$option->error('Anahtar kaydedilemedi: sunucudaki tek-download klasörüne yazılamıyor.', $option->option_id);
 			return false;
 		}
-		$deger = $deger === '' ? '' : 'Kayıtlı (sonu ' . substr($deger, -4) . ')';
+		$deger = $deger === '' ? '' : 'Kayıtlı (sonu ' . substr($deger, -4) . $hak . ')';
 		\XF::runOnce('tekDlTara', function ()
 		{
 			Tarayici::baslat();

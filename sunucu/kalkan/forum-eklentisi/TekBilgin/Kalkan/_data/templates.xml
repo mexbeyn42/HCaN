@@ -1,6 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="admin" title="tb_kalkan_index" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>Kalkan</xf:title>
+  <template type="admin" title="tb_kalkan_ayar" version_id="0"><![CDATA[<xf:title>Kalkan ayarları</xf:title>
+<xf:breadcrumb href="{{ link('tb-kalkan') }}">Kalkan</xf:breadcrumb>
+<xf:pageaction><xf:button href="{{ link('tb-kalkan') }}">Duruma dön</xf:button></xf:pageaction>
+<xf:include template="tb_kalkan_stil" />
+
+<xf:form action="{{ link('tb-kalkan/kaydet') }}" ajax="true" class="tbk">
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Koruma düzeyi <small>forum, blog ve Bilgin için</small></div>
+		<table class="tbk-tablo tbk-ayar">
+			<tr><th>Seçenek</th><th>Ne yapar</th></tr>
+			<tr class="is-iyi"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="mod" value="normal" {{ $a.mod == 'normal' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Normal</span></label></td><td>Aşağıdaki kurallar geçerlidir. Serbest ülkelere kontrol yalnız saldırı anında çıkar.</td></tr>
+			<tr class="is-orta"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="mod" value="siki" {{ $a.mod == 'siki' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Sıkı</span></label></td><td>Dışarıdan ilk kez gelen herkese, serbest ülkelere de kontrol çıkar.</td></tr>
+			<tr class="is-kotu"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="mod" value="kapali" {{ $a.mod == 'kapali' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Kapalı</span></label></td><td>Kalkan hiçbir şeyi durdurmaz.</td></tr>
+		</table>
+	</div>
+
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Doğrulama <small>kontrol sayfasının zorluğu</small></div>
+		<table class="tbk-tablo tbk-ayar">
+			<tr><th>Seçenek</th><th>Ne yapar</th></tr>
+			<tr class="is-iyi"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="zorluk" value="kolay" {{ $a.zorluk == 'kolay' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Kolay</span></label></td><td>Kendiliğinden geçer, fark edilmez.</td></tr>
+			<tr class="is-orta"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="zorluk" value="orta" {{ $a.zorluk == 'orta' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Orta</span></label></td><td>Kendiliğinden geçer, botlar için dört kat zor.</td></tr>
+			<tr class="is-kotu"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="zorluk" value="zor" {{ $a.zorluk == 'zor' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Zor</span></label></td><td>Ziyaretçinin düğmeye dokunması gerekir.</td></tr>
+			<tr><td class="ad"><b>Geçerlilik</b></td><td><xf:select name="gecis_gun" value="{$a.gecis_gun}">
+				<xf:option value="1">1 gün</xf:option><xf:option value="7">7 gün</xf:option><xf:option value="30">30 gün</xf:option>
+			</xf:select><small>Kontrolü geçene bu süre boyunca yeniden sorulmaz.</small></td></tr>
+		</table>
+	</div>
+
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Ülkeler <small>bir ülke yalnız bir listede olabilir</small></div>
+		<table class="tbk-tablo tbk-ayar">
+			<tr><th>Kural</th><th>Ülkeler</th></tr>
+			<tr class="is-iyi"><td class="ad"><b>Serbest</b><small>Kontrol sorulmaz.</small></td><td><small class="tbk-secili">Seçili: <b>{$secili.ulke_serbest}</b></small><xf:select name="ulke_serbest" value="{$a.ulke_serbest}" multiple="true" size="5"><xf:options source="$ulkeler" /></xf:select></td></tr>
+			<tr class="is-orta"><td class="ad"><b>Doğrulama</b><small>Kısa kontrol çıkar.</small></td><td><small class="tbk-secili">Seçili: <b>{$secili.ulke_dogrula}</b></small><xf:select name="ulke_dogrula" value="{$a.ulke_dogrula}" multiple="true" size="5"><xf:options source="$ulkeler" /></xf:select></td></tr>
+			<tr class="is-kotu"><td class="ad"><b>Engelli</b><small>Site hiç açılmaz; giriş yapmış üyeye doğrulama sorulur.</small></td><td><small class="tbk-secili">Seçili: <b>{$secili.ulke_engel}</b></small><xf:select name="ulke_engel" value="{$a.ulke_engel}" multiple="true" size="5"><xf:options source="$ulkeler" /></xf:select></td></tr>
+		</table>
+		<p class="tbk-not">Bilgisayarda birden çok ülke seçmek için Ctrl tuşunu basılı tut.</p>
+	</div>
+
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Diğer gelenler</div>
+		<table class="tbk-tablo tbk-uc">
+			<tr><th>Kim</th><th class="sayi">Serbest</th><th class="sayi">Doğrula</th><th class="sayi">Engelle</th></tr>
+			<tr><td><b>Listede olmayan ülkeler</b><small>AdSense'in insan denetçileri de yurt dışından girer; doğrulama daha güvenli seçimdir.</small></td><td class="sayi is-iyi"><label class="iconic iconic--radio"><input type="radio" name="ulke_diger" value="serbest" {{ $a.ulke_diger == 'serbest' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-orta"><label class="iconic iconic--radio"><input type="radio" name="ulke_diger" value="dogrula" {{ $a.ulke_diger == 'dogrula' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-kotu"><label class="iconic iconic--radio"><input type="radio" name="ulke_diger" value="engelle" {{ $a.ulke_diger == 'engelle' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td></tr>
+			<tr><td><b>Sunucu ağları</b><small>Amazon, OVH, Hetzner gibi barındırma şirketlerinden gelen ve kendini tanıtmayan ziyaretçiler. Çoğu bottur; bazı VPN'ler de buradan çıkar.</small></td><td class="sayi is-iyi"><label class="iconic iconic--radio"><input type="radio" name="sunucu_agi" value="serbest" {{ $a.sunucu_agi == 'serbest' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-orta"><label class="iconic iconic--radio"><input type="radio" name="sunucu_agi" value="dogrula" {{ $a.sunucu_agi == 'dogrula' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-kotu"><label class="iconic iconic--radio"><input type="radio" name="sunucu_agi" value="engelle" {{ $a.sunucu_agi == 'engelle' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td></tr>
+		</table>
+	</div>
+
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Botlar</div>
+		<table class="tbk-tablo tbk-uc">
+			<tr><th>Bot grubu</th><th class="sayi">Serbest</th><th class="sayi">Yavaşlat</th><th class="sayi">Engelle</th></tr>
+			<tr><td><b>Google</b><small>Arama, AdSense ve Ads. Adresi Google'ın yayımladığı listeden doğrulanır, buradan kapatılamaz.</small></td><td class="is-iyi tbk-kilit" colspan="3">Her zaman serbest</td></tr>
+			<xf:foreach loop="$aileler" key="$k" value="$f">
+				<tr><td><b>{$f.ad}</b><small>{$f.aciklama}</small></td><td class="sayi is-iyi"><label class="iconic iconic--radio"><input type="radio" name="aile[{$k}]" value="serbest" {{ $f.kural == 'serbest' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-orta"><label class="iconic iconic--radio"><input type="radio" name="aile[{$k}]" value="yavas" {{ $f.kural == 'yavas' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-kotu"><label class="iconic iconic--radio"><input type="radio" name="aile[{$k}]" value="engelle" {{ $f.kural == 'engelle' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td></tr>
+			</xf:foreach>
+			<tr><td><b>Kapıda kapalı botlar</b><small>SEO araçları (Semrush, Ahrefs, DotBot…), yapay zekâ eğitim botları (GPTBot, ClaudeBot, CCBot…) ve tarama programları.</small></td><td class="is-kotu tbk-kilit" colspan="3">Her zaman engelli</td></tr>
+		</table>
+	</div>
+
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Hız sınırları</div>
+		<table class="tbk-tablo tbk-ayar">
+			<tr><th>Sınır</th><th>Değer</th></tr>
+			<tr><td><b>Dakikada sayfa</b><small>Aşan adrese kontrol çıkar.</small></td><td class="sayi"><xf:numberbox name="ip_dogrula" value="{$a.ip_dogrula}" min="15" max="300" /></td></tr>
+			<tr><td><b>Dakikada istek</b><small>Aşan adres 15 dakika, sonra 1 saat, sonra 1 gün yasaklanır.</small></td><td class="sayi"><xf:numberbox name="ip_yasak" value="{$a.ip_yasak}" min="60" max="1000" /></td></tr>
+			<tr><td><b>10 dakikada giriş denemesi</b><small>Aşan adres 1 gün yasaklanır.</small></td><td class="sayi"><xf:numberbox name="giris_sinir" value="{$a.giris_sinir}" min="4" max="50" /></td></tr>
+		</table>
+	</div>
+
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Ek kurallar</div>
+		<table class="tbk-tablo tbk-ek">
+			<tr><th class="saat">Açık</th><th>Kural</th></tr>
+			<tr><td class="sayi"><label class="iconic iconic--checkbox"><input type="checkbox" id="tbk_kayit_ulke" name="kayit_ulke" value="1" {{ $a.kayit_ulke ? 'checked' : '' }} /><i aria-hidden="true"></i></label></td><td><label for="tbk_kayit_ulke"><b>Yeni üyelik yalnız serbest ülkelerden</b><small>Yurt dışından açılan sahte üyelikleri keser.</small></label></td></tr>
+			<tr><td class="sayi"><label class="iconic iconic--checkbox"><input type="checkbox" id="tbk_bilgin" name="bilgin" value="1" {{ $a.bilgin ? 'checked' : '' }} /><i aria-hidden="true"></i></label></td><td><label for="tbk_bilgin"><b>Bilgin'de de geçerli</b><small>Engelli ülkeler ve elle yasaklar Bilgin'i de kapsar. Orada doğrulama sayfası çıkmaz.</small></label></td></tr>
+		</table>
+	</div>
+
+	<div class="tbk-kaydet"><xf:button type="submit" class="button--primary" icon="save">Kaydet</xf:button></div>
+</xf:form>
+]]></template>
+  <template type="admin" title="tb_kalkan_index" version_id="0"><![CDATA[<xf:title>Kalkan</xf:title>
 
 <xf:pageaction>
 	<xf:button href="{{ link('tb-kalkan') }}" icon="refresh">Yenile</xf:button>
@@ -97,7 +180,50 @@
 </div>
 </xf:if>
 ]]></template>
-  <template type="admin" title="tb_kalkan_sunucu" version_id="1010070" version_string="1.1.0"><![CDATA[<style>
+  <template type="admin" title="tb_kalkan_stil" version_id="0"><![CDATA[<style>
+.tbk { --mavi: #2f8ad0; --turuncu: #f58a1f; --yesil: #1fb58f; --kirmizi: #c62828; }
+.tbk-kutu { margin: 0 0 14px; border: 1px solid #d3e3f1; background: #fff; overflow: hidden; }
+.tbk-bas { padding: 8px 11px; border-bottom: 1px solid #d3e3f1; background: linear-gradient(#fff, #e6f2fc); color: #1270b8; font-size: 16px; }
+.tbk-bas small { color: #5d7489; }
+.tbk-kart { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #dfeaf4; }
+.tbk-kart > div { border-top: 3px solid var(--r, var(--mavi)); background: #fff; font-size: 13px; }
+.tbk-kart span { display: block; padding: 5px 11px; background: var(--z, #e3f1fc); color: #1c2b39; }
+.tbk-kart b { display: block; padding: 6px 11px 9px; font-size: 19px; line-height: 1.3; }
+.tbk .is-iyi { --r: var(--yesil); --z: #e0f7f0; }
+.tbk .is-orta { --r: var(--turuncu); --z: #fff0dd; }
+.tbk .is-kotu { --r: var(--kirmizi); --z: #fdeaea; }
+.tbk-tablo { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbk-tablo th, .tbk-tablo td { padding: 7px 9px; border: 1px solid #e4edf5; text-align: left; vertical-align: top; }
+.tbk-tablo th { background: #f1f8fe; color: #1270b8; font-weight: 600; }
+.tbk-tablo tr > :first-child { border-left: 0; }
+.tbk-tablo tr > :last-child { border-right: 0; }
+.tbk-tablo tr:last-child > * { border-bottom: 0; }
+.tbk-tablo .sayi { width: 24%; text-align: center; font-variant-numeric: tabular-nums; }
+.tbk-tablo .saat { width: 1%; white-space: nowrap; }
+.tbk-tablo td.sayi { background: #f8fcff; }
+.tbk-tablo td.is-orta { background: #fffcf7; }
+.tbk-tablo small { display: block; color: #5d7489; }
+.tbk-form { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 11px; border-bottom: 1px solid #e4edf5; }
+.tbk-form .input { flex: 1 1 170px; width: auto; }
+.tbk-tablo form { margin: 0; }
+.tbk-uzun { overflow-wrap: anywhere; }
+.tbk-not { margin: 0; padding: 8px 11px; border-top: 1px solid #e4edf5; color: #5d7489; font-size: 12px; }
+.tbk-ayar .ad { width: 32%; }
+.tbk-ayar tr[class] .ad { border-left: 3px solid var(--r); background: var(--z); }
+.tbk-ayar .sayi { width: 46%; }
+.tbk-uc .sayi { width: 17%; vertical-align: middle; }
+.tbk-uc td.sayi, .tbk-kilit { background: var(--z); }
+.tbk-uc th.sayi { padding-left: 2px; padding-right: 2px; }
+.tbk-uc label { display: inline-block; position: relative; }
+.tbk-uc label::after { content: ''; position: absolute; inset: -14px -22px; }
+.tbk-uc .iconic-label { display: none; }
+.tbk-tablo .tbk-kilit { text-align: center; vertical-align: middle; font-weight: 600; }
+.tbk-secili { margin-bottom: 5px; }
+.tbk-ek .sayi { width: 1%; }
+.tbk-kaydet { position: sticky; bottom: 0; z-index: 5; padding: 10px; border: 1px solid #d3e3f1; background: #e6f2fc; text-align: center; }
+</style>
+]]></template>
+  <template type="admin" title="tb_kalkan_sunucu" version_id="0"><![CDATA[<style>
 .tbs { --f: #2a7fc4; --w: #e07a10; --b: #12936f; color: #1c2b39; }
 .tbs-k { margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--r) 28%, #fff); border-radius: 6px; background: linear-gradient(color-mix(in srgb, var(--r) 22%, #fff), color-mix(in srgb, var(--r) 7%, #fff)); box-shadow: 0 2px 5px rgba(20, 40, 60, .12); }
 .tbs-k:last-child { margin-bottom: 0; }
@@ -303,130 +429,43 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 	</details>
 </xf:macro>
 ]]></template>
-  <template type="admin" title="tb_kalkan_ayar" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>Kalkan ayarları</xf:title>
-<xf:breadcrumb href="{{ link('tb-kalkan') }}">Kalkan</xf:breadcrumb>
-<xf:pageaction><xf:button href="{{ link('tb-kalkan') }}">Duruma dön</xf:button></xf:pageaction>
-<xf:include template="tb_kalkan_stil" />
+  <template type="admin" title="tb_reklam_gorunurluk" version_id="0"><![CDATA[<xf:title>Reklam görünürlüğü</xf:title>
+<xf:description>İşaretli gruplar Google reklamlarını görür. Bir gruba reklam göstermemek için işaretini kaldır. Yeni açılan gruplar kendiliğinden reklam görür.</xf:description>
 
-<xf:form action="{{ link('tb-kalkan/kaydet') }}" ajax="true" class="tbk">
-	<div class="tbk-kutu">
-		<div class="tbk-bas">Koruma düzeyi <small>forum, blog ve Bilgin için</small></div>
-		<table class="tbk-tablo tbk-ayar">
-			<tr><th>Seçenek</th><th>Ne yapar</th></tr>
-			<tr class="is-iyi"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="mod" value="normal" {{ $a.mod == 'normal' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Normal</span></label></td><td>Aşağıdaki kurallar geçerlidir. Serbest ülkelere kontrol yalnız saldırı anında çıkar.</td></tr>
-			<tr class="is-orta"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="mod" value="siki" {{ $a.mod == 'siki' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Sıkı</span></label></td><td>Dışarıdan ilk kez gelen herkese, serbest ülkelere de kontrol çıkar.</td></tr>
-			<tr class="is-kotu"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="mod" value="kapali" {{ $a.mod == 'kapali' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Kapalı</span></label></td><td>Kalkan hiçbir şeyi durdurmaz.</td></tr>
-		</table>
+<xf:form action="{{ link('tb-reklam/kaydet') }}" ajax="true" class="block">
+	<div class="block-container">
+		<h2 class="block-header">Forum üye grupları</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:datarow rowtype="header">
+					<xf:cell>Grup</xf:cell>
+					<xf:foreach loop="$yerler" value="$ad"><xf:cell style="text-align:center">{$ad}</xf:cell></xf:foreach>
+				</xf:datarow>
+				<xf:foreach loop="$gruplar" key="$id" value="$grup">
+					<xf:datarow>
+						<xf:cell>{$grup}</xf:cell>
+						<xf:foreach loop="$yerler" key="$yer" value="$ad">
+							<xf:cell style="text-align:center"><input type="checkbox" name="{$yer}[]" value="{$id}" aria-label="{$grup}: {$ad}" style="width:20px;height:20px"{{ in_array($id, $gizli.{$yer}) ? '' : ' checked' }} /></xf:cell>
+						</xf:foreach>
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+			<div class="block-row block-row--minor">Üye birden çok gruptaysa, gruplarından birinin işareti kalkıkken reklam görmez. Blog ve Bilgin sütunları forumda oturumu açık olan üyeyi tanır.</div>
+		</div>
+		<h2 class="block-formSectionHeader"><span class="block-formSectionHeader-aligner">Blogda oturum açanlar</span></h2>
+		<div class="block-body">
+			<div class="block-row"><ul class="listInline">
+				<xf:foreach loop="$blogRol" key="$k" value="$ad"><li style="display:inline-block;margin:4px 16px 4px 0"><label><input type="checkbox" name="blogRol[]" value="{$k}"{{ in_array($k, $gizli.blogRol) ? '' : ' checked' }} /> {$ad}</label></li></xf:foreach>
+			</ul></div>
+		</div>
+		<h2 class="block-formSectionHeader"><span class="block-formSectionHeader-aligner">Bilgin'de oturum açanlar</span></h2>
+		<div class="block-body">
+			<div class="block-row"><ul class="listInline">
+				<xf:foreach loop="$bilginRol" key="$k" value="$ad"><li style="display:inline-block;margin:4px 16px 4px 0"><label><input type="checkbox" name="bilginRol[]" value="{$k}"{{ in_array($k, $gizli.bilginRol) ? '' : ' checked' }} /> {$ad}</label></li></xf:foreach>
+			</ul></div>
+		</div>
+		<xf:submitrow icon="save" sticky="true" />
 	</div>
-
-	<div class="tbk-kutu">
-		<div class="tbk-bas">Doğrulama <small>kontrol sayfasının zorluğu</small></div>
-		<table class="tbk-tablo tbk-ayar">
-			<tr><th>Seçenek</th><th>Ne yapar</th></tr>
-			<tr class="is-iyi"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="zorluk" value="kolay" {{ $a.zorluk == 'kolay' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Kolay</span></label></td><td>Kendiliğinden geçer, fark edilmez.</td></tr>
-			<tr class="is-orta"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="zorluk" value="orta" {{ $a.zorluk == 'orta' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Orta</span></label></td><td>Kendiliğinden geçer, botlar için dört kat zor.</td></tr>
-			<tr class="is-kotu"><td class="ad"><label class="iconic iconic--radio"><input type="radio" name="zorluk" value="zor" {{ $a.zorluk == 'zor' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label">Zor</span></label></td><td>Ziyaretçinin düğmeye dokunması gerekir.</td></tr>
-			<tr><td class="ad"><b>Geçerlilik</b></td><td><xf:select name="gecis_gun" value="{$a.gecis_gun}">
-				<xf:option value="1">1 gün</xf:option><xf:option value="7">7 gün</xf:option><xf:option value="30">30 gün</xf:option>
-			</xf:select><small>Kontrolü geçene bu süre boyunca yeniden sorulmaz.</small></td></tr>
-		</table>
-	</div>
-
-	<div class="tbk-kutu">
-		<div class="tbk-bas">Ülkeler <small>bir ülke yalnız bir listede olabilir</small></div>
-		<table class="tbk-tablo tbk-ayar">
-			<tr><th>Kural</th><th>Ülkeler</th></tr>
-			<tr class="is-iyi"><td class="ad"><b>Serbest</b><small>Kontrol sorulmaz.</small></td><td><small class="tbk-secili">Seçili: <b>{$secili.ulke_serbest}</b></small><xf:select name="ulke_serbest" value="{$a.ulke_serbest}" multiple="true" size="5"><xf:options source="$ulkeler" /></xf:select></td></tr>
-			<tr class="is-orta"><td class="ad"><b>Doğrulama</b><small>Kısa kontrol çıkar.</small></td><td><small class="tbk-secili">Seçili: <b>{$secili.ulke_dogrula}</b></small><xf:select name="ulke_dogrula" value="{$a.ulke_dogrula}" multiple="true" size="5"><xf:options source="$ulkeler" /></xf:select></td></tr>
-			<tr class="is-kotu"><td class="ad"><b>Engelli</b><small>Site hiç açılmaz; giriş yapmış üyeye doğrulama sorulur.</small></td><td><small class="tbk-secili">Seçili: <b>{$secili.ulke_engel}</b></small><xf:select name="ulke_engel" value="{$a.ulke_engel}" multiple="true" size="5"><xf:options source="$ulkeler" /></xf:select></td></tr>
-		</table>
-		<p class="tbk-not">Bilgisayarda birden çok ülke seçmek için Ctrl tuşunu basılı tut.</p>
-	</div>
-
-	<div class="tbk-kutu">
-		<div class="tbk-bas">Diğer gelenler</div>
-		<table class="tbk-tablo tbk-uc">
-			<tr><th>Kim</th><th class="sayi">Serbest</th><th class="sayi">Doğrula</th><th class="sayi">Engelle</th></tr>
-			<tr><td><b>Listede olmayan ülkeler</b><small>AdSense'in insan denetçileri de yurt dışından girer; doğrulama daha güvenli seçimdir.</small></td><td class="sayi is-iyi"><label class="iconic iconic--radio"><input type="radio" name="ulke_diger" value="serbest" {{ $a.ulke_diger == 'serbest' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-orta"><label class="iconic iconic--radio"><input type="radio" name="ulke_diger" value="dogrula" {{ $a.ulke_diger == 'dogrula' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-kotu"><label class="iconic iconic--radio"><input type="radio" name="ulke_diger" value="engelle" {{ $a.ulke_diger == 'engelle' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td></tr>
-			<tr><td><b>Sunucu ağları</b><small>Amazon, OVH, Hetzner gibi barındırma şirketlerinden gelen ve kendini tanıtmayan ziyaretçiler. Çoğu bottur; bazı VPN'ler de buradan çıkar.</small></td><td class="sayi is-iyi"><label class="iconic iconic--radio"><input type="radio" name="sunucu_agi" value="serbest" {{ $a.sunucu_agi == 'serbest' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-orta"><label class="iconic iconic--radio"><input type="radio" name="sunucu_agi" value="dogrula" {{ $a.sunucu_agi == 'dogrula' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-kotu"><label class="iconic iconic--radio"><input type="radio" name="sunucu_agi" value="engelle" {{ $a.sunucu_agi == 'engelle' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td></tr>
-		</table>
-	</div>
-
-	<div class="tbk-kutu">
-		<div class="tbk-bas">Botlar</div>
-		<table class="tbk-tablo tbk-uc">
-			<tr><th>Bot grubu</th><th class="sayi">Serbest</th><th class="sayi">Yavaşlat</th><th class="sayi">Engelle</th></tr>
-			<tr><td><b>Google</b><small>Arama, AdSense ve Ads. Adresi Google'ın yayımladığı listeden doğrulanır, buradan kapatılamaz.</small></td><td class="is-iyi tbk-kilit" colspan="3">Her zaman serbest</td></tr>
-			<xf:foreach loop="$aileler" key="$k" value="$f">
-				<tr><td><b>{$f.ad}</b><small>{$f.aciklama}</small></td><td class="sayi is-iyi"><label class="iconic iconic--radio"><input type="radio" name="aile[{$k}]" value="serbest" {{ $f.kural == 'serbest' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-orta"><label class="iconic iconic--radio"><input type="radio" name="aile[{$k}]" value="yavas" {{ $f.kural == 'yavas' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td><td class="sayi is-kotu"><label class="iconic iconic--radio"><input type="radio" name="aile[{$k}]" value="engelle" {{ $f.kural == 'engelle' ? 'checked' : '' }} /><i aria-hidden="true"></i><span class="iconic-label"></span></label></td></tr>
-			</xf:foreach>
-			<tr><td><b>Kapıda kapalı botlar</b><small>SEO araçları (Semrush, Ahrefs, DotBot…), yapay zekâ eğitim botları (GPTBot, ClaudeBot, CCBot…) ve tarama programları.</small></td><td class="is-kotu tbk-kilit" colspan="3">Her zaman engelli</td></tr>
-		</table>
-	</div>
-
-	<div class="tbk-kutu">
-		<div class="tbk-bas">Hız sınırları</div>
-		<table class="tbk-tablo tbk-ayar">
-			<tr><th>Sınır</th><th>Değer</th></tr>
-			<tr><td><b>Dakikada sayfa</b><small>Aşan adrese kontrol çıkar.</small></td><td class="sayi"><xf:numberbox name="ip_dogrula" value="{$a.ip_dogrula}" min="15" max="300" /></td></tr>
-			<tr><td><b>Dakikada istek</b><small>Aşan adres 15 dakika, sonra 1 saat, sonra 1 gün yasaklanır.</small></td><td class="sayi"><xf:numberbox name="ip_yasak" value="{$a.ip_yasak}" min="60" max="1000" /></td></tr>
-			<tr><td><b>10 dakikada giriş denemesi</b><small>Aşan adres 1 gün yasaklanır.</small></td><td class="sayi"><xf:numberbox name="giris_sinir" value="{$a.giris_sinir}" min="4" max="50" /></td></tr>
-		</table>
-	</div>
-
-	<div class="tbk-kutu">
-		<div class="tbk-bas">Ek kurallar</div>
-		<table class="tbk-tablo tbk-ek">
-			<tr><th class="saat">Açık</th><th>Kural</th></tr>
-			<tr><td class="sayi"><label class="iconic iconic--checkbox"><input type="checkbox" id="tbk_kayit_ulke" name="kayit_ulke" value="1" {{ $a.kayit_ulke ? 'checked' : '' }} /><i aria-hidden="true"></i></label></td><td><label for="tbk_kayit_ulke"><b>Yeni üyelik yalnız serbest ülkelerden</b><small>Yurt dışından açılan sahte üyelikleri keser.</small></label></td></tr>
-			<tr><td class="sayi"><label class="iconic iconic--checkbox"><input type="checkbox" id="tbk_bilgin" name="bilgin" value="1" {{ $a.bilgin ? 'checked' : '' }} /><i aria-hidden="true"></i></label></td><td><label for="tbk_bilgin"><b>Bilgin'de de geçerli</b><small>Engelli ülkeler ve elle yasaklar Bilgin'i de kapsar. Orada doğrulama sayfası çıkmaz.</small></label></td></tr>
-		</table>
-	</div>
-
-	<div class="tbk-kaydet"><xf:button type="submit" class="button--primary" icon="save">Kaydet</xf:button></div>
 </xf:form>
-]]></template>
-  <template type="admin" title="tb_kalkan_stil" version_id="1010070" version_string="1.1.0"><![CDATA[<style>
-.tbk { --mavi: #2f8ad0; --turuncu: #f58a1f; --yesil: #1fb58f; --kirmizi: #c62828; }
-.tbk-kutu { margin: 0 0 14px; border: 1px solid #d3e3f1; background: #fff; overflow: hidden; }
-.tbk-bas { padding: 8px 11px; border-bottom: 1px solid #d3e3f1; background: linear-gradient(#fff, #e6f2fc); color: #1270b8; font-size: 16px; }
-.tbk-bas small { color: #5d7489; }
-.tbk-kart { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #dfeaf4; }
-.tbk-kart > div { border-top: 3px solid var(--r, var(--mavi)); background: #fff; font-size: 13px; }
-.tbk-kart span { display: block; padding: 5px 11px; background: var(--z, #e3f1fc); color: #1c2b39; }
-.tbk-kart b { display: block; padding: 6px 11px 9px; font-size: 19px; line-height: 1.3; }
-.tbk .is-iyi { --r: var(--yesil); --z: #e0f7f0; }
-.tbk .is-orta { --r: var(--turuncu); --z: #fff0dd; }
-.tbk .is-kotu { --r: var(--kirmizi); --z: #fdeaea; }
-.tbk-tablo { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tbk-tablo th, .tbk-tablo td { padding: 7px 9px; border: 1px solid #e4edf5; text-align: left; vertical-align: top; }
-.tbk-tablo th { background: #f1f8fe; color: #1270b8; font-weight: 600; }
-.tbk-tablo tr > :first-child { border-left: 0; }
-.tbk-tablo tr > :last-child { border-right: 0; }
-.tbk-tablo tr:last-child > * { border-bottom: 0; }
-.tbk-tablo .sayi { width: 24%; text-align: center; font-variant-numeric: tabular-nums; }
-.tbk-tablo .saat { width: 1%; white-space: nowrap; }
-.tbk-tablo td.sayi { background: #f8fcff; }
-.tbk-tablo td.is-orta { background: #fffcf7; }
-.tbk-tablo small { display: block; color: #5d7489; }
-.tbk-form { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 11px; border-bottom: 1px solid #e4edf5; }
-.tbk-form .input { flex: 1 1 170px; width: auto; }
-.tbk-tablo form { margin: 0; }
-.tbk-uzun { overflow-wrap: anywhere; }
-.tbk-not { margin: 0; padding: 8px 11px; border-top: 1px solid #e4edf5; color: #5d7489; font-size: 12px; }
-.tbk-ayar .ad { width: 32%; }
-.tbk-ayar tr[class] .ad { border-left: 3px solid var(--r); background: var(--z); }
-.tbk-ayar .sayi { width: 46%; }
-.tbk-uc .sayi { width: 17%; vertical-align: middle; }
-.tbk-uc td.sayi, .tbk-kilit { background: var(--z); }
-.tbk-uc th.sayi { padding-left: 2px; padding-right: 2px; }
-.tbk-uc label { display: inline-block; position: relative; }
-.tbk-uc label::after { content: ''; position: absolute; inset: -14px -22px; }
-.tbk-uc .iconic-label { display: none; }
-.tbk-tablo .tbk-kilit { text-align: center; vertical-align: middle; font-weight: 600; }
-.tbk-secili { margin-bottom: 5px; }
-.tbk-ek .sayi { width: 1%; }
-.tbk-kaydet { position: sticky; bottom: 0; z-index: 5; padding: 10px; border: 1px solid #d3e3f1; background: #e6f2fc; text-align: center; }
-</style>
 ]]></template>
 </templates>

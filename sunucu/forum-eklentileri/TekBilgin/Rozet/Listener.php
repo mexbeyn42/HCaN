@@ -19,6 +19,6 @@ class Listener
 			}
 		};
 		$templater->addFunction('tb_rozet', fn($t, &$escape, $u, $kisa = false) => $dene(fn() => Rozetler::getir($u, (bool) $kisa)));
-		$templater->addFunction('tb_uye_konu', fn($t, &$escape, $u) => $dene(fn() => Rozetler::konular($u)));
+		$templater->addFunction('tb_uye_konu', fn($t, &$escape, $u, $adet = 5) => $dene(fn() => Rozetler::konular($u, (int) $adet)));
 	}
 }

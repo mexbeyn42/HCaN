@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="style_prop_group.tbOnek" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Bilgin: Ön Ek ve Afiş]]></phrase>
+  <phrase title="style_prop_group_desc.tbOnek" version_id="1030070" version_string="1.3.0"><![CDATA[Konu ön eklerinin ve üye afişlerinin (Kurucu, Moderatör, Premium) hareketli simgeli yeni tasarımı. Her birinin rengi, simgesi ve hareketi ayarlanır.]]></phrase>
+  <phrase title="style_prop.tbOnBicim" version_id="1030070" version_string="1.3.0"><![CDATA[Köşeler]]></phrase>
+  <phrase title="style_prop_desc.tbOnBicim" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnDolgu" version_id="1030070" version_string="1.3.0"><![CDATA[Dolgu]]></phrase>
+  <phrase title="style_prop_desc.tbOnDolgu" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnParlak" version_id="1030070" version_string="1.3.0"><![CDATA[Hafif parlaklık ve alt gölge]]></phrase>
+  <phrase title="style_prop_desc.tbOnParlak" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnBoy" version_id="1030070" version_string="1.3.0"><![CDATA[Ön ek yüksekliği (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbOnBoy" version_id="1030070" version_string="1.3.0"><![CDATA[16 ile 30 arası.]]></phrase>
+  <phrase title="style_prop.tbOnPunto" version_id="1030070" version_string="1.3.0"><![CDATA[Ön ek yazı boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbOnPunto" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnBuyuk" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı büyük harf olsun]]></phrase>
+  <phrase title="style_prop_desc.tbOnBuyuk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSimge" version_id="1030070" version_string="1.3.0"><![CDATA[Simge görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbOnSimge" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnTek" version_id="1030070" version_string="1.3.0"><![CDATA[Telefonda konu listesinde yalnız simge kalsın]]></phrase>
+  <phrase title="style_prop_desc.tbOnTek" version_id="1030070" version_string="1.3.0"><![CDATA[Başlıklara daha çok yer açar.]]></phrase>
+  <phrase title="style_prop.tbOnHareket" version_id="1030070" version_string="1.3.0"><![CDATA[Simgenin hareketi]]></phrase>
+  <phrase title="style_prop_desc.tbOnHareket" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSure" version_id="1030070" version_string="1.3.0"><![CDATA[Hareketin süresi (saniyenin onda biri)]]></phrase>
+  <phrase title="style_prop_desc.tbOnSure" version_id="1030070" version_string="1.3.0"><![CDATA[24 yazılırsa 2,4 saniye.]]></phrase>
+  <phrase title="style_prop.tbOnSurekli" version_id="1030070" version_string="1.3.0"><![CDATA[Listede de sürekli oynasın]]></phrase>
+  <phrase title="style_prop_desc.tbOnSurekli" version_id="1030070" version_string="1.3.0"><![CDATA[Kapalıyken listede iki kez oynar ve durur.]]></phrase>
+  <phrase title="style_prop.tbOnS1" version_id="1030070" version_string="1.3.0"><![CDATA[Nasıl Yapılır?: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS1" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ1" version_id="1030070" version_string="1.3.0"><![CDATA[Nasıl Yapılır?: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ1" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY1" version_id="1030070" version_string="1.3.0"><![CDATA[Nasıl Yapılır?: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY1" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS2" version_id="1030070" version_string="1.3.0"><![CDATA[Nedir?: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS2" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ2" version_id="1030070" version_string="1.3.0"><![CDATA[Nedir?: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ2" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY2" version_id="1030070" version_string="1.3.0"><![CDATA[Nedir?: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY2" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS3" version_id="1030070" version_string="1.3.0"><![CDATA[Root: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS3" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ3" version_id="1030070" version_string="1.3.0"><![CDATA[Root: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ3" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY3" version_id="1030070" version_string="1.3.0"><![CDATA[Root: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY3" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS4" version_id="1030070" version_string="1.3.0"><![CDATA[Yardım: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS4" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ4" version_id="1030070" version_string="1.3.0"><![CDATA[Yardım: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ4" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY4" version_id="1030070" version_string="1.3.0"><![CDATA[Yardım: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY4" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS5" version_id="1030070" version_string="1.3.0"><![CDATA[Duyuru: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS5" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ5" version_id="1030070" version_string="1.3.0"><![CDATA[Duyuru: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ5" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY5" version_id="1030070" version_string="1.3.0"><![CDATA[Duyuru: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY5" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS6" version_id="1030070" version_string="1.3.0"><![CDATA[Fix: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS6" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ6" version_id="1030070" version_string="1.3.0"><![CDATA[Fix: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ6" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY6" version_id="1030070" version_string="1.3.0"><![CDATA[Fix: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY6" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS7" version_id="1030070" version_string="1.3.0"><![CDATA[Rom: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS7" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ7" version_id="1030070" version_string="1.3.0"><![CDATA[Rom: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ7" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY7" version_id="1030070" version_string="1.3.0"><![CDATA[Rom: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY7" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS8" version_id="1030070" version_string="1.3.0"><![CDATA[Wallpaper: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS8" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ8" version_id="1030070" version_string="1.3.0"><![CDATA[Wallpaper: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ8" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY8" version_id="1030070" version_string="1.3.0"><![CDATA[Wallpaper: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY8" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS9" version_id="1030070" version_string="1.3.0"><![CDATA[TWRP: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS9" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ9" version_id="1030070" version_string="1.3.0"><![CDATA[TWRP: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ9" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY9" version_id="1030070" version_string="1.3.0"><![CDATA[TWRP: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY9" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS10" version_id="1030070" version_string="1.3.0"><![CDATA[Kernel: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS10" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ10" version_id="1030070" version_string="1.3.0"><![CDATA[Kernel: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ10" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY10" version_id="1030070" version_string="1.3.0"><![CDATA[Kernel: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY10" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS11" version_id="1030070" version_string="1.3.0"><![CDATA[Magisk: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS11" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ11" version_id="1030070" version_string="1.3.0"><![CDATA[Magisk: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ11" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY11" version_id="1030070" version_string="1.3.0"><![CDATA[Magisk: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY11" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS12" version_id="1030070" version_string="1.3.0"><![CDATA[İpuçları: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS12" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ12" version_id="1030070" version_string="1.3.0"><![CDATA[İpuçları: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ12" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY12" version_id="1030070" version_string="1.3.0"><![CDATA[İpuçları: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY12" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS13" version_id="1030070" version_string="1.3.0"><![CDATA[Farklar: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS13" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ13" version_id="1030070" version_string="1.3.0"><![CDATA[Farklar: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ13" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY13" version_id="1030070" version_string="1.3.0"><![CDATA[Farklar: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY13" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS14" version_id="1030070" version_string="1.3.0"><![CDATA[Driver: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS14" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ14" version_id="1030070" version_string="1.3.0"><![CDATA[Driver: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ14" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY14" version_id="1030070" version_string="1.3.0"><![CDATA[Driver: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY14" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS15" version_id="1030070" version_string="1.3.0"><![CDATA[Program: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS15" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ15" version_id="1030070" version_string="1.3.0"><![CDATA[Program: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ15" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY15" version_id="1030070" version_string="1.3.0"><![CDATA[Program: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY15" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS16" version_id="1030070" version_string="1.3.0"><![CDATA[Haber: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS16" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ16" version_id="1030070" version_string="1.3.0"><![CDATA[Haber: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ16" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY16" version_id="1030070" version_string="1.3.0"><![CDATA[Haber: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY16" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnS17" version_id="1030070" version_string="1.3.0"><![CDATA[Uygulama: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnS17" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZ17" version_id="1030070" version_string="1.3.0"><![CDATA[Uygulama: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZ17" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnY17" version_id="1030070" version_string="1.3.0"><![CDATA[Uygulama: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnY17" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSKurucu" version_id="1030070" version_string="1.3.0"><![CDATA[Kurucu afişi: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnSKurucu" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZKurucu" version_id="1030070" version_string="1.3.0"><![CDATA[Kurucu afişi: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZKurucu" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnYKurucu" version_id="1030070" version_string="1.3.0"><![CDATA[Kurucu afişi: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnYKurucu" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSModerator" version_id="1030070" version_string="1.3.0"><![CDATA[Moderatör afişi: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnSModerator" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZModerator" version_id="1030070" version_string="1.3.0"><![CDATA[Moderatör afişi: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZModerator" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnYModerator" version_id="1030070" version_string="1.3.0"><![CDATA[Moderatör afişi: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnYModerator" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSPremium" version_id="1030070" version_string="1.3.0"><![CDATA[Premium afişi: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnSPremium" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZPremium" version_id="1030070" version_string="1.3.0"><![CDATA[Premium afişi: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZPremium" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnYPremium" version_id="1030070" version_string="1.3.0"><![CDATA[Premium afişi: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnYPremium" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSKayitli" version_id="1030070" version_string="1.3.0"><![CDATA[Kayıtlı üye afişi: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnSKayitli" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZKayitli" version_id="1030070" version_string="1.3.0"><![CDATA[Kayıtlı üye afişi: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZKayitli" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnYKayitli" version_id="1030070" version_string="1.3.0"><![CDATA[Kayıtlı üye afişi: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnYKayitli" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSMisafir" version_id="1030070" version_string="1.3.0"><![CDATA[Misafir afişi: simge]]></phrase>
+  <phrase title="style_prop_desc.tbOnSMisafir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnZMisafir" version_id="1030070" version_string="1.3.0"><![CDATA[Misafir afişi: renk]]></phrase>
+  <phrase title="style_prop_desc.tbOnZMisafir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnYMisafir" version_id="1030070" version_string="1.3.0"><![CDATA[Misafir afişi: yazı]]></phrase>
+  <phrase title="style_prop_desc.tbOnYMisafir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop_vgroup.OnekGenel" version_id="1030070" version_string="1.3.0"><![CDATA[Bütün ön ek ve afişler]]></phrase>
+  <phrase title="style_prop_vgroup.Onek1" version_id="1030070" version_string="1.3.0"><![CDATA[Nasıl Yapılır?]]></phrase>
+  <phrase title="style_prop_vgroup.Onek2" version_id="1030070" version_string="1.3.0"><![CDATA[Nedir?]]></phrase>
+  <phrase title="style_prop_vgroup.Onek3" version_id="1030070" version_string="1.3.0"><![CDATA[Root]]></phrase>
+  <phrase title="style_prop_vgroup.Onek4" version_id="1030070" version_string="1.3.0"><![CDATA[Yardım]]></phrase>
+  <phrase title="style_prop_vgroup.Onek5" version_id="1030070" version_string="1.3.0"><![CDATA[Duyuru]]></phrase>
+  <phrase title="style_prop_vgroup.Onek6" version_id="1030070" version_string="1.3.0"><![CDATA[Fix]]></phrase>
+  <phrase title="style_prop_vgroup.Onek7" version_id="1030070" version_string="1.3.0"><![CDATA[Rom]]></phrase>
+  <phrase title="style_prop_vgroup.Onek8" version_id="1030070" version_string="1.3.0"><![CDATA[Wallpaper]]></phrase>
+  <phrase title="style_prop_vgroup.Onek9" version_id="1030070" version_string="1.3.0"><![CDATA[TWRP]]></phrase>
+  <phrase title="style_prop_vgroup.Onek10" version_id="1030070" version_string="1.3.0"><![CDATA[Kernel]]></phrase>
+  <phrase title="style_prop_vgroup.Onek11" version_id="1030070" version_string="1.3.0"><![CDATA[Magisk]]></phrase>
+  <phrase title="style_prop_vgroup.Onek12" version_id="1030070" version_string="1.3.0"><![CDATA[İpuçları]]></phrase>
+  <phrase title="style_prop_vgroup.Onek13" version_id="1030070" version_string="1.3.0"><![CDATA[Farklar]]></phrase>
+  <phrase title="style_prop_vgroup.Onek14" version_id="1030070" version_string="1.3.0"><![CDATA[Driver]]></phrase>
+  <phrase title="style_prop_vgroup.Onek15" version_id="1030070" version_string="1.3.0"><![CDATA[Program]]></phrase>
+  <phrase title="style_prop_vgroup.Onek16" version_id="1030070" version_string="1.3.0"><![CDATA[Haber]]></phrase>
+  <phrase title="style_prop_vgroup.Onek17" version_id="1030070" version_string="1.3.0"><![CDATA[Uygulama]]></phrase>
+  <phrase title="style_prop_vgroup.OnekKurucu" version_id="1030070" version_string="1.3.0"><![CDATA[Kurucu afişi]]></phrase>
+  <phrase title="style_prop_vgroup.OnekModerator" version_id="1030070" version_string="1.3.0"><![CDATA[Moderatör afişi]]></phrase>
+  <phrase title="style_prop_vgroup.OnekPremium" version_id="1030070" version_string="1.3.0"><![CDATA[Premium afişi]]></phrase>
+  <phrase title="style_prop_vgroup.OnekKayitli" version_id="1030070" version_string="1.3.0"><![CDATA[Kayıtlı üye afişi]]></phrase>
+  <phrase title="style_prop_vgroup.OnekMisafir" version_id="1030070" version_string="1.3.0"><![CDATA[Misafir afişi]]></phrase>
+</phrases>

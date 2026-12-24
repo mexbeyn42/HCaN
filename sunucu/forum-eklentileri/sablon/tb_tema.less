@@ -84,14 +84,14 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 }
 @media (max-width: 420px) { .tbb-t { gap: 4px 10px; font-size: 12px; } .tbb-t .tbs { width: 14px; height: 14px; margin-right: 3px; } }
 // ---- Kategori başlığı ve bölüm satırları
-.block-header.tbc { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 10px 6px 16px; border: 0 !important; border-top: 4px solid @xf-tbTuruncu !important; background: linear-gradient(90deg, #cfd1d4, #e8e9eb) !important; color: #15181c !important; text-shadow: none !important; }
+.block-header.tbc { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 10px 6px 16px; border: 0 !important; border-top: {{ property('tbKatCizgi') }}px solid @xf-tbTuruncu !important; background: linear-gradient(90deg, @xf-tbKatZemin1, @xf-tbKatZemin2) !important; color: @xf-tbKatYazi !important; text-shadow: none !important; }
 .tbc .block-header--left { flex: 1 1 auto; min-width: 0; a { display: block; color: inherit; font-size: 17px; font-weight: 600; line-height: 1.3; } }
 .tbc-b { order: 2; flex: 0 0 34px; width: 34px; height: 34px; opacity: .22; }
 .tbc .collapseTrigger { order: 3; position: relative; top: 0; flex: 0 0 40px; box-sizing: border-box; width: 40px; height: 34px; margin: 0; padding: 0; border-radius: 4px; background: rgba(0,0,0,.1); line-height: 0; cursor: pointer; }
 .tbc .collapseTrigger:before { content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; margin: 0 !important; background: linear-gradient(currentColor, currentColor) center / 16px 3px no-repeat, linear-gradient(currentColor, currentColor) center / 3px 16px no-repeat !important; mask: none !important; -webkit-mask: none !important; transform: none !important; }
 .tbc .collapseTrigger.is-active:before { background: linear-gradient(currentColor, currentColor) center / 16px 3px no-repeat !important; }
 .block--category .node { position: relative; background: #f6f7f8; }
-.block--category .node:nth-child(even) { background: #ebecee; }
+<xf:if is="property('tbKatSerit')">.block--category .node:nth-child(even) { background: #ebecee; }</xf:if>
 .block--category .node + .node { border-top: 1px solid rgba(120,130,150,.18); }
 .node-body { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46%; align-items: stretch; padding: 0; }
 .node-icon { display: flex; align-items: center; justify-content: center; width: auto; padding: 0 !important; border-right: 1px solid rgba(120,130,150,.18); }
@@ -99,13 +99,12 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .node-title { margin: 0; font-size: 16px !important; font-weight: 600 !important; line-height: 1.3; }
 .tbb-r { padding: 3px 12px; }
 .tbb-s { display: flex; justify-content: space-between; gap: 2px 8px; font-size: 13px; line-height: 1.6; color: #62676e; b { color: #15181c; font-weight: 500; } }
-.tbb-a { display: grid; gap: 0; margin-top: 3px; font-size: 13px; a { display: block; padding: 3px 0; line-height: 20px; color: inherit; &:before { content: "\00BB"; margin-right: 9px; color: @xf-tbTuruncu; font-size: 18px; font-weight: 800; line-height: 1; } } }
+.tbb-a { display: grid; gap: 0; margin-top: 3px; font-size: 13px; a { display: block; padding: 3px 0; line-height: 20px; color: inherit; &:before { content: "{{ property('tbKatOk') }}"; margin-right: 9px; color: @xf-tbTuruncu; font-size: 18px; font-weight: 800; line-height: 1; } } }
 .tbb-t { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 9px 14px; border-top: 1px solid rgba(120,130,150,.35); background: #f8f8f9; font-size: 13px; .tbs { display: none; } > span:first-child { font-weight: 600; .tbs { display: inline-block; } } b { color: #565b62; } }
 html[data-variation="alternate"] {
-	.block-header.tbc { background: linear-gradient(90deg, #2b3037, #20242a) !important; color: #f1f2f4 !important; }
 	.tbc .collapseTrigger { background: rgba(255,255,255,.12); }
 	.block--category .node { background: #1b1f25 !important; border-bottom: 0 !important; }
-	.block--category .node:nth-child(even) { background: #22262d !important; }
+	<xf:if is="property('tbKatSerit')">.block--category .node:nth-child(even) { background: #22262d !important; }</xf:if>
 	.tbb-s { color: #a3a9b2; b { color: #f1f2f4; } }
 	.tbb-t { background: #1b1f25; b { color: #c9ced5; } }
 }
@@ -191,6 +190,7 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .tbo-c, .tbo-g { grid-column: 1 / -1; }
 .tbo-g { display: block; padding: 11px 14px; background: @xf-contentBg; border: 1px solid @xf-borderColor; border-radius: 6px; font-size: 13px; line-height: 1.9; }
 .tbo-g > b { margin-right: 8px; }
+.tbo-g .avatar { margin-right: 3px; vertical-align: middle; }
 .tbo-g .username { margin-right: 8px; white-space: nowrap; font-weight: 700; }
 @media (max-width: 800px) { .tbo-i { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
 // ---- Moderasyon
@@ -213,15 +213,22 @@ html[data-template="member_view"] .p-body-header { display: none; }
 @media (max-width: 800px) { .message:not(.message--forceColumns) .message-userDetails .userBanner { display: inline-flex; } }
 <xf:if is="property('tbCerceve')">
 // ---- Avatar çerçevesi: kıdeme göre dört renk
-.tbcv { box-sizing: border-box; border: {{ property('tbCerceveKalin') }}px solid transparent; background-clip: padding-box !important; }
+.tbcv { box-sizing: border-box; border: {{ property('tbCerceveKalin') }}px {{ property('tbCerceveBicim') ?: 'solid' }} transparent; background-clip: padding-box !important; }
 .tbcv1, .tbcv2, .tbcv3, .tbcv4 { border-top-color: @xf-tbCerceveUst; }
 .tbcv2, .tbcv3, .tbcv4 { border-right-color: @xf-tbCerceveSag; }
 .tbcv3, .tbcv4 { border-bottom-color: @xf-tbCerceveAlt; }
-.tbcv4 { border-left-color: @xf-tbCerceveSol; }
+.tbcv4 { border-left-color: @xf-tbCerceveSol; <xf:if is="property('tbCerceveIsik')">box-shadow: 0 0 9px @xf-tbCerceveUst;</xf:if> }
 </xf:if>
 // ---- Sabit ve normal konu ayırıcıları
-.tbs-b { display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: rgba(120,130,150,.14); border-left: 4px solid @xf-tbAcikMavi; font-size: 14px; font-weight: 700; }
-.tbs-b.sabit { border-left-color: @xf-tbTuruncu; }
+.tbs-b { display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: rgba(120,130,150,.14); border-left: 4px solid @xf-tbBarNormalRenk; font-size: 14px; font-weight: 700; }
+.tbs-b.sabit { border-left-color: @xf-tbBarSabitRenk; }
+<xf:if is="property('tbSabitZemin')">.structItemContainer-group--sticky .structItem { background: ~"color-mix(in srgb, hsla(var(--xf-tbBarSabitRenk)) 9%, transparent)"; }</xf:if>
+.xgt-forum-ikon--img { width: {{ property('tbSimgeBoy') ?: 36 }}px; height: {{ property('tbSimgeBoy') ?: 36 }}px; }
+<xf:if is="property('tbSimgeUst')">.xgt-forum-ikon--img { transition: transform .18s; } .node:hover .xgt-forum-ikon--img { transform: scale(1.14); }</xf:if>
+// ---- Gizli metin düğmesi
+<xf:if is="property('tbSpoilerBicim') == 'dolu'">.button.bbCodeSpoiler-button { background: @xf-tbSpoilerRenk !important; border-color: @xf-tbSpoilerRenk !important; color: #fff !important; }
+<xf:elseif is="property('tbSpoilerBicim') == 'cerceve'" />.button.bbCodeSpoiler-button { background: none !important; border: 1px solid @xf-tbSpoilerRenk !important; color: @xf-tbSpoilerRenk !important; }</xf:if>
+<xf:if is="property('tbSpoilerTam')">.bbCodeSpoiler-button { display: flex; width: 100%; max-width: none; }</xf:if>
 .tbs-b small { font-size: 12px; font-weight: 400; color: @xf-textColorMuted; }
 <xf:if is="property('tbSimge')">
 // ---- Menü ve düğme simgeleri

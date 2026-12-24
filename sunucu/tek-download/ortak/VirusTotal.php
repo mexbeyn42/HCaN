@@ -34,6 +34,17 @@ class /*SINIF*/
 		return false !== file_put_contents( $f, $k, LOCK_EX );
 	}
 
+	/** Anahtarın hesabı: [http kodu, günlük hak, bugün kullanılan]. Bu sorgu haktan düşmez. */
+	public function hak( $k = null )
+	{
+		$k = null === $k ? $this->anahtar() : $k;
+		$c = curl_init( 'https://www.virustotal.com/api/v3/users/' . rawurlencode( $k ) . '/overall_quotas' );
+		curl_setopt_array( $c, array( CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10, CURLOPT_HTTPHEADER => array( 'x-apikey: ' . $k, 'accept: application/json' ) ) );
+		$j = json_decode( (string) curl_exec( $c ), true );
+		$g = $j['data']['api_requests_daily']['user'] ?? array();
+		return array( (int) curl_getinfo( $c, CURLINFO_HTTP_CODE ), isset( $g['allowed'] ) ? (int) $g['allowed'] : null, (int) ( $g['used'] ?? 0 ) );
+	}
+
 	/** Ücretsiz sınır: dakikada 4, günde 500 istek. Sınır doluysa false. */
 	protected function izin()
 	{
@@ -176,7 +187,8 @@ class /*SINIF*/
 			return array( 'durum' => 3, 'tarih' => $t );
 		}
 		$sha = $d['sha256'] ?: hash_file( 'sha256', $yol );
-		list( $k, $s ) = $this->ozet( $sha );
+		// Kaydı olmadığı bilinen dosya yeniden sorulmaz, doğrudan yollanır (günlük hak azsa sıra ilerlesin)
+		list( $k, $s ) = 'yolla' === $d['analiz'] ? array( 404, null ) : $this->ozet( $sha );
 		if ( 200 === $k && $s )
 		{
 			return $s + array( 'durum' => 1, 'tarih' => $t, 'sha256' => $sha );
@@ -198,7 +210,7 @@ class /*SINIF*/
 			}
 			if ( 429 === $k )
 			{
-				return array( 'sha256' => $sha, 'sonraki' => $t + 90 );
+				return array( 'sha256' => $sha, 'analiz' => 'yolla', 'sonraki' => $t + 90 );
 			}
 		}
 		return $d['deneme'] >= 2 ? array( 'durum' => 3, 'tarih' => $t, 'sha256' => $sha ) : array( 'deneme' => $d['deneme'] + 1, 'sha256' => $sha, 'sonraki' => $t + 900 );

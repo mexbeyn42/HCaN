@@ -6,4 +6,107 @@
 max=10</edit_format_params>
     <relation group_id="tbBenzer" display_order="10"/>
   </option>
+  <option option_id="tbBenzer1" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="20"/>
+  </option>
+  <option option_id="tbBenzerAd1" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Benzer</default_value>
+    <relation group_id="tbBenzer" display_order="30"/>
+  </option>
+  <option option_id="tbBenzer2" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="40"/>
+  </option>
+  <option option_id="tbBenzerAd2" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>En yeni</default_value>
+    <relation group_id="tbBenzer" display_order="50"/>
+  </option>
+  <option option_id="tbBenzer3" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="60"/>
+  </option>
+  <option option_id="tbBenzerAd3" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Çok okunan</default_value>
+    <relation group_id="tbBenzer" display_order="70"/>
+  </option>
+  <option option_id="tbBenzerGun" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>90</default_value>
+    <edit_format_params>min=7
+max=3650</edit_format_params>
+    <relation group_id="tbBenzer" display_order="80"/>
+  </option>
+  <option option_id="tbBenzerBolum" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbBenzer" display_order="90"/>
+  </option>
+  <option option_id="tbBenzerSutun" edit_format="radio" data_type="string" advanced="0">
+    <default_value>2</default_value>
+    <edit_format_params>2=İki sütun
+1=Tek sütun</edit_format_params>
+    <relation group_id="tbBenzer" display_order="100"/>
+  </option>
+  <option option_id="tbBenzerResim" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="110"/>
+  </option>
+  <option option_id="tbBenzerYazar" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="120"/>
+  </option>
+  <option option_id="tbBenzerBilgi" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="130"/>
+  </option>
+  <option option_id="tbBenzerHaric" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBenzer" display_order="140"/>
+  </option>
+  <option option_id="tbOs" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="150"/>
+  </option>
+  <option option_id="tbOsYer" edit_format="radio" data_type="string" advanced="0">
+    <default_value>ilk</default_value>
+    <edit_format_params>ilk=İlk mesajın altında
+ust=Benzer konuların üstünde
+alt=Benzer konuların altında</edit_format_params>
+    <relation group_id="tbBenzer" display_order="160"/>
+  </option>
+  <option option_id="tbOsSira" edit_format="radio" data_type="string" advanced="0">
+    <default_value>acilis</default_value>
+    <edit_format_params>acilis=Açılış tarihine göre
+mesaj=Son mesaja göre</edit_format_params>
+    <relation group_id="tbBenzer" display_order="170"/>
+  </option>
+  <option option_id="tbOsKapsam" edit_format="radio" data_type="string" advanced="0">
+    <default_value>bolum</default_value>
+    <edit_format_params>bolum=Aynı bölüm
+forum=Bütün forum</edit_format_params>
+    <relation group_id="tbBenzer" display_order="180"/>
+  </option>
+  <option option_id="tbOsOnceki" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Önceki konu</default_value>
+    <relation group_id="tbBenzer" display_order="190"/>
+  </option>
+  <option option_id="tbOsSonraki" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Sonraki konu</default_value>
+    <relation group_id="tbBenzer" display_order="200"/>
+  </option>
+  <option option_id="tbOsResim" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="210"/>
+  </option>
+  <option option_id="tbOsBilgi" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="220"/>
+  </option>
+  <option option_id="tbOsMobil" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBenzer" display_order="230"/>
+  </option>
+  <option option_id="tbOsHaric" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBenzer" display_order="240"/>
+  </option>
 </options>

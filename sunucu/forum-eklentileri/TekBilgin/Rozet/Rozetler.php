@@ -42,7 +42,8 @@ class Rozetler
 
 	public static function getir($u, bool $kisa = false): array
 	{
-		if (!$u instanceof User || !$u->user_id)
+		$adet = (int) (\XF::options()->tbRozetMini ?? 4);
+		if (!$u instanceof User || !$u->user_id || ($kisa && $adet < 1))
 		{
 			return [];
 		}
@@ -70,9 +71,10 @@ class Rozetler
 		}
 		if ($kisa)
 		{
-			$r = array_filter($r, fn($x) => $x['d'] > 1);
+			$en = (int) (\XF::options()->tbRozetDuzey ?? 2);
+			$r = array_filter($r, fn($x) => $x['d'] >= $en);
 			usort($r, fn($a, $b) => $b['d'] <=> $a['d']);
-			return array_slice($r, 0, 4);
+			return array_slice($r, 0, $adet);
 		}
 		return ['puan' => $puan, 'rozet' => $r, 'kazanilan' => count(array_filter($r, fn($x) => $x['d'] > 0)), 'ozel' => self::ozel($u)];
 	}
@@ -94,7 +96,7 @@ class Rozetler
 		{
 			$r[] = ['ad' => 'Moderatör', 'k' => 'moderator'];
 		}
-		if ($u->user_id <= 100)
+		if ($u->user_id <= (int) (\XF::options()->tbRozetOncu ?? 100))
 		{
 			$r[] = ['ad' => 'Öncü üye', 'k' => 'oncu'];
 		}

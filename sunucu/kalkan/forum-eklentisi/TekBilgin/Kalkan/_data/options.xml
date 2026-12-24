@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbReklamGizli" edit_format="template" data_type="array" advanced="1">
+    <default_value>[]</default_value>
+    <edit_format_params>tb_reklam_gorunurluk</edit_format_params>
+    <sub_options>*</sub_options>
+  </option>
+</options>

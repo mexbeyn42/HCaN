@@ -66,19 +66,38 @@ class Veri
 	}
 
 	/** Son saatlerde siteye giren üyeler (gizli olanlar sayılır, adı yazılmaz). */
-	public static function gelenler(int $saat): array
+	public static function gelenler(int $saat, int $adet = 60, string $sira = 'son'): array
 	{
 		$saat = max(1, min(168, $saat));
-		$v = self::sakla('gelen' . $saat, 300, function () use ($saat)
+		$adet = max(1, min(60, $adet));
+		$duzen = ['ad' => 'username', 'mesaj' => 'message_count DESC'][$sira] ?? 'last_activity DESC';
+		$v = self::sakla("gelen$saat-$adet-$sira", 300, function () use ($saat, $adet, $duzen)
 		{
-			$u = \XF::db()->fetchPairs("SELECT user_id, visible FROM xf_user WHERE last_activity > ? AND user_state = 'valid' AND is_banned = 0 ORDER BY last_activity DESC", \XF::$time - $saat * 3600);
-			return ['n' => count($u), 'id' => array_slice(array_keys(array_filter($u)), 0, 60)];
+			$u = \XF::db()->fetchPairs("SELECT user_id, visible FROM xf_user WHERE last_activity > ? AND user_state = 'valid' AND is_banned = 0 ORDER BY $duzen", \XF::$time - $saat * 3600);
+			return ['n' => count($u), 'id' => array_slice(array_keys(array_filter($u)), 0, $adet)];
 		});
 		if (!$v['id'])
 		{
 			return [];
 		}
 		return ['n' => $v['n'], 'uye' => \XF::em()->findByIds('XF:User', $v['id'])->sortByList($v['id'])];
+	}
+
+	/** Kategori açık mı: üyenin son seçimi, yoksa ayardaki "başta kapalı" listesi. */
+	public static function katAcik(int $no, $tema): bool
+	{
+		$c = @json_decode((string) \XF::app()->request()->getCookie('toggle'), true);
+		if (isset($c["_node-$no"][2]))
+		{
+			return (bool) $c["_node-$no"][2];
+		}
+		return !in_array($no, self::liste($tema ? $tema->getProperty('tbKapali') : ''), true);
+	}
+
+	/** "3, 7,12" => [3, 7, 12] */
+	public static function liste($yazi): array
+	{
+		return array_values(array_filter(array_map('intval', explode(',', (string) $yazi))));
 	}
 
 	/** Üyelik süresine göre çerçeve sınıfı: her eşik bir kenarı renklendirir. */
@@ -90,6 +109,10 @@ class Veri
 		}
 		$gun = (\XF::$time - $uye->register_date) / 86400;
 		$n = count(array_filter(explode(',', (string) $tema->getProperty('tbCerceveGun')), fn($x) => $gun >= (int) $x));
+		if ($uye->is_staff && $tema->getProperty('tbCerceveEkip'))
+		{
+			$n = 4;
+		}
 		return 'tbcv tbcv' . min(4, $n);
 	}
 

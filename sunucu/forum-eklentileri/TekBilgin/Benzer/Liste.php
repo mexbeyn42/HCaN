@@ -12,13 +12,23 @@ class Liste
 
 	public static function getir(Thread $konu): array
 	{
-		$adet = max(3, min(10, (int) (\XF::options()->tbBenzerAdet ?? 6)));
+		$o = \XF::options();
+		$adet = max(3, min(10, (int) ($o->tbBenzerAdet ?? 6)));
 		$n = (int) $konu->node_id;
-		$id = [
-			'benzer' => self::benzer($konu),
-			'yeni' => self::sakla("yeni$n", 600, fn() => self::bolum($n, 'post_date')),
-			'hit' => self::sakla("hit$n", 3600, fn() => self::bolum($n, 'view_count')),
-		];
+		if (in_array($n, self::haric('tbBenzerHaric'), true))
+		{
+			return [];
+		}
+		$gun = max(7, (int) ($o->tbBenzerGun ?? 90));
+		$id = array_filter([
+			'benzer' => ($o->tbBenzer1 ?? true) ? self::benzer($konu) : [],
+			'yeni' => ($o->tbBenzer2 ?? true) ? self::sakla("yeni$n", 600, fn() => self::bolum($n, 'post_date', $gun)) : [],
+			'hit' => ($o->tbBenzer3 ?? true) ? self::sakla("hit$n-$gun", 3600, fn() => self::bolum($n, 'view_count', $gun)) : [],
+		]);
+		if (!$id)
+		{
+			return [];
+		}
 		$hepsi = array_diff(array_unique(array_merge(...array_values($id))), [$konu->thread_id]);
 		if (!$hepsi)
 		{
@@ -33,12 +43,20 @@ class Liste
 			{
 				// Her gün aynı başlıkla açılan haberlerden yalnız biri
 				$b = isset($konular[$x]) ? mb_substr(mb_strtolower($konular[$x]->title), 0, 45) : '';
+				if ($s === 'benzer' && $b !== '' && ($o->tbBenzerBolum ?? false) && $konular[$x]->node_id !== $n)
+				{
+					continue;
+				}
 				if ($b !== '' && !isset($ad[$b]) && count($r[$s] ?? []) < $adet)
 				{
 					$ad[$b] = true;
-					$r[$s][$x] = ['t' => $konular[$x], 'k' => '', 'h' => mb_strtoupper(mb_substr(preg_replace('~^[^\p{L}\p{N}]+~u', '', $konular[$x]->title), 0, 1), 'UTF-8')];
+					$r[$s][$x] = ['t' => $konular[$x], 'k' => '', 'h' => self::harf($konular[$x]->title)];
 				}
 			}
+		}
+		if (!($o->tbBenzerResim ?? true))
+		{
+			return $r;
 		}
 		$gor = [];
 		foreach ($r AS $l)
@@ -56,6 +74,71 @@ class Liste
 		return $r;
 	}
 
+	protected static function haric(string $ayar): array
+	{
+		return array_map('intval', explode(',', (string) (\XF::options()->$ayar ?? '')));
+	}
+
+	/** Önceki ve sonraki konu: ['once' => [t, k, h], 'sonra' => [...]] */
+	public static function komsu(Thread $konu): array
+	{
+		$o = \XF::options();
+		$n = (int) $konu->node_id;
+		if (!($o->tbOs ?? true) || $konu->discussion_state !== 'visible' || in_array($n, self::haric('tbOsHaric'), true))
+		{
+			return [];
+		}
+		$bolum = ($o->tbOsKapsam ?? 'bolum') !== 'forum';
+		$mesaj = ($o->tbOsSira ?? 'acilis') === 'mesaj';
+		$i = (int) $konu->thread_id;
+		$id = self::sakla("ks$i-" . (int) $bolum . (int) $mesaj, 600, function () use ($n, $i, $bolum, $mesaj, $konu)
+		{
+			// Açılış sırası konu numarasıdır; bir iki aday fazladan alınır ki görülemeyen konu atlanabilsin
+			[$alan, $deger] = $mesaj ? ['last_post_date', (int) $konu->last_post_date] : ['thread_id', $i];
+			$ortak = "SELECT thread_id FROM xf_thread WHERE discussion_state = 'visible' AND discussion_type <> 'redirect' AND thread_id <> $i" . ($bolum ? " AND node_id = $n" : '');
+			$db = \XF::db();
+			return ['once' => $db->fetchAllColumn("$ortak AND $alan < $deger ORDER BY $alan DESC LIMIT 4"), 'sonra' => $db->fetchAllColumn("$ortak AND $alan > $deger ORDER BY $alan LIMIT 4")];
+		});
+		$hepsi = array_merge($id['once'], $id['sonra']);
+		if (!$hepsi)
+		{
+			return [];
+		}
+		$konular = \XF::finder('XF:Thread')->where('thread_id', $hepsi)->with(['User', 'Forum', 'Forum.Node', 'Forum.Node.Permissions|' . \XF::visitor()->permission_combination_id])->fetch();
+		$r = [];
+		foreach ($id AS $y => $l)
+		{
+			foreach ($l AS $x)
+			{
+				if (isset($konular[$x]) && $konular[$x]->canView())
+				{
+					$r[$y] = ['t' => $konular[$x], 'k' => '', 'h' => self::harf($konular[$x]->title)];
+					break;
+				}
+			}
+		}
+		if ($r && ($o->tbOsResim ?? true))
+		{
+			$t = [];
+			foreach ($r AS $v)
+			{
+				$t[$v['t']->thread_id] = $v['t'];
+			}
+			$k = self::kapaklar($t);
+			foreach ($r AS &$v)
+			{
+				$v['k'] = $k[$v['t']->thread_id] ?? '';
+			}
+		}
+		return $r;
+	}
+
+	/** Resmi olmayan konunun kutusunda duran harf */
+	protected static function harf(string $baslik): string
+	{
+		return mb_strtoupper(mb_substr(preg_replace('~^[^\p{L}\p{N}]+~u', '', $baslik), 0, 1), 'UTF-8');
+	}
+
 	/** Sunucu belleğinde kısa süreli saklama; bellek yoksa her seferinde hesaplanır. */
 	protected static function sakla(string $ad, int $sure, \Closure $f)
 	{
@@ -70,7 +153,7 @@ class Liste
 		return $v;
 	}
 
-	protected static function bolum(int $n, string $sira): array
+	protected static function bolum(int $n, string $sira, int $gun): array
 	{
 		$db = \XF::db();
 		$s = fn(string $ek) => array_map('intval', $db->fetchAllColumn("SELECT thread_id FROM xf_thread WHERE node_id = ? AND discussion_state = 'visible' AND discussion_type <> 'redirect' $ek ORDER BY $sira DESC LIMIT " . self::ADAY, $n));
@@ -78,8 +161,8 @@ class Liste
 		{
 			return $s('');
 		}
-		// Kalabalık bölümde son üç ayın çok okunanları, küçük bölümde bütün zamanlar
-		$r = $s('AND post_date > ' . (\XF::$time - 90 * 86400));
+		// Kalabalık bölümde ayardaki süre içinin çok okunanları, küçük bölümde bütün zamanlar
+		$r = $s('AND post_date > ' . (\XF::$time - $gun * 86400));
 		return count($r) >= self::ADAY ? $r : $s('');
 	}
 
