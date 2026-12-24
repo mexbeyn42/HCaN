@@ -1,5 +1,5 @@
 // ---- Açılır kutu (gizli metin). Kutunun kendi rengi --k* ile gelir, yoksa ayardaki renk kullanılır.
-.tbku > .bbCodeSpoiler-button.button { border-radius: {{ property('tbSpKose') }}px; font-size: {{ property('tbSpPunto') }}px; font-weight: {{ property('tbSpKalin') ? 700 : 400 }}; <xf:if is="property('tbSpoilerTam')">display: flex; width: 100%; max-width: none;</xf:if> }
+.tbku > .bbCodeSpoiler-button.button { border-radius: {{ property('tbSpKose') }}px; font-size: {{ property('tbSpPunto') ?: 12 }}px; font-weight: {{ property('tbSpKalin') ? 700 : 400 }}; <xf:if is="property('tbSpoilerTam')">display: flex; width: 100%; max-width: none;</xf:if> }
 .tbku > .bbCodeSpoiler-button > .button-text { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .tbku .bbCodeSpoiler-button-title { font-weight: inherit; }
 .tbku-s { flex: 0 0 auto; width: 1.3em; height: 1.3em; margin: -2px 0; }

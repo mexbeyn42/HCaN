@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_vitrin_ekmek_ust" description="[Tek Vitrin]" execution_order="500" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:ad position="container_breadcrumb_top_above" />]]></find>
+    <replace><![CDATA[<xf:macro id="tb_vitrin::kutu" arg-yer="ekmek_ust" />
+$0]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_vitrin_ekmek_alt" description="[Tek Vitrin]" execution_order="500" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:ad position="container_breadcrumb_top_below" />]]></find>
+    <replace><![CDATA[<xf:macro id="tb_vitrin::kutu" arg-yer="ekmek_alt" />
+$0]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_vitrin_icerik_ust" description="[Tek Vitrin]" execution_order="500" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:ad position="container_content_above" />]]></find>
+    <replace><![CDATA[<xf:macro id="tb_vitrin::kutu" arg-yer="icerik_ust" />
+$0]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_vitrin_icerik_alt" description="[Tek Vitrin]" execution_order="500" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:ad position="container_content_below" />]]></find>
+    <replace><![CDATA[$0
+<xf:macro id="tb_vitrin::kutu" arg-yer="icerik_alt" />]]></replace>
+  </modification>
+</template_modifications>

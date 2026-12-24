@@ -21,7 +21,7 @@
   <phrase title="style_prop.tbOnHareket" version_id="1030070" version_string="1.3.0"><![CDATA[Simgenin hareketi]]></phrase>
   <phrase title="style_prop_desc.tbOnHareket" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbOnSure" version_id="1030070" version_string="1.3.0"><![CDATA[Hareketin süresi (saniyenin onda biri)]]></phrase>
-  <phrase title="style_prop_desc.tbOnSure" version_id="1030070" version_string="1.3.0"><![CDATA[24 yazılırsa 2,4 saniye.]]></phrase>
+  <phrase title="style_prop_desc.tbOnSure" version_id="1030070" version_string="1.3.0"><![CDATA[24 yazılırsa 2,4 saniye. Konu başlığında ve mesajda biraz daha yavaş oynar.]]></phrase>
   <phrase title="style_prop.tbOnSurekli" version_id="1030070" version_string="1.3.0"><![CDATA[Listede de sürekli oynasın]]></phrase>
   <phrase title="style_prop_desc.tbOnSurekli" version_id="1030070" version_string="1.3.0"><![CDATA[Kapalıyken listede iki kez oynar ve durur.]]></phrase>
   <phrase title="style_prop.tbOnS1" version_id="1030070" version_string="1.3.0"><![CDATA[Nasıl Yapılır?: simge]]></phrase>

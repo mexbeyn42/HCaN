@@ -3,7 +3,7 @@
 <xf:css src="tb_kutu.less" />
 <xf:js src="tekbilgin/tek-kutu.js" />
 <xf:set var="$g" value="{{ base_url('js/tekbilgin/kutu.svg?v=1') }}" />
-<form class="block" id="editor_spoiler_form" data-satir="{{ $xf.options.tbKutuSatir ?: 10 }}" data-simge="{$g}">
+<form class="block" id="editor_spoiler_form" data-vs="{{ property('tbSpSimge') }}" data-by="{{ property('tbSpoilerYazi') }}" data-satir="{{ $xf.options.tbKutuSatir ?: 10 }}" data-simge="{$g}">
 	<div class="block-container">
 		<div class="block-body">
 			<xf:textboxrow id="editor_spoiler_title" label="Başlık" placeholder="Uygulama" maxlength="80" />

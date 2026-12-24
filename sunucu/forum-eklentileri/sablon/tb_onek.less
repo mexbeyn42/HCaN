@@ -1,4 +1,4 @@
-.xgt_onek_tasarim, .userBanner.tbo { --z: #4a5a70; --y: #fff; display: inline-flex; align-items: center; gap: 4px; height: {{ property('tbOnBoy') }}px; padding: 0 7px 0 5px; box-sizing: border-box; border: 0; border-radius: {{ property('tbOnBicim') }}; background: var(--z); color: var(--y); font-size: {{ property('tbOnPunto') }}px; font-weight: 600; line-height: 1; letter-spacing: 0; white-space: nowrap; vertical-align: text-bottom; }
+.xgt_onek_tasarim, .userBanner.tbo { --z: #4a5a70; --y: #fff; display: inline-flex; align-items: center; gap: 4px; height: {{ property('tbOnBoy') ?: 19 }}px; padding: 0 7px 0 5px; box-sizing: border-box; border: 0; border-radius: {{ property('tbOnBicim') }}; background: var(--z); color: var(--y); font-size: {{ property('tbOnPunto') ?: 11 }}px; font-weight: 600; line-height: 1; letter-spacing: 0; white-space: nowrap; vertical-align: text-bottom; }
 <xf:if is="property('tbOnParlak') && property('tbOnDolgu') == 'dolu'">.xgt_onek_tasarim, .userBanner.tbo { background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)) var(--z); box-shadow: inset 0 -1px 0 rgba(0,0,0,.18); }</xf:if>
 .xgt_onek_tasarim:before, .userBanner.tbo:before { content: ""; display: block; flex: 0 0 12px; width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--s) center / contain no-repeat; mask: var(--s) center / contain no-repeat; }
 .xgt_onek_tasarim:not([class*=":"]):before { display: none; }
@@ -24,5 +24,5 @@
 </xf:if>
 {{ include('tb_onek_simge.less') }}
 
-<xf:if is="property('tbOnDolgu') == 'acik'">.xgt_onek_tasarim, .userBanner.tbo { background: color-mix(in srgb, var(--z) 17%, transparent); color: color-mix(in srgb, var(--z) 78%, currentColor); }
-<xf:elseif is="property('tbOnDolgu') == 'cerceve'" />.xgt_onek_tasarim, .userBanner.tbo { background: none; border: 1px solid var(--z); color: color-mix(in srgb, var(--z) 78%, currentColor); }</xf:if>
+<xf:if is="property('tbOnDolgu') == 'acik'">.xgt_onek_tasarim, .userBanner.tbo { background: color-mix(in srgb, var(--z) 17%, transparent); color: color-mix(in srgb, var(--z) 48%, currentColor); }
+<xf:elseif is="property('tbOnDolgu') == 'cerceve'" />.xgt_onek_tasarim, .userBanner.tbo { background: none; border: 1px solid var(--z); color: color-mix(in srgb, var(--z) 48%, currentColor); }</xf:if>

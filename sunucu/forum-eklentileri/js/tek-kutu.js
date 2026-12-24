@@ -14,9 +14,10 @@
 		f().querySelector('.js-tbkEkle').hidden = k.children.length >= n;
 	};
 	const ciz = () => {
-		const { b, s, r } = oku(), l = satirlar(), stil = Object.entries(r).filter(x => x[1]).map(x => '--' + x[0] + ':#' + x[1]).join(';');
-		const t = r.kk && [0, 2, 4].reduce((a, i) => a + parseInt(r.kk.substr(i, 2), 16) * [.299, .587, .114][i / 2], 0) > 150 ? '#15181c' : '#f4f5f7';
-		f().querySelector('.js-tbkOn').innerHTML = `<div class="bbCodeSpoiler tbku${r.kz ? ' tbku--d' : ''}${r.kk ? ' tbku--k' : ''}" style="${stil};--kt:${t}"><button type="button" class="button bbCodeSpoiler-button is-active"><span class="button-text">${s && s !== 'yok' ? `<svg class="tbku-s" aria-hidden="true"><use href="${f().dataset.simge}#${s}"></use></svg>` : ''}<span class="bbCodeSpoiler-button-title">${e(b || 'Daha fazla gör')}</span></span></button><div class="bbCodeSpoiler-content is-active"><div class="bbCodeBlock bbCodeBlock--spoiler"><div class="bbCodeBlock-content">${l.length ? l.map(x => `<div class="tbku-r"><span>${e(x.y)}</span></div>`).join('') : 'Gizli yazı'}</div></div></div></div>`;
+		const { b, r } = oku(), s = oku().s || f().dataset.vs, l = satirlar();
+		const yazi = z => z && [0, 2, 4].reduce((a, i) => a + parseInt(z.substr(i, 2), 16) * [.299, .587, .114][i / 2], 0) > 150 ? '#15181c' : '#f4f5f7';
+		const stil = Object.entries(r).filter(x => x[1]).map(x => '--' + x[0] + ':#' + x[1]).join(';') + (r.kz && !r.ky ? ';--ky:' + yazi(r.kz) : ''), t = yazi(r.kk);
+		f().querySelector('.js-tbkOn').innerHTML = `<div class="bbCodeSpoiler tbku${r.kz ? ' tbku--d' : ''}${r.kk ? ' tbku--k' : ''}" style="${stil};--kt:${t}"><button type="button" class="button bbCodeSpoiler-button is-active"><span class="button-text">${s && s !== 'yok' ? `<svg class="tbku-s" aria-hidden="true"><use href="${f().dataset.simge}#${s}"></use></svg>` : ''}<span class="bbCodeSpoiler-button-title">${e(b || f().dataset.by || 'Daha fazla gör')}</span></span></button><div class="bbCodeSpoiler-content is-active"><div class="bbCodeBlock bbCodeBlock--spoiler"><div class="bbCodeBlock-content">${l.length ? l.map(x => `<div class="tbku-r"><span>${e(x.y)}</span></div>`).join('') : 'Gizli yazı'}</div></div></div></div>`;
 	};
 	const sifirla = () => hepsi('[data-renk]').forEach(i => { i.value = i.defaultValue; i.dataset.bos = 1; });
 

@@ -1,0 +1,10 @@
+<xf:title>Sekme ekle</xf:title>
+<div class="block">
+	<div class="block-container">
+		<ul class="block-body">
+			<xf:foreach loop="$turler" key="$k" value="$t">
+				<li class="block-row block-row--separated"><a href="{{ link('tb-vitrin/add', null, {'tur': $k}) }}"><xf:fa icon="{$t.1}" /> <strong>{$t.0}</strong></a><div class="u-muted">{$t.2}</div></li>
+			</xf:foreach>
+		</ul>
+	</div>
+</div>

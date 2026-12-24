@@ -76,31 +76,7 @@ class Rozetler
 			usort($r, fn($a, $b) => $b['d'] <=> $a['d']);
 			return array_slice($r, 0, $adet);
 		}
-		return ['puan' => $puan, 'rozet' => $r, 'kazanilan' => count(array_filter($r, fn($x) => $x['d'] > 0)), 'ozel' => self::ozel($u)];
-	}
-
-	/** Kendiliğinden verilen özel rozetler. Grup numaraları ayarlardan okunur. */
-	protected static function ozel(User $u): array
-	{
-		$r = [];
-		$g = \XF::options()->tbRozetGrup ?? '3=Kurucu,5=Premium';
-		foreach (array_filter(array_map('trim', explode(',', $g))) AS $x)
-		{
-			[$id, $ad] = array_pad(explode('=', $x, 2), 2, '');
-			if ($ad !== '' && $u->isMemberOf((int) $id))
-			{
-				$r[] = ['ad' => trim($ad), 'k' => (int) $id === 3 ? 'kurucu' : 'premium'];
-			}
-		}
-		if ($u->is_moderator)
-		{
-			$r[] = ['ad' => 'Moderatör', 'k' => 'moderator'];
-		}
-		if ($u->user_id <= (int) (\XF::options()->tbRozetOncu ?? 100))
-		{
-			$r[] = ['ad' => 'Öncü üye', 'k' => 'oncu'];
-		}
-		return $r;
+		return ['puan' => $puan, 'rozet' => $r, 'kazanilan' => count(array_filter($r, fn($x) => $x['d'] > 0))];
 	}
 
 	/** Üyenin en çok okunan konuları (yalnız bakan kişinin görebildikleri). */
@@ -110,7 +86,7 @@ class Rozetler
 		{
 			return [];
 		}
-		$id = \XF::db()->fetchAllColumn("SELECT thread_id FROM xf_thread WHERE user_id = ? AND discussion_state = 'visible' AND discussion_type <> 'redirect' ORDER BY view_count DESC LIMIT 12", $u->user_id);
+		$id = \XF::db()->fetchAllColumn("SELECT thread_id FROM xf_thread WHERE user_id = ? AND discussion_state = 'visible' AND discussion_type <> 'redirect' ORDER BY view_count DESC LIMIT " . ($adet * 2 + 5), $u->user_id);
 		if (!$id)
 		{
 			return [];

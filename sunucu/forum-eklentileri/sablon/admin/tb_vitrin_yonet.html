@@ -1,0 +1,38 @@
+<xf:title>Vitrin</xf:title>
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('tb-vitrin/add') }}" icon="add" overlay="true">Sekme ekle</xf:button>
+		<xf:button href="{{ link('options/groups', {'group_id': 'tbVitrin'}) }}" icon="cog">Genel ayarlar</xf:button>
+		<xf:button href="{{ link('styles/style-properties/group', $tema, {'group': 'tbVitrin'}) }}" icon="cog">Görünüm</xf:button>
+	</div>
+</xf:pageaction>
+<xf:if is="$sekmeler is not empty">
+	<xf:form action="{{ link('tb-vitrin/toggle') }}" class="block" ajax="true">
+		<div class="block-container">
+			<div class="block-body">
+				<xf:datalist>
+					<xf:foreach loop="$sekmeler" value="$s">
+						<xf:datarow>
+							<xf:cell class="dataList-cell--min"><xf:if is="$s.simge"><xf:fa icon="{$s.simge}" /></xf:if></xf:cell>
+							<xf:main hash="{$s.sekme_id}" href="{{ link('tb-vitrin/edit', $s) }}" label="{$s.baslik}" hint="{$s.tur_adi}" />
+							<xf:cell class="dataList-cell--min">{$s.sira}</xf:cell>
+							<xf:toggle name="aktif[{$s.sekme_id}]" selected="{$s.aktif}" class="dataList-cell--separated" submit="true" tooltip="Sekmeyi aç ya da kapat" />
+							<xf:delete href="{{ link('tb-vitrin/delete', $s) }}" />
+						</xf:datarow>
+					</xf:foreach>
+				</xf:datalist>
+			</div>
+		</div>
+	</xf:form>
+	<xf:form action="{{ link('tb-vitrin/sira') }}" class="block" ajax="true">
+		<div class="block-container">
+			<h2 class="block-header">Sıra</h2>
+			<div class="block-body">
+				<xf:foreach loop="$sekmeler" value="$s"><xf:numberboxrow name="sira[{$s.sekme_id}]" value="{$s.sira}" min="0" step="5" label="{$s.baslik}" /></xf:foreach>
+			</div>
+			<xf:submitrow icon="save" />
+		</div>
+	</xf:form>
+<xf:else />
+	<div class="blockMessage">Sekme yok. "Sekme ekle" ile başla.</div>
+</xf:if>

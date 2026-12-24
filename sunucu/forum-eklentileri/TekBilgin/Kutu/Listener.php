@@ -27,13 +27,22 @@ class Listener
 			}
 		}
 		$r['dugme'] = !empty($m[3]);
-		// Kutu rengi seçilip yazı rengi bırakılınca yazı zemine göre koyu ya da açık olur
+		// Zemin rengi seçilip yazı rengi bırakılınca yazı zemine göre koyu ya da açık olur
+		if (!empty($m[3]) && empty($m[4]))
+		{
+			$r['stil'] .= '--ky:' . self::yazi($m[3]) . ';';
+		}
 		if (!empty($m[5]))
 		{
-			[$k, $y, $v] = array_map('hexdec', str_split($m[5], 2));
-			$r['stil'] .= '--kt:' . ($k * .299 + $y * .587 + $v * .114 > 150 ? '#15181c' : '#f4f5f7') . ';';
+			$r['stil'] .= '--kt:' . self::yazi($m[5]) . ';';
 			$r['kutu'] = true;
 		}
 		return $r;
+	}
+
+	protected static function yazi(string $zemin): string
+	{
+		[$k, $y, $v] = array_map('hexdec', str_split($zemin, 2));
+		return $k * .299 + $y * .587 + $v * .114 > 150 ? '#15181c' : '#f4f5f7';
 	}
 }

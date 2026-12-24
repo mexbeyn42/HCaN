@@ -2,6 +2,6 @@
 <template_modifications>
   <modification type="public" template="tag_macros" modification_key="tb_etiket_not" description="[Tek Etiket]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#(<xf:explain>\s*\{\{ phrase\(\'multiple_tags_may_be_separated_by_commas\'\) \}\})#]]></find>
-    <replace><![CDATA[$1 {{ phrase('tb_etiket_not') }}]]></replace>
+    <replace><![CDATA[$1<xf:if is="$xf.options.tbEtiketAdet && $xf.reply.template == 'forum_post_thread'"> {{ phrase('tb_etiket_not') }}</xf:if>]]></replace>
   </modification>
 </template_modifications>

@@ -1,0 +1,3 @@
+<xf:css src="tb_baglanti.less" />
+<xf:set var="$b" value="{{ property('tbBgBicim') }}" />
+<span class="tbbg tbbg--{$b}"><xf:if is="property('tbBgSimge')"><i class="tbbg-i"><xf:fa icon="fa-lock" /></i></xf:if><span class="tbbg-y">{{ $xf.options.tbBgYazi ?: 'Bağlantıyı görmek için' }} <a href="{{ link('login') }}" data-xf-click="overlay">{{ $xf.options.tbBgDugme ?: 'giriş yap ya da üye ol' }}</a></span></span>

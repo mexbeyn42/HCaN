@@ -1,4 +1,4 @@
-"""Altı forum eklentisinin _data dosyalarını, simgelerini ve kurulum zip'lerini üretir. Kullanım: python3 hazirla.py [zip klasörü] [lucide klasörü]
+"""Dokuz forum eklentisinin _data dosyalarını, simgelerini ve kurulum zip'lerini üretir. Kullanım: python3 hazirla.py [zip klasörü] [lucide klasörü]
 Kod: TekBilgin/<Ad>/*.php · şablonlar: sablon/ · bu dosya: eklenti bilgisi, şablon değişiklikleri, ayarlar."""
 from xml.sax.saxutils import escape
 import json, os, re, sys, zipfile
@@ -10,7 +10,7 @@ def veriurl(ad):
     s = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'>" + simge(ad).replace('"', "'") + '</svg>'
     return '"data:image/svg+xml,' + s.replace('<', '%3C').replace('>', '%3E') + '"'
 # ön ek no: (simge, zemin, yazı)
-ONEK = {1: ('wrench', '#f7b500', '#1d1500'), 2: ('book-open', '#c62828', '#fff'), 3: ('key-round', '#9bc31c', '#141a00'), 4: ('life-buoy', '#1b7a2b', '#fff'), 5: ('megaphone', '#b71c1c', '#fff'), 6: ('bandage', '#b3470f', '#fff'), 7: ('cpu', '#1c2430', '#fff'), 8: ('image', '#12b5e5', '#00222d'), 9: ('rotate-ccw', '#66707d', '#fff'), 10: ('layers', '#37474f', '#fff'), 11: ('wand-sparkles', '#0f8b84', '#fff'), 12: ('lightbulb', '#c2450a', '#fff'), 13: ('git-compare', '#b8094f', '#fff'), 14: ('usb', '#3a1c9e', '#fff'), 15: ('app-window', '#a32424', '#fff'), 16: ('newspaper', '#7424b4', '#fff'), 17: ('smartphone', '#15508f', '#fff')}
+ONEK = {1: ('wrench', '#f7b500', '#1d1500'), 2: ('book-open', '#c62828', '#fff'), 3: ('key-round', '#9bc31c', '#141a00'), 4: ('life-buoy', '#1b7a2b', '#fff'), 5: ('megaphone', '#b71c1c', '#fff'), 6: ('bandage', '#b3470f', '#fff'), 7: ('cpu', '#1c2430', '#fff'), 8: ('image', '#12b5e5', '#00222d'), 9: ('rotate-ccw', '#66707d', '#fff'), 10: ('layers', '#37474f', '#fff'), 11: ('wand-sparkles', '#0c756f', '#fff'), 12: ('lightbulb', '#c2450a', '#fff'), 13: ('git-compare', '#b8094f', '#fff'), 14: ('usb', '#3a1c9e', '#fff'), 15: ('app-window', '#a32424', '#fff'), 16: ('newspaper', '#7424b4', '#fff'), 17: ('smartphone', '#15508f', '#fff')}
 AFIS = {'kurucu': ('crown', '#b71c1c', '#fff'), 'moderator': ('shield-check', '#1b7a2b', '#fff'), 'premium': ('gem', '#f7b500', '#1d1500'), 'kayitli': ('user-check', '#4a5a70', '#fff'), 'misafir': ('user', '#5d6673', '#fff')}
 ROZET = {'m': 'message-square-text', 'k': 'pen-line', 'o': 'eye', 't': 'thumbs-up', 'v': 'heart-handshake', 'b': 'compass', 'c': 'circle-check-big', 'd': 'folder-up', 'u': 'trophy', 'y': 'calendar-check', 'kurucu': 'crown', 'moderator': 'shield-check', 'premium': 'gem', 'oncu': 'flag'}
 ONEKAD = {1: 'Nasıl Yapılır?', 2: 'Nedir?', 3: 'Root', 4: 'Yardım', 5: 'Duyuru', 6: 'Fix', 7: 'Rom', 8: 'Wallpaper', 9: 'TWRP', 10: 'Kernel', 11: 'Magisk', 12: 'İpuçları', 13: 'Farklar', 14: 'Driver', 15: 'Program', 16: 'Haber', 17: 'Uygulama'}
@@ -28,7 +28,7 @@ O_OZ = [
     ('tbOnSimge', 'boolean', True, 'Simge görünsün', '', 'OnekGenel'),
     ('tbOnTek', 'boolean', False, 'Telefonda konu listesinde yalnız simge kalsın', 'Başlıklara daha çok yer açar.', 'OnekGenel'),
     ('tbOnHareket', 'radio', 'salla', 'Simgenin hareketi', '', 'OnekGenel', 'salla=Sallanma\nnabiz=Büyüyüp küçülme\nzipla=Zıplama\ndon=Dönme\nyok=Hareketsiz'),
-    ('tbOnSure', 'number', 24, 'Hareketin süresi (saniyenin onda biri)', '24 yazılırsa 2,4 saniye.', 'OnekGenel'),
+    ('tbOnSure', 'number', 24, 'Hareketin süresi (saniyenin onda biri)', '24 yazılırsa 2,4 saniye. Konu başlığında ve mesajda biraz daha yavaş oynar.', 'OnekGenel'),
     ('tbOnSurekli', 'boolean', False, 'Listede de sürekli oynasın', 'Kapalıyken listede iki kez oynar ve durur.', 'OnekGenel'),
 ]
 O_VG = {'OnekGenel': 'Bütün ön ek ve afişler'}
@@ -70,14 +70,12 @@ T_OZ = [
     ('tbKare', 'boolean', True, 'Resimler kare olsun', 'Kapatılırsa üye resimleri temanın kendi köşe ayarını kullanır.', 'Genel'),
     ('tbKose', 'unit', '3px', 'Resim köşe yuvarlaklığı', '0 tam köşeli yapar.', 'Genel'),
     ('tbTuruncu', 'color', '#e8890c', 'Vurgu rengi (turuncu)', '', 'Genel'),
-    ('tbAcikMavi', 'color', '#2b86c8', 'İkinci renk (açık mavi)', '', 'Genel'),
-    ('tbIkon', 'color', '#1b5e96', 'Sayı kartı simgesi (koyu ton)', '', 'Genel'),
+    ('tbAcikMavi', 'color', '#2b86c8', 'Etiket kenarının rengi', 'Etiketin üstüne gelince.', 'Genel'),
+    ('tbIkon', 'color', {'default': '#1b5e96', 'alternate': '#5aa0d6'}, 'Sayı kartı simgesi (koyu ton)', '', 'Genel'),
     ('tbIkon2', 'color', '#94b4cc', 'Sayı kartı simgesi (açık ton)', '', 'Genel'),
     ('tbGuc', 'boolean', True, 'Başlıktaki hareketli logo', 'Sayfa başlığının sağındaki silik simge.', 'Genel'),
     ('tbOynat', 'boolean', True, 'Ön ek ve afiş simgeleri oynasın', '', 'Genel'),
     ('tbSimge', 'boolean', True, 'Menü ve düğmelere simge', '', 'Genel'),
-    ('tbSimgeBoy', 'number', 36, 'Bölüm simgesi boyu (piksel)', 'Ana sayfadaki bölüm simgeleri. 20 ile 48 arası.', 'Genel'),
-    ('tbSimgeUst', 'boolean', False, 'Üstüne gelince bölüm simgesi büyüsün', '', 'Genel'),
     ('tbKonuSayisi', 'number', 2, 'Bölüm başına son konu', '1 ile 5 arası.', 'AnaSayfa'),
     ('tbKonuMobil', 'boolean', False, 'Son konular telefonda da görünsün', 'Kapalıyken telefonda yalnız bölüm adı ve sayılar durur.', 'AnaSayfa'),
     ('tbAciklama', 'boolean', False, 'Bölüm açıklamaları görünsün', '', 'AnaSayfa'),
@@ -91,7 +89,6 @@ T_OZ = [
     ('tbKatSerit', 'boolean', True, 'Satırlar bir koyu bir açık olsun', '', 'AnaSayfa'),
     ('tbKatOk', 'radio', '»', 'Alt bölüm işareti', '', 'AnaSayfa', '»=Çift ok »\n›=Tek ok ›\n•=Nokta •\n–=Çizgi –'),
     ('tbToplam', 'boolean', True, 'Kategori toplamları', '', 'AnaSayfa'),
-    ('tbGriSimge', 'boolean', True, 'Bölüm simgeleri gri olsun', '', 'AnaSayfa'),
     ('tbGelen', 'boolean', True, 'Son gelen üyeler', '', 'AnaSayfa'),
     ('tbGelenSaat', 'number', 48, 'Son gelenler kaç saat', '1 ile 168 arası.', 'AnaSayfa'),
     ('tbGelenAdet', 'number', 60, 'En çok kaç üye yazılsın', '1 ile 60 arası.', 'AnaSayfa'),
@@ -122,7 +119,7 @@ T_OZ = [
 T_DEG = [
     deg('tb_liste_nick', 'thread_list_macros', '#(<div class="structItem-cell structItem-cell--icon">\\s*<div class="structItem-iconContainer">\\s*<xf:avatar user="\\$thread\\.User" size="s"[^>]*/>.*?</div>)#s', '$1<xf:username user="$thread.User" defaultname="{$thread.username}" rich="true" class="tbl-n" />', 'preg_replace', 1000),
     deg('tb_liste_sayi', 'thread_list_macros', '#<li>(<xf:username user="\\$thread\\.User" defaultname="\\{\\$thread\\.username\\}" />)</li>#', '<li class="tbl-u">$1</li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="cevap" />{$thread.reply_count|number_short}</li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="okuma" />{$thread.view_count|number_short}</li><li class="tbl-d">{{ date($thread.last_post_date, \'d.m.Y\') }} · {{ time($thread.last_post_date, \'H:i\') }}</li>', 'preg_replace', 1000),
-    deg('tb_baslik', 'thread_view', "<xf:h1>{{ prefix('thread', $thread) }}{$thread.title}</xf:h1>", '<xf:h1>{{ prefix(\'thread\', $thread) }}<span class="tb-bs">{$thread.title}</span></xf:h1>', 'str_replace', 1000),
+    deg('tb_baslik', 'thread_view', "<xf:h1>{{ prefix('thread', $thread) }}{$thread.title}</xf:h1>", '<xf:h1>{{ prefix(\'thread\', $thread) }}<span class="tb-bs" tabindex="0">{$thread.title}</span></xf:h1>', 'str_replace', 1000),
     deg('tb_seo_konu', 'thread_view', '#(<xf:set var="\\$ldJson"\\s+value=.*?/>)#s', '$1<xf:if is="$ldJson"><xf:set var="$ldJson" value="{{ tb_seo_konu($ldJson, $thread, $tbPy.url) }}" /></xf:if>', 'preg_replace', 1000),
     deg('tb_paylas', 'thread_view', '<xf:set var="$fpSnippet"', '<xf:set var="$tbPy" value="{{ tb_paylas($thread, $firstPost) }}" /><xf:if is="$tbPy.url"><xf:head option="metaOgImage"><meta property="og:image" content="{$tbPy.url}" /><xf:if is="$tbPy.en"><meta property="og:image:width" content="{$tbPy.en}" /><meta property="og:image:height" content="{$tbPy.boy}" /></xf:if><meta property="og:image:alt" content="{$thread.title}" /><meta name="twitter:image" content="{$tbPy.url}" /></xf:head></xf:if>\n<xf:set var="$fpSnippet"', 'str_replace', 1000),
     deg('tb_seo_makale', 'thread_view', '<xf:page option="ldJsonHtml">', '<xf:macro id="metadata_macros::metadata" arg-type="article" arg-shareUrl="{{ link(\'canonical:threads\', $thread) }}" arg-canonicalUrl="{{ link(\'canonical:threads\', $thread, {\'page\': $page}) }}" arg-description="{{ snippet($firstPost.message, 0, {\'stripBbCode\': true}) }}" />\n<xf:head option="tbKart"><meta name="twitter:card" content="{{ $xf.options.tbPaylasKart ?: \'summary_large_image\' }}" /></xf:head>\n<xf:head option="tbMakale"><meta property="article:published_time" content="{{ date($thread.post_date, \'c\') }}" />\n<meta property="article:modified_time" content="{{ date($thread.last_post_date, \'c\') }}" />\n<meta property="article:section" content="{$forum.title}" />\n<xf:foreach loop="$thread.tags" value="$tbE"><meta property="article:tag" content="{$tbE.tag}" />\n</xf:foreach></xf:head>\n<xf:page option="ldJsonHtml">', 'str_replace', 1000),
@@ -132,8 +129,6 @@ T_DEG = [
     deg('tb_gec_yukle', 'PAGE_CONTAINER', '#<script[^>]*\\bsrc="(https://(?:www\\.googletagmanager|fundingchoicesmessages|pagead2)\\.[^"]+)"[^>]*>\\s*</script>#', '<script>tb3("$1")</script>', 'preg_replace', 990),
     deg('tb_giris_ad', 'PAGE_CONTAINER', '#(p-navgroup-link--logIn")#', '$1 aria-label="{{ phrase(\'log_in\')|for_attr }}"', 'preg_replace', 1000),
     deg('tb_kayit_ad', 'PAGE_CONTAINER', '#(p-navgroup-link--register")#', '$1 aria-label="{{ phrase(\'register\')|for_attr }}"', 'preg_replace', 1000),
-    deg('tb_konu_sekme', 'xgt_forum_istatistik', '#<h2 (class="xgtForumIstatistik-tabHeader[^>]*role="tablist"[^>]*>.*?)</h2>#s', '<div $1</div>', 'preg_replace', 1000),
-    deg('tb_konu_sekme_kutu', 'xgt_forum_istatistik', '#(<ul class="tabPanes _xgtIstatistik--blok")>#', '$1 role="presentation">', 'preg_replace', 1000),
     deg('tb_ilk_resim_0', 'bb_code_tag_attach', 'loading="lazy"', '<xf:callback class="TekBilgin\\Kalkan\\Bolum" method="getYukleme"></xf:callback>', 'str_replace', 1000),
     deg('tb_ilk_resim_1', 'bb_code_tag_img', 'loading="lazy"', '<xf:callback class="TekBilgin\\Kalkan\\Bolum" method="getYukleme"></xf:callback>', 'str_replace', 1000),
     deg('tb_ilk_resim_2', 'lightbox_macros', 'loading="lazy"', '<xf:callback class="TekBilgin\\Kalkan\\Bolum" method="getYukleme"></xf:callback>', 'str_replace', 1000),
@@ -142,13 +137,14 @@ T_DEG = [
     deg('tb_etiket_yeri', 'thread_view', '#(<xf:if is="\\$xf\\.options\\.enableTagging AND \\(\\$thread\\.canEditTags\\(\\) OR \\$thread\\.tags\\)">\\s*)<li>(\\s*<xf:macro id="tag_macros::list".*?/>\\s*)</li>#s', '$1<details class="tbt"><summary><h2><xf:macro id="tb_tema_ek::ikon" arg-ad="etiket" />Anahtar kelimeler</h2><span class="tbt-k" aria-hidden="true"></span></summary>$2</details>', 'preg_replace', 1000),
     deg('tb_konu_bilgi', 'thread_view', '#<xf:description meta="false">.*?</xf:description>#s', '', 'preg_replace', 1000),
     deg('tb_konu_satir', 'post_macros', '#<li class="u-concealed">\\s*(<a href="[^"]*" rel="nofollow"[^\\n]*>\\s*<xf:date time="\\{\\$post\\.post_date\\}"[^\\n]*/>\\s*</a>)\\s*</li>#s', '<xf:if is="$post.isFirstPost() && !$showUser"><xf:macro id="tb_tema_ek::konubilgi" arg-t="{$thread}" /><xf:else /><li class="u-concealed">$1</li></xf:if>', 'preg_replace', 1000),
-    deg('tb_bolum_simge_forum', 'node_list_forum', '#<img src="\\{\\{ base_url\\(\\$iconValue\\) \\}\\}"[^>]*/>#', '<img src="{{ property(\'tbGriSimge\') ? base_url($iconValue)|replace(\'xgt_forumikonlari/\', \'xgt_forumikonlari/gri/\') : base_url($iconValue) }}" width="{{ property(\'tbSimgeBoy\') ?: 36 }}" height="{{ property(\'tbSimgeBoy\') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace(\'gri/\',\'\')" />', 'preg_replace', 1100),
-    deg('tb_bolum_simge_link_forum', 'node_list_link_forum', '#<img src="\\{\\{ base_url\\(\\$iconValue\\) \\}\\}"[^>]*/>#', '<img src="{{ property(\'tbGriSimge\') ? base_url($iconValue)|replace(\'xgt_forumikonlari/\', \'xgt_forumikonlari/gri/\') : base_url($iconValue) }}" width="{{ property(\'tbSimgeBoy\') ?: 36 }}" height="{{ property(\'tbSimgeBoy\') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace(\'gri/\',\'\')" />', 'preg_replace', 1100),
-    deg('tb_bolum_simge_page', 'node_list_page', '#<img src="\\{\\{ base_url\\(\\$iconValue\\) \\}\\}"[^>]*/>#', '<img src="{{ property(\'tbGriSimge\') ? base_url($iconValue)|replace(\'xgt_forumikonlari/\', \'xgt_forumikonlari/gri/\') : base_url($iconValue) }}" width="{{ property(\'tbSimgeBoy\') ?: 36 }}" height="{{ property(\'tbSimgeBoy\') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace(\'gri/\',\'\')" />', 'preg_replace', 1100),
-    deg('tb_bolum_simge_search_forum', 'node_list_search_forum', '#<img src="\\{\\{ base_url\\(\\$iconValue\\) \\}\\}"[^>]*/>#', '<img src="{{ property(\'tbGriSimge\') ? base_url($iconValue)|replace(\'xgt_forumikonlari/\', \'xgt_forumikonlari/gri/\') : base_url($iconValue) }}" width="{{ property(\'tbSimgeBoy\') ?: 36 }}" height="{{ property(\'tbSimgeBoy\') ?: 36 }}" alt="" loading="lazy" class="xgt-forum-ikon--img" onerror="this.onerror=null;this.src=this.src.replace(\'gri/\',\'\')" />', 'preg_replace', 1100),
     deg('tb_bolum_aciklama', 'node_list_forum', '#<a href="\\{\\{ link\\(\\\'forums\\\', \\$node\\) \\}\\}" data-xf-init=.*?</h3>.*?(?=\\s*<div class="node-meta">)#s', '<a href="{{ link(\'forums\', $node) }}">{$node.title}</a>\n\t\t\t\t</h3>\n\t\t\t\t<xf:if is="property(\'tbAciklama\') && $node.description"><div class="node-description">{$node.description|raw}</div></xf:if>\n', 'preg_replace', 990),
-    deg('tb_bolum', 'node_list_forum', '#<div class="node-meta">.*?<xf:if is="\\$bonusInfo is not empty">(.*?)</xf:if>\\s*</div>\\s*<xf:if is="!\\{\\$extras\\.privateInfo\\}">\\s*<div class="node-stats">.*?</xf:if>\\s*</div>\\s*</div>\\s*</div>\\s*(?=<xf:if is="\\{\\$depth\\} == 1">)#s', '\n\t\t\t\t<xf:if is="!{$extras.privateInfo}"><xf:macro id="tb_tema_ek::sayilar" arg-x="{$extras}" arg-id="{$node.node_id}" /></xf:if>\n\t\t\t\t<xf:if is="$depth == 2 && $children is not empty"><ul class="tbb-a"><xf:foreach loop="$children" value="$tbC"><li><a href="{{ link(\'forums\', $tbC.record) }}">{$tbC.record.title}</a></li></xf:foreach></ul></xf:if>\n\t\t\t\t<xf:if is="$bonusInfo is not empty">$1</xf:if>\n\t\t\t</div>\n\t\t\t<xf:if is="!{$extras.privateInfo}"><div class="tbb-r"><xf:foreach loop="{{ tb_son_konu($node.node_id, property(\'tbKonuSayisi\')) }}" value="$tbT"><xf:macro id="tb_tema_ek::konu" arg-t="{$tbT}" /></xf:foreach></div></xf:if>\n\t\t</div>\n\t</div>\n\t', 'preg_replace', 1000),
-    deg('tb_bolum_baslik', 'node_list_category', '#<h2 class="block-header">\\s*(<a href="[^\\n]*</a>)\\s*(?:<xf:if is="\\{\\$node\\.description\\}">[^\\n]*</xf:if>\\s*)?</h2>\\s*<div class="block-body">(.*?)</div>\\s*</div>\\s*</div>\\s*</xf:macro>#s', '<xf:set var="$tbK" value="{{ base_url(\'js/tekbilgin/bolum.svg?v=5\') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />\n\t\t\t<xf:set var="$tbA" value="{{ !property(\'tbDaralt\') || tb_kat_acik($node.node_id) }}" />\n\t\t\t<h2 class="block-header tbc"><xf:if is="property(\'tbKatSimge\')"><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg></xf:if>\n\t\t\t\t<div class="block-header--left">$1<xf:if is="property(\'tbAciklama\') && $node.description"><span class="block-desc">{$node.description|raw}</span></xf:if></div>\n\t\t\t\t<xf:if is="property(\'tbDaralt\')"><span class="collapseTrigger collapseTrigger--block{{ $tbA ? \' is-active\' : \'\' }}" role="button" tabindex="0" aria-label="Aç veya kapat" data-xf-click="toggle" data-target=".block--category{$node.node_id} .block-body" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_node-{$node.node_id}"></span></xf:if>\n\t\t\t</h2>\n\t\t\t<div class="block-body block-body--collapsible{{ $tbA ? \' is-active\' : \'\' }}">$2</div>\n\t\t\t<xf:if is="property(\'tbToplam\')"><xf:macro id="tb_tema_ek::toplam" arg-x="{$extras}" /></xf:if>\n\t\t</div>\n\t</div>\n</xf:macro>', 'preg_replace', 1000),
+    # Ekran okuyucu: çevrim içi işareti, mesaj sahibi ve öne çıkanlar kaydırıcısı
+    deg('tb_erisim_cevrim', 'message_macros', '<span class="message-avatar-online" tabindex="0"', '<span class="message-avatar-online" role="img" tabindex="0"', 'str_replace', 1000),
+    deg('tb_erisim_ad', 'message_macros', '<h4 class="message-name">', '<h4 class="message-name" role="none">', 'str_replace', 1000),
+    deg('tb_erisim_one', 'widget_featured_content', '#<(ul class="carousel-body[^"]*"|li class="carousel-container")#', '<$1 role="none"', 'preg_replace', 1000),
+    deg('tb_erisim_gundem', 'widget_trending_content', '#<(ul class="carousel-body[^"]*"|li class="carousel-container")#', '<$1 role="none"', 'preg_replace', 1000),
+    deg('tb_bolum', 'node_list_forum', '#<div class="node-meta">.*?<xf:if is="\\$bonusInfo is not empty">(.*?)</xf:if>\\s*</div>\\s*<xf:if is="!\\{\\$extras\\.privateInfo\\}">\\s*<div class="node-stats">.*?</xf:if>\\s*</div>\\s*</div>\\s*</div>\\s*(?=<xf:if is="\\{\\$depth\\} == 1">)#s', '\n\t\t\t\t<xf:if is="!{$extras.privateInfo}"><xf:macro id="tb_tema_ek::sayilar" arg-x="{$extras}" arg-id="{$node.node_id}" /></xf:if>\n\t\t\t\t<xf:if is="$depth == 2 && $children is not empty"><ul class="tbb-a"><xf:foreach loop="$children" value="$tbC"><li><xf:if is="is_addon_active(\'TekBilgin/Simge\') && $tbC.record.tb_simge && property(\'tbSmAlt\')"><xf:macro id="tb_simge::kutu" arg-node="{$tbC.record}" arg-alt="{{ true }}" /></xf:if><a href="{{ link($tbC.record.node_type_id == \'Forum\' ? \'forums\' : ($tbC.record.node_type_id == \'Category\' ? \'categories\' : ($tbC.record.node_type_id == \'Page\' ? \'pages\' : ($tbC.record.node_type_id == \'LinkForum\' ? \'link-forums\' : \'search-forums\'))), $tbC.record) }}">{$tbC.record.title}</a></li></xf:foreach></ul></xf:if>\n\t\t\t\t<xf:if is="$bonusInfo is not empty">$1</xf:if>\n\t\t\t</div>\n\t\t\t<xf:if is="!{$extras.privateInfo}"><div class="tbb-r"><xf:foreach loop="{{ tb_son_konu($node.node_id, property(\'tbKonuSayisi\')) }}" value="$tbT"><xf:macro id="tb_tema_ek::konu" arg-t="{$tbT}" /></xf:foreach></div></xf:if>\n\t\t</div>\n\t</div>\n\t', 'preg_replace', 1000),
+    deg('tb_bolum_baslik', 'node_list_category', '#<h2 class="block-header">\\s*(<a href="[^\\n]*</a>)\\s*(?:<xf:if is="\\{\\$node\\.description\\}">[^\\n]*</xf:if>\\s*)?</h2>\\s*<div class="block-body">(.*?)</div>\\s*</div>\\s*</div>\\s*</xf:macro>#s', '<xf:set var="$tbK" value="{{ base_url(\'js/tekbilgin/bolum.svg?v=5\') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />\n\t\t\t<xf:set var="$tbA" value="{{ !property(\'tbDaralt\') || tb_kat_acik($node.node_id) }}" />\n\t\t\t<h2 class="block-header tbc"><xf:if is="property(\'tbKatSimge\')"><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg></xf:if>\n\t\t\t\t<div class="block-header--left">$1<xf:if is="property(\'tbAciklama\') && $node.description"><span class="block-desc">{$node.description|raw}</span></xf:if></div>\n\t\t\t\t<xf:if is="property(\'tbDaralt\')"><button type="button" class="collapseTrigger collapseTrigger--block{{ $tbA ? \' is-active\' : \'\' }}" aria-label="Aç veya kapat" data-xf-click="toggle" data-target=".block--category{$node.node_id} .block-body" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_node-{$node.node_id}"></button></xf:if>\n\t\t\t</h2>\n\t\t\t<div class="block-body block-body--collapsible{{ $tbA ? \' is-active\' : \'\' }}">$2</div>\n\t\t\t<xf:if is="property(\'tbToplam\')"><xf:macro id="tb_tema_ek::toplam" arg-x="{$extras}" /></xf:if>\n\t\t</div>\n\t</div>\n</xf:macro>', 'preg_replace', 1000),
     deg('tb_istatistik', 'widget_forum_statistics', '#^.*$#s', '<xf:macro id="tb_tema_ek::cevrim" arg-w="{$widget}" arg-s="{$forumStatistics}" />', 'preg_replace', 1000),
     deg('tb_mod_kaldir', 'PAGE_CONTAINER', '#<xf:if is="\\$xf\\.visitor\\.is_moderator">\\s*<xf:set var="\\$tbIs".*?<!--\\[XF:mod_tools_menu:bottom\\]-->\\s*</div>\\s*</div>\\s*</xf:if>#s', '', 'preg_replace', 1000),
     deg('tb_mod_rozet', 'PAGE_CONTAINER', '#(p-nav-menuTrigger"[^>]*>\\s*<i aria-hidden="true"></i>)#s', '$1<xf:macro id="tb_tema_mod::rozet" />', 'preg_replace', 1000),
@@ -176,7 +172,7 @@ E = {
  'Etiket': dict(ad='Tek Etiket', ac='Konu açılırken başlıktan, insanların aramada yazdığı biçimde 4-5 anahtar kelime çıkarır ve konuya ekler.', simge='fa-tags', renk=('tags', '#4c7f1f'),
    uz=[('XF\\Service\\Thread\\CreatorService', 'TekBilgin\\Etiket\\XF\\Service\\Thread\\CreatorService')],
    ayar=[('tbEtiketAdet', 'spinbox', 'positive_integer', '5', 'min=0\nmax=10', 'Konu başına anahtar kelime', 'Üye 3 ya da daha çok etiket yazdıysa eklenmez. 0 yazılırsa eklenti durur.'), ('tbEtiketHaric', 'textbox', 'string', '89,90,91', '', 'Hariç bölümler', 'Anahtar kelime yazılmayacak bölümlerin numaraları, virgülle. RSS ile gelen haberler zaten hariçtir.')],
-   deg=[deg('tb_etiket_not', 'tag_macros', r'#(<xf:explain>\s*\{\{ phrase\(\'multiple_tags_may_be_separated_by_commas\'\) \}\})#', "$1 {{ phrase('tb_etiket_not') }}")],
+   deg=[deg('tb_etiket_not', 'tag_macros', r'#(<xf:explain>\s*\{\{ phrase\(\'multiple_tags_may_be_separated_by_commas\'\) \}\})#', "$1<xf:if is=\"$xf.options.tbEtiketAdet && $xf.reply.template == 'forum_post_thread'\"> {{ phrase('tb_etiket_not') }}</xf:if>")],
    soz={'tb_etiket_not': 'Boş bırakırsan konu başlığına uygun anahtar kelimeler kendiliğinden yazılır.'}),
  'Benzer': dict(ad='Tek Benzer Konular', ac='Konu altında sekmeli liste: benzer konular, bölümün en yenileri, bölümün en çok okunanları. İlk mesajın altında önceki ve sonraki konu. Hepsi ayarlanabilir.', simge='fa-layer-group', renk=('layers', '#1f73b7'), dinle='sablon',
    sab=['tb_benzer.html', 'tb_onceki.html', 'tb_benzer.less'], ayar=[('tbBenzerAdet', 'spinbox', 'positive_integer', '6', 'min=3\nmax=10', 'Sekme başına konu', ''),
@@ -205,24 +201,130 @@ E = {
    sab=['tb_kutu.html', 'tb_kutu.less', 'tb_kutu_pencere.html'], oz=K_OZ, bb=[('satir', '<div class="tbku-r"><span>{text}</span></div>', '<div>{text}</div>', '{text}')],
    ayar=[('tbKutuSatir', 'spinbox', 'positive_integer', '10', 'min=1\nmax=30', 'En çok kaç alt satır eklenebilsin', '')], soz={'custom_bb_code_title.satir': 'Açılır kutu satırı', 'custom_bb_code_desc.satir': 'Açılır kutunun içindeki tek satır.', 'custom_bb_code_example.satir': '', 'custom_bb_code_output.satir': ''},
    deg=[deg('tb_kutu', 'bb_code_tag_spoiler', '#^.*$#s', '<xf:include template="tb_kutu" />', 'preg_replace', 1000), deg('tb_kutu_pencere', 'editor_dialog_spoiler', '#^.*$#s', '<xf:include template="tb_kutu_pencere" />', 'preg_replace', 1000)]),
- 'Rozet': dict(ad='Tek Rozet', ac='On başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.', simge='fa-award', renk=('award', '#b52b55'), dinle='sablon',
+ 'Rozet': dict(ad='Tek Rozet', ac='On başarı rozeti ve zengin profil. Sayılar forumun mevcut verisinden gelir.', simge='fa-award', renk=('award', '#b52b55'), dinle='sablon',
    sab=['tb_rozet_profil.html', 'tb_rozet_mini.html', 'tb_rozet.less'], cron=('tbRozetSaatlik', 'TekBilgin\\Rozet\\Cron\\Saatlik', 'calis', 17),
    ayar=[('tbRozetMini', 'spinbox', 'integer', '4', 'min=0\nmax=10', 'Mesajda kaç rozet görünsün', '0 yazılırsa mesajlarda rozet çıkmaz.'),
      ('tbRozetDuzey', 'radio', 'string', '2', '1=Bronz ve üstü\n2=Gümüş ve üstü\n3=Altın ve üstü\n4=Yalnız elmas', 'Mesajda hangi düzeyler görünsün', ''),
-     ('tbRozetPuan', 'onoff', 'boolean', '1', '', 'Profilde puan yazsın', ''), ('tbRozetKonu', 'spinbox', 'integer', '5', 'min=0\nmax=20', 'Profilde çok okunan konu sayısı', '0 yazılırsa liste çıkmaz.'),
-     ('tbRozetOncu', 'spinbox', 'integer', '100', 'min=0\nmax=100000', 'Öncü üye rozeti ilk kaç üyeye', '0 yazılırsa bu rozet kalkar.'),
-     ('tbRozetGrup', 'textbox', 'string', '3=Kurucu,5=Premium', '', 'Özel rozet verilen gruplar', 'grup numarası=rozet adı, virgülle ayrılır.')],
+     ('tbRozetPuan', 'onoff', 'boolean', '1', '', 'Profilde puan yazsın', ''), ('tbRozetKonu', 'spinbox', 'integer', '5', 'min=0\nmax=20', 'Profilde çok okunan konu sayısı', '0 yazılırsa liste çıkmaz.')],
    deg=[deg('tb_rozet_mini', 'message_macros', r'#(<xf:userbanners user="\$user" tag="div" class="message-userBanner"[^\n]*/>)#', '$1\n\t\t\t<xf:include template="tb_rozet_mini" />'),
         deg('tb_rozet_profil', 'member_view', r'#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#', '<xf:include template="tb_rozet_profil" />\n\t\t$1')]),
 }
+G = lambda acik, koyu: {'default': acik, 'alternate': koyu}
+SM_OZ = [
+    ('tbSmBoy', 'number', 26, 'Simge boyu (piksel)', '20 ile 64 arası.', 'SimgeGenel'),
+    ('tbSmMobil', 'number', 0, 'Telefonda simge boyu (piksel)', '0 yazılırsa yukarıdaki boy kullanılır.', 'SimgeGenel'),
+    ('tbSmRenk', 'radio', 'gri', 'Resimlerin rengi', '', 'SimgeGenel', 'gri=Hep gri\nokunan=Yeni mesaj varsa renkli, yoksa gri\nrenkli=Hep renkli'),
+    ('tbSmUst', 'boolean', False, 'Üstüne gelince simge büyüsün', '', 'SimgeGenel'),
+    ('tbSmAlt', 'boolean', False, 'Alt bölüm bağlantılarında da küçük simge çıksın', '', 'SimgeGenel'),
+    ('tbSmZemin', 'radio', 'yok', 'Simgenin arkasında zemin', '', 'SimgeRenk', 'yok=Zemin yok\n0=Köşeli\n8px=Yuvarlatılmış\n50%=Daire'),
+    ('tbSmZeminRenk', 'color', G('#eef3f8', '#262e38'), 'Zemin rengi', 'Bölümün kendi zemini varsa o kullanılır.', 'SimgeRenk'),
+    ('tbSmFa', 'color', G('#5d6673', '#94b4cc'), 'Font Awesome ve yazı simgelerin rengi', '', 'SimgeRenk'),
+    ('tbSmFaYeni', 'color', G('#1f73b7', '#8cc6f0'), 'Yeni mesaj varken rengi', '', 'SimgeRenk'),
+]
+V_OZ = [
+    ('tbVBoy', 'number', 421, 'Listenin en çok yüksekliği (piksel)', 'Uzun liste kendi içinde kayar. 0 yazılırsa liste sonuna kadar açık durur.', 'VitGenel'),
+    ('tbVKaydir', 'boolean', True, 'Kaydırma çubuğu görünsün', '', 'VitGenel'),
+    ('tbVDar', 'number', 650, 'Dar görünüm kaç pikselden başlasın', 'Ekran bundan darsa telefon görünümü çıkar.', 'VitGenel'),
+    ('tbVMobil', 'radio', 'sade', 'Telefonda satır', '', 'VitGenel', 'sade=Resim ve başlık\ncevap=Resim, başlık, cevap sayısı\niki=Başlığın altında bölüm, cevap, okunma'),
+    ('tbVCizgi', 'color', G('hsl(34.3, 17.1%, 83.9%)', '#343c46'), 'Sekme çubuğunun çerçevesi', '', 'VitSekme'),
+    ('tbVUst', 'color', G('#f2930d', '#343c46'), 'Sekme çubuğunun üst çizgisi', '', 'VitSekme'),
+    ('tbVAra', 'color', G('#2b86c8', '#343c46'), 'Sekmelerin arasındaki çizgi', '', 'VitSekme'),
+    ('tbVYazi', 'color', G('hsl(180, 4.8%, 4.1%)', '#f4f4f4'), 'Sekme yazısı', '', 'VitSekme'),
+    ('tbVSecili', 'color', G('hsl(34.3, 17.1%, 83.9%)', '#1f659f'), 'Seçili sekmenin zemini', '', 'VitSekme'),
+    ('tbVSeciliYazi', 'color', G('hsl(180, 4.8%, 4.1%)', '#ffffff'), 'Seçili sekmenin yazısı', '', 'VitSekme'),
+    ('tbVAlt', 'color', G('#04c8c8', '#dae0e7'), 'Seçili sekmenin alt çizgisi', '', 'VitSekme'),
+    ('tbVUyeRenk', 'radio', 'gece', 'Seçili sekme, üyenin kişiselleştirmede seçtiği renkte olsun', '', 'VitSekme', 'gece=Yalnız gece görünümünde\nhep=Her zaman\nyok=Hayır, yukarıdaki renk'),
+    ('tbVUzeri', 'color', G('hsl(30, 20%, 96.1%)', '#2f3946'), 'Üstüne gelinen sekmenin zemini', '', 'VitSekme'),
+    ('tbVUzeriYazi', 'color', G('hsl(0, 67.7%, 45%)', '#ffffff'), 'Üstüne gelinen sekmenin yazısı', '', 'VitSekme'),
+    ('tbVSekmePunto', 'number', 15, 'Sekme yazı boyu (piksel)', '', 'VitSekme'),
+    ('tbVSimge', 'radio', 'hep', 'Sekme simgeleri', '', 'VitSekme', 'hep=Simge ve yazı\nmobil=Telefonda yalnız simge (seçili sekmede yazı da)\nyok=Yalnız yazı'),
+    ('tbVPunto', 'number', 13, 'Satır yazı boyu (piksel)', '', 'VitSatir'),
+    ('tbVSatir', 'number', 3, 'Satırın üst ve alt boşluğu (piksel)', '', 'VitSatir'),
+    ('tbVSatirCizgi', 'color', G('#e6e6e6', '#2b323b'), 'Satır çizgisi', '', 'VitSatir'),
+    ('tbVSerit', 'boolean', True, 'Satırlar bir açık bir koyu olsun', '', 'VitSatir'),
+    ('tbVSeritRenk', 'color', G('#f5f5f5', '#191d23'), 'Koyu satırın rengi', '', 'VitSatir'),
+    ('tbVKalin', 'boolean', True, 'Okunmamış konu kalın yazılsın', '', 'VitSatir'),
+    ('tbVOnek', 'boolean', True, 'Ön ek görünsün', '', 'VitSatir'),
+    ('tbVBaslik', 'boolean', False, 'Sütun adları görünsün', 'Listenin üstüne Konu, Bölüm, Cevap, Okunma yazar.', 'VitSutun'),
+    ('tbVSira', 'boolean', False, 'Sıra numarası', '', 'VitSutun'),
+    ('tbVResim', 'boolean', True, 'Üye resmi', '', 'VitSutun'),
+    ('tbVResimBoy', 'number', 25, 'Üye resminin boyu (piksel)', '', 'VitSutun'),
+    ('tbVOnline', 'boolean', False, 'Çevrim içi noktası', 'Üye resmi açıkken çalışır.', 'VitSutun'),
+    ('tbVKendi', 'boolean', True, 'Üyenin yazdığı konularda küçük resmi', 'Üye resmi açıkken çalışır.', 'VitSutun'),
+    ('tbVSonYazan', 'boolean', False, 'Son yazan', '', 'VitSutun'),
+    ('tbVBolum', 'boolean', True, 'Bölüm adı', '', 'VitSutun'),
+    ('tbVBolumEn', 'number', 163, 'Bölüm adının genişliği (piksel)', '', 'VitSutun'),
+    ('tbVTarih', 'boolean', False, 'Tarih', '', 'VitSutun'),
+    ('tbVCevap', 'boolean', True, 'Cevap sayısı', '', 'VitSutun'),
+    ('tbVOkunma', 'boolean', True, 'Okunma sayısı', '', 'VitSutun'),
+]
+B_OZ = [
+    ('tbBgBicim', 'radio', 'kutu', 'Uyarının biçimi', '', 'BgGizli', 'kutu=Renkli kutu\nince=Kesik çizgili ince kutu\nyazi=Yazının içinde, kutusuz'),
+    ('tbBgSimge', 'boolean', True, 'Kilit simgesi görünsün', '', 'BgGizli'),
+    ('tbBgZemin', 'color', G('hsl(136, 66%, 94%)', 'hsl(213, 46%, 14%)'), 'Kutunun zemini', '', 'BgGizli'),
+    ('tbBgYaziRenk', 'color', G('hsl(120, 75%, 17%)', 'hsl(213, 22%, 70%)'), 'Kutunun yazısı', '', 'BgGizli'),
+    ('tbBgSimgeZemin', 'color', G('#1d8239', 'hsl(211, 41%, 44%)'), 'Simgenin zemini', 'Çıkış sayfasındaki harf kutusu da bu renktedir.', 'BgGizli'),
+    ('tbBgSimgeRenk', 'color', '#ffffff', 'Simgenin rengi', '', 'BgGizli'),
+    ('tbBgKose', 'number', 8, 'Köşe yuvarlaklığı (piksel)', '', 'BgGizli'),
+    ('tbBgPunto', 'number', 14, 'Yazı boyu (piksel)', '', 'BgGizli'),
+]
+OZ_AD = {'Tema': (T_VG, 'Gelişmiş Tema Ayarları'), 'Onek': (O_VG, 'Ön Ek ve Afiş'), 'Kutu': (K_VG, 'Açılır Kutu'), 'Simge': ({'SimgeGenel': 'Genel', 'SimgeRenk': 'Zemin ve renkler'}, 'Bölüm Simgeleri'),
+    'Vitrin': ({'VitGenel': 'Genel', 'VitSekme': 'Sekmeler', 'VitSatir': 'Satırlar', 'VitSutun': 'Satırda görünecekler'}, 'Vitrin'), 'Baglanti': ({'BgGizli': 'Ziyaretçiye gizlenen bağlantı'}, 'Bağlantılar')}
+_ic = lambda alt: '<xf:if is="$node.tb_simge%s"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}"%s /><xf:else />$2</xf:if>' % ((" && property('tbSmAlt')", ' arg-alt="{{ true }}"') if alt else ('', ''))
+SM_DEG = []
+for _t in ('forum', 'link_forum', 'page', 'search_forum', 'category'):
+    SM_DEG.append(deg('tb_simge_' + _t, 'node_list_' + _t, r'#(<span class="node-icon"[^>]*>)(.*?)(</span>)#s', '$1' + _ic(0) + '$3', 'preg_replace', 500))
+    SM_DEG.append(deg('tb_simge_alt_' + _t, 'node_list_' + _t, r'#(class="subNodeLink[^>]*>\s*)((?:<xf:fa[^>]*>)?)(\s*\{\$node\.title\})#', '$1' + _ic(1) + '$3', 'preg_replace', 500))
+for _t in ('forum_edit', 'link_forum_edit', 'page_edit', 'search_forum_edit', 'category_edit'):
+    SM_DEG.append(dict(deg('tb_simge_' + _t, _t, r'#<xf:macro[^>]*id="node_edit_macros::description"[^>]*/>#', '$0\n\t\t\t<xf:macro id="tb_simge_form::satir" arg-node="{$node}" />'), tip='admin'))
+SM_DEG.append(dict(deg('tb_simge_node_list', 'node_list', r'#(<xf:macro id="node_icon" arg-node="!">)(.*?)(</xf:macro>)#s', '$1<xf:if is="$node.tb_simge"><xf:macro id="tb_simge_form::kucuk" arg-node="{$node}" /><xf:else />$2</xf:if>$3', 'preg_replace', 500), tip='admin'))
+VK = lambda y: '<xf:macro id="tb_vitrin::kutu" arg-yer="%s" />' % y
+E.update({
+ 'Simge': dict(ad='Tek Bölüm Simgesi', ac='Her bölüme kendi simgesi: resim, Font Awesome, emoji ya da harf. Yeni mesaj varken başka simge, renk ve zemin. Hepsi tek sayfadan değişir.', simge='fa-icons', renk=('shapes', '#0e7490'), dinle='sablon',
+   dinle2=[('entity_structure', 'dugum', 'XF\\Entity\\Node'), ('icon_usage_analyzer_steps', 'simge', '')], sab=['tb_simge.html', 'tb_simge.less'], asab=['tb_simge_form.html', 'tb_simge_yonet.html'], oz=SM_OZ, deg=SM_DEG,
+   uz=[(f'XF\\Admin\\Controller\\{c}Controller', f'TekBilgin\\Simge\\XF\\Admin\\Controller\\{c}Controller') for c in ('Category', 'Forum', 'LinkForum', 'Page', 'SearchForum')],
+   rota=[('admin', 'tb-simge', '', 'TekBilgin\\Simge:Simge', 'tbSimge')], nav=[('tbSimge', 'appearance', 13, 'tb-simge', 'fa-icons', 'node', 'Bölüm Simgeleri')]),
+ 'Vitrin': dict(ad='Tek Vitrin', ac='Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır.', simge='fa-table-list', renk=('layout-list', '#4338ca'), dinle='sablon',
+   dinle2=[('icon_usage_analyzer_steps', 'simge', '')], sab=['tb_vitrin.html', 'tb_vitrin_liste.html', 'tb_vitrin_yanit.html', 'tb_vitrin.less'], asab=['tb_vitrin_yonet.html', 'tb_vitrin_tur.html', 'tb_vitrin_duzenle.html'], oz=V_OZ,
+   ayar=[('tbVitrinYer', 'radio', 'string', 'ekmek_ust', 'ekmek_ust=Sayfanın en üstünde\nekmek_alt=Başlığın üstünde\nicerik_ust=İçeriğin üstünde\nicerik_alt=İçeriğin altında\nelle=Kendim yerleştireceğim', 'Vitrin nerede çıksın', 'Kendin yerleştirmek için reklam ya da şablona şunu yaz: &lt;xf:macro id="tb_vitrin::kutu" arg-yer="elle" /&gt;'),
+     ('tbVitrinSayfa', 'radio', 'string', 'ana', 'ana=Yalnız ana sayfa\nhepsi=Bütün sayfalar', 'Hangi sayfalarda', ''),
+     ('tbVitrinKim', 'radio', 'string', 'hepsi', 'hepsi=Herkes\nuye=Yalnız üyeler\nmisafir=Yalnız ziyaretçiler', 'Kim görsün', ''),
+     ('tbVitrinAdet', 'spinbox', 'positive_integer', '30', 'min=1\nmax=100', 'Sekme başına satır', 'Sekmenin kendi sayısı varsa o geçerlidir.'),
+     ('tbVitrinHedef', 'radio', 'string', 'ilk', 'ilk=Konunun başı\nyeni=İlk okunmamış mesaj\nson=Son mesaj', 'Başlığa tıklayınca açılan yer', ''),
+     ('tbVitrinOnizle', 'onoff', 'boolean', '0', '', 'Üstüne gelince konunun önizlemesi çıksın', ''),
+     ('tbVitrinBaslik', 'textbox', 'string', '', '', 'Vitrinin başlığı', 'Boşsa başlık çıkmaz.'),
+     ('tbVitrinKapat', 'onoff', 'boolean', '0', '', 'Ziyaretçi vitrini kapatabilsin', 'Başlığa tıklayınca kapanır, seçim hatırlanır.'),
+     ('tbVitrinHatirla', 'onoff', 'boolean', '0', '', 'Son seçilen sekme hatırlansın', ''),
+     ('tbVitrinYenile', 'spinbox', 'positive_integer', '0', 'min=0\nmax=3600\nstep=30', 'Kaç saniyede bir kendiliğinden tazelensin', 'Yalnız üyelerde çalışır. En az 30. 0 yazılırsa kapalıdır.')],
+   deg=[deg('tb_vitrin_ekmek_ust', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_above" />', VK('ekmek_ust') + '\n$0', 'str_replace', 500), deg('tb_vitrin_ekmek_alt', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_below" />', VK('ekmek_alt') + '\n$0', 'str_replace', 500),
+     deg('tb_vitrin_icerik_ust', 'PAGE_CONTAINER', '<xf:ad position="container_content_above" />', VK('icerik_ust') + '\n$0', 'str_replace', 500), deg('tb_vitrin_icerik_alt', 'PAGE_CONTAINER', '<xf:ad position="container_content_below" />', '$0\n' + VK('icerik_alt'), 'str_replace', 500)],
+   rota=[('public', 'tb-vitrin', ':int<sekme_id>/', 'TekBilgin\\Vitrin:Sekme', 'forums'), ('admin', 'tb-vitrin', ':int<sekme_id,baslik>/', 'TekBilgin\\Vitrin:Vitrin', 'tbVitrin')], nav=[('tbVitrin', 'appearance', 14, 'tb-vitrin', 'fa-table', 'option', 'Vitrin')]),
+ 'Baglanti': dict(ad='Tek Bağlantı', ac='Dış bağlantılar güvenli çıkış sayfasından açılır, ziyaretçiye mesajdaki bağlantılar gizlenir. Alan adı ve bölüm hariç tutulabilir.', simge='fa-link', renk=('external-link', '#1d8239'),
+   sab=['tb_baglanti.html', 'tb_baglanti_gizli.html', 'tb_baglanti.less'], oz=B_OZ, uz=[('XF\\BbCode\\Renderer\\Html', 'TekBilgin\\Baglanti\\XF\\BbCode\\Renderer\\Html')],
+   ayar=[('tbBgCikis', 'radio', 'string', 'hepsi', 'hepsi=Herkese\nmisafir=Yalnız ziyaretçilere\nkapali=Kapalı', 'Dış bağlantılarda çıkış sayfası', 'Bağlantı önce "siteden ayrılıyorsun" sayfasını açar.'),
+     ('tbBgSure', 'spinbox', 'positive_integer', '6', 'min=0\nmax=60', 'Kaç saniye sonra kendiliğinden açılsın', '0 yazılırsa yalnız düğmeyle açılır.'),
+     ('tbBgCikisHaric', 'textbox', 'string', '', 'rows=4', 'Doğrudan açılacak siteler', 'Her satıra bir alan adı: github.com. Alt alan adları da sayılır. tkbilgin.com zaten doğrudan açılır.'),
+     ('tbBgBaslik', 'textbox', 'string', 'Siteden ayrılıyorsun', '', 'Çıkış sayfasının başlığı', ''),
+     ('tbBgAciklama', 'textbox', 'string', 'Bu bağlantı başka bir siteye gidiyor. Adresi kontrol et, güveniyorsan devam et.', 'rows=2', 'Çıkış sayfasının açıklaması', ''),
+     ('tbBgGit', 'textbox', 'string', 'Siteye git', '', 'Devam düğmesinin yazısı', ''),
+     ('tbBgGizle', 'onoff', 'boolean', '1', '', 'Mesajlardaki bağlantılar ziyaretçiye gizlensin', ''),
+     ('tbBgGizleIc', 'onoff', 'boolean', '0', '', 'Kendi sitemizin bağlantıları da gizlensin', 'Kapalıyken tkbilgin.com bağlantıları herkese açıktır.'),
+     ('tbBgGizleHaric', 'textbox', 'string', '', 'rows=4', 'Ziyaretçiye açık kalacak siteler', 'Her satıra bir alan adı.'),
+     ('tbBgGizleBolum', 'textbox', 'string', '', '', 'Bağlantıların gizlenmeyeceği bölümler', 'Bölüm numaraları, virgülle.'),
+     ('tbBgYazi', 'textbox', 'string', 'Ziyaretçiler göremez, görmek için', '', 'Gizli bağlantının yerine çıkan yazı', ''),
+     ('tbBgDugme', 'textbox', 'string', 'giriş yap ya da üye ol', '', 'Yazının sonundaki bağlantı', '')],
+   rota=[('public', 'yonlendirme', '', 'TekBilgin\\Baglanti:Git', 'forums')], nav=[]),
+})
+# 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
+for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; surum = 'version_id="1030070" version_string="1.3.0"'; os.makedirs(y + '_data', exist_ok=True)
-    json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=1030070, version_string='1.3.0', dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+']}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
+    json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=1030070, version_string='1.3.0', dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
     def veri(ad, l):
         if l: open(f'{y}_data/{ad}.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<{ad}>\n' + '\n'.join(l) + f'\n</{ad}>\n')
-    veri('templates', [f'  <template type="public" title="{s.removesuffix(".html")}" {surum}>{cd(sab(s))}</template>' for s in e.get('sab', [])])
-    veri('template_modifications', [f'  <modification type="public" template="{d["t"]}" modification_key="{d["k"]}" description="[{e["ad"]}]" execution_order="{d["no"]}" enabled="1" action="{d["is_"]}">\n    <find>{cd(d["bul"])}</find>\n    <replace>{cd(d["yeni"])}</replace>\n  </modification>' for d in e.get('deg', [])])
-    if 'dinle' in e: veri('code_event_listeners', [f'  <listener event_id="templater_setup" execute_order="10" callback_class="{S % a}" callback_method="{e["dinle"]}" active="1"/>'])
+    veri('templates', [f'  <template type="public" title="{s.removesuffix(".html")}" {surum}>{cd(sab(s))}</template>' for s in e.get('sab', [])] + [f'  <template type="admin" title="{s.removesuffix(".html")}" {surum}>{cd(sab("admin/" + s))}</template>' for s in e.get('asab', [])])
+    veri('template_modifications', [f'  <modification type="{d.get("tip", "public")}" template="{d["t"]}" modification_key="{d["k"]}" description="[{e["ad"]}]" execution_order="{d["no"]}" enabled="1" action="{d["is_"]}">\n    <find>{cd(d["bul"])}</find>\n    <replace>{cd(d["yeni"])}</replace>\n  </modification>' for d in e.get('deg', [])])
+    if 'dinle' in e: veri('code_event_listeners', [f'  <listener event_id="templater_setup" execute_order="10" callback_class="{S % a}" callback_method="{e["dinle"]}" active="1"/>'] + [f'  <listener event_id="{x}" execute_order="10" callback_class="{S % a}" callback_method="{m}" hint="{h}" active="1"/>' for x, m, h in e.get('dinle2', [])])
     veri('class_extensions', [f'  <extension from_class="{x}" to_class="{z}" execute_order="10" active="1"/>' for x, z in e.get('uz', [])])
     if 'cron' in e: i, c, m, dk = e['cron']; veri('cron', [f'  <entry entry_id="{i}" cron_class="{c}" cron_method="{m}" active="1">' + cd('{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":[%d]}' % dk) + '</entry>'])
     veri('bb_codes', [f'  <bb_code bb_code_id="{i}" bb_code_mode="replace" has_option="no" trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0" disable_autolink="0" allow_empty="0" allow_signature="0" active="1">\n    <replace_html>{cd(h)}</replace_html>\n    <replace_html_email>{cd(m)}</replace_html_email>\n    <replace_text>{cd(t)}</replace_text>\n  </bb_code>' for i, h, m, t in e.get('bb', [])])
@@ -230,13 +332,18 @@ for a, e in E.items():
     if LUC: open(f'{K}/ikon/{a}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="7" fill="{e["renk"][1]}"/><path d="M0 40h48v1a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="#f39a16"/><g transform="translate(11.500 8) scale(1.040)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(e["renk"][0])}</g></svg>')
     if 'oz' in e:
         x = lambda v: escape(str(v), {'"': '&quot;'})
-        gad = {'Tema': 'Tek Bilgin: Gelişmiş Tema Ayarları', 'Onek': 'Tek Bilgin: Ön Ek ve Afiş', 'Kutu': 'Tek Bilgin: Açılır Kutu'}[a]
+        gad = 'Tek Bilgin: ' + OZ_AD[a][1]
         soz['style_prop_group.tb' + a] = gad; soz['style_prop_group_desc.tb' + a] = e['ac']
         for i, _, _, ad, ac, *_ in e['oz']: soz['style_prop.' + i] = ad; soz['style_prop_desc.' + i] = ac
-        for i, ad in {'Tema': T_VG, 'Onek': O_VG, 'Kutu': K_VG}[a].items(): soz['style_prop_vgroup.' + i] = ad
+        for i, ad in OZ_AD[a][0].items(): soz['style_prop_vgroup.' + i] = ad
         renk = lambda d: d if isinstance(d, dict) else {'default': d}
-        veri('style_property_groups', [f'  <style_property_group group_name="tb{a}" title="{x(gad)}" description="{x(e["ac"])}" display_order="{["Tema", "Onek", "Kutu"].index(a) + 1}"/>'])
+        veri('style_property_groups', [f'  <style_property_group group_name="tb{a}" title="{x(gad)}" description="{x(e["ac"])}" display_order="{list(OZ_AD).index(a) + 1}"/>'])
         veri('style_properties', [f'  <style_property property_name="{o[0]}" group_name="tb{a}" title="{x(o[3])}" description="{x(o[4])}" property_type="value" value_type="{o[1]}" has_variations="{int(o[1] == "color")}" value_group="{x(o[5])}" display_order="{(n + 1) * 10}">\n    <value>{cd(json.dumps(renk(o[2]) if o[1] == "color" else o[2], ensure_ascii=False))}</value>' + (f'\n    <value_parameters>{cd(o[6])}</value_parameters>' if len(o) > 6 else '') + '\n  </style_property>' for n, o in enumerate(e['oz'])])
+    if e.get('rota'):
+        veri('routes', [f'  <route route_type="{t}" route_prefix="{p}" format="{escape(f)}" controller="{c}" context="{x}"/>'.replace(' format=""', '') for t, p, f, c, x in e['rota']])
+    if e.get('nav'):
+        veri('admin_navigation', [f'  <admin_navigation_entry navigation_id="{i}" parent_navigation_id="{u}" display_order="{n}" link="{l}" icon="{f}" admin_permission_id="{y}" debug_only="0" development_only="0" hide_no_children="0"/>' for i, u, n, l, f, y, _ in e['nav']])
+        for i, *_, ad in e['nav']: soz['admin_navigation.' + i] = ad
     if a == 'Tema':
         veri('routes', ['  <route route_type="admin" route_prefix="tb-tema" controller="TekBilgin\\Tema:Tema" context="tbTema"/>'])
         veri('admin_navigation', [f'  <admin_navigation_entry navigation_id="{i}" parent_navigation_id="appearance" display_order="{n}" link="{l}" icon="{f}" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>' for i, n, l, f in [('tbTema', 10, 'tb-tema', 'fa-palette'), ('tbTemaOnek', 11, 'tb-tema/onek', 'fa-bookmark'), ('tbTemaKutu', 12, 'tb-tema/kutu', 'fa-caret-square-down')]])
@@ -252,5 +359,6 @@ for a, e in E.items():
             for d, _, f in os.walk(y): [z.write(os.path.join(d, x), 'upload/src/addons/TekBilgin/' + os.path.relpath(os.path.join(d, x), K + '/TekBilgin')) for x in sorted(f)]
             if a == 'Tema': z.write(K + '/../forum-gorunum/kategori.svg', 'upload/js/tekbilgin/bolum.svg')
             if a == 'Kutu': [z.write(f'{K}/js/{x}', f'upload/js/tekbilgin/{x}') for x in ('kutu.svg', 'tek-kutu.js')]
+            if a == 'Vitrin': z.write(K + '/js/tek-vitrin.js', 'upload/js/tekbilgin/tek-vitrin.js')
             if a == 'Rozet': z.write(K + '/js/rozet.svg', 'upload/js/tekbilgin/rozet.svg')
 print('hazır')

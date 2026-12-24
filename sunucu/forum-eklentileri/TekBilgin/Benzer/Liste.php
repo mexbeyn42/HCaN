@@ -175,6 +175,7 @@ class Liste
 		{
 			return array_map('intval', array_filter(explode(',', $e['benzer'])));
 		}
+		$bolum = (\XF::options()->tbBenzerBolum ?? false) ? ' AND node_id = ' . (int) $konu->node_id : '';
 		$puan = [];
 		$bol = [];
 		$ara = self::sorgu($konu->title);
@@ -182,7 +183,7 @@ class Liste
 		{
 			try
 			{
-				$r = $db->fetchAll("SELECT thread_id, node_id, prefix_id, MATCH(title) AGAINST(? IN BOOLEAN MODE) AS p FROM xf_thread WHERE MATCH(title) AGAINST(? IN BOOLEAN MODE) AND thread_id <> ? AND discussion_state = 'visible' AND discussion_type <> 'redirect' ORDER BY p DESC LIMIT 40", [$ara, $ara, $konu->thread_id]);
+				$r = $db->fetchAll("SELECT thread_id, node_id, prefix_id, MATCH(title) AGAINST(? IN BOOLEAN MODE) AS p FROM xf_thread WHERE MATCH(title) AGAINST(? IN BOOLEAN MODE) AND thread_id <> ? AND discussion_state = 'visible' AND discussion_type <> 'redirect'$bolum ORDER BY p DESC LIMIT 40", [$ara, $ara, $konu->thread_id]);
 			}
 			catch (\XF\Db\Exception $x)
 			{
@@ -195,7 +196,7 @@ class Liste
 				$bol[$x['thread_id']] = [$x['node_id'], $x['prefix_id']];
 			}
 		}
-		$r = $db->fetchAll("SELECT b.content_id AS thread_id, t.node_id, t.prefix_id, COUNT(*) AS n FROM xf_tag_content a INNER JOIN xf_tag g ON g.tag_id = a.tag_id AND g.use_count < 60 INNER JOIN xf_tag_content b ON b.tag_id = a.tag_id AND b.content_type = 'thread' INNER JOIN xf_thread t ON t.thread_id = b.content_id AND t.discussion_state = 'visible' WHERE a.content_type = 'thread' AND a.content_id = ? AND b.content_id <> ? GROUP BY b.content_id, t.node_id, t.prefix_id ORDER BY n DESC LIMIT 30", [$konu->thread_id, $konu->thread_id]);
+		$r = $db->fetchAll("SELECT b.content_id AS thread_id, t.node_id, t.prefix_id, COUNT(*) AS n FROM xf_tag_content a INNER JOIN xf_tag g ON g.tag_id = a.tag_id AND g.use_count < 60 INNER JOIN xf_tag_content b ON b.tag_id = a.tag_id AND b.content_type = 'thread' INNER JOIN xf_thread t ON t.thread_id = b.content_id AND t.discussion_state = 'visible' WHERE a.content_type = 'thread' AND a.content_id = ? AND b.content_id <> ?" . str_replace('node_id', 't.node_id', $bolum) . " GROUP BY b.content_id, t.node_id, t.prefix_id ORDER BY n DESC LIMIT 30", [$konu->thread_id, $konu->thread_id]);
 		foreach ($r AS $x)
 		{
 			$puan[$x['thread_id']] = ($puan[$x['thread_id']] ?? 0) + min(3, $x['n']) * 12;

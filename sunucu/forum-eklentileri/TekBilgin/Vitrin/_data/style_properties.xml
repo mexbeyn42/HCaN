@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="tbVBoy" group_name="tbVitrin" title="Listenin en çok yüksekliği (piksel)" description="Uzun liste kendi içinde kayar. 0 yazılırsa liste sonuna kadar açık durur." property_type="value" value_type="number" has_variations="0" value_group="VitGenel" display_order="10">
+    <value><![CDATA[421]]></value>
+  </style_property>
+  <style_property property_name="tbVKaydir" group_name="tbVitrin" title="Kaydırma çubuğu görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitGenel" display_order="20">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVDar" group_name="tbVitrin" title="Dar görünüm kaç pikselden başlasın" description="Ekran bundan darsa telefon görünümü çıkar." property_type="value" value_type="number" has_variations="0" value_group="VitGenel" display_order="30">
+    <value><![CDATA[650]]></value>
+  </style_property>
+  <style_property property_name="tbVMobil" group_name="tbVitrin" title="Telefonda satır" description="" property_type="value" value_type="radio" has_variations="0" value_group="VitGenel" display_order="40">
+    <value><![CDATA["sade"]]></value>
+    <value_parameters><![CDATA[sade=Resim ve başlık
+cevap=Resim, başlık, cevap sayısı
+iki=Başlığın altında bölüm, cevap, okunma]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbVCizgi" group_name="tbVitrin" title="Sekme çubuğunun çerçevesi" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="50">
+    <value><![CDATA[{"default": "hsl(34.3, 17.1%, 83.9%)", "alternate": "#343c46"}]]></value>
+  </style_property>
+  <style_property property_name="tbVUst" group_name="tbVitrin" title="Sekme çubuğunun üst çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="60">
+    <value><![CDATA[{"default": "#f2930d", "alternate": "#343c46"}]]></value>
+  </style_property>
+  <style_property property_name="tbVAra" group_name="tbVitrin" title="Sekmelerin arasındaki çizgi" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="70">
+    <value><![CDATA[{"default": "#2b86c8", "alternate": "#343c46"}]]></value>
+  </style_property>
+  <style_property property_name="tbVYazi" group_name="tbVitrin" title="Sekme yazısı" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="80">
+    <value><![CDATA[{"default": "hsl(180, 4.8%, 4.1%)", "alternate": "#f4f4f4"}]]></value>
+  </style_property>
+  <style_property property_name="tbVSecili" group_name="tbVitrin" title="Seçili sekmenin zemini" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="90">
+    <value><![CDATA[{"default": "hsl(34.3, 17.1%, 83.9%)", "alternate": "#1f659f"}]]></value>
+  </style_property>
+  <style_property property_name="tbVSeciliYazi" group_name="tbVitrin" title="Seçili sekmenin yazısı" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="100">
+    <value><![CDATA[{"default": "hsl(180, 4.8%, 4.1%)", "alternate": "#ffffff"}]]></value>
+  </style_property>
+  <style_property property_name="tbVAlt" group_name="tbVitrin" title="Seçili sekmenin alt çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="110">
+    <value><![CDATA[{"default": "#04c8c8", "alternate": "#dae0e7"}]]></value>
+  </style_property>
+  <style_property property_name="tbVUyeRenk" group_name="tbVitrin" title="Seçili sekme, üyenin kişiselleştirmede seçtiği renkte olsun" description="" property_type="value" value_type="radio" has_variations="0" value_group="VitSekme" display_order="120">
+    <value><![CDATA["gece"]]></value>
+    <value_parameters><![CDATA[gece=Yalnız gece görünümünde
+hep=Her zaman
+yok=Hayır, yukarıdaki renk]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbVUzeri" group_name="tbVitrin" title="Üstüne gelinen sekmenin zemini" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="130">
+    <value><![CDATA[{"default": "hsl(30, 20%, 96.1%)", "alternate": "#2f3946"}]]></value>
+  </style_property>
+  <style_property property_name="tbVUzeriYazi" group_name="tbVitrin" title="Üstüne gelinen sekmenin yazısı" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSekme" display_order="140">
+    <value><![CDATA[{"default": "hsl(0, 67.7%, 45%)", "alternate": "#ffffff"}]]></value>
+  </style_property>
+  <style_property property_name="tbVSekmePunto" group_name="tbVitrin" title="Sekme yazı boyu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="VitSekme" display_order="150">
+    <value><![CDATA[15]]></value>
+  </style_property>
+  <style_property property_name="tbVSimge" group_name="tbVitrin" title="Sekme simgeleri" description="" property_type="value" value_type="radio" has_variations="0" value_group="VitSekme" display_order="160">
+    <value><![CDATA["hep"]]></value>
+    <value_parameters><![CDATA[hep=Simge ve yazı
+mobil=Telefonda yalnız simge (seçili sekmede yazı da)
+yok=Yalnız yazı]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbVPunto" group_name="tbVitrin" title="Satır yazı boyu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="VitSatir" display_order="170">
+    <value><![CDATA[13]]></value>
+  </style_property>
+  <style_property property_name="tbVSatir" group_name="tbVitrin" title="Satırın üst ve alt boşluğu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="VitSatir" display_order="180">
+    <value><![CDATA[3]]></value>
+  </style_property>
+  <style_property property_name="tbVSatirCizgi" group_name="tbVitrin" title="Satır çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSatir" display_order="190">
+    <value><![CDATA[{"default": "#e6e6e6", "alternate": "#2b323b"}]]></value>
+  </style_property>
+  <style_property property_name="tbVSerit" group_name="tbVitrin" title="Satırlar bir açık bir koyu olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSatir" display_order="200">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVSeritRenk" group_name="tbVitrin" title="Koyu satırın rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="VitSatir" display_order="210">
+    <value><![CDATA[{"default": "#f5f5f5", "alternate": "#191d23"}]]></value>
+  </style_property>
+  <style_property property_name="tbVKalin" group_name="tbVitrin" title="Okunmamış konu kalın yazılsın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSatir" display_order="220">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVOnek" group_name="tbVitrin" title="Ön ek görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSatir" display_order="230">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVBaslik" group_name="tbVitrin" title="Sütun adları görünsün" description="Listenin üstüne Konu, Bölüm, Cevap, Okunma yazar." property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="240">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbVSira" group_name="tbVitrin" title="Sıra numarası" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="250">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbVResim" group_name="tbVitrin" title="Üye resmi" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="260">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVResimBoy" group_name="tbVitrin" title="Üye resminin boyu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="VitSutun" display_order="270">
+    <value><![CDATA[25]]></value>
+  </style_property>
+  <style_property property_name="tbVOnline" group_name="tbVitrin" title="Çevrim içi noktası" description="Üye resmi açıkken çalışır." property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="280">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbVKendi" group_name="tbVitrin" title="Üyenin yazdığı konularda küçük resmi" description="Üye resmi açıkken çalışır." property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="290">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVSonYazan" group_name="tbVitrin" title="Son yazan" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="300">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbVBolum" group_name="tbVitrin" title="Bölüm adı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="310">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVBolumEn" group_name="tbVitrin" title="Bölüm adının genişliği (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="VitSutun" display_order="320">
+    <value><![CDATA[163]]></value>
+  </style_property>
+  <style_property property_name="tbVTarih" group_name="tbVitrin" title="Tarih" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="330">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbVCevap" group_name="tbVitrin" title="Cevap sayısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="340">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbVOkunma" group_name="tbVitrin" title="Okunma sayısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="350">
+    <value><![CDATA[true]]></value>
+  </style_property>
+</style_properties>

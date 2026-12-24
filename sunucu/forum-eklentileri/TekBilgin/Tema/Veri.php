@@ -80,7 +80,7 @@ class Veri
 		{
 			return [];
 		}
-		return ['n' => $v['n'], 'uye' => \XF::em()->findByIds('XF:User', $v['id'])->sortByList($v['id'])];
+		return ['saat' => $saat, 'n' => $v['n'], 'uye' => \XF::em()->findByIds('XF:User', $v['id'])->sortByList($v['id'])];
 	}
 
 	/** Kategori açık mı: üyenin son seçimi, yoksa ayardaki "başta kapalı" listesi. */
@@ -108,7 +108,7 @@ class Veri
 			return '';
 		}
 		$gun = (\XF::$time - $uye->register_date) / 86400;
-		$n = count(array_filter(explode(',', (string) $tema->getProperty('tbCerceveGun')), fn($x) => $gun >= (int) $x));
+		$n = count(array_filter(self::liste($tema->getProperty('tbCerceveGun')), fn($x) => $gun >= $x));
 		if ($uye->is_staff && $tema->getProperty('tbCerceveEkip'))
 		{
 			$n = 4;

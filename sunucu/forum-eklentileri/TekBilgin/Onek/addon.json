@@ -17,6 +17,10 @@
         "php": [
             "8.0.0",
             "PHP 8.0+"
+        ],
+        "TekBilgin/Tema": [
+            1030070,
+            "Tek Tema 1.3.0+"
         ]
     },
     "icon": "simge.png"

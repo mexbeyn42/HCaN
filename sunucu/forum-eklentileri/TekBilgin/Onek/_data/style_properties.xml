@@ -39,7 +39,7 @@ zipla=Zıplama
 don=Dönme
 yok=Hareketsiz]]></value_parameters>
   </style_property>
-  <style_property property_name="tbOnSure" group_name="tbOnek" title="Hareketin süresi (saniyenin onda biri)" description="24 yazılırsa 2,4 saniye." property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="100">
+  <style_property property_name="tbOnSure" group_name="tbOnek" title="Hareketin süresi (saniyenin onda biri)" description="24 yazılırsa 2,4 saniye. Konu başlığında ve mesajda biraz daha yavaş oynar." property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="100">
     <value><![CDATA[24]]></value>
   </style_property>
   <style_property property_name="tbOnSurekli" group_name="tbOnek" title="Listede de sürekli oynasın" description="Kapalıyken listede iki kez oynar ve durur." property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="110">
@@ -687,7 +687,7 @@ battery-charging=Pil
 wifi=Kablosuz ağ]]></value_parameters>
   </style_property>
   <style_property property_name="tbOnZ11" group_name="tbOnek" title="Magisk: renk" description="" property_type="value" value_type="color" has_variations="1" value_group="Onek11" display_order="430">
-    <value><![CDATA[{"default": "#0f8b84"}]]></value>
+    <value><![CDATA[{"default": "#0c756f"}]]></value>
   </style_property>
   <style_property property_name="tbOnY11" group_name="tbOnek" title="Magisk: yazı" description="" property_type="value" value_type="radio" has_variations="0" value_group="Onek11" display_order="440">
     <value><![CDATA["#fff"]]></value>

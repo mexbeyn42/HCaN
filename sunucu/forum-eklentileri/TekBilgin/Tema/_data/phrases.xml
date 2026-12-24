@@ -12,8 +12,8 @@
   <phrase title="style_prop_desc.tbKose" version_id="1030070" version_string="1.3.0"><![CDATA[0 tam köşeli yapar.]]></phrase>
   <phrase title="style_prop.tbTuruncu" version_id="1030070" version_string="1.3.0"><![CDATA[Vurgu rengi (turuncu)]]></phrase>
   <phrase title="style_prop_desc.tbTuruncu" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbAcikMavi" version_id="1030070" version_string="1.3.0"><![CDATA[İkinci renk (açık mavi)]]></phrase>
-  <phrase title="style_prop_desc.tbAcikMavi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbAcikMavi" version_id="1030070" version_string="1.3.0"><![CDATA[Etiket kenarının rengi]]></phrase>
+  <phrase title="style_prop_desc.tbAcikMavi" version_id="1030070" version_string="1.3.0"><![CDATA[Etiketin üstüne gelince.]]></phrase>
   <phrase title="style_prop.tbIkon" version_id="1030070" version_string="1.3.0"><![CDATA[Sayı kartı simgesi (koyu ton)]]></phrase>
   <phrase title="style_prop_desc.tbIkon" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbIkon2" version_id="1030070" version_string="1.3.0"><![CDATA[Sayı kartı simgesi (açık ton)]]></phrase>
@@ -24,10 +24,6 @@
   <phrase title="style_prop_desc.tbOynat" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbSimge" version_id="1030070" version_string="1.3.0"><![CDATA[Menü ve düğmelere simge]]></phrase>
   <phrase title="style_prop_desc.tbSimge" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSimgeBoy" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm simgesi boyu (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbSimgeBoy" version_id="1030070" version_string="1.3.0"><![CDATA[Ana sayfadaki bölüm simgeleri. 20 ile 48 arası.]]></phrase>
-  <phrase title="style_prop.tbSimgeUst" version_id="1030070" version_string="1.3.0"><![CDATA[Üstüne gelince bölüm simgesi büyüsün]]></phrase>
-  <phrase title="style_prop_desc.tbSimgeUst" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbKonuSayisi" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm başına son konu]]></phrase>
   <phrase title="style_prop_desc.tbKonuSayisi" version_id="1030070" version_string="1.3.0"><![CDATA[1 ile 5 arası.]]></phrase>
   <phrase title="style_prop.tbKonuMobil" version_id="1030070" version_string="1.3.0"><![CDATA[Son konular telefonda da görünsün]]></phrase>
@@ -54,8 +50,6 @@
   <phrase title="style_prop_desc.tbKatOk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbToplam" version_id="1030070" version_string="1.3.0"><![CDATA[Kategori toplamları]]></phrase>
   <phrase title="style_prop_desc.tbToplam" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbGriSimge" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm simgeleri gri olsun]]></phrase>
-  <phrase title="style_prop_desc.tbGriSimge" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbGelen" version_id="1030070" version_string="1.3.0"><![CDATA[Son gelen üyeler]]></phrase>
   <phrase title="style_prop_desc.tbGelen" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbGelenSaat" version_id="1030070" version_string="1.3.0"><![CDATA[Son gelenler kaç saat]]></phrase>

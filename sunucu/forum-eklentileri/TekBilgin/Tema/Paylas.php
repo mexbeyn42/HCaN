@@ -25,7 +25,7 @@ class Paylas
 		$uygun = [];
 		foreach ($ekler AS $e)
 		{
-			if ($e->has_thumbnail && $e->Data && $e->Data->thumbnail_width >= $en)
+			if ($e->has_thumbnail && $e->Data && $e->Data->width >= $en)
 			{
 				$uygun[$e->attachment_id] = $e;
 			}

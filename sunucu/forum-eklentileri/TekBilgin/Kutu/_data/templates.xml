@@ -15,7 +15,7 @@
 </div>
 ]]></template>
   <template type="public" title="tb_kutu.less" version_id="1030070" version_string="1.3.0"><![CDATA[// ---- Açılır kutu (gizli metin). Kutunun kendi rengi --k* ile gelir, yoksa ayardaki renk kullanılır.
-.tbku > .bbCodeSpoiler-button.button { border-radius: {{ property('tbSpKose') }}px; font-size: {{ property('tbSpPunto') }}px; font-weight: {{ property('tbSpKalin') ? 700 : 400 }}; <xf:if is="property('tbSpoilerTam')">display: flex; width: 100%; max-width: none;</xf:if> }
+.tbku > .bbCodeSpoiler-button.button { border-radius: {{ property('tbSpKose') }}px; font-size: {{ property('tbSpPunto') ?: 12 }}px; font-weight: {{ property('tbSpKalin') ? 700 : 400 }}; <xf:if is="property('tbSpoilerTam')">display: flex; width: 100%; max-width: none;</xf:if> }
 .tbku > .bbCodeSpoiler-button > .button-text { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .tbku .bbCodeSpoiler-button-title { font-weight: inherit; }
 .tbku-s { flex: 0 0 auto; width: 1.3em; height: 1.3em; margin: -2px 0; }
@@ -50,7 +50,7 @@
 <xf:css src="tb_kutu.less" />
 <xf:js src="tekbilgin/tek-kutu.js" />
 <xf:set var="$g" value="{{ base_url('js/tekbilgin/kutu.svg?v=1') }}" />
-<form class="block" id="editor_spoiler_form" data-satir="{{ $xf.options.tbKutuSatir ?: 10 }}" data-simge="{$g}">
+<form class="block" id="editor_spoiler_form" data-vs="{{ property('tbSpSimge') }}" data-by="{{ property('tbSpoilerYazi') }}" data-satir="{{ $xf.options.tbKutuSatir ?: 10 }}" data-simge="{$g}">
 	<div class="block-container">
 		<div class="block-body">
 			<xf:textboxrow id="editor_spoiler_title" label="Başlık" placeholder="Uygulama" maxlength="80" />

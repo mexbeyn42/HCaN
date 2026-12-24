@@ -96,42 +96,6 @@
    "replace": "<xf:macro id=\"metadata_macros::metadata\" arg-type=\"article\" arg-shareUrl=\"{{ link('canonical:threads', $thread) }}\" arg-canonicalUrl=\"{{ link('canonical:threads', $thread, {'page': $page}) }}\" arg-description=\"{$fpSnippet}\" />\n<xf:head option=\"tbKart\"><meta name=\"twitter:card\" content=\"summary_large_image\" /></xf:head>\n$0"
   },
   {
-   "template": "node_list_forum",
-   "modification_key": "tb_seo_simge_node_list_forum",
-   "description": "SEO: bölüm simgelerine boş alt metin",
-   "execution_order": 1000,
-   "action": "preg_replace",
-   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
-   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
-  },
-  {
-   "template": "node_list_link_forum",
-   "modification_key": "tb_seo_simge_node_list_link_forum",
-   "description": "SEO: bölüm simgelerine boş alt metin",
-   "execution_order": 1000,
-   "action": "preg_replace",
-   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
-   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
-  },
-  {
-   "template": "node_list_page",
-   "modification_key": "tb_seo_simge_node_list_page",
-   "description": "SEO: bölüm simgelerine boş alt metin",
-   "execution_order": 1000,
-   "action": "preg_replace",
-   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
-   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
-  },
-  {
-   "template": "node_list_search_forum",
-   "modification_key": "tb_seo_simge_node_list_search_forum",
-   "description": "SEO: bölüm simgelerine boş alt metin",
-   "execution_order": 1000,
-   "action": "preg_replace",
-   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
-   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
-  },
-  {
    "type": "public",
    "template": "PAGE_CONTAINER",
    "modification_key": "tb_seo_baslik",

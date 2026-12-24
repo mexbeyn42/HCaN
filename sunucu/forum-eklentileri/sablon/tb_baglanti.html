@@ -1,0 +1,28 @@
+<xf:title>{{ $xf.options.tbBgBaslik ?: 'Siteden ayrılıyorsun' }}</xf:title>
+<xf:css src="tb_baglanti.less" />
+<div class="block tbcik">
+	<div class="block-container">
+		<div class="block-body tbcik-g">
+			<p>{{ $imzali ? $xf.options.tbBgAciklama : 'Bu bağlantı forumdaki bir mesajdan gelmiyor. Adresi tanımıyorsan açma.' }}</p>
+			<div class="tbcik-h">
+				<b class="tbcik-s" aria-hidden="true">{{ $sunucu|substr(0, 1)|to_upper }}</b>
+				<div><strong>{$sunucu}</strong><small dir="ltr">{$url}</small><xf:if is="!$sifreli"><em>Bu site şifreli bağlantı (https) kullanmıyor. Şifreni yazma.</em></xf:if></div>
+			</div>
+			<xf:if is="$sure"><p class="tbcik-t"><span id="tbcik-n">{$sure}</span> saniye içinde açılacak.</p><div class="tbcik-c"><i id="tbcik-c" style="animation-duration: {$sure}s"></i></div></xf:if>
+		</div>
+		<div class="block-footer tbcik-d">
+			<a href="{{ link('forums') }}" id="tbcik-g" class="button button--link">Geri dön</a>
+			<a href="{$url}" id="tbcik-a" rel="nofollow noopener ugc" class="button button--primary">{{ $xf.options.tbBgGit ?: 'Siteye git' }}</a>
+		</div>
+	</div>
+</div>
+<script>
+(function () {
+	var a = document.getElementById('tbcik-a'), n = document.getElementById('tbcik-n'), g = document.getElementById('tbcik-g'), k = {$sure}, z;
+	g.addEventListener('click', function (e) { clearInterval(z); if (window.opener || history.length < 2) { e.preventDefault(); window.close(); setTimeout(function () { location.href = g.href; }, 150); } else { e.preventDefault(); history.back(); } });
+	if (!n) return;
+	function dur() { clearInterval(z); var c = document.getElementById('tbcik-c'); if (c) c.style.animationPlayState = 'paused'; }
+	a.addEventListener('click', dur);
+	z = setInterval(function () { if (document.hidden) return; if (--k <= 0) { dur(); location.replace(a.href); } else n.textContent = k; }, 1000);
+})();
+</script>

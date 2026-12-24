@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbVitrinYer" edit_format="radio" data_type="string" advanced="0">
+    <default_value>ekmek_ust</default_value>
+    <edit_format_params>ekmek_ust=Sayfanın en üstünde
+ekmek_alt=Başlığın üstünde
+icerik_ust=İçeriğin üstünde
+icerik_alt=İçeriğin altında
+elle=Kendim yerleştireceğim</edit_format_params>
+    <relation group_id="tbVitrin" display_order="10"/>
+  </option>
+  <option option_id="tbVitrinSayfa" edit_format="radio" data_type="string" advanced="0">
+    <default_value>ana</default_value>
+    <edit_format_params>ana=Yalnız ana sayfa
+hepsi=Bütün sayfalar</edit_format_params>
+    <relation group_id="tbVitrin" display_order="20"/>
+  </option>
+  <option option_id="tbVitrinKim" edit_format="radio" data_type="string" advanced="0">
+    <default_value>hepsi</default_value>
+    <edit_format_params>hepsi=Herkes
+uye=Yalnız üyeler
+misafir=Yalnız ziyaretçiler</edit_format_params>
+    <relation group_id="tbVitrin" display_order="30"/>
+  </option>
+  <option option_id="tbVitrinAdet" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>30</default_value>
+    <edit_format_params>min=1
+max=100</edit_format_params>
+    <relation group_id="tbVitrin" display_order="40"/>
+  </option>
+  <option option_id="tbVitrinHedef" edit_format="radio" data_type="string" advanced="0">
+    <default_value>ilk</default_value>
+    <edit_format_params>ilk=Konunun başı
+yeni=İlk okunmamış mesaj
+son=Son mesaj</edit_format_params>
+    <relation group_id="tbVitrin" display_order="50"/>
+  </option>
+  <option option_id="tbVitrinOnizle" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbVitrin" display_order="60"/>
+  </option>
+  <option option_id="tbVitrinBaslik" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbVitrin" display_order="70"/>
+  </option>
+  <option option_id="tbVitrinKapat" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbVitrin" display_order="80"/>
+  </option>
+  <option option_id="tbVitrinHatirla" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbVitrin" display_order="90"/>
+  </option>
+  <option option_id="tbVitrinYenile" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>0</default_value>
+    <edit_format_params>min=0
+max=3600
+step=30</edit_format_params>
+    <relation group_id="tbVitrin" display_order="100"/>
+  </option>
+</options>

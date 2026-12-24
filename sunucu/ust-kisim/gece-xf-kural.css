@@ -7,13 +7,9 @@
 .block-header a|.block-minorHeader a|.block-header .block-desc|.block-header .collapseTrigger|.block-minorHeader i{color:#fff}
 .block-body>.node|.block-body .structItem{@KART;border-top:0;border-bottom:3px solid var(--tb-a,#1f73b7)}
 .p-body-header{background:linear-gradient(90deg,rgba(242,147,13,.22),#1d2127 60%);border:1px solid #343c46;border-left:5px solid #f2930d;border-radius:11px;box-shadow:0 2px 0 #000}
-.p-title-value|.node-title a|.structItem-title a:not(.labelLink)|.xgtForumIstatistik a:not(.labelLink){color:#f4f4f4}
+.p-title-value|.node-title a|.structItem-title a:not(.labelLink)|.tbv a:not(.labelLink){color:#f4f4f4}
 .node-title a:hover|.structItem-title a:not(.labelLink):hover{color:var(--tb-l,#8cc6f0)}
 .p-breadcrumbs{color:#b4b4b4}
-.xgtForumIstatistik .xgtForumIstatistik-tabHeader.block-tabHeader{background:#262e38;border-color:#343c46;color:#f4f4f4}
-.xgtForumIstatistik .xgtForumIstatistik-tabHeader.block-tabHeader .tabs-tab{color:#f4f4f4;border-color:#343c46}
-.xgtForumIstatistik .xgtForumIstatistik-tabHeader.block-tabHeader .tabs-tab.is-active{@BAS;color:#fff}
-.xgtForumIstatistik .xgtForumIstatistik-tabHeader.block-tabHeader .tabs-tab:hover{background:#2f3946;color:#fff}
 .p-footer{background:#262e38;color:#f4f4f4;border-top:3px solid var(--tb-v,#2f8ad0)}
 .p-footer a{color:#f4f4f4}
 .button:not(.button--link):not(.button--plain):not(.button--provider){border:1px solid #343c46;border-radius:9px;color:#fff}

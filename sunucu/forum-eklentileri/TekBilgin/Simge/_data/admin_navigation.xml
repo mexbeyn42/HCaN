@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<admin_navigation>
+  <admin_navigation_entry navigation_id="tbSimge" parent_navigation_id="appearance" display_order="13" link="tb-simge" icon="fa-icons" admin_permission_id="node" debug_only="0" development_only="0" hide_no_children="0"/>
+</admin_navigation>

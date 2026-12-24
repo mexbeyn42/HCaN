@@ -1,0 +1,17 @@
+<xf:macro id="satir" arg-node="!">
+	<hr class="formRowSep" />
+	<xf:hiddenval name="tb_simge_form">1</xf:hiddenval>
+	<xf:assetuploadrow name="tb_simge" value="{$node.tb_simge}" asset="tb_bolum" maxlength="200" dir="ltr"
+		label="Bölüm simgesi"
+		explain="Resim yükle, adresini yaz ya da fa-star gibi bir simge adı yaz. En çok 4 harf ya da emoji de olur. Boşsa temanın simgesi çıkar." />
+	<xf:assetuploadrow name="tb_simge_yeni" value="{$node.tb_simge_yeni}" asset="tb_bolum" maxlength="200" dir="ltr"
+		label="Yeni mesaj varken" hint="İsteğe bağlı" explain="Yukarıdaki simge doluyken geçerlidir. Boşsa hep aynı simge çıkar." />
+	<xf:macro id="public:color_picker_macros::color_picker" arg-name="tb_simge_renk" arg-value="{$node.tb_simge_renk}" arg-label="Simge rengi" arg-hint="İsteğe bağlı" arg-explain="Resimlerde etkisi yoktur." />
+	<xf:macro id="public:color_picker_macros::color_picker" arg-name="tb_simge_zemin" arg-value="{$node.tb_simge_zemin}" arg-label="Simge zemini" arg-hint="İsteğe bağlı" arg-explain="" />
+	<hr class="formRowSep" />
+</xf:macro>
+
+<xf:macro id="kucuk" arg-node="!">
+	<xf:set var="$s" value="{{ tb_simge($node) }}" />
+	<xf:if is="$s.tur == 'resim'"><img src="{$s.d}" alt="" width="22" height="22" loading="lazy" style="vertical-align: middle; object-fit: contain" /><xf:elseif is="$s.tur == 'fa'" /><xf:fa icon="{$s.d}" /><xf:elseif is="$s" /><b>{$s.d}</b></xf:if>
+</xf:macro>

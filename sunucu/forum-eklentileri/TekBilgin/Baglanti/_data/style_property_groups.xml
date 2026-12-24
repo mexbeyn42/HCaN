@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_property_groups>
+  <style_property_group group_name="tbBaglanti" title="Tek Bilgin: Bağlantılar" description="Dış bağlantılar güvenli çıkış sayfasından açılır, ziyaretçiye mesajdaki bağlantılar gizlenir. Alan adı ve bölüm hariç tutulabilir." display_order="6"/>
+</style_property_groups>
