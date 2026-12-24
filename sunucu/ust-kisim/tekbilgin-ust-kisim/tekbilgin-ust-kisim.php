@@ -24,6 +24,10 @@ add_action( 'get_template_part_softinays/header/pars-theme-mode-selector', funct
 	$d( home_url( '/forum/neler-yeni/mesajlar/' ), 'tb-belge', 'Forumdaki yeni mesajlar' );
 	if ( ! is_user_logged_in() ) { $d( home_url( '/forum/login/' ), 'tb-giris', 'Foruma giriş yap' ); return; }
 	$yonetici = current_user_can( 'manage_options' );
+	if ( current_user_can( 'moderate_comments' ) ) {
+		$say = (int) wp_count_comments()->moderated;
+		$d( admin_url( 'edit-comments.php?comment_status=moderated' ), 'tb-mod', 'Yorum onayı', '<span class="tb-ad">Mod</span>' . ( $say ? '<i class="tb-rz">' . min( 99, $say ) . '</i>' : '' ) );
+	}
 	if ( $yonetici ) { $d( admin_url(), 'tb-kalkan', 'Yönetim paneli', '<span class="tb-ad">Admin</span>' ); }
 	$uye   = wp_get_current_user();
 	$resim = get_avatar( $uye->ID, 84, '', '' );
@@ -31,3 +35,8 @@ add_action( 'get_template_part_softinays/header/pars-theme-mode-selector', funct
 	if ( ! $resim && $yonetici && get_site_icon_url( 96 ) ) { $resim = '<img src="' . esc_url( get_site_icon_url( 96 ) ) . '" alt="" width="34" height="34">'; }
 	$d( get_edit_profile_url(), 'tb-uye' . ( $yonetici ? ' tb-tac' : '' ), $uye->display_name, $resim ? $resim : '<b>' . esc_html( mb_strtoupper( mb_substr( $uye->display_name, 0, 1 ) ) ) . '</b>' );
 } );
+
+// Ay / güneş düğmesi: tek dokunuşla gece ve gündüz arasında geçer (temanın kendi seçeneğini çalıştırır).
+add_action( 'wp_footer', function () {
+	echo '<script>document.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".alven-header .alven-theme-mode-btn");if(!d)return;var o=document.querySelector(\'.alven-theme-mode-dropdown [data-theme-value="\'+(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")+\'"]\');if(!o)return;e.preventDefault();e.stopImmediatePropagation();o.click()},true);</script>' . "\n"; // phpcs:ignore
+}, 99 );
