@@ -49,7 +49,16 @@ for (const f of fs.readdirSync(K).filter(f => f.endsWith(".js"))) {
 }
 yama("uyelik.js", [
   ["Bilgiler uygulamanın Supabase veritabanında durur", "Bilgiler bu sitenin kendi sunucusundaki veritabanında durur"],
-  [`download="Bilgin.apk">APK indir ve yükle</a></p><ol>`, `download="Bilgin.apk">APK indir ve yükle</a></p><p class="tip"><b>Test sürümü:</b> Bu APK henüz eski adresi açar. Yeni adresi denemek için aşağıdaki Chrome yolunu kullan.</p><ol>`],
+  // Yeni sürüm arkada inince eski kopya ekranda kalmasın: panelde ya da uygulama arkadayken kendisi yenilenir, yoksa düğme çıkar (yarım kalan test ya da mesaj silinmesin).
+  [`navigator.serviceWorker?.register("sw.js").catch(() => {}), 2500);`, `navigator.serviceWorker?.register("sw.js").then(r => { const bak = () => { if (!document.hidden && navigator.onLine) r.update().catch(() => {}); }; document.addEventListener("visibilitychange", bak); setInterval(bak, 18e5); }).catch(() => {}), 2500);
+  if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if ($("#yenisur")) return; const yaziyor = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "") || [...document.querySelectorAll("textarea")].some(x => x.value);
+    if ((document.hidden || /^#panel/.test(location.hash)) && !yaziyor() && !app.querySelector("#soru,#tek,.oy-saha")) return location.reload();
+    const d = document.createElement("button"); d.type = "button"; d.id = "yenisur"; d.className = "pri"; d.textContent = "Yeni sürüm hazır. Yenile"; d.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;box-shadow:0 4px 16px #0006"; d.onclick = () => location.reload(); document.body.append(d);
+  });`],
+  // Yeni adresi açan uygulama (sunucu/android) eskisinden ayrıdır, yan yana kurulabilir.
+  ["Bilgin.apk?v=6", "Bilgin.apk?v=7"],
+  ["<li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li>", "<li>Simgesinin sol üstünde kırmızı <b>NEW</b> yazan yeni uygulama iner. Eski Bilgin'i kaldırabilirsin; ilerlemen hesabında durur.</li>"],
   // E-postadaki bağlantı önce oturuma çevrilir; olmazsa nedeni yazılır.
   [`  const tur = GELEN.get("type"); let mesaj = "", hata = 0;`, `  const tur = GELEN.get("type"); let mesaj = "", hata = 0;\n  if (SB && GELEN.get("access_token")) { await SB.auth.getSession(); const h = SB.auth.baglantiSorunu(); if (h) { GELEN.delete("access_token"); GELEN.set("error", h); } }`],
   [`"Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`, `GELEN.get("error") === "ag" ? "İnternet bağlantısı yok. Bağlanınca e-postadaki bağlantıya yeniden dokun." : "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`],

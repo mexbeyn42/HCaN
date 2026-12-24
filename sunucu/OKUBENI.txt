@@ -22,6 +22,7 @@ GÜNCELLERKEN: api/ayar.php ve api/veri klasörünün üzerine yazma; ayarların
 BİR SORUN OLURSA: api/veri/hata.php dosyasına cPanel Dosya Yöneticisi'nden bak.
 
 BİLİNEN SINIRLAR
-- Bilgin.apk eski (canlı) adresi açar, bu test sitesini açmaz.
+- Bilgin.apk (1.6, simgesinde NEW yazar) bu siteyi açar; eski uygulamadan ayrıdır.
+  İmza anahtarını sakla: anahtar kaybolursa yeni sürüm eskisinin üstüne kurulamaz.
 - Canlı oyun ve çağrılar sunucuya kısa aralıklarla sorarak çalışır; hamle yaklaşık 1 saniyede ulaşır.
 - Arama motorlarına kapalıdır. Yayına geçince .htaccess içindeki X-Robots-Tag satırını sil.
