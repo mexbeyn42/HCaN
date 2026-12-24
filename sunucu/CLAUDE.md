@@ -28,6 +28,7 @@
 - Yayında: Tek Tema 1.2.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer dört eklenti 1.2.0, Tek Download 1.0.9, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 96, konu 96, blog 98.
 - Stil 15'in `extra.less` dosyasının sonunda yalnız `include('tb_tema.less')` vardır. Ana renkler stil 15'in paletindedir. Tarih biçimi `d.m.Y`.
 - Yalnız pasif, kaldırılmadı: BassMan/SpoilerTitle, HeBeLe/ForumCategory, JUM/WHV, XENMS/UserAvatarBorder, XenGenTr/XGTGlobalikonSistemi, XenGenTr/XGTSabitNormalKonuBari, XFSkins/MatchedThreads, XenGenTr/XGTOnekTasarimlari. Görevlerini kendi eklentilerimiz yapar.
+- Yapısal veri `TekBilgin/Tema/Seo.php`: ana sayfa kurum ve site, bölümde konu listesi, konuda resim ve güncelleme tarihi. Gizli kelime konmaz (Google cezası). Benzer konu sekmeleri JavaScript kullanmaz; anahtar kelimeler kapalı `details` içindedir.
 - Telefonda bölüm satırında son konular gizlidir (ayar: tbKonuMobil). Konu bilgisi satırı ilk mesajın üstündedir (`tb_tema_ek::konubilgi`).
 - Yedek: `~/bilgin-tasima/24aralik-gece-oncesi`, `25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
 - Etiketsiz 153 eski konuya anahtar kelime eklendi. "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.

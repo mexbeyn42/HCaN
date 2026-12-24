@@ -163,15 +163,17 @@ html[data-template="member_view"] .p-body-header { display: none; }
 	.memberHeader-buttons { display: flex; flex-wrap: wrap; gap: 6px; .buttonGroup { display: flex; flex: 1 1 auto; } .buttonGroup > * { flex: 1 1 auto; } .button { width: 100%; text-align: center; } }
 }
 // ---- Anahtar kelimeler: en çok iki satır, taşarsa yana kayar
-.tbt { display: flex; align-items: center; gap: 12px; margin: 10px 0; padding: 9px 12px; background: @xf-contentBg; border: 1px solid @xf-borderColor; border-radius: 6px; }
-.tbt h2 { flex: 0 0 auto; margin: 0; font-size: 14px; font-weight: 700; }
-.tbt .tagList { display: flex; flex: 1 1 auto; align-items: center; gap: 8px; min-width: 0; margin: 0; }
-.tbt .tagList > dt { flex: 0 0 auto; order: 2; margin-left: auto; }
-.tbt .tagList > dd, .tbt .js-tagList { display: grid; grid-template-rows: auto; grid-auto-flow: column; grid-auto-columns: max-content; gap: 5px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.tbt .tagItem { display: inline-flex; align-items: center; margin: 0; padding: 0 9px; height: 28px; border: 1px solid rgba(120,130,150,.32); border-radius: 4px; background: rgba(120,130,150,.1); color: inherit; font-size: 12px; white-space: nowrap; }
-.tbt .tagItem:before { content: "#"; margin-right: 4px; color: @xf-tbTuruncu; font-weight: 700; }
-.tbt .tagItem:hover { border-color: @xf-tbAcikMavi; color: inherit; text-decoration: none; }
-@media (max-width: 800px) { .tbt { flex-wrap: wrap; gap: 6px; } .tbt h2, .tbt .tagList { flex: 1 0 100%; } .tbt .tagList > dd, .tbt .js-tagList { grid-template-rows: auto auto; } }
+.tbt { margin: 10px 0; background: @xf-contentBg; border: 1px solid @xf-borderColor; border-radius: 4px; overflow: hidden; }
+.tbt summary { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding-left: 12px; cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; } }
+.tbt h2 { display: flex; align-items: center; margin: 0; font-size: 14px; font-weight: 700; .tbs { flex: 0 0 18px; width: 18px; height: 18px; margin: 0 8px 0 0; color: @xf-tbTuruncu; } }
+.tbt-k { align-self: stretch; display: flex; align-items: center; justify-content: center; width: 46px; background: @xf-tbTuruncu; color: #1d1200; &:before { content: ""; width: 9px; height: 9px; margin-top: -5px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); } }
+.tbt[open] .tbt-k:before { margin-top: 5px; transform: rotate(225deg); }
+.tbt .tagList { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 12px; border-top: 1px solid @xf-borderColor; }
+.tbt .tagList > dt { order: 2; flex: 0 0 auto; display: flex; margin: 0 0 0 auto; &:not(:has(a)) { display: none; } a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid @xf-borderColor; border-radius: 4px; } i { margin: 0; line-height: 1; } }
+.tbt .tagList > dd { flex: 1 1 auto; min-width: 0; margin: 0; }
+.tbt .js-tagList { display: grid; grid-template-rows: auto; grid-auto-flow: column; grid-auto-columns: max-content; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+.tbt .tagItem { display: inline-flex; align-items: center; margin: 0; padding: 0 9px; height: 28px; border: 1px solid rgba(120,130,150,.32); border-radius: 4px; background: rgba(120,130,150,.1); color: inherit; font-size: 12px; white-space: nowrap; &:before { content: "#"; margin-right: 4px; color: @xf-tbTuruncu; font-weight: 700; } &:hover { border-color: @xf-tbAcikMavi; color: inherit; text-decoration: none; } }
+@media (max-width: 800px) { .tbt .js-tagList { grid-template-rows: auto auto; } }
 // ---- Çevrim içi ve sayılar
 .tbo-i { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .tbo-k { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 12px 16px; border: 1px solid @xf-borderColor; border-radius: 4px; background: radial-gradient(circle at 0 50%, rgba(120,140,160,.17) 0 74px, rgba(120,140,160,.08) 74.5px 118px, transparent 118.5px) @xf-contentBg; font-size: 14px; line-height: 1.5; > div { flex: 1 1 auto; min-width: 0; } b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; a { color: inherit; } small { font-size: inherit; font-weight: 400; } } }
@@ -224,8 +226,8 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .tba a { text-decoration: none; }
 .tba-t { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px; border-radius: 4px; border: 1px solid rgba(120,130,150,.32); border-top: 3px solid #f39a16; background: rgba(120,140,160,.1); }
 .tba-k a { color: #fff; }
-.tba-o { flex: 0 0 auto; padding: 8px 10px; border-radius: 4px; background: #fff; line-height: 0; }
-.tba-o img { width: 106px; height: auto; }
+.tba-o { flex: 0 0 auto;  line-height: 0; }
+.tba-o img { width: 124px; height: auto; }
 .tba-t p { flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.5; }
 .tba-t p b { display: block; font-size: 17px; font-weight: 700; }
 .tba-k { display: flex; gap: 7px; }

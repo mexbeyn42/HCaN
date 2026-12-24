@@ -154,8 +154,8 @@ html[data-theme=dark] body{background:radial-gradient(circle at 12px 12px,rgba(2
 .tba a { text-decoration: none; }
 .tba-t { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px; border-radius: 4px; border: 1px solid rgba(120,130,150,.32); border-top: 3px solid #f39a16; background: linear-gradient(rgba(120,140,160,.1), rgba(120,140,160,.1)) var(--alven-white, #fff); }
 .tba-k a { color: #fff; }
-.tba-o { flex: 0 0 auto; padding: 8px 10px; border-radius: 4px; background: #fff; line-height: 0; }
-.tba-o img { width: 106px; height: auto; }
+.tba-o { flex: 0 0 auto;  line-height: 0; }
+.tba-o img { width: 124px; height: auto; }
 .tba-t p { flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.5; }
 .tba-t p b { display: block; font-size: 17px; font-weight: 700; }
 .tba-k { display: flex; gap: 7px; }
