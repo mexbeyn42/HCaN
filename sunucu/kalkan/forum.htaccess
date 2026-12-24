@@ -1,0 +1,36 @@
+# BEGIN Tek Bilgin Kalkan (bot tuzaklari ve hazir kopyalar; PHP calismadan)
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Yasak ajanlar
+RewriteCond %{REQUEST_URI} !/robots\.txt$ [NC]
+RewriteCond %{HTTP_USER_AGENT} (HeadlessChrome|PhantomJS|sqlmap|nikto|wpscan|nuclei|masscan|zgrab|gobuster|dirbuster|python-requests|python-urllib|aiohttp|Go-http-client|scrapy|libwww-perl|SemrushBot|AhrefsBot|DotBot|MJ12bot|BLEXBot|DataForSeoBot|serpstatbot|ExaSearchBot|OctenSearchBot|ShapBot|Bytespider|GPTBot|ClaudeBot|CCBot|Amazonbot|meta-externalagent|Chrome/[1-5][0-9]\.) [NC]
+RewriteRule ^ - [F,L]
+RewriteRule (^|/)(\.git|\.env|error_log$|htaccess\.txt$) - [F,NC,L]
+# Gorunum degistirme baglantisi yalniz site icinden calisir
+RewriteCond %{HTTP_COOKIE} !xf_user=
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?tkbilgin\.com/ [NC]
+RewriteRule ^(cesitli|misc)/(style-variation|style|language)(/|$) - [G,NC,L]
+# Arama motorlarinin sonsuz donguye girdigi, dizine girmeyen sayfalar
+RewriteCond %{HTTP_USER_AGENT} (bot|crawl|spider|slurp|webindexer|externalhit) [NC]
+RewriteCond %{HTTP_USER_AGENT} !Mediapartners [NC]
+RewriteRule ^(neler-yeni|whats-new|arama|search|login|kayit|register|hesap|account|cesitli/style-variation)(/|$) - [G,NC,L]
+# Cerezsiz ve kaynaksiz dogrudan "yeni mesajlar" istegi: bot agi
+RewriteCond %{HTTP_COOKIE} !xf_
+RewriteCond %{HTTP_REFERER} ^$
+RewriteRule ^(neler-yeni|whats-new)/[^/]+/[0-9]+ - [G,NC,L]
+RewriteCond %{HTTP_COOKIE} !xf_
+RewriteCond %{HTTP_REFERER} ^$
+RewriteRule ^(neler-yeni|whats-new)/[^/]+/?$ /forum/ [R=302,NC,L]
+</IfModule>
+<IfModule LiteSpeed>
+CacheLookup on
+# Uygulamanin arka plan istekleri ve stil dosyalari sunucu onbelleginden
+RewriteCond %{REQUEST_METHOD} ^GET$
+RewriteCond %{HTTP_COOKIE} !xf_user=
+RewriteCond %{QUERY_STRING} ^sw/(offline|cache\.json)$
+RewriteRule ^index\.php$ - [E=Cache-Control:max-age=3600]
+RewriteCond %{REQUEST_METHOD} ^GET$
+RewriteRule ^css\.php$ - [E=Cache-Control:max-age=86400]
+</IfModule>
+# END Tek Bilgin Kalkan
+

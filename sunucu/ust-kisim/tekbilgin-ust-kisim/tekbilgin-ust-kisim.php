@@ -118,7 +118,7 @@ add_action( 'get_template_part_softinays/header/pars-theme-mode-selector', funct
 		printf( '<a href="%s" class="tb-d %s" title="%3$s" aria-label="%3$s"%4$s>%5$s</a>', esc_url( $adres ), esc_attr( $sinif ), esc_attr( $ad ), $ek, $ic ); // phpcs:ignore
 	};
 	$d( home_url( '/iletisim/' ), 'tb-zarf', 'İletişim' );
-	$d( home_url( '/forum/neler-yeni/mesajlar/' ), 'tb-belge', 'Forumdaki yeni mesajlar' );
+	$d( home_url( '/forum/neler-yeni/mesajlar/' ), 'tb-belge', 'Forumdaki yeni mesajlar', '', ' rel="nofollow"' );
 	if ( ! is_user_logged_in() ) { $d( home_url( '/forum/login/' ), 'tb-giris', 'Foruma giriş yap' ); return; }
 	$yonetici = current_user_can( 'manage_options' );
 	if ( current_user_can( 'moderate_comments' ) ) {
