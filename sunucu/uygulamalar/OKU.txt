@@ -1,0 +1,4 @@
+https://www.tkbilgin.com/indir/ sayfası: üç uygulama.
+Bağımsız Android: ../android/bagimsiz/yap.sh (telefonun web bileşeni; AdSense kuralı gereği reklam yüklenmez).
+Chrome tabanlı Android: UYGULAMA=site ../android/apk.sh (Trusted Web Activity).
+iPhone: profil.py, ana ekran simgesi ekleyen imzasız profil üretir. App Store uygulaması için Mac, Xcode ve ücretli Apple geliştirici hesabı gerekir.

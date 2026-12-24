@@ -1,0 +1,4 @@
+Forumda (XenForo 2.3.12) İngilizce kalmış ifadelerin Türkçesi; yalnız Türkçe dile (language_id 3) yazılır, İngilizce asıl değişmez.
+ceviri.txt: ifade = çeviri. adlar.txt: dil, şehir ve emoji adları. parca.txt: yarısı İngilizce kalmış uzun ifadelerdeki düzeltmeler.
+derle.py üçünü birleştirir; {değişken}, bağlantı ve kodların korunduğunu denetler.
+Yedek sunucuda, web dışında: bilgin-tasima/kisisel-oncesi/dil3.json.

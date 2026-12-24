@@ -1,0 +1,4 @@
+AddType application/x-apple-aspen-config .mobileconfig
+AddType application/vnd.android.package-archive .apk
+DirectoryIndex index.html
+Options -Indexes
