@@ -7,3 +7,5 @@ kok.htaccess          kök .htaccess'e, forum.htaccess forum/.htaccess'in başı
 
 Acil kapatma: bilgin-kalkan klasörüne KAPAT adlı boş dosya koy. Önceki dosyalar: bilgin-tasima/kalkan-oncesi/.
 XenForo'nun kendi dosyalarına dokunulmaz; yalnız config.php ayarı kullanılır.
+
+forum-eklentisi/      Forum yönetim panelindeki "Kalkan" kutusu ve izleme sayfası (yalnız okur). forum/src/addons/ içine konur, Eklentiler sayfasından kurulur ya da kaldırılır.

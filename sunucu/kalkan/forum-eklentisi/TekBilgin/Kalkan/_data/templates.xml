@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="tb_kalkan_index" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>Kalkan</xf:title>
+
+<xf:pageaction>
+	<xf:button href="{{ link('tb-kalkan') }}" icon="refresh">Yenile</xf:button>
+	<xf:button href="{$ayarAdresi}" target="_blank">Ayarlar ve yasaklama</xf:button>
+</xf:pageaction>
+
+<xf:if is="!$var">
+	<div class="blockMessage blockMessage--error">Kalkan çalışmıyor: config.php içindeki bölüm eksik.</div>
+<xf:else />
+<style>
+.tbkKart { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+.tbkKart > div { padding: 10px 12px; border: 1px solid rgba(128, 128, 128, .3); border-bottom: 3px solid #1f73b7; }
+.tbkKart b { display: block; font-size: 22px; line-height: 1.35; }
+.tbkKart .iyi { border-bottom-color: #1f7a4d; }
+.tbkKart .kotu { border-bottom-color: #c62828; }
+.tbkUzun { word-break: break-word; overflow-wrap: anywhere; }
+</style>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Son 24 saat</h2>
+	<div class="block-body block-row">
+		<div class="tbkKart">
+			<div class="{{ $kapali ? 'kotu' : 'iyi' }}">Durum<b>{{ $kapali ? 'Kapalı' : ($saldiri ? 'Saldırı var, korunuyor' : 'Çalışıyor') }}</b></div>
+			<div>Koruma düzeyi<b>{{ $mod == 'siki' ? 'Sıkı' : ($mod == 'kapali' ? 'Kapalı' : 'Normal') }}</b></div>
+			<div>Gelen istek<b>{$gun.toplam|number}</b></div>
+			<div class="kotu">Engellenen<b>{$gun.engel|number}</b></div>
+			<div>Kontrol istenen<b>{$gun.dogrulama|number}</b></div>
+			<div class="iyi">Kontrolü geçen<b>{$gun.gecti|number}</b></div>
+		</div>
+	</div>
+	<div class="block-footer">Sunucunun kapıda çevirdiği istekler ve hazır önbellekten verilen sayfalar bu sayılara girmez.</div>
+</div></div>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Neden durduruldu</h2>
+	<div class="block-body"><xf:datalist>
+		<xf:foreach loop="$nedenler" key="$ad" value="$n">
+			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>{$ad}</xf:cell><xf:cell class="dataList-cell--min">{$n|number}</xf:cell></xf:datarow>
+		<xf:else />
+			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>Kayıt yok.</xf:cell></xf:datarow>
+		</xf:foreach>
+	</xf:datalist></div>
+</div></div>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Saat saat</h2>
+	<div class="block-body"><xf:datalist>
+		<xf:datarow rowtype="header"><xf:cell>Saat</xf:cell><xf:cell>Gelen</xf:cell><xf:cell>Durdurulan</xf:cell></xf:datarow>
+		<xf:foreach loop="$saatler" value="$s">
+			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>{$s.zaman}</xf:cell><xf:cell>{$s.toplam|number}</xf:cell><xf:cell>{$s.durdurulan|number}</xf:cell></xf:datarow>
+		</xf:foreach>
+	</xf:datalist></div>
+</div></div>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Yasaklı adresler</h2>
+	<div class="block-body"><xf:datalist>
+		<xf:foreach loop="$yasaklar" key="$ip" value="$y">
+			<xf:datarow rowclass="dataList-row--noHover"><xf:cell class="tbkUzun">{$ip}</xf:cell><xf:cell>{$y.neden}</xf:cell><xf:cell>{$y.bitis}</xf:cell></xf:datarow>
+		<xf:else />
+			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>Şu an yasaklı adres yok.</xf:cell></xf:datarow>
+		</xf:foreach>
+	</xf:datalist></div>
+</div></div>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Son olaylar</h2>
+	<div class="block-body"><xf:datalist>
+		<xf:foreach loop="$olaylar" value="$o">
+			<xf:datarow rowclass="dataList-row--noHover"><xf:cell class="dataList-cell--min">{$o.saat}</xf:cell><xf:cell class="tbkUzun"><b>{$o.n}</b> · {$o.i}<br />{$o.u}<br /><span class="u-muted">{$o.a}</span></xf:cell></xf:datarow>
+		<xf:else />
+			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>Kayıt yok.</xf:cell></xf:datarow>
+		</xf:foreach>
+	</xf:datalist></div>
+</div></div>
+</xf:if>
+]]></template>
+</templates>
