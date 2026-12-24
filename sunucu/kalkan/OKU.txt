@@ -24,3 +24,4 @@ Hız düzeni (forum veritabanı): xf_session_activity, xf_thread_view ve xf_atta
 her sayfadaki küçük yazmalar bellekte yapılır. Veritabanı yeniden başlarsa yalnız çevrimiçi listesi ve son bir saatin sayaçları boşalır.
 Forum şablon değişiklikleri (eklentisiz): tb_yonetim_ayni_pencere, tb_yonetim_kapat, tb_yonetim_baslik (yönetim paneli aynı pencerede açılır, ev simgesinin yanında kapatma).
 Yazılardaki _pars_view_ips bilgisi kısaltılmamalı: tema görüntülenme sayısını bu listenin uzunluğundan hesaplar.
+tb_ana_sayfa_gezinti: forum ana sayfasındaki "Forumlar" gezinti yazısını gizler; iç sayfalarda gezinti durur.
