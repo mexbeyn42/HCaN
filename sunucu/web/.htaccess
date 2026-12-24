@@ -42,13 +42,13 @@ Header always set Strict-Transport-Security "max-age=86400"
 # TEST SÜRÜMÜ: arama motorlarına girmesin. Yayına geçince aşağıdaki satırı sil.
 Header always set X-Robots-Tag "noindex, nofollow"
 <FilesMatch "\.(js|css|webp|png|jpg|svg|woff2|json|webmanifest|apk|txt)$">
-Header set Cache-Control "public, max-age=3600"
+Header set Cache-Control "public, max-age=3600, stale-if-error=86400"
 </FilesMatch>
 <FilesMatch "^paket-[0-9a-f]+\.js$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 <FilesMatch "\.(woff2|webp|png)$">
-Header set Cache-Control "public, max-age=604800"
+Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=604800"
 </FilesMatch>
 <FilesMatch "(\.html|^sw\.js|^manifest\.webmanifest)$">
 Header set Cache-Control "no-cache"

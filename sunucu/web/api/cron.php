@@ -5,4 +5,4 @@ if (PHP_SAPI !== 'cli' && !(str_starts_with(PHP_SAPI, 'cgi') && !isset($_SERVER[
 const BILGIN = 1;
 foreach (['temel', 'izin', 'emir', 'posta', 'hesap', 'dosya', 'bildir', 'is'] as $d) require __DIR__ . "/ic/$d.php";
 $GLOBALS['sonra'] = [];
-try { dakika(); } catch (Throwable $x) { hataYaz($x); echo "Hata: api/veri/hata.php dosyasina bak.\n"; exit(1); }
+try { q("insert into {is} (ad, son) values ('cron', ?) on duplicate key update son = ?", time(), time()); dakika(); } catch (Throwable $x) { hataYaz($x); echo "Hata: api/veri/hata.php dosyasina bak.\n"; exit(1); }

@@ -105,6 +105,12 @@ function emir_alan(string $i, array $v): mixed {
 }
 function emir_sunucu(string $i, array $v): mixed {
     if ((ben()['rol'] ?? '') !== 'yonetici' || ben()['durum'] !== 'etkin') yetkisiz();
+    if ($i !== 'al') {
+        if ($i === 'ayrinti') return sunucuAyrinti(ben());
+        if (!ben()['sahip']) yetkisiz();
+        if ($i === 'hata-sil') { if (is_file(hataDosyasi())) @file_put_contents(hataDosyasi(), "<?php exit; ?>\n", LOCK_EX); return nesne(); }
+        throw new Hata(BILINMEYEN);
+    }
     $s = time(); $t = tabloBoy(); $d = [];
     try { foreach (satirlar("show global status where variable_name in ('Uptime', 'Threads_connected', 'Innodb_buffer_pool_read_requests', 'Innodb_buffer_pool_reads')") as $r) $d[strtolower($r['Variable_name'])] = (int) $r['Value']; } catch (PDOException) {}
     $say = fn(string $tablo, string $alan = 'zaman', string $k = '1 = 1') => array_map(fn($g) => sayi("select count(*) from {{$tablo}} where $alan > ? and $k", $s - $g * 86400), [1, 7, 30]);

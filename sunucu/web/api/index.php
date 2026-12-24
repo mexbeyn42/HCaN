@@ -3,12 +3,15 @@
 declare(strict_types=1);
 if (PHP_VERSION_ID < 80200) { http_response_code(500); exit('PHP 8.2 ya da daha yeni bir sürüm gerekiyor.'); }
 const BILGIN = 1;
+// Hostingin değerleri raporda görünür; Bilgin'in istekleri daha dar sınırla çalışır ki takılan bir istek sunucuyu meşgul etmesin.
+$GLOBALS['asil_ini'] = ['memory_limit' => ini_get('memory_limit'), 'max_execution_time' => ini_get('max_execution_time'), 'display_errors' => ini_get('display_errors')];
+ini_set('memory_limit', '256M'); set_time_limit(60);
 ini_set('display_errors', '0'); ini_set('zlib.output_compression', '0'); /* sıkıştırmayı web sunucusu yapar; dosya boyutu şaşmasın */ ini_set('html_errors', '0'); error_reporting(E_ALL);
 set_error_handler(function (int $n, string $m, string $f, int $s): bool { if (error_reporting() & $n) throw new ErrorException($m, 0, $n, $f, $s); return true; });
-foreach (['temel', 'izin', 'emir', 'panel', 'posta', 'hesap', 'dosya', 'kanal', 'bildir', 'is'] as $d) require __DIR__ . "/ic/$d.php";
+foreach (['temel', 'izin', 'emir', 'panel', 'posta', 'hesap', 'dosya', 'kanal', 'bildir', 'is', 'sunucu'] as $d) require __DIR__ . "/ic/$d.php";
 $GLOBALS['sonra'] = [];
 
-header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: no-referrer'); header('X-Robots-Tag: noindex'); header_remove('X-Powered-By');
+header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: no-referrer'); header('X-Robots-Tag: noindex'); header('X-LiteSpeed-Cache-Control: no-cache'); header_remove('X-Powered-By');
 function cevap(mixed $x, int $durum = 200): void {
     http_response_code($durum); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); echo json($x);
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); elseif (function_exists('litespeed_finish_request')) litespeed_finish_request();
@@ -17,6 +20,7 @@ function rpc(string $fn, array $v): mixed {
     $uye = in_array($fn, UYEYE, true); if (!$uye && !in_array($fn, HERKESE, true)) throw new Hata('Could not find the function', 'PGRST202');
     if ($uye && !oturum()) throw new Hata("permission denied for function $fn", '42501');
     if ($fn === 'emir_bot') return emir_bot(ms($v, 'k'), ms($v, 't')); // Google beklenirken işlem açık tutulmaz
+    if ($fn === 'emir_sunucu' && m($v, 'i') === 'posta') { $u = yonetici(); if (!$u['sahip']) yetkisiz(); return sunucuPosta($u); } // e-posta beklenirken işlem açık tutulmaz
     if ($fn === 'emir_koruma') return islem(fn() => emir_koruma());
     if ($fn === 'emir_canli') return emir_canli();
     $p = is_array($v['v'] ?? null) && !($v['v'] && array_is_list($v['v'])) ? $v['v'] : [];

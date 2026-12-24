@@ -76,3 +76,21 @@ yama(P, [
 ara(P, "/** GitHub saatte 60 sorguya izin verir", "const sunucuAl = ", "");
 ara(P, "const olcekler = (j, g) =>", "const OLAY = ", `const olcekler = (j, g) => j === undefined ? '<p class="blk-i">Sunucu ölçülüyor…</p>' : !j ? "" : olcek("Veritabanı", +j.vt, j.sinir.vt, "") + olcek("Site ve mesaj ekleri", j.site.b + j.dosya.b, j.sinir.alan, (j.site.n + j.dosya.n).toLocaleString("tr-TR") + " dosya");\n`);
 ara(P, "    let n = null; try { const r = await fetch(GH", "  },\n  async ayarlar(yp)", "");
+// Ayrıntılı sunucu raporu (api/ic/sunucu.php): özetin altında ayrı yüklenir, özet yenilenince silinmez.
+yama(P, [
+  [`await olcum(yp, (j, g, ek) => { yp.innerHTML = blok("Alan kullanımı", (ek || "")`, `yp.innerHTML = "<div></div><div></div>"; const [oz_, ay_] = yp.children; ayrintiS(ay_);\n    await olcum(yp, (j, g, ek) => { oz_.innerHTML = blok("Alan kullanımı", (ek || "")`],
+  ["const TABLO = { ", `const TABLO = { "public.olay": "Oyun odası haberleri", "public.oda_kisi": "Oyun odasındakiler", "public.nick_deneme": "Giriş denemeleri", "public.bag": "Veli ve öğretmen bağları", "public.is": "Görev kayıtları", "auth.flow_state": "E-posta bağlantıları", "auth.sessions": "Açık oturumlar", "storage.objects": "Mesaj ekleri", `],
+  ["// ---- Sayfalar\n", `/** PHP, önbellek, veritabanı, güvenlik ve görev ayrıntıları; ana yönetici son hataları da görür ve e-postayı dener. */
+async function ayrintiS(e) {
+  e.innerHTML = blok("PHP ve sunucu ayrıntıları", '<p class="blk-i">Okunuyor…</p>'); let j; try { j = await rpc("ayrinti", {}, "emir_sunucu"); } catch (x) { if (e.isConnected) e.innerHTML = blok("PHP ve sunucu ayrıntıları", \`<p class="blk-i">\${esc(x.message)}</p>\`); return; } if (!e.isConnected) return;
+  const im = { iyi: ["✓", "İyi"], orta: ["!", "Dikkat"], kotu: ["✕", "Kötü"] }, sat = ([a, b, h]) => ds(esc(a), (im[h] ? \`<span data-h="\${h}" style="color:var(--h);font-weight:700" role="img" aria-label="\${im[h][1]}">\${im[h][0]}</span> \` : "") + esc(b)), D = j.b.flatMap(b => b.l).filter(x => x[2] === "orta" || x[2] === "kotu");
+  e.innerHTML = blok("Ayar denetimi", D.length ? D.map(sat).join("") : '<p class="blk-ok">Bütün PHP ve sunucu ayarları uygun.</p>') + j.b.map(b => blok(esc(b.ad), b.l.map(sat).join("") + (b.not ? \`<details class="sbm"><summary>Bütün eklentiler\${ok}</summary><p class="blk-i">\${esc(b.not)}</p></details>\` : ""))).join("")
+    + (j.sahip ? blok("E-posta denemesi", '<p class="blk-i">Kendi adresine bir deneme e-postası gider. Kayıt ve şifre yenileme bu yolla çalışır.</p><p class="blk-i"><button type="button" class="pri" data-pd>Deneme e-postası yolla</button></p><p class="blk-i" aria-live="polite" hidden></p>') + blok("Son hatalar", (j.hata.length ? j.hata.map(x => \`<p class="blk-i" style="overflow-wrap:anywhere;font-size:14px">\${esc(x)}</p>\`).join("") + '<p class="blk-i"><button type="button" data-hs>Listeyi temizle</button></p>' : '<p class="blk-ok">Kayıtlı hata yok.</p>')) : "");
+  const p = e.querySelector("[data-pd]"), h = e.querySelector("[data-hs]");
+  if (p) p.onclick = async () => { const m = p.parentNode.nextElementSibling; p.disabled = true; m.hidden = false; m.textContent = "Gönderiliyor…"; try { m.textContent = (await rpc("posta", {}, "emir_sunucu")).kime + " adresine yollandı. Birkaç dakikada gelmezse Gereksiz (Spam) kutusuna bak."; } catch (x) { m.textContent = x.message; } p.disabled = false; };
+  if (h) h.onclick = async () => { h.disabled = true; try { await rpc("hata-sil", {}, "emir_sunucu"); ayrintiS(e); } catch (x) { h.disabled = false; h.textContent = x.message; } };
+}
+
+// ---- Sayfalar
+`],
+]);

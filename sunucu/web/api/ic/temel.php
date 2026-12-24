@@ -38,8 +38,7 @@ function vt(): PDO {
     $p = new PDO("mysql:$yer;dbname=" . ayar('vt_ad') . ';charset=utf8mb4', (string) ayar('vt_kullanici'), (string) ayar('vt_sifre'), [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_STRINGIFY_FETCHES => false, PDO::ATTR_TIMEOUT => 10,
     ]);
-    $p->exec("SET NAMES utf8mb4 COLLATE utf8mb4_bin");
-    $p->exec("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION', time_zone = '+03:00'");
+    $p->exec("SET NAMES utf8mb4 COLLATE utf8mb4_bin, SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION', time_zone = '+03:00'");
     $p->exec('SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED');
     return $p;
 }
