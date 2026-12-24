@@ -130,7 +130,7 @@ html[data-theme="dark"] {H} .alven-logo a:before,html[data-theme="dark"] {H} .al
 {oyna(lambda a:Q+' '+WA[a]+':before',lambda a:Q+' '+WA[a]+':after')}html[data-theme="dark"] {Q}{{{hapk}}}
 """
 w+='@media (prefers-reduced-motion:reduce){.alven-header .alven-logo a,.alven-header .alven-logo a:after,.alven-header-actions *:before,.alven-header-actions *:after{animation:none !important}}\n'
-w+=open(S+'gece-wp.css').read()
+w+=open(S+'gece-wp.css').read()+open(S+'kategori-wp.css').read()
 open(S+'wp.css','w').write(w)
 php=r"""<?php
 /**
