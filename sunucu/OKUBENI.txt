@@ -25,4 +25,3 @@ BİLİNEN SINIRLAR
 - Bilgin.apk (1.6, simgesinde NEW yazar) bu siteyi açar; eski uygulamadan ayrıdır.
   İmza anahtarını sakla: anahtar kaybolursa yeni sürüm eskisinin üstüne kurulamaz.
 - Canlı oyun ve çağrılar sunucuya kısa aralıklarla sorarak çalışır; hamle yaklaşık 1 saniyede ulaşır.
-- Arama motorlarına kapalıdır. Yayına geçince .htaccess içindeki X-Robots-Tag satırını sil.
