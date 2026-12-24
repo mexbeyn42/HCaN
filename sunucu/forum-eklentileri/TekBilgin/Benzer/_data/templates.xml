@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_benzer" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:set var="$tbB" value="{{ tb_benzer($thread) }}" />
+  <template type="public" title="tb_benzer" version_id="1020070" version_string="1.2.0"><![CDATA[<xf:set var="$tbB" value="{{ tb_benzer($thread) }}" />
 <xf:if is="$tbB">
 <xf:css src="tb_benzer.less" />
 <div class="block tbz">
@@ -30,7 +30,7 @@
 </div>
 </xf:if>
 ]]></template>
-  <template type="public" title="tb_benzer.less" version_id="1010070" version_string="1.1.0"><![CDATA[.tbz .block-tabHeader { padding: 0; border-bottom: 4px solid #1f73b7; }
+  <template type="public" title="tb_benzer.less" version_id="1020070" version_string="1.2.0"><![CDATA[.tbz .block-tabHeader { padding: 0; border-bottom: 4px solid #1f73b7; }
 .tbz .tabs-tab { padding: 14px 16px 12px; font-size: 15px; font-weight: 700; line-height: 22px; i { margin-right: 5px; } }
 .tbz .tabPanes > div { display: none; }
 .tbz .tabPanes > div.is-active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

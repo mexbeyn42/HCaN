@@ -26,6 +26,7 @@
 @media (max-width: 650px) { .message:not(.message--forceColumns) .tbr-m { justify-content: flex-start; } }
 // profil
 .tbr { padding: 12px; border-top: 1px solid rgba(120,130,150,.25); }
+.tbr h3:first-child { margin-top: 0; }
 .tbr h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 600; }
 .tbr ul, .tbr ol { list-style: none; margin: 0; padding: 0; }
 .tbr-c { height: 6px; border-radius: 3px; overflow: hidden; background: rgba(120,130,150,.28); }
@@ -34,9 +35,11 @@
 .tbr-ozel li { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
 .tbr-ozel .tbr-i { width: 28px; height: 28px; }
 .tbr-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.tbr-g li { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 8px; border: 1px solid rgba(120,130,150,.28); border-radius: 4px; text-align: center; font-size: 12px; }
+.tbr-g li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 6px 9px; padding: 8px 9px; border: 1px solid rgba(120,130,150,.28); border-radius: 4px; font-size: 11px; line-height: 1.35; }
+.tbr-g .tbr-i { width: 34px; height: 34px; }
+.tbr-y { min-width: 0; b, span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 .tbr-g b { font-size: 13px; font-weight: 600; }
-.tbr-g .tbr-c { width: 100%; margin-top: auto; }
+.tbr-g .tbr-c { grid-column: 1 / -1; height: 4px; }
 .tbr h3 small { font-size: 13px; font-weight: 400; }
 .tbr-k li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(120,130,150,.2); font-size: 14px; }
 .tbr-k a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 24px; }
@@ -44,3 +47,5 @@
 @media (max-width: 650px) {
 	.tbr-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+@media (min-width: 651px) { .message-userDetails .tbr-m { display: grid; grid-template-columns: repeat(4, 22px); justify-content: space-between; width: 112px; margin: 5px auto 0; } }

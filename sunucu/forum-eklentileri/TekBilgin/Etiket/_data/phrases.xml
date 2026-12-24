@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="tb_etiket_not" version_id="1010070" version_string="1.1.0"><![CDATA[Boş bırakırsan konu başlığına uygun anahtar kelimeler kendiliğinden yazılır.]]></phrase>
-  <phrase title="option_group.tbEtiket" version_id="1010070" version_string="1.1.0"><![CDATA[Tek Etiket]]></phrase>
-  <phrase title="option_group_description.tbEtiket" version_id="1010070" version_string="1.1.0"><![CDATA[Konu açılırken başlıktan, insanların aramada yazdığı biçimde 4-5 anahtar kelime çıkarır ve konuya ekler.]]></phrase>
-  <phrase title="option.tbEtiketAdet" version_id="1010070" version_string="1.1.0"><![CDATA[Konu başına anahtar kelime]]></phrase>
-  <phrase title="option_explain.tbEtiketAdet" version_id="1010070" version_string="1.1.0"><![CDATA[Üye 3 ya da daha çok etiket yazdıysa eklenmez. 0 yazılırsa eklenti durur.]]></phrase>
-  <phrase title="option.tbEtiketHaric" version_id="1010070" version_string="1.1.0"><![CDATA[Hariç bölümler]]></phrase>
-  <phrase title="option_explain.tbEtiketHaric" version_id="1010070" version_string="1.1.0"><![CDATA[Anahtar kelime yazılmayacak bölümlerin numaraları, virgülle. RSS ile gelen haberler zaten hariçtir.]]></phrase>
+  <phrase title="tb_etiket_not" version_id="1020070" version_string="1.2.0"><![CDATA[Boş bırakırsan konu başlığına uygun anahtar kelimeler kendiliğinden yazılır.]]></phrase>
+  <phrase title="option_group.tbEtiket" version_id="1020070" version_string="1.2.0"><![CDATA[Tek Etiket]]></phrase>
+  <phrase title="option_group_description.tbEtiket" version_id="1020070" version_string="1.2.0"><![CDATA[Konu açılırken başlıktan, insanların aramada yazdığı biçimde 4-5 anahtar kelime çıkarır ve konuya ekler.]]></phrase>
+  <phrase title="option.tbEtiketAdet" version_id="1020070" version_string="1.2.0"><![CDATA[Konu başına anahtar kelime]]></phrase>
+  <phrase title="option_explain.tbEtiketAdet" version_id="1020070" version_string="1.2.0"><![CDATA[Üye 3 ya da daha çok etiket yazdıysa eklenmez. 0 yazılırsa eklenti durur.]]></phrase>
+  <phrase title="option.tbEtiketHaric" version_id="1020070" version_string="1.2.0"><![CDATA[Hariç bölümler]]></phrase>
+  <phrase title="option_explain.tbEtiketHaric" version_id="1020070" version_string="1.2.0"><![CDATA[Anahtar kelime yazılmayacak bölümlerin numaraları, virgülle. RSS ile gelen haberler zaten hariçtir.]]></phrase>
 </phrases>

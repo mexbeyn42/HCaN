@@ -53,8 +53,12 @@
     <replace><![CDATA[$1<div class="tbt"><h2>Anahtar kelimeler</h2>$2</div>]]></replace>
   </modification>
   <modification type="public" template="thread_view" modification_key="tb_konu_bilgi" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
-    <find><![CDATA[#<i class="fa fa-eye"[^>]*></i>\s*(<span>.*?</span>)\s*<div style="font-size:13px; color:\#666;">.*?</div>#s]]></find>
-    <replace><![CDATA[<svg class="tbs" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=3') }}#okuma"></use></svg><span class="u-srOnly">Okunma</span> $1</li><li><svg class="tbs" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=3') }}#cevap"></use></svg><span class="u-srOnly">Cevap</span> {$thread.reply_count|number}]]></replace>
+    <find><![CDATA[#<xf:description meta="false">.*?</xf:description>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="post_macros" modification_key="tb_konu_satir" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<li class="u-concealed">\s*(<a href="[^"]*" rel="nofollow"[^\n]*>\s*<xf:date time="\{\$post\.post_date\}"[^\n]*/>\s*</a>)\s*</li>#s]]></find>
+    <replace><![CDATA[<xf:if is="$post.isFirstPost() && !$showUser"><xf:macro id="tb_tema_ek::konubilgi" arg-t="{$thread}" /><xf:else /><li class="u-concealed">$1</li></xf:if>]]></replace>
   </modification>
   <modification type="public" template="node_list_forum" modification_key="tb_bolum_simge_forum" description="[Tek Tema]" execution_order="1100" enabled="1" action="preg_replace">
     <find><![CDATA[#<img src="\{\{ base_url\(\$iconValue\) \}\}"[^>]*/>#]]></find>
@@ -82,17 +86,18 @@
   <modification type="public" template="node_list_forum" modification_key="tb_bolum" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<div class="node-meta">.*?<xf:if is="\$bonusInfo is not empty">(.*?)</xf:if>\s*</div>\s*<xf:if is="!\{\$extras\.privateInfo\}">\s*<div class="node-stats">.*?</xf:if>\s*</div>\s*</div>\s*</div>\s*(?=<xf:if is="\{\$depth\} == 1">)#s]]></find>
     <replace><![CDATA[
+				<xf:if is="!{$extras.privateInfo}"><xf:macro id="tb_tema_ek::sayilar" arg-x="{$extras}" arg-id="{$node.node_id}" /></xf:if>
 				<xf:if is="$depth == 2 && $children is not empty"><ul class="tbb-a"><xf:foreach loop="$children" value="$tbC"><li><a href="{{ link('forums', $tbC.record) }}">{$tbC.record.title}</a></li></xf:foreach></ul></xf:if>
 				<xf:if is="$bonusInfo is not empty">$1</xf:if>
 			</div>
-			<xf:if is="!{$extras.privateInfo}"><div class="tbb-r"><xf:foreach loop="{{ tb_son_konu($node.node_id, property('tbKonuSayisi')) }}" value="$tbT"><xf:macro id="tb_tema_ek::konu" arg-t="{$tbT}" /></xf:foreach><xf:macro id="tb_tema_ek::sayilar" arg-x="{$extras}" arg-id="{$node.node_id}" /></div></xf:if>
+			<xf:if is="!{$extras.privateInfo}"><div class="tbb-r"><xf:foreach loop="{{ tb_son_konu($node.node_id, property('tbKonuSayisi')) }}" value="$tbT"><xf:macro id="tb_tema_ek::konu" arg-t="{$tbT}" /></xf:foreach></div></xf:if>
 		</div>
 	</div>
 	]]></replace>
   </modification>
   <modification type="public" template="node_list_category" modification_key="tb_bolum_baslik" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<h2 class="block-header">\s*(<a href="[^\n]*</a>)\s*(?:<xf:if is="\{\$node\.description\}">[^\n]*</xf:if>\s*)?</h2>\s*<div class="block-body">(.*?)</div>\s*</div>\s*</div>\s*</xf:macro>#s]]></find>
-    <replace><![CDATA[<xf:set var="$tbK" value="{{ base_url('js/tekbilgin/bolum.svg?v=3') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />
+    <replace><![CDATA[<xf:set var="$tbK" value="{{ base_url('js/tekbilgin/bolum.svg?v=4') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />
 			<xf:set var="$tbA" value="{{ !property('tbDaralt') || !is_toggled('_node-' . $node.node_id) }}" />
 			<h2 class="block-header tbc"><span class="tbc-i" aria-hidden="true"><svg><use href="{$tbK}"></use></svg></span><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg>
 				<div class="block-header--left">$1<xf:if is="property('tbAciklama') && $node.description"><span class="block-desc">{$node.description|raw}</span></xf:if></div>

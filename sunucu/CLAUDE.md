@@ -21,14 +21,15 @@
 
 - `forum-gorunum/` yalnız simgeler: `kategori.svg` (sunucuda `js/tekbilgin/bolum.svg`) ve `gri/` (ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · forumun bütün görünümü `forum-eklentileri/sablon/tb_tema.less`, `tb_tema_ek.html`, `tb_tema_mod.html`, `tb_alt.html` içinde; blogun pars-footer-1.php dosyası `tb_alt.html` ile aynı tutulur · `giris.html` Bilgin giriş ekranının kopyası
 - Dış betikler (reklam, sayaç) `kisisel/on.js` içindeki `tb3` ile ilk dokunuşta ya da 7 saniye sonra iner.
-- `forum-eklentileri/` beş forum eklentisi (Tema: görünüm ve Gelişmiş Tema Ayarları, 25 ayar, hazirla.py T_OZ/T_DEG; Etiket: anahtar kelime, Benzer: sekmeli benzer konular, Onek: ön ek ve afiş, Rozet: rozet ve profil); `hazirla.py` paketler. LESS içinde `hsla(var(--xf-…))` yazılmaz, bütün stil dosyası bozulur; `@xf-…` kullanılır.
+- `forum-eklentileri/` beş forum eklentisi (Tema: görünüm ve Gelişmiş Tema Ayarları, 29 ayar, hazirla.py T_OZ/T_DEG; Etiket: anahtar kelime, Benzer: sekmeli benzer konular, Onek: ön ek ve afiş, Rozet: rozet ve profil); `hazirla.py` paketler. LESS içinde `hsla(var(--xf-…))` yazılmaz, bütün stil dosyası bozulur; `@xf-…` kullanılır.
 - `android/chrome/` Chrome tabanlı üç uygulama (`yap.sh`) · `android/bagimsiz/` Chrome'suz sürümler · `logo/` K işareti düzeltilmiş logo
 
 ## Durum (24 Aralık 2026, akşam)
-- Yayında: Tek Tema 1.1.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer dört eklenti 1.1.0, Tek Download 1.0.9, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 97, konu 98, blog 97.
+- Yayında: Tek Tema 1.2.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer dört eklenti 1.2.0, Tek Download 1.0.9, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 96, konu 96, blog 98.
 - Stil 15'in `extra.less` dosyasının sonunda yalnız `include('tb_tema.less')` vardır. Ana renkler stil 15'in paletindedir. Tarih biçimi `d.m.Y`.
 - Yalnız pasif, kaldırılmadı: BassMan/SpoilerTitle, HeBeLe/ForumCategory, JUM/WHV, XENMS/UserAvatarBorder, XenGenTr/XGTGlobalikonSistemi, XenGenTr/XGTSabitNormalKonuBari, XFSkins/MatchedThreads, XenGenTr/XGTOnekTasarimlari. Görevlerini kendi eklentilerimiz yapar.
-- Yedek: `~/bilgin-tasima/25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
+- Telefonda bölüm satırında son konular gizlidir (ayar: tbKonuMobil). Konu bilgisi satırı ilk mesajın üstündedir (`tb_tema_ek::konubilgi`).
+- Yedek: `~/bilgin-tasima/24aralik-gece-oncesi`, `25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
 - Etiketsiz 153 eski konuya anahtar kelime eklendi. "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.
 - Duyuru konuları: 196555 (sabit) ve 196596.
 - cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.

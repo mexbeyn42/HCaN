@@ -152,25 +152,25 @@ html[data-theme=dark] body{background:radial-gradient(circle at 12px 12px,rgba(2
 .tba-l ul{margin:0;padding:0}
 .tba-ic { padding: 20px 14px 16px; }
 .tba a { text-decoration: none; }
-.tba-t { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 16px; border-radius: 6px; border-bottom: 4px solid #f39a16; background: linear-gradient(120deg, #16273f, #1f4f7d); color: #fff; }
-.tba-t a { color: #fff; }
+.tba-t { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 14px; border-radius: 4px; border: 1px solid rgba(120,130,150,.32); border-top: 3px solid #f39a16; background: linear-gradient(rgba(120,140,160,.1), rgba(120,140,160,.1)) var(--alven-white, #fff); }
+.tba-k a { color: #fff; }
 .tba-o { flex: 0 0 auto; padding: 8px 10px; border-radius: 4px; background: #fff; line-height: 0; }
 .tba-o img { width: 106px; height: auto; }
 .tba-t p { flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.5; }
 .tba-t p b { display: block; font-size: 17px; font-weight: 700; }
 .tba-k { display: flex; gap: 7px; }
-.tba-k a { --r: #111; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.28); border-radius: 4px; background: var(--r); }
+.tba-k a { --r: #111; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: var(--r); }
 .tba-k .ig { --r: #c13584; } .tba-k .fb { --r: #1663d6; } .tba-k .pn { --r: #bd081c; } .tba-k .yt { --r: #d50000; }
 .tba-k svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tba-t .tba-y { box-sizing: border-box; min-height: 48px; padding: 6px 18px; border: 2px solid #b26500; border-radius: 3px; background: #f39a16; color: #1d1200; font-size: 16px; font-weight: 800; line-height: 1.2; text-align: center; }
-.tba-t .tba-y span { display: block; font-size: 11px; font-weight: 600; }
+.tba-t .tba-y { box-sizing: border-box; min-height: 40px; padding: 4px 14px; border: 1px solid #d97f00; border-radius: 3px; background: #f39a16; color: #1d1200; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; }
+.tba-t .tba-y span { display: block; font-size: 11px; font-weight: 500; }
 .tba-l { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 12px; margin-top: 18px; }
 .tba-l ul { list-style: none; margin: 0; padding: 0; }
 .tba-l h2 { margin: 0 0 4px; padding-bottom: 6px; border-bottom: 2px solid rgba(120,130,150,.35); font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tba-l a { display: block; position: relative; padding: 5px 0 5px 14px; font-size: 13px; line-height: 20px; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tba-l a:before { content: "\203A"; position: absolute; left: 0; color: #f39a16; font-weight: 700; }
 .tba-l a:hover { text-decoration: underline; }
-@media (max-width: 560px) { .tba-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tba-t .tba-y { flex: 1 1 auto; } }
+@media (max-width: 560px) { .tba-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tba-t { gap: 12px; } .tba-t .tba-y { flex: 1 1 auto; } .tba-t p { flex: 1 1 200px; } }
 .tba-s { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid rgba(120,130,150,.25); text-align: center; font-size: 13px; }
 /* ALT KISIM SON */
 [class*="hikaye-2-avatar"],[class*="hikaye-2-modal-avatar"],img.avatar,.avatar img{border-radius:4px!important}
