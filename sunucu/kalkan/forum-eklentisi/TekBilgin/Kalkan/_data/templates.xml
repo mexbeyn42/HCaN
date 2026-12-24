@@ -11,71 +11,93 @@
 	<div class="blockMessage blockMessage--error">Kalkan çalışmıyor: config.php içindeki bölüm eksik.</div>
 <xf:else />
 <style>
-.tbkKart { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
-.tbkKart > div { padding: 10px 12px; border: 1px solid rgba(128, 128, 128, .3); border-bottom: 3px solid #1f73b7; }
-.tbkKart b { display: block; font-size: 22px; line-height: 1.35; }
-.tbkKart .iyi { border-bottom-color: #1f7a4d; }
-.tbkKart .kotu { border-bottom-color: #c62828; }
-.tbkUzun { word-break: break-word; overflow-wrap: anywhere; }
+.tbk { --mavi: #2f8ad0; --turuncu: #f58a1f; --yesil: #1fb58f; --kirmizi: #c62828; }
+.tbk-kutu { margin: 0 0 14px; border: 1px solid #d3e3f1; background: #fff; overflow: hidden; }
+.tbk-bas { padding: 8px 11px; border-bottom: 1px solid #d3e3f1; background: linear-gradient(#fff, #e6f2fc); color: #1270b8; font-size: 16px; }
+.tbk-bas small { color: #5d7489; }
+.tbk-kart { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #dfeaf4; }
+.tbk-kart > div { border-top: 3px solid var(--r, var(--mavi)); background: #fff; font-size: 13px; }
+.tbk-kart span { display: block; padding: 5px 11px; background: var(--z, #e3f1fc); color: #1c2b39; }
+.tbk-kart b { display: block; padding: 6px 11px 9px; font-size: 19px; line-height: 1.3; }
+.tbk .is-iyi { --r: var(--yesil); --z: #e0f7f0; }
+.tbk .is-orta { --r: var(--turuncu); --z: #fff0dd; }
+.tbk .is-kotu { --r: var(--kirmizi); --z: #fdeaea; }
+.tbk-tablo { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbk-tablo th, .tbk-tablo td { padding: 7px 9px; border: 1px solid #e4edf5; text-align: left; vertical-align: top; }
+.tbk-tablo th { background: #f1f8fe; color: #1270b8; font-weight: 600; }
+.tbk-tablo tr > :first-child { border-left: 0; }
+.tbk-tablo tr > :last-child { border-right: 0; }
+.tbk-tablo tr:last-child > * { border-bottom: 0; }
+.tbk-tablo .sayi { width: 24%; text-align: center; font-variant-numeric: tabular-nums; }
+.tbk-tablo .saat { width: 1%; white-space: nowrap; }
+.tbk-tablo td.sayi { background: #f8fcff; }
+.tbk-tablo td.is-orta { background: #fffcf7; }
+.tbk-tablo small { display: block; color: #5d7489; }
+.tbk-uzun { overflow-wrap: anywhere; }
+.tbk-not { margin: 0; padding: 8px 11px; border-top: 1px solid #e4edf5; color: #5d7489; font-size: 12px; }
 </style>
-
-<div class="block"><div class="block-container">
-	<h2 class="block-header">Son 24 saat</h2>
-	<div class="block-body block-row">
-		<div class="tbkKart">
-			<div class="{{ $kapali ? 'kotu' : 'iyi' }}">Durum<b>{{ $kapali ? 'Kapalı' : ($saldiri ? 'Saldırı var, korunuyor' : 'Çalışıyor') }}</b></div>
-			<div>Koruma düzeyi<b>{{ $mod == 'siki' ? 'Sıkı' : ($mod == 'kapali' ? 'Kapalı' : 'Normal') }}</b></div>
-			<div>Gelen istek<b>{$gun.toplam|number}</b></div>
-			<div class="kotu">Engellenen<b>{$gun.engel|number}</b></div>
-			<div>Kontrol istenen<b>{$gun.dogrulama|number}</b></div>
-			<div class="iyi">Kontrolü geçen<b>{$gun.gecti|number}</b></div>
+<div class="tbk">
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Genel durum <small>son 24 saat</small></div>
+		<div class="tbk-kart">
+			<div class="{{ $kapali ? 'is-kotu' : ($saldiri ? 'is-orta' : 'is-iyi') }}"><span>Durum</span><b>{{ $kapali ? 'Kapalı' : ($saldiri ? 'Saldırı var, korunuyor' : 'Çalışıyor') }}</b></div>
+			<div><span>Koruma düzeyi</span><b>{{ $mod == 'siki' ? 'Sıkı' : ($mod == 'kapali' ? 'Kapalı' : 'Normal') }}</b></div>
+			<div><span>Gelen istek</span><b>{$gun.toplam|number}</b></div>
+			<div class="is-kotu"><span>Engellenen</span><b>{$gun.engel|number}</b></div>
+			<div class="is-orta"><span>Kontrol istenen</span><b>{$gun.dogrulama|number}</b></div>
+			<div class="is-iyi"><span>Kontrolü geçen</span><b>{$gun.gecti|number}</b></div>
 		</div>
+		<p class="tbk-not">Sunucunun kapıda çevirdiği istekler ve hazır önbellekten verilen sayfalar bu sayılara girmez.</p>
 	</div>
-	<div class="block-footer">Sunucunun kapıda çevirdiği istekler ve hazır önbellekten verilen sayfalar bu sayılara girmez.</div>
-</div></div>
 
-<div class="block"><div class="block-container">
-	<h2 class="block-header">Neden durduruldu</h2>
-	<div class="block-body"><xf:datalist>
-		<xf:foreach loop="$nedenler" key="$ad" value="$n">
-			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>{$ad}</xf:cell><xf:cell class="dataList-cell--min">{$n|number}</xf:cell></xf:datarow>
-		<xf:else />
-			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>Kayıt yok.</xf:cell></xf:datarow>
-		</xf:foreach>
-	</xf:datalist></div>
-</div></div>
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Neden durduruldu <small>son 24 saat</small></div>
+		<table class="tbk-tablo">
+			<tr><th>Neden</th><th class="sayi">Sayı</th></tr>
+			<xf:foreach loop="$nedenler" key="$ad" value="$n">
+				<tr><td>{$ad}</td><td class="sayi">{$n|number}</td></tr>
+			<xf:else />
+				<tr><td colspan="2">Kayıt yok.</td></tr>
+			</xf:foreach>
+		</table>
+	</div>
 
-<div class="block"><div class="block-container">
-	<h2 class="block-header">Saat saat</h2>
-	<div class="block-body"><xf:datalist>
-		<xf:datarow rowtype="header"><xf:cell>Saat</xf:cell><xf:cell>Gelen</xf:cell><xf:cell>Durdurulan</xf:cell></xf:datarow>
-		<xf:foreach loop="$saatler" value="$s">
-			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>{$s.zaman}</xf:cell><xf:cell>{$s.toplam|number}</xf:cell><xf:cell>{$s.durdurulan|number}</xf:cell></xf:datarow>
-		</xf:foreach>
-	</xf:datalist></div>
-</div></div>
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Saat saat <small>son 12 saat</small></div>
+		<table class="tbk-tablo">
+			<tr><th>Saat</th><th class="sayi">Gelen</th><th class="sayi">Durdurulan</th></tr>
+			<xf:foreach loop="$saatler" value="$s">
+				<tr><td>{$s.zaman}</td><td class="sayi">{$s.toplam|number}</td><td class="sayi is-orta">{$s.durdurulan|number}</td></tr>
+			<xf:else />
+				<tr><td colspan="3">Kayıt yok.</td></tr>
+			</xf:foreach>
+		</table>
+	</div>
 
-<div class="block"><div class="block-container">
-	<h2 class="block-header">Yasaklı adresler</h2>
-	<div class="block-body"><xf:datalist>
-		<xf:foreach loop="$yasaklar" key="$ip" value="$y">
-			<xf:datarow rowclass="dataList-row--noHover"><xf:cell class="tbkUzun">{$ip}</xf:cell><xf:cell>{$y.neden}</xf:cell><xf:cell>{$y.bitis}</xf:cell></xf:datarow>
-		<xf:else />
-			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>Şu an yasaklı adres yok.</xf:cell></xf:datarow>
-		</xf:foreach>
-	</xf:datalist></div>
-</div></div>
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Yasaklı adresler</div>
+		<table class="tbk-tablo">
+			<xf:if is="$yasaklar"><tr><th>Adres</th><th>Neden</th><th>Bitiş</th></tr></xf:if>
+			<xf:foreach loop="$yasaklar" key="$ip" value="$y">
+				<tr><td class="tbk-uzun">{$ip}</td><td>{$y.neden}</td><td class="saat">{$y.bitis}</td></tr>
+			<xf:else />
+				<tr><td>Şu an yasaklı adres yok.</td></tr>
+			</xf:foreach>
+		</table>
+	</div>
 
-<div class="block"><div class="block-container">
-	<h2 class="block-header">Son olaylar</h2>
-	<div class="block-body"><xf:datalist>
-		<xf:foreach loop="$olaylar" value="$o">
-			<xf:datarow rowclass="dataList-row--noHover"><xf:cell class="dataList-cell--min">{$o.saat}</xf:cell><xf:cell class="tbkUzun"><b>{$o.n}</b> · {$o.i}<br />{$o.u}<br /><span class="u-muted">{$o.a}</span></xf:cell></xf:datarow>
-		<xf:else />
-			<xf:datarow rowclass="dataList-row--noHover"><xf:cell>Kayıt yok.</xf:cell></xf:datarow>
-		</xf:foreach>
-	</xf:datalist></div>
-</div></div>
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Son olaylar <small>en yeni üstte</small></div>
+		<table class="tbk-tablo">
+			<tr><th>Saat</th><th>Neden ve adres</th><th>Sayfa ve tarayıcı</th></tr>
+			<xf:foreach loop="$olaylar" value="$o">
+				<tr><td class="saat">{$o.saat}</td><td style="width: 32%" class="tbk-uzun">{$o.n}<small>{$o.i}</small></td><td class="tbk-uzun">{$o.u}<small>{$o.a}</small></td></tr>
+			<xf:else />
+				<tr><td colspan="3">Kayıt yok.</td></tr>
+			</xf:foreach>
+		</table>
+	</div>
+</div>
 </xf:if>
 ]]></template>
   <template type="admin" title="tb_kalkan_sunucu" version_id="1010070" version_string="1.1.0"><![CDATA[<style>
