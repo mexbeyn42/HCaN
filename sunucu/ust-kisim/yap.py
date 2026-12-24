@@ -1,5 +1,6 @@
+import os
 import urllib.parse as U
-import os; S=os.path.dirname(os.path.abspath(__file__))+'/'
+S=os.path.dirname(os.path.abspath(__file__))+'/'
 def uri(b,ek="fill='none' stroke='#000' stroke-width='2'"): return 'url("data:image/svg+xml,'+U.quote("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' "+ek+">"+b+"</svg>",safe="=:/' ,.-")+'")'
 # Bilgin'in kendi simgeleri: (çizgi katmanı = yazı rengi, renkli katman)
 def yol(d,r=None,ek=''): return f"<path d='{d}'"+(f" stroke='{r}'" if r else '')+ek+"/>"
@@ -15,7 +16,7 @@ I={'zil':(yol('M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17C3.5 16 6 15 6 9z',ek=RJ),
 def deg(liste): return ''.join(f'--tb-{k}:{uri(I[k][0])};--tb-{k}-r:{uri(I[k][1])};' for k in liste)
 TAC="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7.2 0h9.6L24 7.2v9.6L16.8 24H7.2L0 16.8V7.2z' fill='#f0a526'/><path d='M5.5 8.500l3.300 3.200L12 7l3.200 4.700 3.300-3.200-1.200 8H6.700z' fill='none' stroke='#fff' stroke-width='1.800' stroke-linejoin='round'/></svg>".replace('.500','.5').replace('.300','.3').replace('.800','.8')
 tac='url("data:image/svg+xml,'+U.quote(TAC,safe="=:/' ,.-")+'")'
-menu=uri("<rect x='2' y='4' width='20' height='3.2' rx='1.6' fill='#1e9be0'/><rect x='2' y='10.4' width='10.6' height='3.2' rx='1.6' fill='#f5a524'/><rect x='2' y='16.8' width='8.6' height='3.2' rx='1.6' fill='#e5484d'/>",'')+' center/contain no-repeat'
+menu=uri("<style>rect{transform-origin:2px 0;animation:c 9s ease-in-out infinite}rect:nth-of-type(2){animation-delay:.13s}rect:nth-of-type(3){animation-delay:.26s}@keyframes c{0%,1%,10%,100%{transform:scaleX(1)}5%{transform:scaleX(.35)}}@media (prefers-reduced-motion:reduce){rect{animation:none}}</style><rect x='2' y='4' width='20' height='3.2' rx='1.6' fill='#1e9be0'/><rect x='2' y='10.4' width='14' height='3.2' rx='1.6' fill='#f5a524'/><rect x='2' y='16.8' width='20' height='3.2' rx='1.6' fill='#e5484d'/>",'')+' center/contain no-repeat'
 def simge(sec,k): return f'{sec}{{--i:var(--tb-{k});--r:var(--tb-{k}-r)}}\n'
 hap='display:flex;align-items:stretch;gap:0;height:44px;box-sizing:border-box;padding:0;border:1px solid #cbd7e4;border-radius:13px;background:linear-gradient(#fff,#dbe7f3);box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(0,0,0,.12),0 8px 18px rgba(27,42,74,.12);color:#161616'
 hapk='border-color:#343c46;background:linear-gradient(#1d2127,#262e38);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #000,0 8px 18px rgba(0,0,0,.5);color:#f4f4f4'
@@ -24,24 +25,42 @@ HAREKET="""@keyframes tb-tur{0%,12%{transform:rotate(0)}100%{transform:rotate(36
 @keyframes tb-gri{0%,55%{filter:grayscale(1)}100%{filter:grayscale(0)}}
 @keyframes tb-zil{20%{transform:translate(-50%,-50%) rotate(15deg)}40%{transform:translate(-50%,-50%) rotate(-12deg)}60%{transform:translate(-50%,-50%) rotate(8deg)}80%{transform:translate(-50%,-50%) rotate(-4deg)}}
 """
+HAREKET+="""@keyframes tb-halka{0%,1%{transform:rotate(0)}11%,100%{transform:rotate(360deg)}}
+@keyframes tb-z9{0%,3%,13%,100%{transform:translate(-50%,-50%) rotate(0)}5%{transform:translate(-50%,-50%) rotate(15deg)}7.4%{transform:translate(-50%,-50%) rotate(-12deg)}9.4%{transform:translate(-50%,-50%) rotate(8deg)}11.4%{transform:translate(-50%,-50%) rotate(-4deg)}}
+@keyframes tb-kapak{0%,5%,13%,100%{transform:translate(-50%,-50%) scaleY(1)}9%{transform:translate(-50%,-50%) scaleY(.25)}}
+@keyframes tb-satir{0%,8%,17%,100%{transform:translate(-50%,-50%) scaleX(1)}8.4%{transform:translate(-50%,-50%) scaleX(.1)}}
+@keyframes tb-benek{0%,10%,18%,100%{transform:translate(-50%,-50%) scale(1)}14%{transform:translate(-50%,-50%) scale(1.22)}}
+@keyframes tb-onay{0%,14%,22%,100%{transform:translate(-50%,-50%) scale(1)}14.5%{transform:translate(-50%,-50%) scale(.2)}18.500%{transform:translate(-50%,-50%) scale(1.3)}}
+""".replace('18.500','18.5')
+def oyna(on,bak):
+    # on(ad): çizgi katmanı seçicisi, bak(ad): renkli katman seçicisi; hepsi 9 saniyede bir, sırayla
+    return f"{on('zil')},{bak('zil')}{{transform-origin:50% 10%;animation:tb-z9 9s ease-in-out infinite}}\n"+''.join(f"{bak(a)}{{transform-origin:{o};animation:{k} 9s ease-in-out infinite}}\n" for a,o,k in [('zarf','50% 25%','tb-kapak'),('belge','35% 50%','tb-satir'),('palet','50% 50%','tb-benek'),('kalkan','50% 50%','tb-onay')])
 def logo(sec,url,dur):
     # logo iki parça: sol 2/3 sabit, sağdaki halka döner (Bilgin'deki gibi)
     o=f'content:"";position:absolute;inset:0;display:block;background:url("{url}") center/100% 100% no-repeat;pointer-events:none'
     return f"""{sec}{{position:relative;display:block;width:77px;height:28px;font-size:0;color:transparent;background:none;animation:tb-gri 1.1s ease-in-out .3s both}}
 {sec}:before{{{o};clip-path:inset(0 33% 0 0)}}
-{sec}:after{{{o};clip-path:inset(0 0 0 67%);transform-origin:83.3% 50.4%;animation:tb-tur .9s cubic-bezier(.45,0,.3,1) .3s}}
+{sec}:after{{{o};clip-path:inset(0 0 0 67%);transform-origin:83.3% 50.4%;animation:tb-halka 9s cubic-bezier(.45,0,.3,1) infinite}}
 {sec}:active{{opacity:.75}}
 @media (hover:hover){{{sec}:hover:after{{animation:tb-tur2 .9s cubic-bezier(.45,0,.3,1)}}}}
 """
 HAREKET+="@keyframes tb-tur2{to{transform:rotate(360deg)}}\n"
 ### XenForo
+XA={'zil':'alerts','zarf':'conversations','belge':'whatsnew','palet':'palet','kalkan':'yonetim'}
+def zem(a,b,c,n): return f"background:radial-gradient(circle at 12px 12px,{n} 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,{a},{b} 55%,{c}) fixed"
+KZ=zem('#141a26','#1c1524','#13201b','rgba(255,255,255,.05)')
+# Sayfa zemini Bilgin ile aynı (açık ve koyu)
+ZEM=f"""html{{background:#e6e6f6}}
+.p-pageWrapper{{{zem('#dfe8f7','#ece4f6','#e2f1ea','rgba(0,0,0,.05)')}}}
+html[data-variation="alternate"] .p-pageWrapper{{{KZ}}}
+"""
 N='.p-nav .p-nav-opposite'; A=N+' .p-navgroup-link'
 x=f"""// Ölçüler, renkler ve simgeler Bilgin uygulamasının başlığıyla aynıdır.
 .p-nav{{{deg(['zil','zarf','belge','palet','kalkan','ara','giris','kayit'])}padding:0;border-bottom:3px solid #2f8ad0;box-shadow:0 1px 4px rgba(0,0,0,.13)}}
 .p-nav .p-nav-inner{{align-items:center;min-height:60px}}
 .p-nav .p-nav-smallLogo{{display:block;max-width:none;margin:0 8px 0 10px;flex:none;line-height:0}}
 .p-nav .p-nav-smallLogo a{{display:block}}
-{HAREKET}{logo('.p-nav .p-nav-smallLogo a','LOGO','')}{A}--alerts.badgeContainer--highlighted:before{{transform-origin:50% 10%;animation:tb-zil .9s ease-in-out .5s 2}}
+{HAREKET}{logo('.p-nav .p-nav-smallLogo a','LOGO','')}
 .p-nav .p-nav-menuTrigger{{padding:9px 5px;margin:0 0 0 4px;border:0;background:none;box-shadow:none;line-height:0}}
 .p-nav .p-nav-menuTrigger + .p-nav-smallLogo{{margin-left:4px}}
 .p-nav .p-nav-menuTrigger i{{display:block;width:26px;height:26px;background:{menu}}}
@@ -68,12 +87,12 @@ x=f"""// Ölçüler, renkler ve simgeler Bilgin uygulamasının başlığıyla a
 {A}.badgeContainer:after{{left:auto;right:1px;top:-4px;min-width:15px;padding:1px 3px;border:2px solid #fff;border-radius:9px;font-size:10px;line-height:10px;text-align:center}}
 @media (min-width:951px){{{A}--textual{{width:auto;padding:0 12px 0 36px !important}}{A}--textual .p-navgroup-linkText{{display:block;font-weight:600;font-size:14px}}{A}--textual:before,{A}--textual:after{{left:21px !important}}}}
 @media (max-width:560px){{.p-nav .p-nav-inner{{min-height:54px}}{N}{{height:40px;margin:6px 5px 6px auto}}{A}{{width:~"clamp(25px, 7.6vw, 32px)"}}{A}--yonetim{{width:~"clamp(32px, 8.4vw, 36px)"}}{A}--user{{width:39px}}{A}--user .avatar{{width:31px;height:31px;line-height:27px}}{A}:not(.p-navgroup-link--user):before,{A}--iconic > i,{A}--textual:after{{width:20px;height:20px}}{A}--yonetim:before,{A}--yonetim > i{{top:12px !important;width:18px !important;height:18px !important}}{A}--yonetim .p-navgroup-linkText{{font-size:10px;margin-top:21px}}{A}--user:after{{right:1px;bottom:1px}}{N} .tb-tac .p-navgroup-link--user:before{{left:-2px;top:-3px;width:15px;height:15px}}.p-nav .p-nav-smallLogo a{{width:69px;height:25px}}.p-nav .p-nav-menuTrigger{{margin:0;padding:8px 4px}}.p-nav .p-nav-menuTrigger i{{width:24px;height:24px}}.p-nav .p-nav-menuTrigger + .p-nav-smallLogo{{margin:0 4px 0 2px}}}}
-html[data-color-scheme="dark"] {N}{{{hapk}}}
-@media (prefers-color-scheme:dark){{html[data-color-scheme="auto"] {N},html:not([data-color-scheme]) {N}{{{hapk}}}}}
+{oyna(lambda a:A+'--'+XA[a]+':before',lambda a:A+'--'+XA[a]+' > i')}{ZEM}html[data-variation="alternate"] {N}{{{hapk}}}
 """.replace('LOGO','https://www.tkbilgin.com/forum/images/tek-bilgin-logo.webp')
-x+='@media (prefers-reduced-motion:reduce){.p-nav .p-nav-smallLogo a,.p-nav .p-nav-smallLogo a:after{animation:none !important}}\n'
+x+='@media (prefers-reduced-motion:reduce){.p-nav .p-nav-smallLogo a,.p-nav .p-nav-smallLogo a:after,.p-nav .p-navgroup-link:before,.p-nav .p-navgroup-link > i{animation:none !important}}\n'
 open(S+'xf.less','w').write(x)
 ### WordPress
+WA={'zil':'.alven-subscribe-btn','zarf':'.tb-zarf','belge':'.tb-belge','palet':'.alven-theme-mode-btn','kalkan':'.tb-kalkan'}
 H='.alven-header'; Q=H+' .alven-header-actions'; B=Q+' :is(.tb-d,.alven-subscribe-btn,.alven-search-btn,.alven-theme-mode-btn)'
 w=f"""{H}{{{deg(['zil','zarf','belge','palet','kalkan','ara','giris'])}border-bottom:3px solid #2f8ad0 !important;box-shadow:0 1px 4px rgba(0,0,0,.13)}}
 {H} .alven-header-content{{height:60px;gap:8px}}
@@ -103,9 +122,9 @@ html[data-theme="dark"] {H} .alven-logo a:before,html[data-theme="dark"] {H} .al
 {Q} .alven-theme-mode-dropdown{{position:fixed;top:62px;right:8px;left:auto}}}}
 @media (max-width:560px){{{H} .alven-header-content{{height:54px;gap:2px}}{H} .alven-mobile-menu-btn{{width:32px !important}}{H} .alven-mobile-menu-btn:before{{width:24px !important;height:24px !important}}{H} .alven-logo a{{width:69px;height:25px}}
 {Q}{{height:40px}}{B}{{width:clamp(25px,7.6vw,32px) !important}}{B}:before,{B}:after{{width:20px;height:20px}}{B}.tb-kalkan{{width:clamp(32px,8.4vw,36px) !important}}{B}.tb-kalkan:before,{B}.tb-kalkan:after{{top:12px;width:18px;height:18px}}{Q} .tb-ad{{font-size:10px;margin-top:21px}}{B}.tb-uye{{width:39px !important}}{Q} .tb-uye :is(img,b){{width:31px;height:31px;line-height:27px}}{B}.tb-uye:before{{left:-2px;top:-3px;width:15px;height:15px}}{B}.tb-uye:after{{right:1px;bottom:1px;width:12px;height:12px}}{Q} .alven-theme-mode-dropdown{{top:56px}}}}
-html[data-theme="dark"] {Q}{{{hapk}}}
+{oyna(lambda a:Q+' '+WA[a]+':before',lambda a:Q+' '+WA[a]+':after')}html[data-theme="dark"] {Q}{{{hapk}}}
 """
-w+='@media (prefers-reduced-motion:reduce){.alven-header .alven-logo a,.alven-header .alven-logo a:after{animation:none !important}}\n'
+w+='@media (prefers-reduced-motion:reduce){.alven-header .alven-logo a,.alven-header .alven-logo a:after,.alven-header-actions *:before,.alven-header-actions *:after{animation:none !important}}\n'
 open(S+'wp.css','w').write(w)
 php=r"""<?php
 /**

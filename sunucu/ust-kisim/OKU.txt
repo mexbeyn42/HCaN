@@ -4,3 +4,4 @@ Forum: forum-extra.less içeriği temadaki extra.less şablonunun sonundadır (B
 forum-dugmeler.html ise "tekbilgin_ust_kisim" adlı şablon değişikliğiyle PAGE_CONTAINER içine girer.
 Çekirdek dosyalara dokunulmaz. Kaldırmak için şablon değişikliğini kapat, işaretli bölümü sil.
 yap.py stilleri üretir (xf.less ve wp.css yazar).
+Logo: forum/images/tek-bilgin-logo.webp (uygulama/ikon/logo-ust2.webp kopyası).
