@@ -5,6 +5,11 @@ if (PHP_VERSION_ID < 80200) { http_response_code(500); exit('PHP 8.2 ya da daha 
 const BILGIN = 1;
 // Hostingde kaynak ölçer kuruluysa (sunucu/kalkan/olcer.php) bu isteğin tüketimini de sayar.
 if (is_file($olcer = dirname(__DIR__, 3) . '/bilgin-kalkan/olcer.php')) { require_once $olcer; TB_Olcer::basla('bilgin'); }
+// Kalkan kuruluysa: forum panelinden engellenen ülke ve adresler Bilgin'i de kullanamaz. Kalkan hata verirse Bilgin açık kalır.
+try {
+    if (is_file($kalkan = dirname(__DIR__, 3) . '/bilgin-kalkan/kalkan.php')) { require_once $kalkan; $engelli = !TB_Kalkan::bilgin(); }
+} catch (Throwable) { $engelli = false; }
+if ($engelli ?? false) { http_response_code(403); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); exit('{"code":"KALKAN","message":"Bulunduğun yerden Bilgin kullanılamıyor."}'); }
 // Hostingin değerleri raporda görünür; Bilgin'in istekleri daha dar sınırla çalışır ki takılan bir istek sunucuyu meşgul etmesin.
 $GLOBALS['asil_ini'] = ['memory_limit' => ini_get('memory_limit'), 'max_execution_time' => ini_get('max_execution_time'), 'display_errors' => ini_get('display_errors')];
 ini_set('memory_limit', '256M'); set_time_limit(60);

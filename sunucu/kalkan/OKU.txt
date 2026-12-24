@@ -1,7 +1,7 @@
 Tek Bilgin Kalkan: site ve forum için bot ve zararlı trafik koruması + forumda ziyaretçi önbelleği.
 
 kalkan.php            /home/KULLANICI/bilgin-kalkan/ (web dışında). wp-config.php ve forum/src/config.php'nin başında/sonunda çağrılır.
-tekbilgin-kalkan.php  WordPress eklentisi: yönetim panelinde "Kalkan" sayfası, saatlik temizlik.
+tekbilgin-kalkan.php  WordPress eklentisi: saatlik temizlik ve ülke verisi tazeleme; ayar sayfası forumdadır, burada yalnız bağlantısı var.
 onbellek.php          forum/src/config.php sonuna eklenen bölüm (KULLANICI yerine hesap adı yazılır).
 kok.htaccess          kök .htaccess'e, forum.htaccess forum/.htaccess'in başına eklenir. robots.txt köke konur.
 
@@ -12,3 +12,10 @@ forum-eklentisi/      Forum panelindeki "Kalkan" kutusu ve ana sayfadaki "Sunucu
 
 olcer.php             bilgin-kalkan/ klasörüne konur. Forum, WordPress ve Bilgin'in işlemci, bellek ve trafik tüketimini sayar; forum panelinin ana sayfasındaki "Sunucu durumu" bölümü bunu gösterir.
 sinir.json            (isteğe bağlı) hosting paketinin sınırları: {"bellek": bayt, "surec": sayı}
+geo.php               bilgin-kalkan/ klasörüne konur. Ülke, barındırma ağı ve Google adres listelerini indirip bilgin-kalkan/geo/ içine yazar (Google günde, ülke ayda bir).
+                      Ülke ve ağ verisi: DB-IP (CC BY 4.0) ve RouteViews. İlk kurulumda TB_Geo::guncelle() bir kez çalıştırılır.
+ulkeler.json          Ülke kodu -> Türkçe ad; bilgin-kalkan/ klasörüne konur.
+
+Kurallar: forum paneli > Kalkan > Ayarlar ve kurallar. Seçimler bilgin-kalkan/ayar.json dosyasına yazılır; WordPress, forum ve Bilgin aynı dosyayı okur.
+Sıra: Google adresi (hep serbest) > izinli adres > yasak > arama motoru > tanınan bot aileleri > ülke ve sunucu ağı > hız ve davranış.
+Forumun admin.php dosyası ülke kuralının dışındadır; yanlış kural oradan düzeltilir. Besleme, site haritası, robots.txt ve ads.txt herkese açıktır.

@@ -4,7 +4,7 @@
 
 <xf:pageaction>
 	<xf:button href="{{ link('tb-kalkan') }}" icon="refresh">Yenile</xf:button>
-	<xf:button href="{$ayarAdresi}" target="_blank">Ayarlar ve yasaklama</xf:button>
+	<xf:button href="{{ link('tb-kalkan/ayar') }}" icon="config">Ayarlar ve kurallar</xf:button>
 </xf:pageaction>
 
 <xf:if is="!$var">
@@ -33,6 +33,9 @@
 .tbk-tablo td.sayi { background: #f8fcff; }
 .tbk-tablo td.is-orta { background: #fffcf7; }
 .tbk-tablo small { display: block; color: #5d7489; }
+.tbk-form { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 11px; border-bottom: 1px solid #e4edf5; }
+.tbk-form .input { flex: 1 1 170px; width: auto; }
+.tbk-tablo form { margin: 0; }
 .tbk-uzun { overflow-wrap: anywhere; }
 .tbk-not { margin: 0; padding: 8px 11px; border-top: 1px solid #e4edf5; color: #5d7489; font-size: 12px; }
 </style>
@@ -48,6 +51,19 @@
 			<div class="is-iyi"><span>Kontrolü geçen</span><b>{$gun.gecti|number}</b></div>
 		</div>
 		<p class="tbk-not">Sunucunun kapıda çevirdiği istekler ve hazır önbellekten verilen sayfalar bu sayılara girmez.</p>
+	</div>
+
+	<div class="tbk-kutu">
+		<div class="tbk-bas">Ülkeler <small>son 24 saat, en çok gelenler</small></div>
+		<table class="tbk-tablo">
+			<tr><th>Ülke</th><th class="sayi">Gelen</th><th class="sayi">Durdurulan</th><th>Kural</th></tr>
+			<xf:foreach loop="$ulkeler" value="$u">
+				<tr><td>{$u.ad}</td><td class="sayi">{$u.gelen|number}</td><td class="sayi is-orta">{$u.durdu|number}</td><td>{$u.kural}</td></tr>
+			<xf:else />
+				<tr><td colspan="4">Sayım yeni başladı.</td></tr>
+			</xf:foreach>
+		</table>
+		<p class="tbk-not">Kuralı değiştirmek için <a href="{{ link('tb-kalkan/ayar') }}">Ayarlar ve kurallar</a>. Botlar da bulundukları ülkede sayılır.</p>
 	</div>
 
 	<div class="tbk-kutu">
@@ -75,15 +91,24 @@
 	</div>
 
 	<div class="tbk-kutu">
-		<div class="tbk-bas">Yasaklı adresler</div>
+		<div class="tbk-bas">Adres yasakla ya da izin ver</div>
+		<xf:form action="{{ link('tb-kalkan/adres') }}" class="tbk-form">
+			<xf:textbox name="ip" placeholder="1.2.3.4 ya da 1.2.3.0/24" />
+			<xf:button type="submit" name="is" value="yasakla">30 gün yasakla</xf:button>
+			<xf:button type="submit" name="is" value="izin">Hep izin ver</xf:button>
+		</xf:form>
 		<table class="tbk-tablo">
-			<xf:if is="$yasaklar"><tr><th>Adres</th><th>Neden</th><th>Bitiş</th></tr></xf:if>
+			<tr><th>Adres</th><th>Durum</th><th></th></tr>
+			<xf:foreach loop="$izinli" value="$ip">
+				<tr><td class="tbk-uzun">{$ip}</td><td>Hep izinli</td><td class="saat"><xf:form action="{{ link('tb-kalkan/adres') }}"><input type="hidden" name="ip" value="{$ip}" /><xf:button type="submit" name="is" value="izinsil" class="button--small button--link">Çıkar</xf:button></xf:form></td></tr>
+			</xf:foreach>
 			<xf:foreach loop="$yasaklar" key="$ip" value="$y">
-				<tr><td class="tbk-uzun">{$ip}</td><td>{$y.neden}</td><td class="saat">{$y.bitis}</td></tr>
+				<tr><td class="tbk-uzun">{$ip}</td><td>{$y.neden}<small>bitiş {$y.bitis}</small></td><td class="saat"><xf:form action="{{ link('tb-kalkan/adres') }}"><input type="hidden" name="ip" value="{$ip}" /><xf:button type="submit" name="is" value="kaldir" class="button--small button--link">Kaldır</xf:button></xf:form></td></tr>
 			<xf:else />
-				<tr><td>Şu an yasaklı adres yok.</td></tr>
+				<tr><td colspan="3">Şu an yasaklı adres yok.</td></tr>
 			</xf:foreach>
 		</table>
+		<p class="tbk-not">Senin adresin: {$ben}</p>
 	</div>
 
 	<div class="tbk-kutu">
@@ -91,7 +116,7 @@
 		<table class="tbk-tablo">
 			<tr><th>Saat</th><th>Neden ve adres</th><th>Sayfa ve tarayıcı</th></tr>
 			<xf:foreach loop="$olaylar" value="$o">
-				<tr><td class="saat">{$o.saat}</td><td style="width: 32%" class="tbk-uzun">{$o.n}<small>{$o.i}</small></td><td class="tbk-uzun">{$o.u}<small>{$o.a}</small></td></tr>
+				<tr><td class="saat">{$o.saat}</td><td style="width: 32%" class="tbk-uzun">{$o.n}<small>{$o.i}<xf:if is="$o.ulke"> · {$o.ulke}</xf:if></small></td><td class="tbk-uzun">{$o.u}<small>{$o.a}</small></td></tr>
 			<xf:else />
 				<tr><td colspan="3">Kayıt yok.</td></tr>
 			</xf:foreach>
@@ -183,5 +208,78 @@
 		</div>
 	</div>
 </xf:macro>
+]]></template>
+  <template type="admin" title="tb_kalkan_ayar" version_id="1010070" version_string="1.1.0"><![CDATA[<xf:title>Kalkan ayarları</xf:title>
+<xf:breadcrumb href="{{ link('tb-kalkan') }}">Kalkan</xf:breadcrumb>
+<xf:pageaction><xf:button href="{{ link('tb-kalkan') }}">Duruma dön</xf:button></xf:pageaction>
+
+<xf:form action="{{ link('tb-kalkan/kaydet') }}" ajax="true" class="block">
+	<div class="block-container">
+		<h2 class="block-header">Genel</h2>
+		<div class="block-body">
+			<xf:radiorow name="mod" value="{$a.mod}" label="Koruma düzeyi">
+				<xf:option value="normal" hint="Aşağıdaki kurallar geçerlidir. Serbest ülkelere kontrol yalnız saldırı anında çıkar.">Normal</xf:option>
+				<xf:option value="siki" hint="Dışarıdan ilk kez gelen herkese, serbest ülkelere de kontrol çıkar.">Sıkı</xf:option>
+				<xf:option value="kapali" hint="Kalkan hiçbir şeyi durdurmaz.">Kapalı</xf:option>
+			</xf:radiorow>
+			<xf:radiorow name="zorluk" value="{$a.zorluk}" label="Doğrulama zorluğu">
+				<xf:option value="kolay" hint="Kendiliğinden geçer, fark edilmez.">Kolay</xf:option>
+				<xf:option value="orta" hint="Kendiliğinden geçer, botlar için dört kat zor.">Orta</xf:option>
+				<xf:option value="zor" hint="Ziyaretçinin düğmeye dokunması gerekir.">Zor</xf:option>
+			</xf:radiorow>
+			<xf:selectrow name="gecis_gun" value="{$a.gecis_gun}" label="Geçen kaç gün yeniden sorulmasın">
+				<xf:option value="1">1 gün</xf:option><xf:option value="7">7 gün</xf:option><xf:option value="30">30 gün</xf:option>
+			</xf:selectrow>
+		</div>
+
+		<h2 class="block-formSectionHeader">Ülke sınırlaması</h2>
+		<div class="block-body">
+			<xf:selectrow name="ulke_serbest" value="{$a.ulke_serbest}" multiple="true" size="6" label="Serbest ülkeler" explain="Kontrol sorulmaz. Seçili: {$secili.ulke_serbest}">
+				<xf:options source="$ulkeler" />
+			</xf:selectrow>
+			<xf:selectrow name="ulke_dogrula" value="{$a.ulke_dogrula}" multiple="true" size="6" label="Doğrulama istenen ülkeler" explain="Seçili: {$secili.ulke_dogrula}">
+				<xf:options source="$ulkeler" />
+			</xf:selectrow>
+			<xf:selectrow name="ulke_engel" value="{$a.ulke_engel}" multiple="true" size="6" label="Engelli ülkeler" explain="Site hiç açılmaz; giriş yapmış üyeye doğrulama sorulur. Seçili: {$secili.ulke_engel}">
+				<xf:options source="$ulkeler" />
+			</xf:selectrow>
+			<xf:radiorow name="ulke_diger" value="{$a.ulke_diger}" label="Listede olmayan ülkeler">
+				<xf:option value="serbest">Serbest</xf:option>
+				<xf:option value="dogrula">Doğrulama iste</xf:option>
+				<xf:option value="engelle" hint="AdSense'in insan denetçileri de yurt dışından girer; doğrulama daha güvenli seçimdir.">Engelle</xf:option>
+			</xf:radiorow>
+			<xf:checkboxrow label="Ek kurallar">
+				<xf:option name="kayit_ulke" value="1" selected="{$a.kayit_ulke}" hint="Yurt dışından açılan sahte üyelikleri keser.">Yeni üyelik yalnız serbest ülkelerden</xf:option>
+				<xf:option name="bilgin" value="1" selected="{$a.bilgin}" hint="Bilgin'de doğrulama sayfası çıkmaz, yalnız engel uygulanır.">Engelli ülkeler ve elle yasaklar Bilgin'de de geçerli</xf:option>
+			</xf:checkboxrow>
+		</div>
+
+		<h2 class="block-formSectionHeader">Botlar</h2>
+		<div class="block-body">
+			<xf:formrow label="Google" explain="Arama, AdSense ve Ads. Adresi Google'ın yayımladığı listeden doğrulanır; hiçbir kural, ülke sınırı ya da yasak kapsamına girmez ve buradan kapatılamaz."><b>Her zaman serbest</b></xf:formrow>
+			<xf:foreach loop="$aileler" key="$k" value="$f">
+				<xf:radiorow name="aile[{$k}]" value="{$f.kural}" label="{$f.ad}" explain="{$f.aciklama}" listclass="inputChoices--inline">
+					<xf:option value="serbest">Serbest</xf:option>
+					<xf:option value="yavas">Yavaşlat</xf:option>
+					<xf:option value="engelle">Engelle</xf:option>
+				</xf:radiorow>
+			</xf:foreach>
+			<xf:radiorow name="sunucu_agi" value="{$a.sunucu_agi}" label="Sunucu ağından gelenler" explain="Amazon, OVH, Hetzner gibi barındırma şirketlerinden gelen ve kendini tanıtmayan &quot;ziyaretçiler&quot;. Çoğu bottur; bazı VPN'ler de buradan çıkar.">
+				<xf:option value="serbest">Serbest</xf:option>
+				<xf:option value="dogrula">Doğrulama iste</xf:option>
+				<xf:option value="engelle">Engelle</xf:option>
+			</xf:radiorow>
+			<xf:formrow label="Kapıda kapalı botlar" explain="SEO araçları (Semrush, Ahrefs, DotBot…), yapay zekâ eğitim botları (GPTBot, ClaudeBot, CCBot…) ve tarama programları site hiç çalışmadan geri çevrilir."><b>Her zaman engelli</b></xf:formrow>
+		</div>
+
+		<h2 class="block-formSectionHeader">Hız sınırları</h2>
+		<div class="block-body">
+			<xf:numberboxrow name="ip_dogrula" value="{$a.ip_dogrula}" min="15" max="300" label="Dakikada sayfa: doğrulama" explain="Bir adresten bu kadar sayfa açılırsa kontrol çıkar." />
+			<xf:numberboxrow name="ip_yasak" value="{$a.ip_yasak}" min="60" max="1000" label="Dakikada istek: geçici yasak" explain="İlk seferde 15 dakika, sonra 1 saat, sonra 1 gün." />
+			<xf:numberboxrow name="giris_sinir" value="{$a.giris_sinir}" min="4" max="50" label="10 dakikada giriş denemesi" explain="Geçen adres 1 gün yasaklanır." />
+		</div>
+		<xf:submitrow sticky="true" icon="save" />
+	</div>
+</xf:form>
 ]]></template>
 </templates>

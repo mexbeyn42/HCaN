@@ -23,6 +23,28 @@ final class TB_Kalkan {
 		'saldiri_esik' => 25,   // dakikada çerezsiz ve kaynaksız yeni ziyaretçi: saldırı modu
 		'giris_sinir'  => 8,    // 10 dakikada giriş denemesi
 		'izinli'       => array(),
+		// Ülke kuralları: serbest | dogrula | engelle. Listede olmayan ülkeye ulke_diger uygulanır.
+		'ulke_diger'   => 'dogrula',
+		'ulke_serbest' => array( 'TR', 'CY', 'AZ' ),
+		'ulke_dogrula' => array(),
+		'ulke_engel'   => array(),
+		'sunucu_agi'   => 'dogrula', // barındırma şirketlerinin ağından gelen "ziyaretçi"
+		'kayit_ulke'   => 0,         // 1: yeni üyelik yalnız serbest ülkelerden
+		'zorluk'       => 'orta',    // kolay | orta | zor (zor: düğmeye dokunmak gerekir)
+		'gecis_gun'    => 7,         // doğrulamayı geçen kaç gün yeniden sorulmaz
+		'bilgin'       => 1,         // ülke engeli ve elle yasaklar Bilgin'de de geçerli
+		'aile'         => array(),   // bot ailesi => serbest | yavas | engelle
+	);
+	/**
+	 * Kendini tanıtan bot aileleri: ad => [ajan kalıbı, varsayılan, serbestken IP başına dakikalık sınır].
+	 * Google ayrı ele alınır ve kapatılamaz (arama, AdSense, Ads). Uygulama içi tarayıcılar (gerçek kişiler) bu kalıplara girmez.
+	 */
+	const AILE = array(
+		'paylasim'  => array( '~facebookexternalhit|facebookcatalog|Facebot|WhatsApp/\d|Twitterbot|Pinterest(bot)?/\d|LinkedInBot|TelegramBot|Discordbot|Slackbot|Slack-ImgProxy|redditbot|SkypeUriPreview|^Viber|Snap URL Preview|vkShare|Tumblr/|Iframely|Embedly|Bluesky Cardyb|Mastodon/|Threadsbot~i', 'serbest', 90 ),
+		'reklam'    => array( '~proximic|GrapeshotCrawler|Grapeshot|peer39|admantx|\bias[-_]|IASCrawler|DoubleVerify|TTD-Content|CriteoBot|adbeat|AdsTxtCrawler|ads\.txt|Amazon-?AdBot|Pubmatic|BidSwitch|weborama~i', 'serbest', 60 ),
+		'yapayzeka' => array( '~ChatGPT-User|OAI-SearchBot|PerplexityBot|Perplexity-User|Claude-SearchBot|Claude-User|meta-webindexer|meta-externalfetcher|DuckAssistBot|MistralAI|YouBot|cohere-ai~i', 'yavas', 60 ),
+		'arama'     => array( '~DuckDuckBot|SeznamBot|Yeti/|Naverbot|Qwantbot|Qwantify|MojeekBot|Sogou|360Spider|YisouSpider|PetalBot|ia_archiver|archive\.org_bot|bingbot|adidxbot|BingPreview|msnbot|Yandex[A-Z]|Applebot|Baiduspider~i', 'serbest', 60 ),
+		'diger'     => array( self::BOT, 'engelle', 20 ),
 	);
 	// Ters DNS ile doğrulanan arama motorları: ad => [ajan kalıbı, alan adları, dakikalık sınır (0: sınırsız)]
 	const MOTOR = array(
@@ -32,10 +54,11 @@ final class TB_Kalkan {
 		'apple'  => array( '~Applebot~i', '~\.applebot\.apple\.com$~i', 30 ),
 		'baidu'  => array( '~Baiduspider~i', '~\.(baidu\.com|baidu\.jp)$~i', 20 ),
 	);
-	const BOT = '~bot\b|bot/|crawl|spider|slurp|externalhit|externalagent|webindexer|fetcher|WhatsApp|Telegram|Discord|Slack|Embedly|feed|python|curl|wget|java/|okhttp|go-http|axios|node-fetch|scrapy|httpclient|libwww|aiohttp|httpx~i';
+	const BOT = '~(?<!cu)bot(\b|/)|crawl|spider|slurp|externalhit|externalagent|webindexer|fetcher|feedburner|feedly|python|curl|wget|java/|okhttp|go-http|axios|node-fetch|scrapy|httpclient|libwww|aiohttp|httpx~i';
 
 	private static $ayar;
 	private static $ip = '';
+	private static $ulke = '';
 
 	static function ayar() {
 		if ( null === self::$ayar ) {
@@ -108,6 +131,102 @@ final class TB_Kalkan {
 		return false;
 	}
 
+	// ---- Ülke ve ağ -----------------------------------------------------
+
+	/** Sıralı ikili dosyada adresin kaydını arar; $w: kaydın değer uzunluğu. */
+	private static function geo( $ad, $b, $w ) {
+		$n = strlen( $b );
+		$h = @fopen( TBK_YOL . "/geo/$ad" . ( 4 === $n ? '4' : '6' ) . '.bin', 'rb' );
+		if ( ! $h ) {
+			return null;
+		}
+		$l = $n + $w;
+		$a = 0;
+		$z = intdiv( fstat( $h )['size'], $l ) - 1;
+		$v = null;
+		stream_set_read_buffer( $h, 0 );
+		while ( $a <= $z ) {
+			$m = ( $a + $z ) >> 1;
+			fseek( $h, $m * $l );
+			$k = (string) fread( $h, $l );
+			if ( strcmp( substr( $k, 0, $n ), $b ) <= 0 ) {
+				$v = substr( $k, $n );
+				$a = $m + 1;
+			} else {
+				$z = $m - 1;
+			}
+		}
+		fclose( $h );
+		return $v;
+	}
+
+	/** [ülke kodu ya da '', sunucu ağı mı, Google'ın kendi adresi mi] */
+	static function nereden( $ip ) {
+		$b = (string) @inet_pton( $ip );
+		$b = strlen( $b ) === 16 ? substr( $b, 0, 8 ) : $b;
+		if ( '' === $b ) {
+			return array( '', false, false );
+		}
+		$k = 'tbk:gi:' . $b;
+		$v = apcu_fetch( $k );
+		if ( ! is_string( $v ) ) {
+			$n  = strlen( $b );
+			$ic = static function ( $ad ) use ( $b, $n ) {
+				$s = self::geo( $ad, $b, $n );
+				return null !== $s && strcmp( $s, $b ) >= 0;
+			};
+			$u = (string) self::geo( 'u', $b, 2 );
+			$g = $ic( 'g1' ) || ( $ic( 'g2' ) && ! $ic( 'g3' ) );
+			$v = ( '--' === $u ? '' : $u ) . '|' . (int) $ic( 's' ) . '|' . (int) $g;
+			apcu_store( $k, $v, 1800 );
+		}
+		$v = explode( '|', $v );
+		return array( $v[0], '1' === $v[1], '1' === $v[2] );
+	}
+
+	static function ulke_kurali( $u ) {
+		$a = self::ayar();
+		if ( '' === $u ) {
+			return 'engelle' === $a['ulke_diger'] ? 'dogrula' : $a['ulke_diger']; // Ülkesi bilinmeyen engellenmez.
+		}
+		foreach ( array( 'ulke_engel' => 'engelle', 'ulke_dogrula' => 'dogrula', 'ulke_serbest' => 'serbest' ) as $l => $k ) {
+			if ( in_array( $u, (array) $a[ $l ], true ) ) {
+				return $k;
+			}
+		}
+		return $a['ulke_diger'];
+	}
+
+	private static function ulke_say( $durdu ) {
+		if ( '' !== self::$ulke ) {
+			apcu_inc( 'tbk:' . ( $durdu ? 'v' : 'u' ) . ':' . gmdate( 'YmdH' ) . ':' . self::$ulke, 1, $ok, 10800 );
+		}
+	}
+
+	/** Bilgin'in sunucusu çağırır: yalnız elle yasaklar ve engelli ülkeler; doğrulama sayfası yoktur. */
+	static function bilgin() {
+		$ip = (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
+		$a  = self::ayar();
+		if ( '' === $ip || 'cli' === PHP_SAPI || ! function_exists( 'apcu_enabled' ) || ! apcu_enabled() || is_file( TBK_YOL . '/KAPAT' ) || 'kapali' === $a['mod'] || empty( $a['bilgin'] ) || $ip === ( $_SERVER['SERVER_ADDR'] ?? '' ) || self::icinde( $ip, $a['izinli'] ) ) {
+			return true;
+		}
+		self::$ip = $ip;
+		foreach ( array( self::kimlik( $ip ), self::ag( $ip ) ) as $k ) {
+			$y = apcu_fetch( 'tbk:y:' . $k );
+			if ( is_array( $y ) && 0 === strpos( (string) $y['neden'], 'elle' ) ) {
+				self::kaydet( 'engel', 'yasaklı adres (Bilgin)' );
+				return false;
+			}
+		}
+		list( self::$ulke ) = self::nereden( $ip );
+		if ( 'engelle' === self::ulke_kurali( self::$ulke ) ) {
+			self::ulke_say( true );
+			self::kaydet( 'engel', 'engelli ülke (Bilgin)' );
+			return false;
+		}
+		return true;
+	}
+
 	// ---- Yasaklar -------------------------------------------------------
 
 	static function yasaklar() {
@@ -177,6 +296,7 @@ final class TB_Kalkan {
 			't' => $tur,
 			'n' => $neden,
 			'i' => self::$ip,
+			'k' => self::$ulke,
 			'u' => substr( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), 0, 120 ),
 			'a' => substr( (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '' ), 0, 120 ),
 		), 86400 );
@@ -194,7 +314,7 @@ final class TB_Kalkan {
 		if ( flock( $h, LOCK_EX | LOCK_NB ) ) {
 			$d = json_decode( (string) stream_get_contents( $h ), true );
 			$d = is_array( $d ) ? $d : array();
-			foreach ( new APCUIterator( '/^tbk:[in]:/' ) as $e ) {
+			foreach ( new APCUIterator( '/^tbk:[inuv]:\d/' ) as $e ) {
 				list( , $g, $s, $ad ) = explode( ':', $e['key'], 4 );
 				$v = (int) $e['value'];
 				$o = apcu_fetch( 'tbk:o:' . $g . $s . $ad );
@@ -233,43 +353,63 @@ final class TB_Kalkan {
 
 	static function engelle( $neden, $kod = 403, $sn = 0 ) {
 		self::kaydet( 'engel', $neden );
+		self::ulke_say( true );
 		self::sayfa( $kod, 429 === $kod ? 'Çok hızlı gidiyorsun' : 'Erişim engellendi', 429 === $kod ? 'Kısa sürede çok fazla istek geldi. Biraz bekleyip yeniden dene.' : 'Bu istek güvenlik nedeniyle durduruldu. Yanlışlık olduğunu düşünüyorsan biraz sonra yeniden dene.', '<small>' . htmlspecialchars( self::$ip ) . '</small>', $sn );
 	}
 
 	static function dogrula( $neden ) {
-		$t = time();
+		$z = self::ayar()['zorluk'];
+		$t = time() . '.' . ( array( 'kolay' => 12, 'zor' => 15 )[ $z ] ?? 14 ); // baştaki sıfır bit sayısı
 		$s = self::imza( 'soru|' . $t . '|' . self::kimlik( self::$ip ) );
 		self::kaydet( 'dogrulama', $neden );
+		self::ulke_say( true );
 		$js = <<<'JS'
 <i id="c"></i><div id="d"></div><noscript><p>Devam etmek için tarayıcında JavaScript açık olmalı.</p></noscript><small>Tek Bilgin Kalkan</small><script>(async function(){var q="@Q@",n=navigator,d=document.getElementById("d");
 function bitir(x){document.cookie="tbc="+q+"."+x+";path=/;max-age=120;secure;samesite=lax";try{var k=+(sessionStorage.tbk||0);sessionStorage.tbk=k+1;if(k>4){sessionStorage.tbk=0;d.innerHTML="<p>Tarayıcın çerezlere izin vermiyor gibi görünüyor. Çerezleri açıp sayfayı yenile.</p>";return}}catch(e){}location.reload()}
 var oto=n.webdriver||/Headless/.test(n.userAgent)||!n.languages||!n.languages.length||(!window.outerWidth&&!window.outerHeight)||(/Chrome\//.test(n.userAgent)&&!/Mobile|Android/.test(n.userAgent)&&(!window.chrome||!n.plugins.length));
-async function coz(){for(var i=0;;i++){var h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q+"."+i)));if(h[0]===0&&h[1]<16)return i}}
-var x=await coz();if(!oto)return bitir(x);
+async function coz(){for(var i=0;;i++){var h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(q+"."+i)));if(h[0]===0&&h[1]<@B@)return i}}
+var x=await coz();if(!oto&&!@D@)return bitir(x);
 document.getElementById("c").style.display="none";document.querySelector("p").textContent="Devam etmek için düğmeye dokun.";var b=document.createElement("button");b.textContent="Ben insanım, devam et";var o=0;addEventListener("pointermove",function(e){if(e.isTrusted)o++});addEventListener("pointerdown",function(e){if(e.isTrusted)o+=2});addEventListener("keydown",function(e){if(e.isTrusted)o+=2});b.onclick=function(e){if(e.isTrusted&&o>1)bitir(x)};d.appendChild(b)})()</script>
 JS;
-		self::sayfa( 403, 'Kısa bir kontrol', 'Tarayıcın kontrol ediliyor. Sayfa birazdan kendiliğinden açılacak.', str_replace( '@Q@', $t . '.' . $s, $js ) );
+		self::sayfa( 403, 'Kısa bir kontrol', 'Tarayıcın kontrol ediliyor. Sayfa birazdan kendiliğinden açılacak.', str_replace( array( '@Q@', '@B@', '@D@' ), array( $t . '.' . $s, 1 << ( 16 - (int) substr( $t, 11 ) ), 'zor' === $z ? 'true' : 'false' ), $js ) );
 	}
 
 	/** Doğrulamayı geçmiş mi? Geçtiyse kısa kimliğini döner. */
 	static function gecis( $ajan ) {
 		$c = (string) ( $_COOKIE['tbk'] ?? '' );
-		if ( preg_match( '~^([0-9a-f]{12})\.(\d{10})\.([0-9a-f]{32})$~', $c, $m ) && $m[2] > time() && hash_equals( self::imza( "gecis|$m[1]|$m[2]|$ajan" ), $m[3] ) ) {
-			return $m[1];
+		if ( preg_match( '~^([0-9a-f]{12})\.(\d{10})\.([0-9a-f]{32})$~', $c, $m ) && $m[2] > time() && hash_equals( self::imza( "gecis|$m[1]|$m[2]|$ajan|" . self::$ulke ), $m[3] ) ) {
+			// Tek geçişi çok sayıda ağdan kullanan bot ağıdır.
+			if ( apcu_add( 'tbk:ga:' . $m[1] . self::ag( self::$ip ), 1, 86400 ) && (int) apcu_inc( 'tbk:gs:' . $m[1], 1, $ok, 86400 ) > 25 ) {
+				apcu_store( 'tbk:gx:' . $m[1], 1, 604800 );
+			}
+			if ( ! apcu_exists( 'tbk:gx:' . $m[1] ) ) {
+				return $m[1];
+			}
 		}
 		$c = (string) ( $_COOKIE['tbc'] ?? '' );
-		if ( preg_match( '~^((\d{10})\.([0-9a-f]{32}))\.(\d{1,8})$~', $c, $m ) && abs( time() - $m[2] ) < 300 && hash_equals( self::imza( 'soru|' . $m[2] . '|' . self::kimlik( self::$ip ) ), $m[3] ) ) {
-			$h = hash( 'sha256', $m[1] . '.' . $m[4], true );
-			if ( "\0" === $h[0] && ord( $h[1] ) < 16 && (int) apcu_inc( 'tbk:k:' . $m[3], 1, $ok, 600 ) <= 6 ) {
+		if ( preg_match( '~^((\d{10})\.(1[2-5])\.([0-9a-f]{32}))\.(\d{1,8})$~', $c, $m ) && abs( time() - $m[2] ) < 300 && hash_equals( self::imza( 'soru|' . $m[2] . '.' . $m[3] . '|' . self::kimlik( self::$ip ) ), $m[4] ) ) {
+			$h = hash( 'sha256', $m[1] . '.' . $m[5], true );
+			if ( "\0" === $h[0] && ord( $h[1] ) < ( 1 << ( 16 - (int) $m[3] ) ) && (int) apcu_inc( 'tbk:k:' . $m[4], 1, $ok, 600 ) <= 6 ) {
 				$i = bin2hex( random_bytes( 6 ) );
-				$b = time() + 604800;
-				setcookie( 'tbk', "$i.$b." . self::imza( "gecis|$i|$b|$ajan" ), array( 'expires' => $b, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax' ) );
+				$b = time() + 86400 * max( 1, min( 30, (int) self::ayar()['gecis_gun'] ) );
+				setcookie( 'tbk', "$i.$b." . self::imza( "gecis|$i|$b|$ajan|" . self::$ulke ), array( 'expires' => $b, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax' ) );
 				setcookie( 'tbc', '', array( 'expires' => 1, 'path' => '/', 'secure' => true, 'samesite' => 'Lax' ) );
 				self::kaydet( 'gecti' );
 				return $i;
 			}
 		}
 		return '';
+	}
+
+	const AILE_AD = array( 'paylasim' => 'paylaşım', 'reklam' => 'reklam', 'yapayzeka' => 'yapay zekâ', 'arama' => 'arama', 'diger' => 'tanınmayan' );
+
+	static function aileler() {
+		$k = (array) self::ayar()['aile'];
+		$r = array();
+		foreach ( self::AILE as $ad => $m ) {
+			$r[ $ad ] = in_array( $k[ $ad ] ?? '', array( 'serbest', 'yavas', 'engelle' ), true ) ? $k[ $ad ] : $m[1];
+		}
+		return $r;
 	}
 
 	/** 1: gerçek arama motoru, 0: bilinmiyor, -1: sahte */
@@ -319,8 +459,19 @@ JS;
 			}
 		}
 		self::kaydet( 'toplam' );
+		list( self::$ulke, $sunucu, $google ) = self::nereden( $ip );
+		self::ulke_say( false );
 		$kim = self::kimlik( $ip );
 		$ag  = self::ag( $ip );
+		// 0) Google'ın kendisi (arama, AdSense, Ads): adresi doğrulanır, yasak dahil hiçbir kurala takılmaz
+		if ( $google ) {
+			if ( self::say( 'b:google' . $kim, 60 ) > 600 ) {
+				self::engelle( 'google hız sınırı', 429, 60 );
+			}
+			self::kaydet( 'bot' );
+			return self::dok();
+		}
+
 		if ( apcu_exists( 'tbk:y:' . $kim ) || apcu_exists( 'tbk:y:' . $ag ) ) {
 			self::engelle( 'yasaklı adres' );
 		}
@@ -358,14 +509,19 @@ JS;
 			}
 		}
 
-		// 3) Arama motorları ve kendini bildiren botlar
+		// 4) Adresinden doğrulanan arama motorları
+		$aileler = self::aileler();
 		foreach ( self::MOTOR as $ad => $m ) {
 			if ( preg_match( $m[0], $ajan ) ) {
 				$v = self::motor_mu( $m[1], $ip );
 				if ( $v < 0 ) {
 					self::engelle( 'sahte ' . $ad . ' botu' );
 				}
-				$sinir = $v > 0 ? $m[2] : 20;
+				$kural = 'google' === $ad ? 'serbest' : $aileler['arama'];
+				if ( 'engelle' === $kural ) {
+					self::engelle( 'kapalı bot: arama' );
+				}
+				$sinir = $v > 0 && 'serbest' === $kural ? $m[2] : 20;
 				if ( $sinir && self::say( "b:$ad" . ( $v > 0 ? '' : $kim ), 60 ) > $sinir ) {
 					self::engelle( $ad . ' botu hız sınırı', 429, 120 );
 				}
@@ -373,16 +529,63 @@ JS;
 				return self::dok();
 			}
 		}
-		if ( ! $uye && ( '' === $ajan || preg_match( self::BOT, $ajan ) ) ) {
-			$aile = preg_match( '~([a-z][a-z0-9_-]*(?:bot|crawler|spider|indexer|externalhit)[a-z]*)~i', $ajan, $m ) ? strtolower( $m[1] ) : $kim;
-			if ( self::say( 'b:' . $aile, 60 ) > 20 ) {
-				self::engelle( 'bot hız sınırı', 429, 300 );
+
+		// Makinelerin okuduğu adresler: ülke kuralı ve doğrulama uygulanmaz, hız sınırı uygulanır.
+		$besleme = (bool) preg_match( '~/(feed|rss)/?$|sitemap[^/]*$|/robots\.txt$|/ads\.txt$|\.rss$|^/forum/oembed~', $yol );
+
+		// 5) Kendini tanıtan diğer botlar; ülke kuralı bunlara uygulanmaz
+		if ( ! $uye ) {
+			foreach ( self::AILE as $ad => $m ) {
+				if ( ! preg_match( $m[0], $ajan ) && ! ( 'diger' === $ad && '' === $ajan ) ) {
+					continue;
+				}
+				$kural = $aileler[ $ad ];
+				// Beslemeler, site haritası ve kurallar dosyası her bota açıktır; yalnız yavaşlatılır.
+				if ( 'engelle' === $kural && $besleme ) {
+					$kural = 'yavas';
+				}
+				if ( 'engelle' === $kural ) {
+					self::engelle( 'kapalı bot: ' . ( self::AILE_AD[ $ad ] ?? $ad ) );
+				}
+				$bot = preg_match( '~([a-z][a-z0-9_-]*(?:bot|crawler|spider|indexer|externalhit)[a-z]*)~i', $ajan, $x ) ? strtolower( $x[1] ) : $kim;
+				if ( 'serbest' === $kural ? self::say( 'b:' . $ad . $kim, 60 ) > $m[2] || self::say( 'b:' . $ad, 60 ) > 600 : self::say( 'b:' . $bot, 60 ) > 20 ) {
+					self::engelle( 'bot hız sınırı', 429, 300 );
+				}
+				self::kaydet( 'bot' );
+				return self::dok();
 			}
-			self::kaydet( 'bot' );
-			return self::dok();
 		}
 
-		// 4) Hız sınırı
+		// 6) Ülke ve sunucu ağı. Forum yönetim paneli dışarıda tutulur ki yanlış bir kural oradan düzeltilebilsin.
+		if ( 'admin.php' === $betik && 0 === strpos( $yol, '/forum/' ) ) {
+			return self::dok();
+		}
+		$gecis = null;
+		$kural = $besleme ? 'serbest' : self::ulke_kurali( self::$ulke );
+		$neden = 'ülke doğrulaması';
+		if ( $sunucu && ! $besleme && 'engelle' !== $kural && 'serbest' !== $a['sunucu_agi'] ) {
+			$kural = $a['sunucu_agi'];
+			$neden = 'sunucu ağı';
+		}
+		if ( 'engelle' === $kural ) {
+			$neden = 'sunucu ağı' === $neden ? $neden : 'engelli ülke';
+			if ( ! $uye ) {
+				self::engelle( $neden );
+			}
+			$kural = 'dogrula'; // Yurt dışına çıkan üye engellenmez, doğrulama ister.
+			$uye   = '' !== ( $gecis = self::gecis( $ajan ) );
+		}
+		if ( ! $uye && $a['kayit_ulke'] && preg_match( '~^/forum/(index\.php\?)?register~', $adres ) && ! in_array( self::$ulke, (array) $a['ulke_serbest'], true ) ) {
+			self::engelle( 'yurt dışından üyelik' );
+		}
+		if ( ! $uye && 'dogrula' === $kural && 'wp-login.php' === $betik && 'postpass' !== ( $_GET['action'] ?? '' ) && '' === ( $gecis = $gecis ?? self::gecis( $ajan ) ) ) {
+			'GET' === $yon ? self::dogrula( $neden ) : self::engelle( 'doğrulamasız form' );
+		}
+		if ( ! $uye && 'dogrula' === $kural && 'POST' === $yon && preg_match( '~^/forum/(index\.php\?)?(login|register|lost-password|misc/contact|cesitli/contact)~', $adres ) && '' === ( $gecis = $gecis ?? self::gecis( $ajan ) ) ) {
+			self::engelle( 'doğrulamasız form' );
+		}
+
+		// 7) Hız sınırı
 		$hiz = self::say( 'h:' . $kim, 60 );
 		if ( $uye ) {
 			if ( $hiz > $a['uye_sinir'] ) {
@@ -390,7 +593,7 @@ JS;
 			}
 			return self::dok();
 		}
-		$sayfa = 'index.php' === $betik && 'GET' === $yon && empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && in_array( $_SERVER['HTTP_SEC_FETCH_DEST'] ?? 'document', array( 'document', 'empty', '' ), true )
+		$sayfa = ! $besleme && 'index.php' === $betik && 'GET' === $yon && empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && in_array( $_SERVER['HTTP_SEC_FETCH_DEST'] ?? 'document', array( 'document', 'empty', '' ), true )
 			&& ! preg_match( '~^/(wp-json|feed)|/feed/?$|sw/|\.(xml|txt|json|js|css)$|^/forum/(job|api|oembed)~', $yol . '?' . ( $_SERVER['QUERY_STRING'] ?? '' ) );
 		if ( $hiz > $a['ip_yasak'] ) {
 			self::yasakla( $kim, 'aşırı istek' );
@@ -400,8 +603,8 @@ JS;
 			return self::dok();
 		}
 
-		// 5) Doğrulama gerektiren durumlar
-		$gecis = self::gecis( $ajan );
+		// 8) Doğrulama gerektiren durumlar
+		$gecis = $gecis ?? self::gecis( $ajan );
 		if ( '' !== $gecis ) {
 			if ( self::say( 'c:' . $gecis, 60 ) > $a['ip_dogrula'] * 2 ) {
 				self::engelle( 'hız sınırı', 429, 60 );
@@ -416,6 +619,9 @@ JS;
 		$masaust = ! preg_match( '~Mobile|Android|iPhone|iPad~', $ajan );
 		if ( stripos( $ch . $ajan, 'Headless' ) !== false ) {
 			self::engelle( 'otomatik tarayıcı' );
+		}
+		if ( 'dogrula' === $kural ) {
+			self::dogrula( $neden );
 		}
 		$yeni = '' === (string) ( $_SERVER['HTTP_COOKIE'] ?? '' ) && '' === (string) ( $_SERVER['HTTP_REFERER'] ?? '' );
 		if ( $yeni && self::say( 'yeni', 60 ) > $a['saldiri_esik'] ) {
