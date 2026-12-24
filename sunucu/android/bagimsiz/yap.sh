@@ -11,7 +11,7 @@ esac
 for x in drawable mipmap; do mkdir -p "$g/res/$x-xxxhdpi"; cp "$k/../$r/$x-xxxhdpi/"* "$g/res/$x-xxxhdpi/"; done
 sed -i "s#>Tek Bilgin<#>$ad<#; s#>https://www.tkbilgin.com/<#>$adres<#" "$g/res/values/degerler.xml"
 "$t/aapt2" compile --dir "$g/res" -o "$g/res.zip"
-"$t/aapt2" link -I "$j" --manifest "$k/AndroidManifest.xml" --min-sdk-version 23 --target-sdk-version 35 --version-code 5 --version-name 1.4 --rename-manifest-package $p --java "$g/r" -o "$g/ham.apk" "$g/res.zip"
+"$t/aapt2" link -I "$j" --manifest "$k/AndroidManifest.xml" --min-sdk-version 23 --target-sdk-version 35 --version-code 6 --version-name 1.5 --rename-manifest-package $p --java "$g/r" -o "$g/ham.apk" "$g/res.zip"
 mkdir "$g/sinif" "$g/dex"; javac -nowarn -Xlint:-options -encoding UTF-8 -source 8 -target 8 -bootclasspath "$j:$t/core-lambda-stubs.jar" -d "$g/sinif" "$k"/src/com/tkbilgin/uygulama/*.java "$g/r/com/tkbilgin/uygulama/R.java"
 "$t/d8" --release --min-api 23 --lib "$j" --output "$g/dex" $(find "$g/sinif" -name '*.class')
 (cd "$g/dex" && jar uf "$g/ham.apk" classes.dex 2>/dev/null || python3 -c "import zipfile,sys;zipfile.ZipFile(sys.argv[1],'a',8).write('classes.dex')" "$g/ham.apk")

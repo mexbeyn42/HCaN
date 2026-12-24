@@ -1,7 +1,7 @@
 // Uygulama kurma yardımı: cihazı ve tarayıcıyı tanır, o cihaz için en kolay yolu yazar.
 // Forum, blog ve /indir/ sayfası bu dosyayı yükler; Bilgin'in içine yama.js ile aynı metin girer.
 (function(w){
-var K="https://www.tkbilgin.com/indir/",V="?v=5",n=navigator,U=n.userAgent,ICI=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(U);
+var K="https://www.tkbilgin.com/indir/",V="?v=6",n=navigator,U=n.userAgent,ICI=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(U);
 var AD={forum:["Forum","TekBilgin-Forum","https://www.tkbilgin.com/forum/?kur=1"],blog:["Blog","TekBilgin","https://www.tkbilgin.com/?kur=1"],bilgin:["Bilgin","Bilgin","https://bilgin.tkbilgin.com/#yukle"]};
 /** android, huawei, harmony (apk kurulmayan yeni HarmonyOS), ios, pc */
 w.tbCihaz=function(){return /OpenHarmony|ArkWeb/.test(U)&&!/Android/.test(U)?"harmony":/iPhone|iPad|iPod/.test(U)||/Macintosh/.test(U)&&n.maxTouchPoints>1?"ios":/Huawei|HMSCore|HarmonyOS/i.test(U)?"huawei":/Android/.test(U)?"android":"pc"};
