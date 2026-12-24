@@ -156,6 +156,20 @@ public class AnaEkran extends Activity {
         });
     }
 
+    /** Bilgin'in kodu (ES2021) Chrome 85 ve üstünü ister; web bileşeni eski telefonda karanlık ekran yerine nedenini ve çözümünü yazar. */
+    private void eskiMi(WebView v, String adres) {
+        if (adres == null || !"bilgin.tkbilgin.com".equals(Uri.parse(adres).getHost())) return;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("Chrome/(\\d{1,4})").matcher(v.getSettings().getUserAgentString());
+        if (!m.find() || Integer.parseInt(m.group(1)) >= 85) return;
+        v.evaluateJavascript("!!document.getElementById('app')", s -> {
+            if (!"true".equals(s) || v != web) return;
+            String p = "com.google.android.webview";
+            if (Build.VERSION.SDK_INT >= 26 && WebView.getCurrentWebViewPackage() != null && "com.android.chrome".equals(WebView.getCurrentWebViewPackage().packageName)) p = "com.android.chrome";
+            String b = "display:block;margin:0 24px 12px;padding:14px 28px;border-radius:12px;text-decoration:none;color:#fff;background:";
+            v.loadDataWithBaseURL(ANA, "<!DOCTYPE html><html lang=tr><meta name=viewport content='width=device-width,initial-scale=1'><body style='margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#212121;color:#fff;font:17px sans-serif;text-align:center'><p style='font-size:22px;margin:0 24px 8px'>Telefonunun güncellemesi gerekiyor</p><p style='margin:0 24px 24px;color:#ccc;line-height:1.5'>Bilgin, telefonundaki eski web bileşeninde açılamıyor. Ücretsiz güncelledikten sonra uygulamayı kapatıp yeniden aç.</p><a href='market://details?id=" + p + "' style='" + b + "#1f7fb5'>Güncelle</a><a href='tarayici:" + adres.replace("&", "&amp;").replace("'", "%27").replace("<", "%3C") + "' style='" + b + "#444'>Tarayıcıda aç</a></body></html>", "text/html", "utf-8", null);
+        });
+    }
+
     private static boolean bizim(Uri u) {
         String h = u.getHost();
         return "https".equals(u.getScheme()) && h != null && (h.equals("tkbilgin.com") || h.endsWith(".tkbilgin.com"));
@@ -175,6 +189,10 @@ public class AnaEkran extends Activity {
                 i.setFlags(0);
                 String yedek = i.getStringExtra("browser_fallback_url");
                 if (i.resolveActivity(getPackageManager()) == null && yedek != null && yedek.startsWith("https://")) i = new Intent(Intent.ACTION_VIEW, Uri.parse(yedek));
+            } else if (s.equals("tarayici")) {
+                Uri t = Uri.parse(u.getSchemeSpecificPart() + (u.getFragment() == null ? "" : "#" + u.getFragment()));
+                if (!bizim(t)) return true;
+                i = new Intent(Intent.ACTION_VIEW, t);
             } else if (s.equals("file") || s.equals("content")) {
                 return true;
             } else {
@@ -231,7 +249,7 @@ public class AnaEkran extends Activity {
         public void onPageStarted(WebView v, String adres, Bitmap simge) { cubuk.setVisibility(View.VISIBLE); }
 
         @Override
-        public void onPageCommitVisible(WebView v, String adres) { perdeYokla(); }
+        public void onPageCommitVisible(WebView v, String adres) { perdeYokla(); eskiMi(v, adres); }
 
         @Override
         public void onPageFinished(WebView v, String adres) { cubuk.setVisibility(View.GONE); CookieManager.getInstance().flush(); }
