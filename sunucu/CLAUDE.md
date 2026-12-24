@@ -32,6 +32,7 @@
 - Yapısal veri `TekBilgin/Tema/Seo.php`: ana sayfa kurum ve site, bölümde konu listesi, konuda resim ve güncelleme tarihi. Gizli kelime konmaz (Google cezası). Benzer konu sekmeleri JavaScript kullanmaz; anahtar kelimeler kapalı `details` içindedir.
 - XFSkins/OpenGraphImage ve PrevNextThread pasif (silinmedi). Yerlerine: paylaşım resmi `Tema/Paylas.php` (Seçenekler > Tek Tema), önceki/sonraki konu `Benzer/Liste.php komsu()` + `tb_onceki`. OpenGraphImage yeniden açılırsa `metadata_macros::metadata` satırını siler; `tb_seo_makale` onu geri basar, kaldırma.
 - Ön ek ve afiş renk/simge/hareket ayarı: Görünüm > Ön Ek ve Afiş Ayarları (`O_OZ`). LESS özel değişkenine renk `--z: @xf-ad` diye yazılır, `var(--xf-ad)` yalnız HSL sayıları verir. Şablonda `a || b ? x : y` parantezsiz yanlış çalışır.
+- Konu reklamları: üstteki `Tema/Reklam.php` (kapak resminin altı, resim yoksa yazı başı; Seçenekler > Tek Tema), yazı altındaki XenForo reklamı no 11 (dosya olsa da olmasa da). Tek Download reklamı yalnız cevaplarda.
 - VirusTotal: kayıtlı hesabın günlük hakkı 1 istek (normali 500); 254 dosya sırada. Kod sağlam, çözüm hesap tarafında.
 - Telefonda bölüm satırında son konular gizlidir (ayar: tbKonuMobil). Konu bilgisi satırı ilk mesajın üstündedir (`tb_tema_ek::konubilgi`).
 - Yedek: `~/bilgin-tasima/24aralik-gece-oncesi`, `25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).

@@ -39,7 +39,7 @@ const S = [
   ["tekDlAnahtar", "textbox", "string", "", "", "VirusTotal anahtarı", `Ücretsiz anahtarı <a href="https://www.virustotal.com/gui/my-apikey" target="_blank" rel="noopener">VirusTotal hesabından</a> kopyalayıp buraya yapıştır. Anahtar sunucuda kapalı bir dosyada saklanır; burada yalnız son dört harfi görünür. Silmek için kutuyu boşalt.`, ` validation_class="TekBilgin\\Download\\Option\\Anahtar" validation_method="dogrula"`],
   ["tekDlTarama", "onoff", "boolean", "1", "", "Dosyaları VirusTotal ile tara", "Herkese açık konulardaki dosyalar VirusTotal'a gönderilir. Özel mesajdaki dosyalar hiç gönderilmez."],
   ["tekDlHizli", "onoff", "boolean", "1", "", "Hızlı indirme", "Dosyayı PHP yerine web sunucusu verir; yarım kalan indirme kaldığı yerden sürer. İndirmede sorun olursa kapat."],
-  ["tekDlReklam", "onoff", "boolean", "1", "", "Dosyaların altında yatay reklam", ""],
+  ["tekDlReklam", "onoff", "boolean", "1", "", "Cevaplarda dosyaların altında yatay reklam", "Konunun ilk mesajında reklam, dosya olsa da olmasa da yazının altında çıkar."],
   ["tekDlReklamSayfa", "spinbox", "positive_integer", "2", "", "Bir sayfada en çok kaç dosya reklamı olsun?", ""],
   ["tekDlReklamMusteri", "textbox", "string", "ca-pub-7173821337229444", "", "AdSense yayıncı numarası", ""],
   ["tekDlReklamYer", "textbox", "string", "7979302997", "", "AdSense reklam birimi numarası", ""],

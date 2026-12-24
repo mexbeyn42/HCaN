@@ -24,6 +24,11 @@ class Listener
 		$templater->addFunction('tb_paylas', fn($t, &$escape, $konu, $ilk = null) => $dene(fn() => Paylas::konu($konu, $ilk), []));
 		$templater->addFunction('tb_cerceve', fn($t, &$escape, $u) => $dene(fn() => Veri::cerceve($u, $t->getStyle()), ''));
 		$templater->addFunction('tb_seo_konu', fn($t, &$escape, $ld, $konu, $resim = '') => $dene(fn() => Seo::konu($ld, $konu, (string) $resim), $ld));
+		$templater->addFunction('tb_reklam', function ($t, &$escape, $html, $mesaj) use ($dene)
+		{
+			$escape = false;
+			return $dene(fn() => Reklam::konu((string) $html, $mesaj), (string) $html);
+		});
 		$templater->addFunction('tb_seo_ana', fn($t, &$escape, $a) => $dene(fn() => Seo::ana($a), []));
 		$templater->addFunction('tb_seo_bolum', fn($t, &$escape, $b, $k) => $dene(fn() => Seo::bolum($b, $k), []));
 	}

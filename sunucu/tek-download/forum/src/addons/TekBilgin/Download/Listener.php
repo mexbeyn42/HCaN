@@ -27,7 +27,8 @@ class Listener
 		});
 		$templater->addFunction('tek_dosyali', function ($t, &$escape, $mesaj)
 		{
-			return \XF::options()->tekDlReklam && $mesaj->attach_count && self::ayir($mesaj->Attachments, $mesaj)['varmi'];
+			// İlk mesajda reklam dosyaların değil yazının altındadır
+			return \XF::options()->tekDlReklam && !self::ilk($mesaj) && $mesaj->attach_count && self::ayir($mesaj->Attachments, $mesaj)['varmi'];
 		});
 		$templater->addFunction('tek_tur', function ($t, &$escape, $ad)
 		{
@@ -41,13 +42,18 @@ class Listener
 		$templater->addFunction('tek_reklam', function ($t, &$escape, $mesaj)
 		{
 			$o = \XF::options();
-			if (!$o->tekDlReklam || !$mesaj instanceof \XF\Entity\Post || \XF::visitor()->isMemberOf($o->tbReklamGizli['forum'] ?? []) || self::$reklam >= $o->tekDlReklamSayfa)
+			if (!$o->tekDlReklam || !$mesaj instanceof \XF\Entity\Post || self::ilk($mesaj) || \XF::visitor()->isMemberOf($o->tbReklamGizli['forum'] ?? []) || self::$reklam >= $o->tekDlReklamSayfa)
 			{
 				return false;
 			}
 			self::$reklam++;
 			return true;
 		});
+	}
+
+	protected static function ilk($mesaj): bool
+	{
+		return $mesaj instanceof \XF\Entity\Post && $mesaj->isFirstPost();
 	}
 
 	protected static function ayir($ekler, $mesaj): array

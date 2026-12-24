@@ -270,6 +270,8 @@ html[data-template="member_view"] .p-body-header { display: none; }
 @media (max-width: 560px) { .tba-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tba-t { gap: 12px; } .tba-t .tba-y { flex: 1 1 auto; } .tba-t p { flex: 1 1 200px; } }
 .tba-s { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid rgba(120,130,150,.25); text-align: center; font-size: 13px; }
 .tb-tema-son { color: inherit; }
+// ---- Konu içindeki reklamlar yazıya ve indirme düğmesine yapışmasın
+.message--post .message-body .tb-rk:has(ins[data-ad-status=filled]) { margin: 14px 0; }
 ]]></template>
   <template type="public" title="tb_tema_ek" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
 <xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#{$ad}"></use></svg></xf:macro>

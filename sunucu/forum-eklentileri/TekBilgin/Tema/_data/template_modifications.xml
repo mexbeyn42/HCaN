@@ -78,6 +78,10 @@
     <find><![CDATA[loading="lazy"]]></find>
     <replace><![CDATA[<xf:callback class="TekBilgin\Kalkan\Bolum" method="getYukleme"></xf:callback>]]></replace>
   </modification>
+  <modification type="public" template="post_macros" modification_key="tb_reklam_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[{{ bb_code($post.message, 'post', $post) }}]]></find>
+    <replace><![CDATA[{{ $displayAds ? tb_reklam(bb_code($post.message, 'post', $post), $post) : bb_code($post.message, 'post', $post) }}]]></replace>
+  </modification>
   <modification type="public" template="thread_view" modification_key="tb_paylas_alt" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<div class="blockMessage blockMessage--none">\s*<xf:macro id="share_page_macros::buttons"[^>]*/>\s*</div>#]]></find>
     <replace><![CDATA[]]></replace>

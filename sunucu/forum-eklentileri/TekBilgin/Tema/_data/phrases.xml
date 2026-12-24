@@ -137,4 +137,10 @@
   <phrase title="option_explain.tbPaylasHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
   <phrase title="option.tbPaylasKart" version_id="1030070" version_string="1.3.0"><![CDATA[X kart biçimi]]></phrase>
   <phrase title="option_explain.tbPaylasKart" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbRk" version_id="1030070" version_string="1.3.0"><![CDATA[Kapak resminin altında reklam]]></phrase>
+  <phrase title="option_explain.tbRk" version_id="1030070" version_string="1.3.0"><![CDATA[Konunun ilk mesajında çıkar. Resim yoksa yazının başında durur.]]></phrase>
+  <phrase title="option.tbRkBirim" version_id="1030070" version_string="1.3.0"><![CDATA[Bu reklamın AdSense birim numarası]]></phrase>
+  <phrase title="option_explain.tbRkBirim" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı içi (in-article) birim olmalı.]]></phrase>
+  <phrase title="option.tbRkEnAz" version_id="1030070" version_string="1.3.0"><![CDATA[En az kaç harflik yazıda çıksın]]></phrase>
+  <phrase title="option_explain.tbRkEnAz" version_id="1030070" version_string="1.3.0"><![CDATA[Kısa yazıda iki reklam üst üste gelmesin diye.]]></phrase>
 </phrases>

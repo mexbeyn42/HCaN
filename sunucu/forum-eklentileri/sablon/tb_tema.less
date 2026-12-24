@@ -268,3 +268,5 @@ html[data-template="member_view"] .p-body-header { display: none; }
 @media (max-width: 560px) { .tba-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tba-t { gap: 12px; } .tba-t .tba-y { flex: 1 1 auto; } .tba-t p { flex: 1 1 200px; } }
 .tba-s { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid rgba(120,130,150,.25); text-align: center; font-size: 13px; }
 .tb-tema-son { color: inherit; }
+// ---- Konu içindeki reklamlar yazıya ve indirme düğmesine yapışmasın
+.message--post .message-body .tb-rk:has(ins[data-ad-status=filled]) { margin: 14px 0; }

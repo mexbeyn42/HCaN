@@ -29,4 +29,19 @@ step=50</edit_format_params>
 summary=Küçük resim</edit_format_params>
     <relation group_id="tbTema" display_order="60"/>
   </option>
+  <option option_id="tbRk" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbTema" display_order="70"/>
+  </option>
+  <option option_id="tbRkBirim" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>9620149628</default_value>
+    <relation group_id="tbTema" display_order="80"/>
+  </option>
+  <option option_id="tbRkEnAz" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>250</default_value>
+    <edit_format_params>min=0
+max=5000
+step=50</edit_format_params>
+    <relation group_id="tbTema" display_order="90"/>
+  </option>
 </options>
