@@ -16,7 +16,7 @@ function sunucuAyrinti(array $u): array {
     // "gerek": Bilgin'in gerçek ihtiyacı. En büyük istek 5 MB'lık mesaj ekidir; formlar JSON gider, alan sınırına takılmaz.
     $yeter = fn(string $k, int $gerek) => iniBoy($k) <= 0 || iniBoy($k) >= $gerek ? 'iyi' : 'kotu'; $curl = function_exists('curl_version') ? curl_version() : []; $var = fn(string ...$k) => array_filter($k, 'extension_loaded') ? 'Evet' : 'Hayır';
     $gerekli = ['pdo_mysql', 'mbstring', 'openssl', 'curl', 'fileinfo', 'json', 'zlib']; $eksik = array_values(array_filter($gerekli, fn($k) => !extension_loaded($k)));
-    $B[] = ['ad' => 'PHP ortamı', 'ust' => PHP_VERSION_ID >= 80300 && !$eksik ? 'Önerilen PHP sürümüne sahipsin. Bilgin\'in bütün özellikleri bu sunucuda sorunsuz çalışır.' : '', 'l' => [
+    $B[] = ['ad' => 'PHP ortamı', 'ust' => PHP_VERSION_ID >= 80300 && !$eksik ? 'PHP sürümü uygun, her şey çalışıyor.' : '', 'l' => [
         ['PHP sürümü', PHP_VERSION . ' (' . PHP_SAPI . ')', PHP_VERSION_ID >= 80300 ? 'iyi' : 'orta'],
         ['MySQL sürümü', (string) deger('select version()'), 'iyi'],
         ['PHP memory_limit', $a('memory_limit') . ' · bu sayfa ' . boyYaz(memory_get_peak_usage(true)) . ' kullandı', ($m = (int) ini_parse_quantity($a('memory_limit') ?: '0')) <= 0 || $m >= 67108864 ? 'iyi' : 'orta'],
