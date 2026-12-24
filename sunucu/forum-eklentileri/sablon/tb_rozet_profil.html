@@ -1,23 +1,13 @@
 <xf:set var="$tbR" value="{{ tb_rozet($user) }}" />
 <xf:if is="$tbR">
 <xf:css src="tb_rozet.less" />
-<xf:set var="$tbS" value="{{ base_url('js/tekbilgin/rozet.svg?v=1') }}" />
+<xf:set var="$tbS" value="{{ base_url('js/tekbilgin/rozet.svg?v=2') }}" />
 <div class="tbr">
-	<section class="tbr-ust tbr-s{$tbR.no}">
-		<span class="tbr-i tbr-buyuk"><svg aria-hidden="true"><use href="{$tbS}#s{$tbR.no}"></use></svg></span>
-		<div>
-			<h2>{$tbR.seviye} <small>{$tbR.puan|number} puan · {$tbR.kazanilan}/10 rozet</small></h2>
-			<div class="tbr-c"><i style="width:{$tbR.ilerleme}%"></i></div>
-			<p><xf:if is="$tbR.sonraki">{$tbR.sonraki} seviyesine {$tbR.kalan|number} puan kaldı.<xf:else />En yüksek seviyeye ulaştı.</xf:if></p>
-		</div>
-		<xf:if is="$tbR.ozel"><ul class="tbr-ozel"><xf:foreach loop="$tbR.ozel" value="$x"><li><i class="tbr-i tbr-{$x.k}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i>{$x.ad}</li></xf:foreach></ul></xf:if>
-	</section>
-	<h3>Başarı rozetleri</h3>
+	<xf:if is="$tbR.ozel"><ul class="tbr-ozel"><xf:foreach loop="$tbR.ozel" value="$x"><li><i class="tbr-i tbr-{$x.k}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i>{$x.ad}</li></xf:foreach></ul></xf:if>
+	<h3>Başarı rozetleri <small>{$tbR.kazanilan}/10 · {$tbR.puan|number} puan</small></h3>
 	<ul class="tbr-g">
-		<xf:foreach loop="$tbR.rozet" value="$x"><li class="tbr-d{$x.d}"><i class="tbr-i tbr-d{$x.d}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i><b>{$x.ad}</b><span>{{ $x.duzey ?: 'Bronz için' }} · {$x.yazi}</span><div class="tbr-c"><i style="width:{$x.yuzde}%"></i></div></li></xf:foreach>
+		<xf:foreach loop="$tbR.rozet" value="$x"><li class="tbr-d{$x.d}"><i class="tbr-i tbrr-{$x.k} tbr-d{$x.d}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i><b>{$x.ad}</b><span>{{ $x.duzey ?: 'Bronz için' }} · {$x.yazi}</span><div class="tbr-c"><i style="width:{$x.yuzde}%"></i></div></li></xf:foreach>
 	</ul>
-	<h3>Seviye yolu</h3>
-	<ol class="tbr-y"><xf:foreach loop="$tbR.basamak" value="$x"><li class="{{ $x.var ? 'var' : '' }} tbr-s{$x.no}"><i class="tbr-i"><svg aria-hidden="true"><use href="{$tbS}#s{$x.no}"></use></svg></i><b>{$x.ad}</b><span>{{ $x.var ? 'Kazanıldı' : $x.puan . ' puanda' }}</span></li></xf:foreach></ol>
 	<xf:set var="$tbK" value="{{ tb_uye_konu($user) }}" />
 	<xf:if is="$tbK">
 		<h3>En çok okunan konuları</h3>

@@ -1,0 +1,109 @@
+<?php
+
+namespace TekBilgin\Tema;
+
+class Veri
+{
+	protected static $konular = null;
+
+	/** Bölümün (alt bölümleri dahil) son yazılan konuları. Bütün bölümler sayfada tek seferde okunur. */
+	public static function sonKonular(int $bolum, int $adet): array
+	{
+		$adet = max(1, min(5, $adet));
+		if (self::$konular === null)
+		{
+			self::$konular = self::topla($adet);
+		}
+		return self::$konular[$bolum] ?? [];
+	}
+
+	protected static function topla(int $adet): array
+	{
+		$sira = self::sakla('son' . $adet, 60, function () use ($adet)
+		{
+			$db = \XF::db();
+			$agac = $db->fetchAllKeyed("SELECT node_id, lft, rgt FROM xf_node WHERE node_type_id = 'Forum'", 'node_id');
+			$s = [];
+			foreach ($agac AS $id => $x)
+			{
+				$s[] = '(SELECT thread_id, node_id, last_post_date FROM xf_thread FORCE INDEX (node_id_last_post_date) WHERE node_id = ' . (int) $id . " AND discussion_state = 'visible' AND discussion_type <> 'redirect' ORDER BY last_post_date DESC LIMIT $adet)";
+			}
+			return ['agac' => $agac, 'konu' => $s ? $db->fetchAll(implode(' UNION ALL ', $s) . ' ORDER BY last_post_date DESC') : []];
+		});
+		$uye = \XF::visitor();
+		$gor = [];
+		foreach ($sira['agac'] AS $id => $x)
+		{
+			$gor[$id] = $uye->hasNodePermission($id, 'view') && $uye->hasNodePermission($id, 'viewOthers');
+		}
+		$r = $tum = [];
+		foreach ($sira['agac'] AS $id => $a)
+		{
+			$r[$id] = [];
+			foreach ($sira['konu'] AS $k)
+			{
+				$b = $sira['agac'][$k['node_id']];
+				if ($b['lft'] >= $a['lft'] && $b['rgt'] <= $a['rgt'] && $gor[$k['node_id']])
+				{
+					$r[$id][] = $tum[] = $k['thread_id'];
+					if (count($r[$id]) >= $adet)
+					{
+						break;
+					}
+				}
+			}
+		}
+		if (!$tum)
+		{
+			return [];
+		}
+		$konu = \XF::finder('XF:Thread')->where('thread_id', array_unique($tum))->with(['LastPoster', 'Forum', 'Forum.Node'])->fetch();
+		foreach ($r AS &$l)
+		{
+			$l = array_filter(array_map(fn($i) => $konu[$i] ?? null, $l), fn($t) => $t && $t->canView());
+		}
+		return $r;
+	}
+
+	/** Son saatlerde siteye giren üyeler (gizli olanlar sayılır, adı yazılmaz). */
+	public static function gelenler(int $saat): array
+	{
+		$saat = max(1, min(168, $saat));
+		$v = self::sakla('gelen' . $saat, 300, function () use ($saat)
+		{
+			$u = \XF::db()->fetchPairs("SELECT user_id, visible FROM xf_user WHERE last_activity > ? AND user_state = 'valid' AND is_banned = 0 ORDER BY last_activity DESC", \XF::$time - $saat * 3600);
+			return ['n' => count($u), 'id' => array_slice(array_keys(array_filter($u)), 0, 60)];
+		});
+		if (!$v['id'])
+		{
+			return [];
+		}
+		return ['n' => $v['n'], 'uye' => \XF::em()->findByIds('XF:User', $v['id'])->sortByList($v['id'])];
+	}
+
+	/** Üyelik süresine göre çerçeve sınıfı: her eşik bir kenarı renklendirir. */
+	public static function cerceve($uye, $tema): string
+	{
+		if (!$uye instanceof \XF\Entity\User || !$uye->user_id || !$tema || !$tema->getProperty('tbCerceve'))
+		{
+			return '';
+		}
+		$gun = (\XF::$time - $uye->register_date) / 86400;
+		$n = count(array_filter(explode(',', (string) $tema->getProperty('tbCerceveGun')), fn($x) => $gun >= (int) $x));
+		return 'tbcv tbcv' . min(4, $n);
+	}
+
+	/** Sunucu belleğinde kısa süreli saklama; bellek yoksa her seferinde okunur. */
+	protected static function sakla(string $ad, int $sure, \Closure $f)
+	{
+		$bellek = function_exists('apcu_enabled') && apcu_enabled();
+		$ad = 'tbtm:' . \XF::config('db')['dbname'] . ':' . $ad;
+		$v = $bellek ? apcu_fetch($ad, $var) : null;
+		if (empty($var))
+		{
+			$v = $f();
+			$bellek && apcu_store($ad, $v, $sure);
+		}
+		return $v;
+	}
+}

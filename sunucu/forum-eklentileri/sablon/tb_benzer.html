@@ -5,7 +5,7 @@
 	<div class="block-container">
 		<div class="block-tabHeader tabs hScroller" data-xf-init="tabs h-scroller" role="tablist">
 			<span class="hScroller-scroll">
-				<xf:foreach loop="$tbB" key="$k" value="$l" i="$i"><a href="{{ link('threads', $thread) }}" class="tabs-tab {{ $i == 1 ? 'is-active' : '' }}" role="tab" tabindex="0" id="tbz-s-{$k}" aria-controls="tbz-{$k}">{{ phrase_dynamic('tb_benzer_' . $k) }}</a></xf:foreach>
+				<xf:foreach loop="$tbB" key="$k" value="$l" i="$i"><a href="{{ link('threads', $thread) }}" class="tabs-tab {{ $i == 1 ? 'is-active' : '' }}" role="tab" tabindex="0" id="tbz-s-{$k}" aria-controls="tbz-{$k}"><xf:fa icon="{{ $k == 'benzer' ? 'fa-layer-group' : ($k == 'yeni' ? 'fa-clock' : 'fa-fire') }}" /> {{ phrase_dynamic('tb_benzer_' . $k) }}</a></xf:foreach>
 			</span>
 		</div>
 		<div class="tabPanes">
@@ -14,10 +14,10 @@
 					<xf:foreach loop="$l" value="$x">
 						<xf:set var="$t" value="{$x.t}" />
 						<article class="tbz-o">
-							<a href="{{ link('threads', $t) }}" class="tbz-k" tabindex="-1" aria-hidden="true"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="" width="96" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></a>
+							<div class="tbz-a"><a href="{{ link('threads', $t) }}" class="tbz-k" tabindex="-1" aria-hidden="true"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="" width="96" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></a><xf:username user="{$t.User}" defaultname="{$t.username}" rich="true" notooltip="true" /></div>
 							<div class="tbz-m">
-								<h3><xf:if is="$t.prefix_id">{{ prefix('thread', $t) }}</xf:if><a href="{{ link('threads', $t) }}">{$t.title}</a></h3>
-								<ul><li><xf:fa icon="fa-user" /> <xf:username user="{$t.User}" defaultname="{$t.username}" notooltip="true" /></li><li><xf:fa icon="fa-comment" /> {$t.reply_count|number_short}</li><li><xf:fa icon="fa-eye" /> {$t.view_count|number_short}</li><li class="tbz-d"><xf:date time="{$t.post_date}" /></li></ul>
+								<h3>{{ $t.prefix_id ? prefix('thread', $t) : '' }}<a href="{{ link('threads', $t) }}">{$t.title}</a></h3>
+								<ul><li><xf:fa icon="fa-comment" /> {$t.reply_count|number_short}</li><li><xf:fa icon="fa-eye" /> {$t.view_count|number_short}</li><li class="tbz-d">{{ date($t.post_date, 'd.m.Y') }}</li></ul>
 							</div>
 						</article>
 					</xf:foreach>

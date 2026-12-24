@@ -10,5 +10,5 @@
     "support_url": "",
     "extra_urls": [],
     "require": {"XF": [2030000, "XenForo 2.3.0+"]},
-    "icon": "fa-shield-alt"
+    "icon": "simge.png"
 }

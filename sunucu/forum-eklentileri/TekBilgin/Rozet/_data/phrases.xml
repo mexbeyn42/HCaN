@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="option_group.tbRozet" version_id="1000070" version_string="1.0.0"><![CDATA[Tek Rozet]]></phrase>
-  <phrase title="option_group_description.tbRozet" version_id="1000070" version_string="1.0.0"><![CDATA[Üye seviyeleri, on başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.]]></phrase>
-  <phrase title="option.tbRozetGrup" version_id="1000070" version_string="1.0.0"><![CDATA[Özel rozet verilen gruplar]]></phrase>
-  <phrase title="option_explain.tbRozetGrup" version_id="1000070" version_string="1.0.0"><![CDATA[grup numarası=rozet adı, virgülle ayrılır.]]></phrase>
-  <phrase title="cron_entry.tbRozetSaatlik" version_id="1000070" version_string="1.0.0"><![CDATA[Tek Rozet: saatlik sayım]]></phrase>
+  <phrase title="option_group.tbRozet" version_id="1010070" version_string="1.1.0"><![CDATA[Tek Rozet]]></phrase>
+  <phrase title="option_group_description.tbRozet" version_id="1010070" version_string="1.1.0"><![CDATA[On başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.]]></phrase>
+  <phrase title="option.tbRozetGrup" version_id="1010070" version_string="1.1.0"><![CDATA[Özel rozet verilen gruplar]]></phrase>
+  <phrase title="option_explain.tbRozetGrup" version_id="1010070" version_string="1.1.0"><![CDATA[grup numarası=rozet adı, virgülle ayrılır.]]></phrase>
+  <phrase title="cron_entry.tbRozetSaatlik" version_id="1010070" version_string="1.1.0"><![CDATA[Tek Rozet: saatlik sayım]]></phrase>
 </phrases>

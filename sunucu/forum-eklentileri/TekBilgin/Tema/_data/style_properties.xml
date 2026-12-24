@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="tbKare" group_name="tbTema" title="Resimler kare olsun" description="Kapatılırsa üye resimleri temanın kendi köşe ayarını kullanır." property_type="value" value_type="boolean" has_variations="0" value_group="Genel" display_order="10">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbKose" group_name="tbTema" title="Resim köşe yuvarlaklığı" description="0 tam köşeli yapar." property_type="value" value_type="unit" has_variations="0" value_group="Genel" display_order="20">
+    <value><![CDATA["3px"]]></value>
+  </style_property>
+  <style_property property_name="tbTuruncu" group_name="tbTema" title="Vurgu rengi (turuncu)" description="" property_type="value" value_type="color" has_variations="1" value_group="Genel" display_order="30">
+    <value><![CDATA[{"default": "#e8890c"}]]></value>
+  </style_property>
+  <style_property property_name="tbAcikMavi" group_name="tbTema" title="İkinci renk (açık mavi)" description="" property_type="value" value_type="color" has_variations="1" value_group="Genel" display_order="40">
+    <value><![CDATA[{"default": "#2b86c8"}]]></value>
+  </style_property>
+  <style_property property_name="tbGuc" group_name="tbTema" title="Başlıktaki hareketli logo" description="Sayfa başlığının sağındaki silik simge." property_type="value" value_type="boolean" has_variations="0" value_group="Genel" display_order="50">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbOynat" group_name="tbTema" title="Ön ek ve afiş simgeleri oynasın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Genel" display_order="60">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbSimge" group_name="tbTema" title="Menü ve düğmelere simge" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Genel" display_order="70">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbKonuSayisi" group_name="tbTema" title="Bölüm başına son konu" description="1 ile 5 arası." property_type="value" value_type="number" has_variations="0" value_group="AnaSayfa" display_order="80">
+    <value><![CDATA[2]]></value>
+  </style_property>
+  <style_property property_name="tbAciklama" group_name="tbTema" title="Bölüm açıklamaları görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="90">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbDaralt" group_name="tbTema" title="Kategoriler açılıp kapansın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="100">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbToplam" group_name="tbTema" title="Kategori toplamları" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="110">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbGriSimge" group_name="tbTema" title="Bölüm simgeleri gri olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="120">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbGelen" group_name="tbTema" title="Son gelen üyeler" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="130">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbGelenSaat" group_name="tbTema" title="Son gelenler kaç saat" description="1 ile 168 arası." property_type="value" value_type="number" has_variations="0" value_group="AnaSayfa" display_order="140">
+    <value><![CDATA[48]]></value>
+  </style_property>
+  <style_property property_name="tbBar" group_name="tbTema" title="Sabit ve normal konu ayırıcısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="150">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbBarSabit" group_name="tbTema" title="Sabit konu yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="KonuListesi" display_order="160">
+    <value><![CDATA["Sabit konular"]]></value>
+  </style_property>
+  <style_property property_name="tbBarNormal" group_name="tbTema" title="Normal konu yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="KonuListesi" display_order="170">
+    <value><![CDATA["Konular"]]></value>
+  </style_property>
+  <style_property property_name="tbSpoiler" group_name="tbTema" title="Gizli metinde yalnız başlık yazsın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="180">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbCerceve" group_name="tbTema" title="Kıdeme göre resim çerçevesi" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="190">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbCerceveKalin" group_name="tbTema" title="Çerçeve kalınlığı (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="Mesaj" display_order="200">
+    <value><![CDATA[3]]></value>
+  </style_property>
+  <style_property property_name="tbCerceveGun" group_name="tbTema" title="Çerçeve günleri" description="Dört kenarın renkleneceği üyelik günü, virgülle." property_type="value" value_type="string" has_variations="0" value_group="Mesaj" display_order="210">
+    <value><![CDATA["22,32,42,52"]]></value>
+  </style_property>
+  <style_property property_name="tbCerceveUst" group_name="tbTema" title="Üst kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="220">
+    <value><![CDATA[{"default": "#4285f4"}]]></value>
+  </style_property>
+  <style_property property_name="tbCerceveSag" group_name="tbTema" title="Sağ kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="230">
+    <value><![CDATA[{"default": "#ea4335"}]]></value>
+  </style_property>
+  <style_property property_name="tbCerceveAlt" group_name="tbTema" title="Alt kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="240">
+    <value><![CDATA[{"default": "#fbbc05"}]]></value>
+  </style_property>
+  <style_property property_name="tbCerceveSol" group_name="tbTema" title="Sol kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="250">
+    <value><![CDATA[{"default": "#34a853"}]]></value>
+  </style_property>
+</style_properties>

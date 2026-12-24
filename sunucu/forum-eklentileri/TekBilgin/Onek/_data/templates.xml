@@ -1,22 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_onek.less" version_id="1000070" version_string="1.0.0"><![CDATA[.xgt_onek_tasarim, .userBanner.tbo { --z: #4a5a70; --y: #fff; display: inline-flex; align-items: center; gap: 4px; height: 19px; padding: 0 7px 0 5px; box-sizing: border-box; border: 0; border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)) var(--z); color: var(--y); font-size: 11px; font-weight: 600; line-height: 19px; letter-spacing: 0; white-space: nowrap; vertical-align: text-bottom; box-shadow: inset 0 -1px 0 rgba(0,0,0,.18); }
-.xgt_onek_tasarim:before, .userBanner.tbo:before { content: ""; flex: 0 0 12px; width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--s) center / contain no-repeat; mask: var(--s) center / contain no-repeat; }
+  <template type="public" title="tb_onek.less" version_id="1010070" version_string="1.1.0"><![CDATA[.xgt_onek_tasarim, .userBanner.tbo { --z: #4a5a70; --y: #fff; display: inline-flex; align-items: center; gap: 4px; height: 19px; padding: 0 7px 0 5px; box-sizing: border-box; border: 0; border-radius: 2px; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)) var(--z); color: var(--y); font-size: 11px; font-weight: 600; line-height: 19px; letter-spacing: 0; white-space: nowrap; vertical-align: text-bottom; box-shadow: inset 0 -1px 0 rgba(0,0,0,.18); }
+.xgt_onek_tasarim:before, .userBanner.tbo:before { content: ""; display: block; flex: 0 0 12px; width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--s) center / contain no-repeat; mask: var(--s) center / contain no-repeat; }
 .xgt_onek_tasarim:not([class*=":"]):before { display: none; }
 .userBanner.tbo { height: 21px; line-height: 21px; margin: 0; }
 .userBanner.tbo.userBanner--hidden { background: none; box-shadow: none; }
+.userBanner.tbo:before { flex-basis: 14px; width: 14px; height: 14px; }
 .userBanner.tbo strong { font-weight: 600; }
 .userBanner.tbo .userBanner-before, .userBanner.tbo .userBanner-after { display: none; }
-.message-userDetails .userBanner.tbo { width: auto; margin: 2px 3px 0 0; }
+.message-userDetails .userBanner.tbo { display: inline-flex !important; width: auto; margin: 3px 0 0; }
+<xf:if is="property('tbOynat') !== '0'">
 @media (prefers-reduced-motion: no-preference) {
 	.xgt_onek_tasarim:before, .userBanner.tbo:before { animation: tbo-oyna 2.4s ease-in-out 2; }
 	.p-title-value .xgt_onek_tasarim:before, .message-userDetails .tbo:before, .memberHeader-banners .tbo:before { animation-duration: 4s; animation-iteration-count: infinite; }
 	a:hover > .xgt_onek_tasarim:before, .structItem:hover .xgt_onek_tasarim:before { animation: tbo-oyna 1s ease-in-out infinite; }
 }
+</xf:if>
 @keyframes tbo-oyna { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-14deg) scale(1.18); } 80% { transform: rotate(12deg) scale(1.18); } 90% { transform: rotate(-6deg); } }
 {{ include('tb_onek_simge.less') }}
 ]]></template>
-  <template type="public" title="tb_onek_simge.less" version_id="1000070" version_string="1.0.0"><![CDATA[// hazirla.py üretir: ön ek ve afiş renkleri, simgeleri
+  <template type="public" title="tb_onek_simge.less" version_id="1010070" version_string="1.1.0"><![CDATA[// hazirla.py üretir: ön ek ve afiş renkleri, simgeleri
 .xgt_onek_tasarim.\:1 { --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z' /%3E%3C/svg%3E"); --z: #f7b500; --y: #1d1500; }
 .xgt_onek_tasarim.\:2 { --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v16' /%3E %3Cpath d='M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z' /%3E%3C/svg%3E"); --z: #c62828; --y: #fff; }
 .xgt_onek_tasarim.\:3 { --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z' /%3E %3Ccircle cx='16.5' cy='7.5' r='.5' fill='currentColor' /%3E%3C/svg%3E"); --z: #9bc31c; --y: #141a00; }

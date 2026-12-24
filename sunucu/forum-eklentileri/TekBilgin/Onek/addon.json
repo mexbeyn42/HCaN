@@ -2,8 +2,8 @@
     "legacy_addon_id": "",
     "title": "Tek Ön Ek ve Afiş",
     "description": "Konu ön eklerinin ve üye afişlerinin (Kurucu, Moderatör, Premium) hareketli simgeli yeni tasarımı. Eski ön ek kayıtlarını olduğu gibi kullanır.",
-    "version_id": 1000070,
-    "version_string": "1.0.0",
+    "version_id": 1010070,
+    "version_string": "1.1.0",
     "dev": "Tek Bilgin",
     "dev_url": "",
     "faq_url": "",
@@ -19,5 +19,5 @@
             "PHP 8.0+"
         ]
     },
-    "icon": "fa-bookmark"
+    "icon": "simge.png"
 }

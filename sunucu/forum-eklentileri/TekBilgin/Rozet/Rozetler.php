@@ -22,8 +22,6 @@ class Rozetler
 	];
 	const DUZEY = ['', 'Bronz', 'Gümüş', 'Altın', 'Elmas'];
 	const PUAN = [0, 10, 25, 60, 120];
-	/** seviye adı => gereken puan */
-	const SEVIYE = ['Yeni Üye' => 0, 'Çırak' => 20, 'Kâşif' => 60, 'Usta' => 130, 'Uzman' => 250, 'Bilgin' => 450, 'Baş Bilgin' => 750];
 
 	protected static $gelen = [];
 
@@ -70,33 +68,13 @@ class Rozetler
 			$hedef = $esik[min($d, 3)];
 			$r[$k] = ['k' => $k, 'ad' => $ad, 'd' => $d, 'duzey' => self::DUZEY[$d], 'yuzde' => min(100, (int) floor($n * 100 / $hedef)), 'yazi' => ($d < 4 ? $dil->numberFormat($n) . '/' . $dil->numberFormat($hedef) : $dil->numberFormat($n)) . ' ' . $ac];
 		}
-		$s = self::seviye($puan);
 		if ($kisa)
 		{
 			$r = array_filter($r, fn($x) => $x['d'] > 1);
 			usort($r, fn($a, $b) => $b['d'] <=> $a['d']);
-			return $s['no'] ? $s + ['rozet' => array_slice($r, 0, 4)] : [];
+			return array_slice($r, 0, 4);
 		}
-		return $s + ['puan' => $puan, 'rozet' => $r, 'kazanilan' => count(array_filter($r, fn($x) => $x['d'] > 0)), 'ozel' => self::ozel($u), 'basamak' => self::basamak($puan)];
-	}
-
-	protected static function seviye(int $puan): array
-	{
-		$ad = array_keys(self::SEVIYE);
-		$e = array_values(self::SEVIYE);
-		$i = count(array_filter($e, fn($x) => $puan >= $x)) - 1;
-		$son = $i === count($e) - 1;
-		return ['no' => $i, 'seviye' => $ad[$i], 'sonraki' => $son ? '' : $ad[$i + 1], 'kalan' => $son ? 0 : $e[$i + 1] - $puan, 'ilerleme' => $son ? 100 : (int) floor(($puan - $e[$i]) * 100 / ($e[$i + 1] - $e[$i]))];
-	}
-
-	protected static function basamak(int $puan): array
-	{
-		$r = [];
-		foreach (array_keys(self::SEVIYE) AS $i => $ad)
-		{
-			$r[] = ['no' => $i, 'ad' => $ad, 'puan' => self::SEVIYE[$ad], 'var' => $puan >= self::SEVIYE[$ad]];
-		}
-		return $r;
+		return ['puan' => $puan, 'rozet' => $r, 'kazanilan' => count(array_filter($r, fn($x) => $x['d'] > 0)), 'ozel' => self::ozel($u)];
 	}
 
 	/** Kendiliğinden verilen özel rozetler. Grup numaraları ayarlardan okunur. */

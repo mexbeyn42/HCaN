@@ -175,7 +175,7 @@ class Uretici
 			else
 			{
 				$pc = strpos($o, 'program') !== false || strpos($o, 'driver') !== false || $pl === 'windows';
-				array_push($a, $pc ? "$ad indir" : "$ad apk indir", "$ad nedir", $surumlu ? "$ad v" . $s[2] : "$ad son sürüm", "$ad nasıl kullanılır", $pc ? "$ad kurulumu" : "$ad " . ($pl === 'android' || $pl === '' ? 'android' : $pl));
+				array_push($a, $pc || preg_match('~\b(rom|modül|modülü|kernel|recovery|twrp)\b~u', $ad) ? "$ad indir" : "$ad apk indir", "$ad nedir", $surumlu ? "$ad v" . $s[2] : "$ad son sürüm", "$ad nasıl kullanılır", $pc ? "$ad kurulumu" : "$ad " . ($pl === 'android' || $pl === '' ? 'android' : $pl));
 			}
 		}
 		else

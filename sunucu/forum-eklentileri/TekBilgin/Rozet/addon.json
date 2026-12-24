@@ -1,9 +1,9 @@
 {
     "legacy_addon_id": "",
     "title": "Tek Rozet",
-    "description": "Üye seviyeleri, on başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.",
-    "version_id": 1000070,
-    "version_string": "1.0.0",
+    "description": "On başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.",
+    "version_id": 1010070,
+    "version_string": "1.1.0",
     "dev": "Tek Bilgin",
     "dev_url": "",
     "faq_url": "",
@@ -19,5 +19,5 @@
             "PHP 8.0+"
         ]
     },
-    "icon": "fa-award"
+    "icon": "simge.png"
 }

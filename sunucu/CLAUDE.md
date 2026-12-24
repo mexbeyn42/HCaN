@@ -19,14 +19,17 @@
 - `kisisel/` ortak betik (halka, geçiş, renk) · `tek-download/` dosya kartları · `kalkan/` bot koruması ve yönetim paneli
 - `seo-reklam/` arama başlıkları (`bolumler.json`) ve reklamlar · `blog-yazar/` forum konularından blog yazısı · `uygulamalar/`, `indir` sayfası ve APK
 
-- `forum-gorunum/` bölüm listesi, alt kısım (`alt.html`; blogun pars-footer-1.php dosyası bundan üretilir), gri simgeler (`gri/`: ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · `giris.html` Bilgin giriş ekranının kopyası (uygulamadaki ekran değişirse yenilenir)
+- `forum-gorunum/` yalnız simgeler: `kategori.svg` (sunucuda `js/tekbilgin/bolum.svg`) ve `gri/` (ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · forumun bütün görünümü `forum-eklentileri/sablon/tb_tema.less`, `tb_tema_ek.html`, `tb_tema_mod.html`, `tb_alt.html` içinde; blogun pars-footer-1.php dosyası `tb_alt.html` ile aynı tutulur · `giris.html` Bilgin giriş ekranının kopyası
 - Dış betikler (reklam, sayaç) `kisisel/on.js` içindeki `tb3` ile ilk dokunuşta ya da 7 saniye sonra iner.
-- `forum-eklentileri/` dört forum eklentisi (Etiket: anahtar kelime, Benzer: sekmeli benzer konular, Onek: ön ek ve afiş, Rozet: rozet ve profil); `hazirla.py` paketler. LESS içinde `hsla(var(--xf-…))` yazılmaz, bütün stil dosyası bozulur; `@xf-…` kullanılır.
+- `forum-eklentileri/` beş forum eklentisi (Tema: görünüm ve Gelişmiş Tema Ayarları, 25 ayar, hazirla.py T_OZ/T_DEG; Etiket: anahtar kelime, Benzer: sekmeli benzer konular, Onek: ön ek ve afiş, Rozet: rozet ve profil); `hazirla.py` paketler. LESS içinde `hsla(var(--xf-…))` yazılmaz, bütün stil dosyası bozulur; `@xf-…` kullanılır.
 - `android/chrome/` Chrome tabanlı üç uygulama (`yap.sh`) · `android/bagimsiz/` Chrome'suz sürümler · `logo/` K işareti düzeltilmiş logo
 
-## Durum (24 Aralık 2026)
-- Yayında: Chrome tabanlı uygulama 2.2 (önerilen), bağımsız 1.9, yeni logo ve simgeler, dört eklenti, konu sayfası ve çevrim içi tasarımı, alt kısım 4 sütun. Hız puanı 96-100.
-- XFSkins/MatchedThreads ve XenGenTr/XGTOnekTasarimlari yalnız pasif; kaldırılmadı, verisi duruyor. Yedek: `~/bilgin-tasima/24aralik-eklenti-oncesi` ve `24aralik-chrome-oncesi`.
-- "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.
+## Durum (24 Aralık 2026, akşam)
+- Yayında: Tek Tema 1.1.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer dört eklenti 1.1.0, Tek Download 1.0.9, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 97, konu 98, blog 97.
+- Stil 15'in `extra.less` dosyasının sonunda yalnız `include('tb_tema.less')` vardır. Ana renkler stil 15'in paletindedir. Tarih biçimi `d.m.Y`.
+- Yalnız pasif, kaldırılmadı: BassMan/SpoilerTitle, HeBeLe/ForumCategory, JUM/WHV, XENMS/UserAvatarBorder, XenGenTr/XGTGlobalikonSistemi, XenGenTr/XGTSabitNormalKonuBari, XFSkins/MatchedThreads, XenGenTr/XGTOnekTasarimlari. Görevlerini kendi eklentilerimiz yapar.
+- Yedek: `~/bilgin-tasima/25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
+- Etiketsiz 153 eski konuya anahtar kelime eklendi. "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.
 - Duyuru konuları: 196555 (sabit) ve 196596.
-- Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle konu açma ve profil sayfası.
+- Silinmedi, kullanıcıya soruldu: cPanel ziyaret istatistikleri (`~/tmp/awstats`, `webalizer`, 1,4 GB).
+- Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.
