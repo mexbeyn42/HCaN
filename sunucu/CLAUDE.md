@@ -19,6 +19,10 @@
 - `kisisel/` ortak betik (halka, geçiş, renk) · `tek-download/` dosya kartları · `kalkan/` bot koruması ve yönetim paneli
 - `seo-reklam/` arama başlıkları (`bolumler.json`) ve reklamlar · `blog-yazar/` forum konularından blog yazısı · `uygulamalar/`, `indir` sayfası ve APK
 
+- `forum-gorunum/` bölüm listesi, alt kısım, gri simgeler (`gri/`: ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · `giris.html` Bilgin giriş ekranının kopyası (uygulamadaki ekran değişirse yenilenir)
+- Dış betikler (reklam, sayaç) `kisisel/on.js` içindeki `tb3` ile ilk dokunuşta ya da 7 saniye sonra iner.
+
 ## Durum (24 Aralık 2026)
-- Yayında: uygulama 1.8, yeni dosya simgeleri, ince yenileme halkası, panelde konu dosyaları, arama başlıkları.
-- Sürüyor: forum alt kısmı; Google hız puanı 95+ (blog, forum, Bilgin); en son yeni duyuru konusu (Duyurular).
+- İstenen işlerin hepsi yayında: uygulama 1.8, dosya simgeleri, yenileme halkası, panelde konu dosyaları, arama başlıkları, bölüm listesi, alt kısım, hız puanı 95+.
+- Duyuru konuları: 196555 (sabit) ve 196596.
+- Denenmedi: gerçek telefonda bildirim ve ses, reklamın dolması, Google'ın kendi PageSpeed sayfası.
