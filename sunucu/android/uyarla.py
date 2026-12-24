@@ -30,7 +30,7 @@ def dosya(b, o, degis, ek=()):
 KIMLIK, EV = ("com.tkbilgin." + TUR, "www.tkbilgin.com") if SITE else ("com.tkbilgin.okul", "bilgin.tkbilgin.com")
 G = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), *((TUR, "surum.txt") if SITE else ("app", "build.gradle")))).read(); SURUM = re.search(r'versionName "([\d.]+)"', G)[1]; KOD = int(re.search(r"versionCode (\d+)", G)[1])
 # Uygulamanın içinde tam ekran açılacak öbür adres; onun assetlinks.json dosyasında da KIMLIK bulunmalıdır.
-EK_ADRES = ["https://bilgin.tkbilgin.com"] if SITE else []; YOL = "/forum/" if FORUM else "/"; EK_AD = ["android.support.customtabs.trusted.ADDITIONAL_TRUSTED_ORIGINS"] if SITE else []
+EK_ADRES = ["https://bilgin.tkbilgin.com" if SITE else "https://www.tkbilgin.com"]; YOL = "/forum/" if FORUM else "/"; EK_AD = ["android.support.customtabs.trusted.ADDITIONAL_TRUSTED_ORIGINS"]
 YENI = {"https://mexbeyn42.github.io/HCaN/": f"https://{EV}{YOL}", "mexbeyn42.github.io": EV, "/HCaN/": YOL, "com.tkbilgin.bilgin": KIMLIK, "1.5": SURUM}
 def man(x): return YENI.get(x, x.replace("com.tkbilgin.bilgin.", KIMLIK + "."))
 z = zipfile.ZipFile(sys.argv[1]); m, L, Y = dosya(z.read("AndroidManifest.xml"), 8, man, EK_AD); print([(a, c) for a, c in zip(L, Y) if a != c])
@@ -41,28 +41,27 @@ for i in range(8, len(m) - 20, 4):
     ad, ham, boyut, bos, tur, deger = struct.unpack_from("<iIHBBI", m, i)
     if ad == v and boyut == 8 and tur == 0x10 and deger == 6: m = m[:i + 12] + struct.pack("<I", KOD) + m[i + 16:]; n += 1
 assert n == 1
-r, L, Y = dosya(z.read("resources.arsc"), 12, lambda x: ("Tek Bilgin Forum" if FORUM else "Tek Bilgin") if SITE and x == "Bilgin" else x.replace("https://mexbeyn42.github.io", f"https://{EV}"), EK_ADRES); print([c for a, c in zip(L, Y) if a != c])
+r, L, Y = dosya(z.read("resources.arsc"), 12, lambda x: ("Forum" if FORUM else "Blog") if SITE and x == "Bilgin" else x.replace("https://mexbeyn42.github.io", f"https://{EV}"), EK_ADRES); print([c for a, c in zip(L, Y) if a != c])
 # kaynak paketinin adı: sabit 256 baytlık alan
 e, y = ("com.tkbilgin.bilgin".encode("utf-16-le"), KIMLIK.encode("utf-16-le")); assert r.count(e) == 1; r = r.replace(e, y + b"\0" * (len(e) - len(y)))
 # Açılış zemini ve çubuklar, simgenin koyu zeminiyle aynı renk
 e, y = bytes.fromhex("eae9e9ff"), bytes.fromhex("212121ff"); assert r.count(e) == 1; r = r.replace(e, y)
 def parcalar(b, o, son):
     while o < son: t, h, u = struct.unpack_from("<HHI", b, o); yield o, t, u; o += u
-if SITE:
-    # Kaynak tablosuna yeni bir "array" türü eklenir: içinde tek yazı, EK_ADRES.
-    p = next(o for o, t, u in parcalar(r, 12, len(r)) if t == 0x200); pb, pu, pid = struct.unpack_from("<HII", r, p + 2); ts, sg, ks = struct.unpack_from("<III", r, p + 268)
-    th, te, T1, _ = havuz(r, p + ts, lambda x: x, ["array"]); tur = len(T1) + 1; kh, ke, K1, _ = havuz(r, p + ks, lambda x: x, ["ek_adresler"]); assert ts < ks and ks == ts + te
-    govde = r[p + ks + ke:p + pu]; ayar = next(struct.unpack_from("<I", govde, o + 20)[0] for o, t, u in parcalar(govde, 0, len(govde)) if t == 0x201)
-    belirt = struct.pack("<HHIBBHI", 0x202, 16, 20, tur, 0, 0, 1) + struct.pack("<I", 0)
-    kayit = struct.pack("<HHIII", 16, 1, len(K1), 0, 1) + struct.pack("<IHBBI", 0x02000000, 8, 0, 3, len(L))
-    tip = struct.pack("<HHIBBHII", 0x201, 20 + ayar, 20 + ayar + 4 + len(kayit), tur, 0, 0, 1, 20 + ayar + 4) + struct.pack("<I", ayar) + b"\0" * (ayar - 4) + struct.pack("<I", 0) + kayit
-    bas = bytearray(r[p:p + ts]); struct.pack_into("<I", bas, 4, ts + len(th) + len(kh) + len(govde) + len(belirt) + len(tip)); struct.pack_into("<I", bas, 276, ts + len(th))
-    r = r[:p] + bytes(bas) + th + kh + govde + belirt + tip + r[p + pu:]; r = r[:4] + struct.pack("<I", len(r)) + r[8:]
-    # Manifestte STATUS_BAR_COLOR satırının eşi yazılır; adı ve gösterdiği kaynak değişir.
-    a, y, N = (ML.index("android.support.customtabs.trusted.STATUS_BAR_COLOR"), len(ML), list(parcalar(m, 8, len(m))))
-    i = next(i for i, (o, t, u) in enumerate(N) if t == 0x102 and struct.pack("<IHBBI", a, 8, 0, 3, a) in m[o:o + u]); (o, _, u), (o2, t2, u2) = N[i], N[i + 1]; assert t2 == 0x103
-    e = m[o:o + u].replace(struct.pack("<IHBBI", a, 8, 0, 3, a), struct.pack("<IHBBI", y, 8, 0, 3, y)); j = e.index(struct.pack("<HBB", 8, 0, 1)); e = e[:j + 4] + struct.pack("<I", pid << 24 | tur << 16) + e[j + 8:]
-    m = m[:o] + e + m[o2:o2 + u2] + m[o:]; m = m[:4] + struct.pack("<I", len(m)) + m[8:]
+# Kaynak tablosuna yeni bir "array" türü eklenir: içinde tek yazı, EK_ADRES.
+p = next(o for o, t, u in parcalar(r, 12, len(r)) if t == 0x200); pb, pu, pid = struct.unpack_from("<HII", r, p + 2); ts, sg, ks = struct.unpack_from("<III", r, p + 268)
+th, te, T1, _ = havuz(r, p + ts, lambda x: x, ["array"]); tur = len(T1) + 1; kh, ke, K1, _ = havuz(r, p + ks, lambda x: x, ["ek_adresler"]); assert ts < ks and ks == ts + te
+govde = r[p + ks + ke:p + pu]; ayar = next(struct.unpack_from("<I", govde, o + 20)[0] for o, t, u in parcalar(govde, 0, len(govde)) if t == 0x201)
+belirt = struct.pack("<HHIBBHI", 0x202, 16, 20, tur, 0, 0, 1) + struct.pack("<I", 0)
+kayit = struct.pack("<HHIII", 16, 1, len(K1), 0, 1) + struct.pack("<IHBBI", 0x02000000, 8, 0, 3, len(L))
+tip = struct.pack("<HHIBBHII", 0x201, 20 + ayar, 20 + ayar + 4 + len(kayit), tur, 0, 0, 1, 20 + ayar + 4) + struct.pack("<I", ayar) + b"\0" * (ayar - 4) + struct.pack("<I", 0) + kayit
+bas = bytearray(r[p:p + ts]); struct.pack_into("<I", bas, 4, ts + len(th) + len(kh) + len(govde) + len(belirt) + len(tip)); struct.pack_into("<I", bas, 276, ts + len(th))
+r = r[:p] + bytes(bas) + th + kh + govde + belirt + tip + r[p + pu:]; r = r[:4] + struct.pack("<I", len(r)) + r[8:]
+# Manifestte STATUS_BAR_COLOR satırının eşi yazılır; adı ve gösterdiği kaynak değişir.
+a, y, N = (ML.index("android.support.customtabs.trusted.STATUS_BAR_COLOR"), len(ML), list(parcalar(m, 8, len(m))))
+i = next(i for i, (o, t, u) in enumerate(N) if t == 0x102 and struct.pack("<IHBBI", a, 8, 0, 3, a) in m[o:o + u]); (o, _, u), (o2, t2, u2) = N[i], N[i + 1]; assert t2 == 0x103
+e = m[o:o + u].replace(struct.pack("<IHBBI", a, 8, 0, 3, a), struct.pack("<IHBBI", y, 8, 0, 3, y)); j = e.index(struct.pack("<HBB", 8, 0, 1)); e = e[:j + 4] + struct.pack("<I", pid << 24 | tur << 16) + e[j + 8:]
+m = m[:o] + e + m[o2:o2 + u2] + m[o:]; m = m[:4] + struct.pack("<I", len(m)) + m[8:]
 RES = {"res/o-.png": "mipmap-xxxhdpi/ic_launcher.png", "res/XD.webp": "drawable-xxxhdpi/on.webp", "res/dA.webp": "drawable-xxxhdpi/acilis.webp", "res/z4.webp": "drawable-xxxhdpi/acilis_kare.webp"}
 with zipfile.ZipFile(sys.argv[2], "w") as c:
     for i in z.infolist():

@@ -1,11 +1,42 @@
 (function(){var n=navigator,s=screen,k,G=623,son;try{k=sessionStorage.getItem("tbUyg")}catch(e){}
-if(!(k||n.standalone||/TekBilgin\//.test(n.userAgent)||matchMedia("(display-mode:standalone)").matches||/^android-app:\/\/com\.tkbilgin/.test(document.referrer)))return;
+if(!(k||/[?&]uyg=1/.test(location.search)||n.standalone||/TekBilgin\//.test(n.userAgent)||matchMedia("(display-mode:standalone)").matches||/^android-app:\/\/com\.tkbilgin/.test(document.referrer)))return;
 try{sessionStorage.setItem("tbUyg","1")}catch(e){}if(Math.min(s.width,s.height)>=600)return;
 function kur(){var m=document.querySelector("meta[name=viewport]"),y,g;if(!m)return false;y=s.orientation&&s.orientation.type?/^land/.test(s.orientation.type):Math.abs(window.orientation||0)===90;g=y?Math.round(G*Math.max(s.width,s.height)/Math.min(s.width,s.height)):G;if(son===g)return true;son=g;
 function yaz(w){m.setAttribute("content","width="+Math.round(w)+(/viewport-fit/.test(m.content)?",viewport-fit=cover":""))}
 yaz(g);requestAnimationFrame(function(){var w=document.documentElement.clientWidth;if(w>100&&Math.abs(w-g)>8)yaz(g*g/w)});return true}
 if(!kur()){var o=new MutationObserver(function(){kur()&&o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})}
 addEventListener("orientationchange",function(){setTimeout(kur,60)})})();
+(function(){var h=document.documentElement,A=h.getAttribute("data-app")==="admin",n=navigator,B=/^bilgin\./.test(location.hostname),y=A?-1:B?2:/^\/forum(\/|$)/.test(location.pathname)?0:1,u,Y=/TekBilgin\//.test(n.userAgent),K=B?"ikon/":"/indir/ikon/";
+try{u=sessionStorage.getItem("tbUyg")}catch(e){}
+var gel=/[?&]uyg=1/.test(location.search);if(gel)try{history.replaceState(history.state,"",location.href.replace(/([?&])uyg=1(&|(?=#|$))/,function(m,a,b){return b?a:""}))}catch(e){}
+function css(e,o){for(var k in o)e.style[k]=o[k];return e}function yap(t,o,p){var e=css(document.createElement(t),o);p&&p.appendChild(e);return e}
+var son=0;function olcek(e){var z=parseFloat(getComputedStyle(h).zoom)||1;if(z!==son){son=z;e.style.zoom=1/z}}
+function dugmeler(c,yan){var R=[["#F39C12","#212121"],["#0a78bd","#fff"],["#24803a","#fff"]];
+[["FORUM","https://www.tkbilgin.com/forum/"],["BLOG","https://www.tkbilgin.com/"],["BİLGİN","https://bilgin.tkbilgin.com/"]].forEach(function(x,i){var s=i===y,a=yap("a",{flex:"1 1 0",display:"flex",alignItems:"center",justifyContent:"center",height:yan?"42px":"36px",minHeight:"0",minWidth:"0",padding:"0",margin:"0",border:"0",borderRadius:"8px",textDecoration:"none",letterSpacing:".04em",color:yan?R[i][1]:s?"#212121":"#fff",background:yan?R[i][0]:s?"#F39C12":"#3a3a3a",boxShadow:yan&&s?"inset 0 -4px 0 rgba(0,0,0,.38)":"none",webkitTapHighlightColor:"transparent"},c),t=Y||matchMedia("(display-mode:standalone)").matches||n.standalone;
+a.textContent=x[0];a.href=x[1]+(u&&!t&&(i===2)!==B?"?uyg=1":"");s&&a.setAttribute("aria-current","page");a.setAttribute("data-google-vignette","false");
+A&&a.addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();location.replace(a.href)})})}
+/* Yan menü: en üstte renkli geçiş, en altta Atatürk'ün imzası. Menü sonradan ya da yeniden çizilince de eklenir. */
+function yan(){if(A)return;var m=document.querySelectorAll(B?"#dig":".offCanvasMenu--nav .offCanvasMenu-content,.alven-mobile-menu");[].forEach.call(m,function(e){if(e.querySelector(".tbYan"))return;var c=yap("div",{display:"flex",gap:"6px",padding:"10px",margin:"0",font:"700 14px/1 system-ui,sans-serif",flex:"none",boxSizing:"border-box"}),f=yap("div",{padding:"26px 10px 24px",margin:"0",textAlign:"center",font:"600 13px/1.4 system-ui,sans-serif",letterSpacing:".03em",flex:"none",opacity:".85"}),r=yap("div",{height:"64px",margin:"0 auto 6px",maxWidth:"210px",backgroundColor:"currentColor"},f),q="url("+K+"imza.svg) center/contain no-repeat",v=e.querySelector(".mobile-nav")||e;
+c.className="tbYan";f.className="tbImza";r.style.webkitMask=q;r.style.mask=q;r.setAttribute("role","img");r.setAttribute("aria-label","Atatürk'ün imzası");yap("div",{},f).textContent="Mustafa Kemal ATATÜRK";dugmeler(c,1);
+e.insertBefore(c,e.firstChild);if(v!==e)e.style.gridTemplateRows="auto auto minmax(0,1fr) auto";v.appendChild(f)})}
+var bek=0;function yanBak(){if(!bek)bek=setTimeout(function(){bek=0;yan()},60)}
+document.addEventListener("DOMContentLoaded",function(){yan();new MutationObserver(yanBak).observe(B?document.getElementById("ust")||document.body:document.body,{childList:true,subtree:B})});
+document.addEventListener("click",yanBak,true);
+if(!u&&!A)return;
+function cubuk(){var b=document.body,c;if(!b||document.getElementById("tbGecis"))return;c=yap("nav",{display:"flex",gap:"6px",padding:"5px 8px",margin:"0",background:"#212121",position:"relative",boxSizing:"border-box",width:"auto",font:"700 16px/1 system-ui,sans-serif",flex:"none"});c.id="tbGecis";c.style.paddingTop="max(5px, env(safe-area-inset-top))";c.setAttribute("aria-label","Uygulamalar arası geçiş");
+dugmeler(c);
+b.insertBefore(c,b.firstChild);olcek(c);new MutationObserver(function(){olcek(c)}).observe(h,{attributes:true,attributeFilter:["class","style","data-boy"]})}
+document.body?cubuk():new MutationObserver(function(l,o){if(document.body){o.disconnect();cubuk()}}).observe(h,{childList:true});
+if(A||Y||gel)return;try{if(sessionStorage.getItem("tbAcildi"))return;sessionStorage.setItem("tbAcildi","1")}catch(e){return}
+if(/^https:\/\/(www|bilgin)\.tkbilgin\.com\//.test(document.referrer)||!h.animate)return;
+var en=Math.min(138/Math.min(screen.width,screen.height)*100,60),yatay=screen.width>screen.height,p=yap("div",{position:"fixed",top:"0",right:"0",bottom:"0",left:"0",zIndex:"2147483647",background:"#212121",display:"flex",alignItems:"center",justifyContent:"center"}),
+q=yap("div",{position:"relative",width:(yatay?138/screen.width*100:en)+"%"},p),g=yap("img",{display:"block",width:"100%",height:"auto",aspectRatio:"552/533"},q),d=yap("img",{position:"absolute",left:"77.99%",top:"78.36%",width:"19.27%",height:"auto"},q),t0=Date.now();
+p.id="tbAcilis";p.setAttribute("aria-hidden","true");g.alt=d.alt="";g.src=K+"acilis-"+["forum","blog","bilgin"][y]+".webp";d.src=K+"guc.webp";d.animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:1100,iterations:Infinity,easing:"cubic-bezier(.45,0,.3,1)"});h.appendChild(p);
+var t1=t0+1200;d.onload=function(){t1=Math.min(Date.now(),t0+2500)};(function bak(){var g=Date.now()-t0;if(g>8000||Date.now()-t1>1300&&document.readyState!=="loading"&&!(B&&document.querySelector("#app>.acilis"))){p.animate([{opacity:1},{opacity:0}],{duration:220}).onfinish=function(){p.remove()};p.style.pointerEvents="none";setTimeout(function(){p.remove()},400);return}setTimeout(bak,100)})()})();
+(function(){var a=/^\/forum(\/|$)/.test(location.pathname)?"forum":"blog",u;try{u=sessionStorage.getItem("tbUyg")}catch(e){}addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.tbKur=e});if(u)return;
+function ac(yedek){if(window.tbKurAc)return tbKurAc(a,window.tbKur);var s=document.createElement("script");s.src="/indir/kur.js?v=5";s.onload=function(){tbKurAc(a,window.tbKur)};s.onerror=function(){if(yedek)location.href=yedek};document.head.appendChild(s)}
+document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href]");if(!l||l.pathname!=="/indir/"||l.search||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();ac(l.href)});
+if(/[?&]kur=1/.test(location.search))addEventListener("load",function(){setTimeout(ac,700)})})();
 (function(){var h=document.documentElement,X=h.id==="XF",L={};
 function oku(){try{L=JSON.parse(localStorage.getItem("tbKisi")||"{}")||{}}catch(e){L={}}return L}
 function uygula(){var a=oku(),t=a.tema;a.boy=a.boy||"k";if(a.boy==="n")a.boy="";var s=new Date().getHours(),d;["renk","font","zemin","kose","hareket","boy"].forEach(function(n){a[n]?h.setAttribute("data-"+n,a[n]):h.removeAttribute("data-"+n)});

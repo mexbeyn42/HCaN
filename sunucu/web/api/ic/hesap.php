@@ -44,9 +44,11 @@ function botEngeli(array $m): void {
     $n = q('delete from {bulmaca} where kimlik = ? and zaman between ? and ? and (dogru = 1 or ?)', ms($m, 'bk'), $s - 1800, $s - 3, !$g)->rowCount();
     if (!preg_match('/^[0-9]{1,9}$/D', ms($m, 'bn')) || !str_starts_with(hash('sha256', ms($m, 'bk') . ':' . ms($m, 'bn')), '0000') || $n < 1) throw new Hata('emir: bot korumasi', 'unexpected_failure', 500);
 }
+/** Birkaç dakikalık e-posta adresi mi? (alt alan adları dahil) */
+function geciciPosta(string $e): bool { $d = substr((string) strrchr($e, '@'), 1); foreach (require __DIR__ . '/gecici-posta.php' as $g) if ($d === $g || str_ends_with($d, '.' . $g)) return true; return false; }
 function hesapKayit(array $v): array {
     $e = epostaSade(ms($v, 'email')); $s = ms($v, 'password'); $m = is_array($v['data'] ?? null) ? $v['data'] : [];
-    if (!epostaMi($e)) throw new Hata('Unable to validate email address: invalid format', 'email_address_invalid', 400);
+    if (!epostaMi($e) || geciciPosta($e)) throw new Hata('Unable to validate email address: invalid format', 'email_address_invalid', 400);
     sifreUygun($s); $oz = sifreOz($s); $dogrula = ayar('eposta_dogrulama') !== false;
     if (!kayitAcik()) throw new Hata('Database error saving new user', 'unexpected_failure', 500);
     islem(fn() => botEngeli($m));

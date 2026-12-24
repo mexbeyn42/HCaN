@@ -3,3 +3,7 @@ blog.webmanifest, forum.webmanifest: "Ana ekrana ekle" ile kurulunca çıkan ad,
 Bağımsız Android: ../android/bagimsiz/yap.sh (telefonun web bileşeni; AdSense kuralı gereği reklam yüklenmez).
 Chrome tabanlı Android: UYGULAMA=site ../android/apk.sh (Trusted Web Activity).
 iPhone: profil.py, ana ekran simgesi ekleyen imzasız profil üretir. App Store uygulaması için Mac, Xcode ve ücretli Apple geliştirici hesabı gerekir.
+kur.js: cihazı tanıyıp kurma yolunu yazar; /indir/ sayfası, forum ve blog penceresi (kisisel/on.js açar) ve Bilgin (yama.js ekler) aynı metni kullanır.
+ikon/acilis-*.webp, guc.webp: dönen power işaretli açılış ekranı (kisisel/gecis.js; bağımsız uygulamada AnaEkran.java çizer).
+ikon/imza.svg: Atatürk'ün imzası, yan menülerin altında (Wikimedia Commons, Signature of Mustafa Kemal Atatürk.svg).
+Forum yönetimi: tb_uygulama_giris, tb_uygulama_panel, tb_sifre_kayit, tb_sifre_kayit2, tb_insan_secenek adlı şablon değişiklikleri kisisel/olcu.js ile gecis.js dosyalarını ve şifre alanı ayarlarını ekler.

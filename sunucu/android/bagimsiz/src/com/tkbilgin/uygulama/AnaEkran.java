@@ -1,6 +1,8 @@
 package com.tkbilgin.uygulama;
 
 import android.Manifest;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
@@ -13,10 +15,12 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Message;
+import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.view.animation.PathInterpolator;
 import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.URLUtil;
@@ -44,6 +48,8 @@ public class AnaEkran extends Activity {
     private ProgressBar cubuk;
     private View tamEkran;
     private View perde;
+    private ObjectAnimator donen;
+    private long perdeBas;
     private WebChromeClient.CustomViewCallback tamEkranBitti;
     private ValueCallback<Uri[]> dosyaBekleyen;
 
@@ -77,6 +83,7 @@ public class AnaEkran extends Activity {
     private void webKur() {
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(0x21, 0x21, 0x21));
+        if (Build.VERSION.SDK_INT >= 26) web.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_YES); // şifre kaydetme ve otomatik doldurma
         kok.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
         if (cubuk == null) {
             cubuk = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -105,16 +112,31 @@ public class AnaEkran extends Activity {
 
     /** Site hazır olana kadar boş beyaz sayfa yerine logolu koyu ekran durur. */
     private void perdeAc() {
-        boolean yeni = Build.VERSION.SDK_INT >= 31; // Sistemin açılış ekranındaki simgeyle aynı boy ve yer
         FrameLayout p = new FrameLayout(this);
         p.setBackgroundColor(Color.rgb(0x21, 0x21, 0x21));
         p.setClickable(true);
+        FrameLayout k = new FrameLayout(this); // 288 dp kare; ortasında 138 dp genişlikte logo (ölçüler sunucu/android/ikon.py çıktısından)
+        float d = getResources().getDisplayMetrics().density, en = 288 * .48f * d;
+        int b = Math.round(288 * d), boy = Math.round(en * .1927f);
         ImageView g = new ImageView(this);
-        g.setImageResource(yeni ? R.drawable.acilis_kare : R.drawable.acilis);
-        int b = yeni ? Math.round(288 * getResources().getDisplayMetrics().density) : FrameLayout.LayoutParams.WRAP_CONTENT;
-        p.addView(g, new FrameLayout.LayoutParams(b, b, Gravity.CENTER));
+        g.setImageResource(R.drawable.acilis_logo);
+        k.addView(g, new FrameLayout.LayoutParams(b, b));
+        ImageView i = new ImageView(this); // şeridin sağındaki power işareti sürekli döner
+        i.setImageResource(R.drawable.guc);
+        FrameLayout.LayoutParams o = new FrameLayout.LayoutParams(boy, boy);
+        o.leftMargin = Math.round((b - en) / 2 + en * .7799f);
+        o.topMargin = Math.round((b - en * .9655f) / 2 + en * .7566f);
+        k.addView(i, o);
+        ObjectAnimator tur = ObjectAnimator.ofFloat(i, "rotation", 0f, 360f);
+        tur.setDuration(1100);
+        tur.setRepeatCount(ValueAnimator.INFINITE);
+        tur.setInterpolator(new PathInterpolator(.45f, 0f, .3f, 1f));
+        tur.start();
+        donen = tur;
+        p.addView(k, new FrameLayout.LayoutParams(b, b, Gravity.CENTER));
         kok.addView(p, new FrameLayout.LayoutParams(-1, -1));
         perde = p;
+        perdeBas = SystemClock.uptimeMillis();
         p.postDelayed(this::perdeKapat, 45000);
     }
 
@@ -122,14 +144,14 @@ public class AnaEkran extends Activity {
         final View p = perde;
         if (p == null) return;
         perde = null;
-        p.animate().alpha(0f).setDuration(200).withEndAction(() -> kok.removeView(p)).start();
+        p.animate().alpha(0f).setDuration(200).withEndAction(() -> { kok.removeView(p); if (donen != null) { donen.cancel(); donen = null; } }).start();
     }
 
     private void perdeYokla() {
         if (perde == null) return;
         web.evaluateJavascript("(document.readyState==='complete'||performance.getEntriesByName('first-contentful-paint').length>0)&&!document.querySelector('#app>.acilis')", s -> {
             if (perde == null) return;
-            if ("true".equals(s)) perde.postDelayed(this::perdeKapat, 250);
+            if ("true".equals(s)) perde.postDelayed(this::perdeKapat, Math.max(250, perdeBas + 1300 - SystemClock.uptimeMillis())); // işaret en az bir tur atsın
             else perde.postDelayed(this::perdeYokla, 150);
         });
     }

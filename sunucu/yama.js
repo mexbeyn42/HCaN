@@ -41,14 +41,17 @@ for (const b of ["180", "192", "512", "maske-512"]) fs.copyFileSync(path.join(__
 yama("index.html", [["ikon/okul3-apple-180.png", "ikon/bilgin-180.png"], [`<link rel="icon" type="image/png" href="ikon/okul3-192.png">`, `<link rel="icon" type="image/png" href="ikon/bilgin-192.png?v=3">`]]);
 // Varsayılan boyut "Küçük"; uygulama olarak açılınca bütün telefonlarda aynı ölçü. Satır içi betiğin izin özeti yenilenir.
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = h.match(/<script>([\s\S]*?)<\/script>/)[1];
-  const y = e.replace(`{ k: .8, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")]`, `{ n: .9, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")] || .8`) + fs.readFileSync(path.join(__dirname, "kisisel/olcu.js"), "utf8");
+  const y = e.replace(`{ k: .8, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")]`, `{ n: .9, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")] || .8`) + ["olcu", "gecis"].map(x => fs.readFileSync(path.join(__dirname, `kisisel/${x}.js`), "utf8")).join("");
   if (!h.includes(oz(e)) || !y.includes("n: .9")) throw new Error("index.html: satır içi betik bulunamadı"); yaz("index.html", h.replace(e, () => y).replace(oz(e), () => oz(y))); }
 yama("uygulama.js", [[`{ k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9`, `{ n: .9, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .8`]]);
 yama("kisisel.js", [[`["k", "Küçük"], ["", "Normal"]`, `["k", "Küçük"], ["n", "Normal"]`], [`v === "light" ? "" : v; };`, `v === "light" ? "" : k === "sinif4-yazi" && !v ? "k" : v; };`]]);
 yama("manifest.webmanifest", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=3"], ["ikon/okul3-512.png", "ikon/bilgin-512.png?v=3"], ["ikon/okul4-maske-512.png", "ikon/bilgin-maske-512.png?v=3"], [`"background_color": "#eaf0f7"`, `"background_color": "#212121"`]]);
+for (const x of ["acilis-bilgin.webp", "guc.webp", "imza.svg"]) fs.copyFileSync(path.join(__dirname, "uygulamalar/ikon", x), path.join(K, "ikon", x)); // dönen işaretli açılış ekranı (kisisel/gecis.js)
 for (const x of ["okul3-apple-180.png", "okul3-512.png", "okul4-maske-512.png"]) fs.unlinkSync(path.join(K, "ikon", x));
 fs.appendFileSync(path.join(K, "stil.css"), `
-@media (display-mode:standalone){#app>.acilis{position:fixed;inset:0;z-index:99;min-height:0;background:#212121 url(ikon/bilgin-512.png) center/min(58vw,240px) no-repeat;opacity:1;animation:none}#app>.acilis>:not(.gizli){visibility:hidden}}
+#hf{padding:10px 12px}
+#app .kut>h3:not(:first-child){margin:14px 0 4px!important;padding:6px 12px!important}
+#ust #zp>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 6px 5px 14px}
 `);
 yama("sw.js", [
   ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
@@ -63,6 +66,8 @@ for (const f of fs.readdirSync(K).filter(f => f.endsWith(".js"))) {
     .replace(/^ *\/\/ .*(supabase|github).*$/gim, m => m.replace(/ \(supabase\/kurulum\.sql\)| \(metni Supabase'deki "Magic Link" şablonunda\)|;? ?bağlantı ayar\.js içindedir/g, "").replace(/ Sunucu tarafı: supabase\/kurulum\.sql\./, "").replace(/^\/\/ Sunucu tarafı: supabase\/kurulum\.sql\./, "// Sunucu tarafı: api klasörü.").replace(/Supabase Realtime/, "kısa aralıklı yoklama").replace(/Supabase'de/, "sunucuda").replace(/Supabase/g, "Sunucu"));
   if (y !== s) yaz(f, y);
 }
+ara("uyelik.js", "function kurAdim() {", "const kurIc = ", "");
+yaz("uyelik.js", fs.readFileSync(path.join(__dirname, "uygulamalar/kur.js"), "utf8") + oku("uyelik.js"));
 yama("uyelik.js", [
   ["Bilgiler uygulamanın Supabase veritabanında durur", "Bilgiler bu sitenin kendi sunucusundaki veritabanında durur"],
   // Yeni sürüm arkada inince eski kopya ekranda kalmasın: panelde ya da uygulama arkadayken kendisi yenilenir, yoksa düğme çıkar (yarım kalan test ya da mesaj silinmesin).
@@ -72,9 +77,9 @@ yama("uyelik.js", [
     if ((document.hidden || /^#panel/.test(location.hash)) && !yaziyor() && !app.querySelector("#soru,#tek,.oy-saha")) return location.reload();
     const d = document.createElement("button"); d.type = "button"; d.id = "yenisur"; d.className = "pri"; d.textContent = "Yeni sürüm hazır. Yenile"; d.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;box-shadow:0 4px 16px #0006"; d.onclick = () => location.reload(); document.body.append(d);
   });`],
-  // Yeni adresi açan uygulama (sunucu/android) eskisinden ayrıdır, yan yana kurulabilir.
-  ["Bilgin.apk?v=6", "Bilgin.apk?v=9"],
-  ["<li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li>", "<li>Siyah simgesinde turuncu <b>BİLGİN</b> yazan yeni uygulama iner. Eski Bilgin'i kaldırabilirsin; ilerlemen hesabında durur.</li>"],
+  // Kurma yardımı /indir/ sayfasıyla aynı metinden gelir (uygulamalar/kur.js); uygulamanın içinde gösterilmez.
+  ["const kurulu = () => ", `const kurulu = () => /TekBilgin\\//.test(navigator.userAgent) || (() => { try { return sessionStorage.getItem("tbUyg"); } catch { return null; } })() || `],
+  ["</button>${kurAdim()}`;", "</button>${tbKurHtml(\"bilgin\")}<p><a href=\"https://www.tkbilgin.com/indir/#bilgin\">Bütün uygulamalar ve cihazlar</a></p>`;"],
   // E-postadaki bağlantı önce oturuma çevrilir; olmazsa nedeni yazılır.
   [`  const tur = GELEN.get("type"); let mesaj = "", hata = 0;`, `  const tur = GELEN.get("type"); let mesaj = "", hata = 0;\n  if (SB && GELEN.get("access_token")) { await SB.auth.getSession(); const h = SB.auth.baglantiSorunu(); if (h) { GELEN.delete("access_token"); GELEN.set("error", h); } }`],
   [`"Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`, `GELEN.get("error") === "ag" ? "İnternet bağlantısı yok. Bağlanınca e-postadaki bağlantıya yeniden dokun." : "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`],

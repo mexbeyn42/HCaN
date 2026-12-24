@@ -4,7 +4,7 @@ import os, plistlib, sys, uuid
 K = os.path.dirname(os.path.abspath(__file__)); c = sys.argv[1]; os.makedirs(c, exist_ok=True)
 kimlik = lambda a: str(uuid.uuid5(uuid.NAMESPACE_URL, "https://www.tkbilgin.com/#" + a)).upper()
 B = "https://www.tkbilgin.com/"
-for tur, dosya, ad, yol, no, ek in (("blog", "TekBilgin", "Tek Bilgin", B, "com.tkbilgin.iphone", ""), ("forum", "TekBilgin-Forum", "Tek Bilgin Forum", B + "forum/", "com.tkbilgin.iphone-forum", "forum-"),
+for tur, dosya, ad, yol, no, ek in (("blog", "TekBilgin", "Blog", B, "com.tkbilgin.iphone", ""), ("forum", "TekBilgin-Forum", "Forum", B + "forum/", "com.tkbilgin.iphone-forum", "forum-"),
                                     ("bilgin", "Bilgin", "Bilgin", "https://bilgin.tkbilgin.com/", "com.tkbilgin.iphone-bilgin", "bilgin-")):
     s = open(os.path.join(K, "ikon", tur + "-180.png"), "rb").read()
     plistlib.dump({
