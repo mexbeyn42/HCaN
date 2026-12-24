@@ -55,7 +55,9 @@ add_action( 'tbk_temizlik', function () {
 			$boy = 'SELECT SUM(data_length + index_length) FROM information_schema.tables WHERE table_schema = DATABASE()';
 			TB_Olcer::boy( 'forum', array( 'vt' => (int) $vt->query( $boy )->fetch_row()[0] ) );
 			TB_Olcer::boy( 'wp', array( 'vt' => (int) $GLOBALS['wpdb']->get_var( $boy ) ) );
-			TB_Olcer::tara();
+			if ( ( TB_Olcer::oku( TB_Olcer::BOY )['wp']['z'] ?? 0 ) < time() - 21000 ) {
+				TB_Olcer::tara(); // Klasör taraması günde 4 kez yeter.
+			}
 		}
 		$vt->close();
 	} catch ( Throwable $h ) {

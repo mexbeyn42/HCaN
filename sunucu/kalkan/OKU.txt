@@ -8,7 +8,7 @@ kok.htaccess          kök .htaccess'e, forum.htaccess forum/.htaccess'in başı
 Acil kapatma: bilgin-kalkan klasörüne KAPAT adlı boş dosya koy. Önceki dosyalar: bilgin-tasima/kalkan-oncesi/.
 XenForo'nun kendi dosyalarına dokunulmaz; yalnız config.php ayarı kullanılır.
 
-forum-eklentisi/      Forum yönetim panelindeki "Kalkan" kutusu ve izleme sayfası (yalnız okur). forum/src/addons/ içine konur, Eklentiler sayfasından kurulur ya da kaldırılır.
+forum-eklentisi/      Forum panelindeki "Kalkan" kutusu ve ana sayfadaki "Sunucu durumu" bölümü. Canlıda eklenti olarak kurulu DEĞİL: şablon, rota, menü ve şablon değişikliği (tb_kalkan_sunucu) kayıtları forumun kendisine (addon_id boş) bağlı. forum/src/addons/TekBilgin/Kalkan altında yalnız Sunucu.php ve Admin/ durur. Yeni kurulumda eklenti gibi kurulup kayıtlar sonra devredilebilir.
 
 olcer.php             bilgin-kalkan/ klasörüne konur. Forum, WordPress ve Bilgin'in işlemci, bellek ve trafik tüketimini sayar; forum panelinin ana sayfasındaki "Sunucu durumu" bölümü bunu gösterir.
 sinir.json            (isteğe bağlı) hosting paketinin sınırları: {"bellek": bayt, "surec": sayı}

@@ -7,7 +7,7 @@ use XF\Template\Templater;
 /** Yönetim panelinin ana sayfasındaki "Sunucu durumu" bölümü. Verileri bilgin-kalkan/olcer.php toplar. */
 class Sunucu
 {
-	const UYGULAMA = ['forum' => 'Forum', 'wp' => 'WordPress', 'bilgin' => 'Bilgin'];
+	const UYGULAMA = ['forum' => 'Forum', 'wp' => 'Blog', 'bilgin' => 'Bilgin'];
 
 	public static function renderBolum($icerik, array $params, Templater $templater)
 	{
@@ -17,7 +17,14 @@ class Sunucu
 		}
 		try
 		{
-			return $templater->renderTemplate('admin:tb_kalkan_sunucu', self::getVeri());
+			// Sonuç bir dakika bellekte tutulur; panel ne kadar yenilenirse yenilensin sunucu yeniden ölçülmez.
+			$veri = apcu_fetch('tbk:sunucu2');
+			if (!is_array($veri))
+			{
+				$veri = self::getVeri();
+				apcu_store('tbk:sunucu2', $veri, 60);
+			}
+			return $templater->renderTemplate('admin:tb_kalkan_sunucu', $veri);
 		}
 		catch (\Throwable $e)
 		{
@@ -199,12 +206,6 @@ class Sunucu
 		$db = \XF::db();
 		$g = $db->fetchPairs("SHOW GLOBAL STATUS WHERE Variable_name IN ('Uptime','Questions','Threads_connected','Threads_running','Slow_queries')");
 		$g += ['Uptime' => 1, 'Questions' => 0, 'Threads_connected' => 0, 'Threads_running' => 0, 'Slow_queries' => 0];
-		$t0 = hrtime(true);
-		for ($i = 0; $i < 10; $i++)
-		{
-			$db->fetchOne('SELECT 1');
-		}
-		$sorgu = (hrtime(true) - $t0) / 1e7;
 		$cpu = preg_match('/model name\s*:\s*(.*)/', (string) @file_get_contents('/proc/cpuinfo'), $m) ? preg_replace('/\((R|TM)\)/', '', $m[1]) : '–';
 		$ay = [
 			'Donanım' => [
@@ -223,7 +224,6 @@ class Sunucu
 				['Saniyede sorgu', self::s($g['Questions'] / max(1, $g['Uptime'])) . ' (bütün siteler)'],
 				['Açık bağlantı', $g['Threads_connected'] . ', çalışan ' . $g['Threads_running']],
 				['Yavaş sorgu', self::s($g['Slow_queries'])],
-				['Sorgu gecikmesi', self::s($sorgu, 2) . ' ms'],
 			],
 		];
 		$l = [['PHP sürümü', PHP_VERSION . ' (' . PHP_SAPI . ')'], ['İstek bellek sınırı', ini_get('memory_limit')], ['İstek süre sınırı', ini_get('max_execution_time') . ' sn']];

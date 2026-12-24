@@ -1,7 +1,7 @@
 <?php
 /**
  * Tek Bilgin ölçer — forum, WordPress ve Bilgin'in ne kadar kaynak harcadığını sayar.
- * Her PHP isteğinin gerçek işlemci süresi, bellek tepesi ve süresi bellekte (APCu) toplanır, dakikada bir olcum.json'a yazılır.
+ * Her PHP isteğinin gerçek işlemci süresi, bellek tepesi ve süresi bellekte (APCu) toplanır, 5 dakikada bir olcum.json'a yazılır (yalnız son 30 saat tutulur).
  * Trafik erişim kaydının yalnız yeni gelen bölümünden okunur. Hata olursa sessizce vazgeçer, siteyi etkilemez.
  */
 if ( class_exists( 'TB_Olcer', false ) ) {
@@ -51,7 +51,7 @@ final class TB_Olcer {
 				if ( isset( $k['m'] ) && $k['m'] > (int) apcu_fetch( "tbo:$s:" . self::$ad . ':x' ) ) {
 					apcu_store( "tbo:$s:" . self::$ad . ':x', $k['m'], 7200 );
 				}
-				if ( $son && apcu_add( 'tbk:olcbos', 1, 60 ) ) {
+				if ( $son && apcu_add( 'tbk:olcbos', 1, 300 ) ) {
 					if ( function_exists( 'litespeed_finish_request' ) ) {
 						litespeed_finish_request();
 					}
@@ -118,7 +118,7 @@ final class TB_Olcer {
 			$d = self::trafik( $d );
 			if ( isset( $d['s'] ) ) {
 				ksort( $d['s'] );
-				$d['s'] = array_slice( $d['s'], -192, null, true );
+				$d['s'] = array_slice( $d['s'], -30, null, true );
 			}
 			return $d;
 		} );

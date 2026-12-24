@@ -79,67 +79,66 @@
 </xf:if>
 ]]></template>
   <template type="admin" title="tb_kalkan_sunucu" version_id="1010070" version_string="1.1.0"><![CDATA[<style>
-.tbs { --tbs-forum: #257de0; --tbs-wp: #f47230; --tbs-bilgin: #00b894; }
-.tbs h3 { margin: 18px 0 8px; font-size: 15px; font-weight: 600; }
-.tbs h3:first-child { margin-top: 0; }
-.tbs h3 small { font-weight: 400; opacity: .7; }
-.tbs-kart { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
-.tbs-kart > div { padding: 9px 11px; border: 1px solid rgba(128, 128, 128, .3); font-size: 13px; }
-.tbs-kart b { display: block; font-size: 21px; line-height: 1.35; }
-.tbs-kart small { display: block; opacity: .75; }
-.tbs-olcu { height: 6px; margin: 5px 0; background: rgba(37, 125, 224, .18); }
-.tbs-olcu i { display: block; height: 100%; background: var(--tbs-forum); border-radius: 0 3px 3px 0; }
+.tbs { --f: #1b64be; --w: #b5480f; --b: #00735c; --lacivert: #12466f; }
+.tbs-kutu { margin: 0 0 14px; border: 1px solid rgba(18, 70, 111, .35); overflow: hidden; }
+.tbs-bas { padding: 8px 11px; background: var(--lacivert); color: #fff; font-size: 15px; font-weight: 600; }
+.tbs-bas small { font-weight: 400; opacity: .85; }
+.tbs-kart { display: flex; flex-wrap: wrap; gap: 1px; background: rgba(18, 70, 111, .25); }
+.tbs-kart > div { flex: 1 1 125px; background: #fff; font-size: 13px; }
+.tbs-kart span { display: block; padding: 5px 11px; background: #dceaf7; color: #12466f; font-weight: 600; }
+.tbs-kart b { display: block; padding: 5px 11px 0; font-size: 20px; line-height: 1.35; }
+.tbs-kart small { display: block; padding: 0 11px 8px; opacity: .75; }
+.tbs-olcu { height: 6px; margin: 4px 11px 5px; background: rgba(27, 100, 190, .18); }
+.tbs-olcu i { display: block; height: 100%; background: var(--f); border-radius: 0 3px 3px 0; }
 .tbs-olcu.is-yuksek { background: rgba(198, 40, 40, .18); }
 .tbs-olcu.is-yuksek i { background: #c62828; }
-.tbs-pay { margin: 8px 0 12px; font-size: 13px; }
-.tbs-serit { display: flex; gap: 2px; height: 14px; margin: 4px 0; }
-.tbs-serit i { min-width: 2px; }
+.tbs .is-forum { --r: var(--f); --a: rgba(27, 100, 190, .06); }
+.tbs .is-wp { --r: var(--w); --a: rgba(181, 72, 15, .06); }
+.tbs .is-bilgin { --r: var(--b); --a: rgba(0, 115, 92, .06); }
+.tbs-serit { display: flex; gap: 2px; height: 12px; min-width: 60px; }
+.tbs-serit i { min-width: 2px; background: var(--r); }
 .tbs-serit i:last-child { border-radius: 0 4px 4px 0; }
-.tbs-ad:before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: var(--r); }
-.tbs-ad { margin-right: 14px; white-space: nowrap; }
-.tbs .is-forum { --r: var(--tbs-forum); }
-.tbs .is-wp { --r: var(--tbs-wp); }
-.tbs .is-bilgin { --r: var(--tbs-bilgin); }
-.tbs-serit i { background: var(--r); }
 .tbs-tablo { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tbs-tablo th, .tbs-tablo td { padding: 6px 4px; border-bottom: 1px solid rgba(128, 128, 128, .22); text-align: right; font-variant-numeric: tabular-nums; }
-.tbs-tablo th:first-child, .tbs-tablo td:first-child { padding-left: 0; text-align: left; }
-.tbs-tablo .tbs-ad { margin: 0; }
-.tbs-tablo .tbs-grup th { padding-top: 12px; font-weight: 600; }
-.tbs-not { margin: 10px 0 0; font-size: 12px; opacity: .8; }
-.tbs details { margin-top: 14px; }
-.tbs summary { padding: 8px 0; font-weight: 600; cursor: pointer; }
+.tbs-tablo th, .tbs-tablo td { padding: 7px 9px; border: 1px solid rgba(18, 70, 111, .16); text-align: right; font-variant-numeric: tabular-nums; }
+.tbs-tablo tr > :first-child { border-left: 0; text-align: left; }
+.tbs-tablo tr > :last-child { border-right: 0; }
+.tbs-tablo tr:last-child > * { border-bottom: 0; }
+.tbs-tablo .tbs-sutun th { padding-top: 8px; padding-bottom: 8px; background: #3d5a73; color: #fff; font-weight: 600; }
+.tbs-tablo .tbs-sutun th[class] { width: 22%; background: var(--r); text-align: center; }
+.tbs-tablo td[class] { background: var(--a); text-align: center; }
+.tbs-tablo .tbs-grup th { background: #dceaf7; color: #12466f; font-weight: 600; }
+.tbs-not { margin: 0; padding: 8px 11px; border-top: 1px solid rgba(18, 70, 111, .16); font-size: 12px; opacity: .85; }
+.tbs details.tbs-kutu { margin-bottom: 0; }
+.tbs summary { cursor: pointer; }
 .tbs-iki td:last-child { overflow-wrap: anywhere; }
 </style>
 <div class="block" id="sunucu-durumu"><div class="block-container">
 	<h2 class="block-header">Sunucu durumu <span class="u-pullRight"><a href="{{ link('index') }}" style="font-size: 13px">Yenile ({$saat})</a></span></h2>
 	<div class="block-body block-row tbs">
+		<div class="tbs-kutu">
+			<div class="tbs-bas">Forum, Blog ve Bilgin <small>son 24 saat</small></div>
+			<table class="tbs-tablo">
+				<tr class="tbs-sutun"><th>Ne harcıyor</th><xf:foreach loop="$uygulamalar" key="$k" value="$ad"><th class="is-{$k}">{$ad}</th></xf:foreach></tr>
+				<tr class="tbs-grup"><th colspan="4">İşlemciyi kim harcıyor</th></tr>
+				<xf:foreach loop="$cubuklar" value="$c">
+					<tr><td>{$c.baslik}<div class="tbs-serit"><xf:foreach loop="$c.parca" key="$k" value="$p"><xf:if is="$p.yuzde > 0"><i class="is-{$k}" style="flex: {$p.en} 1 0" title="{$p.ad} {$p.yazi}"></i></xf:if></xf:foreach></div></td>
+					<xf:foreach loop="$c.parca" key="$k" value="$p"><td class="is-{$k}"><b>{$p.yazi}</b></td></xf:foreach></tr>
+				</xf:foreach>
+				<xf:foreach loop="$tablo" key="$grup" value="$satirlar">
+					<tr class="tbs-grup"><th colspan="4">{$grup}</th></tr>
+					<xf:foreach loop="$satirlar" value="$s">
+						<tr><td>{$s.ad}</td><xf:foreach loop="$s.d" key="$k" value="$d"><td class="is-{$k}">{$d}</td></xf:foreach></tr>
+					</xf:foreach>
+				</xf:foreach>
+			</table>
+			<p class="tbs-not"><xf:if is="$basla">İşlemci ve bellek ölçümü {$basla} tarihinde başladı; ortalamalar o andan beri. </xf:if>Ortalama yükte %100, bir çekirdeğin sürekli dolu olması demektir. Veritabanının kendi işlemci kullanımını hosting ayrı vermez, bu sayılara girmez.</p>
+		</div>
+
 		<xf:macro id="kartlar" arg-baslik="Senin hesabın" arg-alt="" arg-kartlar="{$hesap}" />
 		<xf:macro id="kartlar" arg-baslik="Bütün sunucu" arg-alt="başka sitelerle ortak" arg-kartlar="{$sunucu}" />
 
-		<h3>İşlemciyi kim harcıyor?</h3>
-		<xf:foreach loop="$cubuklar" value="$c">
-			<div class="tbs-pay">
-				{$c.baslik}
-				<div class="tbs-serit"><xf:foreach loop="$c.parca" key="$k" value="$p"><xf:if is="$p.yuzde > 0"><i class="is-{$k}" style="flex: {$p.en} 1 0" title="{$p.ad} {$p.yazi}"></i></xf:if></xf:foreach></div>
-				<xf:foreach loop="$c.parca" key="$k" value="$p"><span class="tbs-ad is-{$k}">{$p.ad} <b>{$p.yazi}</b></span> </xf:foreach>
-			</div>
-		</xf:foreach>
-
-		<h3>Forum, WordPress ve Bilgin <small>son 24 saat</small></h3>
-		<table class="tbs-tablo">
-			<tr><th></th><xf:foreach loop="$uygulamalar" key="$k" value="$ad"><th><span class="tbs-ad is-{$k}">{$ad}</span></th></xf:foreach></tr>
-			<xf:foreach loop="$tablo" key="$grup" value="$satirlar">
-				<tr class="tbs-grup"><th colspan="4">{$grup}</th></tr>
-				<xf:foreach loop="$satirlar" value="$s">
-					<tr><td>{$s.ad}</td><xf:foreach loop="$s.d" value="$d"><td>{$d}</td></xf:foreach></tr>
-				</xf:foreach>
-			</xf:foreach>
-		</table>
-		<p class="tbs-not"><xf:if is="$basla">İşlemci ve bellek ölçümü {$basla} tarihinde başladı; ortalamalar o andan beri. </xf:if>Ortalama yükte %100, bir çekirdeğin sürekli dolu olması demektir. Veritabanının kendi işlemci kullanımını hosting ayrı vermez, bu sayılara girmez.</p>
-
-		<details>
-			<summary>Ayrıntılı sunucu bilgileri</summary>
+		<details class="tbs-kutu">
+			<summary class="tbs-bas">Ayrıntılı sunucu bilgileri</summary>
 			<table class="tbs-tablo tbs-iki">
 				<xf:foreach loop="$ayrinti" key="$grup" value="$satirlar">
 					<tr class="tbs-grup"><th colspan="2">{$grup}</th></tr>
@@ -151,13 +150,15 @@
 </div></div>
 
 <xf:macro id="kartlar" arg-baslik="!" arg-alt="" arg-kartlar="!">
-	<h3>{$baslik} <xf:if is="$alt"><small>{$alt}</small></xf:if></h3>
-	<div class="tbs-kart">
-		<xf:foreach loop="$kartlar" value="$k">
-			<div>{$k.ad}<b>{$k.deger}</b>
-				<xf:if is="$k.oran !== null"><div class="tbs-olcu {{ $k.yuksek ? 'is-yuksek' : '' }}"><i style="width: {$k.oran}%"></i></div></xf:if>
-				<small>{$k.alt}<xf:if is="$k.yuksek">, yüksek</xf:if></small></div>
-		</xf:foreach>
+	<div class="tbs-kutu">
+		<div class="tbs-bas">{$baslik} <small>{$alt}</small></div>
+		<div class="tbs-kart">
+			<xf:foreach loop="$kartlar" value="$k">
+				<div><span>{$k.ad}</span><b>{$k.deger}</b>
+					<xf:if is="$k.oran !== null"><div class="tbs-olcu {{ $k.yuksek ? 'is-yuksek' : '' }}"><i style="width: {$k.oran}%"></i></div></xf:if>
+					<small>{$k.alt}<xf:if is="$k.yuksek">, yüksek</xf:if></small></div>
+			</xf:foreach>
+		</div>
 	</div>
 </xf:macro>
 ]]></template>
