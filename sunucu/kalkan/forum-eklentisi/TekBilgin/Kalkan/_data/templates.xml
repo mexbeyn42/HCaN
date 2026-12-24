@@ -99,11 +99,9 @@
 ]]></template>
   <template type="admin" title="tb_kalkan_sunucu" version_id="1010070" version_string="1.1.0"><![CDATA[<style>
 .tbs { --f: #2a7fc4; --w: #e07a10; --b: #12936f; color: #1c2b39; }
-.tbs-ana { display: flex; align-items: center; gap: 10px; }
-.tbs-ana > a { margin-left: auto; font-size: 13px; }
 .tbs-k { margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--r) 28%, #fff); border-radius: 6px; background: linear-gradient(color-mix(in srgb, var(--r) 22%, #fff), color-mix(in srgb, var(--r) 7%, #fff)); box-shadow: 0 2px 5px rgba(20, 40, 60, .12); }
 .tbs-k:last-child { margin-bottom: 0; }
-.r-1 { --r: #17857a; } .r-2 { --r: #7a4fb5; } .r-3 { --r: #2470b8; } .r-4 { --r: #2a8054; } .r-5 { --r: #b5670f; } .r-6 { --r: #4d6480; }
+.r-1 { --r: #17857a; } .r-2 { --r: #7a4fb5; } .r-3 { --r: #2470b8; } .r-4 { --r: #2a8054; } .r-5 { --r: #b5670f; } .r-6 { --r: #4d6480; } .r-7 { --r: #a83a68; }
 .tbs-k > summary { display: flex; align-items: center; gap: 9px; margin: 4px; padding: 6px 10px 6px 6px; border-radius: 4px; background: linear-gradient(color-mix(in srgb, var(--r) 84%, #fff), var(--r)); box-shadow: 0 1px 3px rgba(20, 40, 60, .3); color: #fff; font-size: 16px; font-weight: 600; line-height: 1.25; list-style: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
 .tbs-k > summary::-webkit-details-marker { display: none; }
 .tbs-k > summary small { font-size: 12px; font-weight: 400; }
@@ -112,7 +110,6 @@
 .tbs-k > summary > span:not(.tbs-ik) { flex: 1; min-width: 0; }
 .tbs-ik { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; border-radius: 5px; background: linear-gradient(145deg, color-mix(in srgb, var(--r) 16%, #fff), color-mix(in srgb, var(--r) 42%, #fff)); box-shadow: 0 1px 3px rgba(20, 40, 60, .25); color: color-mix(in srgb, var(--r) 88%, #000); }
 .tbs-ik svg { width: 21px; height: 21px; }
-.tbs-ana .tbs-ik { --r: #2470b8; width: 38px; height: 38px; } .tbs-ana .tbs-ik svg { width: 25px; height: 25px; }
 .tbs-oyna svg { animation: tbs-oyna .7s cubic-bezier(.3, .7, .3, 1.3); }
 .tbs-oyna.tbs-don svg { animation-name: tbs-don; }
 @keyframes tbs-oyna { 0% { transform: none; } 25% { transform: scale(1.35) rotate(-16deg); } 55% { transform: scale(1.2) rotate(14deg); } 100% { transform: none; } }
@@ -124,6 +121,7 @@
 .tbs-kart > span:not(.tbs-ik) { display: block; margin-top: 6px; }
 .tbs-kart > b { display: block; font-size: 19px; white-space: nowrap; }
 .tbs-kart > b em { font-size: 12px; font-style: normal; font-weight: 400; }
+.tbs-kart > b.tbs-kb { font-size: 15px; white-space: normal; overflow-wrap: anywhere; }
 .tbs-kart > small { display: block; color: #54677a; font-size: 11.5px; overflow-wrap: anywhere; }
 .tbs-olcu { height: 6px; margin: 4px 0; border-radius: 3px; background: color-mix(in srgb, var(--r) 18%, #fff); overflow: hidden; }
 .tbs-olcu i { display: block; height: 100%; background: var(--r); }
@@ -167,13 +165,14 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 .tbs-tablo tr.tbs-dal > td:first-child { padding-left: 53px; } .tbs-tablo .tbs-dal > td > .tbs-ik { left: 24px; } .tbs-tablo .tbs-dal .tbs-ik { width: 21px; height: 21px; } .tbs-dal .tbs-ik svg { width: 14px; height: 14px; }
 .tbs-tablo .tbs-grup th { background: color-mix(in srgb, var(--r) 12%, #fff); font-weight: 600; }
 .tbs-iki td + td { text-align: right; overflow-wrap: anywhere; }
+.tbs-destek { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 10px 10px; }
+.tbs-destek span { padding: 3px 9px; border-radius: 4px; background: #e3f5ec; color: #0b5e44; font-size: 12.5px; } .tbs-destek .yok { background: #fdeaea; color: #a32020; }
 .tbs-not { margin: 0; padding: 7px 4px 0; color: #44566a; font-size: 12px; line-height: 1.45; }
 @media (max-width: 480px) { .tbs-izgara { gap: 5px; } .tbs-izgara:not(.uc) .tbs-kart { padding: 7px 6px 6px; font-size: 12px; } .tbs-izgara:not(.uc) .tbs-kart > b { font-size: 16px; } .tbs-kart > small { font-size: 11px; } }
 @media (max-width: 339px) { .tbs-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .tbs-canli::before, .tbs-oyna svg { animation: none; } }
 </style>
 <div class="block" id="sunucu-durumu"><div class="block-container">
-	<h2 class="block-header tbs-ana"><xf:macro id="ikon" arg-ad="sunucu" />Sunucu durumu <a href="{{ link('index') }}">Yenile ({$saat})</a></h2>
 	<div class="block-body block-row tbs">
 		<details class="tbs-k r-1" id="tbs-canli" open="open" data-v="{{ $canli|json }}" data-temel="{{ $temel|json }}" data-ikon="{$ikon}" data-adres="{$adres}">
 			<summary><xf:macro id="ikon" arg-ad="hiz" /><span>Şu anki durum</span><small class="tbs-canli"></small></summary>
@@ -200,7 +199,7 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 					</xf:foreach>
 				</div>
 				<div class="tbs-kutu"><table class="tbs-tablo">
-					<tr class="tbs-sutun"><th>Kim</th><xf:foreach loop="$gunler" value="$g"><th class="r-2">{$g.kisa}</th></xf:foreach></tr>
+					<tr class="tbs-sutun"><th></th><xf:foreach loop="$gunler" value="$g"><th class="r-2">{$g.kisa}</th></xf:foreach></tr>
 					<xf:foreach loop="$ziyaret" value="$s">
 						<tr class="{{ $s.ic ? 'tbs-dal is-' . $s.ikon : 'tbs-' . $s.q }}"><td><xf:macro id="ikon" arg-ad="{$s.ikon}" />{$s.ad}</td><xf:foreach loop="$s.d" value="$d"><td class="tbs-s"><xf:if is="$s.ic">{$d}<xf:else /><b>{$d}</b></xf:if></td></xf:foreach></tr>
 					</xf:foreach>
@@ -214,8 +213,8 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 			<summary><xf:macro id="ikon" arg-ad="trafik" /><span>Forum, Blog ve Bilgin <small>son 24 saat</small></span></summary>
 			<div class="tbs-ic">
 				<div class="tbs-kutu" style="margin-top: 0"><table class="tbs-tablo">
-					<tr class="tbs-sutun"><th>Ne harcıyor</th><xf:foreach loop="$uygulamalar" key="$k" value="$ad"><th class="is-{$k}">{$ad}</th></xf:foreach></tr>
-					<tr class="tbs-grup"><th colspan="4"><xf:macro id="ikon" arg-ad="islemci" />İşlemciyi kim harcıyor</th></tr>
+					<tr class="tbs-sutun"><th></th><xf:foreach loop="$uygulamalar" key="$k" value="$ad"><th class="is-{$k}">{$ad}</th></xf:foreach></tr>
+					<tr class="tbs-grup"><th colspan="4"><xf:macro id="ikon" arg-ad="islemci" />İşlemci payı</th></tr>
 					<xf:foreach loop="$cubuklar" value="$c">
 						<tr><td>{$c.baslik}<div class="tbs-serit"><xf:foreach loop="$c.parca" key="$k" value="$p"><xf:if is="$p.yuzde > 0"><i class="is-{$k}" style="flex: {$p.en} 1 0" title="{$p.ad} {$p.yazi}"></i></xf:if></xf:foreach></div></td>
 						<xf:foreach loop="$c.parca" key="$k" value="$p"><td class="is-{$k}"><b>{$p.yazi}</b></td></xf:foreach></tr>
@@ -234,6 +233,24 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 		<xf:macro id="kartlar" arg-no="4" arg-ikon="hesap" arg-baslik="Senin hesabın" arg-alt="" arg-kartlar="{$hesap}" />
 		<xf:macro id="kartlar" arg-no="5" arg-ikon="sunucu" arg-baslik="Bütün sunucu" arg-alt="başka sitelerle ortak" arg-kartlar="{$sunucu}" />
 
+		<xf:if is="$ortam">
+		<details class="tbs-k r-7" id="tbs-ortam" open="open">
+			<summary><xf:macro id="ikon" arg-ad="php" /><span>Sunucu ortamı raporu</span></summary>
+			<div class="tbs-ic">
+				<xf:if is="$ortam.durum === 'recommended'"><div class="tbs-durum tbs-d0"><xf:macro id="ikon" arg-ad="tamam" /><span>PHP sürümün öneriliyor; mevcut ve planlanan özellikler sorunsuz çalışır.</span></div>
+				<xf:elseif is="$ortam.durum === 'not_newest'" /><div class="tbs-durum tbs-d1"><xf:macro id="ikon" arg-ad="uyari" /><span>Daha yeni bir PHP öneriliyor: {$ortam.onerilen}</span></div></xf:if>
+				<div class="tbs-izgara"><xf:foreach loop="$ortam.surum" value="$s"><div class="tbs-kart"><xf:macro id="ikon" arg-ad="{$s.0}" /><span>{$s.1}</span><b class="tbs-kb">{$s.2}</b></div></xf:foreach></div>
+				<div class="tbs-kutu"><table class="tbs-tablo tbs-iki">
+					<tr class="tbs-grup"><th colspan="2">PHP sınırları</th></tr>
+					<xf:foreach loop="$ortam.sinir" key="$k" value="$v"><tr><td>{$k}</td><td>{$v}</td></tr></xf:foreach>
+					<xf:foreach loop="$ortam.ek" key="$k" value="$v"><tr><td>{$k}</td><td>{$v}</td></tr></xf:foreach>
+				</table></div>
+				<div class="tbs-kutu"><div class="tbs-alt">Destekler</div><div class="tbs-destek"><xf:foreach loop="$ortam.destek" key="$k" value="$v"><span class="{{ $v ? '' : 'yok' }}">{$k}: {{ $v ? 'var' : 'yok' }}</span></xf:foreach></div></div>
+				<p class="tbs-not"><a href="{{ link('tools/phpinfo') }}" target="_blank">PHP'nin bütün ayarlarını aç</a></p>
+			</div>
+		</details>
+		</xf:if>
+
 		<details class="tbs-k r-6" id="tbs-ayrinti">
 			<summary><xf:macro id="ikon" arg-ad="liste" /><span>Ayrıntılı sunucu bilgileri</span></summary>
 			<div class="tbs-ic"><div class="tbs-kutu" style="margin-top: 0"><table class="tbs-tablo tbs-iki">
@@ -247,7 +264,7 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 </div></div>
 <script src="{$betik}" defer></script>
 
-<xf:macro id="ikon" arg-ad="!"><span class="tbs-ik {{ $ad == 'hiz' ? 'tbs-don' : '' }}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/sunucu.svg') }}?v=2#{$ad}"></use></svg></span></xf:macro>
+<xf:macro id="ikon" arg-ad="!"><span class="tbs-ik {{ $ad == 'hiz' ? 'tbs-don' : '' }}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/sunucu.svg') }}?v=3#{$ad}"></use></svg></span></xf:macro>
 
 <xf:macro id="kartlar" arg-no="!" arg-ikon="!" arg-baslik="!" arg-alt="" arg-kartlar="!">
 	<details class="tbs-k r-{$no}" id="tbs-k{$no}" open="open">

@@ -111,7 +111,7 @@
   var D = document.getElementById("sunucu-durumu"), AN = "tbsAcik", acik = {};
   try { acik = JSON.parse(localStorage.getItem(AN)) || {}; } catch (e) {}
   D.addEventListener("click", function (e) {
-    var h = e.target.closest(".tbs-k > summary, .tbs-kart, .tbs-ana, .tbs-durum"), i = h && h.querySelector(".tbs-ik"); if (!i) return;
+    var h = e.target.closest(".tbs-k > summary, .tbs-kart, .tbs-durum"), i = h && h.querySelector(".tbs-ik"); if (!i) return;
     i.classList.remove("tbs-oyna"); void i.getBoundingClientRect(); i.classList.add("tbs-oyna"); setTimeout(function () { [].forEach.call(D.querySelectorAll(".tbs-oyna"), function (x) { x.classList.remove("tbs-oyna"); }); }, 750);
   });
   [].forEach.call(D.querySelectorAll(".tbs-k"), function (k) {

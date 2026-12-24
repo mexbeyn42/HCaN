@@ -18,17 +18,21 @@ class Sunucu
 		try
 		{
 			// Sonuç bir dakika bellekte tutulur; panel ne kadar yenilenirse yenilensin sunucu yeniden ölçülmez.
-			$veri = apcu_fetch('tbk:sunucu4');
+			$veri = apcu_fetch('tbk:sunucu5');
 			if (!is_array($veri))
 			{
 				$veri = self::getVeri();
-				apcu_store('tbk:sunucu4', $veri, 60);
+				apcu_store('tbk:sunucu5', $veri, 60);
+			}
+			if (!\XF::visitor()->hasAdminPermission('serverInfo'))
+			{
+				$veri['ortam'] = null;
 			}
 			$js = 'js/tekbilgin/sunucu.';
 			$kok = rtrim(\XF::app()->request()->getBasePath(), '/') . '/';
 			$veri += [
 				'canli' => \TB_Olcer::canli(),
-				'ikon' => $kok . $js . 'svg?v=2',
+				'ikon' => $kok . $js . 'svg?v=3',
 				'betik' => $kok . $js . 'js?v=' . (int) @filemtime(\XF::getRootDirectory() . '/' . $js . 'js'),
 				'adres' => $kok . 'index.php?tbcanli=' . \TB_Olcer::canli_jeton(),
 			];
@@ -256,6 +260,23 @@ class Sunucu
 		}
 		$ay['PHP ve önbellek'] = $l;
 
+		// ---- XenForo'nun sunucu ortamı raporu (panelin altındaki bölümün yerine)
+		$r = \XF\Util\Php::getEnvironmentReport();
+		$var = fn($x) => $x ? $x : 'yok';
+		$ortam = [
+			'durum' => $r['phpVersionState'] ?? '',
+			'onerilen' => $r['phpVersionRecommended'] ?? '',
+			'surum' => [
+				['php', 'PHP', $var($r['phpVersion'] ?? '')],
+				['disk', 'MySQL', $var(strtok((string) ($r['mysqlVersion'] ?? ''), ' ')) . (stripos($r['mysqlVersion'] ?? '', 'maria') !== false ? ' MariaDB' : '')],
+				['ag', 'cURL', $var($r['curl_version'] ?? '')],
+				['kalkan', 'OpenSSL', $var(preg_replace('/^OpenSSL\s+(\S+).*/', '$1', (string) ($r['openssl_version'] ?? '')))],
+			],
+			'sinir' => $r['ini'] ?? [],
+			'destek' => ['Imagick' => $r['imagick'] ?? 0, 'EXIF' => $r['exif'] ?? 0, 'GZip' => $r['gzip'] ?? 0, 'gmp' => $r['gmp'] ?? 0, 'intl' => $r['intl'] ?? 0, 'ZipArchive' => $r['zip'] ?? 0],
+			'ek' => ['cURL SSL sürümü' => $var($r['ssl_version'] ?? ''), 'Snuffleupagus' => !empty($r['snuffleupagus']) ? 'Etkin' : 'Kapalı'],
+		];
+
 		// ---- Tekil ziyaretçiler (bilgin-kalkan/ziyaret.php)
 		$gunler = $ziyaret = $z3 = [];
 		$ay3 = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -302,6 +323,7 @@ class Sunucu
 			'uygulamalar' => self::UYGULAMA,
 			'tablo' => $tablo,
 			'ayrinti' => $ay,
+			'ortam' => $ortam,
 			'basla' => $bas > $gunBas + 600 ? (new \DateTime('@' . $bas))->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('d.m.Y H:i') : '',
 			'saat' => (new \DateTime('now', new \DateTimeZone('Europe/Istanbul')))->format('H:i:s'),
 		];

@@ -6,4 +6,8 @@
 
 $1]]></replace>
   </modification>
+  <modification type="admin" template="index" modification_key="tb_yonetim_kaldir" description="Sol menüde yeri olan bölümleri ana sayfadan kaldırır (etkinlikler, dosya kontrolü, eklentiler, istatistikler, ortam raporu)" execution_order="50" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if is="\$(?:stats|envReport|logCounts|fileChecks|installedAddOns)(?: is not empty)?">#]]></find>
+    <replace><![CDATA[<xf:if is="false">]]></replace>
+  </modification>
 </template_modifications>
