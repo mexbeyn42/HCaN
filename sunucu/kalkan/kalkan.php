@@ -270,7 +270,7 @@ JS;
 
 	/** 1: gerçek arama motoru, 0: bilinmiyor, -1: sahte */
 	static function motor_mu( $alan, $ip ) {
-		$k = 'tbk:d:' . $ip;
+		$k = 'tbk:d2:' . $ip;
 		$v = apcu_fetch( $k );
 		if ( false === $v ) {
 			if ( self::say( 'dns', 60 ) > 40 ) {
