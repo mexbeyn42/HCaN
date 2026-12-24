@@ -130,7 +130,7 @@ html[data-theme="dark"] {H} .alven-logo a:before,html[data-theme="dark"] {H} .al
 {oyna(lambda a:Q+' '+WA[a]+':before',lambda a:Q+' '+WA[a]+':after')}html[data-theme="dark"] {Q}{{{hapk}}}
 """
 w+='@media (prefers-reduced-motion:reduce){.alven-header .alven-logo a,.alven-header .alven-logo a:after,.alven-header-actions *:before,.alven-header-actions *:after{animation:none !important}}\n'
-w+=open(S+'gece-wp.css').read()+open(S+'kategori-wp.css').read()
+w+=open(S+'gece-wp.css').read()+open(S+'kategori-wp.css').read()+open(S+'yanmenu-wp.css').read()
 open(S+'wp.css','w').write(w)
 php=r"""<?php
 /**
@@ -146,7 +146,7 @@ add_action( 'wp_head', function () {
 "; // phpcs:ignore
 }, 99 );
 
-// Sitede WordPress'in siyah yönetici çubuğu görünmez (Admin ve Mod üst kutuda); yönetim panelinde durur.
+@@DUYURU@@// Sitede WordPress'in siyah yönetici çubuğu görünmez (Admin ve Mod üst kutuda); yönetim panelinde durur.
 add_filter( 'show_admin_bar', '__return_false', 9999 );
 
 // Tema, görünüm düğmesini çizmeden hemen önce bu kancayı çalıştırır; ek düğmeler oraya eklenir.
@@ -175,7 +175,7 @@ add_action( 'get_template_part_softinays/header/pars-theme-mode-selector', funct
 
 // Ay / güneş düğmesi: tek dokunuşla gece ve gündüz arasında geçer (temanın kendi seçeneğini çalıştırır).
 add_action( 'wp_footer', function () {
-	echo '<script>document.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".alven-header .alven-theme-mode-btn");if(!d)return;var o=document.querySelector(\'.alven-theme-mode-dropdown [data-theme-value="\'+(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")+\'"]\');if(!o)return;e.preventDefault();e.stopImmediatePropagation();o.click()},true);</script>' . "\n"; // phpcs:ignore
+	echo '<script>document.addEventListener("click",function(e){var d=e.target.closest&&e.target.closest(".alven-header .alven-theme-mode-btn");if(!d)return;var o=document.querySelector(\'.alven-theme-mode-dropdown [data-theme-value="\'+(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")+\'"]\');if(!o)return;e.preventDefault();e.stopImmediatePropagation();o.click()},true);var y=document.querySelector(".alven-mobile-menu-footer a[href=\'#\']");if(y)y.href="/iletisim/";document.querySelectorAll(".alven-mobile-menu .nav-link[href]").forEach(function(a){if(a.origin===location.origin&&a.pathname===location.pathname&&a.getAttribute("href")!=="#")a.setAttribute("aria-current","page")});var t=document.querySelectorAll(".alven-ticker-wrapper a");if(t.length)fetch("/wp-json/tekbilgin/v1/son-konular").then(function(r){return r.json()}).then(function(l){l.forEach(function(k,i){if(t[i]&&t[i].href!==k.u){t[i].href=k.u;t[i].textContent=k.b}})}).catch(function(){});</script>' . "\n"; // phpcs:ignore
 }, 99 );
 """
-open(S+'tekbilgin-ust-kisim.php','w').write(php)
+open(S+'tekbilgin-ust-kisim.php','w').write(php.replace('@@DUYURU@@',open(S+'duyuru.php').read()))

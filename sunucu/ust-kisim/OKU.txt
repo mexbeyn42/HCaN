@@ -7,3 +7,5 @@ yap.py stilleri üretir (xf.less ve wp.css yazar).
 Logo: forum/images/tek-bilgin-logo.webp (uygulama/ikon/logo-ust2.webp kopyası).
 Gece görünümü: gece.py (forum renkleri + gece-xf-kural.css) ve gece-wp.css. Önce gece.py, sonra yap.py çalışır.
 "tekbilgin_serit" şablon değişikliği en üstteki Moderatör / Admin şeridini kaldırır; ikisi de üst kutudadır.
+WordPress yan menüsü: yanmenu.py (yap.py'den önce çalışır). Kategori şeridi: kategori-wp.css.
+Duyuru şeridi: duyuru.php; forumun son 10 konusu, TB_DUYURU_HARIC içindeki bölümler hariç. Veritabanı bilgisi dosyada yoktur, forumun kendi ayarından okunur.
