@@ -31,5 +31,5 @@
 - Yedek: `~/bilgin-tasima/25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
 - Etiketsiz 153 eski konuya anahtar kelime eklendi. "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.
 - Duyuru konuları: 196555 (sabit) ve 196596.
-- Silinmedi, kullanıcıya soruldu: cPanel ziyaret istatistikleri (`~/tmp/awstats`, `webalizer`, 1,4 GB).
+- cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.
 - Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.
