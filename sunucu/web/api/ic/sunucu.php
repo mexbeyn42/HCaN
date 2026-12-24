@@ -13,15 +13,28 @@ function sunucuAyrinti(array $u): array {
     // index.php'nin kendi koyduğu sınırlar değil, hostingde ayarlı olan değerler gösterilir.
     $asil = $GLOBALS['asil_ini'] ?? []; $a = fn(string $k) => (string) ($asil[$k] ?? ini_get($k)); $goster = filter_var($a('display_errors'), FILTER_VALIDATE_BOOL);
     $sure = (int) $a('max_execution_time');
-    $B[] = ['ad' => 'PHP ayarları', 'l' => [
+    // "gerek": Bilgin'in gerçek ihtiyacı. En büyük istek 5 MB'lık mesaj ekidir; formlar JSON gider, alan sınırına takılmaz.
+    $yeter = fn(string $k, int $gerek) => iniBoy($k) <= 0 || iniBoy($k) >= $gerek ? 'iyi' : 'kotu'; $curl = function_exists('curl_version') ? curl_version() : []; $var = fn(string ...$k) => array_filter($k, 'extension_loaded') ? 'Evet' : 'Hayır';
+    $gerekli = ['pdo_mysql', 'mbstring', 'openssl', 'curl', 'fileinfo', 'json', 'zlib']; $eksik = array_values(array_filter($gerekli, fn($k) => !extension_loaded($k)));
+    $B[] = ['ad' => 'PHP ortamı', 'ust' => PHP_VERSION_ID >= 80300 && !$eksik ? 'Önerilen PHP sürümüne sahipsin. Bilgin\'in bütün özellikleri bu sunucuda sorunsuz çalışır.' : '', 'l' => [
         ['PHP sürümü', PHP_VERSION . ' (' . PHP_SAPI . ')', PHP_VERSION_ID >= 80300 ? 'iyi' : 'orta'],
-        ['Bellek sınırı (memory_limit)', $a('memory_limit') . ' · Bilgin en çok ' . $b('memory_limit') . ' kullanır', ''],
-        ['Bu isteğin kullandığı bellek', boyYaz(memory_get_peak_usage(true)), ''],
-        ['Çalışma süresi (max_execution_time)', $sure ? "$sure sn" : 'Sınırsız', $sure && $sure <= 300 ? 'iyi' : 'orta'],
-        ['Veri alma süresi (max_input_time)', $ini('max_input_time') . ' sn', ''],
-        ['En büyük istek (post_max_size)', $b('post_max_size'), iniBoy('post_max_size') === 0 || iniBoy('post_max_size') >= 6291456 ? 'iyi' : 'kotu'],
-        ['En büyük dosya (upload_max_filesize)', $b('upload_max_filesize'), ''],
-        ['Form alanı sınırı (max_input_vars)', $ini('max_input_vars'), ''],
+        ['MySQL sürümü', (string) deger('select version()'), 'iyi'],
+        ['PHP memory_limit', $a('memory_limit') . ' · bu sayfa ' . boyYaz(memory_get_peak_usage(true)) . ' kullandı', ($m = (int) ini_parse_quantity($a('memory_limit') ?: '0')) <= 0 || $m >= 67108864 ? 'iyi' : 'orta'],
+        ['PHP post_max_size', $b('post_max_size') . ' · 6 MB yeter', $yeter('post_max_size', 6291456)],
+        ['PHP upload_max_filesize', $b('upload_max_filesize') . ' · Bilgin kullanmaz', ''],
+        ['PHP max_input_vars', $ini('max_input_vars') . ' · Bilgin kullanmaz', ''],
+        ['PHP max_execution_time', $sure ? "$sure sn · 30 sn yeter" : 'Sınırsız', $sure >= 30 && $sure <= 300 ? 'iyi' : 'orta'],
+        ['PHP max_input_time', $ini('max_input_time') . ' sn', ''],
+        ['cURL sürümü', (string) ($curl['version'] ?? 'Yok'), $curl ? 'iyi' : 'kotu'],
+        ['cURL SSL sürümü', (string) ($curl['ssl_version'] ?? 'Yok'), $curl ? 'iyi' : 'kotu'],
+        ['OpenSSL sürümü', defined('OPENSSL_VERSION_TEXT') ? OPENSSL_VERSION_TEXT : 'Yok', defined('OPENSSL_VERSION_TEXT') ? 'iyi' : 'kotu'],
+        ['Snuffleupagus etkin', $var('snuffleupagus'), ''],
+        ['Imagick desteği', $var('imagick'), ''],
+        ['EXIF desteği', $var('exif'), ''],
+        ['GZip desteği', $var('zlib'), extension_loaded('zlib') ? 'iyi' : 'kotu'],
+        ['gmp desteği', $var('gmp'), ''],
+        ['intl desteği', $var('intl'), ''],
+        ['ZipArchive desteği', $var('zip'), ''],
         ['Hataları ziyaretçiye gösterme', $ac($goster), $goster ? 'kotu' : 'iyi'],
         ['Hata kaydı (log_errors)', $ac(filter_var($ini('log_errors'), FILTER_VALIDATE_BOOL)), filter_var($ini('log_errors'), FILTER_VALIDATE_BOOL) ? 'iyi' : 'orta'],
         ['Sunucu saati', date('d.m.Y H:i:s') . ' (İstanbul)', ''],
