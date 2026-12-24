@@ -1,29 +1,25 @@
 <?php
 /**
- * Plugin Name: Tek Bilgin Kalkan
- * Description: Site ve forum için zararlı bot ve trafik koruması. Durumu gösterir, yasakları ve koruma düzeyini yönetir.
- * Version: 1.0
- * Author: Tek Bilgin
+ * Tek Bilgin Kalkan'ın WordPress bağlantısı. Eklenti değildir: wp-config.php, kalkan.php'nin hemen ardından çağırır.
+ * WordPress o anda daha açılmadığı için kancalar $wp_filter dizisine yazılır; WordPress açılırken bunları kendisi devralır.
  */
-defined( 'ABSPATH' ) || exit;
-
-function tbk_var() {
-	return class_exists( 'TB_Kalkan', false );
-}
+$tbk_kanca = static function ( $ad, $is, $sira = 10 ) {
+	$GLOBALS['wp_filter'][ $ad ][ $sira ][] = array( 'function' => $is, 'accepted_args' => 1 );
+};
 
 // Arka arkaya olmayan adres deneyen tarayıcıları yakala.
-add_action( 'template_redirect', function () {
-	if ( tbk_var() && is_404() && ! is_user_logged_in() ) {
+$tbk_kanca( 'template_redirect', function () {
+	if ( class_exists( 'TB_Kalkan', false ) && is_404() && ! is_user_logged_in() ) {
 		TB_Kalkan::bulunamadi();
 	}
 }, 1 );
 
 // Giriş hatası hangi bilginin yanlış olduğunu söylemesin.
-add_filter( 'login_errors', function () {
+$tbk_kanca( 'login_errors', function () {
 	return 'Kullanıcı adı ya da şifre yanlış.';
 } );
 // Kullanıcı adları dışarıya listelenmesin.
-add_filter( 'rest_endpoints', function ( $u ) {
+$tbk_kanca( 'rest_endpoints', function ( $u ) {
 	if ( ! is_user_logged_in() ) {
 		unset( $u['/wp/v2/users'], $u['/wp/v2/users/(?P<id>[\d]+)'] );
 	}
@@ -31,7 +27,7 @@ add_filter( 'rest_endpoints', function ( $u ) {
 } );
 
 // Forumdaki Bot Tracker eklentisi eski kayıtlarını kendisi silmiyor: onun kendi "gün" ayarına göre temizle.
-add_action( 'tbk_temizlik', function () {
+$tbk_kanca( 'tbk_temizlik', function () {
 	try {
 		$ayar = ( static function () {
 			$config = array();
@@ -69,21 +65,9 @@ add_action( 'tbk_temizlik', function () {
 	}
 	mysqli_report( MYSQLI_REPORT_OFF );
 } );
-add_action( 'init', function () {
+$tbk_kanca( 'init', function () {
 	if ( ! wp_next_scheduled( 'tbk_temizlik' ) ) {
 		wp_schedule_event( time() + 300, 'hourly', 'tbk_temizlik' );
 	}
 } );
-register_deactivation_hook( __FILE__, function () {
-	wp_clear_scheduled_hook( 'tbk_temizlik' );
-} );
-
-add_action( 'admin_menu', function () {
-	add_menu_page( 'Kalkan', 'Kalkan', 'manage_options', 'tb-kalkan', 'tbk_panel', 'dashicons-shield', 3 );
-} );
-
-/** Ayar yeri forumdur; burada yalnız yol gösterilir. */
-function tbk_panel() {
-	$a = home_url( '/forum/admin.php?tb-kalkan/' );
-	echo '<div class="wrap"><h1>Tek Bilgin Kalkan</h1><p>Kalkan artık forum yönetim panelinden yönetiliyor. Oradaki kurallar blogu, forumu ve Bilgin\'i birlikte korur.</p><p><a class="button button-primary" href="' . esc_url( $a ) . '">Kalkan\'ı forumda aç</a> <a class="button" href="' . esc_url( $a . 'ayar' ) . '">Ayarlar ve kurallar</a></p></div>';
-}
+unset( $tbk_kanca );

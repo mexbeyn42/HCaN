@@ -1,7 +1,7 @@
 Tek Bilgin Kalkan: site ve forum için bot ve zararlı trafik koruması + forumda ziyaretçi önbelleği.
 
 kalkan.php            /home/KULLANICI/bilgin-kalkan/ (web dışında). wp-config.php ve forum/src/config.php'nin başında/sonunda çağrılır.
-tekbilgin-kalkan.php  WordPress eklentisi: saatlik temizlik ve ülke verisi tazeleme; ayar sayfası forumdadır, burada yalnız bağlantısı var.
+wordpress.php         bilgin-kalkan/ klasörüne konur; wp-config.php kalkan.php'den hemen sonra çağırır. Eklenti DEĞİLDİR: olmayan adres tarayanları yakalar, kullanıcı adlarını gizler, saatlik temizliği yapar.
 onbellek.php          forum/src/config.php sonuna eklenen bölüm (KULLANICI yerine hesap adı yazılır).
 kok.htaccess          kök .htaccess'e, forum.htaccess forum/.htaccess'in başına eklenir. robots.txt köke konur.
 

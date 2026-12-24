@@ -360,7 +360,7 @@ final class TB_Kalkan {
 	static function dogrula( $neden ) {
 		$z = self::ayar()['zorluk'];
 		$t = time() . '.' . ( array( 'kolay' => 12, 'zor' => 15 )[ $z ] ?? 14 ); // baştaki sıfır bit sayısı
-		$s = self::imza( 'soru|' . $t . '|' . self::kimlik( self::$ip ) );
+		$s = self::imza( 'soru|' . $t . '|' . self::ag( self::$ip ) );
 		self::kaydet( 'dogrulama', $neden );
 		self::ulke_say( true );
 		$js = <<<'JS'
@@ -387,7 +387,7 @@ JS;
 			}
 		}
 		$c = (string) ( $_COOKIE['tbc'] ?? '' );
-		if ( preg_match( '~^((\d{10})\.(1[2-5])\.([0-9a-f]{32}))\.(\d{1,8})$~', $c, $m ) && abs( time() - $m[2] ) < 300 && hash_equals( self::imza( 'soru|' . $m[2] . '.' . $m[3] . '|' . self::kimlik( self::$ip ) ), $m[4] ) ) {
+		if ( preg_match( '~^((\d{10})\.(1[2-5])\.([0-9a-f]{32}))\.(\d{1,8})$~', $c, $m ) && abs( time() - $m[2] ) < 300 && hash_equals( self::imza( 'soru|' . $m[2] . '.' . $m[3] . '|' . self::ag( self::$ip ) ), $m[4] ) ) {
 			$h = hash( 'sha256', $m[1] . '.' . $m[5], true );
 			if ( "\0" === $h[0] && ord( $h[1] ) < ( 1 << ( 16 - (int) $m[3] ) ) && (int) apcu_inc( 'tbk:k:' . $m[4], 1, $ok, 600 ) <= 6 ) {
 				$i = bin2hex( random_bytes( 6 ) );
@@ -580,6 +580,9 @@ JS;
 		}
 		if ( ! $uye && 'dogrula' === $kural && 'wp-login.php' === $betik && 'postpass' !== ( $_GET['action'] ?? '' ) && '' === ( $gecis = $gecis ?? self::gecis( $ajan ) ) ) {
 			'GET' === $yon ? self::dogrula( $neden ) : self::engelle( 'doğrulamasız form' );
+		}
+		if ( ! $uye && 'dogrula' === $kural && 'POST' === $yon && in_array( $betik, array( 'xmlrpc.php', 'wp-comments-post.php' ), true ) && '' === ( $gecis = $gecis ?? self::gecis( $ajan ) ) ) {
+			self::engelle( 'doğrulamasız form' );
 		}
 		if ( ! $uye && 'dogrula' === $kural && 'POST' === $yon && preg_match( '~^/forum/(index\.php\?)?(login|register|lost-password|misc/contact|cesitli/contact)~', $adres ) && '' === ( $gecis = $gecis ?? self::gecis( $ajan ) ) ) {
 			self::engelle( 'doğrulamasız form' );
