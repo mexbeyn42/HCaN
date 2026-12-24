@@ -1,0 +1,33 @@
+<?php
+/**
+ * Plugin Name: Tek Bilgin Üst Kısım
+ * Description: Site başlığını renkli simgeli yeni görünüme çevirir (forumla aynı). Eski görünüme dönmek için eklentiyi kapatman yeter; tema dosyaları değişmez.
+ * Version: 1.0
+ * Requires PHP: 7.4
+ */
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'wp_head', function () {
+	echo '<style id="tekbilgin-ust-kisim">' . file_get_contents( __DIR__ . '/ust-kisim.css' ) . "</style>
+"; // phpcs:ignore
+}, 99 );
+
+// Tema, görünüm düğmesini çizmeden hemen önce bu kancayı çalıştırır; ek düğmeler oraya eklenir.
+add_action( 'get_template_part_softinays/header/pars-theme-mode-selector', function () {
+	static $bir = false;
+	if ( $bir || is_admin() ) { return; }
+	$bir = true;
+	$d = function ( $adres, $sinif, $ad, $ic = '', $ek = '' ) {
+		printf( '<a href="%s" class="tb-d %s" title="%3$s" aria-label="%3$s"%4$s>%5$s</a>', esc_url( $adres ), esc_attr( $sinif ), esc_attr( $ad ), $ek, $ic ); // phpcs:ignore
+	};
+	$d( home_url( '/iletisim/' ), 'tb-zarf', 'İletişim' );
+	$d( home_url( '/forum/neler-yeni/mesajlar/' ), 'tb-belge', 'Forumdaki yeni mesajlar' );
+	if ( ! is_user_logged_in() ) { $d( home_url( '/forum/login/' ), 'tb-giris', 'Foruma giriş yap' ); return; }
+	$yonetici = current_user_can( 'manage_options' );
+	if ( $yonetici ) { $d( admin_url(), 'tb-kalkan', 'Yönetim paneli', '<span class="tb-ad">Admin</span>' ); }
+	$uye   = wp_get_current_user();
+	$resim = get_avatar( $uye->ID, 84, '', '' );
+	// Avatarlar kapalıysa yöneticide site simgesi, diğer üyelerde baş harf görünür.
+	if ( ! $resim && $yonetici && get_site_icon_url( 96 ) ) { $resim = '<img src="' . esc_url( get_site_icon_url( 96 ) ) . '" alt="" width="34" height="34">'; }
+	$d( get_edit_profile_url(), 'tb-uye' . ( $yonetici ? ' tb-tac' : '' ), $uye->display_name, $resim ? $resim : '<b>' . esc_html( mb_strtoupper( mb_substr( $uye->display_name, 0, 1 ) ) ) . '</b>' );
+} );

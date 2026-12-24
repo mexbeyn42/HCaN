@@ -1,0 +1,6 @@
+Forum (XenForo) ve WordPress için Bilgin görünümlü üst kısım.
+WordPress: tekbilgin-ust-kisim klasörü bir eklentidir; kapatınca eski başlık döner.
+Forum: forum-extra.less içeriği temadaki extra.less şablonunun sonundadır (BAŞI / SONU işaretli),
+forum-dugmeler.html ise "tekbilgin_ust_kisim" adlı şablon değişikliğiyle PAGE_CONTAINER içine girer.
+Çekirdek dosyalara dokunulmaz. Kaldırmak için şablon değişikliğini kapat, işaretli bölümü sil.
+yap.py stilleri üretir (xf.less ve wp.css yazar).

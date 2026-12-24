@@ -1,0 +1,9 @@
+						<a href="{{ link('whats-new') }}" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--whatsnew" title="{{ phrase('whats_new')|for_attr }}" aria-label="{{ phrase('whats_new')|for_attr }}"><i aria-hidden="true"></i></a>
+						<xf:if is="$xf.visitor.canChangeStyleVariation($xf.style)">
+							<a href="{{ link('misc/style-variation') }}" rel="nofollow" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--palet" data-xf-click="overlay" title="{{ phrase('style_variation')|for_attr }}" aria-label="{{ phrase('style_variation')|for_attr }}"><i aria-hidden="true"></i></a>
+						<xf:elseif is="$xf.visitor.canChangeStyle()" />
+							<a href="{{ link('misc/style') }}" rel="nofollow" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--palet" data-xf-click="overlay" title="{{ phrase('style_chooser')|for_attr }}" aria-label="{{ phrase('style_chooser')|for_attr }}"><i aria-hidden="true"></i></a>
+						</xf:if>
+						<xf:if is="$xf.visitor.is_admin">
+							<a href="{{ base_url('admin.php') }}" target="_blank" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--yonetim" title="{{ phrase('admin_control_panel')|for_attr }}"><i aria-hidden="true"></i><span class="p-navgroup-linkText">Admin</span></a>
+						</xf:if>
