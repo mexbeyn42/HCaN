@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="tb_benzer" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:set var="$tbB" value="{{ tb_benzer($thread) }}" />
+<xf:if is="$tbB">
+<xf:css src="tb_benzer.less" />
+<div class="block tbz">
+	<div class="block-container">
+		<div class="block-tabHeader tabs hScroller" data-xf-init="tabs h-scroller" role="tablist">
+			<span class="hScroller-scroll">
+				<xf:foreach loop="$tbB" key="$k" value="$l" i="$i"><a href="{{ link('threads', $thread) }}" class="tabs-tab {{ $i == 1 ? 'is-active' : '' }}" role="tab" tabindex="0" id="tbz-s-{$k}" aria-controls="tbz-{$k}">{{ phrase_dynamic('tb_benzer_' . $k) }}</a></xf:foreach>
+			</span>
+		</div>
+		<div class="tabPanes">
+			<xf:foreach loop="$tbB" key="$k" value="$l" i="$i">
+				<div class="{{ $i == 1 ? 'is-active' : '' }}" role="tabpanel" id="tbz-{$k}" aria-labelledby="tbz-s-{$k}">
+					<xf:foreach loop="$l" value="$x">
+						<xf:set var="$t" value="{$x.t}" />
+						<article class="tbz-o">
+							<a href="{{ link('threads', $t) }}" class="tbz-k" tabindex="-1" aria-hidden="true"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="" width="96" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></a>
+							<div class="tbz-m">
+								<h3><xf:if is="$t.prefix_id">{{ prefix('thread', $t) }}</xf:if><a href="{{ link('threads', $t) }}">{$t.title}</a></h3>
+								<ul><li><xf:fa icon="fa-user" /> <xf:username user="{$t.User}" defaultname="{$t.username}" notooltip="true" /></li><li><xf:fa icon="fa-comment" /> {$t.reply_count|number_short}</li><li><xf:fa icon="fa-eye" /> {$t.view_count|number_short}</li><li class="tbz-d"><xf:date time="{$t.post_date}" /></li></ul>
+							</div>
+						</article>
+					</xf:foreach>
+				</div>
+			</xf:foreach>
+		</div>
+	</div>
+</div>
+</xf:if>
+]]></template>
+  <template type="public" title="tb_benzer.less" version_id="1000070" version_string="1.0.0"><![CDATA[.tbz .tabPanes > div { display: none; }
+.tbz .tabPanes > div.is-active { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tbz-o { display: flex; gap: 12px; padding: 10px 12px; border-bottom: 1px solid rgba(120,130,150,.2); }
+.tbz-o:nth-child(odd) { border-right: 1px solid rgba(120,130,150,.2); }
+.tbz-o:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+.tbz-k { position: relative; flex: 0 0 96px; width: 96px; height: 60px; overflow: hidden; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: linear-gradient(135deg, #243240, #1f6fb2); color: #fff; font-size: 24px; font-weight: 700; }
+.tbz-k:hover { text-decoration: none; }
+.tbz-k img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tbz-m { flex: 1 1 auto; min-width: 0; }
+.tbz-m h3 { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tbz-m h3 a:not(.labelLink) { color: inherit; }
+.tbz-m ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; }
+.tbz-m li a { display: inline-block; min-height: 24px; line-height: 24px; }
+.tbz-m li { line-height: 24px; white-space: nowrap; }
+@media (max-width: 650px) {
+	.tbz .tabPanes > div.is-active { grid-template-columns: minmax(0, 1fr); }
+	.tbz-o:nth-child(odd) { border-right: 0; }
+	.tbz-k { flex-basis: 84px; width: 84px; height: 56px; }
+	.tbz-m ul { gap: 0 10px; }
+}
+]]></template>
+</templates>

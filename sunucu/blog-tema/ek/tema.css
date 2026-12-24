@@ -159,7 +159,8 @@ html[data-theme=dark] body{background:radial-gradient(circle at 12px 12px,rgba(2
 .tba-k { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
 .tba-k a { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(120,130,150,.35); border-radius: 6px; }
 .tba-k svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tba-l { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 14px; }
+.tba-l { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
+@media (max-width: 620px) { .tba-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tba-l h2 { margin: 0 0 4px; font-size: 17px; font-weight: 500; }
 .tba-l a { display: block; position: relative; padding: 6px 0 6px 16px; }
 .tba-l a:before { position: absolute; left: 0; }

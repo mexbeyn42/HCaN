@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbBenzerAdet" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>6</default_value>
+    <edit_format_params>min=3
+max=10</edit_format_params>
+    <relation group_id="tbBenzer" display_order="10"/>
+  </option>
+</options>

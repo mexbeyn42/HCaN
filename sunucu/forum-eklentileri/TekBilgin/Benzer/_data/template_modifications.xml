@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="thread_view" modification_key="tb_benzer" description="[Tek Benzer Konular]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:extension id="below_quick_reply"></xf:extension>]]></find>
+    <replace><![CDATA[<xf:extension id="below_quick_reply"></xf:extension>
+<xf:include template="tb_benzer" />]]></replace>
+  </modification>
+</template_modifications>

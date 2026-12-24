@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="tb_rozet_profil" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:set var="$tbR" value="{{ tb_rozet($user) }}" />
+<xf:if is="$tbR">
+<xf:css src="tb_rozet.less" />
+<xf:set var="$tbS" value="{{ base_url('js/tekbilgin/rozet.svg?v=1') }}" />
+<div class="tbr">
+	<section class="tbr-ust tbr-s{$tbR.no}">
+		<span class="tbr-i tbr-buyuk"><svg aria-hidden="true"><use href="{$tbS}#s{$tbR.no}"></use></svg></span>
+		<div>
+			<h2>{$tbR.seviye} <small>{$tbR.puan|number} puan · {$tbR.kazanilan}/10 rozet</small></h2>
+			<div class="tbr-c"><i style="width:{$tbR.ilerleme}%"></i></div>
+			<p><xf:if is="$tbR.sonraki">{$tbR.sonraki} seviyesine {$tbR.kalan|number} puan kaldı.<xf:else />En yüksek seviyeye ulaştı.</xf:if></p>
+		</div>
+		<xf:if is="$tbR.ozel"><ul class="tbr-ozel"><xf:foreach loop="$tbR.ozel" value="$x"><li><i class="tbr-i tbr-{$x.k}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i>{$x.ad}</li></xf:foreach></ul></xf:if>
+	</section>
+	<h3>Başarı rozetleri</h3>
+	<ul class="tbr-g">
+		<xf:foreach loop="$tbR.rozet" value="$x"><li class="tbr-d{$x.d}"><i class="tbr-i tbr-d{$x.d}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i><b>{$x.ad}</b><span>{{ $x.duzey ?: 'Bronz için' }} · {$x.yazi}</span><div class="tbr-c"><i style="width:{$x.yuzde}%"></i></div></li></xf:foreach>
+	</ul>
+	<h3>Seviye yolu</h3>
+	<ol class="tbr-y"><xf:foreach loop="$tbR.basamak" value="$x"><li class="{{ $x.var ? 'var' : '' }} tbr-s{$x.no}"><i class="tbr-i"><svg aria-hidden="true"><use href="{$tbS}#s{$x.no}"></use></svg></i><b>{$x.ad}</b><span>{{ $x.var ? 'Kazanıldı' : $x.puan . ' puanda' }}</span></li></xf:foreach></ol>
+	<xf:set var="$tbK" value="{{ tb_uye_konu($user) }}" />
+	<xf:if is="$tbK">
+		<h3>En çok okunan konuları</h3>
+		<ul class="tbr-k"><xf:foreach loop="$tbK" value="$t"><li><a href="{{ link('threads', $t) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><span><xf:fa icon="fa-eye" /> {$t.view_count|number_short} · <xf:fa icon="fa-comment" /> {$t.reply_count|number_short}</span></li></xf:foreach></ul>
+	</xf:if>
+</div>
+</xf:if>
+]]></template>
+  <template type="public" title="tb_rozet_mini" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:if is="$user.user_id">
+	<xf:set var="$tbR" value="{{ tb_rozet($user, true) }}" />
+	<xf:if is="$tbR">
+		<xf:css src="tb_rozet.less" />
+		<a href="{{ link('members', $user) }}" class="tbr-m tbr-s{$tbR.no}" title="{$tbR.seviye}"><b><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/rozet.svg?v=1') }}#s{$tbR.no}"></use></svg>{$tbR.seviye}</b><xf:foreach loop="$tbR.rozet" value="$x"><i class="tbr-i tbr-d{$x.d}" title="{$x.ad}: {$x.duzey}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/rozet.svg?v=1') }}#{$x.k}"></use></svg></i></xf:foreach></a>
+	</xf:if>
+</xf:if>
+]]></template>
+  <template type="public" title="tb_rozet.less" version_id="1000070" version_string="1.0.0"><![CDATA[.tbr-i { --a: #8b95a3; --b: #66707d; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: linear-gradient(160deg, var(--a), var(--b)); color: #fff; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.tbr-i svg { width: 55%; height: 55%; }
+.tbr-d0 { --a: #b9c0c9; --b: #98a1ad; }
+.tbr-d1 { --a: #c98046; --b: #8f4f1e; }
+.tbr-d2 { --a: #90a4b7; --b: #56697b; }
+.tbr-d3 { --a: #e3a008; --b: #a86c00; }
+.tbr-d4 { --a: #2aa5e8; --b: #1257a0; }
+.tbr-kurucu { --a: #f0a020; --b: #c56a00; }
+.tbr-moderator { --a: #35a04a; --b: #1b7a2b; }
+.tbr-premium { --a: #a855e8; --b: #7424b4; }
+.tbr-oncu { --a: #e2574c; --b: #a51d1d; }
+.tbr-s0 { --r1: #8b95a3; --r2: #5d6673; }
+.tbr-s1 { --r1: #35a04a; --r2: #1b7a2b; }
+.tbr-s2 { --r1: #2aa5e8; --r2: #1565a8; }
+.tbr-s3 { --r1: #e07b1a; --r2: #a84f00; }
+.tbr-s4 { --r1: #e2574c; --r2: #b71c1c; }
+.tbr-s5 { --r1: #a855e8; --r2: #7424b4; }
+.tbr-s6 { --r1: #e3a008; --r2: #8f5b00; }
+.tbr-ust > .tbr-i, .tbr-y .var .tbr-i { --a: var(--r1); --b: var(--r2); }
+// mesaj yanındaki küçük satır
+.tbr-m { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px; margin-top: 4px; }
+.tbr-m:hover { text-decoration: none; }
+.tbr-m b { display: inline-flex; align-items: center; gap: 4px; height: 21px; padding: 0 7px 0 5px; border-radius: 6px; background: var(--r2); color: #fff; font-size: 11px; font-weight: 600; }
+.tbr-m b svg { width: 12px; height: 12px; }
+.tbr-m .tbr-i { width: 21px; height: 21px; }
+@media (max-width: 650px) { .message:not(.message--forceColumns) .tbr-m { justify-content: flex-start; } }
+// profil
+.tbr { padding: 12px; border-top: 1px solid rgba(120,130,150,.25); }
+.tbr h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 600; }
+.tbr ul, .tbr ol { list-style: none; margin: 0; padding: 0; }
+.tbr-ust { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 12px; border-radius: 10px; background: rgba(120,130,150,.1); border-left: 4px solid var(--r2); }
+.tbr-ust > div { flex: 1 1 220px; min-width: 0; }
+.tbr-ust h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.tbr-ust small { font-size: 13px; font-weight: 400; }
+.tbr-ust p { margin: 5px 0 0; font-size: 12px; }
+.tbr-buyuk { width: 58px; height: 58px; }
+.tbr-c { height: 6px; border-radius: 3px; overflow: hidden; background: rgba(120,130,150,.28); }
+.tbr-c i { display: block; height: 100%; border-radius: 3px; background: var(--r2, #1f6fb2); }
+.tbr-ozel { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.tbr-ozel li { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+.tbr-ozel .tbr-i { width: 28px; height: 28px; }
+.tbr-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tbr-g li { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 8px; border: 1px solid rgba(120,130,150,.28); border-radius: 8px; text-align: center; font-size: 12px; }
+.tbr-g b { font-size: 13px; font-weight: 600; }
+.tbr-g .tbr-c { width: 100%; margin-top: auto; }
+.tbr-g li .tbr-c i { background: var(--b); }
+.tbr-y { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 11px; }
+.tbr-y li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tbr-y b { font-size: 12px; font-weight: 600; }
+.tbr-y li:not(.var) .tbr-i { --a: #b9c0c9; --b: #98a1ad; }
+.tbr-k li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(120,130,150,.2); font-size: 14px; }
+.tbr-k a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 24px; }
+.tbr-k span { flex: 0 0 auto; font-size: 12px; }
+@media (max-width: 650px) {
+	.tbr-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.tbr-y { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 4px; }
+}
+]]></template>
+</templates>

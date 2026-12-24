@@ -175,7 +175,7 @@ function tbr_duzelt( $h ) {
 	$bas = $h;
 	// Telefona kurulunca çıkan simge ve koyu açılış ekranı (sekmedeki simge değişmez)
 	$h = preg_replace( '~\s*<(?:link rel="(?:shortcut )?(?:icon|apple-touch-icon)"|meta name="msapplication-TileImage")[^>]*>~', '', $h );
-	$h = preg_replace( '~</head>~', '<link rel="icon" type="image/png" sizes="192x192" href="/indir/ikon/blog-192.png?v=3"><link rel="apple-touch-icon" href="/indir/ikon/blog-180.png?v=3"><link rel="manifest" href="/indir/blog.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Blog"></head>', $h, 1 );
+	$h = preg_replace( '~</head>~', '<link rel="icon" type="image/png" sizes="192x192" href="/indir/ikon/blog-192.png?v=4"><link rel="apple-touch-icon" href="/indir/ikon/blog-180.png?v=4"><link rel="manifest" href="/indir/blog.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Blog"></head>', $h, 1 );
 	// Reklam yerleri
 	$say = substr_count( $h, '<!--tb-reklam-->' );
 	if ( $say ) {

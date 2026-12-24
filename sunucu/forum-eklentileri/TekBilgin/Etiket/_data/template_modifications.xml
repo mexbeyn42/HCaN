@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="tag_macros" modification_key="tb_etiket_not" description="[Tek Etiket]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:explain>\s*\{\{ phrase\(\'multiple_tags_may_be_separated_by_commas\'\) \}\})#]]></find>
+    <replace><![CDATA[$1 {{ phrase('tb_etiket_not') }}]]></replace>
+  </modification>
+</template_modifications>

@@ -21,8 +21,12 @@
 
 - `forum-gorunum/` bölüm listesi, alt kısım (`alt.html`; blogun pars-footer-1.php dosyası bundan üretilir), gri simgeler (`gri/`: ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · `giris.html` Bilgin giriş ekranının kopyası (uygulamadaki ekran değişirse yenilenir)
 - Dış betikler (reklam, sayaç) `kisisel/on.js` içindeki `tb3` ile ilk dokunuşta ya da 7 saniye sonra iner.
+- `forum-eklentileri/` dört forum eklentisi (Etiket: anahtar kelime, Benzer: sekmeli benzer konular, Onek: ön ek ve afiş, Rozet: rozet ve profil); `hazirla.py` paketler. LESS içinde `hsla(var(--xf-…))` yazılmaz, bütün stil dosyası bozulur; `@xf-…` kullanılır.
+- `android/chrome/` Chrome tabanlı üç uygulama (`yap.sh`) · `android/bagimsiz/` Chrome'suz sürümler · `logo/` K işareti düzeltilmiş logo
 
 ## Durum (24 Aralık 2026)
-- İstenen işlerin hepsi yayında: uygulama 1.8, dosya simgeleri, yenileme halkası, panelde konu dosyaları, arama başlıkları, bölüm listesi, alt kısım, hız puanı 95+.
+- Yayında: Chrome tabanlı uygulama 2.2 (önerilen), bağımsız 1.9, yeni logo ve simgeler, dört eklenti, konu sayfası ve çevrim içi tasarımı, alt kısım 4 sütun. Hız puanı 96-100.
+- XFSkins/MatchedThreads ve XenGenTr/XGTOnekTasarimlari yalnız pasif; kaldırılmadı, verisi duruyor. Yedek: `~/bilgin-tasima/24aralik-eklenti-oncesi` ve `24aralik-chrome-oncesi`.
+- "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.
 - Duyuru konuları: 196555 (sabit) ve 196596.
-- Denenmedi: gerçek telefonda bildirim ve ses, reklamın dolması, Google'ın kendi PageSpeed sayfası.
+- Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle konu açma ve profil sayfası.

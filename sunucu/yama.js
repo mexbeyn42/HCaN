@@ -40,7 +40,9 @@ yama("index.html", [
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
 // Telefona kurulunca çıkan simge ve koyu açılış ekranı (uygulamanın içindeki logolar değişmez)
 for (const b of ["180", "192", "512", "maske-512"]) fs.copyFileSync(path.join(__dirname, `uygulamalar/ikon/bilgin-${b}.png`), path.join(K, `ikon/bilgin-${b}.png`));
-yama("index.html", [["ikon/okul3-apple-180.png", "ikon/bilgin-180.png"], [`<link rel="icon" type="image/png" href="ikon/okul3-192.png">`, `<link rel="icon" type="image/png" href="ikon/bilgin-192.png?v=3">`]]);
+fs.copyFileSync(path.join(__dirname, "logo/logo-ust2.webp"), path.join(K, "ikon/logo-ust2.webp")); // K işareti düzgün bakan logo
+yama("sw.js", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=4", 1]]);
+yama("index.html", [["ikon/okul3-apple-180.png", "ikon/bilgin-180.png?v=4"], ["ikon/logo-ust2.webp", "ikon/logo-ust2.webp?v=2", 1], [`<link rel="icon" type="image/png" href="ikon/okul3-192.png">`, `<link rel="icon" type="image/png" href="ikon/bilgin-192.png?v=4">`]]);
 // Karşılama resmi betikler beklenmeden inmeye başlar (yalnız giriş yapmamış ziyaretçide).
 const ONYUKLE = `if(document.documentElement.classList.contains("kapida")){const l=document.createElement("link");l.rel="preload";l.as="image";l.href="karsilama.svg";document.head.append(l)}\n`;
 // Varsayılan boyut "Küçük"; uygulama olarak açılınca bütün telefonlarda aynı ölçü. Satır içi betiğin izin özeti yenilenir.
@@ -54,7 +56,7 @@ const ONYUKLE = `if(document.documentElement.classList.contains("kapida")){const
   yaz("index.html", h.replace("<script>" + e[0], () => `<template id="krsT">${fs.readFileSync(path.join(__dirname, "giris.html"), "utf8").trim()}</template>\n<script>` + y).replace(oz(e[0]), () => oz(y))); }
 yama("uygulama.js", [[`{ k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9`, `{ n: .9, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .8`]]);
 yama("kisisel.js", [[`["k", "Küçük"], ["", "Normal"]`, `["k", "Küçük"], ["n", "Normal"]`], [`v === "light" ? "" : v; };`, `v === "light" ? "" : k === "sinif4-yazi" && !v ? "k" : v; };`]]);
-yama("manifest.webmanifest", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=3"], ["ikon/okul3-512.png", "ikon/bilgin-512.png?v=3"], ["ikon/okul4-maske-512.png", "ikon/bilgin-maske-512.png?v=3"], [`"background_color": "#eaf0f7"`, `"background_color": "#212121"`]]);
+yama("manifest.webmanifest", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=4"], ["ikon/okul3-512.png", "ikon/bilgin-512.png?v=4"], ["ikon/okul4-maske-512.png", "ikon/bilgin-maske-512.png?v=4"], [`"background_color": "#eaf0f7"`, `"background_color": "#212121"`]]);
 for (const x of ["acilis-bilgin.webp", "guc.webp", "imza.svg"]) fs.copyFileSync(path.join(__dirname, "uygulamalar/ikon", x), path.join(K, "ikon", x)); // dönen işaretli açılış ekranı (kisisel/gecis.js)
 for (const x of ["okul3-apple-180.png", "okul3-512.png", "okul4-maske-512.png"]) fs.unlinkSync(path.join(K, "ikon", x));
 fs.appendFileSync(path.join(K, "stil.css"), `

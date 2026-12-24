@@ -28,4 +28,16 @@ class Bolum
 		$ilk = false;
 		return $x;
 	}
+
+	/** Son 15 dakikada sayfada olan üye ve ziyaretçi sayısı (botlar sayılmaz). Dakikada bir sayılır. */
+	public static function getCevrimici()
+	{
+		$n = apcu_fetch('tbk:cevrimici', $var);
+		if (!$var)
+		{
+			$n = (int) \XF::db()->fetchOne("SELECT COUNT(*) FROM xf_session_activity WHERE view_date > ? AND robot_key = ''", \XF::$time - 900);
+			apcu_store('tbk:cevrimici', $n, 60);
+		}
+		return \XF::language()->numberFormat(max(1, $n));
+	}
 }

@@ -13,9 +13,10 @@ def acilis(yazi):
     c.rounded_rectangle((0, y, F.width - 1, F.height - 1), h // 4, fill="#F39C12"); g = round(h * .86); x = F.width - g - round(h * .12)
     c.text((x / 2 + h * .04, y + h * .5 + (h * .06 if "İ" in yazi else 0)), yazi, "#212121", font=ImageFont.truetype(YAZI, round(h * (.66 if "İ" in yazi else .74))), anchor="mm"); return F, (x, y + round(h * .07), g)
 def logo(yazi):
-    F = Image.new("RGBA", (L.width, round(L.height * 1.36))); F.alpha_composite(L); c = ImageDraw.Draw(F); y = round(L.height * 1.07); h = F.height - y
+    F = Image.new("RGBA", (L.width, round(L.height * 1.38))); F.alpha_composite(L); c = ImageDraw.Draw(F); y = round(L.height * 1.07); h = F.height - y
     c.rounded_rectangle((0, y, F.width - 1, F.height - 1), h // 4, fill="#F39C12")
-    c.text((F.width / 2, y + h * .5 + (h * .06 if "İ" in yazi else 0)), yazi, "#212121", font=ImageFont.truetype(YAZI, round(h * (.72 if "İ" in yazi else .82))), anchor="mm"); return F
+    # Üç yazının harf boyu aynıdır; İ'nin noktası şeridin içinde kalsın diye bütün yazılar aynı taban çizgisine oturur.
+    c.text((F.width / 2, y + h * .86), yazi, "#212121", font=ImageFont.truetype(YAZI, round(h * .80)), anchor="ms"); return F
 def yap(m, yol, boy, oran, zemin=True, **o):
     r = Image.new("RGBA", (boy, boy), Z if zemin else (0, 0, 0, 0)); g = round(boy * oran); h = round(g * m.height / m.width); r.alpha_composite(m.resize((g, h), Image.LANCZOS), ((boy - g) // 2, (boy - h) // 2))
     (r.convert("RGB") if zemin else r).save(yol, **o)

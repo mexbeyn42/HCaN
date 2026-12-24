@@ -2,7 +2,7 @@ https://www.tkbilgin.com/indir/ sayfasındaki uygulamalar: Blog, Forum ve Bilgin
 blog.webmanifest, forum.webmanifest: "Ana ekrana ekle" ile kurulunca çıkan ad, simge ve koyu açılış.
 Bağımsız Android: Bilgin ../android/bagimsiz/yap.sh (reklamsız); Blog ve Forum ../android/bagimsiz/reklam/yap.sh. Bu ikisi web bileşenini Google'ın "WebView API for Ads" kitaplığına tanıtır, sitenin AdSense reklamları görünür; AdMob numarası gerekmez. Bilgin sayfaları açıkken reklam yüklenmez.
 Bildirim (Bildirim.java): telefon ~15 dakikada bir forum/tb-bildirim/ (yalnız üye girişi varsa), Bilgin api/index.php?is=cihaz ve Blog'da wp-json'a bakar. Firebase yoktur. Bilgin sayfası telefona kisisel/bildirim-kopru.js ile bağlanır.
-Chrome tabanlı Android: UYGULAMA=site ../android/apk.sh (Trusted Web Activity).
+Chrome tabanlı Android (önerilen): ../android/chrome/yap.sh üçünü birden derler (Trusted Web Activity). Bildirim, uygulamanın adı ve simgesiyle görünür. ../android/apk.sh eski yoldur.
 iPhone: profil.py, ana ekran simgesi ekleyen imzasız profil üretir. App Store uygulaması için Mac, Xcode ve ücretli Apple geliştirici hesabı gerekir.
 kur.js: cihazı tanıyıp kurma yolunu yazar; /indir/ sayfası, forum ve blog penceresi (kisisel/on.js açar) ve Bilgin (yama.js ekler) aynı metni kullanır.
 ikon/acilis-*.webp, guc.webp: dönen power işaretli açılış ekranı (kisisel/gecis.js; bağımsız uygulamada AnaEkran.java çizer).

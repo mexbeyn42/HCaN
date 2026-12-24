@@ -1,7 +1,7 @@
 // Uygulama kurma yardımı: cihazı ve tarayıcıyı tanır, o cihaz için en kolay yolu yazar.
 // Forum, blog ve /indir/ sayfası bu dosyayı yükler; Bilgin'in içine yama.js ile aynı metin girer.
 (function(w){
-var K="https://www.tkbilgin.com/indir/",V="?v=8",n=navigator,U=n.userAgent,ICI=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(U);
+var K="https://www.tkbilgin.com/indir/",V="?v=9",n=navigator,U=n.userAgent,ICI=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//.test(U);
 var AD={forum:["Forum","TekBilgin-Forum","https://www.tkbilgin.com/forum/?kur=1"],blog:["Blog","TekBilgin","https://www.tkbilgin.com/?kur=1"],bilgin:["Bilgin","Bilgin","https://bilgin.tkbilgin.com/#yukle"]};
 /** android, huawei, harmony (apk kurulmayan yeni HarmonyOS), ios, pc */
 w.tbCihaz=function(){return /OpenHarmony|ArkWeb/.test(U)&&!/Android/.test(U)?"harmony":/iPhone|iPad|iPod/.test(U)||/Macintosh/.test(U)&&n.maxTouchPoints>1?"ios":/Huawei|HMSCore|HarmonyOS/i.test(U)?"huawei":/Android/.test(U)?"android":"pc"};
@@ -22,9 +22,9 @@ var ben=c===w.tbCihaz(),git=o.uzak&&ben?dug(a[2],a[0]+" sayfasını aç ve kur",
 if(o.kur)s+='<p><button type="button" class="pri" data-tbkur>Hemen kur</button></p>';
 if(ICI&&ben)s+='<p class="tip">Bu sayfa başka bir uygulamanın içinde açılmış. Önce menüden “Tarayıcıda aç”ı seç.</p>';
 if(c==="android"||c==="huawei"){
-s+="<h3>Bağımsız uygulama (önerilen)</h3><p>"+(c==="huawei"?"Google hizmeti istemez, Huawei telefonlarda da çalışır.":"Başka bir uygulamaya ihtiyaç duymaz. Android 6 ve üstünde çalışır.")+"</p>"+dug(K+a[1]+"-Bagimsiz.apk"+V,a[0]+" uygulamasını indir",a[0]+".apk")
-+ol(["İnen dosyaya dokun.","Telefon sorarsa “bu kaynaktan yüklemeye izin ver”i aç.","<b>Yükle</b>'ye dokun."]);
-if(c==="android")s+="<h3>Google Chrome uygulaması</h3><p>Chrome'daki oturumun ve kayıtlı şifrelerin burada da geçerlidir. Telefonda Chrome yüklü olmalı.</p>"+dug(K+a[1]+".apk"+V,a[0]+" (Chrome) indir",a[0]+"-Chrome.apk",1);
+var ad=ol(["İnen dosyaya dokun.","Telefon sorarsa “bu kaynaktan yüklemeye izin ver”i aç.","<b>Yükle</b>'ye dokun."]),chr=c==="android";
+if(chr)s+="<h3>Google Chrome uygulaması (önerilen)</h3><p>Chrome'daki oturumun ve kayıtlı şifrelerin burada da geçerlidir. "+(app==="bilgin"?"Bildirimler":"Reklamlar ve bildirimler")+" sitedeki gibi çalışır. Telefonda Chrome yüklü olmalı.</p>"+dug(K+a[1]+".apk"+V,a[0]+" uygulamasını indir",a[0]+".apk")+ad;
+s+="<h3>Bağımsız uygulama</h3><p>"+(chr?"Telefonunda Chrome yoksa bunu kur. Android 7 ve üstünde çalışır.":"Google hizmeti istemez, Huawei telefonlarda da çalışır.")+"</p>"+dug(K+a[1]+"-Bagimsiz.apk"+V,a[0]+(chr?" (bağımsız) indir":" uygulamasını indir"),a[0]+(chr?"-Bagimsiz":"")+".apk",chr)+(chr?"":ad);
 s+="<h3>Dosya indirmeden</h3>"+git+tarayici(c)}
 else if(c==="harmony")s+="<h3>Ana ekrana ekle</h3>"+git+tarayici(c);
 else if(c==="ios")s+="<h3>Ana ekrana ekle</h3>"+git+ol(["Safari'de <b>Paylaş</b> düğmesine dokun (kare içinde yukarı ok). Chrome ve Edge'de de aynı düğme vardır.","<b>Ana Ekrana Ekle</b>'yi seç.","<b>Ekle</b>'ye dokun."])
