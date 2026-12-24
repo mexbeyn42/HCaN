@@ -114,7 +114,7 @@ public class AnaEkran extends Activity {
         p.addView(g, new FrameLayout.LayoutParams(b, b, Gravity.CENTER));
         kok.addView(p, new FrameLayout.LayoutParams(-1, -1));
         perde = p;
-        p.postDelayed(this::perdeKapat, 15000);
+        p.postDelayed(this::perdeKapat, 45000);
     }
 
     private void perdeKapat() {

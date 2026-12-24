@@ -1,5 +1,18 @@
 // Forumun extra.less şablonuna eklendi (stil 15). Menü kaydı: gezinme "uygulamalar" -> /indir/ ; PAGE_CONTAINER manifest bağlantısı -> /indir/forum.webmanifest
 .p-navEl a, .menu-linkRow, .offCanvasMenu--nav .js-offCanvasNavTarget a { &[data-nav-id="uygulamalar"]:before { .m-faContent(@fa-var-duotone-download); } }
-// Başlığa dokununca tarayıcının mavi dikdörtgeni çıkmaz
-.p-nav, .p-header, .p-nav a, .p-nav button, .p-header a, .offCanvasMenu a { -webkit-tap-highlight-color: transparent; }
+// ---- DOKUNMA VURGUSU BAŞI ----
+// Tarayıcının mavi dikdörtgeni yerine sade basma tepkisi: düğme hafifçe küçülür, satır yumuşakça koyulaşır, yazı bağlantısı solar.
+html, body, div, a, button, label, summary, [role="button"], [data-xf-click], .offCanvasMenu .offCanvasMenu-closer, .offCanvasMenu .offCanvasMenu-link { -webkit-tap-highlight-color: transparent !important; }
 .p-nav-smallLogo a, .p-header-logo a, .p-nav-menuTrigger { -webkit-touch-callout: none; user-select: none; &:focus:not(:focus-visible) { outline: none; } }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
+@media (hover: none) {
+	a { transition: opacity .12s ease; }
+	a:active { opacity: .65; }
+	.button, .p-nav-smallLogo a, .pageNav-jump, .pageNav-page, .reaction, .avatar, .block-outerOpposite a, .p-navgroup-link { transition: transform .12s ease, opacity .12s ease; }
+	.button:active, .pageNav-jump:active, .pageNav-page:active, .avatar:active { transform: scale(.96); opacity: 1; }
+	.node-body, .structItem, .menu-linkRow, .offCanvasMenu-link, .tabs-tab, .blockLink, .contentRow, .collapseTrigger, .block-header--button { transition: background-color .15s ease; }
+	.node-body:active, .structItem:active, .menu-linkRow:active, .offCanvasMenu-link:active, .tabs-tab:active, .blockLink:active, .collapseTrigger:active { background-color: rgba(127, 137, 158, .14); }
+	.menu-linkRow:active, .offCanvasMenu-link:active, .tabs-tab:active, .blockLink:active { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .button:active, .pageNav-jump:active, .pageNav-page:active, .avatar:active { transform: none; } }
+// ---- DOKUNMA VURGUSU SONU ----

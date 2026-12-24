@@ -26,3 +26,6 @@ Forum şablon değişiklikleri (eklentisiz): tb_yonetim_ayni_pencere, tb_yonetim
 Yazılardaki _pars_view_ips bilgisi kısaltılmamalı: tema görüntülenme sayısını bu listenin uzunluğundan hesaplar.
 tb_ana_sayfa_gezinti: forum ana sayfasındaki "Forumlar" gezinti yazısını gizler; iç sayfalarda gezinti durur.
 Sikistir.php: forum sayfalarının HTML boşluklarını atar. app_complete olayına addon_id boş bir dinleyiciyle bağlıdır (TekBilgin\Kalkan\Sikistir::tamamla, sıra 5). Kapatmak için paneldeki kod olayı dinleyicisi pasif yapılır.
+
+hiz.htaccess          kök .htaccess'e Kalkan bölümünden önce eklenir: WebP resim, güvenlik başlıkları, kurulum sayfaları kapalı.
+webp.php              resimlerin WebP kopyasını üretir; ~/bilgin-kalkan içinde durur, zamanlanmış görev iki dakikada bir çağırır.
