@@ -42,7 +42,7 @@ import java.io.ByteArrayInputStream;
 /** Tek Bilgin sitesini Chrome'a gerek kalmadan, telefonun kendi web bileşeniyle tam ekran açar. */
 public class AnaEkran extends Activity {
     private String ANA;
-    private static final int DOSYA = 1, IZIN = 2;
+    private static final int DOSYA = 1, IZIN = 2, BILDIRIM = 3;
     private FrameLayout kok;
     private WebView web;
     private ProgressBar cubuk;
@@ -52,9 +52,9 @@ public class AnaEkran extends Activity {
     private long perdeBas;
     private WebChromeClient.CustomViewCallback tamEkranBitti;
     private ValueCallback<Uri[]> dosyaBekleyen;
-    private Reklam reklam;
-    private int altBosluk;
     private Ses ses;
+    /** Ekrandaki sayfa Bilgin mi? Köprüler (ses, bildirim) yalnız orada yanıt verir, reklam orada hiç yüklenmez. */
+    volatile boolean bilginde;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -70,7 +70,6 @@ public class AnaEkran extends Activity {
                 if (Build.VERSION.SDK_INT >= 30) {
                     android.graphics.Insets i = w.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                     v.setPadding(i.left, i.top, i.right, i.bottom);
-                    if (reklam != null) reklam.ort(w.isVisible(WindowInsets.Type.ime()));
                     return WindowInsets.CONSUMED;
                 }
                 v.setPadding(w.getSystemWindowInsetLeft(), w.getSystemWindowInsetTop(), w.getSystemWindowInsetRight(), w.getSystemWindowInsetBottom());
@@ -78,16 +77,40 @@ public class AnaEkran extends Activity {
             }
         });
         setContentView(kok);
-        reklam = new Reklam(this, kok, alt -> {
-            altBosluk = alt;
-            FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) web.getLayoutParams();
-            if (p != null && p.bottomMargin != alt) { p.bottomMargin = alt; web.setLayoutParams(p); }
-        });
         ses = new Ses(this, js -> { if (web != null && web.getUrl() != null && bizim(Uri.parse(web.getUrl()))) web.evaluateJavascript(js, null); });
         webKur();
         perdeAc();
         String a = b == null ? null : b.getString("adres");
+        if (a == null) a = gelen(getIntent());
         web.loadUrl(a != null && bizim(Uri.parse(a)) ? a : ANA);
+        Bildirim.ayar(this).edit().putString("ajan", web.getSettings().getUserAgentString()).apply();
+        Bildirim.kur(this);
+    }
+
+    /** Dokunulan bildirimin sayfası; yalnız kendi sitemiz açılır. */
+    private static String gelen(Intent i) { return i == null || i.getData() == null || !bizim(i.getData()) ? null : i.getData().toString(); }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        String a = gelen(i);
+        if (a != null) web.loadUrl(a);
+    }
+
+    /** Android 13 ve üstünde bildirim izni bir kez sorulur; eskilerde kendiliğinden açıktır. */
+    void izinIste() {
+        if (Bildirim.izinli(this) || Build.VERSION.SDK_INT < 33 || Bildirim.ayar(this).getBoolean("soruldu", false)) { izinSonuc(); return; }
+        requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, BILDIRIM);
+    }
+
+    private void izinSonuc() { if (web != null && bilginde) web.evaluateJavascript("window.tekIzin&&tekIzin()", null); }
+
+    @Override
+    public void onRequestPermissionsResult(int istek, String[] izin, int[] sonuc) {
+        super.onRequestPermissionsResult(istek, izin, sonuc);
+        if (istek != BILDIRIM) return;
+        if (sonuc.length > 0) Bildirim.ayar(this).edit().putBoolean("soruldu", true).apply();
+        izinSonuc();
     }
 
     private void webKur() {
@@ -95,7 +118,6 @@ public class AnaEkran extends Activity {
         web.setBackgroundColor(Color.rgb(0x21, 0x21, 0x21));
         if (Build.VERSION.SDK_INT >= 26) web.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_YES); // şifre kaydetme ve otomatik doldurma
         FrameLayout.LayoutParams yer = new FrameLayout.LayoutParams(-1, -1);
-        yer.bottomMargin = altBosluk;
         kok.addView(web, 0, yer);
         if (cubuk == null) {
             cubuk = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -120,6 +142,8 @@ public class AnaEkran extends Activity {
         web.setWebViewClient(new Sayfa());
         web.setWebChromeClient(new Pencere());
         web.addJavascriptInterface(ses, "TekSes"); // sesli okuma
+        web.addJavascriptInterface(new Kopru(this), "TekBildirim");
+        Reklam.tanit(web);
         web.setDownloadListener((adres, ajan, bicim, tur, boy) -> indir(adres, ajan, bicim, tur));
     }
 
@@ -157,6 +181,7 @@ public class AnaEkran extends Activity {
         final View p = perde;
         if (p == null) return;
         perde = null;
+        if (Build.VERSION.SDK_INT >= 33) izinIste();
         p.animate().alpha(0f).setDuration(200).withEndAction(() -> { kok.removeView(p); if (donen != null) { donen.cancel(); donen = null; } }).start();
     }
 
@@ -249,23 +274,24 @@ public class AnaEkran extends Activity {
             return r.isForMainFrame() && disari(r.getUrl());
         }
 
-        /** Google, AdSense reklamlarının uygulama içi web bileşeninde gösterilmesine izin vermiyor; hesap zarar görmesin diye yüklenmez. */
+        /** Reklam yalnız reklam kitaplığı olan uygulamada (Blog, Forum) ve Bilgin dışındaki sayfalarda yüklenir. */
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
             String h = r.getUrl().getHost();
-            if (h != null) for (String a : new String[]{"googlesyndication.com", "doubleclick.net", "googleadservices.com", "fundingchoicesmessages.google.com"})
+            if (r.isForMainFrame()) bilginde = "bilgin.tkbilgin.com".equals(h);
+            if (h != null && (!Reklam.ACIK || bilginde)) for (String a : new String[]{"googlesyndication.com", "doubleclick.net", "googleadservices.com", "fundingchoicesmessages.google.com"})
                 if (h.equals(a) || h.endsWith("." + a)) return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
             return null;
         }
 
         @Override
-        public void onPageStarted(WebView v, String adres, Bitmap simge) { ses.sus(); reklam.sayfaBasladi(adres); cubuk.setVisibility(View.VISIBLE); }
+        public void onPageStarted(WebView v, String adres, Bitmap simge) { bilginde = "bilgin.tkbilgin.com".equals(Uri.parse(adres).getHost()); ses.sus(); cubuk.setVisibility(View.VISIBLE); }
 
         @Override
         public void onPageCommitVisible(WebView v, String adres) { perdeYokla(); eskiMi(v, adres); }
 
         @Override
-        public void onPageFinished(WebView v, String adres) { cubuk.setVisibility(View.GONE); CookieManager.getInstance().flush(); reklam.sayfaBitti(v, adres); }
+        public void onPageFinished(WebView v, String adres) { cubuk.setVisibility(View.GONE); CookieManager.getInstance().flush(); }
 
         @Override
         public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
@@ -329,7 +355,6 @@ public class AnaEkran extends Activity {
             if (tamEkran != null) { c.onCustomViewHidden(); return; }
             tamEkran = g;
             tamEkranBitti = c;
-            reklam.ort(true);
             g.setBackgroundColor(Color.BLACK);
             kok.addView(g, new FrameLayout.LayoutParams(-1, -1));
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -344,7 +369,6 @@ public class AnaEkran extends Activity {
         if (tamEkran == null) return;
         ((ViewGroup) tamEkran.getParent()).removeView(tamEkran);
         tamEkran = null;
-        reklam.ort(false);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
         kok.requestApplyInsets();
         tamEkranBitti.onCustomViewHidden();
@@ -375,14 +399,17 @@ public class AnaEkran extends Activity {
     protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putString("adres", web.getUrl()); }
 
     @Override
-    protected void onPause() { super.onPause(); reklam.durdur(); web.onPause(); CookieManager.getInstance().flush(); }
+    protected void onPause() { super.onPause(); web.onPause(); CookieManager.getInstance().flush(); }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); reklam.surdur(); }
+    protected void onResume() { super.onResume(); web.onResume(); }
 
     @Override
-    public void onConfigurationChanged(android.content.res.Configuration c) { super.onConfigurationChanged(c); reklam.dondu(); }
+    protected void onStart() { super.onStart(); Bildirim.ekranda = true; }
 
     @Override
-    protected void onDestroy() { reklam.bitir(); ses.bitir(); kok.removeView(web); web.destroy(); super.onDestroy(); }
+    protected void onStop() { super.onStop(); Bildirim.ekranda = false; Bildirim.ayar(this).edit().remove("misafir").apply(); Bildirim.hemen(this, 20000); }
+
+    @Override
+    protected void onDestroy() { ses.bitir(); kok.removeView(web); web.destroy(); super.onDestroy(); }
 }

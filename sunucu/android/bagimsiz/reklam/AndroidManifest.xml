@@ -3,8 +3,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <!-- Bildirim: izin Android 13 ve üstünde sorulur; ikincisi telefon yeniden açılınca sürsün diye -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Android 11 ve üstünde telefonun seslendirme motorunun bulunabilmesi için -->
-    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent><package android:name="com.tkbilgin.forumuygulama" /></queries>
     <application android:label="@string/ad" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:hardwareAccelerated="true" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="false" android:theme="@style/Tema">
         <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
         <!-- Telefonun şifre yöneticisi uygulamayla siteyi aynı hesap sayar (sitede .well-known/assetlinks.json) -->
@@ -16,6 +19,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobUygulama}" />
+        <service android:name=".Bildirim" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
+        <receiver android:name=".Bildirim$Saat" android:exported="false" />
+        <!-- Reklam sitenin AdSense hesabından gelir; AdMob uygulama numarası aranmaz -->
+        <meta-data android:name="com.google.android.gms.ads.INTEGRATION_MANAGER" android:value="webview" />
     </application>
 </manifest>

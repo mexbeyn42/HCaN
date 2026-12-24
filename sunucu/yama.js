@@ -63,6 +63,15 @@ fs.appendFileSync(path.join(K, "stil.css"), `
 // Bağımsız Android uygulamasında sesli okuma telefonun motoruyla yapılır; köprüsü olmayan eski uygulama güncellemeye yönlendirilir.
 yama("ses.js", [["const Ses = {", fs.readFileSync(path.join(__dirname, "kisisel/ses-kopru.js"), "utf8") + "const Ses = {"],
   ["<p>Bu tarayıcı sesli okumayı desteklemiyor.</p>\"", "<p>\" + (/TekBilgin\\//.test(navigator.userAgent) ? 'Sesli dinlemek için <a href=\"https://www.tkbilgin.com/indir/\">uygulamayı güncelle</a>.' : \"Bu tarayıcı sesli okumayı desteklemiyor.\") + \"</p>\""]]);
+// Bağımsız Android uygulamasında bildirim: giriş yapınca kendiliğinden açılır (düğmeyle kapatan hariç), vakit haberlerini telefon kendisi gösterir.
+yama("sohbet.js", [['const olur = () => "serviceWorker"', fs.readFileSync(path.join(__dirname, "kisisel/bildirim-kopru.js"), "utf8") + 'const olur = () => "serviceWorker"'],
+  ["await a.unsubscribe(); } return bildirimKutu(el);", 'await a.unsubscribe(); } if (window.TekBildirim) { TekBildirim.plan("[]"); ayar.set("bilgin-app-bildirim", "0"); } return bildirimKutu(el);'],
+  ["{ await ac(); return bildirimKutu(el); }", '{ await ac(); if (window.TekBildirim) ayar.set("bilgin-app-bildirim", "1"); return bildirimKutu(el); }'],
+  ['const r = await cagir({ is: "deneme" });', 'const r = await cagir({ is: "deneme" }); window.TekBildirim?.yokla();'],
+  ["Gönderildi. Birkaç saniye içinde gelmeli; uygulamayı arka plana alıp da deneyebilirsin.", '" + (window.TekBildirim ? "Gönderildi. Uygulamadan çık; bir iki dakika içinde gelir." : "Gönderildi. Birkaç saniye içinde gelmeli; uygulamayı arka plana alıp da deneyebilirsin.") + "'],
+  ["const a = await abonelik().catch(() => null); if (!a) return;", 'const a = await abonelik().catch(() => null); if (!a) { if (id && window.TekBildirim && ayar.get("bilgin-app-bildirim") !== "0" && Notification.permission !== "denied") ac().catch(() => {}); return; }']]);
+yama("takvim.js", [["im = JSON.stringify(L.map(x => [x.t, x.b]));", 'im = JSON.stringify(L.map(x => [x.t, x.b])); if (window.TekBildirim) return ayar.get("bilgin-app-bildirim") === "0" || Notification.permission !== "granted" ? undefined : TekBildirim.plan(JSON.stringify(L.map(({ t, b, m }) => ({ t, b, m }))));'],
+  ["if (!x.ic && typeof Notification", "if (!window.TekBildirim && !x.ic && typeof Notification"]]);
 yama("sw.js", [
   ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
   [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],

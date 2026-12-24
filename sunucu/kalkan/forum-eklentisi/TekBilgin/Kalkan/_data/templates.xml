@@ -109,7 +109,7 @@
 .tbs-k > summary small { font-size: 12px; font-weight: 400; }
 .tbs-k > summary::after { content: ""; width: 8px; height: 8px; margin: -4px 3px 0 0; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; flex: none; }
 .tbs-k:not([open]) > summary::after { transform: rotate(-45deg); }
-.tbs-k > summary > span:first-of-type { flex: 1; min-width: 0; }
+.tbs-k > summary > span:not(.tbs-ik) { flex: 1; min-width: 0; }
 .tbs-ik { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; border-radius: 5px; background: linear-gradient(145deg, color-mix(in srgb, var(--r) 16%, #fff), color-mix(in srgb, var(--r) 42%, #fff)); box-shadow: 0 1px 3px rgba(20, 40, 60, .25); color: color-mix(in srgb, var(--r) 88%, #000); }
 .tbs-ik svg { width: 21px; height: 21px; }
 .tbs-ana .tbs-ik { --r: #2470b8; width: 38px; height: 38px; } .tbs-ana .tbs-ik svg { width: 25px; height: 25px; }
@@ -163,7 +163,8 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 .tbs-tablo .tbs-sutun th[class] { width: 22%; border-bottom: 3px solid var(--r); }
 .tbs-tablo td[class] { background: color-mix(in srgb, var(--r) 5%, #fff); }
 .tbs-tablo .tbs-ik { width: 25px; height: 25px; margin-right: 7px; vertical-align: middle; } .tbs-tablo .tbs-ik svg { width: 17px; height: 17px; }
-.tbs-tablo .tbs-dal td:first-child { padding-left: 28px; } .tbs-tablo .tbs-dal .tbs-ik { width: 21px; height: 21px; } .tbs-dal .tbs-ik svg { width: 14px; height: 14px; }
+.tbs-tablo tr[class] > td:first-child { position: relative; padding-left: 41px; line-height: 1.25; } .tbs-tablo td > .tbs-ik { position: absolute; left: 8px; top: calc(50% - 12px); margin: 0; }
+.tbs-tablo tr.tbs-dal > td:first-child { padding-left: 53px; } .tbs-tablo .tbs-dal > td > .tbs-ik { left: 24px; } .tbs-tablo .tbs-dal .tbs-ik { width: 21px; height: 21px; } .tbs-dal .tbs-ik svg { width: 14px; height: 14px; }
 .tbs-tablo .tbs-grup th { background: color-mix(in srgb, var(--r) 12%, #fff); font-weight: 600; }
 .tbs-iki td + td { text-align: right; overflow-wrap: anywhere; }
 .tbs-not { margin: 0; padding: 7px 4px 0; color: #44566a; font-size: 12px; line-height: 1.45; }

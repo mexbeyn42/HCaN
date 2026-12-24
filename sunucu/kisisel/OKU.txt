@@ -9,3 +9,5 @@ stil.py    forum.less (extra.less sonuna, BAŞI / SONU işaretli) ve blog.css (u
            forum.less yüklenmeden önce Less_Parser ile denenmelidir, yoksa bütün extra.less devre dışı kalır.
 Forum şablon değişiklikleri: tb_kisisel, tb_yonetim_sade, tb_yonetim_baslik (tb_yonetim_kapat kapalı).
 yonetim.json: yönetim ana sayfasındaki bölümler her açılışta kapalı gelir, İstatistikler de ok ile açılır (tb_yonetim_kapali, tb_yonetim_kapali_hafiza, tb_yonetim_grafik).
+gecis.js              Açılış ekranına ek olarak aşağı çekince yenileme (simgesiz). on.js içinde aynı metnin kopyası durur; değişince ikisi birlikte yenilenir.
+ses-kopru.js, bildirim-kopru.js  Bağımsız Android uygulamasında sesli okuma ve bildirim (yama.js Bilgin paketine ekler).

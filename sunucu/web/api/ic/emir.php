@@ -141,7 +141,7 @@ function emir_bildirim(string $i, array $v): mixed {
     $u = etkin(); $a = ms($v, 'e'); $oz = hash('sha256', $a); $simdi = time();
     if ($i === 'abone') {
         // Yalnızca bilinen bildirim servislerinin adresleri kabul edilir.
-        if (mb_strlen($a) > 600 || !preg_match('#^https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)/[!-~]*$#D', $a)) throw new Hata('Bu cihazın bildirim servisi desteklenmiyor.');
+        if (!cihazMi($a) && (mb_strlen($a) > 600 || !preg_match('#^https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)/[!-~]*$#D', $a))) throw new Hata('Bu cihazın bildirim servisi desteklenmiyor.');
         q("insert into {push_abone} (adres_oz, adres, uye, zaman, plan) values (?, ?, ?, ?, '[]') on duplicate key update uye = ?, zaman = ?", $oz, $a, $u['id'], $simdi, $u['id'], $simdi);
         $kal = sutun('select adres_oz from {push_abone} where uye = ? order by zaman desc, adres_oz = ? desc limit 5', $u['id'], $oz);
         q('delete from {push_abone} where uye = ? and adres_oz not in (' . yerler($kal) . ')', $u['id'], ...$kal);

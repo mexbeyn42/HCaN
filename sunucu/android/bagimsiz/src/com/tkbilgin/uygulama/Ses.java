@@ -1,6 +1,5 @@
 package com.tkbilgin.uygulama;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
@@ -15,21 +14,21 @@ import java.util.Locale;
 class Ses {
     interface Haber { void olay(String js); }
 
-    private final Activity ekran;
+    private final AnaEkran ekran;
     private final Haber haber;
     private TextToSpeech motor;
     private boolean hazir, bozuk;
     private Runnable bekleyen;
 
-    Ses(Activity e, Haber h) { ekran = e; haber = h; }
+    Ses(AnaEkran e, Haber h) { ekran = e; haber = h; }
 
     /** Motor ilk istekte açılır; açılınca sayfaya hangi dillerin bulunduğu bildirilir. */
     @JavascriptInterface
-    public void ac() { ekran.runOnUiThread(this::kur); }
+    public void ac() { if (ekran.bilginde) ekran.runOnUiThread(this::kur); }
 
     @JavascriptInterface
     public void soyle(int no, String metin, String dil, float hiz) {
-        ekran.runOnUiThread(() -> {
+        if (ekran.bilginde) ekran.runOnUiThread(() -> {
             if (bozuk) { olay(no, "synthesis-failed"); return; }
             bekleyen = () -> oku(no, metin, dil, hiz);
             if (hazir) bekleyeni(); else kur();

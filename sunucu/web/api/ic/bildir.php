@@ -22,9 +22,19 @@ function vapid(string $adres, array $a): string {
     if (!openssl_sign($g, $i, $a['ozel'], OPENSSL_ALGO_SHA256)) throw new RuntimeException('imza atilamadi');
     return "vapid t=$g." . b64(hamImza($i)) . ", k={$a['genel']}";
 }
+/** Bağımsız Android uygulaması kendi adresini verir: <site>/api/cihaz/<rastgele kimlik>. Haber kapıya bırakılır, uygulama gelip sorar. */
+function cihazMi(string $a): ?string { return preg_match('#^' . preg_quote(siteAdresi(), '#') . 'api/cihaz/([0-9a-f]{64})$#D', $a, $m) ? VERI . '/cihaz/' . hash('sha256', $m[1]) : null; }
+function cihazaBirak(string $d): int { if (!is_dir(VERI . '/cihaz')) mkdir(VERI . '/cihaz', 0700); return (int) touch($d); }
+/** Uygulamanın kısa sorusu; veritabanına bakılmaz. Kimliği bilmeyen soramaz, yanıtta içerik yoktur. */
+function cihazSor(string $k): array {
+    $d = cihazMi(siteAdresi() . 'api/cihaz/' . $k); if (!$d) throw new Hata('Cihaz bulunamadı.');
+    clearstatcache(); $z = is_file($d) ? filemtime($d) : 0; if ($z) @unlink($d); return ['n' => (int) ($z > time() - 86400)];
+}
 /** Aynı anda en çok 50 cihaza yollar; kaçına ulaştığını döner. İptal edilmiş cihazın kaydını siler. */
 function pushYolla(array $adresler, int $omur = 86400): int {
-    if (!$adresler) return 0; $a = pushAnahtar(); $n = 0; $imza = [];
+    if (!$adresler) return 0; $n = 0; $imza = [];
+    foreach ($adresler as $i => $e) if ($d = cihazMi($e)) { $n += cihazaBirak($d); unset($adresler[$i]); }
+    if (!$adresler) return $n; $a = pushAnahtar();
     foreach (array_chunk($adresler, 50) as $grup) {
         $m = curl_multi_init(); $l = [];
         foreach ($grup as $e) {

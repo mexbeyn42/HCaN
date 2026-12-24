@@ -1,6 +1,5 @@
 #!/bin/sh
-# AdMob'lu Blog ve Forum uygulamasını derler. Kullanım: sh yap.sh blog|forum <anahtar.p12> <şifre dosyası> <çıkış.apk>
-# Önce admob.properties doldurulur. Yalnız denemek için: gradle -p . assembleBlogDeneme (ayrı uygulama olarak kurulur, deneme reklamı gösterir).
+# Sitenin reklamlarını gösteren Blog ve Forum uygulamasını derler. Kullanım: sh yap.sh blog|forum <anahtar.p12> <şifre dosyası> <çıkış.apk>
 # Gereken: JDK 17+, gradle 8.11+, ANDROID_HOME içinde platforms/android-36 ve build-tools.
 set -e; k="$(cd "$(dirname "$0")" && pwd)"; u="$1"; t="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)"
 case "$u" in blog) U=Blog;; forum) U=Forum;; *) echo "blog ya da forum yaz (Bilgin reklamsızdır: ../yap.sh)"; exit 1;; esac

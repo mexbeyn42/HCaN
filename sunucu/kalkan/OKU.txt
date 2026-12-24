@@ -11,6 +11,9 @@ XenForo'nun kendi dosyalarına dokunulmaz; yalnız config.php ayarı kullanılı
 forum-eklentisi/      Forum panelindeki "Kalkan" kutusu ve ana sayfadaki "Sunucu durumu" bölümü. Canlıda eklenti olarak kurulu DEĞİL: şablon, rota, menü ve şablon değişikliği (tb_kalkan_sunucu) kayıtları forumun kendisine (addon_id boş) bağlı. forum/src/addons/TekBilgin/Kalkan altında yalnız Sunucu.php ve Admin/ durur. Yeni kurulumda eklenti gibi kurulup kayıtlar sonra devredilebilir.
 
 olcer.php             bilgin-kalkan/ klasörüne konur. Forum, WordPress ve Bilgin'in işlemci, bellek ve trafik tüketimini sayar; forum panelinin ana sayfasındaki "Sunucu durumu" bölümü bunu gösterir.
+ziyaret.php           bilgin-kalkan/ klasörüne konur. Erişim günlüklerinden son 3 günün tekil ziyaretçisini sayar (gerçek, bot olabilir, bilinen bot); adresler özet olarak bilgin-kalkan/ziyaret/ içinde durur.
+sunucu.js, sunucu.svg forum/js/tekbilgin/ içinde: panelin canlı ölçümü (?tbcanli, XenForo açılmadan yanıtlanır) ve simgeleri.
+tb-bildirim rotası    Pub/Controller/Bildirim.php: bağımsız Android uygulamasının sorduğu yeni bildirimler; okundu yapmaz. Rota kaydı addon_id boş.
 sinir.json            (isteğe bağlı) hosting paketinin sınırları: {"bellek": bayt, "surec": sayı}
 geo.php               bilgin-kalkan/ klasörüne konur. Ülke, barındırma ağı ve Google adres listelerini indirip bilgin-kalkan/geo/ içine yazar (Google günde, ülke ayda bir).
                       Ülke ve ağ verisi: DB-IP (CC BY 4.0) ve RouteViews. İlk kurulumda TB_Geo::guncelle() bir kez çalıştırılır.

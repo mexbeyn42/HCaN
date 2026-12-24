@@ -40,6 +40,7 @@ function rpc(string $fn, array $v): mixed {
 try {
     $is = is_string($_GET['is'] ?? null) ? $_GET['is'] : ''; $al = fn(string $k) => is_string($_GET[$k] ?? null) ? $_GET[$k] : '';
     if ($is === 'dosya' && $_SERVER['REQUEST_METHOD'] === 'GET') ekVer($al('y'), $al('b'), $al('i'));
+    if ($is === 'cihaz') { cevap(cihazSor($al('k'))); exit; }
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') throw new Hata('Yalnız uygulama kullanabilir.', 'PGRST202');
     if ($is === 'yukle') { cevap(ekYukle($al('y'))); }
     else {
