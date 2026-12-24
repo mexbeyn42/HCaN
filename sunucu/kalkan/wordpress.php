@@ -14,6 +14,13 @@ $tbk_kanca( 'template_redirect', function () {
 	}
 }, 1 );
 
+// Oturumu gerçekten açık olanı Kalkan'a bildir; çerezin yalnız var olması üyelik sayılmaz.
+$tbk_kanca( 'init', function () {
+	if ( class_exists( 'TB_Kalkan', false ) && is_user_logged_in() ) {
+		TB_Kalkan::uye_yaz();
+	}
+}, 1 );
+
 // Giriş hatası hangi bilginin yanlış olduğunu söylemesin.
 $tbk_kanca( 'login_errors', function () {
 	return 'Kullanıcı adı ya da şifre yanlış.';

@@ -433,6 +433,24 @@ JS;
 		return $v;
 	}
 
+	/** Oturum çerezinin özeti; adresle birlikte tutulur ki bir çerez başka ağlara dağıtılamasın. */
+	private static function uye_anahtari() {
+		$c = isset( $_COOKIE['xf_user'] ) && is_string( $_COOKIE['xf_user'] ) ? $_COOKIE['xf_user'] : '';
+		foreach ( $_COOKIE as $k => $v ) {
+			if ( 0 === strpos( (string) $k, 'wordpress_logged_in_' ) && is_string( $v ) ) {
+				$c .= '|' . $v;
+			}
+		}
+		return '' === $c ? '' : 'tbk:m:' . substr( hash( 'sha256', $c . '|' . self::kimlik( self::$ip ) ), 0, 32 );
+	}
+
+	/** Forum ve WordPress, oturumu gerçekten açık olan ziyaretçide çağırır. */
+	static function uye_yaz() {
+		if ( '' !== self::$ip && '' !== ( $k = self::uye_anahtari() ) && ! apcu_exists( $k ) ) {
+			apcu_store( $k, 1, 86400 );
+		}
+	}
+
 	/** WordPress eklentisi bulunamayan sayfalarda çağırır: arka arkaya adres deneyen tarayıcıyı yakalar. */
 	static function bulunamadi() {
 		if ( self::$ip && ! self::icinde( self::$ip, self::ayar()['izinli'] ) && ! preg_match( self::BOT, (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ) && self::say( '404:' . self::kimlik( self::$ip ), 600 ) > 30 ) {
@@ -443,8 +461,7 @@ JS;
 	// ---- Karar ----------------------------------------------------------
 
 	static function calis() {
-		$ev = strtolower( (string) ( $_SERVER['HTTP_HOST'] ?? '' ) );
-		if ( 'cli' === PHP_SAPI || ! in_array( $ev, array( 'www.tkbilgin.com', 'tkbilgin.com' ), true ) || ! function_exists( 'apcu_enabled' ) || ! apcu_enabled() || is_file( TBK_YOL . '/KAPAT' ) ) {
+		if ( 'cli' === PHP_SAPI || 0 === stripos( (string) ( $_SERVER['HTTP_HOST'] ?? '' ), 'bilgin.' ) || ! function_exists( 'apcu_enabled' ) || ! apcu_enabled() || is_file( TBK_YOL . '/KAPAT' ) ) {
 			return;
 		}
 		self::$ip = $ip = (string) ( $_SERVER['REMOTE_ADDR'] ?? '' );
@@ -485,10 +502,13 @@ JS;
 		$yon   = (string) ( $_SERVER['REQUEST_METHOD'] ?? 'GET' );
 		$adres = (string) ( $_SERVER['REQUEST_URI'] ?? '/' );
 		$yol   = (string) parse_url( 'http://x' . preg_replace( '~^/+~', '/', $adres ), PHP_URL_PATH );
-		$uye   = isset( $_COOKIE['xf_user'] ) || preg_match( '~wordpress_logged_in_~', (string) ( $_SERVER['HTTP_COOKIE'] ?? '' ) );
+		// Çerezin yalnız var olması yetmez: forum ya da WordPress onu daha önce doğrulamış olmalı. Henüz doğrulanmamış üyeye birkaç sayfalık pay bırakılır.
+		$cerez = self::uye_anahtari();
+		$kesin = '' !== $cerez && apcu_exists( $cerez );
+		$uye   = $kesin || ( '' !== $cerez && self::say( 'm:' . $kim, 600 ) <= 12 && self::say( 'm:' . $ag, 600 ) <= 60 );
 
 		// 1) Giriş denemeleri
-		if ( 'POST' === $yon && ( 'wp-login.php' === $betik || preg_match( '~^/forum/(index\.php\?)?(login/login|admin\.php\?login/login)~', ltrim( $adres ) ) ) ) {
+		if ( 'POST' === $yon && ( in_array( $betik, array( 'wp-login.php', 'xmlrpc.php' ), true ) || preg_match( '~^/+forum/.*\blogin/login\b|^/+forum/+install/~i', rawurldecode( $adres ) ) ) ) {
 			if ( self::say( 'g:' . $kim, 600 ) > $a['giris_sinir'] ) {
 				self::yasakla( $kim, 'şifre denemesi', 86400 );
 				self::engelle( 'şifre denemesi' );
@@ -499,7 +519,7 @@ JS;
 		}
 
 		// 2) Saldırı kalıbı (yalnız adresin sorgu kısmında; konu başlıkları etkilenmez)
-		if ( ! $uye ) {
+		if ( ! $kesin ) {
 			$sorgu = rawurldecode( (string) substr( strstr( $adres, '?' ) ?: '', 1, 2000 ) );
 			if ( '' !== $sorgu && preg_match( '~(\.\./){2,}|/etc/passwd|\bunion[\s+/*]+(all[\s+/*]+)?select\b|information_schema|\b(sleep|benchmark|extractvalue|updatexml)\s*\(\s*\d|php://(input|filter)|\$\{jndi:|\bbase64_decode\s*\(|auto_prepend_file~i', $sorgu ) ) {
 				if ( self::say( 'x:' . $kim, 3600 ) >= 3 ) {
@@ -534,7 +554,7 @@ JS;
 		$besleme = (bool) preg_match( '~/(feed|rss)/?$|sitemap[^/]*$|/robots\.txt$|/ads\.txt$|\.rss$|^/forum/oembed~', $yol );
 
 		// 5) Kendini tanıtan diğer botlar; ülke kuralı bunlara uygulanmaz
-		if ( ! $uye ) {
+		if ( ! $kesin ) {
 			foreach ( self::AILE as $ad => $m ) {
 				if ( ! preg_match( $m[0], $ajan ) && ! ( 'diger' === $ad && '' === $ajan ) ) {
 					continue;

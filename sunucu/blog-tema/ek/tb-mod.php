@@ -42,9 +42,41 @@ add_action( 'template_redirect', function () {
 		}
 		// Başlıktaki giriş düğmesi blogun kendi girişini açar.
 		$h = str_replace( array( 'href="' . esc_url( home_url( '/forum/login/' ) ) . '" class="tb-d tb-giris"', 'title="Foruma giriş yap" aria-label="Foruma giriş yap"' ), array( 'href="' . esc_url( wp_login_url() ) . '" rel="nofollow" class="tb-d tb-giris"', 'title="Giriş yap" aria-label="Giriş yap"' ), $h );
-		return $h;
+		return tb_kucult( tb_yazi_tipi( $h ) );
 	} );
 }, 2 );
+
+// Poppins Google'dan değil kendi sunucumuzdan gelir: sayfa çizilmeden önce başka sunucu beklenmez.
+function tb_yazi_tipi( $h ) {
+	if ( ! is_file( ABSPATH . 'indir/yazi/poppins-400-latin.woff2' ) || ! preg_match( '~<link rel="stylesheet" href="https://fonts\.googleapis\.com/css2\?family=Poppins:wght@([0-9;]+)(?:&[^"]*)?">~', $h, $m ) ) {
+		return $h;
+	}
+	$y = '<link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-400-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-600-latin.woff2"><style>';
+	foreach ( explode( ';', $m[1] ) as $k ) {
+		foreach ( array( 'latin-ext' => 'U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF', 'latin' => 'U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' ) as $a => $u ) {
+			$y .= "@font-face{font-family:Poppins;font-weight:$k;font-display:swap;src:url(/indir/yazi/poppins-$k-$a.woff2) format('woff2');unicode-range:$u}";
+		}
+	}
+	$h = str_replace( $m[0], $y . '</style>', $h );
+	return preg_replace( '~<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\s*~', '', $h ) ?? $h;
+}
+
+// Satır başı boşlukları atar; betik, stil, kod ve yazı alanlarına dokunmaz. Sorun olursa sayfa olduğu gibi gider.
+function tb_kucult( $h ) {
+	$p = preg_split( '~(<(?:script|style|pre|textarea|code|noscript)\b[^>]*>.*?</(?:script|style|pre|textarea|code|noscript)\s*>)~is', $h, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! $p ) {
+		return $h;
+	}
+	foreach ( $p as $i => $x ) {
+		if ( 0 === $i % 2 ) {
+			$p[ $i ] = preg_replace( '~[ \t\r]*\n\s*~', "\n", $x ) ?? $x;
+		}
+	}
+	return implode( '', $p );
+}
+
+// Yeni yüklenen resimlerin küçük boyları: gözle fark edilmeyen kalite, çok daha küçük dosya (asıl resim etkilenmez).
+add_filter( 'wp_editor_set_quality', fn( $k, $t ) => 'image/webp' === $t ? min( (int) $k, 80 ) : $k, 20, 2 );
 
 /* ---------- Listeler ---------- */
 add_action( 'pre_get_posts', function ( $q ) {

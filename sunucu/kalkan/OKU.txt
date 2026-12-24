@@ -29,3 +29,8 @@ Sikistir.php: forum sayfalarının HTML boşluklarını atar. app_complete olay�
 
 hiz.htaccess          kök .htaccess'e Kalkan bölümünden önce eklenir: WebP resim, güvenlik başlıkları, kurulum sayfaları kapalı.
 webp.php              resimlerin WebP kopyasını üretir; ~/bilgin-kalkan içinde durur, zamanlanmış görev iki dakikada bir çağırır.
+
+Üye tanıma: çerezin var olması yetmez. Forum (Sikistir.php) ve WordPress (wordpress.php) oturumu gerçekten açık olanı TB_Kalkan::uye_yaz() ile bildirir; kayıt çerez + adres özetiyle bir gün bellekte durur.
+Henüz bildirilmemiş çerez 10 dakikada 12 sayfalık pay alır; saldırı ve bot denetimi ona da uygulanır.
+kok.htaccess xmlrpc.php dosyasını kapatır. WordPress'in eski telefon uygulaması gerekirse o satır silinir.
+wp-config.php, forum/src/config.php ve bilgin api/ayar.php izinleri 600 olmalı.

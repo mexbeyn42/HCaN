@@ -287,7 +287,8 @@ function emir_istek(string $i, array $v): mixed {
 
 /** Bot koruması: kayıt olan cihaz küçük bir bulmaca çözer; sunucu çözümü denetlemeden üyelik açılmaz. */
 function emir_koruma(): mixed {
-    $simdi = time(); q('delete from {bulmaca} where zaman < ?', $simdi - 1800);
+    $simdi = time(); $a = 'k:' . ipSinir(); q('delete from {bulmaca} where zaman < ?', $simdi - 1800);
+    if (deneme($a, 1800) >= 150) throw new Hata('Şu an çok fazla istek var. Biraz sonra yeniden dene.'); denemeYaz($a); // Tek bir yer ortak havuzu dolduramaz.
     if (sayi('select count(*) from {bulmaca}') >= 3000) throw new Hata('Şu an çok fazla istek var. Biraz sonra yeniden dene.');
     $k = bin2hex(random_bytes(16)); q('insert into {bulmaca} (kimlik, zaman) values (?, ?)', $k, $simdi);
     return ['k' => $k];

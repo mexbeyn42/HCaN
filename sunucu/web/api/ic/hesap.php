@@ -55,7 +55,8 @@ function hesapKayit(array $v): array {
     $var_ = satir('select id, eposta, ad, dogrulandi from {uye} where eposta = ?', $e);
     if ($var_ && $var_['dogrulandi'] !== null) return ['user' => ['id' => uuid(), 'email' => $e, 'identities' => []], 'session' => null];
     if ($dogrula) postaSiniri($e);
-    if ($var_) { islem(fn() => baglantiYolla($var_, 'signup')); return ['user' => ['id' => $var_['id'], 'email' => $e, 'identities' => [['provider' => 'email']]], 'session' => null]; }
+    // Onaylanmamış adresle yeniden kayıt: son yazılan şifre geçerli olur. Yoksa adresi önceden başkası yazdıysa onun şifresi kalırdı.
+    if ($var_) { islem(function () use ($var_, $oz) { q('update {uye} set sifre = ? where id = ? and dogrulandi is null', $oz, $var_['id']); baglantiYolla($var_, 'signup'); }); return ['user' => ['id' => $var_['id'], 'email' => $e, 'identities' => [['provider' => 'email']]], 'session' => null]; }
     $r = ms($m, 'rol'); if (!in_array($r, ['ogrenci', 'ebeveyn', 'ogretmen'], true)) $r = 'ogrenci';
     $id = uuid();
     try {

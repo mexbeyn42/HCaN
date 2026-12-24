@@ -3,13 +3,18 @@
 namespace TekBilgin\Kalkan;
 
 /**
- * Forum sayfalarının HTML kodundaki gereksiz boşlukları atar (app_complete olayı; misafir önbelleğine de sıkışmış hâli yazılır).
+ * Forum sayfalarının HTML kodundaki gereksiz boşlukları atar (app_complete olayı; Kalkan'a üye bildirimi de burada yapılır; misafir önbelleğine de sıkışmış hâli yazılır).
  * Betik, stil, kod kutusu ve yazı alanlarına dokunmaz; bir sorun olursa sayfa olduğu gibi gider.
  */
 class Sikistir
 {
 	public static function tamamla(\XF\App $app, \XF\Http\Response &$response): void
 	{
+		// Oturumu gerçekten açık olanı Kalkan'a bildir; çerezin yalnız var olması üyelik sayılmaz.
+		if (class_exists('TB_Kalkan', false) && method_exists('TB_Kalkan', 'uye_yaz') && \XF::visitor()->user_id)
+		{
+			\TB_Kalkan::uye_yaz();
+		}
 		$g = $response->body();
 		if (!is_string($g) || strlen($g) < 5000 || stripos((string) $response->contentType(), 'text/html') === false || strpos(substr($g, 0, 200), '<!DOCTYPE html') === false)
 		{

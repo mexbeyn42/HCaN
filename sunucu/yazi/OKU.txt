@@ -1,0 +1,3 @@
+Poppins yazı tipi (SIL Open Font License, OFL.txt). Canlıda public_html/indir/yazi/ içinde durur; blog ve forum Google yerine buradan yükler.
+Blog: blog-tema/ek/tb-mod.php (tb_yazi_tipi). Dosyalar yoksa kendiliğinden Google'a döner.
+Forum: forum.html içeriği, 15 numaralı stilin hbl_ozel_fontlar şablonunda Poppins satırının yerine yazıldı.

@@ -13,6 +13,9 @@ RewriteRule ^wp-admin/includes/ - [F,NC,L]
 <FilesMatch "\.(jpe?g|png)(\.webp)?$">
 Header append Vary Accept
 </FilesMatch>
+<FilesMatch "\.woff2$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
 Header unset X-Powered-By
 Header always unset X-Powered-By
 Header set X-Content-Type-Options "nosniff"
