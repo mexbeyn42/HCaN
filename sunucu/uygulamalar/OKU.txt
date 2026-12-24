@@ -1,4 +1,5 @@
-https://www.tkbilgin.com/indir/ sayfası: üç uygulama.
+https://www.tkbilgin.com/indir/ sayfasındaki uygulamalar: Blog, Forum ve Bilgin için üçer tane. Simgeleri ../android/ikon.py üretir.
+blog.webmanifest, forum.webmanifest: "Ana ekrana ekle" ile kurulunca çıkan ad, simge ve koyu açılış.
 Bağımsız Android: ../android/bagimsiz/yap.sh (telefonun web bileşeni; AdSense kuralı gereği reklam yüklenmez).
 Chrome tabanlı Android: UYGULAMA=site ../android/apk.sh (Trusted Web Activity).
 iPhone: profil.py, ana ekran simgesi ekleyen imzasız profil üretir. App Store uygulaması için Mac, Xcode ve ücretli Apple geliştirici hesabı gerekir.

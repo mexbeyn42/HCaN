@@ -36,6 +36,14 @@ yama("index.html", [
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
+// Telefona kurulunca çıkan simge ve koyu açılış ekranı (uygulamanın içindeki logolar değişmez)
+for (const b of ["180", "192", "512", "maske-512"]) fs.copyFileSync(path.join(__dirname, `uygulamalar/ikon/bilgin-${b}.png`), path.join(K, `ikon/bilgin-${b}.png`));
+yama("index.html", [["ikon/okul3-apple-180.png", "ikon/bilgin-180.png"]]);
+yama("manifest.webmanifest", [["ikon/okul3-192.png", "ikon/bilgin-192.png"], ["ikon/okul3-512.png", "ikon/bilgin-512.png"], ["ikon/okul4-maske-512.png", "ikon/bilgin-maske-512.png"], [`"background_color": "#eaf0f7"`, `"background_color": "#212121"`]]);
+for (const x of ["okul3-apple-180.png", "okul3-512.png", "okul4-maske-512.png"]) fs.unlinkSync(path.join(K, "ikon", x));
+fs.appendFileSync(path.join(K, "stil.css"), `
+@media (display-mode:standalone){#app>.acilis{position:fixed;inset:0;z-index:99;min-height:0;background:#212121 url(ikon/bilgin-512.png) center/min(58vw,240px) no-repeat;opacity:1;animation:none}#app>.acilis>:not(.gizli){visibility:hidden}}
+`);
 yama("sw.js", [
   ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
   [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],
@@ -59,8 +67,8 @@ yama("uyelik.js", [
     const d = document.createElement("button"); d.type = "button"; d.id = "yenisur"; d.className = "pri"; d.textContent = "Yeni sürüm hazır. Yenile"; d.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;box-shadow:0 4px 16px #0006"; d.onclick = () => location.reload(); document.body.append(d);
   });`],
   // Yeni adresi açan uygulama (sunucu/android) eskisinden ayrıdır, yan yana kurulabilir.
-  ["Bilgin.apk?v=6", "Bilgin.apk?v=7"],
-  ["<li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li>", "<li>Simgesinin sol üstünde kırmızı <b>NEW</b> yazan yeni uygulama iner. Eski Bilgin'i kaldırabilirsin; ilerlemen hesabında durur.</li>"],
+  ["Bilgin.apk?v=6", "Bilgin.apk?v=8"],
+  ["<li>Eski Bilgin uygulaması yüklüyse önce onu telefondan kaldır; ilerlemen hesabında durur.</li>", "<li>Siyah simgesinde turuncu <b>BİLGİN</b> yazan yeni uygulama iner. Eski Bilgin'i kaldırabilirsin; ilerlemen hesabında durur.</li>"],
   // E-postadaki bağlantı önce oturuma çevrilir; olmazsa nedeni yazılır.
   [`  const tur = GELEN.get("type"); let mesaj = "", hata = 0;`, `  const tur = GELEN.get("type"); let mesaj = "", hata = 0;\n  if (SB && GELEN.get("access_token")) { await SB.auth.getSession(); const h = SB.auth.baglantiSorunu(); if (h) { GELEN.delete("access_token"); GELEN.set("error", h); } }`],
   [`"Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`, `GELEN.get("error") === "ag" ? "İnternet bağlantısı yok. Bağlanınca e-postadaki bağlantıya yeniden dokun." : "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`],

@@ -2,7 +2,7 @@
 <resources>
     <string name="ad">Bilgin</string>
     <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://bilgin.tkbilgin.com\"}}]</string>
-    <color name="zemin">#E9E9EA</color>
-    <color name="simge_zemin">#FFFFFF</color>
+    <color name="zemin">#212121</color>
+    <color name="simge_zemin">#212121</color>
     <style name="Acilis" parent="@android:style/Theme.Translucent.NoTitleBar" />
 </resources>

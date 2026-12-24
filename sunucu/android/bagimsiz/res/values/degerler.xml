@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ad">Tek Bilgin</string>
+    <string name="adres" translatable="false">https://www.tkbilgin.com/</string>
     <color name="zemin">#212121</color>
     <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@drawable/acilis_zemin</item>

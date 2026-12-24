@@ -29,6 +29,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -36,18 +37,20 @@ import java.io.ByteArrayInputStream;
 
 /** Tek Bilgin sitesini Chrome'a gerek kalmadan, telefonun kendi web bileşeniyle tam ekran açar. */
 public class AnaEkran extends Activity {
-    private static final String ANA = "https://www.tkbilgin.com/";
+    private String ANA;
     private static final int DOSYA = 1, IZIN = 2;
     private FrameLayout kok;
     private WebView web;
     private ProgressBar cubuk;
     private View tamEkran;
+    private View perde;
     private WebChromeClient.CustomViewCallback tamEkranBitti;
     private ValueCallback<Uri[]> dosyaBekleyen;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        ANA = getString(R.string.adres);
         kok = new FrameLayout(this);
         kok.setBackgroundColor(Color.rgb(0x21, 0x21, 0x21));
         // Android 15'te sayfa ekranın tamamına yayılır; içerik durum çubuğunun ve klavyenin altında kalmasın.
@@ -66,6 +69,7 @@ public class AnaEkran extends Activity {
         });
         setContentView(kok);
         webKur();
+        perdeAc();
         String a = b == null ? null : b.getString("adres");
         web.loadUrl(a != null && bizim(Uri.parse(a)) ? a : ANA);
     }
@@ -96,6 +100,37 @@ public class AnaEkran extends Activity {
         web.setWebViewClient(new Sayfa());
         web.setWebChromeClient(new Pencere());
         web.setDownloadListener((adres, ajan, bicim, tur, boy) -> indir(adres, ajan, bicim, tur));
+    }
+
+    /** Site hazır olana kadar boş beyaz sayfa yerine logolu koyu ekran durur. */
+    private void perdeAc() {
+        boolean yeni = Build.VERSION.SDK_INT >= 31; // Sistemin açılış ekranındaki simgeyle aynı boy ve yer
+        FrameLayout p = new FrameLayout(this);
+        p.setBackgroundColor(Color.rgb(0x21, 0x21, 0x21));
+        p.setClickable(true);
+        ImageView g = new ImageView(this);
+        g.setImageResource(yeni ? R.drawable.acilis_kare : R.drawable.acilis);
+        int b = yeni ? Math.round(288 * getResources().getDisplayMetrics().density) : FrameLayout.LayoutParams.WRAP_CONTENT;
+        p.addView(g, new FrameLayout.LayoutParams(b, b, Gravity.CENTER));
+        kok.addView(p, new FrameLayout.LayoutParams(-1, -1));
+        perde = p;
+        p.postDelayed(this::perdeKapat, 15000);
+    }
+
+    private void perdeKapat() {
+        final View p = perde;
+        if (p == null) return;
+        perde = null;
+        p.animate().alpha(0f).setDuration(200).withEndAction(() -> kok.removeView(p)).start();
+    }
+
+    private void perdeYokla() {
+        if (perde == null) return;
+        web.evaluateJavascript("document.readyState!=='loading'&&!!document.body&&!document.querySelector('#app>.acilis')", s -> {
+            if (perde == null) return;
+            if ("true".equals(s)) perde.postDelayed(this::perdeKapat, 250);
+            else perde.postDelayed(this::perdeYokla, 150);
+        });
     }
 
     private static boolean bizim(Uri u) {
@@ -171,6 +206,9 @@ public class AnaEkran extends Activity {
 
         @Override
         public void onPageStarted(WebView v, String adres, Bitmap simge) { cubuk.setVisibility(View.VISIBLE); }
+
+        @Override
+        public void onPageCommitVisible(WebView v, String adres) { perdeYokla(); }
 
         @Override
         public void onPageFinished(WebView v, String adres) { cubuk.setVisibility(View.GONE); CookieManager.getInstance().flush(); }

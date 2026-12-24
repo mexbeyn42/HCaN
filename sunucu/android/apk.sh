@@ -1,9 +1,9 @@
 #!/bin/sh
 # İmzalı Bilgin.apk üretir. Gradle ve dış kitaplık sunucusu gerekmez: kod, denenmiş uygulama/Bilgin.apk içinden alınır.
-# Bütün siteyi açan "Tek Bilgin" uygulaması için başına UYGULAMA=site yazılır (sürümü: site/surum.txt).
+# Bütün siteyi açan "Tek Bilgin" uygulaması için başına UYGULAMA=site yazılır (sürümü: site/surum.txt), doğrudan forumu açan için UYGULAMA=forum (forum/surum.txt).
 # Kullanım: sh sunucu/android/apk.sh <anahtar.p12> <şifre dosyası> [çıkış.apk]   (anahtar ve şifre depoya konmaz)
 # Yeni sürüm: app/build.gradle içinde versionCode ve versionName artırılır; simge için önce ikon.py çalıştırılır.
-set -e; k="$(cd "$(dirname "$0")" && pwd)"; anahtar="${1:?anahtar dosyası}"; sifre="${2:?şifre dosyası}"; cikis="${3:-$k/../web/Bilgin.apk}"; [ "${UYGULAMA:-}" != site ] || cikis="${3:?çıkış dosyası}"
+set -e; k="$(cd "$(dirname "$0")" && pwd)"; anahtar="${1:?anahtar dosyası}"; sifre="${2:?şifre dosyası}"; cikis="${3:-$k/../web/Bilgin.apk}"; [ -z "${UYGULAMA:-}" ] || cikis="${3:?çıkış dosyası}"
 # Android araçları bir kez iner (60 MB) ve sonraki seferlerde yeniden kullanılır.
 arac="${ANDROID_ARAC:-$HOME/.cache/bilgin-android}"; t="$arac/android-15"
 if [ ! -x "$t/apksigner" ]; then
