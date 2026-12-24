@@ -39,7 +39,7 @@
 - Telefonda bölüm satırında son konular gizlidir (ayar: tbKonuMobil). Konu bilgisi satırı ilk mesajın üstündedir (`tb_tema_ek::konubilgi`).
 - Yedek: `~/bilgin-tasima/24aralik-gece-oncesi`, `25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
 - Etiketsiz 153 eski konuya anahtar kelime eklendi. "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.
-- Duyuru konuları: 196555 (sabit), 196596 ve 196598.
+- Duyuru konuları: 196555 (sabit), 196596, 196598 ve 196599.
 - Bekleyen: `istemci.js` düzeltmesi (bağlantısız kalan oyun odası iletisi) bir sonraki Bilgin sürümüyle gider. Günlükteki `upgrade-check.json` kaydı XenForo'nun sürüm denetimidir, dokunulmaz.
 - cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.
 - Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.
