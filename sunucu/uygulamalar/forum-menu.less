@@ -1,0 +1,5 @@
+// Forumun extra.less şablonuna eklendi (stil 15). Menü kaydı: gezinme "uygulamalar" -> /indir/ ; PAGE_CONTAINER manifest bağlantısı -> /indir/forum.webmanifest
+.p-navEl a, .menu-linkRow, .offCanvasMenu--nav .js-offCanvasNavTarget a { &[data-nav-id="uygulamalar"]:before { .m-faContent(@fa-var-duotone-download); } }
+// Başlığa dokununca tarayıcının mavi dikdörtgeni çıkmaz
+.p-nav, .p-header, .p-nav a, .p-nav button, .p-header a, .offCanvasMenu a { -webkit-tap-highlight-color: transparent; }
+.p-nav-smallLogo a, .p-header-logo a, .p-nav-menuTrigger { -webkit-touch-callout: none; user-select: none; &:focus:not(:focus-visible) { outline: none; } }

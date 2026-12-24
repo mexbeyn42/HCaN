@@ -126,7 +126,7 @@ public class AnaEkran extends Activity {
 
     private void perdeYokla() {
         if (perde == null) return;
-        web.evaluateJavascript("document.readyState!=='loading'&&!!document.body&&!document.querySelector('#app>.acilis')", s -> {
+        web.evaluateJavascript("(document.readyState==='complete'||performance.getEntriesByName('first-contentful-paint').length>0)&&!document.querySelector('#app>.acilis')", s -> {
             if (perde == null) return;
             if ("true".equals(s)) perde.postDelayed(this::perdeKapat, 250);
             else perde.postDelayed(this::perdeYokla, 150);
