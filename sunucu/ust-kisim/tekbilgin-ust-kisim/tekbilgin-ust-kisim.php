@@ -12,6 +12,9 @@ add_action( 'wp_head', function () {
 "; // phpcs:ignore
 }, 99 );
 
+// Sitede WordPress'in siyah yönetici çubuğu görünmez (Admin ve Mod üst kutuda); yönetim panelinde durur.
+add_filter( 'show_admin_bar', '__return_false', 9999 );
+
 // Tema, görünüm düğmesini çizmeden hemen önce bu kancayı çalıştırır; ek düğmeler oraya eklenir.
 add_action( 'get_template_part_softinays/header/pars-theme-mode-selector', function () {
 	static $bir = false;
