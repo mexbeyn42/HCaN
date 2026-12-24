@@ -30,6 +30,8 @@ const AYAR = { url: new URL("api/", document.baseURI).href, anahtar: "yerel", ${
 `);
 fs.unlinkSync(path.join(K, "supabase.js"));
 yama("index.html", [
+  ["<title>Bilgin</title>", `<title>Bilgin · 4. Sınıf Ders Uygulaması</title>
+<link rel="canonical" href="https://bilgin.tkbilgin.com/">`],
   [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);

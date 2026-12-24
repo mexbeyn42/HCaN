@@ -10,7 +10,7 @@ node sunucu/yama.js "$w"
 sed -i "s/__SURUM__/k$(cat "$w"/*.js "$w"/index.html "$w"/stil.css | sha256sum | cut -c1-10)/" "$w/sw.js"
 python3 arac/resim.py "$w" || true
 node arac/paket.js "$w"
-cp -r sunucu/web/. "$w/"; mkdir -p "$w/api/veri/ek"; cp sunucu/veritabani/bilgin-kurulum.sql "$w/api/ic/kurulum.sql"
+cp -r sunucu/web/. "$w/"; node sunucu/konular/uret.js "$w"; mkdir -p "$w/api/veri/ek"; cp sunucu/veritabani/bilgin-kurulum.sql "$w/api/ic/kurulum.sql"
 cp sunucu/web/api/veri/.htaccess "$w/api/veri/ek/.htaccess"
 cp sunucu/veritabani/bilgin-kurulum.sql "$k/2-veritabani/"
 cp sunucu/tasima/* "$k/3-istege-bagli-uye-tasima/"; cp sunucu/OKUBENI.txt "$k/OKUBENI.txt"

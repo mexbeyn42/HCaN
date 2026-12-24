@@ -136,11 +136,15 @@ php=r"""<?php
 /**
  * Plugin Name: Tek Bilgin Üst Kısım
  * Description: Site başlığını renkli simgeli yeni görünüme çevirir (forumla aynı). Eski görünüme dönmek için eklentiyi kapatman yeter; tema dosyaları değişmez.
- * Version: 1.0
+ * Version: 1.1
  * Requires PHP: 7.4
  */
 defined( 'ABSPATH' ) || exit;
 
+// Kişiselleştirme: seçimler sayfa çizilmeden önce uygulanır; panel forumla ortaktır (/forum/js/tekbilgin/kisisel.js).
+add_action( 'wp_head', function () {
+	echo '<script>' . file_get_contents( __DIR__ . '/on.js' ) . "</script>\n"; // phpcs:ignore
+}, 0 );
 add_action( 'wp_head', function () {
 	echo '<style id="tekbilgin-ust-kisim">' . file_get_contents( __DIR__ . '/ust-kisim.css' ) . "</style>
 "; // phpcs:ignore
@@ -159,6 +163,7 @@ add_action( 'get_template_part_softinays/header/pars-theme-mode-selector', funct
 	};
 	$d( home_url( '/iletisim/' ), 'tb-zarf', 'İletişim' );
 	$d( home_url( '/forum/neler-yeni/mesajlar/' ), 'tb-belge', 'Forumdaki yeni mesajlar', '', ' rel="nofollow"' );
+	echo '<button type="button" class="tb-d tb-kis" data-kis aria-expanded="false" title="Kişiselleştirme" aria-label="Kişiselleştirme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2 0-1.2-.8-1.5-.8-2.5 0-.9.7-1.5 1.8-1.5h2a4 4 0 0 0 4-4C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.2" cy="12" r="1.7" fill="#e5484d"/><circle cx="9.3" cy="7.9" r="1.7" fill="#f5a524"/><circle cx="14" cy="7.3" r="1.7" fill="#30a46c"/><circle cx="17.3" cy="10.8" r="1.7" fill="#3b82f6"/></svg></button>';
 	if ( ! is_user_logged_in() ) { $d( home_url( '/forum/login/' ), 'tb-giris', 'Foruma giriş yap' ); return; }
 	$yonetici = current_user_can( 'manage_options' );
 	if ( current_user_can( 'moderate_comments' ) ) {

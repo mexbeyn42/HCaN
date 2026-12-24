@@ -1,0 +1,4 @@
+Tek Bilgin uygulaması (com.tkbilgin.site): https://www.tkbilgin.com/ adresini (blog ve forum) tam ekran açar.
+Yeni sürüm: surum.txt içindeki iki sayı artırılır, sonra
+  UYGULAMA=site sh sunucu/android/apk.sh <anahtar.p12> <şifre dosyası> <çıkış.apk>
+Sitedeki /.well-known/assetlinks.json imza parmak izini taşır; anahtar değişirse o da değişmelidir.

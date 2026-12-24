@@ -1,0 +1,136 @@
+{
+ "reklam": [
+  {
+   "ad_id": 9,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"2029781390\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 19,
+   "active": 0
+  },
+  {
+   "ad_id": 23,
+   "active": 0
+  },
+  {
+   "ad_id": 26,
+   "active": 0
+  },
+  {
+   "ad_id": 25,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"6437945449\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 33,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"7979302997\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 37,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"3907530349\" data-ad-format=\"autorelaxed\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 11,
+   "active": 1,
+   "title": "Konu içi: ilk mesajdan sonra, sonra 7 mesajda bir",
+   "ad_html": "<xf:if is=\"$post.position % 20 == 0\"><div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"2029781390\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><xf:elseif is=\"$post.position % 20 == 7 OR $post.position % 20 == 14\" /><div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"7979302997\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></xf:if>"
+  },
+  {
+   "title": "Konu sonu",
+   "position_id": "thread_view_below_messages",
+   "ad_html": "<xf:if is=\"$thread.reply_count > 1\"><div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"3907530349\" data-ad-format=\"autorelaxed\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></xf:if>"
+  },
+  {
+   "title": "Konu listesi sonu",
+   "position_id": "forum_view_below_thread_list",
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><small>Reklamlar</small><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"3907530349\" data-ad-format=\"autorelaxed\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  }
+ ],
+ "mod": [
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_robots",
+   "description": "SEO: tek robots etiketi, büyük görsel izni; dizine girmeyecek sayfalarda çelişki olmaz",
+   "execution_order": 20,
+   "action": "str_replace",
+   "find": "<meta name=\"robots\" content=\"index, follow\">",
+   "replace": "<xf:if is=\"!$head.metaNoindex\"><meta name=\"robots\" content=\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\" /></xf:if>"
+  },
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_adres",
+   "description": "SEO: asıl adres etiketi bir kez ve ek parametresiz yazılır",
+   "execution_order": 20,
+   "action": "str_replace",
+   "find": "<link rel=\"canonical\" href=\"{$xf.fullUri}\" />",
+   "replace": "<xf:if is=\"!$head.meta_canonical_url\"><link rel=\"canonical\" href=\"{{ $xf.fullUri|split('?')|first }}\" /></xf:if>"
+  },
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_gorsel",
+   "description": "SEO: paylaşım görseli iki kez yazılmaz",
+   "execution_order": 20,
+   "action": "str_replace",
+   "find": "<xf:if is=\"!$head.meta_image_url && property('publicMetadataLogoUrl')\">",
+   "replace": "<xf:if is=\"!$head.meta_image_url && !$head.metaOgImage && property('publicMetadataLogoUrl')\">"
+  },
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_aciklama",
+   "description": "SEO: açıklaması boş bölümlere de açıklama yazılır",
+   "execution_order": 20,
+   "action": "preg_replace",
+   "find": "#<xf:if is=\"!\\$head\\.meta_description && \\$description is not empty && \\$pageDescriptionMeta\">.*?</xf:if>#s",
+   "replace": "<xf:if is=\"!$head.meta_description && $pageDescriptionMeta\">\n\t\t<xf:set var=\"$tbAciklama\" value=\"{{ snippet($description|strip_tags, 300) }}\" />\n\t\t<xf:macro id=\"metadata_macros::description\" arg-description=\"{{ $tbAciklama is not empty ? $tbAciklama : (page_title() ?: $siteName) . ' - ' . $xf.options.boardDescription }}\" arg-output=\"{{ true }}\" />\n\t</xf:if>"
+  },
+  {
+   "template": "thread_view",
+   "modification_key": "tb_seo_konu",
+   "description": "SEO: konu açıklaması ve asıl adres (OpenGraphImage eklentisi bu satırları siliyordu)",
+   "execution_order": 500,
+   "action": "preg_replace",
+   "find": "#<xf:macro id=\"metadata_macros::oembed\"#",
+   "replace": "<xf:macro id=\"metadata_macros::metadata\" arg-type=\"article\" arg-shareUrl=\"{{ link('canonical:threads', $thread) }}\" arg-canonicalUrl=\"{{ link('canonical:threads', $thread, {'page': $page}) }}\" arg-description=\"{$fpSnippet}\" />\n<xf:head option=\"tbKart\"><meta name=\"twitter:card\" content=\"summary_large_image\" /></xf:head>\n$0"
+  },
+  {
+   "template": "node_list_forum",
+   "modification_key": "tb_seo_simge_node_list_forum",
+   "description": "SEO: bölüm simgelerine boş alt metin",
+   "execution_order": 1000,
+   "action": "preg_replace",
+   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
+   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
+  },
+  {
+   "template": "node_list_link_forum",
+   "modification_key": "tb_seo_simge_node_list_link_forum",
+   "description": "SEO: bölüm simgelerine boş alt metin",
+   "execution_order": 1000,
+   "action": "preg_replace",
+   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
+   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
+  },
+  {
+   "template": "node_list_page",
+   "modification_key": "tb_seo_simge_node_list_page",
+   "description": "SEO: bölüm simgelerine boş alt metin",
+   "execution_order": 1000,
+   "action": "preg_replace",
+   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
+   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
+  },
+  {
+   "template": "node_list_search_forum",
+   "modification_key": "tb_seo_simge_node_list_search_forum",
+   "description": "SEO: bölüm simgelerine boş alt metin",
+   "execution_order": 1000,
+   "action": "preg_replace",
+   "find": "#(<img src=\"[^\"]*\")( class=\"[^\"]*xgt-[^\"]*--img\" />)#",
+   "replace": "$1 alt=\"\" loading=\"lazy\"$2"
+  }
+ ],
+ "less": "\n// ---- REKLAM BAŞI ----\n.tb-rk{clear:both;margin:14px 0;text-align:center;min-height:120px;contain:layout}\n.tb-rk small{display:block;font-size:11px;line-height:1.6;opacity:.65}\n.tb-rk:has(ins[data-ad-status=unfilled]){display:none}\n.message-content .tb-rk{min-height:280px}\n// ---- REKLAM SONU ----\n"
+}

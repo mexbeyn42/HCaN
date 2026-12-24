@@ -1,0 +1,8 @@
+Kişiselleştirme paneli (forum ve blog ortak; seçimler tarayıcıda "tbKisi" anahtarında durur).
+on.js      Sayfa çizilmeden çalışır. Forumda "tb_kisisel" şablonu (stil 15), blogda tekbilgin-ust-kisim/on.js.
+           __S__ yerine kisisel.js dosyasının sha256 değerinin ilk 8 harfi yazılır.
+kisisel.js Panel. Sunucudaki yeri: forum/js/tekbilgin/kisisel.js (iki site de buradan yükler).
+stil.py    forum.less (extra.less sonuna, BAŞI / SONU işaretli) ve blog.css (ust-kisim.css sonuna) üretir.
+           Dikkat: XenForo'nun LESS derleyicisi :is() içinde virgüllü :not() ve boşluklu seçici kabul etmez;
+           forum.less yüklenmeden önce Less_Parser ile denenmelidir, yoksa bütün extra.less devre dışı kalır.
+Forum şablon değişiklikleri: tb_kisisel, tb_yonetim_sade, tb_yonetim_baslik (tb_yonetim_kapat kapalı).

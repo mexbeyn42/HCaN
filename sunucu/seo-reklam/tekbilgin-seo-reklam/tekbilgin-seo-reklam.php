@@ -1,0 +1,168 @@
+<?php
+/**
+ * Plugin Name: Tek Bilgin SEO ve Reklam
+ * Description: Arama motoru düzeltmeleri ile AdSense yerleşimini yapar. Kapatırsan tema ayarlarındaki eski reklamlar olduğu gibi geri gelir.
+ * Version: 1.0
+ * Requires PHP: 7.4
+ */
+defined( 'ABSPATH' ) || exit;
+
+/* ---------- Reklam ---------- */
+const TBR_MUSTERI = 'ca-pub-7173821337229444';
+const TBR_YAZI    = '9620149628'; // yazı içi
+const TBR_ESNEK   = '2029781390'; // Reklam - 1
+const TBR_KARE    = '7979302997'; // blog-kare
+const TBR_YATAY   = '6437945449'; // Blog - Yatay
+const TBR_COKLU   = '3907530349'; // içerik önerili çoklu reklam
+
+function tbr_kutu( $tur ) {
+	$ek = array(
+		'yazi'  => array( TBR_YAZI, 'display:block;text-align:center', 'data-ad-layout="in-article" data-ad-format="fluid"' ),
+		'esnek' => array( TBR_ESNEK, 'display:block', 'data-ad-format="auto" data-full-width-responsive="true"' ),
+		'kare'  => array( TBR_KARE, 'display:block', 'data-ad-format="auto" data-full-width-responsive="true"' ),
+		'yatay' => array( TBR_YATAY, 'display:block', 'data-ad-format="auto" data-full-width-responsive="true"' ),
+		'coklu' => array( TBR_COKLU, 'display:block', 'data-ad-format="autorelaxed"' ),
+	)[ $tur ];
+	return '<div class="tb-rk tb-rk-' . $tur . '" role="complementary" aria-label="Reklam"><small>Reklamlar</small><ins class="adsbygoogle" style="' . $ek[1] . '" data-ad-client="' . TBR_MUSTERI . '" data-ad-slot="' . $ek[0] . '" ' . $ek[2] . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>';
+}
+
+// Hata, arama, iletişim ve gizlilik gibi sayfalarda reklam çıkmaz (AdSense kuralı: içeriği olmayan sayfada reklam olmaz).
+function tbr_uygun() {
+	return ! is_admin() && ! is_feed() && ! is_404() && ! is_search() && ! is_page() && ! is_preview();
+}
+
+// Temanın kendi reklam kutuları: ana sayfadaki üç kutudan ilki ve sonuncusu dolar, sayfa altındaki yinelenen kutu kalkar.
+add_filter( 'option_softinays_panel', function ( $p ) {
+	if ( is_admin() || ! is_array( $p ) || ! did_action( 'template_redirect' ) ) {
+		return $p;
+	}
+	$p['pars_footer_kodlari'] = '';
+	$p['pars_icerik_ad_code'] = '<!--tb-reklam-->';
+	$p['pars_header7_ad_code'] = '';
+	return $p;
+} );
+
+add_filter( 'the_content', function ( $h ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || ! tbr_uygun() ) {
+		return $h;
+	}
+	$parca = preg_split( '#(</p>)#i', $h, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$toplam = 0;
+	$yer    = array();
+	$derin  = 0;
+	$n      = count( $parca );
+	for ( $i = 0; $i < $n; $i++ ) {
+		if ( strcasecmp( $parca[ $i ], '</p>' ) ) {
+			$derin += preg_match_all( '#<(div|blockquote|ul|ol|table|figure|aside|section|details)\b#i', $parca[ $i ] ) - preg_match_all( '#</(div|blockquote|ul|ol|table|figure|aside|section|details)>#i', $parca[ $i ] );
+			$uzun = mb_strlen( trim( wp_strip_all_tags( $parca[ $i ] ) ) ) > 60;
+			continue;
+		}
+		if ( $derin > 0 || ! $uzun ) {
+			continue;
+		}
+		$toplam++;
+		// Hemen ardından liste, tablo, görsel ya da indirme düğmesi geliyorsa araya reklam konmaz.
+		$yer[ $toplam ] = preg_match( '#^\s*(<!--.*?-->\s*)*<(ul|ol|table|figure|img|a|button|div)\b#is', $parca[ $i + 1 ] ?? '' ) ? 0 : $i;
+	}
+	if ( $toplam < 4 ) {
+		return $h;
+	}
+	$plan = array( 2 => 'yazi' );
+	if ( $toplam >= 10 ) { $plan[7] = 'esnek'; }
+	if ( $toplam >= 18 ) { $plan[13] = 'kare'; }
+	foreach ( $plan as $sira => $tur ) {
+		for ( $k = $sira; $k < min( $sira + 4, $toplam - 1 ); $k++ ) {
+			if ( ! empty( $yer[ $k ] ) ) {
+				$parca[ $yer[ $k ] ] .= tbr_kutu( $tur );
+				break;
+			}
+		}
+	}
+	return implode( '', $parca );
+}, 98 );
+
+/* ---------- Arama motorları ---------- */
+// Adres etiketi iki kez yazılıyordu; temanınki kalır.
+add_action( 'template_redirect', function () {
+	$s = get_option( 'pars_seo_options' );
+	if ( ! empty( $s['bc']['canonical_enabled'] ) ) {
+		remove_action( 'wp_head', 'rel_canonical' );
+	}
+	if ( is_feed() || is_embed() ) {
+		return;
+	}
+	ob_start( 'tbr_duzelt' );
+}, 1 );
+
+// Google görselleri büyük gösterebilsin (Keşfet için gerekir); tarih arşivleri aynı yazıları yinelediği için dizine girmez.
+add_filter( 'wp_robots', function ( $r ) {
+	if ( is_search() || is_404() || is_date() ) {
+		return array( 'noindex' => true, 'follow' => true );
+	}
+	if ( empty( $r['noindex'] ) ) {
+		$r['max-image-preview'] = 'large';
+		$r['max-snippet']       = '-1';
+		$r['max-video-preview'] = '-1';
+	}
+	return $r;
+}, 30 );
+add_action( 'wp', function () {
+	if ( ! has_action( 'wp_head', 'wp_robots' ) ) {
+		add_action( 'wp_head', 'wp_robots', 1 );
+	}
+} );
+
+add_action( 'wp_head', function () {
+	echo '<style>.tb-rk{clear:both;margin:22px 0;text-align:center;min-height:120px;contain:layout}.tb-rk-yazi,.tb-rk-esnek,.tb-rk-kare{min-height:280px}.tb-rk small{display:block;font-size:11px;line-height:1.6;opacity:.65}.tb-rk:has(ins[data-ad-status=unfilled]){display:none}@media print{.tb-rk{display:none}}</style>' . "\n";
+}, 98 );
+
+function tbr_duzelt( $h ) {
+	if ( strlen( $h ) < 500 || stripos( $h, '</html>' ) === false ) {
+		return $h;
+	}
+	$bas = $h;
+	// Reklam yerleri
+	$say = substr_count( $h, '<!--tb-reklam-->' );
+	if ( $say ) {
+		$i = 0;
+		$h = preg_replace_callback( '/<!--tb-reklam-->/', function () use ( &$i, $say ) {
+			$i++;
+			if ( ! tbr_uygun() ) { return ''; }
+			return 1 === $i ? tbr_kutu( 'yatay' ) : ( $i === $say ? tbr_kutu( 'coklu' ) : '' );
+		}, $h );
+	}
+	// Yazının sonunda, ilgili yazılardan önce tek çoklu reklam
+	if ( is_singular( 'post' ) && tbr_uygun() ) {
+		$h = preg_replace( '#<section class="pars-single-benzer"#', tbr_kutu( 'coklu' ) . '$0', $h, 1 ) ?? $h;
+	}
+	// Reklam kitaplığı bir kez yüklenir
+	$ilk = true;
+	$h   = preg_replace_callback( '#<script\b[^>]*adsbygoogle\.js[^>]*>\s*</script>#i', function ( $m ) use ( &$ilk ) {
+		if ( $ilk ) { $ilk = false; return $m[0]; }
+		return '';
+	}, $h ) ?? $h;
+	if ( is_front_page() ) {
+		$h = preg_replace( '#<h2 class="pars-baslik-1-metin">(.*?)</h2>#s', '<h1 class="pars-baslik-1-metin">$1</h1>', $h, 1 ) ?? $h;
+	}
+	// Aynı adrese giden yazılı bağlantıdan başlık alınır: temanın boş bıraktığı title/aria-label ve görsel adları dolar.
+	if ( preg_match_all( '#<a\b[^>]*\bhref="([^"]+)"[^>]*>((?:(?!</a>).)*)</a>#s', $h, $b, PREG_SET_ORDER ) ) {
+		$adlar = array();
+		foreach ( $b as $m ) {
+			$ad = trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $m[2] ), ENT_QUOTES, 'UTF-8' ) ) );
+			if ( mb_strlen( $ad ) > 12 && ! isset( $adlar[ $m[1] ] ) ) { $adlar[ $m[1] ] = esc_attr( mb_substr( $ad, 0, 120 ) ); }
+		}
+		$h = preg_replace_callback( '#<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-label=""[^>]*>#', function ( $m ) use ( $adlar ) {
+			return isset( $adlar[ $m[1] ] ) ? str_replace( array( 'aria-label=""', ' title=""' ), array( 'aria-label="' . $adlar[ $m[1] ] . '"', '' ), $m[0] ) : $m[0];
+		}, $h ) ?? $h;
+	}
+	// Bağlantının içindeki adsız görsele, bağlantının başlığı yazılır
+	$h = preg_replace_callback( '#<a\b[^>]*>(?:(?!</a>).)*?<img\b[^>]*\balt=""[^>]*>(?:(?!</a>).)*?</a>#s', function ( $m ) {
+		$ad = preg_match( '#^<a\b[^>]*\b(?:title|aria-label)="([^"]+)"#', $m[0], $z ) ? $z[1] : esc_attr( trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $m[0] ), ENT_QUOTES, 'UTF-8' ) ) ) );
+		return '' === $ad ? $m[0] : preg_replace( '/\balt=""/', 'alt="' . addcslashes( mb_substr( $ad, 0, 120 ), '\\$' ) . '"', $m[0], 1 );
+	}, $h ) ?? $h;
+	// WebP resme JPEG deniyordu
+	if ( preg_match( '#<meta property="og:image" content="[^"]+\.webp#', $h ) ) {
+		$h = str_replace( '<meta property="og:image:type" content="image/jpeg">', '<meta property="og:image:type" content="image/webp">', $h );
+	}
+	return is_string( $h ) && '' !== $h ? $h : $bas;
+}

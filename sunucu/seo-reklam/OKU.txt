@@ -1,0 +1,9 @@
+Arama motoru düzeltmeleri ve AdSense yerleşimi.
+Blog:   tekbilgin-seo-reklam eklentisi. Kapatınca tema ayarlarındaki eski reklamlar geri gelir.
+        Yazı: 2. paragraftan sonra, 10+ paragrafta 7., 18+ paragrafta 13. paragraftan sonra; yazı sonunda bir çoklu reklam.
+        Ana sayfa: bir yatay, bir çoklu. Hata, arama ve sabit sayfalarda reklam yok.
+Forum:  forum.json (şablon değişiklikleri tb_seo_*, xf_advertising kayıtları, extra.less REKLAM bölümü).
+        Konu: ilk mesajdan sonra, sonra her sayfanın 8. ve 15. mesajında; konu sonunda bir çoklu.
+Bilgin: ../konular/uret.js herkese açık konu sayfalarını üretir; reklam yalnız bu sayfaların sonundadır,
+        çocuklara yönelik olarak işaretlidir. Uygulamanın içinde reklam yoktur.
+Eski ayarların yedeği sunucuda, web dışındaki bilgin-tasima/kisisel-oncesi/ klasöründedir.
