@@ -128,7 +128,7 @@
     <find><![CDATA[#<h2 class="block-header">\s*(<a href="[^\n]*</a>)\s*(?:<xf:if is="\{\$node\.description\}">[^\n]*</xf:if>\s*)?</h2>\s*<div class="block-body">(.*?)</div>\s*</div>\s*</div>\s*</xf:macro>#s]]></find>
     <replace><![CDATA[<xf:set var="$tbK" value="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />
 			<xf:set var="$tbA" value="{{ !property('tbDaralt') || !is_toggled('_node-' . $node.node_id) }}" />
-			<h2 class="block-header tbc"><span class="tbc-i" aria-hidden="true"><svg><use href="{$tbK}"></use></svg></span><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg>
+			<h2 class="block-header tbc"><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg>
 				<div class="block-header--left">$1<xf:if is="property('tbAciklama') && $node.description"><span class="block-desc">{$node.description|raw}</span></xf:if></div>
 				<xf:if is="property('tbDaralt')"><span class="collapseTrigger collapseTrigger--block{{ $tbA ? ' is-active' : '' }}" role="button" tabindex="0" aria-label="Aç veya kapat" data-xf-click="toggle" data-target=".block--category{$node.node_id} .block-body" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_node-{$node.node_id}"></span></xf:if>
 			</h2>

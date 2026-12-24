@@ -84,8 +84,7 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 }
 @media (max-width: 420px) { .tbb-t { gap: 4px 10px; font-size: 12px; } .tbb-t .tbs { width: 14px; height: 14px; margin-right: 3px; } }
 // ---- Kategori başlığı ve bölüm satırları
-.block-header.tbc { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 10px; border: 0 !important; border-top: 4px solid @xf-tbTuruncu !important; background: linear-gradient(90deg, #cfd1d4, #e8e9eb) !important; color: #15181c !important; text-shadow: none !important; }
-.tbc-i { flex: 0 0 26px; padding: 3px 0; border-bottom: 1px solid currentColor; text-align: center; line-height: 0; svg { width: 20px; height: 20px; stroke-width: 2.4; } }
+.block-header.tbc { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 10px 6px 16px; border: 0 !important; border-top: 4px solid @xf-tbTuruncu !important; background: linear-gradient(90deg, #cfd1d4, #e8e9eb) !important; color: #15181c !important; text-shadow: none !important; }
 .tbc .block-header--left { flex: 1 1 auto; min-width: 0; a { display: block; color: inherit; font-size: 17px; font-weight: 600; line-height: 1.3; } }
 .tbc-b { order: 2; flex: 0 0 34px; width: 34px; height: 34px; opacity: .22; }
 .tbc .collapseTrigger { order: 3; position: relative; top: 0; flex: 0 0 40px; box-sizing: border-box; width: 40px; height: 34px; margin: 0; padding: 0; border-radius: 4px; background: rgba(0,0,0,.1); line-height: 0; cursor: pointer; }
@@ -94,9 +93,8 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .block--category .node { position: relative; background: #f6f7f8; }
 .block--category .node:nth-child(even) { background: #ebecee; }
 .block--category .node + .node { border-top: 1px solid rgba(120,130,150,.18); }
-.node:before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 4px; border-radius: 0 3px 3px 0; background: #f5b51c; }
 .node-body { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46%; align-items: stretch; padding: 0; }
-.node-icon { display: flex; align-items: center; justify-content: center; width: auto; padding: 0 0 0 4px !important; border-right: 1px solid rgba(120,130,150,.18); }
+.node-icon { display: flex; align-items: center; justify-content: center; width: auto; padding: 0 !important; border-right: 1px solid rgba(120,130,150,.18); }
 .node-main { align-self: center; min-width: 0; padding: 9px 12px !important; }
 .node-title { margin: 0; font-size: 16px !important; font-weight: 600 !important; line-height: 1.3; }
 .tbb-r { padding: 3px 12px; }
@@ -113,8 +111,7 @@ html[data-variation="alternate"] {
 }
 @media (max-width: 800px) {
 	.node-body { grid-template-columns: 50px minmax(0, 1fr); }
-	.node:before { left: 5px; }
-	.node-icon { padding-left: 9px !important; }
+	.node-icon { padding-left: 5px !important; }
 	.tbb-r { grid-column: 1 / -1; padding: 0 12px; border-top: 1px solid rgba(120,130,150,.18); }
 	<xf:if is="!property('tbKonuMobil')">.tbb-r { display: none; }</xf:if>
 }
