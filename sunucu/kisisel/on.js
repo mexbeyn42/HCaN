@@ -21,6 +21,14 @@ e.insertBefore(c,e.firstChild);if(v!==e)e.style.gridTemplateRows="auto auto minm
 var bek=0;function yanBak(){if(!bek)bek=setTimeout(function(){bek=0;yan()},60)}
 document.addEventListener("DOMContentLoaded",function(){yan();new MutationObserver(yanBak).observe(B?document.getElementById("ust")||document.body:document.body,{childList:true,subtree:B})});
 document.addEventListener("click",yanBak,true);
+A||cek();
+/* Sayfa en üstteyken aşağı çekip bırakınca yenilenir; simge gösterilmez. Yazı yazılırken, açık pencerede, soru çözerken ve kendi kayan kutularda çalışmaz. */
+function cek(){var x=null,y,d=0,o={passive:true};h.style.overscrollBehaviorY="contain";
+function uygun(e){var a=document.activeElement;if(scrollY>1||e.touches.length>1||a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable)||document.querySelector("dialog[open]"+(B?",#soru,#kps,#zp,#cagri,#dig.acik":",.overlay-container.is-active,.offCanvasMenu.is-active")))return;
+for(var t=e.target;t&&t.nodeType===1&&t!==document.body;t=t.parentNode){var c=getComputedStyle(t);if(c.position==="fixed"||c.touchAction==="none"||/auto|scroll/.test(c.overflowY)&&t.scrollTop>0)return}return 1}
+addEventListener("touchstart",function(e){x=null;d=0;if(uygun(e)){x=e.touches[0].clientX;y=e.touches[0].clientY}},o);
+addEventListener("touchmove",function(e){if(x===null)return;var t=e.touches[0];d=t.clientY-y;if(e.touches.length>1||scrollY>1||d<-6||Math.abs(t.clientX-x)>Math.max(12,d))x=null},o);
+addEventListener("touchend",function(){if(x!==null&&d>140)location.reload();x=null},o);addEventListener("touch"+"cancel",function(){x=null},o)}
 if(!u||A||Y||gel)return;try{if(sessionStorage.getItem("tbAcildi"))return;sessionStorage.setItem("tbAcildi","1")}catch(e){return}
 if(/^https:\/\/(www|bilgin)\.tkbilgin\.com\//.test(document.referrer)||!h.animate)return;
 var en=Math.min(138/Math.min(screen.width,screen.height)*100,60),yatay=screen.width>screen.height,p=yap("div",{position:"fixed",top:"0",right:"0",bottom:"0",left:"0",zIndex:"2147483647",background:"#212121",display:"flex",alignItems:"center",justifyContent:"center"}),

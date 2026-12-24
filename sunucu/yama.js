@@ -60,6 +60,9 @@ fs.appendFileSync(path.join(K, "stil.css"), `
 { const tdl = u => fs.readFileSync(path.join(__dirname, "tek-download/bilgin/ek-kart." + u), "utf8");
   yama("sohbet.js", [["{ u: data.signedUrl, t: Date.now() }", "{ u: data.signedUrl, t: Date.now(), b: data.boyut, z: data.zaman }"], [/x\.innerHTML = \/\\\.pdf\$\/\.test\(yol\)[^\n]*/, "x.innerHTML = ekKart(yol, a, x.dataset.ad);"], ["const adresler = new Map();", tdl("js") + "const adresler = new Map();"]]);
   fs.appendFileSync(path.join(K, "stil.css"), tdl("css")); }
+// Bağımsız Android uygulamasında sesli okuma telefonun motoruyla yapılır; köprüsü olmayan eski uygulama güncellemeye yönlendirilir.
+yama("ses.js", [["const Ses = {", fs.readFileSync(path.join(__dirname, "kisisel/ses-kopru.js"), "utf8") + "const Ses = {"],
+  ["<p>Bu tarayıcı sesli okumayı desteklemiyor.</p>\"", "<p>\" + (/TekBilgin\\//.test(navigator.userAgent) ? 'Sesli dinlemek için <a href=\"https://www.tkbilgin.com/indir/\">uygulamayı güncelle</a>.' : \"Bu tarayıcı sesli okumayı desteklemiyor.\") + \"</p>\""]]);
 yama("sw.js", [
   ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
   [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],

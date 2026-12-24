@@ -1,12 +1,12 @@
 <xf:macro id="kart" arg-a="!" arg-canView="!">
 	<xf:css src="tek_download.less" />
 	<xf:js src="tekbilgin/tek-serit.js" />
-	<xf:set var="$ikon" value="{{ base_url('styles/tekdownload/ikon.svg') }}?2" />
+	<xf:set var="$ikon" value="{{ base_url('styles/tekdownload/ikon.svg') }}?3" />
 	<xf:set var="$tur" value="{{ tek_tur($a.filename) }}" />
 	<xf:set var="$vt" value="{{ tek_tarama($a) }}" />
 	<xf:set var="$adres" value="{{ link('full:attachments', $a, {'hash': $a.temp_hash}) }}" />
 	<span class="tekdl"><span class="tekdl-ust">
-		<span class="tekdl-ik tekdl-ik--{$tur.ikon}"><svg aria-hidden="true"><use href="{$ikon}#{$tur.ikon}"></use></svg>{$tur.uzanti}</span>
+		<span class="tekdl-ik" style="color:{$tur.renk}"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="{$ikon}#d-sayfa"></use><use href="{$ikon}#d-{$tur.ikon}"></use></svg><b data-n="{$tur.boy}">{$tur.uzanti}</b></span>
 		<span class="tekdl-ic">
 			<span class="tekdl-ad" title="{$a.filename}">{$a.filename}</span>
 			<span class="tekdl-bil">
@@ -40,7 +40,7 @@
 </xf:macro>
 
 <xf:macro id="oklar">
-	<xf:set var="$ikon" value="{{ base_url('styles/tekdownload/ikon.svg') }}?2" />
+	<xf:set var="$ikon" value="{{ base_url('styles/tekdownload/ikon.svg') }}?3" />
 	<button type="button" class="tekdl-ok tekdl-ok--sol" aria-label="Önceki"><svg aria-hidden="true"><use href="{$ikon}#k-sol"></use></svg></button>
 	<button type="button" class="tekdl-ok tekdl-ok--sag" aria-label="Sonraki"><svg aria-hidden="true"><use href="{$ikon}#k-sag"></use></svg></button>
 </xf:macro>

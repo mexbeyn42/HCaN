@@ -1,48 +1,178 @@
 <?php
 /*NS*/
 
-/** Uzantıdan ikon, ad ve açıklama. */
+/** Uzantıdan simge, renk ve açıklama. */
 class /*SINIF*/
 {
-	const L = array(
-		'zip'  => array( 'zip', 'ZIP arşivi' ), 'rar' => array( 'rar', 'RAR arşivi' ), '7z' => array( '7z', '7-Zip arşivi' ),
-		'tar'  => array( 'tar', 'TAR arşivi' ), 'gz' => array( 'tar', 'GZ arşivi' ), 'xz' => array( 'tar', 'XZ arşivi' ), 'bz2' => array( 'tar', 'BZ2 arşivi' ), 'md5' => array( 'tar', 'TAR.MD5 (Odin) dosyası' ),
-		'apk'  => array( 'apk', 'Android uygulaması' ), 'xapk' => array( 'apk', 'Android uygulama paketi' ), 'apks' => array( 'apk', 'Android uygulama paketi' ),
-		'exe'  => array( 'exe', 'Windows programı' ), 'msi' => array( 'exe', 'Windows kurulumu' ), 'bat' => array( 'exe', 'Windows komut dosyası' ), 'cmd' => array( 'exe', 'Windows komut dosyası' ), 'dll' => array( 'exe', 'Windows sistem dosyası' ), 'sys' => array( 'exe', 'Windows sürücüsü' ),
-		'dmg'  => array( 'exe', 'Mac programı' ), 'deb' => array( 'exe', 'Linux paketi' ), 'rpm' => array( 'exe', 'Linux paketi' ), 'appimage' => array( 'exe', 'Linux programı' ),
-		'img'  => array( 'img', 'Disk imajı' ), 'iso' => array( 'img', 'Disk imajı' ), 'bin' => array( 'img', 'BIN dosyası' ), 'hex' => array( 'img', 'HEX dosyası' ),
-		'pdf'  => array( 'pdf', 'PDF belgesi' ),
-		'doc'  => array( 'metin', 'Word belgesi' ), 'docx' => array( 'metin', 'Word belgesi' ), 'odt' => array( 'metin', 'Yazı belgesi' ), 'rtf' => array( 'metin', 'Yazı belgesi' ), 'xls' => array( 'metin', 'Excel tablosu' ), 'xlsx' => array( 'metin', 'Excel tablosu' ), 'csv' => array( 'metin', 'Tablo' ), 'ppt' => array( 'metin', 'Sunum' ), 'pptx' => array( 'metin', 'Sunum' ), 'txt' => array( 'metin', 'Metin dosyası' ), 'log' => array( 'metin', 'Kayıt dosyası' ), 'md' => array( 'metin', 'Metin dosyası' ), 'ini' => array( 'metin', 'Ayar dosyası' ), 'cfg' => array( 'metin', 'Ayar dosyası' ),
-		'torrent' => array( 'diger', 'Torrent dosyası' ),
+	const L = array( // dosya-ikonlari.py yazar
+		'zip' => array( 'zip', '#9a6200', 'ZIP arşivi' ),
+		'zipx' => array( 'zip', '#9a6200', 'ZIP arşivi' ),
+		'rar' => array( 'rar', '#7a3fc0', 'RAR arşivi' ),
+		'7z' => array( '7z', '#5b6673', '7-Zip arşivi' ),
+		'tar' => array( 'tar', '#8a4b20', 'TAR arşivi' ),
+		'gz' => array( 'gz', '#8a4b20', 'Sıkıştırılmış dosya' ),
+		'tgz' => array( 'gz', '#8a4b20', 'Sıkıştırılmış dosya' ),
+		'xz' => array( 'gz', '#8a4b20', 'Sıkıştırılmış dosya' ),
+		'bz2' => array( 'gz', '#8a4b20', 'Sıkıştırılmış dosya' ),
+		'lz4' => array( 'gz', '#8a4b20', 'Sıkıştırılmış dosya' ),
+		'zst' => array( 'gz', '#8a4b20', 'Sıkıştırılmış dosya' ),
+		'br' => array( 'gz', '#8a4b20', 'Sıkıştırılmış dosya' ),
+		'md5' => array( 'imza', '#8a4b20', 'TAR.MD5 (Odin) dosyası' ),
+		'sha1' => array( 'imza', '#5b6673', 'Doğrulama özeti' ),
+		'sha256' => array( 'imza', '#5b6673', 'Doğrulama özeti' ),
+		'apk' => array( 'apk', '#157a3e', 'Android uygulaması' ),
+		'xapk' => array( 'xapk', '#157a3e', 'Android uygulama paketi' ),
+		'apks' => array( 'xapk', '#157a3e', 'Android uygulama paketi' ),
+		'apkm' => array( 'xapk', '#157a3e', 'Android uygulama paketi' ),
+		'aab' => array( 'xapk', '#157a3e', 'Android uygulama paketi' ),
+		'exe' => array( 'exe', '#1a62d6', 'Windows programı' ),
+		'msi' => array( 'msi', '#1a62d6', 'Windows kurulumu' ),
+		'bat' => array( 'terminal', '#33475b', 'Windows komut dosyası' ),
+		'cmd' => array( 'terminal', '#33475b', 'Windows komut dosyası' ),
+		'ps1' => array( 'terminal', '#33475b', 'Windows komut dosyası' ),
+		'sh' => array( 'terminal', '#33475b', 'Komut dosyası' ),
+		'dll' => array( 'dll', '#5b6673', 'Sistem dosyası' ),
+		'sys' => array( 'dll', '#5b6673', 'Sistem dosyası' ),
+		'lib' => array( 'dll', '#5b6673', 'Sistem dosyası' ),
+		'so' => array( 'dll', '#5b6673', 'Sistem dosyası' ),
+		'inf' => array( 'dll', '#5b6673', 'Sistem dosyası' ),
+		'dmg' => array( 'dmg', '#5b6673', 'Mac programı' ),
+		'pkg' => array( 'paket', '#5b6673', 'Mac paketi' ),
+		'deb' => array( 'paket', '#c2480a', 'Linux paketi' ),
+		'rpm' => array( 'paket', '#c2480a', 'Linux paketi' ),
+		'appimage' => array( 'paket', '#c2480a', 'Linux programı' ),
+		'ipa' => array( 'paket', '#1a62d6', 'iPhone uygulaması' ),
+		'iso' => array( 'disk', '#0b7285', 'Disk imajı' ),
+		'img' => array( 'disk', '#0b7285', 'Disk imajı' ),
+		'bin' => array( 'bin', '#0b7285', 'BIN dosyası' ),
+		'hex' => array( 'bin', '#0b7285', 'HEX dosyası' ),
+		'elf' => array( 'cip', '#0b7285', 'Cihaz yazılımı' ),
+		'mbn' => array( 'cip', '#0b7285', 'Cihaz yazılımı' ),
+		'pac' => array( 'cip', '#0b7285', 'Cihaz yazılımı' ),
+		'ozip' => array( 'cip', '#0b7285', 'Cihaz yazılımı' ),
+		'dat' => array( 'bin', '#5b6673', 'Veri dosyası' ),
+		'pdf' => array( 'pdf', '#d6202c', 'PDF belgesi' ),
+		'doc' => array( 'doc', '#1a62d6', 'Word belgesi' ),
+		'docx' => array( 'doc', '#1a62d6', 'Word belgesi' ),
+		'odt' => array( 'metin', '#1a62d6', 'Yazı belgesi' ),
+		'rtf' => array( 'metin', '#1a62d6', 'Yazı belgesi' ),
+		'tex' => array( 'metin', '#1a62d6', 'Yazı belgesi' ),
+		'txt' => array( 'metin', '#5b6673', 'Metin dosyası' ),
+		'md' => array( 'md', '#5b6673', 'Metin dosyası' ),
+		'log' => array( 'log', '#5b6673', 'Kayıt dosyası' ),
+		'ini' => array( 'ayar', '#5b6673', 'Ayar dosyası' ),
+		'cfg' => array( 'ayar', '#5b6673', 'Ayar dosyası' ),
+		'conf' => array( 'ayar', '#5b6673', 'Ayar dosyası' ),
+		'prop' => array( 'ayar', '#5b6673', 'Ayar dosyası' ),
+		'xls' => array( 'xls', '#2e7d32', 'Excel tablosu' ),
+		'xlsx' => array( 'xls', '#2e7d32', 'Excel tablosu' ),
+		'ods' => array( 'xls', '#2e7d32', 'Excel tablosu' ),
+		'csv' => array( 'csv', '#2e7d32', 'Tablo' ),
+		'ppt' => array( 'ppt', '#c2480a', 'Sunum' ),
+		'pptx' => array( 'ppt', '#c2480a', 'Sunum' ),
+		'odp' => array( 'ppt', '#c2480a', 'Sunum' ),
+		'epub' => array( 'kitap', '#8a4b20', 'E-kitap' ),
+		'mobi' => array( 'kitap', '#8a4b20', 'E-kitap' ),
+		'mp3' => array( 'nota', '#b3246b', 'Ses dosyası' ),
+		'aac' => array( 'nota', '#b3246b', 'Ses dosyası' ),
+		'm4a' => array( 'nota', '#b3246b', 'Ses dosyası' ),
+		'ogg' => array( 'nota', '#b3246b', 'Ses dosyası' ),
+		'wma' => array( 'nota', '#b3246b', 'Ses dosyası' ),
+		'wav' => array( 'dalga', '#b3246b', 'Ses dosyası' ),
+		'flac' => array( 'dalga', '#b3246b', 'Ses dosyası' ),
+		'opus' => array( 'dalga', '#b3246b', 'Ses dosyası' ),
+		'amr' => array( 'mikrofon', '#b3246b', 'Ses kaydı' ),
+		'mp4' => array( 'video', '#c41a4b', 'Video' ),
+		'mov' => array( 'video', '#c41a4b', 'Video' ),
+		'webm' => array( 'video', '#c41a4b', 'Video' ),
+		'm4v' => array( 'video', '#c41a4b', 'Video' ),
+		'3gp' => array( 'video', '#c41a4b', 'Video' ),
+		'mkv' => array( 'film', '#c41a4b', 'Video' ),
+		'avi' => array( 'film', '#c41a4b', 'Video' ),
+		'wmv' => array( 'film', '#c41a4b', 'Video' ),
+		'flv' => array( 'film', '#c41a4b', 'Video' ),
+		'vob' => array( 'film', '#c41a4b', 'Video' ),
+		'mpg' => array( 'film', '#c41a4b', 'Video' ),
+		'mpeg' => array( 'film', '#c41a4b', 'Video' ),
+		'srt' => array( 'altyazi', '#c41a4b', 'Altyazı' ),
+		'sub' => array( 'altyazi', '#c41a4b', 'Altyazı' ),
+		'ass' => array( 'altyazi', '#c41a4b', 'Altyazı' ),
+		'vtt' => array( 'altyazi', '#c41a4b', 'Altyazı' ),
+		'png' => array( 'png', '#0a72a8', 'Resim' ),
+		'jpg' => array( 'resim', '#1a62d6', 'Resim' ),
+		'jpeg' => array( 'resim', '#1a62d6', 'Resim' ),
+		'jpe' => array( 'resim', '#1a62d6', 'Resim' ),
+		'bmp' => array( 'resim', '#1a62d6', 'Resim' ),
+		'tif' => array( 'resim', '#1a62d6', 'Resim' ),
+		'tiff' => array( 'resim', '#1a62d6', 'Resim' ),
+		'avif' => array( 'resim', '#1a62d6', 'Resim' ),
+		'heic' => array( 'resim', '#1a62d6', 'Resim' ),
+		'webp' => array( 'webp', '#0b7285', 'Resim' ),
+		'gif' => array( 'gif', '#7a3fc0', 'Hareketli resim' ),
+		'svg' => array( 'vektor', '#5b6673', 'Çizim' ),
+		'eps' => array( 'vektor', '#5b6673', 'Çizim' ),
+		'ai' => array( 'vektor', '#5b6673', 'Çizim' ),
+		'psd' => array( 'katman', '#1a62d6', 'Photoshop dosyası' ),
+		'ico' => array( 'ico', '#0a72a8', 'Simge' ),
+		'html' => array( 'web', '#c2480a', 'Web sayfası' ),
+		'htm' => array( 'web', '#c2480a', 'Web sayfası' ),
+		'css' => array( 'css', '#1a62d6', 'Stil dosyası' ),
+		'scss' => array( 'css', '#1a62d6', 'Stil dosyası' ),
+		'sass' => array( 'css', '#1a62d6', 'Stil dosyası' ),
+		'json' => array( 'json', '#9a6200', 'Veri dosyası' ),
+		'yaml' => array( 'json', '#9a6200', 'Veri dosyası' ),
+		'yml' => array( 'json', '#9a6200', 'Veri dosyası' ),
+		'xml' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'js' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'ts' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'php' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'c' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'cpp' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'h' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'hpp' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'cs' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'go' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'rb' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'swift' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'kt' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'dart' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'lua' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'pl' => array( 'kod', '#33475b', 'Kod dosyası' ),
+		'py' => array( 'py', '#1a62d6', 'Python dosyası' ),
+		'java' => array( 'java', '#c2480a', 'Java dosyası' ),
+		'jar' => array( 'java', '#c2480a', 'Java dosyası' ),
+		'sql' => array( 'vt', '#0b7285', 'Veritabanı' ),
+		'db' => array( 'vt', '#0b7285', 'Veritabanı' ),
+		'sqlite' => array( 'vt', '#0b7285', 'Veritabanı' ),
+		'sqlite3' => array( 'vt', '#0b7285', 'Veritabanı' ),
+		'ldb' => array( 'vt', '#0b7285', 'Veritabanı' ),
+		'ndx' => array( 'vt', '#0b7285', 'Veritabanı' ),
+		'ttf' => array( 'yazitipi', '#7a3fc0', 'Yazı tipi' ),
+		'otf' => array( 'yazitipi', '#7a3fc0', 'Yazı tipi' ),
+		'woff' => array( 'yazitipi', '#7a3fc0', 'Yazı tipi' ),
+		'woff2' => array( 'yazitipi', '#7a3fc0', 'Yazı tipi' ),
+		'eot' => array( 'yazitipi', '#7a3fc0', 'Yazı tipi' ),
+		'torrent' => array( 'torrent', '#2e7d32', 'Torrent dosyası' ),
+		'bak' => array( 'yedek', '#5b6673', 'Yedek dosyası' ),
+		'old' => array( 'yedek', '#5b6673', 'Yedek dosyası' ),
+		'temp' => array( 'gecici', '#5b6673', 'Geçici dosya' ),
+		'tmp' => array( 'gecici', '#5b6673', 'Geçici dosya' ),
+		'swp' => array( 'gecici', '#5b6673', 'Geçici dosya' ),
+		'key' => array( 'anahtar', '#9a6200', 'Anahtar dosyası' ),
+		'pem' => array( 'anahtar', '#9a6200', 'Anahtar dosyası' ),
+		'cer' => array( 'anahtar', '#9a6200', 'Anahtar dosyası' ),
+		'crt' => array( 'anahtar', '#9a6200', 'Anahtar dosyası' ),
+		'eml' => array( 'posta', '#1a62d6', 'E-posta' ),
+		'msg' => array( 'posta', '#1a62d6', 'E-posta' ),
+		'stl' => array( 'kup', '#0b7285', 'Üç boyutlu çizim' ),
+		'obj' => array( 'kup', '#0b7285', 'Üç boyutlu çizim' ),
+		'dwg' => array( 'kup', '#0b7285', 'Üç boyutlu çizim' ),
 	);
 
 	public static function bul( $ad )
 	{
 		$u = strtolower( pathinfo( (string) $ad, PATHINFO_EXTENSION ) );
-		if ( isset( self::L[ $u ] ) )
-		{
-			list( $i, $a ) = self::L[ $u ];
-		}
-		elseif ( preg_match( '/^(mp3|wav|flac|aac|ogg|wma|m4a|amr|opus)$/', $u ) )
-		{
-			list( $i, $a ) = array( 'ses', 'Ses dosyası' );
-		}
-		elseif ( preg_match( '/^(mp4|mkv|avi|mov|wmv|flv|webm|m4v|3gp|vob)$/', $u ) )
-		{
-			list( $i, $a ) = array( 'video', 'Video' );
-		}
-		elseif ( preg_match( '/^(png|jpe?g|jpe|gif|bmp|tiff?|ico|webp|avif|svg)$/', $u ) )
-		{
-			list( $i, $a ) = array( 'resim', 'Resim' );
-		}
-		elseif ( preg_match( '/^(c|cpp|hp?p?|cs|java|py|php|js|ts|html?|s?css|sass|xml|json|ya?ml|go|rb|swift|kt|dart|lua|sql|pl|sh|ps1)$/', $u ) )
-		{
-			list( $i, $a ) = array( 'kod', 'Kod dosyası' );
-		}
-		else
-		{
-			list( $i, $a ) = array( 'diger', '' === $u ? 'Dosya' : strtoupper( $u ) . ' dosyası' );
-		}
-		return array( 'ikon' => $i, 'ad' => $a, 'uzanti' => '' === $u ? 'DOSYA' : substr( strtoupper( $u ), 0, 7 ) );
+		$t = self::L[ $u ] ?? array( 'dosya', '#5b6673', '' === $u ? 'Dosya' : strtoupper( $u ) . ' dosyası' );
+		return array( 'ikon' => $t[0], 'renk' => $t[1], 'ad' => $t[2], 'uzanti' => '' === $u ? 'DOSYA' : substr( strtoupper( $u ), 0, 7 ), 'boy' => min( 7, strlen( $u ) ?: 5 ) );
 	}
 }

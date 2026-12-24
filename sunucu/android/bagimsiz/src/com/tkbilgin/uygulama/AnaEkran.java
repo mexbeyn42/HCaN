@@ -52,6 +52,9 @@ public class AnaEkran extends Activity {
     private long perdeBas;
     private WebChromeClient.CustomViewCallback tamEkranBitti;
     private ValueCallback<Uri[]> dosyaBekleyen;
+    private Reklam reklam;
+    private int altBosluk;
+    private Ses ses;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -67,6 +70,7 @@ public class AnaEkran extends Activity {
                 if (Build.VERSION.SDK_INT >= 30) {
                     android.graphics.Insets i = w.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
                     v.setPadding(i.left, i.top, i.right, i.bottom);
+                    if (reklam != null) reklam.ort(w.isVisible(WindowInsets.Type.ime()));
                     return WindowInsets.CONSUMED;
                 }
                 v.setPadding(w.getSystemWindowInsetLeft(), w.getSystemWindowInsetTop(), w.getSystemWindowInsetRight(), w.getSystemWindowInsetBottom());
@@ -74,6 +78,12 @@ public class AnaEkran extends Activity {
             }
         });
         setContentView(kok);
+        reklam = new Reklam(this, kok, alt -> {
+            altBosluk = alt;
+            FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) web.getLayoutParams();
+            if (p != null && p.bottomMargin != alt) { p.bottomMargin = alt; web.setLayoutParams(p); }
+        });
+        ses = new Ses(this, js -> { if (web != null && web.getUrl() != null && bizim(Uri.parse(web.getUrl()))) web.evaluateJavascript(js, null); });
         webKur();
         perdeAc();
         String a = b == null ? null : b.getString("adres");
@@ -84,7 +94,9 @@ public class AnaEkran extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(0x21, 0x21, 0x21));
         if (Build.VERSION.SDK_INT >= 26) web.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_YES); // şifre kaydetme ve otomatik doldurma
-        kok.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout.LayoutParams yer = new FrameLayout.LayoutParams(-1, -1);
+        yer.bottomMargin = altBosluk;
+        kok.addView(web, 0, yer);
         if (cubuk == null) {
             cubuk = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
             cubuk.setVisibility(View.GONE);
@@ -107,6 +119,7 @@ public class AnaEkran extends Activity {
         CookieManager.getInstance().setAcceptCookie(true);
         web.setWebViewClient(new Sayfa());
         web.setWebChromeClient(new Pencere());
+        web.addJavascriptInterface(ses, "TekSes"); // sesli okuma
         web.setDownloadListener((adres, ajan, bicim, tur, boy) -> indir(adres, ajan, bicim, tur));
     }
 
@@ -246,13 +259,13 @@ public class AnaEkran extends Activity {
         }
 
         @Override
-        public void onPageStarted(WebView v, String adres, Bitmap simge) { cubuk.setVisibility(View.VISIBLE); }
+        public void onPageStarted(WebView v, String adres, Bitmap simge) { ses.sus(); reklam.sayfaBasladi(adres); cubuk.setVisibility(View.VISIBLE); }
 
         @Override
         public void onPageCommitVisible(WebView v, String adres) { perdeYokla(); eskiMi(v, adres); }
 
         @Override
-        public void onPageFinished(WebView v, String adres) { cubuk.setVisibility(View.GONE); CookieManager.getInstance().flush(); }
+        public void onPageFinished(WebView v, String adres) { cubuk.setVisibility(View.GONE); CookieManager.getInstance().flush(); reklam.sayfaBitti(v, adres); }
 
         @Override
         public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
@@ -316,6 +329,7 @@ public class AnaEkran extends Activity {
             if (tamEkran != null) { c.onCustomViewHidden(); return; }
             tamEkran = g;
             tamEkranBitti = c;
+            reklam.ort(true);
             g.setBackgroundColor(Color.BLACK);
             kok.addView(g, new FrameLayout.LayoutParams(-1, -1));
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -330,6 +344,7 @@ public class AnaEkran extends Activity {
         if (tamEkran == null) return;
         ((ViewGroup) tamEkran.getParent()).removeView(tamEkran);
         tamEkran = null;
+        reklam.ort(false);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
         kok.requestApplyInsets();
         tamEkranBitti.onCustomViewHidden();
@@ -360,11 +375,14 @@ public class AnaEkran extends Activity {
     protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putString("adres", web.getUrl()); }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); CookieManager.getInstance().flush(); }
+    protected void onPause() { super.onPause(); reklam.durdur(); web.onPause(); CookieManager.getInstance().flush(); }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); }
+    protected void onResume() { super.onResume(); web.onResume(); reklam.surdur(); }
 
     @Override
-    protected void onDestroy() { kok.removeView(web); web.destroy(); super.onDestroy(); }
+    public void onConfigurationChanged(android.content.res.Configuration c) { super.onConfigurationChanged(c); reklam.dondu(); }
+
+    @Override
+    protected void onDestroy() { reklam.bitir(); ses.bitir(); kok.removeView(web); web.destroy(); super.onDestroy(); }
 }

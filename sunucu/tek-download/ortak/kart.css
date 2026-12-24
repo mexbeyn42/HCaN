@@ -11,9 +11,11 @@
 .tekdl-ray>.tekdl{margin-top:0;margin-bottom:0}
 .tekdl a{text-decoration:none}
 .tekdl-ust{display:flex;align-items:flex-start;gap:9px;margin-bottom:7px}
-.tekdl-ik{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#7386a0,#52627a);color:#fff;font-weight:700;font-size:8.5px;line-height:1;letter-spacing:.2px}
-.tekdl-ik svg{width:23px;height:23px;display:block}
-.tekdl-ik--zip{background:linear-gradient(135deg,#d08a1e,#a5650f)}.tekdl-ik--rar{background:linear-gradient(135deg,#9550c4,#6c2f95)}.tekdl-ik--7z{background:linear-gradient(135deg,#5a687c,#333e4d)}.tekdl-ik--tar{background:linear-gradient(135deg,#a8704a,#7a4b28)}.tekdl-ik--apk{background:linear-gradient(135deg,#12a86b,#148045)}.tekdl-ik--exe{background:linear-gradient(135deg,#3389d8,#17599a)}.tekdl-ik--img{background:linear-gradient(135deg,#1695a1,#0b646d)}.tekdl-ik--pdf{background:linear-gradient(135deg,#dd4b3c,#a82a1e)}.tekdl-ik--ses{background:linear-gradient(135deg,#d85792,#a82f67)}.tekdl-ik--video{background:linear-gradient(135deg,#7563d6,#4a399f)}.tekdl-ik--resim{background:linear-gradient(135deg,#2a95b6,#166a84)}.tekdl-ik--metin{background:linear-gradient(135deg,#6482ae,#3f5b83)}.tekdl-ik--kod{background:linear-gradient(135deg,#4a6078,#283848)}
+.tekdl-ik{position:relative;display:block;flex:0 0 auto;width:42px;height:52.5px;line-height:1}
+.tekdl-ik svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1.5px rgba(15,30,50,.22))}
+.tekdl-ik b{position:absolute;right:3px;bottom:4px;left:3px;height:13px;overflow:hidden;border-radius:7px;background:currentColor;font-weight:700;font-size:9.5px;line-height:13px;letter-spacing:.2px;text-align:center;white-space:nowrap}
+.tekdl-ik b[data-n="4"]{font-size:8.5px;letter-spacing:0}.tekdl-ik b[data-n="5"]{font-size:7.5px;letter-spacing:0}.tekdl-ik b[data-n="6"],.tekdl-ik b[data-n="7"]{font-size:6.4px;letter-spacing:-.1px}
+.tekdl-ik b::first-line{color:#fff}
 .tekdl-ic{display:block;flex:1 1 auto;min-width:0}
 .tekdl-ad{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px}
 .tekdl-bil{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:3px;color:var(--tdl-soluk)}

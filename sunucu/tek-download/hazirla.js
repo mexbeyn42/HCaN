@@ -8,16 +8,13 @@ const cd = s => { if (s.includes("]]>")) throw new Error("CDATA"); return `<![CD
 const veri = (ad, l) => yaz(A + `_data/${ad}.xml`, `<?xml version="1.0" encoding="utf-8"?>\n<${ad}>\n${l.join("\n")}\n</${ad}>\n`);
 
 fs.cpSync(path.join(B, "forum"), path.join(K, "forum"), { recursive: true }); fs.rmSync(path.join(K, A, "_data"), { recursive: true });
-fs.cpSync(path.join(B, "blog"), path.join(K, "blog"), { recursive: true });
 for (const [f, ns, s] of [["VirusTotal", "namespace TekBilgin\\Download;", "VirusTotal"], ["Tur", "namespace TekBilgin\\Download;", "Tur"]]) yaz(A + f + ".php", oku(`ortak/${f}.php`).replace("/*NS*/", ns).replace("/*SINIF*/", s));
-for (const [f, s] of [["VirusTotal", "TekDL_VirusTotal"], ["Tur", "TekDL_Tur"]]) yaz(`blog/tek-download/${f}.php`, oku(`ortak/${f}.php`).replace("/*NS*/", "defined( 'ABSPATH' ) || exit;").replace("/*SINIF*/", s));
-yaz("forum/styles/tekdownload/ikon.svg", oku("ortak/ikon.svg")); yaz("blog/tek-download/ikon.svg", oku("ortak/ikon.svg"));
+yaz("forum/styles/tekdownload/ikon.svg", oku("ortak/ikon.svg"));
 
-yaz("forum/js/tekbilgin/tek-serit.js", oku("ortak/serit.js") + oku("ortak/tablo.js")); yaz("blog/tek-download/serit.js", oku("ortak/serit.js") + oku("ortak/tablo.js"));
+yaz("forum/js/tekbilgin/tek-serit.js", oku("ortak/serit.js") + oku("ortak/tablo.js"));
 
 const css = oku("ortak/kart.css"), renk = { zemin: "@xf-contentAltBg", cizgi: "@xf-borderColor", yazi: "@xf-textColor", soluk: "@xf-textColorMuted", iyi: "@xf-successColor", orta: "@xf-warningColor" };
 const less = css.replace(/var\(--tdl-(\w+)\)/g, (_, r) => { if (!renk[r]) throw new Error(r); return renk[r]; }).replace("1/-1", `~"1 / -1"`).replace(/minmax\(0,1fr\)/g, `~"minmax(0, 1fr)"`);
-yaz("blog/tek-download/kart.css", css);
 const sab = (t, s) => `  <template type="public" title="${t}" ${surum}>${cd(s)}</template>`;
 veri("templates", [sab("tek_download.less", less + oku(A + "_data/sablonlar.less")), sab("tek_dl", oku(A + "_data/tek_dl.html")), sab("tek_dl_indirenler", oku(A + "_data/tek_dl_indirenler.html"))]);
 

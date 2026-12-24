@@ -10,6 +10,9 @@ if ( defined( 'TBK_YOL' ) ) {
 define( 'TBK_YOL', __DIR__ );
 if ( is_file( __DIR__ . '/olcer.php' ) ) {
 	require_once __DIR__ . '/olcer.php';
+	if ( isset( $_GET['tbcanli'] ) && is_string( $_GET['tbcanli'] ) && function_exists( 'apcu_enabled' ) && apcu_enabled() ) {
+		TB_Olcer::canli_yanit(); // Forum panelindeki canlı durum; XenForo açılmadan yanıtlanır.
+	}
 	TB_Olcer::basla( false !== strpos( (string) ( $_SERVER['SCRIPT_FILENAME'] ?? '' ), '/forum/' ) ? 'forum' : 'wp' );
 }
 

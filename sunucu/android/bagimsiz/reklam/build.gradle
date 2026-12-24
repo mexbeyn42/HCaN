@@ -1,0 +1,36 @@
+// Blog ve Forum uygulamalarının AdMob'lu sürümü. Derleme: yap.sh
+plugins { id "com.android.application" version "8.9.1" }
+def no = new Properties(); file("admob.properties").withInputStream { no.load(it) }
+android {
+    namespace "com.tkbilgin.uygulama"
+    compileSdk 36
+    defaultConfig { minSdk 24; targetSdk 35; versionCode 9; versionName "1.8" }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    flavorDimensions = ["site"]
+    productFlavors {
+        blog { applicationId "com.tkbilgin.uygulama"; resValue "string", "ad", "Blog"; resValue "string", "adres", "https://www.tkbilgin.com/" }
+        forum { applicationId "com.tkbilgin.forumuygulama"; resValue "string", "ad", "Forum"; resValue "string", "adres", "https://www.tkbilgin.com/forum/" }
+    }
+    buildTypes {
+        release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") }
+        // Ayrı ad ve ayrı kimlikle kurulur, asıl uygulamanın yerine geçmez; yalnız Google'ın deneme reklamlarını gösterir.
+        deneme { initWith release; applicationIdSuffix ".deneme"; versionNameSuffix "-deneme"; signingConfig signingConfigs.debug; matchingFallbacks = ["release"] }
+    }
+    sourceSets {
+        main { manifest.srcFile "AndroidManifest.xml"; java.srcDirs = ["java", "../src"]; res.srcDirs = ["../res"] }
+        blog.res.srcDirs = ["../../site/res"]
+        forum.res.srcDirs = ["../../forum/res"]
+    }
+    lint { checkReleaseBuilds false }
+}
+androidComponents.onVariants(androidComponents.selector().all()) { v ->
+    def deneme = v.buildType == "deneme", u = no.getProperty(v.flavorName + ".uygulama", "").trim(), b = no.getProperty(v.flavorName + ".bant", "").trim()
+    if (deneme) { v.resValues.put(v.makeResValueKey("string", "ad"), new com.android.build.api.variant.ResValue(v.flavorName.capitalize() + " Deneme", null)); u = "ca-app-pub-3940256099942544~3347511713"; b = "ca-app-pub-3940256099942544/9214589741" }
+    else if (!(u ==~ /ca-app-pub-\d{16}~\d{10}/) || !(b ==~ /ca-app-pub-\d{16}\/\d{10}/) || u.contains("3940256099942544")) {
+        def eksik = "admob.properties içinde ${v.flavorName} için gerçek AdMob numaraları yok"
+        gradle.taskGraph.whenReady { g -> if (g.allTasks.any { it.name.equalsIgnoreCase("assemble" + v.name) }) throw new GradleException(eksik) }
+    }
+    v.manifestPlaceholders.put("admobUygulama", u)
+    v.resValues.put(v.makeResValueKey("string", "admob_bant"), new com.android.build.api.variant.ResValue(b, null))
+}
+dependencies { implementation "com.google.android.gms:play-services-ads:25.6.0" }

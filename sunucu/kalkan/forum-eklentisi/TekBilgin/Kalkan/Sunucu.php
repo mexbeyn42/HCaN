@@ -18,12 +18,20 @@ class Sunucu
 		try
 		{
 			// Sonuç bir dakika bellekte tutulur; panel ne kadar yenilenirse yenilensin sunucu yeniden ölçülmez.
-			$veri = apcu_fetch('tbk:sunucu2');
+			$veri = apcu_fetch('tbk:sunucu4');
 			if (!is_array($veri))
 			{
 				$veri = self::getVeri();
-				apcu_store('tbk:sunucu2', $veri, 60);
+				apcu_store('tbk:sunucu4', $veri, 60);
 			}
+			$js = 'js/tekbilgin/sunucu.';
+			$kok = rtrim(\XF::app()->request()->getBasePath(), '/') . '/';
+			$veri += [
+				'canli' => \TB_Olcer::canli(),
+				'ikon' => $kok . $js . 'svg?v=2',
+				'betik' => $kok . $js . 'js?v=' . (int) @filemtime(\XF::getRootDirectory() . '/' . $js . 'js'),
+				'adres' => $kok . 'index.php?tbcanli=' . \TB_Olcer::canli_jeton(),
+			];
 			return $templater->renderTemplate('admin:tb_kalkan_sunucu', $veri);
 		}
 		catch (\Throwable $e)
@@ -65,14 +73,17 @@ class Sunucu
 		return ($g ? $g . ' gün ' : '') . intdiv($sn % 86400, 3600) . ' saat ' . (!$g ? intdiv($sn % 3600, 60) . ' dk' : '');
 	}
 
-	protected static function kart($ad, $deger, $alt, $oran = null)
+	protected static function kart($ikon, $ad, $deger, $alt, $oran = null)
 	{
-		return ['ad' => $ad, 'deger' => $deger, 'alt' => $alt, 'oran' => $oran === null ? null : max(1, min(100, (int) round($oran * 100))), 'yuksek' => $oran !== null && $oran >= .9];
+		return ['ikon' => $ikon, 'ad' => $ad, 'deger' => $deger, 'alt' => $alt, 'oran' => $oran === null ? null : max(1, min(100, (int) round($oran * 100))), 'yuksek' => $oran !== null && $oran >= .9];
 	}
 
 	public static function getVeri()
 	{
-		\TB_Olcer::bosalt();
+		if (apcu_add('tbk:olcbos', 1, 300)) // Sayaçlar zaten 5 dakikada bir dosyaya geçer; paneli bekletmesin.
+		{
+			\TB_Olcer::bosalt();
+		}
 		$o = \TB_Olcer::oku(\TB_Olcer::YOL);
 		$boyut = \TB_Olcer::oku(\TB_Olcer::BOY);
 		$sinir = \TB_Olcer::oku(TBK_YOL . '/sinir.json');
@@ -80,7 +91,7 @@ class Sunucu
 
 		// ---- Son 24 saat ve içinde bulunulan saat
 		$gunBas = $simdi - 86400;
-		$t = $bu = array_fill_keys(array_keys(self::UYGULAMA), ['c' => 0, 'n' => 0, 'w' => 0, 'm' => 0, 'x' => 0, 'h' => 0, 'b' => 0]);
+		$t = $bu = array_fill_keys(array_keys(self::UYGULAMA), ['c' => 0, 'n' => 0, 'w' => 0, 'm' => 0, 'x' => 0, 'h' => 0, 'b' => 0, 'y' => 0, 'e' => 0]);
 		$bas = max((int) ($o['bas'] ?? $simdi), $gunBas);
 		foreach ($o['s'] ?? [] AS $s => $v)
 		{
@@ -147,6 +158,8 @@ class Sunucu
 			'Trafik' => [
 				$satir('PHP çalıştıran istek', fn($k) => self::s($k['n'])),
 				$satir('Ortalama yanıt süresi', fn($k) => $ya($ort($k, 'w'), fn($x) => self::s($x) . ' ms')),
+				$satir('Yavaş istek (3 sn üstü)', fn($k) => self::s($k['y'])),
+				$satir('Sunucu hatası (5xx)', fn($k) => self::s($k['e'])),
 				$satir('Bütün istekler', fn($k) => self::s($k['h'])),
 				$satir('Gönderilen veri', fn($k) => self::boy($k['b'])),
 			],
@@ -170,16 +183,16 @@ class Sunucu
 		$sunucu = [];
 		if ($cekirdek)
 		{
-			$sunucu[] = self::kart('İşlemci yükü', '%' . self::s(100 * $yuk[0] / $cekirdek), self::s($yuk[0], 1) . ' / ' . $cekirdek . ' çekirdek', $yuk[0] / $cekirdek);
+			$sunucu[] = self::kart('islemci', 'İşlemci yükü', '%' . self::s(100 * $yuk[0] / $cekirdek), self::s($yuk[0], 1) . ' / ' . $cekirdek . ' çekirdek', $yuk[0] / $cekirdek);
 		}
 		if (!empty($mem['MemTotal']) && isset($mem['MemAvailable']))
 		{
 			$dolu = $mem['MemTotal'] - $mem['MemAvailable'];
-			$sunucu[] = self::kart('Bellek', '%' . self::s(100 * $dolu / $mem['MemTotal']), self::boy($dolu * 1024) . ' / ' . self::boy($mem['MemTotal'] * 1024), $dolu / $mem['MemTotal']);
+			$sunucu[] = self::kart('bellek', 'Bellek', '%' . self::s(100 * $dolu / $mem['MemTotal']), self::boy($dolu * 1024) . ' / ' . self::boy($mem['MemTotal'] * 1024), $dolu / $mem['MemTotal']);
 		}
 		if ($disk)
 		{
-			$sunucu[] = self::kart('Disk', '%' . self::s(100 * ($disk - $bos) / $disk), self::boy($bos) . ' boş', ($disk - $bos) / $disk);
+			$sunucu[] = self::kart('disk', 'Disk', '%' . self::s(100 * ($disk - $bos) / $disk), self::boy($bos) . ' boş', ($disk - $bos) / $disk);
 		}
 
 		// ---- Bu hesap
@@ -195,12 +208,12 @@ class Sunucu
 		}
 		$hesap = [];
 		$cp = array_sum(array_column($t, 'c')) / 1e4 / $sure;
-		$hesap[] = self::kart('İşlemci', '%' . self::s($cp, 1), 'bir çekirdeğin payı, 24 saat ort.');
+		$hesap[] = self::kart('islemci', 'İşlemci', '%' . self::s($cp, 1), 'bir çekirdeğin payı, 24 saat ort.');
 		$sb = $sinir['bellek'] ?? 0;
-		$hesap[] = self::kart('Bellek, şu an', self::boy($rss), $sb ? 'sınır ' . self::boy($sb) : '', $sb ? $rss / $sb : null);
+		$hesap[] = self::kart('bellek', 'Bellek, şu an', self::boy($rss), $sb ? 'sınır ' . self::boy($sb) : '', $sb ? $rss / $sb : null);
 		$ss = $sinir['surec'] ?? 0;
-		$hesap[] = self::kart('Çalışan işlem', self::s($surec), $ss ? 'sınır ' . $ss : '', $ss ? $surec / $ss : null);
-		$hesap[] = self::kart('Toplam disk', self::boy(array_sum(array_column($boyut, 'disk')) + array_sum(array_column($boyut, 'vt'))), 'posta, kayıt ve yedekler ' . self::boy($boyut['diger']['disk'] ?? 0));
+		$hesap[] = self::kart('istek', 'Çalışan işlem', self::s($surec), $ss ? 'sınır ' . $ss : '', $ss ? $surec / $ss : null);
+		$hesap[] = self::kart('disk', 'Toplam disk', self::boy(array_sum(array_column($boyut, 'disk')) + array_sum(array_column($boyut, 'vt'))), 'posta, kayıt ve yedekler ' . self::boy($boyut['diger']['disk'] ?? 0));
 
 		// ---- Ayrıntılar
 		$db = \XF::db();
@@ -243,7 +256,46 @@ class Sunucu
 		}
 		$ay['PHP ve önbellek'] = $l;
 
+		// ---- Tekil ziyaretçiler (bilgin-kalkan/ziyaret.php)
+		$gunler = $ziyaret = $z3 = [];
+		$ay3 = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+		foreach (['Bugün', 'Dün', 'Önceki gün'] AS $i => $ad)
+		{
+			$g = (new \DateTime('now', new \DateTimeZone('Europe/Istanbul')))->modify("-$i day");
+			$z3[$i] = $v = $o['ziyaret'][$g->format('Ymd')] ?? null;
+			$gunler[$i] = [
+				'ad' => $ad, 'kisa' => $ad,
+				'insan' => $v ? self::s($v['insan']['hepsi']) : '–',
+				'alt' => $g->format('j') . ' ' . $ay3[$g->format('n') - 1] . ($i ? '' : ', şu ana kadar'),
+				'serit' => $v ? ['q1' => $v['insan']['hepsi'], 'q2' => $v['supheli']['hepsi'], 'q3' => $v['bot']['hepsi']] : [],
+			];
+		}
+		if (array_filter($z3))
+		{
+			$zs = function ($ad, $ikon, callable $f, $ic = false, $q = '') use ($z3)
+			{
+				return ['ad' => $ad, 'ikon' => $ikon, 'ic' => $ic, 'q' => $q, 'd' => array_map(fn($v) => $v && ($n = $f($v)) !== null ? self::s($n) : '–', $z3)];
+			};
+			$ziyaret[] = $zs('Gerçek ziyaretçi', 'kisi', fn($v) => $v['insan']['hepsi'], false, 'q1');
+			foreach (self::UYGULAMA AS $k => $ad)
+			{
+				$ziyaret[] = $zs($ad, $k, fn($v) => $v['insan'][$k] + $v['supheli'][$k] + $v['bot'][$k] ? $v['insan'][$k] : null, true);
+			}
+			$ziyaret[] = $zs('Bot olabilir', 'supheli', fn($v) => $v['supheli']['hepsi'], false, 'q2');
+			$ziyaret[] = $zs('Bilinen bot', 'bot', fn($v) => $v['bot']['hepsi'], false, 'q3');
+			$ziyaret[] = $zs('Durdurulan adres', 'kalkan', fn($v) => $v['durdurulan'], false, 'q4');
+			$ziyaret[] = $zs('Açılan sayfa (botsuz)', 'sayfa', fn($v) => $v['sayfa']['i'] ?? 0, false, 'q5');
+		}
+		else
+		{
+			$gunler = [];
+		}
+
 		return [
+			'gunler' => $gunler,
+			'ziyaret' => $ziyaret,
+			'temel' => array_map(fn($k) => $k['n'] ? (int) round($k['w'] / $k['n']) : 0, $t),
+			'ikonlar' => ['İşlemci (CPU)' => 'islemci', 'Bellek' => 'bellek', 'Trafik' => 'trafik', 'Disk' => 'disk'],
 			'sunucu' => $sunucu,
 			'hesap' => $hesap,
 			'cubuklar' => [$cubuk($bu, 'Bu saat'), $cubuk($t, 'Son 24 saat')],
