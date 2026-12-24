@@ -1,0 +1,178 @@
+[
+ {
+  "modification_key": "tb_alt",
+  "type": "public",
+  "template": "PAGE_CONTAINER",
+  "action": "preg_replace",
+  "find": "#<footer class=\"p-footer\" id=\"footer\">.*?</footer>#s",
+  "replace": "<xf:include template=\"tb_alt\" />",
+  "execution_order": 900,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_bolum",
+  "type": "public",
+  "template": "node_list_forum",
+  "action": "preg_replace",
+  "find": "#<div class=\"node-meta\">.*?<xf:if is=\"\\$bonusInfo is not empty\">(.*?)</xf:if>\\s*</div>\\s*<xf:if is=\"!\\{\\$extras\\.privateInfo\\}\">\\s*<div class=\"node-stats\">.*?</xf:if>\\s*</div>\\s*</div>\\s*</div>\\s*(?=<xf:if is=\"\\{\\$depth\\} == 1\">)#s",
+  "replace": "<xf:if is=\"!{$extras.privateInfo}\"><ul class=\"tbb-s\"><li>{{ phrase('threads') }}: <b>{$extras.discussion_count|number_short(1)}</b></li><li>{{ phrase('messages') }}: <b>{$extras.message_count|number_short(1)}</b></li><li>{{ phrase('views') }}: <b><xf:callback class=\"TekBilgin\\\\Kalkan\\\\Bolum\" method=\"getOkuma\" params=\"{{ [$node.node_id] }}\"></xf:callback></b></li></ul></xf:if>\n\t\t\t\t<xf:if is=\"$depth == 2 && $children is not empty\"><ul class=\"tbb-a\"><xf:foreach loop=\"$children\" value=\"$tbC\"><li><a href=\"{{ link('forums', $tbC.record) }}\">{$tbC.record.title}</a></li></xf:foreach></ul></xf:if>\n\t\t\t\t<xf:if is=\"$bonusInfo is not empty\">$1</xf:if>\n\t\t\t</div>\n\t\t\t<xf:if is=\"!{$extras.privateInfo} && {$extras.LastThread}\"><div class=\"tbb-e\"><a href=\"{{ link('threads/post', $extras.LastThread, {'post_id': $extras.last_post_id}) }}\">{$extras.LastThread.title}</a><span><xf:date time=\"{$extras.last_post_date}\" /> · {$extras.last_post_username}</span></div></xf:if>\n\t\t</div>\n\t</div>\n\t",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_bolum_simge_forum",
+  "type": "public",
+  "template": "node_list_forum",
+  "action": "preg_replace",
+  "find": "#<img src=\"\\{\\{ base_url\\(\\$iconValue\\) \\}\\}\"[^>]*/>#",
+  "replace": "<img src=\"{{ base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') }}\" width=\"36\" height=\"36\" alt=\"\" loading=\"lazy\" class=\"xgt-forum-ikon--img\" onerror=\"this.onerror=null;this.src=this.src.replace('gri/','')\" />",
+  "execution_order": 1100,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_bolum_simge_link_forum",
+  "type": "public",
+  "template": "node_list_link_forum",
+  "action": "preg_replace",
+  "find": "#<img src=\"\\{\\{ base_url\\(\\$iconValue\\) \\}\\}\"[^>]*/>#",
+  "replace": "<img src=\"{{ base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') }}\" width=\"36\" height=\"36\" alt=\"\" loading=\"lazy\" class=\"xgt-forum-ikon--img\" onerror=\"this.onerror=null;this.src=this.src.replace('gri/','')\" />",
+  "execution_order": 1100,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_bolum_simge_page",
+  "type": "public",
+  "template": "node_list_page",
+  "action": "preg_replace",
+  "find": "#<img src=\"\\{\\{ base_url\\(\\$iconValue\\) \\}\\}\"[^>]*/>#",
+  "replace": "<img src=\"{{ base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') }}\" width=\"36\" height=\"36\" alt=\"\" loading=\"lazy\" class=\"xgt-forum-ikon--img\" onerror=\"this.onerror=null;this.src=this.src.replace('gri/','')\" />",
+  "execution_order": 1100,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_bolum_simge_search_forum",
+  "type": "public",
+  "template": "node_list_search_forum",
+  "action": "preg_replace",
+  "find": "#<img src=\"\\{\\{ base_url\\(\\$iconValue\\) \\}\\}\"[^>]*/>#",
+  "replace": "<img src=\"{{ base_url($iconValue)|replace('xgt_forumikonlari/', 'xgt_forumikonlari/gri/') }}\" width=\"36\" height=\"36\" alt=\"\" loading=\"lazy\" class=\"xgt-forum-ikon--img\" onerror=\"this.onerror=null;this.src=this.src.replace('gri/','')\" />",
+  "execution_order": 1100,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_bolum_baslik",
+  "type": "public",
+  "template": "node_list_category",
+  "action": "preg_replace",
+  "find": "#<xf:if is=\"\\{\\$node\\.description\\}\"><span class=\"block-desc\">.*?</span></xf:if>#s",
+  "replace": "",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_bolum_toplam",
+  "type": "public",
+  "template": "xgt_category_statistic",
+  "action": "preg_replace",
+  "find": "#^.*$#s",
+  "replace": "<div class=\"block-row tbb-t\">{{ phrase('xgt_category_statistic') }}: {{ phrase('threads') }}: <b>{$extras.discussion_count|number_short(1)}</b> {{ phrase('messages') }}: <b>{$extras.message_count|number_short(1)}</b></div>",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_gec_yukle",
+  "type": "public",
+  "template": "PAGE_CONTAINER",
+  "action": "preg_replace",
+  "find": "#<script[^>]*\\bsrc=\"(https://(?:www\\.googletagmanager|fundingchoicesmessages|pagead2)\\.[^\"]+)\"[^>]*>\\s*</script>#",
+  "replace": "<script>tb3(\"$1\")</script>",
+  "execution_order": 990,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_giris_ad",
+  "type": "public",
+  "template": "PAGE_CONTAINER",
+  "action": "preg_replace",
+  "find": "#(p-navgroup-link--logIn\")#",
+  "replace": "$1 aria-label=\"{{ phrase('log_in')|for_attr }}\"",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_kayit_ad",
+  "type": "public",
+  "template": "PAGE_CONTAINER",
+  "action": "preg_replace",
+  "find": "#(p-navgroup-link--register\")#",
+  "replace": "$1 aria-label=\"{{ phrase('register')|for_attr }}\"",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_konu_sekme",
+  "type": "public",
+  "template": "xgt_forum_istatistik",
+  "action": "preg_replace",
+  "find": "#<h2 (class=\"xgtForumIstatistik-tabHeader[^>]*role=\"tablist\"[^>]*>.*?)</h2>#s",
+  "replace": "<div $1</div>",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_konu_sekme_kutu",
+  "type": "public",
+  "template": "xgt_forum_istatistik",
+  "action": "preg_replace",
+  "find": "#(<ul class=\"tabPanes _xgtIstatistik--blok\")>#",
+  "replace": "$1 role=\"presentation\">",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_ilk_resim_0",
+  "type": "public",
+  "template": "bb_code_tag_attach",
+  "action": "str_replace",
+  "find": "loading=\"lazy\"",
+  "replace": "<xf:callback class=\"TekBilgin\\Kalkan\\Bolum\" method=\"getYukleme\"></xf:callback>",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_ilk_resim_1",
+  "type": "public",
+  "template": "bb_code_tag_img",
+  "action": "str_replace",
+  "find": "loading=\"lazy\"",
+  "replace": "<xf:callback class=\"TekBilgin\\Kalkan\\Bolum\" method=\"getYukleme\"></xf:callback>",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ },
+ {
+  "modification_key": "tb_ilk_resim_2",
+  "type": "public",
+  "template": "lightbox_macros",
+  "action": "str_replace",
+  "find": "loading=\"lazy\"",
+  "replace": "<xf:callback class=\"TekBilgin\\Kalkan\\Bolum\" method=\"getYukleme\"></xf:callback>",
+  "execution_order": 1000,
+  "enabled": 1,
+  "description": "Tek Bilgin görünüm"
+ }
+]

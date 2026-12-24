@@ -123,6 +123,17 @@ add_filter( 'the_content', function ( $h ) {
 }, 20 );
 
 /* ---------- Arama motorları ---------- */
+const TBR_KATEGORI = array( // bolumler.json
+		'rom' => 'Android ROM İncelemeleri ve Kurulum Rehberleri',
+		'android-system' => 'Android Sistem Rehberleri: Root, ADB, Ayarlar',
+		'android-cihaz-tanitim' => 'Telefon Tanıtımları ve Özellikleri',
+		'foto-galeri' => 'HD Duvar Kağıtları ve Foto Galeri',
+		'haber' => 'Teknoloji Haberleri',
+		'mobil-teknoloji' => 'Mobil Teknoloji: Samsung, Xiaomi, One UI',
+		'nasil-yapilir-bilgisayar' => 'Windows ve PC Nasıl Yapılır?',
+		'nasil-yapilir-mobil' => 'Android ve iPhone Nasıl Yapılır? Çözüm Rehberleri',
+		'teknoloji' => 'Teknoloji Rehberleri ve İpuçları',
+);
 // Adres etiketi iki kez yazılıyordu; temanınki kalır.
 add_action( 'template_redirect', function () {
 	$s = get_option( 'pars_seo_options' );
@@ -184,7 +195,7 @@ function tbr_duzelt( $h ) {
 	$h   = preg_replace_callback( '#<script\b[^>]*adsbygoogle\.js[^>]*>\s*</script>#i', function () use ( &$ilk ) {
 		if ( ! $ilk ) { return ''; }
 		$ilk = false;
-		return '<script>(function(d){if(/(^|; )tb_rk=g?b/.test(d.cookie)){d.documentElement.classList.add("tb-rksiz");return}var s=d.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' . TBR_MUSTERI . '";d.head.appendChild(s)})(document)</script>';
+		return '<script>(function(d){if(/(^|; )tb_rk=g?b/.test(d.cookie)){d.documentElement.classList.add("tb-rksiz");return}window.tb3?tb3("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' . TBR_MUSTERI . '"):0})(document)</script>';
 	}, $h ) ?? $h;
 	if ( is_front_page() ) {
 		$h = preg_replace( '#<h2 class="pars-baslik-1-metin">(.*?)</h2>#s', '<h1 class="pars-baslik-1-metin">$1</h1>', $h, 1 ) ?? $h;
@@ -209,5 +220,65 @@ function tbr_duzelt( $h ) {
 	if ( preg_match( '#<meta property="og:image" content="[^"]+\.webp#', $h ) ) {
 		$h = str_replace( '<meta property="og:image:type" content="image/jpeg">', '<meta property="og:image:type" content="image/webp">', $h );
 	}
+	// Sayaç ve izin betikleri sayfa açıldıktan sonra iner (tb3: kisisel/on.js)
+	if ( strpos( $h, 'window.tb3=' ) ) {
+		$h = preg_replace( '~<script\b[^>]*\bsrc="(https://(?:www\.googletagmanager|fundingchoicesmessages)\.[^"]+)"[^>]*>\s*</script>~', '<script>tb3("$1")</script>', $h ) ?? $h;
+		$h = preg_replace( array( '~k\.async = 1;\s*k\.src = r;\s*a\.parentNode\.insertBefore\(k, a\);~', '~t\.async = 1;\s*t\.src = (\'https://www\.clarity\.ms/tag/\' \+ i);.*?insertBefore\(t, y\);~s' ), array( 'tb3(r);', 'tb3($1);' ), $h ) ?? $h;
+	}
+	// Ekran okuyucu: düğme adı, adı olmayan görsel bağlantıları, yazısı olan bağlantıda yinelenen görsel adı
+	$h = preg_replace( '~(<img\b[^>]*\bpars-hikaye-2-avatar\b[^>]*\balt=")[^"]*~', '$1', $h ) ?? $h;
+	$h = str_replace( 'alven-subscribe-btn">', 'alven-subscribe-btn" aria-label="Abone Ol">', $h );
+	$h = preg_replace_callback( '#<a\b[^>]*>(?:(?!</a>).)*?</a>#s', function ( $m ) use ( &$adlar ) {
+		if ( ! preg_match( '#<img\b[^>]*\balt="([^"]*)"#', $m[0], $g ) ) { return $m[0]; }
+		$yazi = trim( wp_strip_all_tags( $m[0] ) );
+		if ( '' !== $yazi ) { return '' === $g[1] ? $m[0] : str_replace( ' alt="' . $g[1] . '"', ' alt=""', $m[0] ); }
+		if ( '' === $g[1] && ! preg_match( '#^<a\b[^>]*aria-label="[^"]#', $m[0] ) && preg_match( '#^<a\b[^>]*href="([^"]+)"#', $m[0], $u ) && ! empty( $adlar[ $u[1] ] ) ) { return '<a aria-label="' . $adlar[ $u[1] ] . '"' . substr( $m[0], 2 ); }
+		return $m[0];
+	}, $h ) ?? $h;
+	$h = tbr_arama( $h );
 	return is_string( $h ) && '' !== $h ? $h : $bas;
+}
+
+/** Arama sonucunda görünen başlık ve açıklama, bir de sayfa yolu. Temanın yazdığı varsa ona dokunulmaz. */
+function tbr_arama( $h ) {
+	if ( ! is_singular() && ! is_category() ) {
+		return $h;
+	}
+	$o     = get_queried_object();
+	$sayfa = max( 1, (int) get_query_var( 'paged' ) );
+	$yol   = array( array( 'Tek Bilgin', home_url( '/' ) ) );
+	$kes   = static function ( $m ) {
+		$m = trim( preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( strip_shortcodes( preg_replace( '~\[/?su_[^\]]*\]~', ' ', (string) $m ) ) ), ENT_QUOTES, 'UTF-8' ) ) );
+		return mb_strlen( $m ) > 155 ? preg_replace( '/[\s,;:.]+\S*$/u', '', mb_substr( $m, 0, 153 ) ) . '…' : $m;
+	};
+	if ( is_category() ) {
+		$ad  = TBR_KATEGORI[ $o->slug ] ?? $o->name;
+		$ack = $kes( $o->description );
+		$bas = $ad . ( $sayfa > 1 ? ' - Sayfa ' . $sayfa : '' ) . ' | Tek Bilgin';
+		$yol[] = array( $o->name, get_category_link( $o ) );
+	} else {
+		$ad  = get_the_title( $o );
+		$ack = $kes( $o->post_excerpt ?: mb_substr( (string) $o->post_content, 0, 4000 ) );
+		$bas = mb_strlen( html_entity_decode( $ad, ENT_QUOTES, 'UTF-8' ) ) > 52 ? $ad : ''; // Uzun başlıkta site adı yazıya yer bırakmıyordu.
+		$k   = 'post' === $o->post_type ? get_the_category( $o->ID ) : array();
+		if ( $k ) {
+			$yol[] = array( $k[0]->name, get_category_link( $k[0] ) );
+		}
+		$yol[] = array( $ad, get_permalink( $o ) );
+	}
+	$ek = '';
+	if ( '' !== $ack && ! preg_match( '~<meta\b[^>]*\bname=["\']description["\']~i', $h ) ) {
+		$ek .= '<meta name="description" content="' . esc_attr( $ack ) . '">';
+	}
+	if ( false === strpos( $h, 'BreadcrumbList' ) ) {
+		$l = array();
+		foreach ( $yol as $i => $y ) {
+			$l[] = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => html_entity_decode( $y[0], ENT_QUOTES, 'UTF-8' ), 'item' => $y[1] );
+		}
+		$ek .= '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $l ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . '</script>';
+	}
+	$y = preg_replace_callback( '~<title>.*?</title>~is', static function ( $m ) use ( $bas, $ek ) {
+		return ( $bas ? '<title>' . esc_html( html_entity_decode( $bas, ENT_QUOTES, 'UTF-8' ) ) . '</title>' : $m[0] ) . $ek;
+	}, $h, 1 );
+	return is_string( $y ) ? $y : $h;
 }

@@ -30,8 +30,10 @@ const AYAR = { url: new URL("api/", document.baseURI).href, anahtar: "yerel", ${
 `);
 fs.unlinkSync(path.join(K, "supabase.js"));
 yama("index.html", [
-  ["<title>Bilgin</title>", `<title>Bilgin · 4. Sınıf Ders Uygulaması</title>
-<link rel="canonical" href="https://bilgin.tkbilgin.com/">`],
+  ["<title>Bilgin</title>", `<title>Bilgin: 4. Sınıf Testleri, Konu Anlatımı ve Denemeler</title>
+<link rel="canonical" href="https://bilgin.tkbilgin.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bilgin","url":"https://bilgin.tkbilgin.com/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows","inLanguage":"tr","description":"İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler ve denemeler.","audience":{"@type":"EducationalAudience","educationalRole":"student"},"educationalLevel":"4. sınıf"}</script>`],
+  [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
   [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);
@@ -45,6 +47,11 @@ const ONYUKLE = `if(document.documentElement.classList.contains("kapida")){const
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = h.match(/<script>([\s\S]*?)<\/script>/)[1];
   const y = e.replace(`{ k: .8, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")]`, `{ n: .9, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")] || .8`) + ["olcu", "gecis"].map(x => fs.readFileSync(path.join(__dirname, `kisisel/${x}.js`), "utf8")).concat(ONYUKLE).join("");
   if (!h.includes(oz(e)) || !y.includes("n: .9")) throw new Error("index.html: satır içi betik bulunamadı"); yaz("index.html", h.replace(e, () => y).replace(oz(e), () => oz(y))); }
+// Giriş ekranı, betikler inmeden hazır durur (giris.html: canlıdaki #app içeriğinin kopyası; uygulama açılınca aynısını kendisi çizer).
+{ const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).filter(x => x.includes("Üyenin sayfası"));
+  if (e.length !== 1 || !h.includes(oz(e[0]))) throw new Error("index.html: üye sayfası betiği bulunamadı");
+  const y = e[0] + `if (document.documentElement.classList.contains("kapida") && /^#?(ana)?$/.test(location.hash)) document.getElementById("app").innerHTML = document.getElementById("krsT").innerHTML;\n`;
+  yaz("index.html", h.replace("<script>" + e[0], () => `<template id="krsT">${fs.readFileSync(path.join(__dirname, "giris.html"), "utf8").trim()}</template>\n<script>` + y).replace(oz(e[0]), () => oz(y))); }
 yama("uygulama.js", [[`{ k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9`, `{ n: .9, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .8`]]);
 yama("kisisel.js", [[`["k", "Küçük"], ["", "Normal"]`, `["k", "Küçük"], ["n", "Normal"]`], [`v === "light" ? "" : v; };`, `v === "light" ? "" : k === "sinif4-yazi" && !v ? "k" : v; };`]]);
 yama("manifest.webmanifest", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=3"], ["ikon/okul3-512.png", "ikon/bilgin-512.png?v=3"], ["ikon/okul4-maske-512.png", "ikon/bilgin-maske-512.png?v=3"], [`"background_color": "#eaf0f7"`, `"background_color": "#212121"`]]);
