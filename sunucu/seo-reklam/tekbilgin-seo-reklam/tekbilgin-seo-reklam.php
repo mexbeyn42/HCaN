@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tek Bilgin SEO ve Reklam
  * Description: Arama motoru düzeltmeleri ile AdSense yerleşimini yapar. Kapatırsan tema ayarlarındaki eski reklamlar olduğu gibi geri gelir.
- * Version: 1.1
+ * Version: 1.2
  * Requires PHP: 7.4
  */
 defined( 'ABSPATH' ) || exit;
@@ -113,7 +113,7 @@ add_action( 'wp', function () {
 } );
 
 add_action( 'wp_head', function () {
-	echo '<style>.tb-rk{clear:both;margin:0;text-align:center}.tb-rk:has(ins[data-ad-status=filled]){margin:22px 0}.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}@media print{.tb-rk{display:none}}</style>' . "\n";
+	echo '<style>.alven-adsense-banner,.alven-adsense-wrapper,.alven-ad-code{width:100%;max-width:100%}.tb-rk{display:flex;justify-content:center;width:100%;clear:both;margin:0;text-align:center}.tb-rk>ins.adsbygoogle{flex:0 0 auto;width:100%;margin:0 !important;text-align:center}.tb-rk>ins.adsbygoogle iframe{margin-left:auto !important;margin-right:auto !important}.tb-rk:has(ins[data-ad-status=filled]){margin:8px 0}.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}@media print{.tb-rk{display:none}}</style>' . "\n";
 }, 98 );
 
 function tbr_duzelt( $h ) {

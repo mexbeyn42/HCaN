@@ -132,5 +132,5 @@
    "replace": "$1 alt=\"\" loading=\"lazy\"$2"
   }
  ],
- "less": "\n// ---- REKLAM BAŞI ----\n.tb-rk{clear:both;margin:0;text-align:center}\n.tb-rk:has(ins[data-ad-status=filled]){margin:14px 0}\n.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}\n// ---- REKLAM SONU ----\n"
+ "less": "\n// ---- REKLAM BAŞI ----\n.tb-rk{display:flex;justify-content:center;width:100%;clear:both;margin:0;text-align:center}\n.tb-rk>ins.adsbygoogle{flex:0 0 auto;width:100%;margin:0 !important;text-align:center}\n.tb-rk>ins.adsbygoogle iframe{margin-left:auto !important;margin-right:auto !important}\n.tb-rk:has(ins[data-ad-status=filled]){margin:8px 0}\n.xgtForumIstatistik+.tb-rk:has(ins[data-ad-status=filled]){margin-top:-2px}\n.message-body .tb-rk:has(ins[data-ad-status=filled]){margin:0}\n// Yazı büyütme ayarı reklamı büyütmez\n.p-body .tb-rk{zoom:~\"calc(1/(var(--tb-b,1)*var(--tb-o,1)))\"}\n.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}\n// ---- REKLAM SONU ----\n"
 }

@@ -8,3 +8,4 @@ Bilgin: ../konular/uret.js herkese açık konu sayfalarını üretir; reklam yal
         çocuklara yönelik olarak işaretlidir. Uygulamanın içinde reklam yoktur.
 Reklam yoksa (engelleyici, boş yanıt) kutu ve boşluğu kapanır: önce yükseklik 0, 5 sn sonra .tb-yok (kisisel/on.js).
 Eski ayarların yedeği sunucuda, web dışındaki bilgin-tasima/kisisel-oncesi/ klasöründedir.
+Reklam ölçüsü: .tb-rk flex ile ortalar; boşluk forumda ve blogda 8 px, Bilgin sayfalarında 20/4 px. Forumda yazı büyütme (zoom) reklamda geri alınır. Boş ins genişliği 0 olursa Google reklam vermez; kapsayıcılar width:100% kalmalı.
