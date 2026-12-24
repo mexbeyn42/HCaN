@@ -1,0 +1,5 @@
+.tekdl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 9px;align-items:center;max-width:300px;margin-top:5px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--sky);color:var(--ink);font-size:12px;line-height:1.35;text-align:left}
+.tekdl-ik{display:grid;justify-items:center;align-content:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#2b9dbd,#14617a);color:#fff;font-size:9px;font-weight:700;line-height:1.1}.tekdl-ik.pdf{background:linear-gradient(135deg,#d8503f,#9c2517)}
+.tekdl-ik svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tekdl-ad{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.tekdl-bil{display:flex;flex-wrap:wrap;gap:0 10px}.tekdl-bil i{font-style:normal;color:var(--soft)}
+.tekdl-dug{grid-column:1/-1;display:flex;gap:6px;padding-top:7px;border-top:1px solid var(--line)}.tekdl-dug .btn{flex:1;min-height:34px;margin:0;padding:6px 8px;font-size:12.5px;text-align:center}

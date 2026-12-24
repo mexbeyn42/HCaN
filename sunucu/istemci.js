@@ -34,7 +34,7 @@ window.supabase = { createClient(url, anahtar, sec = {}) {
   const storage = { from: () => ({
     async upload(yol, dosya, o = {}) { const { data, error } = await iste("yukle", dosya, { ek: { y: yol }, ham: o.contentType || dosya.type, sure: 120000 }); return { data, error }; },
     async remove(l) { const { data, error } = await iste("ek-sil", { l }); return { data, error }; },
-    async createSignedUrl(ad, sure) { const { data, error } = await iste("ek-bag", { ad, sure }); return { data: data && { signedUrl: new URL(data.yol, url).href }, error }; },
+    async createSignedUrl(ad, sure) { const { data, error } = await iste("ek-bag", { ad, sure }); return { data: data && { signedUrl: new URL(data.yol, url).href, boyut: data.boyut, zaman: data.zaman }, error }; },
   }) };
   const functions = { invoke: (ad, o = {}) => iste(ad, o.body, { sure: 30000 }).then(({ data, error }) => ({ data, error })) };
 

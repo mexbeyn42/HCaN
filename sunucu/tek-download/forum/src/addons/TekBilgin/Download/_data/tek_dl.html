@@ -1,0 +1,85 @@
+<xf:macro id="kart" arg-a="!" arg-canView="!">
+	<xf:css src="tek_download.less" />
+	<xf:js src="tekbilgin/tek-serit.js" />
+	<xf:set var="$ikon" value="{{ base_url('styles/tekdownload/ikon.svg') }}?2" />
+	<xf:set var="$tur" value="{{ tek_tur($a.filename) }}" />
+	<xf:set var="$vt" value="{{ tek_tarama($a) }}" />
+	<xf:set var="$adres" value="{{ link('full:attachments', $a, {'hash': $a.temp_hash}) }}" />
+	<span class="tekdl"><span class="tekdl-ust">
+		<span class="tekdl-ik tekdl-ik--{$tur.ikon}"><svg aria-hidden="true"><use href="{$ikon}#{$tur.ikon}"></use></svg>{$tur.uzanti}</span>
+		<span class="tekdl-ic">
+			<span class="tekdl-ad" title="{$a.filename}">{$a.filename}</span>
+			<span class="tekdl-bil">
+				<span><svg aria-hidden="true"><use href="{$ikon}#k-boyut"></use></svg>Boyut: <b>{$a.file_size|file_size}</b></span>
+				<span><svg aria-hidden="true"><use href="{$ikon}#k-tarih"></use></svg>Yükleme: <b>{{ date($a.attach_date, 'd.m.Y') }}</b></span>
+				<span><svg aria-hidden="true"><use href="{$ikon}#k-tur"></use></svg>Tür: <b>{$tur.ad}</b></span>
+				<span><svg aria-hidden="true"><use href="{$ikon}#k-indir"></use></svg>İndirme: <b>{$a.view_count|number}</b></span>
+			</span>
+			<xf:if is="$vt">
+				<xf:if is="$vt.durum == 1">
+					<a class="tekdl-vt tekdl-vt--{{ $vt.zararli + $vt.supheli ? 'uyari' : 'temiz' }}" href="https://www.virustotal.com/gui/file/{$vt.sha256}" target="_blank" rel="nofollow noopener"><svg aria-hidden="true"><use href="{$ikon}#k-kalkan"></use></svg>VirusTotal: {{ $vt.zararli + $vt.supheli }}/{$vt.toplam} {{ $vt.zararli + $vt.supheli ? 'uyarı' : 'temiz' }} <u>Rapor</u></a>
+				<xf:elseif is="$vt.durum == 0 OR $vt.durum == 4" />
+					<span class="tekdl-vt">VirusTotal: {{ $vt.durum == 4 ? 'taranıyor' : 'sırada' }}</span>
+				</xf:if>
+			</xf:if>
+		</span></span>
+		<span class="tekdl-dug">
+			<xf:if is="$canView">
+				<a class="tekdl-indir" href="{$adres}"{{ $a.is_video OR $a.is_audio ? ' download' : '' }}><svg aria-hidden="true"><use href="{$ikon}#k-indir"></use></svg>İndir</a>
+				<xf:if is="$a.is_video OR $a.is_audio">
+					<a href="{$a.direct_url}" target="_blank"><svg aria-hidden="true"><use href="{$ikon}#k-oynat"></use></svg>Oynat</a>
+				</xf:if>
+			<xf:else />
+				<a class="tekdl-indir" href="{$adres}" rel="nofollow"><svg aria-hidden="true"><use href="{$ikon}#k-indir"></use></svg>Giriş yapıp indir</a>
+			</xf:if>
+			<xf:if is="!$a.temp_hash AND $xf.visitor.hasPermission('general', 'tekDlIndirenler')">
+				<a href="{{ link('attachments/indirenler', $a) }}" data-tekdl="{{ link('attachments/indirenler', $a, {'_xfResponseType': 'json'}) }}" aria-expanded="false" rel="nofollow"><svg aria-hidden="true"><use href="{$ikon}#k-kisi"></use></svg>İndirenler<svg class="tekdl-ac" aria-hidden="true"><use href="{$ikon}#k-asagi"></use></svg></a>
+			</xf:if>
+		</span>
+	</span>
+</xf:macro>
+
+<xf:macro id="oklar">
+	<xf:set var="$ikon" value="{{ base_url('styles/tekdownload/ikon.svg') }}?2" />
+	<button type="button" class="tekdl-ok tekdl-ok--sol" aria-label="Önceki"><svg aria-hidden="true"><use href="{$ikon}#k-sol"></use></svg></button>
+	<button type="button" class="tekdl-ok tekdl-ok--sag" aria-label="Sonraki"><svg aria-hidden="true"><use href="{$ikon}#k-sag"></use></svg></button>
+</xf:macro>
+
+<xf:macro id="ekler" arg-attachments="!" arg-message="!" arg-canView="!">
+	<xf:set var="$ek" value="{{ tek_ekler($attachments, $message) }}" />
+	<xf:if is="$ek.dosya OR $ek.resim">
+		<xf:css src="tek_download.less" />
+		<xf:js src="tekbilgin/tek-serit.js" />
+		<section class="message-attachments tekdl-kutu">
+			<xf:if is="$ek.dosya">
+				<div class="tekdl-serit">
+					<xf:macro id="oklar" />
+					<div class="tekdl-ray">
+						<xf:foreach loop="$ek.dosya" value="$a">
+							<xf:macro id="kart" arg-a="{$a}" arg-canView="{$canView}" />
+						</xf:foreach>
+					</div>
+				</div>
+			</xf:if>
+			<xf:if is="$ek.resim">
+				<xf:macro id="lightbox_macros::setup" arg-canViewAttachments="{$canView}" />
+				<div class="tekdl-serit">
+					<xf:macro id="oklar" />
+					<ul class="tekdl-ray">
+						<xf:foreach loop="$ek.resim" value="$a" i="$i">
+							<li>
+								<a class="tekdl-resim {{ $canView ? 'js-lbImage' : '' }}" id="attachment-{$a.attachment_id}" href="{$a.direct_url}" data-type="{{ $canView ? 'image' : '' }}" target="_blank">
+									<img src="{$a.thumbnail_url}" srcset="{{ $a.has_retina_thumbnail ? $a.retina_thumbnail_url . ' 2x' : '' }}" alt="{$a.filename}" width="{$a.thumbnail_width}" height="{$a.thumbnail_height}" loading="lazy" /><small>#{$i}</small>
+								</a>
+							</li>
+						</xf:foreach>
+					</ul>
+				</div>
+			</xf:if>
+		</section>
+	</xf:if>
+	<xf:if is="$ek.varmi AND tek_reklam($message)">
+		<xf:css src="tek_download.less" />
+		<div class="tb-rk tekdl-reklam" role="complementary" aria-label="Reklam"><ins class="adsbygoogle" style="display:block" data-ad-client="{$xf.options.tekDlReklamMusteri}" data-ad-slot="{$xf.options.tekDlReklamYer}" data-ad-format="horizontal" data-full-width-responsive="false"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+	</xf:if>
+</xf:macro>

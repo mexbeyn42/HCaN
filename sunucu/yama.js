@@ -56,6 +56,10 @@ fs.appendFileSync(path.join(K, "stil.css"), `
 #app .kut>h3:not(:first-child){margin:14px 0 4px!important;padding:6px 12px!important}
 #ust #zp>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 6px 5px 14px}
 `);
+// Mesaj ekleri "Tek Download" kartıyla görünür (tek-download/bilgin).
+{ const tdl = u => fs.readFileSync(path.join(__dirname, "tek-download/bilgin/ek-kart." + u), "utf8");
+  yama("sohbet.js", [["{ u: data.signedUrl, t: Date.now() }", "{ u: data.signedUrl, t: Date.now(), b: data.boyut, z: data.zaman }"], [/x\.innerHTML = \/\\\.pdf\$\/\.test\(yol\)[^\n]*/, "x.innerHTML = ekKart(yol, a, x.dataset.ad);"], ["const adresler = new Map();", tdl("js") + "const adresler = new Map();"]]);
+  fs.appendFileSync(path.join(K, "stil.css"), tdl("css")); }
 yama("sw.js", [
   ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
   [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],

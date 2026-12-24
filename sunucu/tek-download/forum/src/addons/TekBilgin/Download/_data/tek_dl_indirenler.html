@@ -1,0 +1,30 @@
+<xf:title>İndirenler</xf:title>
+<xf:h1>{$attachment.filename}</xf:h1>
+<xf:head option="metaNoindex"><meta name="robots" content="noindex" /></xf:head>
+<xf:css src="tek_download.less" />
+
+<div class="block">
+	<div class="block-container">
+		<div class="block-body block-row">
+			<xf:if is="$liste is not empty">
+				<p>{$toplam|number} üye indirdi. Tarih, son indirmeyi gösterir.</p>
+				<ul class="tekdl-uyeler">
+					<xf:foreach loop="$liste" value="$k">
+						<li>
+							<xf:avatar user="$k.User" size="xxs" defaultname="Silinmiş üye" />
+							<xf:if is="$k.User">
+								<span><a href="{{ link('members', $k.User) }}" data-xf-init="tooltip" title="{{ date($k.son, 'd.m.Y H:i') }}{{ $k.adet > 1 ? ' · ' . $k.adet . ' kez indirdi' : '' }}">{$k.User.username}</a>
+								<small>{{ date($k.son, 'd.m.Y H:i') }}</small></span>
+							<xf:else />
+								<span data-xf-init="tooltip" title="{{ date($k.son, 'd.m.Y H:i') }}">Silinmiş üye</span>
+							</xf:if>
+						</li>
+					</xf:foreach>
+				</ul>
+			<xf:else />
+				<p>Bu dosyayı henüz indiren üye kaydı yok. Kayıtlar Tek Download kurulduktan sonraki indirmeleri gösterir.</p>
+			</xf:if>
+		</div>
+	</div>
+	<xf:pagenav page="{$sayfa}" perpage="{$adet}" total="{$toplam}" link="attachments/indirenler" data="{$attachment}" wrapperclass="block-outer block-outer--after" />
+</div>

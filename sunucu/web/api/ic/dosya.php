@@ -40,9 +40,9 @@ function ekYukle(string $ad): array {
 /** Açma: yükleyen, mesajın alıcısı ve yönetici. */
 function ekBag(string $ad, int $sure): array {
     $u = etkin(); $yok = new Hata('Object not found', 'storage', 404);
-    if (!preg_match(EK_AD, $ad) || !varMi('select 1 from {dosya} where ad = ?', $ad)) throw $yok;
+    if (!preg_match(EK_AD, $ad) || !($d = satir('select boyut, zaman from {dosya} where ad = ?', $ad))) throw $yok;
     if (!($u['rol'] === 'yonetici' || explode('/', $ad)[0] === $u['id'] || varMi('select 1 from {ozel} where dosya = ? and kime = ?', $ad, $u['id']))) throw $yok;
-    $b = time() + max(10, min(3600, $sure)); return ['yol' => 'index.php?is=dosya&y=' . rawurlencode($ad) . "&b=$b&i=" . ekImza($ad, $b)];
+    $b = time() + max(10, min(3600, $sure)); return ['yol' => 'index.php?is=dosya&y=' . rawurlencode($ad) . "&b=$b&i=" . ekImza($ad, $b), 'boyut' => (int) $d['boyut'], 'zaman' => (int) $d['zaman']];
 }
 function ekVer(string $ad, string $bitis, string $imza): never {
     $y = null;
