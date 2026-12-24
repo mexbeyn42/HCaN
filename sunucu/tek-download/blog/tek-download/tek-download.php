@@ -8,7 +8,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-const TEKDL_SURUM   = '1.0.5';
+const TEKDL_SURUM   = '1.0.6';
 const TEKDL_UZANTI  = 'zip|rar|7z|apk|xapk|tar|gz|xz|exe|msi|img|iso|bin|pdf|mp3|wav|docx?|xlsx?|pptx?|txt';
 const TEKDL_EN_FAZLA = 60;
 
@@ -235,7 +235,7 @@ add_action( 'tekdl_tara', function () {
 	$t  = tekdl_tablo();
 	$vt = new TekDL_VirusTotal( dirname( ABSPATH ) );
 	if ( '' === $vt->anahtar() ) {
-		return tekdl_sirala( 6 * HOUR_IN_SECONDS );
+		return tekdl_sirala( HOUR_IN_SECONDS );
 	}
 	$d = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE durum IN (0, 4) AND sonraki <= %d ORDER BY durum DESC, id DESC LIMIT 1", time() ), ARRAY_A ); // phpcs:ignore
 	if ( $d ) {
@@ -243,7 +243,7 @@ add_action( 'tekdl_tara', function () {
 		$wpdb->update( $t, $vt->ilerlet( $d, $f ?: null, strtolower( pathinfo( $d['yol'], PATHINFO_EXTENSION ) ), true ) ?? array( 'sonraki' => time() + 60 ), array( 'id' => $d['id'] ) );
 	}
 	if ( $wpdb->get_var( "SELECT 1 FROM $t WHERE durum IN (0, 4) LIMIT 1" ) ) { // phpcs:ignore
-		tekdl_sirala();
+		tekdl_sirala( max( 60, $vt->kalan() ) );
 	}
 } );
 

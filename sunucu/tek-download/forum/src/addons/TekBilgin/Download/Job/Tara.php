@@ -15,7 +15,7 @@ class Tara extends AbstractJob
 		}
 		// Ücretsiz sınır dakikada 4 istek: bir dosya en çok üç istek harcar.
 		$r = $this->resume();
-		$r->continueDate = \XF::$time + 30;
+		$r->continueDate = \XF::$time + max(30, Tarayici::vt()->kalan());
 		return $r;
 	}
 

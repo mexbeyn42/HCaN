@@ -58,7 +58,7 @@ class Dosyalar
 			@file_put_contents($k . '/index.html', '');
 		}
 		$gun = gmdate('Ymd');
-		$ad = $gun . '-' . hash_hmac('sha256', $a->data_id . '|' . $a->Data->file_key . '|' . $gun, \XF::config('globalSalt') . 'tek-indir') . '.bin';
+		$ad = $gun . '-' . hash_hmac('sha256', $a->data_id . '|' . $a->Data->file_key . '|' . $gun, \XF::config('globalSalt') . 'tek-indir') . '.' . (isset(XF\Pub\View\Attachment\View::TUR[$a->extension]) ? $a->extension : 'bin');
 		if (!is_file("$k/$ad") && !@link($y, "$k/$ad") && !is_file("$k/$ad"))
 		{
 			return null;
@@ -78,7 +78,7 @@ class Dosyalar
 		}
 		// Bağlantının tarihi adındadır; dosyanın kendi tarihi asıl dosyayla ortaktır.
 		$gun = gmdate('Ymd', time() - $yas);
-		foreach (glob(self::gecici() . '/*.bin') ?: [] AS $f)
+		foreach (glob(self::gecici() . '/2*-*.*') ?: [] AS $f)
 		{
 			if (!$yas || substr(basename($f), 0, 8) < $gun)
 			{

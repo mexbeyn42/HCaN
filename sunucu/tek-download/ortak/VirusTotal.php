@@ -23,6 +23,7 @@ class /*SINIF*/
 	public function anahtarYaz( $k )
 	{
 		is_dir( $this->klasor ) || mkdir( $this->klasor, 0700, true );
+		@unlink( $this->klasor . 'sayac.json' );
 		$f = $this->klasor . 'vt-anahtar';
 		if ( '' === $k )
 		{
@@ -46,7 +47,7 @@ class /*SINIF*/
 		$g = gmdate( 'Ymd' );
 		$n = ( $s['gun'] ?? '' ) === $g ? (int) $s['n'] : 0;
 		$l = array_values( array_filter( $s['son'] ?? array(), function ( $x ) use ( $t ) { return $x > $t - 61; } ) );
-		$tamam = count( $l ) < self::DAKIKA && $n < self::GUN;
+		$tamam = $t >= (int) ( $s['bekle'] ?? 0 ) && count( $l ) < self::DAKIKA && $n < self::GUN;
 		if ( $tamam )
 		{
 			$l[] = $t;
@@ -58,6 +59,22 @@ class /*SINIF*/
 		flock( $h, LOCK_UN );
 		fclose( $h );
 		return $tamam;
+	}
+
+	/** Hesabın kotası dolduysa bir saat hiç istek gitmez. */
+	protected function dinlen()
+	{
+		$f = $this->klasor . 'sayac.json';
+		$s = json_decode( (string) @file_get_contents( $f ), true ) ?: array();
+		$s['bekle'] = time() + 3600;
+		file_put_contents( $f, json_encode( $s ), LOCK_EX );
+	}
+
+	/** Yeni istek için beklenecek saniye. */
+	public function kalan()
+	{
+		$s = json_decode( (string) @file_get_contents( $this->klasor . 'sayac.json' ), true ) ?: array();
+		return max( 0, (int) ( $s['bekle'] ?? 0 ) - time() );
 	}
 
 	/** Dönen: [http kodu, cevap]. 429: sınır doldu, 0: bağlantı yok. */
@@ -80,7 +97,12 @@ class /*SINIF*/
 			curl_setopt( $c, CURLOPT_POSTFIELDS, array( 'file' => $dosya ) );
 		}
 		$r = curl_exec( $c );
-		return array( (int) curl_getinfo( $c, CURLINFO_HTTP_CODE ), json_decode( (string) $r, true ) );
+		$k = (int) curl_getinfo( $c, CURLINFO_HTTP_CODE );
+		if ( 429 === $k )
+		{
+			$this->dinlen();
+		}
+		return array( $k, json_decode( (string) $r, true ) );
 	}
 
 	protected function say( $s )
