@@ -14,6 +14,8 @@ RewriteRule ^(cesitli|misc)/(style-variation|style|language)(/|$) - [G,NC,L]
 RewriteCond %{HTTP_USER_AGENT} (bot|crawl|spider|slurp|webindexer|externalhit) [NC]
 RewriteCond %{HTTP_USER_AGENT} !Mediapartners [NC]
 RewriteRule ^(neler-yeni|whats-new|arama|search|login|kayit|register|hesap|account|cesitli/style-variation)(/|$) - [G,NC,L]
+# Bot aginin uydurdugu konu adresleri (konu.123-456, konu.123-page-7); forumda boyle adres yoktur
+RewriteRule ^(konu|threads)/[^/]*\.[0-9]+-[^/.]*/?$ - [G,NC,L]
 # Cerezsiz ve kaynaksiz dogrudan "yeni mesajlar" istegi: bot agi
 RewriteCond %{HTTP_COOKIE} !xf_
 RewriteCond %{HTTP_REFERER} ^$

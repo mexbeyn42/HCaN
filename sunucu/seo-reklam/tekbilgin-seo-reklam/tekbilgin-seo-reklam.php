@@ -109,6 +109,19 @@ add_filter( 'the_content', function ( $h ) {
 	return implode( '', $parca );
 }, 98 );
 
+/* ---------- Yazının altındaki forum bağlantısı ---------- */
+/** Yapay zekâyla forumdan yazılan yazıların sonundaki küçük "Kaynak" satırı, foruma götüren kutuya döner. Yazının kendisi değişmez. */
+add_filter( 'the_content', function ( $h ) {
+	if ( ! is_singular( 'post' ) || false === strpos( $h, '/forum/konu/' ) ) {
+		return $h;
+	}
+	return preg_replace_callback( '~(?:<p>\s*)?<em>\s*Kaynak:\s*<a\s[^>]*href="(https://www\.tkbilgin\.com/forum/konu/[^"]+)"[^>]*>(.*?)</a>\s*</em>(?:\s*</p>)?~is', function ( $m ) {
+		return '<div class="tb-forumda" style="margin:22px 0;padding:14px 16px;border:1px solid rgba(45,156,219,.45);border-left:4px solid #2d9cdb;border-radius:6px;background:rgba(45,156,219,.08)">'
+			. '<strong style="display:block;margin-bottom:4px">Devamı forumda</strong><span style="display:block;margin-bottom:12px">' . $m[2] . '</span>'
+			. '<a href="' . esc_url( $m[1] ) . '" style="display:inline-block;padding:10px 18px;border-radius:6px;background:#1c6ea4;color:#fff;font-weight:600;text-decoration:none">Konuyu, dosyaları ve yorumları forumda aç</a></div>';
+	}, $h );
+}, 20 );
+
 /* ---------- Arama motorları ---------- */
 // Adres etiketi iki kez yazılıyordu; temanınki kalır.
 add_action( 'template_redirect', function () {

@@ -46,6 +46,30 @@ class Setup extends AbstractSetup
 		});
 	}
 
+	public function installStep3()
+	{
+		$this->gunTablosu();
+	}
+
+	public function upgrade1000870Step1()
+	{
+		$this->gunTablosu();
+	}
+
+	/** Günlük indirme sayısı (gün, uzantı); panel ve istatistik buradan okur. */
+	protected function gunTablosu()
+	{
+		$this->schemaManager()->createTable('xf_tek_dl_gun', function (Create $t)
+		{
+			$t->checkExists(true);
+			$t->addColumn('gun', 'int');
+			$t->addColumn('uzanti', 'varchar', 12);
+			$t->addColumn('adet', 'int')->setDefault(0);
+			$t->addColumn('bayt', 'bigint')->setDefault(0);
+			$t->addPrimaryKey(['gun', 'uzanti']);
+		});
+	}
+
 	public function installStep2()
 	{
 		$this->herkeseAc();
@@ -80,6 +104,7 @@ class Setup extends AbstractSetup
 		$sm = $this->schemaManager();
 		$sm->dropTable('xf_tek_dl_dosya');
 		$sm->dropTable('xf_tek_dl_indiren');
+		$sm->dropTable('xf_tek_dl_gun');
 		Dosyalar::temizle(0);
 	}
 }

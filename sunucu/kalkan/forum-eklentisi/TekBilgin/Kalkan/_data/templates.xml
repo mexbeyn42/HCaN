@@ -101,7 +101,7 @@
 .tbs { --f: #2a7fc4; --w: #e07a10; --b: #12936f; color: #1c2b39; }
 .tbs-k { margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--r) 28%, #fff); border-radius: 6px; background: linear-gradient(color-mix(in srgb, var(--r) 22%, #fff), color-mix(in srgb, var(--r) 7%, #fff)); box-shadow: 0 2px 5px rgba(20, 40, 60, .12); }
 .tbs-k:last-child { margin-bottom: 0; }
-.r-1 { --r: #17857a; } .r-2 { --r: #7a4fb5; } .r-3 { --r: #2470b8; } .r-4 { --r: #2a8054; } .r-5 { --r: #b5670f; } .r-6 { --r: #4d6480; } .r-7 { --r: #a83a68; }
+.r-1 { --r: #17857a; } .r-2 { --r: #7a4fb5; } .r-3 { --r: #2470b8; } .r-4 { --r: #2a8054; } .r-5 { --r: #b5670f; } .r-6 { --r: #4d6480; } .r-7 { --r: #a83a68; } .r-8 { --r: #0b7a94; }
 .tbs-k > summary { display: flex; align-items: center; gap: 9px; margin: 4px; padding: 6px 10px 6px 6px; border-radius: 4px; background: linear-gradient(color-mix(in srgb, var(--r) 84%, #fff), var(--r)); box-shadow: 0 1px 3px rgba(20, 40, 60, .3); color: #fff; font-size: 16px; font-weight: 600; line-height: 1.25; list-style: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
 .tbs-k > summary::-webkit-details-marker { display: none; }
 .tbs-k > summary small { font-size: 12px; font-weight: 400; }
@@ -164,6 +164,7 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 .tbs-tablo tr[class] > td:first-child { position: relative; padding-left: 41px; line-height: 1.25; } .tbs-tablo td > .tbs-ik { position: absolute; left: 8px; top: calc(50% - 12px); margin: 0; }
 .tbs-tablo tr.tbs-dal > td:first-child { padding-left: 53px; } .tbs-tablo .tbs-dal > td > .tbs-ik { left: 24px; } .tbs-tablo .tbs-dal .tbs-ik { width: 21px; height: 21px; } .tbs-dal .tbs-ik svg { width: 14px; height: 14px; }
 .tbs-tablo .tbs-grup th { background: color-mix(in srgb, var(--r) 12%, #fff); font-weight: 600; }
+.tbs-tur { display: inline-block; width: 26px; height: 28px; margin-right: 9px; vertical-align: middle; } .tbs-tablo.tbs-turler td { padding-top: 5px; padding-bottom: 5px; } .tbs-turler small { display: block; color: #54677a; font-size: 11.5px; }
 .tbs-iki td + td { text-align: right; overflow-wrap: anywhere; }
 .tbs-destek { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 10px 10px; }
 .tbs-destek span { padding: 3px 9px; border-radius: 4px; background: #e3f5ec; color: #0b5e44; font-size: 12.5px; } .tbs-destek .yok { background: #fdeaea; color: #a32020; }
@@ -205,6 +206,29 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 					</xf:foreach>
 				</table></div>
 				<p class="tbs-not">Aynı telefon ya da bilgisayar günde bir kez sayılır; hem foruma hem bloga giren toplamda birdir. "Bot olabilir": sayfayı açıp resim ve stillerini hiç istemeyen ya da sunucu ağından gelen. Bugünün sayısı 5 dakikada bir yenilenir.</p>
+			</div>
+		</details>
+		</xf:if>
+
+		<xf:if is="$dosya">
+		<details class="tbs-k r-8" id="tbs-dosya" open="open">
+			<summary><xf:macro id="ikon" arg-ad="dosya" /><span>Konu dosyaları <small>yüklenen ve indirilen</small></span></summary>
+			<div class="tbs-ic">
+				<div class="tbs-izgara uc">
+					<div class="tbs-kart"><xf:macro id="ikon" arg-ad="yukle" /><span>{$dosya.yuklenen.ad}</span><b>{$dosya.yuklenen.b}</b><small>{$dosya.yuklenen.n} dosya</small></div>
+					<div class="tbs-kart"><xf:macro id="ikon" arg-ad="indir" /><span>{$dosya.inen.ad}</span><b>{$dosya.inen.n}</b><small>{$dosya.inen.b} veri</small></div>
+					<div class="tbs-kart"><xf:macro id="ikon" arg-ad="disk" /><span>{$dosya.depo.ad}</span><b>{$dosya.depo.b}</b><small>{$dosya.depo.n} dosya</small></div>
+				</div>
+				<div class="tbs-kutu"><table class="tbs-tablo">
+					<tr class="tbs-sutun"><th>İndirilen</th><th class="r-8">Kez</th><th class="r-8">Miktar</th></tr>
+					<xf:foreach loop="$dosya.inenler" value="$s"><tr><td>{$s.ad}</td><td class="r-8"><b>{$s.n}</b></td><td class="r-8">{$s.b}</td></tr></xf:foreach>
+				</table></div>
+				<div class="tbs-kutu"><table class="tbs-tablo tbs-turler">
+					<tr class="tbs-sutun"><th>Tür</th><th class="r-8">Bugün yüklenen</th><th class="r-8">Bugün indirilen</th><th class="r-8">Toplam</th></tr>
+					<xf:foreach loop="$dosya.turler" value="$s"><tr><td><svg class="tbs-tur" style="color:{$s.renk}" viewBox="4 0 44 52" aria-hidden="true"><use href="{{ base_url('styles/tekdownload/ikon.svg') }}?4#d-sayfa"></use><use href="{{ base_url('styles/tekdownload/ikon.svg') }}?4#d-{$s.ikon}"></use></svg><b>{$s.uzanti}</b></td>
+						<td class="r-8"><b>{$s.bugun}</b><xf:if is="$s.bn"><small>{$s.bn} dosya</small></xf:if></td><td class="r-8">{$s.indi}</td><td class="r-8">{$s.b}<small>{$s.n} dosya</small></td></tr></xf:foreach>
+				</table></div>
+				<p class="tbs-not">Resimler sayılmaz. Botların ve iki dakika içinde tekrarlanan indirmeler günlük sayıya girmez.<xf:if is="$dosya.ilk"> Günlük sayım {$dosya.ilk} tarihinden başlar; öncesi yalnız "Toplam"da var.</xf:if></p>
 			</div>
 		</details>
 		</xf:if>
@@ -264,7 +288,7 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 </div></div>
 <script src="{$betik}" defer></script>
 
-<xf:macro id="ikon" arg-ad="!"><span class="tbs-ik {{ $ad == 'hiz' ? 'tbs-don' : '' }}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/sunucu.svg') }}?v=3#{$ad}"></use></svg></span></xf:macro>
+<xf:macro id="ikon" arg-ad="!"><span class="tbs-ik {{ $ad == 'hiz' ? 'tbs-don' : '' }}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/sunucu.svg') }}?v=4#{$ad}"></use></svg></span></xf:macro>
 
 <xf:macro id="kartlar" arg-no="!" arg-ikon="!" arg-baslik="!" arg-alt="" arg-kartlar="!">
 	<details class="tbs-k r-{$no}" id="tbs-k{$no}" open="open">

@@ -18,11 +18,11 @@ class Sunucu
 		try
 		{
 			// Sonuç bir dakika bellekte tutulur; panel ne kadar yenilenirse yenilensin sunucu yeniden ölçülmez.
-			$veri = apcu_fetch('tbk:sunucu5');
+			$veri = apcu_fetch('tbk:sunucu6');
 			if (!is_array($veri))
 			{
 				$veri = self::getVeri();
-				apcu_store('tbk:sunucu5', $veri, 60);
+				apcu_store('tbk:sunucu6', $veri, 60);
 			}
 			if (!\XF::visitor()->hasAdminPermission('serverInfo'))
 			{
@@ -32,7 +32,7 @@ class Sunucu
 			$kok = rtrim(\XF::app()->request()->getBasePath(), '/') . '/';
 			$veri += [
 				'canli' => \TB_Olcer::canli(),
-				'ikon' => $kok . $js . 'svg?v=3',
+				'ikon' => $kok . $js . 'svg?v=4',
 				'betik' => $kok . $js . 'js?v=' . (int) @filemtime(\XF::getRootDirectory() . '/' . $js . 'js'),
 				'adres' => $kok . 'index.php?tbcanli=' . \TB_Olcer::canli_jeton(),
 			];
@@ -80,6 +80,62 @@ class Sunucu
 	protected static function kart($ikon, $ad, $deger, $alt, $oran = null)
 	{
 		return ['ikon' => $ikon, 'ad' => $ad, 'deger' => $deger, 'alt' => $alt, 'oran' => $oran === null ? null : max(1, min(100, (int) round($oran * 100))), 'yuksek' => $oran !== null && $oran >= .9];
+	}
+
+	/** Konulara eklenen dosyalar (resimler hariç): yüklenen ve indirilen. İndirme günlükleri Tek Download eklentisinden gelir. */
+	protected static function getDosya()
+	{
+		$tur = 'TekBilgin\\Download\\Tur';
+		if (!class_exists($tur))
+		{
+			return null;
+		}
+		$db = \XF::db();
+		$bugun = new \DateTime('today', new \DateTimeZone('Europe/Istanbul'));
+		$yil = (int) $bugun->format('Y');
+		$gb = $bugun->getTimestamp();
+		$yb = (new \DateTime("$yil-01-01", $bugun->getTimezone()))->getTimestamp();
+		$ek = $db->fetchAllKeyed("
+			SELECT LOWER(SUBSTRING_INDEX(d.filename, '.', -1)) AS u, COUNT(*) AS n, SUM(d.file_size) AS b,
+				SUM(a.attach_date >= $gb) AS bn, SUM(IF(a.attach_date >= $gb, d.file_size, 0)) AS bb,
+				SUM(a.view_count) AS i, SUM(a.view_count * d.file_size) AS ib,
+				SUM(IF(a.attach_date >= $yb, a.view_count, 0)) AS yi, SUM(IF(a.attach_date >= $yb, a.view_count * d.file_size, 0)) AS yb
+			FROM xf_attachment AS a
+			INNER JOIN xf_attachment_data AS d ON (d.data_id = a.data_id)
+			WHERE a.content_type = 'post' AND a.unassociated = 0 AND d.width = 0
+			GROUP BY u
+		", 'u');
+		$ilk = (int) $db->fetchOne('SELECT MIN(gun) FROM xf_tek_dl_gun');
+		$say = fn($bas) => $db->fetchRow('SELECT COALESCE(SUM(adet), 0) AS n, COALESCE(SUM(bayt), 0) AS b FROM xf_tek_dl_gun WHERE gun >= ?', $bas);
+		$satir = fn($ad, $n, $b) => ['ad' => $ad, 'n' => self::s($n), 'b' => self::boy($b)];
+		$t = fn($k) => array_sum(array_column($ek, $k));
+		$gun = $say($bugun->format('Ymd'));
+		$ha = $say((clone $bugun)->modify('monday this week')->format('Ymd'));
+		$ay = $say($bugun->format('Ym01'));
+		$yl = $say($yil . '0101');
+		// Günlük sayım yılın içinde başladıysa: bu yıl eklenen dosyaların toplam indirmesi de alt sınırdır.
+		$eksik = $ilk > $yil * 10000 + 101;
+		if ($eksik && $t('yi') > $yl['n'])
+		{
+			$yl = ['n' => $t('yi'), 'b' => $t('yb')];
+		}
+		$bi = $db->fetchPairs('SELECT uzanti, adet FROM xf_tek_dl_gun WHERE gun = ?', $bugun->format('Ymd'));
+		uasort($ek, fn($a, $b) => [$b['bb'], $b['n']] <=> [$a['bb'], $a['n']]);
+		$sira = array_unique(array_merge(['rar', 'apk', 'zip'], array_map('strval', array_keys($ek))));
+		$turler = [];
+		foreach ($sira AS $u)
+		{
+			$e = $ek[$u] ?? ['n' => 0, 'b' => 0, 'bn' => 0, 'bb' => 0];
+			$turler[] = $tur::bul('x.' . $u) + ['bugun' => $e['bn'] ? self::boy($e['bb']) : '–', 'bn' => (int) $e['bn'], 'indi' => self::s($bi[$u] ?? 0), 'n' => self::s($e['n']), 'b' => self::boy($e['b'])];
+		}
+		return [
+			'yuklenen' => $satir('Bugün yüklenen', $t('bn'), $t('bb')),
+			'inen' => $satir('Bugün indirilen', $gun['n'], $gun['b']),
+			'depo' => $satir('Forumdaki dosyalar', $t('n'), $t('b')),
+			'inenler' => [$satir('Bugün', $gun['n'], $gun['b']), $satir('Bu hafta', $ha['n'], $ha['b']), $satir('Bu ay', $ay['n'], $ay['b']), $satir($eksik ? 'Bu yıl (en az)' : 'Bu yıl', $yl['n'], $yl['b']), $satir('Toplam', $t('i'), $t('ib'))],
+			'turler' => $turler,
+			'ilk' => $eksik ? substr($ilk, 6, 2) . '.' . substr($ilk, 4, 2) . '.' . substr($ilk, 0, 4) : '',
+		];
 	}
 
 	public static function getVeri()
@@ -313,6 +369,7 @@ class Sunucu
 		}
 
 		return [
+			'dosya' => self::getDosya(),
 			'gunler' => $gunler,
 			'ziyaret' => $ziyaret,
 			'temel' => array_map(fn($k) => $k['n'] ? (int) round($k['w'] / $k['n']) : 0, $t),
