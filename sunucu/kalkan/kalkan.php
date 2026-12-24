@@ -596,7 +596,7 @@ JS;
 			}
 			return self::dok();
 		}
-		$sayfa = ! $besleme && 'index.php' === $betik && 'GET' === $yon && empty( $_SERVER['HTTP_X_REQUESTED_WITH'] ) && in_array( $_SERVER['HTTP_SEC_FETCH_DEST'] ?? 'document', array( 'document', 'empty', '' ), true )
+		$sayfa = ! $besleme && 'index.php' === $betik && 'GET' === $yon && 'XMLHttpRequest' !== ( $_SERVER['HTTP_X_REQUESTED_WITH'] ?? '' ) && in_array( $_SERVER['HTTP_SEC_FETCH_DEST'] ?? 'document', array( 'document', 'empty', '' ), true )
 			&& ! preg_match( '~^/(wp-json|feed)|/feed/?$|sw/|\.(xml|txt|json|js|css)$|^/forum/(job|api|oembed)~', $yol . '?' . ( $_SERVER['QUERY_STRING'] ?? '' ) );
 		if ( $hiz > $a['ip_yasak'] ) {
 			self::yasakla( $kim, 'aşırı istek' );
