@@ -3,6 +3,8 @@
 declare(strict_types=1);
 if (PHP_VERSION_ID < 80200) { http_response_code(500); exit('PHP 8.2 ya da daha yeni bir sürüm gerekiyor.'); }
 const BILGIN = 1;
+// Hostingde kaynak ölçer kuruluysa (sunucu/kalkan/olcer.php) bu isteğin tüketimini de sayar.
+if (is_file($olcer = dirname(__DIR__, 3) . '/bilgin-kalkan/olcer.php')) { require_once $olcer; TB_Olcer::basla('bilgin'); }
 // Hostingin değerleri raporda görünür; Bilgin'in istekleri daha dar sınırla çalışır ki takılan bir istek sunucuyu meşgul etmesin.
 $GLOBALS['asil_ini'] = ['memory_limit' => ini_get('memory_limit'), 'max_execution_time' => ini_get('max_execution_time'), 'display_errors' => ini_get('display_errors')];
 ini_set('memory_limit', '256M'); set_time_limit(60);

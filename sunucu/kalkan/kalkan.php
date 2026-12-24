@@ -8,6 +8,10 @@ if ( defined( 'TBK_YOL' ) ) {
 	return;
 }
 define( 'TBK_YOL', __DIR__ );
+if ( is_file( __DIR__ . '/olcer.php' ) ) {
+	require_once __DIR__ . '/olcer.php';
+	TB_Olcer::basla( false !== strpos( (string) ( $_SERVER['SCRIPT_FILENAME'] ?? '' ), '/forum/' ) ? 'forum' : 'wp' );
+}
 
 final class TB_Kalkan {
 	const TEMEL = array(

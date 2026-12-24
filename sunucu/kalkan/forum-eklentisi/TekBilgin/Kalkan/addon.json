@@ -1,9 +1,9 @@
 {
     "legacy_addon_id": "",
     "title": "Tek Bilgin Kalkan",
-    "description": "Bot ve zararlı trafik korumasını forum yönetim panelinden izletir.",
-    "version_id": 1000070,
-    "version_string": "1.0.0",
+    "description": "Bot ve zararlı trafik korumasını ve sunucu tüketimini forum yönetim panelinden izletir.",
+    "version_id": 1010070,
+    "version_string": "1.1.0",
     "dev": "Tek Bilgin",
     "dev_url": "",
     "faq_url": "",

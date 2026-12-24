@@ -51,6 +51,12 @@ add_action( 'tbk_temizlik', function () {
 			} while ( $n === 5000 && microtime( true ) - $bas < 20 );
 		}
 		$vt->query( 'DELETE FROM xf_xfskins_bot_tracker_hit WHERE hit_date < ' . ( time() - 3600 ) );
+		if ( class_exists( 'TB_Olcer', false ) ) {
+			$boy = 'SELECT SUM(data_length + index_length) FROM information_schema.tables WHERE table_schema = DATABASE()';
+			TB_Olcer::boy( 'forum', array( 'vt' => (int) $vt->query( $boy )->fetch_row()[0] ) );
+			TB_Olcer::boy( 'wp', array( 'vt' => (int) $GLOBALS['wpdb']->get_var( $boy ) ) );
+			TB_Olcer::tara();
+		}
 		$vt->close();
 	} catch ( Throwable $h ) {
 		error_log( 'Kalkan temizlik: ' . $h->getMessage() );

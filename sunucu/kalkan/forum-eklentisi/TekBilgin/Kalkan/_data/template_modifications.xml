@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="admin" template="index" modification_key="tb_kalkan_sunucu" description="Grafikleri en alta alır, yerine sunucu durumunu koyar" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:if is="\$stats is not empty">.*?</xf:if>)(.*)$#s]]></find>
+    <replace><![CDATA[<xf:callback class="TekBilgin\Kalkan\Sunucu" method="renderBolum"></xf:callback>$2
+
+$1]]></replace>
+  </modification>
+</template_modifications>

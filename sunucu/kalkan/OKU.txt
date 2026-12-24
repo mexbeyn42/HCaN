@@ -9,3 +9,6 @@ Acil kapatma: bilgin-kalkan klasörüne KAPAT adlı boş dosya koy. Önceki dosy
 XenForo'nun kendi dosyalarına dokunulmaz; yalnız config.php ayarı kullanılır.
 
 forum-eklentisi/      Forum yönetim panelindeki "Kalkan" kutusu ve izleme sayfası (yalnız okur). forum/src/addons/ içine konur, Eklentiler sayfasından kurulur ya da kaldırılır.
+
+olcer.php             bilgin-kalkan/ klasörüne konur. Forum, WordPress ve Bilgin'in işlemci, bellek ve trafik tüketimini sayar; forum panelinin ana sayfasındaki "Sunucu durumu" bölümü bunu gösterir.
+sinir.json            (isteğe bağlı) hosting paketinin sınırları: {"bellek": bayt, "surec": sayı}
