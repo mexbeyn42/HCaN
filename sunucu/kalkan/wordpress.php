@@ -3,8 +3,8 @@
  * Tek Bilgin Kalkan'ın WordPress bağlantısı. Eklenti değildir: wp-config.php, kalkan.php'nin hemen ardından çağırır.
  * WordPress o anda daha açılmadığı için kancalar $wp_filter dizisine yazılır; WordPress açılırken bunları kendisi devralır.
  */
-$tbk_kanca = static function ( $ad, $is, $sira = 10 ) {
-	$GLOBALS['wp_filter'][ $ad ][ $sira ][] = array( 'function' => $is, 'accepted_args' => 1 );
+$tbk_kanca = static function ( $ad, $is, $sira = 10, $arg = 1 ) {
+	$GLOBALS['wp_filter'][ $ad ][ $sira ][] = array( 'function' => $is, 'accepted_args' => $arg );
 };
 
 // Arka arkaya olmayan adres deneyen tarayıcıları yakala.
@@ -25,6 +25,33 @@ $tbk_kanca( 'rest_endpoints', function ( $u ) {
 	}
 	return $u;
 } );
+
+// Temanın "en çok okunan" listeleri aynı sayfada birkaç kez, her seferinde bütün yazıları sıralayarak bulunuyor; sonuç 10 dakika bellekte tutulur.
+$tbk_kanca( 'posts_pre_query', function ( $yazilar, $q ) {
+	if ( null !== $yazilar || is_admin() || ! function_exists( 'apcu_fetch' ) || false === strpos( (string) $q->request, 'pars_ord_vc' ) || false !== strpos( $q->request, 'SQL_CALC_FOUND_ROWS' ) || ! in_array( $q->get( 'fields' ), array( '', 'all', 'ids' ), true ) ) {
+		return $yazilar;
+	}
+	$k   = 'tbk:wq:' . md5( $q->request );
+	$ids = apcu_fetch( $k );
+	if ( ! is_array( $ids ) ) {
+		$q->tbk_bellek = $k;
+		return $yazilar;
+	}
+	if ( 'ids' === $q->get( 'fields' ) ) {
+		return $ids;
+	}
+	_prime_post_caches( $ids, $q->get( 'update_post_term_cache' ), $q->get( 'update_post_meta_cache' ) );
+	return array_values( array_filter( array_map( 'get_post', $ids ) ) );
+}, 10, 2 );
+$tbk_kanca( 'the_posts', function ( $yazilar, $q ) {
+	if ( ! empty( $q->tbk_bellek ) && is_array( $yazilar ) ) {
+		apcu_store( $q->tbk_bellek, array_map( static function ( $y ) {
+			return is_object( $y ) ? (int) $y->ID : (int) $y;
+		}, $yazilar ), 600 );
+		$q->tbk_bellek = '';
+	}
+	return $yazilar;
+}, 10, 2 );
 
 // Forumdaki Bot Tracker eklentisi eski kayıtlarını kendisi silmiyor: onun kendi "gün" ayarına göre temizle.
 $tbk_kanca( 'tbk_temizlik', function () {

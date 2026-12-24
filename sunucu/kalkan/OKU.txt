@@ -19,3 +19,8 @@ ulkeler.json          Ülke kodu -> Türkçe ad; bilgin-kalkan/ klasörüne konu
 Kurallar: forum paneli > Kalkan > Ayarlar ve kurallar. Seçimler bilgin-kalkan/ayar.json dosyasına yazılır; WordPress, forum ve Bilgin aynı dosyayı okur.
 Sıra: Google adresi (hep serbest) > izinli adres > yasak > arama motoru > tanınan bot aileleri > ülke ve sunucu ağı > hız ve davranış.
 Forumun admin.php dosyası ülke kuralının dışındadır; yanlış kural oradan düzeltilir. Besleme, site haritası, robots.txt ve ads.txt herkese açıktır.
+
+Hız düzeni (forum veritabanı): xf_session_activity, xf_thread_view ve xf_attachment_view tabloları MEMORY motorundadır; sunucu diski ara sıra takıldığı için
+her sayfadaki küçük yazmalar bellekte yapılır. Veritabanı yeniden başlarsa yalnız çevrimiçi listesi ve son bir saatin sayaçları boşalır.
+Forum şablon değişiklikleri (eklentisiz): tb_yonetim_ayni_pencere, tb_yonetim_kapat, tb_yonetim_baslik (yönetim paneli aynı pencerede açılır, ev simgesinin yanında kapatma).
+Yazılardaki _pars_view_ips bilgisi kısaltılmamalı: tema görüntülenme sayısını bu listenin uzunluğundan hesaplar.
