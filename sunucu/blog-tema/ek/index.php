@@ -7,9 +7,10 @@ $yazilar = $wp_query->posts;
 <main id="main" class="alven-main tb"><div class="tb-ic">
 <?php
 if ( is_home() && ! is_paged() ) :
-	$one    = array_slice( $yazilar, 0, 5 );
+	$kayan  = array_slice( $yazilar, 0, 5 ); // kayan manşet
+	$one    = array_slice( $yazilar, 5, 4 );
 	$sekme  = array(
-		'Yeni'       => array_slice( $yazilar, 5 ),
+		'Yeni'       => array_slice( $yazilar, 9 ),
 		'Çok okunan' => tb_yazilar( array( 'meta_key' => '_pars_view_count', 'orderby' => 'meta_value_num' ), 15 ), // phpcs:ignore
 		'Beğenilen'  => tb_yazilar( array( 'meta_key' => 'pars_likes', 'orderby' => 'meta_value_num' ), 15 ), // phpcs:ignore
 		'Karışık'    => tb_yazilar( array( 'orderby' => 'rand' ), 15 ),
@@ -17,13 +18,16 @@ if ( is_home() && ! is_paged() ) :
 	$forum = function_exists( 'tb_forum_konulari' ) ? tb_forum_konulari() : array();
 	?>
 	<h1 class="tb-h1"><?php echo esc_html( get_bloginfo( 'name' ) . ' - ' . get_bloginfo( 'description' ) ); ?></h1>
+	<?php tb_hikaye(); ?>
 	<section class="tbo" aria-label="Öne çıkan yazılar">
-	<?php foreach ( $one as $i => $p ) : $kat = tb_kat( $p->ID ); ?>
-		<a href="<?php echo esc_url( get_permalink( $p ) ); ?>">
-			<?php echo get_the_post_thumbnail( $p, $i ? 'pars-single-450' : 'pars-single-738', array( 'alt' => '', 'sizes' => $i ? '(max-width:700px) 50vw, 300px' : '(max-width:700px) 100vw, 600px', 'loading' => $i ? 'lazy' : 'eager', 'fetchpriority' => $i ? 'auto' : 'high' ) ); // phpcs:ignore ?>
-			<span class="tbo-y"><?php if ( $kat ) : ?><span class="tbe" style="--r:<?php echo esc_attr( tb_renk( $kat ) ); ?>"><?php echo tb_simge( $kat->slug ) . esc_html( $kat->name ); // phpcs:ignore ?></span><?php endif; ?><b><?php echo esc_html( wp_strip_all_tags( get_the_title( $p ) ) ); ?></b></span>
-		</a>
-	<?php endforeach; ?>
+		<div class="tbm" role="group" aria-roledescription="kayan manşet" aria-label="Manşet">
+			<div class="tbm-r"><?php foreach ( $kayan as $i => $p ) { tb_kart( $p, true, 0 === $i ); } ?></div>
+			<?php if ( count( $kayan ) > 1 ) : ?>
+			<button type="button" class="tbm-o" data-y="-1" aria-label="Önceki yazı">‹</button><button type="button" class="tbm-o tbm-s" data-y="1" aria-label="Sonraki yazı">›</button>
+			<div class="tbm-n"><?php foreach ( $kayan as $i => $p ) : ?><button type="button" aria-label="<?php echo (int) $i + 1; ?>. yazı"<?php echo $i ? '' : ' aria-current="true"'; ?>></button><?php endforeach; ?></div>
+			<?php endif; ?>
+		</div>
+		<?php foreach ( $one as $p ) { tb_kart( $p ); } ?>
 	</section>
 	<?php tb_reklam(); ?>
 	<div class="tb-iki"><div class="tb-ana">

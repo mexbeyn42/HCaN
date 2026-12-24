@@ -144,6 +144,34 @@ function tb_liste( $yazilar, $etiketli = true ) {
 	echo '</ul>';
 }
 
+/** Manşet kartı. $buyuk: kayan büyük kart, $ilk: açılışta görünen kart (öncelikli yüklenir). */
+function tb_kart( $p, $buyuk = false, $ilk = false ) {
+	$kat = tb_kat( $p->ID );
+	echo '<a href="', esc_url( get_permalink( $p ) ), '">';
+	echo get_the_post_thumbnail( $p, $buyuk ? 'pars-single-738' : 'pars-single-450', array( 'alt' => '', 'sizes' => $buyuk ? '(max-width:700px) 100vw, 600px' : '(max-width:700px) 50vw, 300px', 'loading' => $ilk ? 'eager' : 'lazy', 'fetchpriority' => $ilk ? 'high' : 'auto' ) ); // phpcs:ignore
+	echo '<span class="tbo-y">';
+	if ( $kat ) {
+		echo '<span class="tbe" style="--r:', esc_attr( tb_renk( $kat ) ), '">', tb_simge( $kat->slug ), esc_html( $kat->name ), '</span>'; // phpcs:ignore
+	}
+	echo '<b>', esc_html( wp_strip_all_tags( get_the_title( $p ) ) ), '</b></span></a>';
+}
+
+/** Hikâyeler: Pars'ın kendi bölümü. Yazı sayısı ve türü Görünüm > Bileşenler'deki "Pars: Hikaye #2" ayarından gelir. */
+function tb_hikaye() {
+	if ( ! function_exists( 'pars_story_2' ) ) {
+		return;
+	}
+	foreach ( (array) ( wp_get_sidebars_widgets()['pars-widgets-ust'] ?? array() ) as $b ) {
+		if ( preg_match( '/^pars_story_2-(\d+)$/', $b, $m ) ) {
+			$a = get_option( 'widget_pars_story_2' );
+			echo '<div class="tb-hik">';
+			pars_story_2( array( 'widget_id' => $b ), (array) ( $a[ $m[1] ] ?? array() ) );
+			echo '</div>';
+			return;
+		}
+	}
+}
+
 function tb_yazilar( $ek, $n ) {
 	return ( new WP_Query( $ek + array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => $n, 'ignore_sticky_posts' => true, 'no_found_rows' => true ) ) )->posts;
 }

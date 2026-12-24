@@ -4,7 +4,7 @@ const { PurgeCSS } = require(process.env.PURGE || 'purgecss'), fs = require('fs'
 (async () => {
 	const [, , P, H, C] = process.argv, asil = fs.readFileSync(P + '/assets/css/main.css');
 	const r = await new PurgeCSS().purge({
-		content: [H + '/*.html', P + '/assets/js/{main,footer,single}.js', P + '/{header,footer,single,404}.php', P + '/softinays/header/*.php', P + '/softinays/footer/*.php', P + '/softinays/tickers/*.php', P + '/softinays/single/*.php', P + '/softinays/widgets/pars-{kategoriler-1,sidebar-post-modul-*,sosyal-medya-*,etiketler-2,sidebar-reklam-1}.php', P + '/__ust/*', __dirname + '/ek/*.{php,js}'],
+		content: [H + '/*.html', P + '/assets/js/{main,footer,single}.js', P + '/{header,footer,single,404}.php', P + '/softinays/header/*.php', P + '/softinays/footer/*.php', P + '/softinays/tickers/*.php', P + '/softinays/single/*.php', P + '/softinays/widgets/pars-{hikaye-2,kategoriler-1,sidebar-post-modul-*,sosyal-medya-*,etiketler-2,sidebar-reklam-1}.php', P + '/__ust/*', __dirname + '/ek/*.{php,js}'],
 		css: [{ raw: asil.toString() }], defaultExtractor: s => s.match(/[\w-]+/g) || [],
 		safelist: { greedy: [/data-theme/, /is-active|active|open|show|visible/] },
 	});
