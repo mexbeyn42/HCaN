@@ -60,7 +60,7 @@ $tbk_kanca( 'the_posts', function ( $yazilar, $q ) {
 	return $yazilar;
 }, 10, 2 );
 
-// Forumdaki Bot Tracker eklentisi eski kayıtlarını kendisi silmiyor: onun kendi "gün" ayarına göre temizle.
+// Saatlik bakım: Google ve ülke listeleri, veritabanı ve klasör boyları.
 $tbk_kanca( 'tbk_temizlik', function () {
 	try {
 		$ayar = ( static function () {
@@ -70,17 +70,6 @@ $tbk_kanca( 'tbk_temizlik', function () {
 		} )();
 		mysqli_report( MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT );
 		$vt  = new mysqli( $ayar['host'], $ayar['username'], $ayar['password'], $ayar['dbname'], (int) ( $ayar['port'] ?? 3306 ) );
-		$gun = $vt->query( "SELECT option_value FROM xf_option WHERE option_id = 'xfskins_bt_log_retention_days'" )->fetch_row();
-		$gun = (int) ( $gun[0] ?? 0 );
-		$bas = microtime( true );
-		if ( $gun > 0 ) {
-			do {
-				$vt->query( 'DELETE FROM xf_xfskins_bot_tracker_log WHERE log_date < ' . ( time() - $gun * 86400 ) . ' ORDER BY log_date LIMIT 5000' );
-				$n = $vt->affected_rows;
-				usleep( 50000 );
-			} while ( $n === 5000 && microtime( true ) - $bas < 20 );
-		}
-		$vt->query( 'DELETE FROM xf_xfskins_bot_tracker_hit WHERE hit_date < ' . ( time() - 3600 ) );
 		if ( is_file( TBK_YOL . '/geo.php' ) ) {
 			require_once TBK_YOL . '/geo.php';
 			TB_Geo::guncelle(); // Google listeleri günde, ülke verisi ayda bir

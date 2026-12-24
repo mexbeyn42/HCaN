@@ -230,7 +230,7 @@ class Kalkan extends AbstractController
 		$this->kalkanVar();
 		$is = $this->filter('is', 'str');
 		$ip = trim($this->filter('ip', 'str'));
-		if (!preg_match('~^([0-9a-f.:]+)(/(\d{1,3}))?$~i', $ip, $m) || !filter_var($m[1], FILTER_VALIDATE_IP))
+		if (!preg_match('~^([0-9a-f.:]+)(/(\d{1,3}))?$~i', $ip, $m) || !filter_var($m[1], FILTER_VALIDATE_IP) || ($is === 'izin' && isset($m[3]) && (int) $m[3] > (strpos($m[1], ':') === false ? 32 : 128)))
 		{
 			return $this->error('Geçerli bir IP adresi yaz. Örnek: 1.2.3.4 ya da 1.2.3.0/24');
 		}

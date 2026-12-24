@@ -213,7 +213,7 @@ class Uretici
 			// Sayı tamamlanmazsa sıraya girer: konunun adı geçen kısa öbekler
 			$son = count($ad) >= 3 ? [implode(' ', array_slice($ad, 0, 3)), ($var(implode(' ', array_slice($ad, -3))) ? '' : "$pl ") . implode(' ', array_slice($ad, -3))] : [implode(' ', $ad)];
 			$hata && $a[] = trim(preg_replace('~\s(çözümü|düzeltme)$~u', '', $oz)) . ' çözümü';
-			$kalan = trim(mb_substr($baslik, mb_strlen($soru)), " ?!|:()-–");
+			$kalan = preg_replace('~^[\s?!|:()–-]+|[\s?!|:()–-]+$~u', '', mb_substr($baslik, mb_strlen($soru)));
 			if ($kalan !== '')
 			{
 				$ek = self::oz($kalan, 4);

@@ -379,7 +379,7 @@ JS;
 
 	/** Doğrulamayı geçmiş mi? Geçtiyse kısa kimliğini döner. */
 	static function gecis( $ajan ) {
-		$c = (string) ( $_COOKIE['tbk'] ?? '' );
+		$c = is_string( $_COOKIE['tbk'] ?? null ) ? $_COOKIE['tbk'] : '';
 		if ( preg_match( '~^([0-9a-f]{12})\.(\d{10})\.([0-9a-f]{32})$~', $c, $m ) && $m[2] > time() && hash_equals( self::imza( "gecis|$m[1]|$m[2]|$ajan|" . self::$ulke ), $m[3] ) ) {
 			// Tek geçişi çok sayıda ağdan kullanan bot ağıdır.
 			if ( apcu_add( 'tbk:ga:' . $m[1] . self::ag( self::$ip ), 1, 86400 ) && (int) apcu_inc( 'tbk:gs:' . $m[1], 1, $ok, 86400 ) > 25 ) {
@@ -389,7 +389,7 @@ JS;
 				return $m[1];
 			}
 		}
-		$c = (string) ( $_COOKIE['tbc'] ?? '' );
+		$c = is_string( $_COOKIE['tbc'] ?? null ) ? $_COOKIE['tbc'] : '';
 		if ( preg_match( '~^((\d{10})\.(1[2-5])\.([0-9a-f]{32}))\.(\d{1,8})$~', $c, $m ) && abs( time() - $m[2] ) < 300 && hash_equals( self::imza( 'soru|' . $m[2] . '.' . $m[3] . '|' . self::ag( self::$ip ) ), $m[4] ) ) {
 			$h = hash( 'sha256', $m[1] . '.' . $m[5], true );
 			if ( "\0" === $h[0] && ord( $h[1] ) < ( 1 << ( 16 - (int) $m[3] ) ) && (int) apcu_inc( 'tbk:k:' . $m[4], 1, $ok, 600 ) <= 6 ) {

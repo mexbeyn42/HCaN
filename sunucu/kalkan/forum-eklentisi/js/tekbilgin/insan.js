@@ -24,7 +24,7 @@
 				this.yaz('Önce bu kutuya dokun', this.calisiyor ? 'Kontrol bitmek üzere…' : 'Sonra yeniden gönder', '#d03b3b')
 				this.target.scrollIntoView({ block: 'center', behavior: 'smooth' })
 			}, true)
-			if (form) XF.on(form, 'ajax-submit:error', () => { if (++this.hata > 4) this.yenile() })
+			if (form) XF.on(form, 'ajax-submit:error', () => { if (this.target.isConnected && ++this.hata > 4) this.yenile() })
 		},
 		yaz (a, b, renk)
 		{

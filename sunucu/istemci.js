@@ -46,7 +46,7 @@ window.supabase = { createClient(url, anahtar, sec = {}) {
   const durum = (k, d) => { if (k.durum === d || !kanallar.has(k)) return; k.durum = d; try { k.cb?.(d); } catch (x) { console.error(x); } };
   const olay = (k, tur, ad, v) => { for (const [t, a, f] of k.dinleyen) if (t === tur && a === ad) try { f(v); } catch (x) { console.error(x); } };
   async function yokla(kapanis) {
-    clearTimeout(zam); zam = 0; if (calisiyor && !kapanis) return; if (!sakla || !oku()) { if (kanallar.size) planla(5000); giden = []; return; }
+    clearTimeout(zam); zam = 0; if (calisiyor && !kapanis) return; if (!sakla || !oku()) { if (kanallar.size) planla(5000); const g = giden; giden = []; for (const x of g) x.bitti("error"); return; }
     const g = giden, b = birak, l = [...kanallar].filter(k => k.abone); giden = []; birak = []; if (!l.length && !g.length && !b.length) return;
     if (!kapanis) calisiyor = true;
     const r = await iste("kanal", { c: C, k: l.map(k => ({ ad: k.ad, son: k.son, ...(k.iz ? { a: k.anahtar, iz: k.iz } : {}) })), g: g.map(x => ({ k: x.ad, e: x.e, v: x.v })), b }, { sure: 10000, kapanis: kapanis === true });
