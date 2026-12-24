@@ -166,6 +166,17 @@
     <find><![CDATA[#\{\{ phrase\(\'spoiler\'\) \}\}<xf:if is="\$title">: (<span class="bbCodeSpoiler-button-title">\{\$title\}</span>)</xf:if>#]]></find>
     <replace><![CDATA[<xf:if is="property('tbSpoiler')"><xf:if is="$title">$1<xf:else />{{ phrase('see_more') }}</xf:if><xf:else />{{ phrase('spoiler') }}<xf:if is="$title">: $1</xf:if></xf:if>]]></replace>
   </modification>
+  <modification type="public" template="forum_view" modification_key="tb_konu_ac_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:pageaction if="\$forum\.canCreateThread\(\).*?</xf:pageaction>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_konu_ac" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:if is="\$canInlineMod">\s*<xf:macro id="inline_mod_macros::button" />\s*</xf:if>)#]]></find>
+    <replace><![CDATA[$1
+					<xf:if is="$forum.canCreateThread() OR $forum.canCreateThreadPreReg()">
+						<xf:button href="{{ link('forums/post-thread', $forum) }}" class="button--cta" icon="write" rel="nofollow"><b>{{ $forum.TypeHandler.getTypeActionPhrase('cta') ?: phrase('post_thread') }}</b></xf:button>
+					</xf:if>]]></replace>
+  </modification>
   <modification type="public" template="forum_view" modification_key="tb_sabit_bar" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<div class="structItemContainer-group structItemContainer-group--sticky">)#]]></find>
     <replace><![CDATA[$1<xf:macro id="tb_tema_ek::bar" arg-tur="sabit" />]]></replace>
