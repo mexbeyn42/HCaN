@@ -6,4 +6,5 @@ Forum:  forum.json (şablon değişiklikleri tb_seo_*, xf_advertising kayıtlar�
         Konu: ilk mesajdan sonra, sonra her sayfanın 8. ve 15. mesajında; konu sonunda bir çoklu.
 Bilgin: ../konular/uret.js herkese açık konu sayfalarını üretir; reklam yalnız bu sayfaların sonundadır,
         çocuklara yönelik olarak işaretlidir. Uygulamanın içinde reklam yoktur.
+Reklam yoksa (engelleyici, boş yanıt) kutu ve boşluğu kapanır: önce yükseklik 0, 5 sn sonra .tb-yok (kisisel/on.js).
 Eski ayarların yedeği sunucuda, web dışındaki bilgin-tasima/kisisel-oncesi/ klasöründedir.

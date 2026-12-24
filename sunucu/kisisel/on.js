@@ -9,4 +9,5 @@ window.tbKisi={oku:oku,yaz:yaz,uygula:uygula,xf:X};uygula();
 document.addEventListener("click",function(e){var c=e.target.closest;if(!c)return;var b=e.target.closest("[data-kis]"),v;
 if(b){e.preventDefault();if(tbKisi.ac)return tbKisi.ac(b);if(tbKisi.yol)return;var s=document.createElement("script");s.src=tbKisi.yol="/forum/js/tekbilgin/kisisel.js?v=__S__";s.onload=function(){tbKisi.ac(b)};s.onerror=function(){tbKisi.yol="";s.remove()};document.head.append(s);return}
 if(b=e.target.closest('[data-xf-click="style-variation"][data-variation]')){v=b.getAttribute("data-variation")==="alternate"?"dark":"light"}else if(b=e.target.closest("[data-theme-value]")){v=b.getAttribute("data-theme-value");v=v==="system"?"auto":v}
-if(v)setTimeout(function(){yaz("tema",v)},50)},false)})();
+if(v)setTimeout(function(){yaz("tema",v)},50)},false);
+addEventListener("load",function(){setTimeout(function(){document.querySelectorAll(".tb-rk").forEach(function(r){r.classList.add("tb-yok")})},5000)})})();

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tek Bilgin SEO ve Reklam
  * Description: Arama motoru düzeltmeleri ile AdSense yerleşimini yapar. Kapatırsan tema ayarlarındaki eski reklamlar olduğu gibi geri gelir.
- * Version: 1.0
+ * Version: 1.1
  * Requires PHP: 7.4
  */
 defined( 'ABSPATH' ) || exit;
@@ -23,7 +23,7 @@ function tbr_kutu( $tur ) {
 		'yatay' => array( TBR_YATAY, 'display:block', 'data-ad-format="auto" data-full-width-responsive="true"' ),
 		'coklu' => array( TBR_COKLU, 'display:block', 'data-ad-format="autorelaxed"' ),
 	)[ $tur ];
-	return '<div class="tb-rk tb-rk-' . $tur . '" role="complementary" aria-label="Reklam"><small>Reklamlar</small><ins class="adsbygoogle" style="' . $ek[1] . '" data-ad-client="' . TBR_MUSTERI . '" data-ad-slot="' . $ek[0] . '" ' . $ek[2] . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>';
+	return '<div class="tb-rk tb-rk-' . $tur . '" role="complementary" aria-label="Reklam"><ins class="adsbygoogle" style="' . $ek[1] . '" data-ad-client="' . TBR_MUSTERI . '" data-ad-slot="' . $ek[0] . '" ' . $ek[2] . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>';
 }
 
 // Hata, arama, iletişim ve gizlilik gibi sayfalarda reklam çıkmaz (AdSense kuralı: içeriği olmayan sayfada reklam olmaz).
@@ -113,7 +113,7 @@ add_action( 'wp', function () {
 } );
 
 add_action( 'wp_head', function () {
-	echo '<style>.tb-rk{clear:both;margin:22px 0;text-align:center;min-height:120px;contain:layout}.tb-rk-yazi,.tb-rk-esnek,.tb-rk-kare{min-height:280px}.tb-rk small{display:block;font-size:11px;line-height:1.6;opacity:.65}.tb-rk:has(ins[data-ad-status=unfilled]){display:none}@media print{.tb-rk{display:none}}</style>' . "\n";
+	echo '<style>.tb-rk{clear:both;margin:0;text-align:center}.tb-rk:has(ins[data-ad-status=filled]){margin:22px 0}.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}@media print{.tb-rk{display:none}}</style>' . "\n";
 }, 98 );
 
 function tbr_duzelt( $h ) {

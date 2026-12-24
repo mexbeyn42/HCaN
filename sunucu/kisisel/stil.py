@@ -28,8 +28,8 @@ ORTAK = [BOY, 'html[data-hareket=az] :is(*,*::before,*::after){animation:none !i
 # ---- Forum
 KUTU = ':is(.block-container,.message,.p-body-header,.menu-content,.overlay,.blockMessage,.input,.button,.structItem,.bbCodeBlock)'
 forum = ORTAK + F + zemin('.p-pageWrapper', '[data-variation=alternate]', '#eaf0f7', '#10141a') + [
-    # Bilgin'in telefondaki yazı ölçüsü: 13 px'lik forum yazısı 15 px görünür. Yazı kutusu kendi ölçüsünde kalır.
-    'html{--tb-b:1}@media(max-width:700px){html{--tb-b:1.15}}', '.p-body{zoom:calc(var(--tb-b,1)*var(--tb-o,1))}', '.p-body :is(.fr-box,.editorPlaceholder){zoom:calc(1/(var(--tb-b,1)*var(--tb-o,1)))}',
+    # Bilgin'in telefondaki yazı ölçüsü: forum yazısı biraz büyür, yeni üyeler tek satıra sığar. Yazı kutusu kendi ölçüsünde kalır.
+    'html{--tb-b:1}@media(min-width:379px) and (max-width:700px){html{--tb-b:1.05}}', '.p-body{zoom:calc(var(--tb-b,1)*var(--tb-o,1))}', '.p-body :is(.fr-box,.editorPlaceholder){zoom:calc(1/(var(--tb-b,1)*var(--tb-o,1)))}',
     # Yatay taşma telefonda sayfayı küçültüyordu.
     '@media(max-width:700px){.p-pageWrapper{overflow-x:clip}}',
     'html[data-renk] :is(.block-header,.block-minorHeader,.menu-header,.overlay-title){background:linear-gradient(180deg,var(--tb-g1),var(--tb-g2));color:#fff}', 'html[data-renk] :is(.block-header,.block-minorHeader,.menu-header) :is(a,.block-desc,.collapseTrigger){color:inherit}',
@@ -39,11 +39,10 @@ forum = ORTAK + F + zemin('.p-pageWrapper', '[data-variation=alternate]', '#eaf0
     YAZI % ('sade', ',.p-title-value,.block-header', SADE), YAZI % ('rahat', ',.p-title-value,.block-header', RAHAT), 'html[data-font=rahat] .bbWrapper{letter-spacing:.02em;word-spacing:.08em;line-height:1.75}',
     f'html[data-kose=yuvarlak] {KUTU}{{border-radius:18px !important}}', 'html[data-kose=yuvarlak] .block-container>:is(.block-header,.block-minorHeader):first-child{border-radius:16px 16px 0 0 !important}',
     '.p-nav .p-nav-opposite .p-navgroup-link--kis{order:4;border:0;border-left:1px solid rgba(127,140,160,.35) !important;background:none;color:inherit;cursor:pointer}', '.p-nav .p-nav-opposite .p-navgroup-link--kis:before{display:none !important}', '.p-nav .p-nav-opposite .p-navgroup-link--kis ' + IK.split(' ', 1)[1],
-    '@media(max-width:560px){.p-nav .p-nav-opposite:has(.p-navgroup-link--mod) :is(.p-navgroup-link--gece,.p-navgroup-link--gunduz){display:none !important}}',
 ]
 # ---- Blog
 KUTUB = ':is(.alven-blog-card-item,.pars-sidebar-widgets,.pars-hikaye-2-container,.pars-etiketler-1-container,.pars-baslik-1-area,.alven-category-link,input:not([type=radio],[type=checkbox]),textarea,select)'
-blog = ['html[data-boy] main{zoom:var(--tb-o)}'] + ORTAK + B + zemin('body', '[data-theme=dark]', '#eaf0f7', '#10141a') + [
+blog = ['.alven-header .alven-header-actions .alven-theme-mode-wrap{display:none !important}', '.alven-adsense-banner:not(:has(ins)),.alven-adsense-banner:has(.tb-yok):not(:has(ins[data-ad-status=filled])),.alven-adsense-banner:has(ins[data-ad-status=unfilled]){display:none !important}', 'html[data-boy] main{zoom:var(--tb-o)}'] + ORTAK + B + zemin('body', '[data-theme=dark]', '#eaf0f7', '#10141a') + [
     f'html[data-kose=yuvarlak] {KUTUB}{{border-radius:18px !important}}', YAZI % ('sade', '', SADE), YAZI % ('rahat', '', RAHAT), 'html[data-font=sade]{--alven-font-family:%s}html[data-font=rahat]{--alven-font-family:%s}' % (SADE, RAHAT),
     'html[data-renk] .alven-header{border-bottom-color:var(--tb-v)}',
     '.alven-header .alven-header-actions .tb-kis{border:0 !important;border-left:1px solid rgba(127,140,160,.35) !important;cursor:pointer}', '.alven-header .alven-header-actions .tb-d.tb-kis:before,.alven-header .alven-header-actions .tb-d.tb-kis:after{display:none !important}.alven-header .alven-header-actions .tb-d.tb-kis{order:4}.alven-header .alven-header-actions .tb-d.tb-kis>svg{display:block !important}', '.tb-kis ' + IK.split(' ', 1)[1]]

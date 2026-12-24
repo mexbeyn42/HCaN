@@ -135,8 +135,10 @@ html[data-theme="dark"] .alven-mobile-menu .mobile-nav .nav-dropdown-link{border
 html[data-theme="dark"] .alven-mobile-menu .alven-mobile-menu-footer{border-top-color:#343c46;background:linear-gradient(#1d2127,#191d23)}
 html[data-theme="dark"] .alven-mobile-menu .alven-mobile-menu-footer .alven-mobile-action-btn{border-color:#343c46}html[data-theme="dark"] .alven-mobile-menu .alven-mobile-menu-footer .alven-mobile-action-btn.alven-btn-secondary{background:linear-gradient(#262e38,#1d2127);border-bottom-color:var(--tb-a,#1f73b7);color:#f4f4f4}
 /* KİŞİSELLEŞTİRME BAŞI */
-html[data-boy=k]{--tb-o:.89}html[data-boy=b]{--tb-o:1.11}html[data-boy=c]{--tb-o:1.24}
+.alven-header .alven-header-actions .alven-theme-mode-wrap{display:none !important}
+.alven-adsense-banner:not(:has(ins)),.alven-adsense-banner:has(.tb-yok):not(:has(ins[data-ad-status=filled])),.alven-adsense-banner:has(ins[data-ad-status=unfilled]){display:none !important}
 html[data-boy] main{zoom:var(--tb-o)}
+html[data-boy=k]{--tb-o:.89}html[data-boy=b]{--tb-o:1.11}html[data-boy=c]{--tb-o:1.24}
 html[data-hareket=az] :is(*,*::before,*::after){animation:none !important;transition:none !important;scroll-behavior:auto !important}
 html[data-kose=keskin] body :not(:is(.avatar,.avatar *,i,svg,svg *,input[type=radio],.tbk-r *)){border-radius:0 !important}
 html[data-renk=mavi]{--tb-act:#215c8c;--tb-act-g:#2a6da5;--tb-v:#2f8ad0;--tb-g1:color-mix(in srgb,#2a6da5 78%,#2f8ad0);--tb-g2:#215c8c;--tb-a:#2a6da5;--tb-l:hsl(206 63% 76%);--alven-accent:#215c8c;--alven-accent-hover:#2a6da5}html[data-renk=mavi][data-theme=dark]{--alven-accent:#2a6da5;--alven-accent-hover:#2f8ad0}

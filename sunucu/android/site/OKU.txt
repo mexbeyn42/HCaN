@@ -2,3 +2,4 @@ Tek Bilgin uygulaması (com.tkbilgin.site): https://www.tkbilgin.com/ adresini (
 Yeni sürüm: surum.txt içindeki iki sayı artırılır, sonra
   UYGULAMA=site sh sunucu/android/apk.sh <anahtar.p12> <şifre dosyası> <çıkış.apk>
 Sitedeki /.well-known/assetlinks.json imza parmak izini taşır; anahtar değişirse o da değişmelidir.
+bilgin.tkbilgin.com da uygulamanın içinde tam ekran açılır (uyarla.py, EK_ADRES); o sitenin assetlinks.json dosyasında com.tkbilgin.site kaydı durur.
