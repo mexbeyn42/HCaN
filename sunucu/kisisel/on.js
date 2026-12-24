@@ -1,8 +1,16 @@
+(function(){var n=navigator,s=screen,k,G=623,son;try{k=sessionStorage.getItem("tbUyg")}catch(e){}
+if(!(k||n.standalone||/TekBilgin\//.test(n.userAgent)||matchMedia("(display-mode:standalone)").matches||/^android-app:\/\/com\.tkbilgin/.test(document.referrer)))return;
+try{sessionStorage.setItem("tbUyg","1")}catch(e){}if(Math.min(s.width,s.height)>=600)return;
+function kur(){var m=document.querySelector("meta[name=viewport]"),y,g;if(!m)return false;y=s.orientation&&s.orientation.type?/^land/.test(s.orientation.type):Math.abs(window.orientation||0)===90;g=y?Math.round(G*Math.max(s.width,s.height)/Math.min(s.width,s.height)):G;if(son===g)return true;son=g;
+function yaz(w){m.setAttribute("content","width="+Math.round(w)+(/viewport-fit/.test(m.content)?",viewport-fit=cover":""))}
+yaz(g);requestAnimationFrame(function(){var w=document.documentElement.clientWidth;if(w>100&&Math.abs(w-g)>8)yaz(g*g/w)});return true}
+if(!kur()){var o=new MutationObserver(function(){kur()&&o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true})}
+addEventListener("orientationchange",function(){setTimeout(kur,60)})})();
 (function(){var h=document.documentElement,X=h.id==="XF",L={};
 function oku(){try{L=JSON.parse(localStorage.getItem("tbKisi")||"{}")||{}}catch(e){L={}}return L}
-function uygula(){var a=oku(),t=a.tema,s=new Date().getHours(),d;["renk","font","zemin","kose","hareket","boy"].forEach(function(n){a[n]?h.setAttribute("data-"+n,a[n]):h.removeAttribute("data-"+n)});
+function uygula(){var a=oku(),t=a.tema;a.boy=a.boy||"k";if(a.boy==="n")a.boy="";var s=new Date().getHours(),d;["renk","font","zemin","kose","hareket","boy"].forEach(function(n){a[n]?h.setAttribute("data-"+n,a[n]):h.removeAttribute("data-"+n)});
 if(!t&&!X){try{t=localStorage.getItem("alven-theme");t=t==="system"?"auto":t}catch(e){}}
-if(!t)return;d=t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches||t==="saat"&&(s<7||s>18);
+if(!t){if(X&&h.getAttribute("data-variation"))return;t="light"}d=t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches||t==="saat"&&(s<7||s>18);
 if(X){h.setAttribute("data-variation",d?"alternate":"default");h.setAttribute("data-color-scheme",d?"dark":"light")}else{h.setAttribute("data-theme",d?"dark":"light");try{localStorage.setItem("alven-theme",t==="auto"?"system":d?"dark":"light")}catch(e){}}}
 function yaz(k,v){oku();if(v)L[k]=v;else delete L[k];try{localStorage.setItem("tbKisi",JSON.stringify(L))}catch(e){}uygula()}
 window.tbKisi={oku:oku,yaz:yaz,uygula:uygula,xf:X};uygula();

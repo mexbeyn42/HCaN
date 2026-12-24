@@ -4,7 +4,7 @@ const K = window.tbKisi;
 const RENK = [["mavi", "Mavi", "#215c8c", "#2f8ad0"], ["amber", "Turuncu", "#a85d00", "#f2930d"], ["yesil", "Yeşil", "#176b4a", "#3aa976"], ["mor", "Mor", "#5b3fa0", "#8d6fd6"], ["turkuaz", "Turkuaz", "#0d5f69", "#1fa3b2"], ["kirmizi", "Kırmızı", "#8f2323", "#d9534f"], ["pembe", "Pembe", "#97245c", "#d9558f"], ["gri", "Gri", "#2b2b2b", "#6b6b6b"]];
 const TEMA = [["auto", "Cihazla aynı", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h4M12 12h9M12 17h5"/>'], ["light", "Açık", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'], ["dark", "Koyu", '<path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14z"/>'], ["saat", "Gece koyu", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
 const AYARLAR = [
-  ["Yazı ve simge boyutu", "boy", [["k", "Küçük"], ["", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]],
+  ["Yazı ve simge boyutu", "boy", [["k", "Küçük"], ["n", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]],
   ["Yazı tipi", "font", [["", "Yuvarlak"], ["sade", "Sade"], ["rahat", "Rahat okuma"]]],
   ["Zemin", "zemin", [["", "Renkli desen"], ["duz", "Düz renk"], ["beyaz", "Beyaz / siyah"]]],
   ["Köşeler", "kose", [["keskin", "Keskin"], ["", "Az yuvarlak"], ["yuvarlak", "Yuvarlak"]]],
@@ -26,7 +26,7 @@ html[data-hareket=az] #tbk{transition:none}`;
 const sv = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 let sekme = "renk", donus = null, dug = null;
 const koyu = () => { const h = document.documentElement.dataset; return K.xf ? h.variation === "alternate" || !h.variation && matchMedia("(prefers-color-scheme:dark)").matches : h.theme === "dark"; };
-const al = k => K.oku()[k] || (k === "tema" ? koyu() ? "dark" : "light" : "");
+const al = k => K.oku()[k] || (k === "tema" ? koyu() ? "dark" : "light" : k === "boy" ? "k" : "");
 const p_ = () => document.getElementById("tbk");
 function ciz() {
   const p = p_(); if (!p) return; p.classList.toggle("koyu", koyu());

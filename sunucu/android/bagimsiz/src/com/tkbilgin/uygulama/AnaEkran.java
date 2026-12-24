@@ -90,6 +90,7 @@ public class AnaEkran extends Activity {
         s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setBuiltInZoomControls(true);
         s.setDisplayZoomControls(false);
+        s.setTextZoom(100); // telefonun yazı boyutu ayarı sayfa ölçüsünü bozmasın
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
         s.setAllowFileAccess(false);
