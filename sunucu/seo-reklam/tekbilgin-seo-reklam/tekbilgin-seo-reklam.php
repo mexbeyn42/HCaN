@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tek Bilgin SEO ve Reklam
  * Description: Arama motoru düzeltmeleri ile AdSense yerleşimini yapar. Kapatırsan tema ayarlarındaki eski reklamlar olduğu gibi geri gelir.
- * Version: 1.2
+ * Version: 1.3
  * Requires PHP: 7.4
  */
 defined( 'ABSPATH' ) || exit;
@@ -28,8 +28,28 @@ function tbr_kutu( $tur ) {
 
 // Hata, arama, iletişim ve gizlilik gibi sayfalarda reklam çıkmaz (AdSense kuralı: içeriği olmayan sayfada reklam olmaz).
 function tbr_uygun() {
-	return ! is_admin() && ! is_feed() && ! is_404() && ! is_search() && ! is_page() && ! is_preview();
+	return ! is_admin() && ! is_feed() && ! is_404() && ! is_search() && ! is_page() && ! is_preview() && ! tbr_gizli();
 }
+
+// Forum paneli > Üyeler > Reklam görünürlüğü sayfasında işareti kaldırılan blog rolleri reklam görmez.
+// Forum üyesi, forumun yazdığı tb_rk çereziyle tarayıcıda tanınır (tbr_duzelt).
+function tbr_gizli() {
+	static $g;
+	if ( null === $g ) {
+		$f = defined( 'TBK_YOL' ) ? TBK_YOL . '/reklam.json' : '';
+		$l = $f && is_file( $f ) ? ( json_decode( (string) file_get_contents( $f ), true )['gizli'] ?? array() ) : array();
+		$g = (bool) array_intersect( is_user_logged_in() ? (array) wp_get_current_user()->roles : array( 'ziyaretci' ), (array) $l );
+	}
+	return $g;
+}
+// Seçim değişince önbellekteki sayfalar bir kez yenilenir.
+add_action( 'init', function () {
+	$z = defined( 'TBK_YOL' ) && is_file( TBK_YOL . '/reklam.json' ) ? (int) filemtime( TBK_YOL . '/reklam.json' ) : 0;
+	if ( $z && (int) get_option( 'tbr_zaman' ) !== $z ) {
+		update_option( 'tbr_zaman', $z );
+		do_action( 'litespeed_purge_all' );
+	}
+} );
 
 // Temanın kendi reklam kutuları: ana sayfadaki üç kutudan ilki ve sonuncusu dolar, sayfa altındaki yinelenen kutu kalkar.
 add_filter( 'option_softinays_panel', function ( $p ) {
@@ -42,28 +62,36 @@ add_filter( 'option_softinays_panel', function ( $p ) {
 	return $p;
 } );
 
+/** Reklam konabilecek paragraf sonları: sıra => parça numarası (0: uygun değil). $ek: içine girilmeyecek ek kutu etiketleri. */
+function tbr_yerler( $parca, $ek ) {
+	$e     = '(' . $ek . 'blockquote|ul|ol|table|figure|aside|details|button|a)\b';
+	$yer   = array();
+	$derin = 0;
+	$uzun  = false;
+	$sira  = 0;
+	foreach ( $parca as $i => $x ) {
+		if ( strcasecmp( $x, '</p>' ) ) {
+			$derin += preg_match_all( '#<' . $e . '#i', $x ) - preg_match_all( '#</' . $e . '#i', $x );
+			$uzun   = mb_strlen( trim( wp_strip_all_tags( $x ) ) ) > 60;
+		} elseif ( $derin <= 0 && $uzun ) {
+			// Hemen ardından liste, tablo, görsel ya da indirme düğmesi geliyorsa araya reklam konmaz.
+			$yer[ ++$sira ] = preg_match( '#^\s*(<!--.*?-->\s*)*<(ul|ol|table|figure|img|a|button|div)\b#is', $parca[ $i + 1 ] ?? '' ) ? 0 : $i;
+		}
+	}
+	return $yer;
+}
+
 add_filter( 'the_content', function ( $h ) {
 	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || ! tbr_uygun() ) {
 		return $h;
 	}
 	$parca = preg_split( '#(</p>)#i', $h, -1, PREG_SPLIT_DELIM_CAPTURE );
-	$toplam = 0;
-	$yer    = array();
-	$derin  = 0;
-	$n      = count( $parca );
-	for ( $i = 0; $i < $n; $i++ ) {
-		if ( strcasecmp( $parca[ $i ], '</p>' ) ) {
-			$derin += preg_match_all( '#<(div|blockquote|ul|ol|table|figure|aside|section|details)\b#i', $parca[ $i ] ) - preg_match_all( '#</(div|blockquote|ul|ol|table|figure|aside|section|details)>#i', $parca[ $i ] );
-			$uzun = mb_strlen( trim( wp_strip_all_tags( $parca[ $i ] ) ) ) > 60;
-			continue;
-		}
-		if ( $derin > 0 || ! $uzun ) {
-			continue;
-		}
-		$toplam++;
-		// Hemen ardından liste, tablo, görsel ya da indirme düğmesi geliyorsa araya reklam konmaz.
-		$yer[ $toplam ] = preg_match( '#^\s*(<!--.*?-->\s*)*<(ul|ol|table|figure|img|a|button|div)\b#is', $parca[ $i + 1 ] ?? '' ) ? 0 : $i;
+	$yer   = tbr_yerler( $parca, 'div|section|' );
+	// Yazının tamamı kutuların içindeyse kutu sınırına bakılmaz; tablo, liste ve alıntının içine yine konmaz.
+	if ( count( $yer ) < 4 && mb_strlen( wp_strip_all_tags( $h ) ) > 1200 ) {
+		$yer = tbr_yerler( $parca, '' );
 	}
+	$toplam = count( $yer );
 	if ( $toplam < 4 ) {
 		return $h;
 	}
@@ -113,7 +141,7 @@ add_action( 'wp', function () {
 } );
 
 add_action( 'wp_head', function () {
-	echo '<style>.alven-adsense-banner,.alven-adsense-wrapper,.alven-ad-code{width:100%;max-width:100%}.tb-rk{display:flex;justify-content:center;width:100%;clear:both;margin:0;text-align:center}.tb-rk>ins.adsbygoogle{flex:0 0 auto;width:100%;margin:0 !important;text-align:center}.tb-rk>ins.adsbygoogle iframe{margin-left:auto !important;margin-right:auto !important}.tb-rk:has(ins[data-ad-status=filled]){margin:8px 0}.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}@media print{.tb-rk{display:none}}</style>' . "\n";
+	echo '<style>.tb-rksiz .tb-rk{display:none !important}.alven-adsense-banner,.alven-adsense-wrapper,.alven-ad-code{width:100%;max-width:100%}.tb-rk{display:flex;justify-content:center;width:100%;clear:both;margin:0;text-align:center}.tb-rk>ins.adsbygoogle{flex:0 0 auto;width:100%;margin:0 !important;text-align:center}.tb-rk>ins.adsbygoogle iframe{margin-left:auto !important;margin-right:auto !important}.tb-rk:has(ins[data-ad-status=filled]){margin:8px 0}.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}@media print{.tb-rk{display:none}}</style>' . "\n";
 }, 98 );
 
 function tbr_duzelt( $h ) {
@@ -138,11 +166,12 @@ function tbr_duzelt( $h ) {
 	if ( is_singular( 'post' ) && tbr_uygun() ) {
 		$h = preg_replace( '#<section class="pars-single-benzer"#', tbr_kutu( 'coklu' ) . '$0', $h, 1 ) ?? $h;
 	}
-	// Reklam kitaplığı bir kez yüklenir
-	$ilk = true;
-	$h   = preg_replace_callback( '#<script\b[^>]*adsbygoogle\.js[^>]*>\s*</script>#i', function ( $m ) use ( &$ilk ) {
-		if ( $ilk ) { $ilk = false; return $m[0]; }
-		return '';
+	// Reklam kitaplığı bir kez yüklenir. Forumda reklamı kapalı olan üyede hiç yüklenmez, kutular da çıkmaz.
+	$ilk = ! tbr_gizli();
+	$h   = preg_replace_callback( '#<script\b[^>]*adsbygoogle\.js[^>]*>\s*</script>#i', function () use ( &$ilk ) {
+		if ( ! $ilk ) { return ''; }
+		$ilk = false;
+		return '<script>(function(d){if(/(^|; )tb_rk=g?b/.test(d.cookie)){d.documentElement.classList.add("tb-rksiz");return}var s=d.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' . TBR_MUSTERI . '";d.head.appendChild(s)})(document)</script>';
 	}, $h ) ?? $h;
 	if ( is_front_page() ) {
 		$h = preg_replace( '#<h2 class="pars-baslik-1-metin">(.*?)</h2>#s', '<h1 class="pars-baslik-1-metin">$1</h1>', $h, 1 ) ?? $h;

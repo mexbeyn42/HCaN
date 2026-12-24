@@ -1,0 +1,38 @@
+<xf:title>Reklam görünürlüğü</xf:title>
+<xf:description>İşaretli gruplar Google reklamlarını görür. Bir gruba reklam göstermemek için işaretini kaldır. Yeni açılan gruplar kendiliğinden reklam görür.</xf:description>
+
+<xf:form action="{{ link('tb-reklam/kaydet') }}" ajax="true" class="block">
+	<div class="block-container">
+		<h2 class="block-header">Forum üye grupları</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:datarow rowtype="header">
+					<xf:cell>Grup</xf:cell>
+					<xf:foreach loop="$yerler" value="$ad"><xf:cell style="text-align:center">{$ad}</xf:cell></xf:foreach>
+				</xf:datarow>
+				<xf:foreach loop="$gruplar" key="$id" value="$grup">
+					<xf:datarow>
+						<xf:cell>{$grup}</xf:cell>
+						<xf:foreach loop="$yerler" key="$yer" value="$ad">
+							<xf:cell style="text-align:center"><input type="checkbox" name="{$yer}[]" value="{$id}" aria-label="{$grup}: {$ad}" style="width:20px;height:20px"{{ in_array($id, $gizli.{$yer}) ? '' : ' checked' }} /></xf:cell>
+						</xf:foreach>
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+			<div class="block-row block-row--minor">Üye birden çok gruptaysa, gruplarından birinin işareti kalkıkken reklam görmez. Blog ve Bilgin sütunları forumda oturumu açık olan üyeyi tanır.</div>
+		</div>
+		<h2 class="block-formSectionHeader"><span class="block-formSectionHeader-aligner">Blogda oturum açanlar</span></h2>
+		<div class="block-body">
+			<div class="block-row"><ul class="listInline">
+				<xf:foreach loop="$blogRol" key="$k" value="$ad"><li style="display:inline-block;margin:4px 16px 4px 0"><label><input type="checkbox" name="blogRol[]" value="{$k}"{{ in_array($k, $gizli.blogRol) ? '' : ' checked' }} /> {$ad}</label></li></xf:foreach>
+			</ul></div>
+		</div>
+		<h2 class="block-formSectionHeader"><span class="block-formSectionHeader-aligner">Bilgin'de oturum açanlar</span></h2>
+		<div class="block-body">
+			<div class="block-row"><ul class="listInline">
+				<xf:foreach loop="$bilginRol" key="$k" value="$ad"><li style="display:inline-block;margin:4px 16px 4px 0"><label><input type="checkbox" name="bilginRol[]" value="{$k}"{{ in_array($k, $gizli.bilginRol) ? '' : ' checked' }} /> {$ad}</label></li></xf:foreach>
+			</ul></div>
+		</div>
+		<xf:submitrow icon="save" sticky="true" />
+	</div>
+</xf:form>

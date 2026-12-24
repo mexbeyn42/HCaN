@@ -1,0 +1,6 @@
+Pars - tekbilgin - mod: blog teması (canlıda wp-content/themes/pars-tekbilgin-mod).
+Pars'ın (Softinays, lisanslı) tam kopyasıdır; Pars klasöründen bağımsız çalışır. RSS konu çekme (Pars Pilot), SEO, iletişim ve üyelik bölümleri kopyanın içindedir.
+ek/            kopyanın üstüne konan dosyalar. inc/pars-ek-functions.php sonuna eklenen tek satır tb-mod.php dosyasını yükler. functions.php (lisans) değişmez.
+suz.js         ince.css üretir (Pars'ın main.css dosyasının kullanılan bölümü). Çıktı ve Pars dosyaları lisanslı olduğu için depoya konmaz.
+Ayarlar ortak: softinays_panel seçeneği iki temada da aynıdır. RSS'i yalnız etkin tema çalıştırır, aynı konu iki kez gelmez.
+Geri dönüş: Görünüm > Temalar > Pars > Etkinleştir. Kopya Pars'ın kendi güncellemesiyle yenilenirse ek/ yeniden konur.

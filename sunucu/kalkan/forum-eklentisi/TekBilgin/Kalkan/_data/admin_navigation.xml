@@ -2,4 +2,5 @@
 <admin_navigation>
   <admin_navigation_entry navigation_id="tbKalkan" display_order="15200" link="tb-kalkan" icon="fa-shield-alt" admin_permission_id="viewLogs" debug_only="0" development_only="0" hide_no_children="0"/>
   <admin_navigation_entry navigation_id="tbKalkanDurum" parent_navigation_id="tbKalkan" display_order="10" link="tb-kalkan" icon="fa-shield-alt" admin_permission_id="viewLogs" debug_only="0" development_only="0" hide_no_children="0"/>
+  <admin_navigation_entry navigation_id="tbReklam" parent_navigation_id="users" display_order="600" link="tb-reklam" icon="fa-ad" admin_permission_id="option" debug_only="0" development_only="0" hide_no_children="0"/>
 </admin_navigation>
