@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="tb_kutu" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:css src="bb_code.less" />
+<xf:css src="tb_kutu.less" />
+<xf:set var="$k" value="{{ tb_kutu($title) }}" />
+<xf:set var="$s" value="{{ $k.simge ?: property('tbSpSimge') }}" />
+<xf:set var="$a" value="{{ property('tbSpoilerAcik') ? ' is-active' : '' }}" />
+<div class="bbCodeSpoiler tbku{{ $k.dugme ? ' tbku--d' : '' }}{{ $k.kutu ? ' tbku--k' : '' }}" style="{$k.stil}">
+	<xf:button class="bbCodeSpoiler-button button--longText{$a}" data-xf-click="toggle" data-xf-init="tooltip" title="{{ phrase('click_to_reveal_spoiler') }}"><xf:if is="$s && $s != 'yok'"><svg class="tbku-s" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/kutu.svg?v=1') }}#{$s}"></use></svg></xf:if><span class="bbCodeSpoiler-button-title"><xf:if is="$k.baslik">{{ property('tbSpoiler') ? '' : phrase('spoiler') . ': ' }}{$k.baslik|raw}<xf:else />{{ property('tbSpoilerYazi') ?: phrase('see_more') }}</xf:if></span></xf:button>
+	<div class="bbCodeSpoiler-content{$a}">
+		<div class="bbCodeBlock bbCodeBlock--spoiler">
+			<div class="bbCodeBlock-content">{$content}</div>
+		</div>
+	</div>
+</div>
+]]></template>
+  <template type="public" title="tb_kutu.less" version_id="1030070" version_string="1.3.0"><![CDATA[// ---- Açılır kutu (gizli metin). Kutunun kendi rengi --k* ile gelir, yoksa ayardaki renk kullanılır.
+.tbku > .bbCodeSpoiler-button.button { border-radius: {{ property('tbSpKose') }}px; font-size: {{ property('tbSpPunto') }}px; font-weight: {{ property('tbSpKalin') ? 700 : 400 }}; <xf:if is="property('tbSpoilerTam')">display: flex; width: 100%; max-width: none;</xf:if> }
+.tbku > .bbCodeSpoiler-button > .button-text { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tbku .bbCodeSpoiler-button-title { font-weight: inherit; }
+.tbku-s { flex: 0 0 auto; width: 1.3em; height: 1.3em; margin: -2px 0; }
+<xf:if is="property('tbSpOk')">
+.tbku > .bbCodeSpoiler-button > .button-text:after { content: ""; flex: 0 0 auto; width: 6px; height: 6px; margin: -3px 2px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.tbku > .bbCodeSpoiler-button.is-active > .button-text:after { margin-top: 4px; transform: rotate(-135deg); }
+</xf:if>
+<xf:if is="property('tbSpoilerBicim') == 'dolu'">
+.tbku > .bbCodeSpoiler-button.button { background: @xf-tbSpoilerRenk; border-color: @xf-tbSpoilerRenk; color: @xf-tbSpYazi; }
+<xf:elseif is="property('tbSpoilerBicim') == 'cerceve'" />
+.tbku > .bbCodeSpoiler-button.button { background: none; border: 1px solid @xf-tbSpoilerRenk; color: @xf-tbSpoilerRenk; }
+</xf:if>
+.tbku.tbku--d > .bbCodeSpoiler-button.button { background: var(--kz); border-color: var(--kz); color: var(--ky, #fff); }
+.tbku[style*="--ky"] > .bbCodeSpoiler-button.button { color: var(--ky); }
+.tbku > .bbCodeSpoiler-content > .bbCodeBlock { border-left: {{ property('tbSpCizgi') }}px solid @xf-tbSpCizgiRenk; border-radius: 0 {{ property('tbSpKose') }}px {{ property('tbSpKose') }}px 0; background: @xf-tbSpZemin; }
+.tbku[style*="--kc"] > .bbCodeSpoiler-content > .bbCodeBlock { border-left-color: var(--kc); }
+.tbku--k > .bbCodeSpoiler-content > .bbCodeBlock { background: var(--kk); color: var(--kt); a { color: inherit; text-decoration: underline; } }
+// Alt alta satırlar
+.tbku-r { display: flex; align-items: center; gap: 9px; min-height: 32px; padding: 5px 2px; <xf:if is="property('tbSpSatirKalin')">font-weight: 700;</xf:if> <xf:if is="property('tbSpIm') != 'yok'">&:before { content: "{{ property('tbSpIm') }}"; flex: 0 0 auto; font-size: 17px; font-weight: 700; line-height: 1; opacity: .75; }</xf:if> }
+.tbku-r > * { min-width: 0; overflow-wrap: anywhere; }
+<xf:if is="property('tbSpAyrac')">.tbku-r + .tbku-r { border-top: 1px solid rgba(120,130,150,.3); }</xf:if>
+// ---- Editördeki pencere
+.tbkp-i { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; max-height: 176px; overflow-y: auto; padding: 2px; }
+.tbkp-i label { position: relative; display: flex; align-items: center; justify-content: center; height: 38px; border: 1px solid @xf-borderColor; border-radius: 4px; cursor: pointer; input { position: absolute; opacity: 0; } svg { width: 20px; height: 20px; } &:has(input:checked) { border-color: @xf-tbSpoilerRenk; background: @xf-tbSpoilerRenk; color: #fff; } &:has(input:focus-visible) { outline: 2px solid @xf-tbSpoilerRenk; outline-offset: 1px; } small { font-size: 11px; } }
+.tbkp-r { display: flex; flex-wrap: wrap; gap: 8px 16px; label { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; } input[type=color] { width: 44px; height: 34px; padding: 2px; border: 1px solid @xf-borderColor; border-radius: 4px; background: none; } input[type=color][data-bos] { opacity: .35; } }
+.tbkp-s { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 38px; gap: 6px; margin-bottom: 6px; button { border: 1px solid @xf-borderColor; border-radius: 4px; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; } }
+.tbkp-on { padding: 4px 0; }
+]]></template>
+  <template type="public" title="tb_kutu_pencere" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Açılır kutu ekle</xf:title>
+<xf:css src="bb_code.less" />
+<xf:css src="tb_kutu.less" />
+<xf:js src="tekbilgin/tek-kutu.js" />
+<xf:set var="$g" value="{{ base_url('js/tekbilgin/kutu.svg?v=1') }}" />
+<form class="block" id="editor_spoiler_form" data-satir="{{ $xf.options.tbKutuSatir ?: 10 }}" data-simge="{$g}">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow id="editor_spoiler_title" label="Başlık" placeholder="Uygulama" maxlength="80" />
+			<xf:formrow label="Simge">
+				<div class="tbkp-i">
+					<label title="Varsayılan"><input type="radio" name="tbks" value="" checked /><small>Vars.</small></label>
+					<label title="Simge yok"><input type="radio" name="tbks" value="yok" /><small>Yok</small></label>
+					<label title="Anahtar (tamir)"><input type="radio" name="tbks" value="wrench" aria-label="Anahtar (tamir)" /><svg aria-hidden="true"><use href="{$g}#wrench"></use></svg></label><label title="Açık kitap"><input type="radio" name="tbks" value="book-open" aria-label="Açık kitap" /><svg aria-hidden="true"><use href="{$g}#book-open"></use></svg></label><label title="Anahtar"><input type="radio" name="tbks" value="key-round" aria-label="Anahtar" /><svg aria-hidden="true"><use href="{$g}#key-round"></use></svg></label><label title="Can simidi"><input type="radio" name="tbks" value="life-buoy" aria-label="Can simidi" /><svg aria-hidden="true"><use href="{$g}#life-buoy"></use></svg></label><label title="Megafon"><input type="radio" name="tbks" value="megaphone" aria-label="Megafon" /><svg aria-hidden="true"><use href="{$g}#megaphone"></use></svg></label><label title="Yara bandı"><input type="radio" name="tbks" value="bandage" aria-label="Yara bandı" /><svg aria-hidden="true"><use href="{$g}#bandage"></use></svg></label><label title="İşlemci"><input type="radio" name="tbks" value="cpu" aria-label="İşlemci" /><svg aria-hidden="true"><use href="{$g}#cpu"></use></svg></label><label title="Resim"><input type="radio" name="tbks" value="image" aria-label="Resim" /><svg aria-hidden="true"><use href="{$g}#image"></use></svg></label><label title="Geri dön"><input type="radio" name="tbks" value="rotate-ccw" aria-label="Geri dön" /><svg aria-hidden="true"><use href="{$g}#rotate-ccw"></use></svg></label><label title="Katmanlar"><input type="radio" name="tbks" value="layers" aria-label="Katmanlar" /><svg aria-hidden="true"><use href="{$g}#layers"></use></svg></label><label title="Sihirli değnek"><input type="radio" name="tbks" value="wand-sparkles" aria-label="Sihirli değnek" /><svg aria-hidden="true"><use href="{$g}#wand-sparkles"></use></svg></label><label title="Ampul"><input type="radio" name="tbks" value="lightbulb" aria-label="Ampul" /><svg aria-hidden="true"><use href="{$g}#lightbulb"></use></svg></label><label title="Karşılaştır"><input type="radio" name="tbks" value="git-compare" aria-label="Karşılaştır" /><svg aria-hidden="true"><use href="{$g}#git-compare"></use></svg></label><label title="USB"><input type="radio" name="tbks" value="usb" aria-label="USB" /><svg aria-hidden="true"><use href="{$g}#usb"></use></svg></label><label title="Pencere"><input type="radio" name="tbks" value="app-window" aria-label="Pencere" /><svg aria-hidden="true"><use href="{$g}#app-window"></use></svg></label><label title="Gazete"><input type="radio" name="tbks" value="newspaper" aria-label="Gazete" /><svg aria-hidden="true"><use href="{$g}#newspaper"></use></svg></label><label title="Telefon"><input type="radio" name="tbks" value="smartphone" aria-label="Telefon" /><svg aria-hidden="true"><use href="{$g}#smartphone"></use></svg></label><label title="Taç"><input type="radio" name="tbks" value="crown" aria-label="Taç" /><svg aria-hidden="true"><use href="{$g}#crown"></use></svg></label><label title="Kalkan"><input type="radio" name="tbks" value="shield-check" aria-label="Kalkan" /><svg aria-hidden="true"><use href="{$g}#shield-check"></use></svg></label><label title="Elmas"><input type="radio" name="tbks" value="gem" aria-label="Elmas" /><svg aria-hidden="true"><use href="{$g}#gem"></use></svg></label><label title="Onaylı üye"><input type="radio" name="tbks" value="user-check" aria-label="Onaylı üye" /><svg aria-hidden="true"><use href="{$g}#user-check"></use></svg></label><label title="Üye"><input type="radio" name="tbks" value="user" aria-label="Üye" /><svg aria-hidden="true"><use href="{$g}#user"></use></svg></label><label title="Yıldız"><input type="radio" name="tbks" value="star" aria-label="Yıldız" /><svg aria-hidden="true"><use href="{$g}#star"></use></svg></label><label title="Kalp"><input type="radio" name="tbks" value="heart" aria-label="Kalp" /><svg aria-hidden="true"><use href="{$g}#heart"></use></svg></label><label title="Alev"><input type="radio" name="tbks" value="flame" aria-label="Alev" /><svg aria-hidden="true"><use href="{$g}#flame"></use></svg></label><label title="Şimşek"><input type="radio" name="tbks" value="zap" aria-label="Şimşek" /><svg aria-hidden="true"><use href="{$g}#zap"></use></svg></label><label title="Zil"><input type="radio" name="tbks" value="bell" aria-label="Zil" /><svg aria-hidden="true"><use href="{$g}#bell"></use></svg></label><label title="Roket"><input type="radio" name="tbks" value="rocket" aria-label="Roket" /><svg aria-hidden="true"><use href="{$g}#rocket"></use></svg></label><label title="Kupa"><input type="radio" name="tbks" value="trophy" aria-label="Kupa" /><svg aria-hidden="true"><use href="{$g}#trophy"></use></svg></label><label title="Madalya"><input type="radio" name="tbks" value="medal" aria-label="Madalya" /><svg aria-hidden="true"><use href="{$g}#medal"></use></svg></label><label title="İndir"><input type="radio" name="tbks" value="download" aria-label="İndir" /><svg aria-hidden="true"><use href="{$g}#download"></use></svg></label><label title="Dişli"><input type="radio" name="tbks" value="settings" aria-label="Dişli" /><svg aria-hidden="true"><use href="{$g}#settings"></use></svg></label><label title="Komut satırı"><input type="radio" name="tbks" value="terminal" aria-label="Komut satırı" /><svg aria-hidden="true"><use href="{$g}#terminal"></use></svg></label><label title="Kod"><input type="radio" name="tbks" value="code" aria-label="Kod" /><svg aria-hidden="true"><use href="{$g}#code"></use></svg></label><label title="Böcek"><input type="radio" name="tbks" value="bug" aria-label="Böcek" /><svg aria-hidden="true"><use href="{$g}#bug"></use></svg></label><label title="Kilit"><input type="radio" name="tbks" value="lock" aria-label="Kilit" /><svg aria-hidden="true"><use href="{$g}#lock"></use></svg></label><label title="Soru işareti"><input type="radio" name="tbks" value="circle-help" aria-label="Soru işareti" /><svg aria-hidden="true"><use href="{$g}#circle-help"></use></svg></label><label title="Onay"><input type="radio" name="tbks" value="circle-check" aria-label="Onay" /><svg aria-hidden="true"><use href="{$g}#circle-check"></use></svg></label><label title="Uyarı"><input type="radio" name="tbks" value="triangle-alert" aria-label="Uyarı" /><svg aria-hidden="true"><use href="{$g}#triangle-alert"></use></svg></label><label title="Bilgi"><input type="radio" name="tbks" value="info" aria-label="Bilgi" /><svg aria-hidden="true"><use href="{$g}#info"></use></svg></label><label title="Hediye"><input type="radio" name="tbks" value="gift" aria-label="Hediye" /><svg aria-hidden="true"><use href="{$g}#gift"></use></svg></label><label title="Raptiye"><input type="radio" name="tbks" value="pin" aria-label="Raptiye" /><svg aria-hidden="true"><use href="{$g}#pin"></use></svg></label><label title="Paket"><input type="radio" name="tbks" value="package" aria-label="Paket" /><svg aria-hidden="true"><use href="{$g}#package"></use></svg></label><label title="Kamera"><input type="radio" name="tbks" value="camera" aria-label="Kamera" /><svg aria-hidden="true"><use href="{$g}#camera"></use></svg></label><label title="Nota"><input type="radio" name="tbks" value="music" aria-label="Nota" /><svg aria-hidden="true"><use href="{$g}#music"></use></svg></label><label title="Oyun kolu"><input type="radio" name="tbks" value="gamepad-2" aria-label="Oyun kolu" /><svg aria-hidden="true"><use href="{$g}#gamepad-2"></use></svg></label><label title="Pil"><input type="radio" name="tbks" value="battery-charging" aria-label="Pil" /><svg aria-hidden="true"><use href="{$g}#battery-charging"></use></svg></label><label title="Kablosuz ağ"><input type="radio" name="tbks" value="wifi" aria-label="Kablosuz ağ" /><svg aria-hidden="true"><use href="{$g}#wifi"></use></svg></label>
+				</div>
+			</xf:formrow>
+			<xf:formrow label="Renkler" explain="Dokunmadığın renk varsayılan kalır.">
+				<div class="tbkp-r">
+					<label><input type="color" data-renk="kz" data-bos="1" value="#1f73b7" /> Düğme</label>
+					<label><input type="color" data-renk="ky" data-bos="1" value="#ffffff" /> Düğme yazısı</label>
+					<label><input type="color" data-renk="kk" data-bos="1" value="#eaf3fb" /> Alttaki kutu</label>
+					<label><input type="color" data-renk="kc" data-bos="1" value="#12c2b0" /> Yan çizgi</label>
+					<button type="button" class="button button--link js-tbkSil">Renkleri sıfırla</button>
+				</div>
+			</xf:formrow>
+			<xf:formrow label="Alt satırlar" explain="Bağlantı yazarsan satır tıklanır olur. Boş satır eklenmez.">
+				<div class="js-tbkSatirlar"></div>
+				<button type="button" class="button js-tbkEkle">+ Satır ekle</button>
+			</xf:formrow>
+			<xf:formrow label="Önizleme"><div class="tbkp-on js-tbkOn"></div></xf:formrow>
+		</div>
+		<xf:submitrow submit="Ekle" id="editor_spoiler_submit" />
+	</div>
+</form>
+]]></template>
+</templates>

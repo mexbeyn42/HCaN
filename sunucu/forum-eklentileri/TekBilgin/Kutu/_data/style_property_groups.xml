@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_property_groups>
+  <style_property_group group_name="tbKutu" title="Tek Bilgin: Açılır Kutu" description="Mesajlardaki açılır (gizli) kutu: kalın başlık, simge, düğme ve kutu renkleri, alt alta satırlar. Editördeki gizli metin düğmesinden eklenir." display_order="3"/>
+</style_property_groups>

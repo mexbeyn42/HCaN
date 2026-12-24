@@ -1,0 +1,29 @@
+// ---- Açılır kutu (gizli metin). Kutunun kendi rengi --k* ile gelir, yoksa ayardaki renk kullanılır.
+.tbku > .bbCodeSpoiler-button.button { border-radius: {{ property('tbSpKose') }}px; font-size: {{ property('tbSpPunto') }}px; font-weight: {{ property('tbSpKalin') ? 700 : 400 }}; <xf:if is="property('tbSpoilerTam')">display: flex; width: 100%; max-width: none;</xf:if> }
+.tbku > .bbCodeSpoiler-button > .button-text { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tbku .bbCodeSpoiler-button-title { font-weight: inherit; }
+.tbku-s { flex: 0 0 auto; width: 1.3em; height: 1.3em; margin: -2px 0; }
+<xf:if is="property('tbSpOk')">
+.tbku > .bbCodeSpoiler-button > .button-text:after { content: ""; flex: 0 0 auto; width: 6px; height: 6px; margin: -3px 2px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+.tbku > .bbCodeSpoiler-button.is-active > .button-text:after { margin-top: 4px; transform: rotate(-135deg); }
+</xf:if>
+<xf:if is="property('tbSpoilerBicim') == 'dolu'">
+.tbku > .bbCodeSpoiler-button.button { background: @xf-tbSpoilerRenk; border-color: @xf-tbSpoilerRenk; color: @xf-tbSpYazi; }
+<xf:elseif is="property('tbSpoilerBicim') == 'cerceve'" />
+.tbku > .bbCodeSpoiler-button.button { background: none; border: 1px solid @xf-tbSpoilerRenk; color: @xf-tbSpoilerRenk; }
+</xf:if>
+.tbku.tbku--d > .bbCodeSpoiler-button.button { background: var(--kz); border-color: var(--kz); color: var(--ky, #fff); }
+.tbku[style*="--ky"] > .bbCodeSpoiler-button.button { color: var(--ky); }
+.tbku > .bbCodeSpoiler-content > .bbCodeBlock { border-left: {{ property('tbSpCizgi') }}px solid @xf-tbSpCizgiRenk; border-radius: 0 {{ property('tbSpKose') }}px {{ property('tbSpKose') }}px 0; background: @xf-tbSpZemin; }
+.tbku[style*="--kc"] > .bbCodeSpoiler-content > .bbCodeBlock { border-left-color: var(--kc); }
+.tbku--k > .bbCodeSpoiler-content > .bbCodeBlock { background: var(--kk); color: var(--kt); a { color: inherit; text-decoration: underline; } }
+// Alt alta satırlar
+.tbku-r { display: flex; align-items: center; gap: 9px; min-height: 32px; padding: 5px 2px; <xf:if is="property('tbSpSatirKalin')">font-weight: 700;</xf:if> <xf:if is="property('tbSpIm') != 'yok'">&:before { content: "{{ property('tbSpIm') }}"; flex: 0 0 auto; font-size: 17px; font-weight: 700; line-height: 1; opacity: .75; }</xf:if> }
+.tbku-r > * { min-width: 0; overflow-wrap: anywhere; }
+<xf:if is="property('tbSpAyrac')">.tbku-r + .tbku-r { border-top: 1px solid rgba(120,130,150,.3); }</xf:if>
+// ---- Editördeki pencere
+.tbkp-i { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; max-height: 176px; overflow-y: auto; padding: 2px; }
+.tbkp-i label { position: relative; display: flex; align-items: center; justify-content: center; height: 38px; border: 1px solid @xf-borderColor; border-radius: 4px; cursor: pointer; input { position: absolute; opacity: 0; } svg { width: 20px; height: 20px; } &:has(input:checked) { border-color: @xf-tbSpoilerRenk; background: @xf-tbSpoilerRenk; color: #fff; } &:has(input:focus-visible) { outline: 2px solid @xf-tbSpoilerRenk; outline-offset: 1px; } small { font-size: 11px; } }
+.tbkp-r { display: flex; flex-wrap: wrap; gap: 8px 16px; label { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; } input[type=color] { width: 44px; height: 34px; padding: 2px; border: 1px solid @xf-borderColor; border-radius: 4px; background: none; } input[type=color][data-bos] { opacity: .35; } }
+.tbkp-s { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 38px; gap: 6px; margin-bottom: 6px; button { border: 1px solid @xf-borderColor; border-radius: 4px; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; } }
+.tbkp-on { padding: 4px 0; }

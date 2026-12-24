@@ -23,6 +23,11 @@ class Tema extends AbstractController
 		return $this->ac('tbOnek');
 	}
 
+	public function actionKutu()
+	{
+		return $this->ac('tbKutu');
+	}
+
 	protected function ac(string $grup)
 	{
 		$tema = $this->app->em()->find('XF:Style', $this->options()->defaultStyleId);

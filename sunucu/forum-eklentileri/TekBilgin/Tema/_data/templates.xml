@@ -227,10 +227,6 @@ html[data-template="member_view"] .p-body-header { display: none; }
 <xf:if is="property('tbSabitZemin')">.structItemContainer-group--sticky .structItem { background: ~"color-mix(in srgb, hsla(var(--xf-tbBarSabitRenk)) 9%, transparent)"; }</xf:if>
 .xgt-forum-ikon--img { width: {{ property('tbSimgeBoy') ?: 36 }}px; height: {{ property('tbSimgeBoy') ?: 36 }}px; }
 <xf:if is="property('tbSimgeUst')">.xgt-forum-ikon--img { transition: transform .18s; } .node:hover .xgt-forum-ikon--img { transform: scale(1.14); }</xf:if>
-// ---- Gizli metin düğmesi
-<xf:if is="property('tbSpoilerBicim') == 'dolu'">.button.bbCodeSpoiler-button { background: @xf-tbSpoilerRenk !important; border-color: @xf-tbSpoilerRenk !important; color: #fff !important; }
-<xf:elseif is="property('tbSpoilerBicim') == 'cerceve'" />.button.bbCodeSpoiler-button { background: none !important; border: 1px solid @xf-tbSpoilerRenk !important; color: @xf-tbSpoilerRenk !important; }</xf:if>
-<xf:if is="property('tbSpoilerTam')">.bbCodeSpoiler-button { display: flex; width: 100%; max-width: none; }</xf:if>
 .tbs-b small { font-size: 12px; font-weight: 400; color: @xf-textColorMuted; }
 <xf:if is="property('tbSimge')">
 // ---- Menü ve düğme simgeleri

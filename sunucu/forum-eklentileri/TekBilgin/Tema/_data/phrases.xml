@@ -3,6 +3,7 @@
   <phrase title="tb_tema_toplam" version_id="1030070" version_string="1.3.0"><![CDATA[Kategori toplamı]]></phrase>
   <phrase title="admin_navigation.tbTema" version_id="1030070" version_string="1.3.0"><![CDATA[Gelişmiş Tema Ayarları]]></phrase>
   <phrase title="admin_navigation.tbTemaOnek" version_id="1030070" version_string="1.3.0"><![CDATA[Ön Ek ve Afiş Ayarları]]></phrase>
+  <phrase title="admin_navigation.tbTemaKutu" version_id="1030070" version_string="1.3.0"><![CDATA[Açılır Kutu Ayarları]]></phrase>
   <phrase title="style_prop_group.tbTema" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Bilgin: Gelişmiş Tema Ayarları]]></phrase>
   <phrase title="style_prop_group_desc.tbTema" version_id="1030070" version_string="1.3.0"><![CDATA[Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.]]></phrase>
   <phrase title="style_prop.tbKare" version_id="1030070" version_string="1.3.0"><![CDATA[Resimler kare olsun]]></phrase>
@@ -85,18 +86,6 @@
   <phrase title="style_prop_desc.tbSabitZemin" version_id="1030070" version_string="1.3.0"><![CDATA[Sabit konu çizgisinin rengi kullanılır.]]></phrase>
   <phrase title="style_prop.tbTekSatir" version_id="1030070" version_string="1.3.0"><![CDATA[Konu başlığı tek satırlık bar olsun]]></phrase>
   <phrase title="style_prop_desc.tbTekSatir" version_id="1030070" version_string="1.3.0"><![CDATA[Uzun başlık üç nokta ile kısalır, dokununca açılır.]]></phrase>
-  <phrase title="style_prop.tbSpoiler" version_id="1030070" version_string="1.3.0"><![CDATA[Gizli metinde yalnız başlık yazsın]]></phrase>
-  <phrase title="style_prop_desc.tbSpoiler" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpoilerYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Başlıksız gizli metnin düğme yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Boşsa "Daha fazla gör" yazar.]]></phrase>
-  <phrase title="style_prop.tbSpoilerBicim" version_id="1030070" version_string="1.3.0"><![CDATA[Gizli metin düğmesi]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerBicim" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpoilerRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Gizli metin rengi]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Dolu ya da çerçeve seçilince kullanılır.]]></phrase>
-  <phrase title="style_prop.tbSpoilerTam" version_id="1030070" version_string="1.3.0"><![CDATA[Düğme satır boyunca uzasın]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerTam" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpoilerAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Gizli metin açık gelsin]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerAcik" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbCerceve" version_id="1030070" version_string="1.3.0"><![CDATA[Kıdeme göre resim çerçevesi]]></phrase>
   <phrase title="style_prop_desc.tbCerceve" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbCerceveKalin" version_id="1030070" version_string="1.3.0"><![CDATA[Çerçeve kalınlığı (piksel)]]></phrase>

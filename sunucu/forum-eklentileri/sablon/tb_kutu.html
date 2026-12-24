@@ -1,0 +1,13 @@
+<xf:css src="bb_code.less" />
+<xf:css src="tb_kutu.less" />
+<xf:set var="$k" value="{{ tb_kutu($title) }}" />
+<xf:set var="$s" value="{{ $k.simge ?: property('tbSpSimge') }}" />
+<xf:set var="$a" value="{{ property('tbSpoilerAcik') ? ' is-active' : '' }}" />
+<div class="bbCodeSpoiler tbku{{ $k.dugme ? ' tbku--d' : '' }}{{ $k.kutu ? ' tbku--k' : '' }}" style="{$k.stil}">
+	<xf:button class="bbCodeSpoiler-button button--longText{$a}" data-xf-click="toggle" data-xf-init="tooltip" title="{{ phrase('click_to_reveal_spoiler') }}"><xf:if is="$s && $s != 'yok'"><svg class="tbku-s" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/kutu.svg?v=1') }}#{$s}"></use></svg></xf:if><span class="bbCodeSpoiler-button-title"><xf:if is="$k.baslik">{{ property('tbSpoiler') ? '' : phrase('spoiler') . ': ' }}{$k.baslik|raw}<xf:else />{{ property('tbSpoilerYazi') ?: phrase('see_more') }}</xf:if></span></xf:button>
+	<div class="bbCodeSpoiler-content{$a}">
+		<div class="bbCodeBlock bbCodeBlock--spoiler">
+			<div class="bbCodeBlock-content">{$content}</div>
+		</div>
+	</div>
+</div>

@@ -171,14 +171,6 @@
     <find><![CDATA[#<xf:avatar user="\$user" size="(m|s)" defaultname="\{\$fallbackName\}"#]]></find>
     <replace><![CDATA[$0 class="{{ tb_cerceve($user) }}"]]></replace>
   </modification>
-  <modification type="public" template="bb_code_tag_spoiler" modification_key="tb_spoiler" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
-    <find><![CDATA[#\{\{ phrase\(\'spoiler\'\) \}\}<xf:if is="\$title">: (<span class="bbCodeSpoiler-button-title">\{\$title\}</span>)</xf:if>#]]></find>
-    <replace><![CDATA[<xf:if is="property('tbSpoiler')"><xf:if is="$title">$1<xf:else />{{ property('tbSpoilerYazi') ?: phrase('see_more') }}</xf:if><xf:else />{{ phrase('spoiler') }}<xf:if is="$title">: $1</xf:if></xf:if>]]></replace>
-  </modification>
-  <modification type="public" template="bb_code_tag_spoiler" modification_key="tb_spoiler_acik" description="[Tek Tema]" execution_order="1010" enabled="1" action="preg_replace">
-    <find><![CDATA[#class="bbCodeSpoiler-(button|content)(?=["{])#]]></find>
-    <replace><![CDATA[$0{{ property('tbSpoilerAcik') ? ' is-active' : '' }}]]></replace>
-  </modification>
   <modification type="public" template="forum_view" modification_key="tb_konu_ac_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<xf:pageaction if="\$forum\.canCreateThread\(\).*?</xf:pageaction>#s]]></find>
     <replace><![CDATA[]]></replace>

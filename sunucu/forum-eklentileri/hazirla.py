@@ -1,4 +1,4 @@
-"""Beş forum eklentisinin _data dosyalarını, simgelerini ve kurulum zip'lerini üretir. Kullanım: python3 hazirla.py [zip klasörü] [lucide klasörü]
+"""Altı forum eklentisinin _data dosyalarını, simgelerini ve kurulum zip'lerini üretir. Kullanım: python3 hazirla.py [zip klasörü] [lucide klasörü]
 Kod: TekBilgin/<Ad>/*.php · şablonlar: sablon/ · bu dosya: eklenti bilgisi, şablon değişiklikleri, ayarlar."""
 from xml.sax.saxutils import escape
 import json, os, re, sys, zipfile
@@ -36,12 +36,34 @@ for i, (sm, z, y) in list(ONEK.items()) + list(AFIS.items()):
     n = str(i).capitalize(); ad = ONEKAD.get(i) or AFISAD[i]; O_VG['Onek' + n] = ad
     O_OZ += [('tbOnS' + n, 'select', sm, ad + ': simge', '', 'Onek' + n, '\n'.join(f'{a}={b}' for a, b in SIMGE.items())), ('tbOnZ' + n, 'color', z, ad + ': renk', '', 'Onek' + n), ('tbOnY' + n, 'radio', '#fff' if y == '#fff' else '#1d1500', ad + ': yazı', '', 'Onek' + n, YAZI)]
 T_VG = {'Genel': 'Genel', 'AnaSayfa': 'Ana sayfa ve kategoriler', 'KonuListesi': 'Konu listesi', 'Mesaj': 'Konu sayfası ve mesajlar'}
-def sab(a): return open(f'{K}/sablon/{a}').read()
+def sab(a): return open(f'{K}/sablon/{a}').read().replace('{SIMGELER}', ''.join(f'<label title="{b}"><input type="radio" name="tbks" value="{i}" aria-label="{b}" /><svg aria-hidden="true"><use href="{{$g}}#{i}"></use></svg></label>' for i, b in SIMGE.items()))
 if LUC:
     r = lambda sec, n: sec + " { .tbsim({{ property('tbOnS%s') }}); --z: @xf-tbOnZ%s; --y: {{ property('tbOnY%s') }}; }" % (n, n, n)
     open(K + '/sablon/tb_onek_simge.less', 'w').write('// hazirla.py üretir: simge listesi, ön ek ve afişler\n' + '\n'.join([f'.tbsim({a}) {{ --s: url({veriurl(a)}); }}' for a in SIMGE] + [r(f'.xgt_onek_tasarim.\\:{i}', i) for i in ONEK] + [r(f'.tbo.tbo--{i}', i.capitalize()) for i in AFIS]) + '\n')
     os.makedirs(K + '/js', exist_ok=True)
     open(K + '/js/rozet.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg">' + ''.join(f'<symbol id="{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(v)}</symbol>' for k, v in ROZET.items()) + '</svg>')
+    open(K + '/js/kutu.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg">' + ''.join(f'<symbol id="{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(v)}</symbol>' for k, v in ((x, x) for x in SIMGE)) + '</svg>')
+K_OZ = [
+    ('tbSpKalin', 'boolean', True, 'Düğme yazısı kalın olsun', '', 'KutuDugme'),
+    ('tbSpSimge', 'select', 'yok', 'Varsayılan simge', 'Kutu eklerken başka simge seçilmediyse bu kullanılır.', 'KutuDugme', 'yok=Simge yok\n' + '\n'.join(f'{a}={b}' for a, b in SIMGE.items())),
+    ('tbSpoilerBicim', 'radio', 'tema', 'Varsayılan düğme', '', 'KutuDugme', 'tema=Temanın düğmesi\ndolu=Aşağıdaki renk\ncerceve=Yalnız çerçeve'),
+    ('tbSpoilerRenk', 'color', '#1f73b7', 'Düğme rengi', '', 'KutuDugme'),
+    ('tbSpYazi', 'color', '#ffffff', 'Düğme yazısının rengi', '', 'KutuDugme'),
+    ('tbSpPunto', 'number', 12, 'Yazı boyu (piksel)', '', 'KutuDugme'),
+    ('tbSpKose', 'number', 4, 'Köşe yuvarlaklığı (piksel)', '', 'KutuDugme'),
+    ('tbSpOk', 'boolean', False, 'Açılır oku görünsün', '', 'KutuDugme'),
+    ('tbSpoilerTam', 'boolean', False, 'Düğme satır boyunca uzasın', '', 'KutuDugme'),
+    ('tbSpoiler', 'boolean', True, 'Yalnız başlık yazsın', 'Kapatılırsa başına "Spoiler:" gelir.', 'KutuDugme'),
+    ('tbSpoilerYazi', 'string', '', 'Başlıksız kutunun düğme yazısı', 'Boşsa "Daha fazla gör" yazar.', 'KutuDugme'),
+    ('tbSpoilerAcik', 'boolean', False, 'Kutular açık gelsin', '', 'KutuAlt'),
+    ('tbSpZemin', 'color', {'default': '#f4f4f4', 'alternate': '#1b1f25'}, 'Alttaki kutunun rengi', '', 'KutuAlt'),
+    ('tbSpCizgiRenk', 'color', '#12c2b0', 'Yan çizginin rengi', '', 'KutuAlt'),
+    ('tbSpCizgi', 'number', 4, 'Yan çizginin kalınlığı (piksel)', '0 yazılırsa çizgi kalkar.', 'KutuAlt'),
+    ('tbSpSatirKalin', 'boolean', True, 'Alt satırlar kalın olsun', '', 'KutuAlt'),
+    ('tbSpIm', 'radio', '›', 'Satır başı işareti', '', 'KutuAlt', '›=Ok ›\n•=Nokta •\n–=Çizgi –\nyok=İşaret yok'),
+    ('tbSpAyrac', 'boolean', True, 'Satırların arasında çizgi olsun', '', 'KutuAlt'),
+]
+K_VG = {'KutuDugme': 'Düğme (üstteki yer)', 'KutuAlt': 'Açılan kutu ve satırlar'}
 def deg(k, t, bul, yeni, is_='preg_replace', no=10): return dict(k=k, t=t, bul=bul, yeni=yeni, is_=is_, no=no)
 # ad, tür (boolean/number/string/color/unit), değer, başlık, açıklama, alan
 T_OZ = [
@@ -85,12 +107,6 @@ T_OZ = [
     ('tbBarSayi', 'boolean', False, 'Ayırıcıda konu sayısı yazsın', '', 'KonuListesi'),
     ('tbSabitZemin', 'boolean', False, 'Sabit konuların zemini hafif renkli olsun', 'Sabit konu çizgisinin rengi kullanılır.', 'KonuListesi'),
     ('tbTekSatir', 'boolean', True, 'Konu başlığı tek satırlık bar olsun', 'Uzun başlık üç nokta ile kısalır, dokununca açılır.', 'Mesaj'),
-    ('tbSpoiler', 'boolean', True, 'Gizli metinde yalnız başlık yazsın', '', 'Mesaj'),
-    ('tbSpoilerYazi', 'string', '', 'Başlıksız gizli metnin düğme yazısı', 'Boşsa "Daha fazla gör" yazar.', 'Mesaj'),
-    ('tbSpoilerBicim', 'radio', 'tema', 'Gizli metin düğmesi', '', 'Mesaj', 'tema=Temanın düğmesi\ndolu=Dolu renk\ncerceve=Yalnız çerçeve'),
-    ('tbSpoilerRenk', 'color', '#1f73b7', 'Gizli metin rengi', 'Dolu ya da çerçeve seçilince kullanılır.', 'Mesaj'),
-    ('tbSpoilerTam', 'boolean', False, 'Düğme satır boyunca uzasın', '', 'Mesaj'),
-    ('tbSpoilerAcik', 'boolean', False, 'Gizli metin açık gelsin', '', 'Mesaj'),
     ('tbCerceve', 'boolean', True, 'Kıdeme göre resim çerçevesi', '', 'Mesaj'),
     ('tbCerceveKalin', 'number', 3, 'Çerçeve kalınlığı (piksel)', '', 'Mesaj'),
     ('tbCerceveGun', 'string', '22,32,42,52', 'Çerçeve günleri', 'Dört kenarın renkleneceği üyelik günü, virgülle.', 'Mesaj'),
@@ -139,8 +155,6 @@ T_DEG = [
     deg('tb_mod_menu', 'PAGE_CONTAINER', '<div class="js-offCanvasNavTarget"></div>', '<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div>', 'str_replace', 1000),
     deg('tb_mod_ust', 'PAGE_CONTAINER', '#(<ul class="p-nav-list js-offCanvasNavSource">.*?)(</ul>)#s', '$1<xf:macro id="tb_tema_mod::ust" />$2', 'preg_replace', 1000),
     deg('tb_cerceve', 'message_macros', '#<xf:avatar user="\\$user" size="(m|s)" defaultname="\\{\\$fallbackName\\}"#', '$0 class="{{ tb_cerceve($user) }}"', 'preg_replace', 1000),
-    deg('tb_spoiler', 'bb_code_tag_spoiler', '#\\{\\{ phrase\\(\\\'spoiler\\\'\\) \\}\\}<xf:if is="\\$title">: (<span class="bbCodeSpoiler-button-title">\\{\\$title\\}</span>)</xf:if>#', '<xf:if is="property(\'tbSpoiler\')"><xf:if is="$title">$1<xf:else />{{ property(\'tbSpoilerYazi\') ?: phrase(\'see_more\') }}</xf:if><xf:else />{{ phrase(\'spoiler\') }}<xf:if is="$title">: $1</xf:if></xf:if>', 'preg_replace', 1000),
-    deg('tb_spoiler_acik', 'bb_code_tag_spoiler', '#class="bbCodeSpoiler-(button|content)(?=["{])#', '$0{{ property(\'tbSpoilerAcik\') ? \' is-active\' : \'\' }}', 'preg_replace', 1010),
     deg('tb_konu_ac_ust', 'forum_view', '#<xf:pageaction if="\\$forum\\.canCreateThread\\(\\).*?</xf:pageaction>#s', '', 'preg_replace', 1000),
     deg('tb_konu_ac', 'forum_view', '#(<xf:if is="\\$canInlineMod">\\s*<xf:macro id="inline_mod_macros::button" />\\s*</xf:if>)#', '$1\n\t\t\t\t\t<xf:if is="$forum.canCreateThread() OR $forum.canCreateThreadPreReg()">\n\t\t\t\t\t\t<xf:button href="{{ link(\'forums/post-thread\', $forum) }}" class="button--cta" icon="write" rel="nofollow"><b>{{ $forum.TypeHandler.getTypeActionPhrase(\'cta\') ?: phrase(\'post_thread\') }}</b></xf:button>\n\t\t\t\t\t</xf:if>', 'preg_replace', 1000),
     deg('tb_sabit_bar', 'forum_view', '#(<div class="structItemContainer-group structItemContainer-group--sticky">)#', '$1<xf:macro id="tb_tema_ek::bar" arg-tur="sabit" arg-n="{$stickyThreads|count}" />', 'preg_replace', 1000),
@@ -158,7 +172,7 @@ E = {
      ('tbRk', 'onoff', 'boolean', '1', '', 'Kapak resminin altında reklam', 'Konunun ilk mesajında çıkar. Resim yoksa yazının başında durur.'),
      ('tbRkBirim', 'textbox', 'string', '9620149628', '', 'Bu reklamın AdSense birim numarası', 'Yazı içi (in-article) birim olmalı.'),
      ('tbRkEnAz', 'spinbox', 'positive_integer', '250', 'min=0\nmax=5000\nstep=50', 'En az kaç harflik yazıda çıksın', 'Kısa yazıda iki reklam üst üste gelmesin diye.')],
-   soz={'tb_tema_toplam': 'Kategori toplamı', 'admin_navigation.tbTema': 'Gelişmiş Tema Ayarları', 'admin_navigation.tbTemaOnek': 'Ön Ek ve Afiş Ayarları'}),
+   soz={'tb_tema_toplam': 'Kategori toplamı', 'admin_navigation.tbTema': 'Gelişmiş Tema Ayarları', 'admin_navigation.tbTemaOnek': 'Ön Ek ve Afiş Ayarları', 'admin_navigation.tbTemaKutu': 'Açılır Kutu Ayarları'}),
  'Etiket': dict(ad='Tek Etiket', ac='Konu açılırken başlıktan, insanların aramada yazdığı biçimde 4-5 anahtar kelime çıkarır ve konuya ekler.', simge='fa-tags', renk=('tags', '#4c7f1f'),
    uz=[('XF\\Service\\Thread\\CreatorService', 'TekBilgin\\Etiket\\XF\\Service\\Thread\\CreatorService')],
    ayar=[('tbEtiketAdet', 'spinbox', 'positive_integer', '5', 'min=0\nmax=10', 'Konu başına anahtar kelime', 'Üye 3 ya da daha çok etiket yazdıysa eklenmez. 0 yazılırsa eklenti durur.'), ('tbEtiketHaric', 'textbox', 'string', '89,90,91', '', 'Hariç bölümler', 'Anahtar kelime yazılmayacak bölümlerin numaraları, virgülle. RSS ile gelen haberler zaten hariçtir.')],
@@ -187,6 +201,10 @@ E = {
         deg('tb_onceki_sabit', 'thread_view', '<xf:extension id="above_messages_below_pinned"></xf:extension>', '<xf:extension id="above_messages_below_pinned"></xf:extension><xf:if is="$pinnedPost && $page == 1"><xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="ilk" /></xf:if>', 'str_replace')]),
  'Onek': dict(ad='Tek Ön Ek ve Afiş', ac='Konu ön eklerinin ve üye afişlerinin (Kurucu, Moderatör, Premium) hareketli simgeli yeni tasarımı. Her birinin rengi, simgesi ve hareketi ayarlanır.', simge='fa-bookmark', renk=('bookmark', '#e8890c'),
    sab=['tb_onek.less', 'tb_onek_simge.less'], oz=O_OZ, deg=[deg('tb_onek', 'PAGE_CONTAINER', r'#\A#', '<xf:css src="tb_onek.less" />')]),
+ 'Kutu': dict(ad='Tek Açılır Kutu', ac='Mesajlardaki açılır (gizli) kutu: kalın başlık, simge, düğme ve kutu renkleri, alt alta satırlar. Editördeki gizli metin düğmesinden eklenir.', simge='fa-caret-square-down', renk=('square-chevron-down', '#1f73b7'), dinle='sablon',
+   sab=['tb_kutu.html', 'tb_kutu.less', 'tb_kutu_pencere.html'], oz=K_OZ, bb=[('satir', '<div class="tbku-r"><span>{text}</span></div>', '<div>{text}</div>', '{text}')],
+   ayar=[('tbKutuSatir', 'spinbox', 'positive_integer', '10', 'min=1\nmax=30', 'En çok kaç alt satır eklenebilsin', '')], soz={'custom_bb_code_title.satir': 'Açılır kutu satırı', 'custom_bb_code_desc.satir': 'Açılır kutunun içindeki tek satır.', 'custom_bb_code_example.satir': '', 'custom_bb_code_output.satir': ''},
+   deg=[deg('tb_kutu', 'bb_code_tag_spoiler', '#^.*$#s', '<xf:include template="tb_kutu" />', 'preg_replace', 1000), deg('tb_kutu_pencere', 'editor_dialog_spoiler', '#^.*$#s', '<xf:include template="tb_kutu_pencere" />', 'preg_replace', 1000)]),
  'Rozet': dict(ad='Tek Rozet', ac='On başarı rozeti, özel rozetler ve zengin profil. Sayılar forumun mevcut verisinden gelir.', simge='fa-award', renk=('award', '#b52b55'), dinle='sablon',
    sab=['tb_rozet_profil.html', 'tb_rozet_mini.html', 'tb_rozet.less'], cron=('tbRozetSaatlik', 'TekBilgin\\Rozet\\Cron\\Saatlik', 'calis', 17),
    ayar=[('tbRozetMini', 'spinbox', 'integer', '4', 'min=0\nmax=10', 'Mesajda kaç rozet görünsün', '0 yazılırsa mesajlarda rozet çıkmaz.'),
@@ -207,20 +225,21 @@ for a, e in E.items():
     if 'dinle' in e: veri('code_event_listeners', [f'  <listener event_id="templater_setup" execute_order="10" callback_class="{S % a}" callback_method="{e["dinle"]}" active="1"/>'])
     veri('class_extensions', [f'  <extension from_class="{x}" to_class="{z}" execute_order="10" active="1"/>' for x, z in e.get('uz', [])])
     if 'cron' in e: i, c, m, dk = e['cron']; veri('cron', [f'  <entry entry_id="{i}" cron_class="{c}" cron_method="{m}" active="1">' + cd('{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":[%d]}' % dk) + '</entry>'])
+    veri('bb_codes', [f'  <bb_code bb_code_id="{i}" bb_code_mode="replace" has_option="no" trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0" disable_autolink="0" allow_empty="0" allow_signature="0" active="1">\n    <replace_html>{cd(h)}</replace_html>\n    <replace_html_email>{cd(m)}</replace_html_email>\n    <replace_text>{cd(t)}</replace_text>\n  </bb_code>' for i, h, m, t in e.get('bb', [])])
     soz = dict(e.get('soz', {}))
     if LUC: open(f'{K}/ikon/{a}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="7" fill="{e["renk"][1]}"/><path d="M0 40h48v1a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="#f39a16"/><g transform="translate(11.500 8) scale(1.040)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(e["renk"][0])}</g></svg>')
     if 'oz' in e:
         x = lambda v: escape(str(v), {'"': '&quot;'})
-        gad = {'Tema': 'Tek Bilgin: Gelişmiş Tema Ayarları', 'Onek': 'Tek Bilgin: Ön Ek ve Afiş'}[a]
+        gad = {'Tema': 'Tek Bilgin: Gelişmiş Tema Ayarları', 'Onek': 'Tek Bilgin: Ön Ek ve Afiş', 'Kutu': 'Tek Bilgin: Açılır Kutu'}[a]
         soz['style_prop_group.tb' + a] = gad; soz['style_prop_group_desc.tb' + a] = e['ac']
         for i, _, _, ad, ac, *_ in e['oz']: soz['style_prop.' + i] = ad; soz['style_prop_desc.' + i] = ac
-        for i, ad in {'Tema': T_VG, 'Onek': O_VG}[a].items(): soz['style_prop_vgroup.' + i] = ad
+        for i, ad in {'Tema': T_VG, 'Onek': O_VG, 'Kutu': K_VG}[a].items(): soz['style_prop_vgroup.' + i] = ad
         renk = lambda d: d if isinstance(d, dict) else {'default': d}
-        veri('style_property_groups', [f'  <style_property_group group_name="tb{a}" title="{x(gad)}" description="{x(e["ac"])}" display_order="{1 if a == "Tema" else 2}"/>'])
+        veri('style_property_groups', [f'  <style_property_group group_name="tb{a}" title="{x(gad)}" description="{x(e["ac"])}" display_order="{["Tema", "Onek", "Kutu"].index(a) + 1}"/>'])
         veri('style_properties', [f'  <style_property property_name="{o[0]}" group_name="tb{a}" title="{x(o[3])}" description="{x(o[4])}" property_type="value" value_type="{o[1]}" has_variations="{int(o[1] == "color")}" value_group="{x(o[5])}" display_order="{(n + 1) * 10}">\n    <value>{cd(json.dumps(renk(o[2]) if o[1] == "color" else o[2], ensure_ascii=False))}</value>' + (f'\n    <value_parameters>{cd(o[6])}</value_parameters>' if len(o) > 6 else '') + '\n  </style_property>' for n, o in enumerate(e['oz'])])
     if a == 'Tema':
         veri('routes', ['  <route route_type="admin" route_prefix="tb-tema" controller="TekBilgin\\Tema:Tema" context="tbTema"/>'])
-        veri('admin_navigation', [f'  <admin_navigation_entry navigation_id="{i}" parent_navigation_id="appearance" display_order="{n}" link="{l}" icon="{f}" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>' for i, n, l, f in [('tbTema', 10, 'tb-tema', 'fa-palette'), ('tbTemaOnek', 11, 'tb-tema/onek', 'fa-bookmark')]])
+        veri('admin_navigation', [f'  <admin_navigation_entry navigation_id="{i}" parent_navigation_id="appearance" display_order="{n}" link="{l}" icon="{f}" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>' for i, n, l, f in [('tbTema', 10, 'tb-tema', 'fa-palette'), ('tbTemaOnek', 11, 'tb-tema/onek', 'fa-bookmark'), ('tbTemaKutu', 12, 'tb-tema/kutu', 'fa-caret-square-down')]])
     if e.get('ayar'):
         g = 'tb' + a; veri('option_groups', [f'  <group group_id="{g}" icon="{e["simge"]}" display_order="5010" debug_only="0"/>']); soz['option_group.' + g] = e['ad']; soz['option_group_description.' + g] = e['ac']
         veri('options', [f'  <option option_id="{i}" edit_format="{b}" data_type="{t}" advanced="0">\n    <default_value>{d}</default_value>' + (f'\n    <edit_format_params>{p}</edit_format_params>' if p else '') + f'\n    <relation group_id="{g}" display_order="{(n + 1) * 10}"/>\n  </option>' for n, (i, b, t, d, p, _, _) in enumerate(e['ayar'])])
@@ -232,5 +251,6 @@ for a, e in E.items():
         with zipfile.ZipFile(f'{ZIP}/TekBilgin-{a}-1.3.0.zip', 'w', zipfile.ZIP_DEFLATED) as z:
             for d, _, f in os.walk(y): [z.write(os.path.join(d, x), 'upload/src/addons/TekBilgin/' + os.path.relpath(os.path.join(d, x), K + '/TekBilgin')) for x in sorted(f)]
             if a == 'Tema': z.write(K + '/../forum-gorunum/kategori.svg', 'upload/js/tekbilgin/bolum.svg')
+            if a == 'Kutu': [z.write(f'{K}/js/{x}', f'upload/js/tekbilgin/{x}') for x in ('kutu.svg', 'tek-kutu.js')]
             if a == 'Rozet': z.write(K + '/js/rozet.svg', 'upload/js/tekbilgin/rozet.svg')
 print('hazır')
