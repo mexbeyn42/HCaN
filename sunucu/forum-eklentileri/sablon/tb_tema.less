@@ -127,14 +127,16 @@ html[data-variation="alternate"] {
 </xf:if>
 @keyframes tbGuc { 0%, 62%, 100% { transform: none; background: #1f8fd6; opacity: .14; } 70% { transform: translateX(-10px) rotate(-22deg); background: #14a0ea; opacity: .85; } 82% { transform: translateX(-10px) rotate(180deg); background: #e02b3c; opacity: .85; } 92% { transform: translateX(-4px) rotate(360deg); background: #3d444d; opacity: .5; } 99.9% { transform: rotate(360deg); background: #1f8fd6; opacity: .14; } }
 <xf:if is="property('tbTekSatir')">
-html[data-template^="thread_view"] .p-body-header { padding: 7px 44px 7px 10px !important; border-radius: 8px; border-left-width: 4px; }
-html[data-template^="thread_view"] .p-title { display: block; min-width: 0; }
-html[data-template^="thread_view"] .p-title-value { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 22px; .xgt_onek_tasarim { vertical-align: middle; } }
-html[data-template^="thread_view"] .p-body-header:after { right: 6px; width: 26px; height: 26px; margin-top: -13px; }
+html[data-template^="thread_view"] .p-body-header { display: flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 5px 44px 5px 10px !important; border-radius: 0; }
+html[data-template^="thread_view"] .p-title { display: block; flex: 1 1 auto; min-width: 0; margin: 0; }
+html[data-template^="thread_view"] .p-title-value { display: block; overflow: hidden; margin: 0; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 600; height: 24px; line-height: 24px; .label-append { display: none; } .xgt_onek_tasarim { display: inline-flex; align-items: center; box-sizing: border-box; height: 18px; margin: 3px 5px 3px 0; padding-top: 0; padding-bottom: 0; vertical-align: top; line-height: 1; } }
+html[data-template^="thread_view"] .p-body-header:after { right: 8px; width: 24px; height: 24px; margin-top: -12px; }
 @media (hover: none) { html[data-template^="thread_view"] .p-title-value:hover { white-space: normal; } }
 </xf:if>
-.message-attribution-main { min-width: 0; }
-.tbi-l { display: flex !important; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 12px; line-height: 22px; white-space: nowrap; a:not(.username) { color: inherit; } img { display: block; } .tbs { width: 14px; height: 14px; vertical-align: -2px; } }
+.message--post .message-attribution { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; &:before, &:after { display: none !important; } }
+.message--post .message-attribution-main, .message--post .message-attribution-opposite { display: flex; align-items: center; float: none; min-width: 0; margin: 0; padding: 0; line-height: 24px; > li { display: flex; align-items: center; margin: 0; &:before { display: none; } } }
+.message--post .message-attribution-opposite { flex: 0 0 auto; gap: 12px; margin-left: auto; color: @xf-textColor; a { display: flex; align-items: center; margin: 0; color: inherit; } .u-hidden { display: none; } }
+.message--post .tbi-l { flex-wrap: wrap; gap: 0 10px; font-size: 12px; white-space: nowrap; > a, > span { display: flex; align-items: center; height: 24px; color: @xf-textColor; } > .username { color: inherit; } img { display: block; } .tbs { flex: 0 0 15px; width: 15px; height: 15px; margin: 0 4px 0 0; color: @xf-textColor; stroke-width: 2.5; } }
 // ---- Mesajın yanındaki üye alanı (geniş ekran): alt alta, iki kenarı eşit
 @media (min-width: 651px) { .message:not(.message--forceColumns) .message-userDetails .userBanner.tbo { display: flex !important; justify-content: center; box-sizing: border-box; width: 112px; height: 24px; margin: 4px auto 0; line-height: 24px; } }
 // ---- Profil
@@ -183,7 +185,8 @@ html[data-template="member_view"] .p-body-header { display: none; }
 @media (max-width: 800px) { .tbo-i { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
 // ---- Moderasyon
 .tbm-n { display: inline-block; min-width: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: #d3222a; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
-.p-nav .p-nav-menuTrigger { position: relative; overflow: visible; }
+.p-nav .p-nav-menuTrigger { position: relative; overflow: visible; margin-left: 0; }
+.p-nav .p-nav-menuTrigger + .p-nav-smallLogo { margin-left: 1px; }
 .p-nav-menuTrigger .tbm-n { position: absolute; right: -7px; top: 0; min-width: 16px; padding: 0 4px; font-size: 10px; line-height: 16px; }
 .tbm-d > .p-navEl-link { font-weight: 700; color: inherit; }
 .p-nav .p-nav-opposite .p-navgroup-link.badgeContainer--highlighted:after { background: #d3222a; color: #fff; }
