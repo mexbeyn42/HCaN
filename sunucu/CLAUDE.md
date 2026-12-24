@@ -19,7 +19,7 @@
 - `kisisel/` ortak betik (halka, geçiş, renk) · `tek-download/` dosya kartları · `kalkan/` bot koruması ve yönetim paneli
 - `seo-reklam/` arama başlıkları (`bolumler.json`) ve reklamlar · `blog-yazar/` forum konularından blog yazısı · `uygulamalar/`, `indir` sayfası ve APK
 
-- `forum-gorunum/` bölüm listesi, alt kısım, gri simgeler (`gri/`: ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · `giris.html` Bilgin giriş ekranının kopyası (uygulamadaki ekran değişirse yenilenir)
+- `forum-gorunum/` bölüm listesi, alt kısım (`alt.html`; blogun pars-footer-1.php dosyası bundan üretilir), gri simgeler (`gri/`: ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · `giris.html` Bilgin giriş ekranının kopyası (uygulamadaki ekran değişirse yenilenir)
 - Dış betikler (reklam, sayaç) `kisisel/on.js` içindeki `tb3` ile ilk dokunuşta ya da 7 saniye sonra iner.
 
 ## Durum (24 Aralık 2026)

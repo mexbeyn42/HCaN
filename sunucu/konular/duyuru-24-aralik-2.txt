@@ -3,7 +3,7 @@ Bir önceki duyurudan sonra yapılanların hepsi, önceki ve sonraki hâlleriyle
 [HEADING=2]1. Forum bölüm listesi[/HEADING]
 [TABLE]
 [TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
-[TR][TD]Renkli ve farklı boylarda simgeler, her satırda uzun açıklama ve etiketler vardı.[/TD][TD]Simgeler aynı şekilde kaldı, gri ve siyah oldu. Her satırda bölüm adı, konu, mesaj ve görüntülenme sayısı var.[/TD][/TR]
+[TR][TD]Renkli ve farklı boylarda simgeler, her satırda uzun açıklama ve etiketler vardı.[/TD][TD]Simgeler aynı şekilde kaldı, gri ve siyah oldu. Her kategori kendi simgesi ve açıklamasıyla başlıyor. Satırlarda açıklama, konu ve mesaj sayısı ile son mesaj aynı hizada.[/TD][/TR]
 [TR][TD]Alt bölümler listede görünmüyordu.[/TD][TD]Alt bölümler bağlı olduğu bölümün altında yazıyor.[/TD][/TR]
 [/TABLE]
 @1@
@@ -11,7 +11,7 @@ Bir önceki duyurudan sonra yapılanların hepsi, önceki ve sonraki hâlleriyle
 [HEADING=2]2. Sayfanın alt kısmı[/HEADING]
 [TABLE]
 [TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
-[TR][TD]Beş küçük bağlantı vardı.[/TD][TD]Rehberler, dosyalar ve ROM, Tek Bilgin siteleri, kurallar ve takip düğmeleri düzenli sütunlarda.[/TD][/TR]
+[TR][TD]Beş küçük bağlantı vardı.[/TD][TD]Rehberler, dosyalar ve ROM, Tek Bilgin siteleri, kurallar ve takip düğmeleri düzenli sütunlarda. Blogun alt kısmı da aynı.[/TD][/TR]
 [/TABLE]
 @2@
 
