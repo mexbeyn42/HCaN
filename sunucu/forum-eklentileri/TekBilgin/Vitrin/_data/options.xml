@@ -39,23 +39,27 @@ son=Son mesaj</edit_format_params>
     <default_value>0</default_value>
     <relation group_id="tbVitrin" display_order="60"/>
   </option>
+  <option option_id="tbVitrinSabitUst" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbVitrin" display_order="70"/>
+  </option>
   <option option_id="tbVitrinBaslik" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbVitrin" display_order="70"/>
+    <relation group_id="tbVitrin" display_order="80"/>
   </option>
   <option option_id="tbVitrinKapat" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>0</default_value>
-    <relation group_id="tbVitrin" display_order="80"/>
+    <relation group_id="tbVitrin" display_order="90"/>
   </option>
   <option option_id="tbVitrinHatirla" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>0</default_value>
-    <relation group_id="tbVitrin" display_order="90"/>
+    <relation group_id="tbVitrin" display_order="100"/>
   </option>
   <option option_id="tbVitrinYenile" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
     <default_value>0</default_value>
     <edit_format_params>min=0
 max=3600
 step=30</edit_format_params>
-    <relation group_id="tbVitrin" display_order="100"/>
+    <relation group_id="tbVitrin" display_order="110"/>
   </option>
 </options>

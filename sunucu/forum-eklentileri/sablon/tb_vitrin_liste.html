@@ -19,11 +19,14 @@
 	<xf:if is="property('tbVBaslik')">
 		<div class="tbv-u" aria-hidden="true"><xf:if is="property('tbVResim')"><span class="tbv-a"></span></xf:if><span class="tbv-b">Konu</span><xf:if is="property('tbVSonYazan')"><span class="tbv-y">Son yazan</span></xf:if><xf:if is="property('tbVBolum')"><span class="tbv-f">Bölüm</span></xf:if><xf:if is="property('tbVTarih')"><span class="tbv-t">Tarih</span></xf:if><xf:if is="property('tbVCevap')"><span class="tbv-n">Cevap</span></xf:if><xf:if is="property('tbVOkunma')"><span class="tbv-n">Okunma</span></xf:if></div>
 	</xf:if>
+	<xf:set var="$sabitAyrac" value="{{ $s.tur == 'yeni_konu' || $s.tur == 'yeni_mesaj' }}" />
+	<xf:set var="$oncekiSabit" value="{{ false }}" />
 	<ol class="tbv-l">
 		<xf:foreach loop="$l" value="$t">
+			<xf:if is="$sabitAyrac && $oncekiSabit && !$t.sticky"><li class="tbv-ayrac" aria-hidden="true"></li></xf:if>
 			<xf:set var="$yeni" value="{{ $xf.visitor.user_id && $t.isUnread() }}" />
 			<xf:set var="$on" value="{{ $xf.options.tbVitrinOnizle && $t.canPreview() }}" />
-			<li class="{{ $yeni ? 'is-yeni' : '' }}" data-konu="{$t.thread_id}">
+			<li class="{{ $yeni ? 'is-yeni' : '' }}{{ ($sabitAyrac && $t.sticky) ? ' is-sabit' : '' }}" data-konu="{$t.thread_id}">
 				<xf:if is="property('tbVResim')"><span class="tbv-a"><xf:avatar user="$t.User" size="s" defaultname="{$t.username}" /><xf:if is="property('tbVOnline') && $t.User && $t.User.isOnline()"><i class="tbv-o" title="Çevrim içi"></i></xf:if></span></xf:if>
 				<div class="tbv-b">
 					<a href="{{ ($hedef == 'son' && $xf.visitor.user_id) ? link('threads/post', $t, {'post_id': $t.last_post_id}) : (($hedef == 'yeni' && $yeni) ? link('threads/unread', $t) : link('threads', $t)) }}"{{ $t.isSearchEngineIndexable() ? '' : ' rel="nofollow"' }} data-xf-init="{{ $on ? 'preview-tooltip' : '' }}" data-preview-url="{{ $on ? link('threads/preview', $t) : '' }}"><xf:if is="property('tbVOnek')">{{ prefix('thread', $t) }}</xf:if>{$t.title}</a>
@@ -35,6 +38,7 @@
 				<xf:if is="property('tbVCevap')"><span class="tbv-n" title="Cevap">{$t.reply_count|number_short}</span></xf:if>
 				<xf:if is="property('tbVOkunma')"><span class="tbv-n" title="Okunma">{$t.view_count|number_short}</span></xf:if>
 			</li>
+			<xf:set var="$oncekiSabit" value="{{ $sabitAyrac && $t.sticky }}" />
 		</xf:foreach>
 	</ol>
 </xf:if>

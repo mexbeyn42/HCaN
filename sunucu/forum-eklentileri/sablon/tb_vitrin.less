@@ -21,6 +21,11 @@
 .tbv { --tbv-r: {$satir}px; --tbv-n: {$adet}; }
 .tbv-p { <xf:if is="property('tbVBoy')">max-height: calc(var(--tbv-r) * var(--tbv-n)); overflow-y: auto; overscroll-behavior: auto; scroll-snap-type: y proximity;</xf:if> {{ property('tbVKaydir') ? 'scrollbar-width: thin;' : 'scrollbar-width: none;' }} font-size: {{ property('tbVPunto') ?: 13 }}px; line-height: 1.2; }
 .tbv-p { margin: 0; padding: 0; list-style: none; }
+.tbv-l .tbv-ayrac{list-style:none;height:0;margin:5px 0;padding:0;border-top:2px solid @xf-borderColorHeavy;position:relative}
+.tbv-l .tbv-ayrac:before{content:"Yeni konular";position:absolute;top:-9px;left:12px;padding:0 6px;font-size:11px;color:@xf-textColorMuted;background:@xf-contentBg}
+.tbv-l li.is-sabit{position:relative}
+.tbv-l li.is-sabit:before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:@xf-textColorAttention}
+.tbv-l li.is-sabit .tbv-b>a:first-child{font-weight:600}
 .tbv-l { margin: 0; padding: 0; list-style: none; counter-reset: tbv; }
 .tbv-l > li, .tbv-u {
 	display: grid; grid-template-columns: var(--tbv-c); align-items: stretch; border-bottom: 1px solid @xf-tbVSatirCizgi;

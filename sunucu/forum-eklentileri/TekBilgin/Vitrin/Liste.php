@@ -112,19 +112,21 @@ class Liste
 			return self::sayilar($sql . self::kosul($a) . ' ORDER BY t.last_post_date DESC LIMIT ' . $kac);
 		}
 		$yeni = in_array($tur, ['yeni_konu', 'yeni_mesaj', 'cevapsiz'], true);
-		$ad = $tur . $kac . '-' . md5(json_encode($a)) . ($yeni ? '-' . (int) $db->fetchOne('SELECT MAX(post_id) FROM xf_post') : '');
+		$sabitUst = !empty(\XF::options()->tbVitrinSabitUst) && in_array($tur, ['yeni_konu', 'yeni_mesaj'], true);
+		$ad = $tur . $kac . ($sabitUst ? 's' : '') . '-' . md5(json_encode($a)) . ($yeni ? '-' . (int) $db->fetchOne('SELECT MAX(post_id) FROM xf_post') : '');
 		$sure = $yeni ? 120 : ($tur === 'rastgele' ? 3600 : ($tur === 'one_cikan' ? 120 : 900));
-		return self::sakla($ad, $sure, function () use ($tur, $a, $kac)
+		return self::sakla($ad, $sure, function () use ($tur, $a, $kac, $sabitUst)
 		{
 			$k = self::kosul($a);
 			$gun = (int) $a['gun'];
 			$t = \XF::$time;
 			$once = $gun ? ' AND t.post_date > ' . ($t - $gun * 86400) : '';
 			$bas = 'SELECT t.thread_id FROM xf_thread t WHERE 1 = 1';
+			$ss = $sabitUst ? 't.sticky DESC, ' : '';
 			switch ($tur)
 			{
-				case 'yeni_konu': $q = "$bas$k ORDER BY t.post_date DESC"; break;
-				case 'yeni_mesaj': $q = "$bas$k ORDER BY t.last_post_date DESC"; break;
+				case 'yeni_konu': $q = "$bas$k ORDER BY {$ss}t.post_date DESC"; break;
+				case 'yeni_mesaj': $q = "$bas$k ORDER BY {$ss}t.last_post_date DESC"; break;
 				case 'cevapsiz': $q = "$bas AND t.reply_count = 0 AND t.discussion_open = 1$k ORDER BY t.post_date DESC"; break;
 				case 'cok_mesaj': $q = "$bas AND t.reply_count > 0$once$k ORDER BY t.reply_count DESC, t.thread_id DESC"; break;
 				case 'cok_tepki': $q = "$bas AND t.first_post_reaction_score > 0$once$k ORDER BY t.first_post_reaction_score DESC, t.thread_id DESC"; break;
