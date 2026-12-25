@@ -1,0 +1,44 @@
+<xf:title>Konu Botu</xf:title>
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('tb-bot/add') }}" icon="add" overlay="true">Kaynak ekle</xf:button>
+		<xf:button href="{{ link('options/groups', {'group_id': 'tbBot'}) }}" icon="cog">Ayarlar</xf:button>
+	</div>
+</xf:pageaction>
+<xf:if is="!$anahtar"><div class="blockMessage blockMessage--error">Gemini anahtarı girilmemiş. Ayarlar sayfasından ekleyin.</div></xf:if>
+<div class="block"><div class="block-container"><div class="block-body">
+	<xf:formrow label="Durum">{{ $acik ? 'Açık' : 'Kapalı' }}, {{ $onay ? 'konular onayınızı bekler' : 'konular kendiliğinden yayınlanır' }}</xf:formrow>
+	<xf:formrow label="Bugünkü saatler">{{ $saatler ?: 'Yok' }}</xf:formrow>
+</div></div></div>
+<xf:form action="{{ link('tb-bot/toggle') }}" class="block" ajax="true">
+	<div class="block-container">
+		<h2 class="block-header">Kaynaklar</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:foreach loop="$kaynaklar" value="$k">
+					<xf:datarow>
+						<xf:main href="{{ link('tb-bot/edit', $k) }}" label="{$k.baslik}" hint="{{ $k.Forum ? $k.Forum.Node.title : 'Bölümü bot seçer' }}" explain="{$k.adres}{{ $k.durum ? ' · ' . $k.durum : '' }}" />
+						<xf:toggle name="aktif[{$k.kaynak_id}]" selected="{$k.aktif}" class="dataList-cell--separated" submit="true" tooltip="Kaynağı aç ya da kapat" />
+						<xf:delete href="{{ link('tb-bot/delete', $k) }}" />
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+		</div>
+	</div>
+</xf:form>
+<xf:form action="{{ link('tb-bot/simdi') }}" class="block" ajax="true"><xf:button type="submit" class="button--primary" icon="add">Şimdi bir konu hazırla</xf:button></xf:form>
+<xf:if is="$isler is not empty">
+	<div class="block"><div class="block-container">
+		<h2 class="block-header">Son konular</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:foreach loop="$isler" value="$i">
+					<xf:datarow>
+						<xf:main href="{{ $i.thread_id ? link_type('public', 'threads', $i) : $i.adres }}" target="_blank" label="{{ $i.baslik ?: $i.kaynak_baslik }}" hint="{$i.ad}{{ $i.ozgunluk ? ' · özgünlük ' . $i.ozgunluk : '' }}" explain="{$i.bilgi}" />
+						<xf:cell class="dataList-cell--min"><xf:date time="{$i.tarih}" /></xf:cell>
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+		</div>
+	</div></div>
+</xf:if>

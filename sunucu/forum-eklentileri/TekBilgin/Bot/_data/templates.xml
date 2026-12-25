@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="alert_thread_tb_bot_onay" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu hazır, onayınızı bekliyor: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a>]]></template>
+  <template type="public" title="alert_thread_tb_bot_yayin" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu yayınlandı: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a>]]></template>
+  <template type="public" title="push_thread_tb_bot_onay" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu hazır, onayınızı bekliyor: {$content.title}
+<push:url>{{ link('canonical:threads', $content) }}</push:url>]]></template>
+  <template type="public" title="push_thread_tb_bot_yayin" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu yayınlandı: {$content.title}
+<push:url>{{ link('canonical:threads', $content) }}</push:url>]]></template>
+  <template type="admin" title="tb_bot_yonet" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Konu Botu</xf:title>
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('tb-bot/add') }}" icon="add" overlay="true">Kaynak ekle</xf:button>
+		<xf:button href="{{ link('options/groups', {'group_id': 'tbBot'}) }}" icon="cog">Ayarlar</xf:button>
+	</div>
+</xf:pageaction>
+<xf:if is="!$anahtar"><div class="blockMessage blockMessage--error">Gemini anahtarı girilmemiş. Ayarlar sayfasından ekleyin.</div></xf:if>
+<div class="block"><div class="block-container"><div class="block-body">
+	<xf:formrow label="Durum">{{ $acik ? 'Açık' : 'Kapalı' }}, {{ $onay ? 'konular onayınızı bekler' : 'konular kendiliğinden yayınlanır' }}</xf:formrow>
+	<xf:formrow label="Bugünkü saatler">{{ $saatler ?: 'Yok' }}</xf:formrow>
+</div></div></div>
+<xf:form action="{{ link('tb-bot/toggle') }}" class="block" ajax="true">
+	<div class="block-container">
+		<h2 class="block-header">Kaynaklar</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:foreach loop="$kaynaklar" value="$k">
+					<xf:datarow>
+						<xf:main href="{{ link('tb-bot/edit', $k) }}" label="{$k.baslik}" hint="{{ $k.Forum ? $k.Forum.Node.title : 'Bölümü bot seçer' }}" explain="{$k.adres}{{ $k.durum ? ' · ' . $k.durum : '' }}" />
+						<xf:toggle name="aktif[{$k.kaynak_id}]" selected="{$k.aktif}" class="dataList-cell--separated" submit="true" tooltip="Kaynağı aç ya da kapat" />
+						<xf:delete href="{{ link('tb-bot/delete', $k) }}" />
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+		</div>
+	</div>
+</xf:form>
+<xf:form action="{{ link('tb-bot/simdi') }}" class="block" ajax="true"><xf:button type="submit" class="button--primary" icon="add">Şimdi bir konu hazırla</xf:button></xf:form>
+<xf:if is="$isler is not empty">
+	<div class="block"><div class="block-container">
+		<h2 class="block-header">Son konular</h2>
+		<div class="block-body">
+			<xf:datalist>
+				<xf:foreach loop="$isler" value="$i">
+					<xf:datarow>
+						<xf:main href="{{ $i.thread_id ? link_type('public', 'threads', $i) : $i.adres }}" target="_blank" label="{{ $i.baslik ?: $i.kaynak_baslik }}" hint="{$i.ad}{{ $i.ozgunluk ? ' · özgünlük ' . $i.ozgunluk : '' }}" explain="{$i.bilgi}" />
+						<xf:cell class="dataList-cell--min"><xf:date time="{$i.tarih}" /></xf:cell>
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+		</div>
+	</div></div>
+</xf:if>
+]]></template>
+  <template type="admin" title="tb_bot_kaynak" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>{{ $k.isInsert() ? 'Kaynak ekle' : 'Kaynağı düzenle: ' . $k.baslik }}</xf:title>
+<xf:form action="{{ link('tb-bot/save', $k) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="baslik" value="{$k.baslik}" maxlength="80" label="Ad" required="true" />
+			<xf:textboxrow name="adres" value="{$k.adres}" maxlength="500" dir="ltr" label="Adres" required="true" explain="Sitenin ya da bir bölümünün adresi. WordPress siteleri ve RSS akışı olanlar okunur." />
+			<xf:selectrow name="node_id" value="{$k.node_id}" label="Forum bölümü"><xf:option value="0">Bot konuya göre seçsin</xf:option><xf:options source="$bolumler" /></xf:selectrow>
+			<xf:numberboxrow name="gunluk" value="{$k.gunluk}" min="0" max="50" label="Bu kaynaktan günde en çok" explain="0 yazılırsa sınır yok, genel günlük sayı geçerlidir." />
+			<xf:checkboxrow><xf:option name="aktif" selected="$k.aktif" label="Kaynak açık" /></xf:checkboxrow>
+		</div>
+		<xf:submitrow icon="save" />
+	</div>
+</xf:form>
+]]></template>
+</templates>

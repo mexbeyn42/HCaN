@@ -1,0 +1,139 @@
+<?php
+
+namespace TekBilgin\Bot;
+
+/** Kaynak siteyi okur: önce WordPress arayüzü, yoksa RSS. Yalnız yazıyı ve bağlantıları alır, resim almaz. */
+class Oku
+{
+	/** Hesap kilidi aşma, kırık yazılım, indirim ve reklam yazıları alınmaz. */
+	public const YASAK = '~\b(frp|imei|mdm|icloud (?:bypass|unlock)|crack(?:ed)?|keygen|mod(?:ded)? apk|pirated?|torrent|keybox|spoof\w*|coupons?|deals?|discount|giveaway|sponsored|casino|betting|vpn deal|spy(?:ing)?|hack someone)\b~i';
+
+	protected static function al(string $u, int $sinir = 6000000): ?string
+	{
+		$r = \XF::app()->http()->reader()->getUntrusted($u, ['time' => 20, 'bytes' => $sinir], null, ['headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; TekBilginBot/1.0; +https://www.tkbilgin.com/forum/)']], $h);
+		return $r && $r->getStatusCode() === 200 ? (string) $r->getBody() : null;
+	}
+
+	/** @return array<int,array{adres:string,baslik:string,wp:int}> en yeniden eskiye */
+	public static function liste(string $adres, int $sayfa, int $gun): array
+	{
+		$p = parse_url($adres);
+		$kok = $p['scheme'] . '://' . $p['host'];
+		$sonra = gmdate('Y-m-d\TH:i:s', \XF::$time - max(1, $gun) * 86400);
+		$bol = array_values(array_filter(explode('/', trim($p['path'] ?? '', '/'))));
+		$ek = '';
+		if ($bol)
+		{
+			$k = json_decode((string) self::al("$kok/wp-json/wp/v2/categories?_fields=id&slug=" . rawurlencode(end($bol))), true);
+			$ek = !empty($k[0]['id']) ? '&categories=' . (int) $k[0]['id'] : null;
+		}
+		if ($ek !== null)
+		{
+			$l = json_decode((string) self::al("$kok/wp-json/wp/v2/posts?_fields=id,link,title&per_page=50&page=$sayfa&after=$sonra$ek"), true);
+			if (is_array($l) && isset($l[0]['link']))
+			{
+				return array_map(fn($x) => ['adres' => $x['link'], 'baslik' => self::duz($x['title']['rendered'] ?? ''), 'wp' => (int) $x['id']], $l);
+			}
+		}
+		if ($sayfa > 1)
+		{
+			return [];
+		}
+		foreach ([$adres, rtrim($adres, '/') . '/feed/'] AS $u)
+		{
+			$x = @simplexml_load_string((string) self::al($u), 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
+			$l = [];
+			foreach ($x ? ($x->channel->item ?? $x->entry ?? []) : [] AS $i)
+			{
+				$a = trim((string) $i->link) ?: (string) ($i->link['href'] ?? '');
+				$t = strtotime((string) ($i->pubDate ?: $i->updated)) ?: \XF::$time;
+				if (parse_url($a, PHP_URL_HOST) && $t > \XF::$time - $gun * 86400)
+				{
+					$l[] = ['adres' => $a, 'baslik' => self::duz((string) $i->title), 'wp' => 0];
+				}
+			}
+			if ($l)
+			{
+				return $l;
+			}
+		}
+		return [];
+	}
+
+	/** @return ?array{metin:string,baglanti:array<int,array{0:string,1:string}>} */
+	public static function yazi(string $adres, int $wp): ?array
+	{
+		$p = parse_url($adres);
+		$h = null;
+		if ($wp)
+		{
+			$j = json_decode((string) self::al("{$p['scheme']}://{$p['host']}/wp-json/wp/v2/posts/$wp?_fields=content"), true);
+			$h = $j['content']['rendered'] ?? null;
+		}
+		if (!$h)
+		{
+			$s = (string) self::al($adres);
+			$h = preg_match('~<article\b.*?</article>~is', $s, $m) || preg_match('~<main\b.*?</main>~is', $s, $m) ? $m[0] : $s;
+		}
+		return trim((string) $h) === '' ? null : self::coz($h, $p['host']);
+	}
+
+	public static function duz(string $h): string
+	{
+		return trim(preg_replace('~\s+~u', ' ', html_entity_decode(strip_tags($h), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+	}
+
+	protected static function coz(string $h, string $host): array
+	{
+		$d = new \DOMDocument();
+		@$d->loadHTML('<?xml encoding="utf-8"?><div>' . $h . '</div>', LIBXML_NONET | LIBXML_NOERROR);
+		$b = [];
+		$kok = preg_replace('~^www\.~', '', $host);
+		$gez = function (\DOMNode $n) use (&$gez, &$b, $kok): string
+		{
+			if ($n instanceof \DOMText)
+			{
+				return preg_replace('~\s+~u', ' ', $n->data);
+			}
+			$ad = strtolower($n->nodeName);
+			if (in_array($ad, ['script', 'style', 'noscript', 'img', 'figure', 'iframe', 'form', 'nav', 'aside', 'svg', 'button', 'ins', 'footer'], true))
+			{
+				return '';
+			}
+			if ($ad === 'pre')
+			{
+				return "\n```\n" . trim($n->textContent) . "\n```\n";
+			}
+			$t = '';
+			foreach ($n->childNodes AS $c)
+			{
+				$t .= $gez($c);
+			}
+			switch ($ad)
+			{
+				case 'h1': case 'h2': case 'h3': case 'h4': return "\n\n## " . trim($t) . "\n";
+				case 'p': case 'div': case 'blockquote': case 'tr': case 'table': case 'ul': case 'ol': return "\n" . $t . "\n";
+				case 'td': case 'th': return trim($t) . ' | ';
+				case 'li': return "\n- " . trim($t);
+				case 'br': return "\n";
+				case 'code': return '`' . trim($t) . '`';
+				case 'a':
+					$u = trim($n->getAttribute('href'));
+					$ev = preg_replace('~^www\.~', '', (string) parse_url($u, PHP_URL_HOST));
+					if (preg_match('~^https?://~i', $u) && $ev !== $kok && !preg_match('~(^|\.)(facebook|twitter|x|instagram|pinterest|t|telegram|whatsapp|bit|amzn|amazon|linktr|tinyurl|adf|go\.\w+)\.(com|me|ly|to|ee|co|link)$~i', $ev) && !preg_match('~[?&](aff|ref|affiliate|utm_\w+|tag)=~i', $u) && count($b) < 40)
+					{
+						$k = array_search($u, array_column($b, 0), true);
+						if ($k === false)
+						{
+							$b[] = [$u, trim($t)];
+							$k = count($b) - 1;
+						}
+						return $t . ' {B' . ($k + 1) . '}';
+					}
+			}
+			return $t;
+		};
+		$t = trim(preg_replace(['~[ \t]+~', '~ ?\n ?~', '~\n{3,}~'], [' ', "\n", "\n\n"], $gez($d->documentElement ?? $d)));
+		return ['metin' => mb_substr($t, 0, 26000), 'baglanti' => $b];
+	}
+}

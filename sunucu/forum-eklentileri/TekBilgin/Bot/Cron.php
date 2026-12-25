@@ -1,0 +1,21 @@
+<?php
+
+namespace TekBilgin\Bot;
+
+class Cron
+{
+	public static function bak()
+	{
+		$o = \XF::options();
+		$db = \XF::db();
+		if (!empty($o->tbKbAcik) && !$db->fetchOne("SELECT 1 FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'ac') LIMIT 1") && ($d = Zaman::bekleyen()))
+		{
+			\XF::app()->jobManager()->enqueueUnique('tbBot', Job\Hazirla::class, ['dilim' => $d], false);
+			return;
+		}
+		if ($db->fetchOne("SELECT 1 FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'ac') AND sonraki <= ? LIMIT 1", \XF::$time))
+		{
+			\XF::app()->jobManager()->enqueueUnique('tbBot', Job\Hazirla::class, [], false);
+		}
+	}
+}

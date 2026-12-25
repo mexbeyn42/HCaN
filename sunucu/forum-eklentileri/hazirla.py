@@ -1,4 +1,4 @@
-"""Dokuz forum eklentisinin _data dosyalarını, simgelerini ve kurulum zip'lerini üretir. Kullanım: python3 hazirla.py [zip klasörü] [lucide klasörü]
+"""Forum eklentisinin _data dosyalarını, simgelerini ve kurulum zip'lerini üretir. Kullanım: python3 hazirla.py [zip klasörü] [lucide klasörü]
 Kod: TekBilgin/<Ad>/*.php · şablonlar: sablon/ · bu dosya: eklenti bilgisi, şablon değişiklikleri, ayarlar."""
 from xml.sax.saxutils import escape
 import json, os, re, sys, zipfile
@@ -329,6 +329,28 @@ E.update({
      ('tbBgDugme', 'textbox', 'string', 'giriş yap ya da üye ol', '', 'Yazının sonundaki bağlantı', '')],
    rota=[('public', 'yonlendirme', '', 'TekBilgin\\Baglanti:Git', 'forums')], nav=[]),
 })
+E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Gemini ile sıfırdan Türkçe konu yazar, kapak ve özet görsellerini çizer, konuyu doğru bölüme açar. Onaylı ya da kendiliğinden yayın.', simge='fa-robot', renk=('pen-line', '#0f766e'),
+  sab=['alert_thread_tb_bot_onay.html', 'alert_thread_tb_bot_yayin.html', 'push_thread_tb_bot_onay.html', 'push_thread_tb_bot_yayin.html'], asab=['tb_bot_yonet.html', 'tb_bot_kaynak.html'],
+  uz=[('XF\\Service\\Thread\\ApproverService', 'TekBilgin\\Bot\\XF\\Service\\Thread\\ApproverService')], cron=('tbBot', 'TekBilgin\\Bot\\Cron', 'bak', list(range(3, 60, 5))),
+  rota=[('admin', 'tb-bot', ':int<kaynak_id,baslik>/', 'TekBilgin\\Bot:Bot', 'tbBot')], nav=[('tbBot', 'content', 15, 'tb-bot', 'fa-robot', 'option', 'Konu Botu')],
+  ayar=[('tbKbAcik', 'onoff', 'boolean', '0', '', 'Bot açık olsun', 'Kapalıyken yalnız "Şimdi bir konu hazırla" düğmesi çalışır.'),
+    ('tbKbYayin', 'radio', 'string', 'onay', 'onay=Önce ben onaylayayım (bildirim gelir)\notomatik=Kendiliğinden yayınlansın', 'Yayın', 'Onayda bekleyen konuyu yalnız yöneticiler görür. Konuyu açıp "Onayla" düğmesine basınca yayınlanır.'),
+    ('tbKbGunluk', 'spinbox', 'positive_integer', '5', 'min=1\nmax=24', 'Günde kaç konu', ''),
+    ('tbKbSaatIlk', 'spinbox', 'positive_integer', '9', 'min=0\nmax=23', 'İlk konu en erken saat', 'Konular iki saatin arasına eşit yayılır. 24 saate yaymak için 0 ve 24 yazın.'),
+    ('tbKbSaatSon', 'spinbox', 'positive_integer', '21', 'min=1\nmax=24', 'Son konu en geç saat', ''),
+    ('tbKbSaatler', 'textbox', 'string', '', '', 'Kesin saatler', 'Doluysa yukarıdaki üç ayar yerine bunlar geçerlidir. Örnek: 10:00, 13:30, 19:15'),
+    ('tbKbYazar', 'username', 'string', 'CaN', '', 'Konuları açan kullanıcı', 'Bildirim de bu kullanıcıya gelir.'),
+    ('tbKbUzun', 'radio', 'string', 'uzun', 'orta=Orta (600-800 kelime)\nuzun=Uzun (1000-1400 kelime)\ncok=Çok uzun (1500-2000 kelime)', 'Konu uzunluğu', ''),
+    ('tbKbGorsel', 'radio', 'string', 'cizim', 'cizim=Bot çizsin (ücretsiz)\ngemini=Kapağı Gemini üretsin (ücretli kota ister, olmazsa bot çizer)\nyok=Resim olmasın', 'Görseller', ''),
+    ('tbKbDosya', 'onoff', 'boolean', '1', '', 'Gerekli dosyalar konuya yüklensin', "Yalnız GitHub'da açık kaynak lisansıyla yayınlanan araçların resmî son sürümü alınır. Diğerleri resmî bağlantı olarak yazılır."),
+    ('tbKbDosyaBoy', 'spinbox', 'positive_integer', '60', 'min=1\nmax=300', 'En büyük dosya (MB)', ''),
+    ('tbKbKaynak', 'onoff', 'boolean', '1', '', 'Konunun sonunda kaynak bağlantısı olsun', ''),
+    ('tbKbOzgun', 'spinbox', 'positive_integer', '70', 'min=40\nmax=95', 'En düşük özgünlük puanı', 'Altında kalan konu yeniden yazılır, yine olmazsa atlanır.'),
+    ('tbKbYas', 'spinbox', 'positive_integer', '365', 'min=7\nmax=3650', 'En eski kaynak yazı (gün)', ''),
+    ('tbKbHaric', 'textbox', 'string', '2,3,4,45,54,12,42,52,56,89,90,91', '', 'Botun konu açmayacağı bölümler', 'Bölüm numaraları, virgülle.'),
+    ('tbKbAnahtar', 'textbox', 'string', '', '', 'Gemini anahtarı', ''),
+    ('tbKbModel', 'textbox', 'string', 'gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash, gemini-3.5-flash-lite', '', 'Yazı modelleri', 'Sırayla denenir; birinin kotası dolarsa öbürüne geçer.'),
+    ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', '')])
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 for a, e in E.items():
@@ -340,7 +362,7 @@ for a, e in E.items():
     veri('template_modifications', [f'  <modification type="{d.get("tip", "public")}" template="{d["t"]}" modification_key="{d["k"]}" description="[{e["ad"]}]" execution_order="{d["no"]}" enabled="1" action="{d["is_"]}">\n    <find>{cd(d["bul"])}</find>\n    <replace>{cd(d["yeni"])}</replace>\n  </modification>' for d in e.get('deg', [])])
     if 'dinle' in e: veri('code_event_listeners', [f'  <listener event_id="templater_setup" execute_order="10" callback_class="{S % a}" callback_method="{e["dinle"]}" active="1"/>'] + [f'  <listener event_id="{x}" execute_order="10" callback_class="{S % a}" callback_method="{m}" hint="{h}" active="1"/>' for x, m, h in e.get('dinle2', [])])
     veri('class_extensions', [f'  <extension from_class="{x}" to_class="{z}" execute_order="10" active="1"/>' for x, z in e.get('uz', [])])
-    if 'cron' in e: i, c, m, dk = e['cron']; veri('cron', [f'  <entry entry_id="{i}" cron_class="{c}" cron_method="{m}" active="1">' + cd('{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":[%d]}' % dk) + '</entry>'])
+    if 'cron' in e: i, c, m, dk = e['cron']; veri('cron', [f'  <entry entry_id="{i}" cron_class="{c}" cron_method="{m}" active="1">' + cd('{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":%s}' % json.dumps(dk if isinstance(dk, list) else [dk], separators=(',', ':'))) + '</entry>'])
     veri('bb_codes', [f'  <bb_code bb_code_id="{i}" bb_code_mode="replace" has_option="no" trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0" disable_autolink="0" allow_empty="0" allow_signature="0" active="1">\n    <replace_html>{cd(h)}</replace_html>\n    <replace_html_email>{cd(m)}</replace_html_email>\n    <replace_text>{cd(t)}</replace_text>\n  </bb_code>' for i, h, m, t in e.get('bb', [])])
     soz = dict(e.get('soz', {}))
     if LUC: open(f'{K}/ikon/{a}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="7" fill="{e["renk"][1]}"/><path d="M0 40h48v1a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="#f39a16"/><g transform="translate(11.500 8) scale(1.040)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(e["renk"][0])}</g></svg>')
@@ -365,7 +387,7 @@ for a, e in E.items():
         g = 'tb' + a; veri('option_groups', [f'  <group group_id="{g}" icon="{e["simge"]}" display_order="5010" debug_only="0"/>']); soz['option_group.' + g] = e['ad']; soz['option_group_description.' + g] = e['ac']
         veri('options', [f'  <option option_id="{i}" edit_format="{b}" data_type="{t}" advanced="0">\n    <default_value>{d}</default_value>' + (f'\n    <edit_format_params>{p}</edit_format_params>' if p else '') + f'\n    <relation group_id="{g}" display_order="{(n + 1) * 10}"/>\n  </option>' for n, (i, b, t, d, p, _, _) in enumerate(e['ayar'])])
         for i, _, _, _, _, ad, ac in e['ayar']: soz['option.' + i] = ad; soz['option_explain.' + i] = ac
-    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + ': saatlik sayım'
+    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': saat denetimi' if a == 'Bot' else ': saatlik sayım')
     veri('phrases', [f'  <phrase title="{k}" {surum}>{cd(v)}</phrase>' for k, v in soz.items()])
     if ZIP:
         os.makedirs(ZIP, exist_ok=True)

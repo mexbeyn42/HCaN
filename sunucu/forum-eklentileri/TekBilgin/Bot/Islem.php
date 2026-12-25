@@ -1,0 +1,317 @@
+<?php
+
+namespace TekBilgin\Bot;
+
+use XF\Entity\Forum;
+use XF\Entity\User;
+use XF\FileWrapper;
+use XF\Repository\UserAlertRepository;
+use XF\Service\Attachment\PreparerService;
+use XF\Service\Thread\CreatorService;
+
+class Islem
+{
+	/** Sıradaki kaynaktan işlenmemiş bir yazı seçer. @return int iş numarası */
+	public static function sec(int $dilim, int $kaynakId = 0): int
+	{
+		$db = \XF::db();
+		$gun = Zaman::dilimler()[0] ?? \XF::$time;
+		$gun = min($gun, \XF::$time) - 3 * 3600;
+		$gecti = $db->fetchPairs("SELECT kaynak_id, COUNT(*) FROM xf_tb_bot_is WHERE tarih > ? AND asama NOT IN ('atlandi', 'hata') GROUP BY kaynak_id", $gun);
+		foreach ($db->fetchAll('SELECT * FROM xf_tb_bot_kaynak WHERE ' . ($kaynakId ? 'kaynak_id = ' . $kaynakId : 'aktif = 1') . ' ORDER BY son_bakis, kaynak_id') AS $k)
+		{
+			if (!$kaynakId && $k['gunluk'] && ($gecti[$k['kaynak_id']] ?? 0) >= $k['gunluk'])
+			{
+				continue;
+			}
+			$durum = 'Yeni yazı bulunamadı';
+			$id = 0;
+			for ($s = 1; $s <= 4 && !$id; $s++)
+			{
+				try
+				{
+					$l = Oku::liste($k['adres'], $s, (int) (\XF::options()->tbKbYas ?? 365));
+				}
+				catch (\Throwable $e)
+				{
+					$l = [];
+				}
+				if (!$l)
+				{
+					$durum = $s === 1 ? 'Site okunamadı ya da WordPress/RSS yok' : $durum;
+					break;
+				}
+				$oz = array_map(fn($x) => md5($x['adres']), $l);
+				$var = $db->fetchAllColumn('SELECT adres_ozet FROM xf_tb_bot_is WHERE adres_ozet IN (' . $db->quote($oz) . ')');
+				foreach ($l AS $n => $x)
+				{
+					if (in_array($oz[$n], $var, true) || preg_match(Oku::YASAK, $x['baslik']))
+					{
+						continue;
+					}
+					$db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => $oz[$n], 'kaynak_baslik' => mb_substr($x['baslik'], 0, 250), 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => json_encode(['wp' => $x['wp']])]);
+					$id = (int) $db->lastInsertId();
+					$durum = 'Çalışıyor';
+					break;
+				}
+			}
+			$db->update('xf_tb_bot_kaynak', ['son_bakis' => \XF::$time, 'durum' => $durum], 'kaynak_id = ?', $k['kaynak_id']);
+			if ($id)
+			{
+				return $id;
+			}
+		}
+		return 0;
+	}
+
+	/** Bir aşama ilerletir. @return bool hemen devam edilebilir mi */
+	public static function ilerle(array $is): bool
+	{
+		$db = \XF::db();
+		$yaz = fn(array $g) => $db->update('xf_tb_bot_is', $g, 'is_id = ?', $is['is_id']);
+		// Çalışma yarıda kesilirse aynı iş hemen değil, on dakika sonra yeniden denenir
+		$yaz(['sonraki' => \XF::$time + 600, 'deneme' => $is['deneme'] + 1]);
+		if ($is['deneme'] >= 8)
+		{
+			$yaz(['asama' => 'hata', 'veri' => null]);
+			return false;
+		}
+		try
+		{
+			$v = json_decode((string) $is['veri'], true) ?: [];
+			$g = ['yaz' => [self::class, 'yaz'], 'denetle' => [self::class, 'denetle'], 'ac' => [self::class, 'ac']][$is['asama']]($is, $v);
+			if (isset($g['bekle']))
+			{
+				$yaz(['sonraki' => time() + $g['bekle'], 'bilgi' => mb_substr($g['bilgi'], 0, 500)]);
+				return false;
+			}
+			$son = !in_array($g['asama'], ['yaz', 'denetle', 'ac'], true);
+			$yaz($g + ['sonraki' => 0, 'deneme' => 0] + ($son ? ['veri' => null] : []));
+			return !$son;
+		}
+		catch (\Throwable $e)
+		{
+			$yaz(['bilgi' => mb_substr('Hata: ' . $e->getMessage(), 0, 500)]);
+			\XF::logException($e, true, 'Konu Botu: ');
+			return false;
+		}
+	}
+
+	protected static function yaz(array $is, array $v): array
+	{
+		if (empty($v['kaynak']))
+		{
+			$v['kaynak'] = Oku::yazi($is['adres'], (int) ($v['wp'] ?? 0));
+			if (!$v['kaynak'] || mb_strlen($v['kaynak']['metin']) < 900)
+			{
+				return ['asama' => 'atlandi', 'bilgi' => 'Kaynak yazı okunamadı ya da çok kısa'];
+			}
+		}
+		$db = \XF::db();
+		$sabit = (int) $db->fetchOne('SELECT node_id FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $is['kaynak_id']);
+		$bol = self::bolumler($sabit);
+		$onek = $db->fetchPairs("SELECT p.prefix_id, (SELECT phrase_text FROM xf_phrase WHERE title = CONCAT('thread_prefix.', p.prefix_id) AND language_id = 0) FROM xf_thread_prefix p WHERE p.prefix_id NOT IN (2, 3, 9, 10)");
+		$ic = self::ilgili($is['kaynak_baslik']);
+		[$c, $h] = Yazar::yaz($is['kaynak_baslik'], $v['kaynak'], $bol, $onek, $ic, $sabit, $v['not'] ?? '');
+		if (!$c)
+		{
+			return ['bekle' => 1200, 'bilgi' => "Gemini yanıt vermedi, yeniden denenecek ($h)"];
+		}
+		if (empty($c['uygun']))
+		{
+			return ['asama' => 'atlandi', 'bilgi' => 'Uygun bulunmadı: ' . mb_substr((string) $c['neden'], 0, 300)];
+		}
+		$c['baslik'] = trim(strtr((string) $c['baslik'], ['**' => '', '`' => '']));
+		$kelime = count(preg_split('~\s+~u', Yazar::duzMetin($c)));
+		if (mb_strlen($c['baslik']) < 12 || $kelime < 450 || empty($c['bolumler']))
+		{
+			return self::tekrar($is, $v, 'Konu çok kısa kaldı; istenen uzunlukta ve bütün alanları dolu yaz.', "Yazı kısa çıktı ($kelime kelime)");
+		}
+		if ($a = self::ayni($c['baslik']))
+		{
+			return ['asama' => 'atlandi', 'bilgi' => 'Forumda benzer konu var: ' . $a];
+		}
+		if (($o = Yazar::ortak(Yazar::duzMetin($c), $v['kaynak']['metin'])) > 10)
+		{
+			return self::tekrar($is, $v, 'Metnin bir kısmı kaynakla kelime kelime aynı; bütün cümleleri kendin kur.', "Kaynakla %$o ortak");
+		}
+		$c['bolum'] = $sabit ?: (isset($bol[$c['bolum']]) ? (int) $c['bolum'] : 28);
+		return ['asama' => 'denetle', 'baslik' => mb_substr($c['baslik'], 0, 150), 'bilgi' => "$kelime kelime, " . $c['_model'], 'veri' => json_encode(['konu' => $c, 'ic' => $ic] + $v)];
+	}
+
+	protected static function tekrar(array $is, array $v, string $not, string $bilgi): array
+	{
+		if ($is['tur'] >= 2)
+		{
+			return ['asama' => 'atlandi', 'bilgi' => $bilgi . ', üç denemede düzelmedi'];
+		}
+		$v['not'] = $not;
+		unset($v['konu']);
+		return ['asama' => 'yaz', 'tur' => $is['tur'] + 1, 'bilgi' => $bilgi . ', yeniden yazılıyor', 'veri' => json_encode($v)];
+	}
+
+	protected static function denetle(array $is, array $v): array
+	{
+		[$d, $h] = Yazar::denetle($v['konu'], $v['kaynak']);
+		if (!$d)
+		{
+			return ['bekle' => 1200, 'bilgi' => "Denetim için Gemini bekleniyor ($h)"];
+		}
+		if ($d['ozgunluk'] < (int) (\XF::options()->tbKbOzgun ?? 70) || $d['dogruluk'] < 80 || $d['dil'] < 70)
+		{
+			return self::tekrar($is, $v, '- ' . implode("\n- ", array_slice($d['sorunlar'], 0, 6)) . ($d['ozgunluk'] < 70 ? "\n- Çeviri gibi duruyor; kurguyu ve cümleleri tamamen değiştir." : ''), "Özgünlük $d[ozgunluk], doğruluk $d[dogruluk], dil $d[dil]");
+		}
+		return ['asama' => 'ac', 'ozgunluk' => (int) $d['ozgunluk'], 'bilgi' => "$is[bilgi] · doğruluk $d[dogruluk], dil $d[dil]"];
+	}
+
+	protected static function ac(array $is, array $v): array
+	{
+		$o = \XF::options();
+		$c = $v['konu'];
+		/** @var User $u */
+		$u = \XF::em()->findOne('XF:User', ['username' => trim((string) $o->tbKbYazar)]);
+		/** @var Forum $f */
+		$f = \XF::em()->find('XF:Forum', $c['bolum'], 'Node');
+		if (!$u || !$f)
+		{
+			return ['bekle' => 3600, 'bilgi' => !$u ? 'Konuyu açacak kullanıcı bulunamadı' : 'Bölüm bulunamadı'];
+		}
+		$onek = $c['onek'] && \XF::db()->fetchOne('SELECT 1 FROM xf_forum_prefix WHERE node_id = ? AND prefix_id = ?', [$f->node_id, $c['onek']]) ? (int) $c['onek'] : 0;
+		$hash = md5(\XF::generateRandomString(32));
+		$slug = substr(\XF::app()->router('public')->prepareStringForUrl($c['baslik'], true), 0, 60) ?: 'konu';
+		$r = crc32($c['baslik']);
+		$ek = ['kartlar' => [], 'dosyalar' => []];
+		$islem = \XF::repository('XF:Attachment')->getAttachmentHandler('post');
+		$koy = function (string $yol, string $ad) use ($islem, $u, $hash): int
+		{
+			return (int) \XF::service(PreparerService::class)->insertAttachment($islem, new FileWrapper($yol, $ad), $u, $hash)->attachment_id;
+		};
+		$resim = fn(int $id, string $alt) => "[ATTACH type=\"full\" alt=\"" . strtr($alt, ['"' => '', '[' => '(', ']' => ')']) . "\"]{$id}[/ATTACH]";
+		if (($o->tbKbGorsel ?? 'cizim') !== 'yok')
+		{
+			$y = null;
+			if ($o->tbKbGorsel === 'gemini' && ($b = Gemini::resim("Original modern flat editorial illustration for a tech guide about: {$c['baslik']}. Clean shapes, a device and symbolic icons, soft gradient background. No text, no letters, no logos, no watermark, no real app screenshots.")))
+			{
+				$y = Gorsel::uydur($b);
+			}
+			$ek['kapak'] = $resim($koy($y ?? Gorsel::kapak($c['kapak'] ?: $c['baslik'], mb_substr($f->title, 0, 34), $c['simge'], $r), "$slug.webp"), $c['baslik']);
+			foreach (array_slice($c['kartlar'], 0, 3) AS $n => $k)
+			{
+				$m = array_values(array_filter(array_map(fn($x) => trim(preg_replace(['~\{[BK]\d+\|?([^{}]*)\}~u', '~[*`]~', '~^\d+[.)]\s*~'], ['$1', '', ''], (string) $x)), $k['maddeler'])));
+				if (count($m) < 2)
+				{
+					continue;
+				}
+				$s = max(1, min(count($c['bolumler']), (int) $k['bolum_sirasi']));
+				$ek['kartlar'][$s][] = $resim($koy(Gorsel::kart($k['baslik'], $m, $k['simge'], $r), $slug . '-' . ($n + 1) . '.webp'), $k['baslik']);
+			}
+		}
+		if (!empty($o->tbKbDosya))
+		{
+			$gorulen = [];
+			foreach (array_slice($c['dosyalar'], 0, 3) AS $n)
+			{
+				$d = isset($v['kaynak']['baglanti'][$n - 1]) ? Dosya::al($v['kaynak']['baglanti'][$n - 1][0]) : null;
+				if ($d && !isset($gorulen[$d['depo']]) && count($gorulen) < 2)
+				{
+					$gorulen[$d['depo']] = 1;
+					$ek['dosyalar'][] = '[B]' . strtr($d['ad'], ['[' => '(', ']' => ')']) . "[/B] · sürüm $d[surum] · lisans $d[lisans] · [URL='$d[adres]']resmî indirme sayfası[/URL]\n[ATTACH]" . $koy($d['yol'], $d['ad']) . '[/ATTACH]';
+				}
+			}
+		}
+		if (!empty($o->tbKbKaynak))
+		{
+			$ek['kaynak'] = "[SIZE=2]Yararlanılan kaynak: [URL='" . str_replace(["'", '[', ']'], ['%27', '%5B', '%5D'], $is['adres']) . "']" . preg_replace('~^www\.~', '', parse_url($is['adres'], PHP_URL_HOST)) . '[/URL][/SIZE]';
+		}
+		$mesaj = (new Yazar($v['kaynak']['baglanti'], $v['ic'] ?? []))->kod($c, $ek);
+		$onay = ($o->tbKbYayin ?? 'onay') !== 'otomatik';
+		$konu = \XF::asVisitor($u, function () use ($f, $u, $c, $mesaj, $onek, $hash, $onay)
+		{
+			/** @var CreatorService $s */
+			$s = \XF::service(CreatorService::class, $f);
+			$s->setIsAutomated();
+			$s->setPerformValidations(false);
+			$s->setContent($c['baslik'], $mesaj);
+			$s->setPrefix($onek);
+			$s->setAttachmentHash($hash);
+			$s->logIp(false);
+			$s->setDiscussionState($onay ? 'moderated' : 'visible');
+			$sinir = (int) (\XF::options()->tagLength['max'] ?? 0) ?: 60;
+			$s->setTags(array_slice(array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(strtr(trim($e, " #,"), [',' => ' ', 'I' => 'ı', 'İ' => 'i'])), $c['etiketler']), fn($e) => mb_strlen($e) > 1 && mb_strlen($e) <= $sinir))), 0, 5));
+			if (!$s->validate($hata))
+			{
+				throw new \RuntimeException(implode(' ', array_map('strval', $hata)));
+			}
+			$k = $s->save();
+			if (!$onay)
+			{
+				$s->sendNotifications();
+			}
+			return $k;
+		});
+		\XF::db()->update('xf_tb_bot_is', ['thread_id' => $konu->thread_id], 'is_id = ?', $is['is_id']);
+		\XF::repository(UserAlertRepository::class)->alert($u, 0, '', 'thread', $konu->thread_id, $onay ? 'tb_bot_onay' : 'tb_bot_yayin');
+		return ['asama' => $onay ? 'onayda' : 'yayinda', 'thread_id' => $konu->thread_id];
+	}
+
+	/** Botun konu açabileceği bölümler: açık forumlar, haber ve duyuru bölümleri hariç */
+	public static function bolumler(int $sabit = 0): array
+	{
+		$db = \XF::db();
+		$haric = array_filter(array_map('intval', explode(',', (string) (\XF::options()->tbKbHaric ?? '')))) ?: [0];
+		return $db->fetchPairs("SELECT n.node_id, CONCAT(IFNULL(u.title, ''), ' > ', n.title) FROM xf_node n INNER JOIN xf_forum f ON f.node_id = n.node_id LEFT JOIN xf_node u ON u.node_id = n.parent_node_id WHERE n.node_type_id = 'Forum' AND ((f.allow_index = 'allow' AND f.allow_posting = 1 AND n.node_id NOT IN (" . implode(',', $haric) . ')) OR n.node_id = ?) ORDER BY n.lft', $sabit);
+	}
+
+	protected static function basliklar(): array
+	{
+		return \XF::db()->fetchAll("SELECT t.thread_id, t.title FROM xf_thread t INNER JOIN xf_forum f ON f.node_id = t.node_id WHERE t.discussion_state IN ('visible', 'moderated') AND t.discussion_type <> 'redirect' AND f.allow_index = 'allow' ORDER BY t.thread_id DESC LIMIT 6000");
+	}
+
+	protected static function sozler(string $t): array
+	{
+		preg_match_all('~[\p{L}\p{N}]{2,}~u', mb_strtolower(strtr($t, ['I' => 'ı', 'İ' => 'i'])), $m);
+		return array_unique(array_diff(array_map(fn($x) => strtr($x, ['ı' => 'i', 'ş' => 's', 'ğ' => 'g', 'ü' => 'u', 'ö' => 'o', 'ç' => 'c']), $m[0]), ['nasil', 'yapilir', 'nedir', 've', 'ile', 'icin', 'how', 'to', 'the', 'on', 'any', 'in', 'of', 'for', 'and', 'fix', 'with', 'your', 'phone', 'device', 'devices', 'guide', 'rehberi', 'rehber', 'adim', 'from', 'is', 'not', 'best', 'use', 'get', 'yolu', 'yollari', 'bir', 'en']));
+	}
+
+	/** Aynı işi anlatan konu varsa başlığı */
+	protected static function ayni(string $baslik): ?string
+	{
+		$a = self::sozler($baslik);
+		foreach (self::basliklar() AS $t)
+		{
+			$b = self::sozler($t['title']);
+			$o = count(array_intersect($a, $b));
+			if ($o >= 2 && $o / max(1, count(array_unique(array_merge($a, $b)))) >= 0.7)
+			{
+				return $t['title'];
+			}
+		}
+		return null;
+	}
+
+	/** İç bağlantı adayları: en az iki ortak sözü olan herkese açık konular */
+	protected static function ilgili(string $baslik): array
+	{
+		$a = self::sozler($baslik);
+		$p = [];
+		$l = [];
+		foreach (self::basliklar() AS $t)
+		{
+			$o = count(array_intersect($a, self::sozler($t['title'])));
+			if ($o >= 1)
+			{
+				$p[$t['thread_id']] = $o;
+			}
+		}
+		arsort($p);
+		$misafir = \XF::repository('XF:User')->getGuestUser();
+		foreach (\XF::em()->findByIds('XF:Thread', array_slice(array_keys($p), 0, 10), ['Forum', 'Forum.Node'])->sortByList(array_slice(array_keys($p), 0, 10)) AS $t)
+		{
+			if ($t->discussion_state === 'visible' && \XF::asVisitor($misafir, fn() => $t->canView()) && count($l) < 6)
+			{
+				$l[] = ['title' => $t->title, 'adres' => \XF::app()->router('public')->buildLink('canonical:threads', $t)];
+			}
+		}
+		return $l;
+	}
+}
