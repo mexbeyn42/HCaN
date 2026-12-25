@@ -53,6 +53,7 @@
 - Reklam kutusu 25 saniye içinde hiç dolmazsa kapanır (erken kapatınca AdSense genişlik 0 görüp hiç doldurmuyordu).
 - Bilgin `index.html` satır içi kodu değişirse baştaki CSP `sha256` değeri ve `sw.js` SURUM da değişmeli; yoksa kod çalışmaz.
 - Ana sayfa başlık barı kapalı (`tbAnaBaslik`). Bölüm sayıları ile toplam satırı (simgesiz, yazısız) aynı üç sütunda; görüntüleme alt bölümleri de sayar (`Kalkan/Bolum.php`).
+- Forum hızı (25 Aralık): Poppins 400 ve 700 `poppins-*-tr.woff2` tek dosyalarıyla önden iner (`tb_yazi_onden`, `tb_yazi_tek`), içerik `role="main"` (`tb_main`), logo 6,8 KB, `forum/styles/fa/.htaccess` uzun önbellek. extra.less tarandı: kullanılmayan kural yok, kalan CSS/JS yükü XenForo çekirdeği. Yedek `~/bilgin-tasima/25aralik-forum-hiz/`.
 - Hız: ziyaretçi sayfaları XenForo sayfa önbelleğinden gelir; bölüm satırındaki son konu HTML'i bellekte durur (`Veri::satir`). `on.js` sonundaki kural bağlantıyı önden indirir (ziyaretçi: moderate, üye: yalnız dokununca). `forum/data/{attachments,avatars,local,assets}/.htaccess` uzun önbellek verir (yalnız sunucuda).
 - Ana sayfada yan kutular 950 pikselin altında kapalı gelir (`tb_yan`, `tbYanKapali`); son 48 saatte gelenler her ekranda kapalı gelir.
 - Bekleyen: `istemci.js` düzeltmesi (bağlantısız kalan oyun odası iletisi) bir sonraki Bilgin sürümüyle gider. Günlükteki `upgrade-check.json` kaydı XenForo'nun sürüm denetimidir, dokunulmaz.

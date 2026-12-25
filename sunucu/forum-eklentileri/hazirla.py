@@ -138,6 +138,10 @@ T_DEG = [
     deg('tb_liste_dogrudan', 'thread_list_macros', "link('threads' . (($thread.isUnread() AND !$forceRead) ?", "link('threads' . (($thread.isUnread() AND !$forceRead AND $thread.reply_count) ?", 'str_replace', 900),
     deg('tb_yan', 'PAGE_CONTAINER', '{$sidebarHtml}', '<xf:if is="$template == \'forum_list\' && property(\'tbYanKapali\')">{{ tb_yan($sidebarHtml) }}<xf:else />{$sidebarHtml}</xf:if>', 'str_replace', 900),
     deg('tb_alt', 'PAGE_CONTAINER', '#<footer class="p-footer" id="footer">.*?</footer>#s', '<xf:include template="tb_alt" />', 'preg_replace', 900),
+    # Yazı tipi (25 Aralık): latin + latin-ext yerine Türkçe harfleri de içeren tek dosya, ikisi önden iner; ana içerik işareti
+    deg('tb_yazi_onden', 'hbl_ozel_fontlar', r'#<link rel="preload"[^>]*/indir/yazi/poppins-400-latin\.woff2" />#', '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-400-tr.woff2" /><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-700-tr.woff2" />', 'preg_replace', 900),
+    deg('tb_yazi_tek', 'hbl_ozel_fontlar', r"#(/indir/yazi/poppins-[47]00)-latin\.woff2\) format\('woff2'\);unicode-range:U\+0-FF,#", "$1-tr.woff2) format('woff2');unicode-range:U+0-FF,U+11E-11F,U+130,U+15E-15F,U+20BA,", 'preg_replace', 910),
+    deg('tb_main', 'PAGE_CONTAINER', '<div class="p-body-content">', '<div class="p-body-content" role="main">', 'str_replace', 900),
     deg('tb_favicon', 'PAGE_CONTAINER', '<link rel="apple-touch-icon" href="/indir/ikon/forum-180.png?v=3">', '<link rel="icon" href="/forum/favicon.ico" sizes="any">\n\t<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/indir/ikon/forum-180.png?v=3">', 'str_replace', 900),
     deg('tb_gec_yukle', 'PAGE_CONTAINER', '#<script[^>]*\\bsrc="(https://(?:www\\.googletagmanager|fundingchoicesmessages|pagead2)\\.[^"]+)"[^>]*>\\s*</script>#', '<script>tb3("$1")</script>', 'preg_replace', 990),
     deg('tb_giris_ad', 'PAGE_CONTAINER', '#(p-navgroup-link--logIn")#', '$1 aria-label="{{ phrase(\'log_in\')|for_attr }}"', 'preg_replace', 1000),

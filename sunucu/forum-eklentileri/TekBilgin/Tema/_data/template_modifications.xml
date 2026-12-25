@@ -71,6 +71,18 @@
     <find><![CDATA[#<footer class="p-footer" id="footer">.*?</footer>#s]]></find>
     <replace><![CDATA[<xf:include template="tb_alt" />]]></replace>
   </modification>
+  <modification type="public" template="hbl_ozel_fontlar" modification_key="tb_yazi_onden" description="[Tek Tema]" execution_order="900" enabled="1" action="preg_replace">
+    <find><![CDATA[#<link rel="preload"[^>]*/indir/yazi/poppins-400-latin\.woff2" />#]]></find>
+    <replace><![CDATA[<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-400-tr.woff2" /><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-700-tr.woff2" />]]></replace>
+  </modification>
+  <modification type="public" template="hbl_ozel_fontlar" modification_key="tb_yazi_tek" description="[Tek Tema]" execution_order="910" enabled="1" action="preg_replace">
+    <find><![CDATA[#(/indir/yazi/poppins-[47]00)-latin\.woff2\) format\('woff2'\);unicode-range:U\+0-FF,#]]></find>
+    <replace><![CDATA[$1-tr.woff2) format('woff2');unicode-range:U+0-FF,U+11E-11F,U+130,U+15E-15F,U+20BA,]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_main" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="p-body-content">]]></find>
+    <replace><![CDATA[<div class="p-body-content" role="main">]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_favicon" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
     <find><![CDATA[<link rel="apple-touch-icon" href="/indir/ikon/forum-180.png?v=3">]]></find>
     <replace><![CDATA[<link rel="icon" href="/forum/favicon.ico" sizes="any">
