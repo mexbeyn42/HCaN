@@ -10,8 +10,8 @@ const TKB_REKLAM  = array(
 	'coklu' => array( '3907530349', 'data-ad-format="autorelaxed"' ),                         // içerik önerili
 );
 
-function tkb_reklam( $tur ) {
-	if ( ! tkb_reklam_uygun() ) { return ''; }
+function tkb_reklam( $tur, $sayfa ) {
+	if ( ! tkb_ayar( 'rk_' . $sayfa ) || ! tkb_reklam_uygun() ) { return ''; }
 	list( $yer, $ek ) = TKB_REKLAM[ $tur ];
 	return '<div class="tb-rk tb-rk-' . $tur . '"><ins class="adsbygoogle" style="display:block" data-ad-client="' . TKB_MUSTERI . '" data-ad-slot="' . $yer . '" ' . $ek . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>';
 }
@@ -77,7 +77,7 @@ add_filter( 'the_content', function ( $h ) {
 	if ( $n >= 18 ) { $plan[13] = 'kare'; }
 	foreach ( $plan as $sira => $tur ) {
 		for ( $k = $sira; $k < min( $sira + 4, $n - 1 ); $k++ ) {
-			if ( ! empty( $yer[ $k ] ) ) { $parca[ $yer[ $k ] ] .= tkb_reklam( $tur ); break; }
+			if ( ! empty( $yer[ $k ] ) ) { $parca[ $yer[ $k ] ] .= tkb_reklam( $tur, 'yazi' ); break; }
 		}
 	}
 	return implode( '', $parca );

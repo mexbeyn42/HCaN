@@ -201,6 +201,7 @@ html[data-theme=dark] .tb-dug{border-color:#343c46;background:linear-gradient(#1
 .tba-k { display: flex; gap: 7px; }
 .tba-k a { --r: #111; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: var(--r); }
 .tba-k .ig { --r: #c13584; } .tba-k .fb { --r: #1663d6; } .tba-k .pn { --r: #bd081c; } .tba-k .yt { --r: #d50000; }
+.tba-k .tg { --r: #1f86c1; } .tba-k .wa { --r: #128c4b; } .tba-k .dc { --r: #4f5bd5; }
 .tba-k svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tba-t .tba-y { box-sizing: border-box; min-height: 40px; padding: 4px 14px; border: 1px solid #d97f00; border-radius: 3px; background: #f39a16; color: #1d1200; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; }
 .tba-t .tba-y span { display: block; font-size: 11px; font-weight: 500; }

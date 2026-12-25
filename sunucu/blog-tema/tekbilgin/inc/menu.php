@@ -37,6 +37,7 @@ function tkb_serit() {
 }
 function tkb_duyuru() {
 	$h = '';
+	if ( ! tkb_ayar( 'duyuru' ) ) { return $h; }
 	$f = tkb_forum_konulari();
 	if ( $f ) {
 		$h .= '<div class="tb-duy" data-z="' . time() . '"><div class="tb-kap"><i class="tb-guc" aria-hidden="true"></i><div class="tb-duy-l">';

@@ -1,17 +1,14 @@
 <?php
-/** Alt kısım forumla aynıdır; forum-eklentileri/sablon/tb_alt.html dosyasından üretilir. */
+/** Alt kısım forumla aynı görünür; yazıları ve bağlantıları Görünüm > Tek Bilgin Ayarları sayfasından değişir. */
 defined( 'ABSPATH' ) || exit;
 ?>
 <footer class="tba"><div class="tba-ic">
 <div class="tba-t"><a class="tba-o" href="/"><img src="/forum/images/tek-bilgin-logo.webp" width="121" height="44" alt="Tek Bilgin" loading="lazy" /></a>
-<p><b>Türkçe teknoloji topluluğu</b>Android, Samsung ve Xiaomi rehberleri, ROM dosyaları ve hata çözümleri.</p>
-<div class="tba-k" aria-label="Takip et"><a class="x" href="https://x.com/tekbilgin" target="_blank" rel="noopener nofollow" aria-label="Tek Bilgin X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></a><a class="ig" href="https://www.instagram.com/tekbilgin" target="_blank" rel="noopener nofollow" aria-label="Tek Bilgin Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a class="fb" href="https://www.facebook.com/share/g/195j8oAZ2L/" target="_blank" rel="noopener nofollow" aria-label="Tek Bilgin Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a class="pn" href="https://www.pinterest.com/tekbilgin" target="_blank" rel="noopener nofollow" aria-label="Tek Bilgin Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 21 4-11M10.5 14c1 1.5 6 1 6-4a4.5 4.5 0 0 0-9 0c0 1 .3 2 .8 2.5"/></svg></a><a class="yt" href="https://www.youtube.com/tekbilgin" target="_blank" rel="noopener nofollow" aria-label="Tek Bilgin YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a></div>
+<p><b><?php echo esc_html( tkb_ayar( 'alt_baslik' ) ); ?></b><?php echo esc_html( tkb_ayar( 'alt_yazi' ) ); ?></p>
+<?php echo tkb_alt_sosyal(); // phpcs:ignore ?>
 <a class="tba-y" href="/iletisim/">Bize yaz<span>Telif, reklam, üyelik</span></a></div>
 <div class="tba-l">
-<nav aria-label="Rehberler"><h2>Rehberler</h2><ul><li><a href="/forum/konular/android-nasil-yapilir.28/">Android rehberi</a></li><li><a href="/forum/konular/pc-nasil-yapilir.27/">PC rehberi</a></li><li><a href="/forum/konular/system-nasil-yapilir.92/">Root ve ADB</a></li><li><a href="/forum/konular/terimler-sozlugu-nedir.53/">Terimler sözlüğü</a></li><li><a href="/forum/konular/mobil-cihazlar-soru.54/">Soru sor</a></li></ul></nav>
-<nav aria-label="Dosyalar ve ROM"><h2>Dosyalar ve ROM</h2><ul><li><a href="/forum/konular/samsung-rom.36/">Samsung ROM</a></li><li><a href="/forum/konular/samsung-root.35/">Samsung root</a></li><li><a href="/forum/konular/samsung-twrp.66/">Samsung TWRP</a></li><li><a href="/forum/konular/xiaomi-rom.71/">Xiaomi ROM</a></li><li><a href="/forum/konular/uygulamalar.77/">Android APK</a></li></ul></nav>
-<nav aria-label="Tek Bilgin"><h2>Tek Bilgin</h2><ul><li><a href="/forum/">Forum</a></li><li><a href="https://bilgin.tkbilgin.com/">Bilgin dersleri</a></li><li><a href="/indir/">Uygulamalar</a></li><li><a href="/forum/konular/duyurular.2/">Duyurular</a></li><li><a href="/feed/">RSS</a></li></ul></nav>
-<nav aria-label="Kurallar ve gizlilik"><h2>Kurallar</h2><ul><li><a href="/forum/yardim/kurallarimiz/">Forum kuralları</a></li><li><a href="/gizlilik-politikasi/">Gizlilik</a></li><li><a href="/forum/yardim/cerez-kullanimimiz/">Çerezler</a></li><li><a href="/forum/yardim/">Yardım</a></li><li><a href="/iletisim/">İletişim</a></li></ul></nav>
+<?php echo tkb_alt_sutun(); // phpcs:ignore ?>
 </div>
-<p class="tba-s">Tek Bilgin © 2021-<?php echo esc_html( wp_date( 'Y' ) ); ?> · İçerikler izinsiz kopyalanamaz.</p>
+<p class="tba-s"><?php echo esc_html( str_replace( '{yil}', wp_date( 'Y' ), tkb_ayar( 'alt_son' ) ) ); ?></p>
 </div></footer>
