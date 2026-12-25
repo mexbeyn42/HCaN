@@ -15,7 +15,7 @@
 		<div class="{{ $o.tbVitrinKapat ? 'block-body--collapsible' : '' }}{{ ($o.tbVitrinKapat && is_toggled('_tbVitrin')) ? '' : ' is-active' }}" id="tbv-ic">
 			<xf:if is="count($tbV.sekme) > 1">
 				<div class="tbv-s block-tabHeader tabs hScroller" data-xf-init="tabs h-scroller" role="tablist" aria-label="{{ $o.tbVitrinBaslik ?: 'Vitrin' }}">
-					<span class="hScroller-scroll" role="presentation"><xf:foreach loop="$tbV.sekme" key="$k" value="$s" i="$i"><a class="tabs-tab{{ $i == 1 ? ' is-active' : '' }}" role="tab" tabindex="0" id="tbv-s{$k}" aria-controls="tbv-{$k}"><xf:if is="$s.simge && property('tbVSimge') != 'yok'"><xf:fa icon="{$s.simge}" /> </xf:if><span>{$s.baslik}</span></a></xf:foreach></span>
+					<span class="hScroller-scroll" role="presentation"><xf:foreach loop="$tbV.sekme" key="$k" value="$s" i="$i"><button type="button" class="tabs-tab{{ $i == 1 ? ' is-active' : '' }}" role="tab" id="tbv-s{$k}" aria-controls="tbv-{$k}"><xf:if is="$s.simge && property('tbVSimge') != 'yok'"><xf:fa icon="{$s.simge}" /> </xf:if><span>{$s.baslik}</span></button></xf:foreach></span>
 				</div>
 			</xf:if>
 			<ul class="tabPanes tbv-p" role="presentation">

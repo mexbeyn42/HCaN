@@ -92,6 +92,18 @@
     <find><![CDATA[#<script[^>]*\bsrc="(https://(?:www\.googletagmanager|fundingchoicesmessages|pagead2)\.[^"]+)"[^>]*>\s*</script>#]]></find>
     <replace><![CDATA[<script>tb3("$1")</script>]]></replace>
   </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_dugme_ok" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<a (data-xf-key="[^"]*"\s+data-xf-click="menu"\s+data-menu-pos-ref="< \.p-navEl"\s+class="p-navEl-splitTrigger")\s+role="button"\s+tabindex="0"([^<>]*)></a>#]]></find>
+    <replace><![CDATA[<button type="button" $1$2></button>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_dugme_kapat" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<a (class="offCanvasMenu-closer" data-menu-close="true") role="button" tabindex="0"([^<>]*)></a>#]]></find>
+    <replace><![CDATA[<button type="button" $1$2></button>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_dugme_geri" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:button href="javascript:" class="button--scroll">]]></find>
+    <replace><![CDATA[<xf:button class="button--scroll">]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_giris_ad" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(p-navgroup-link--logIn")#]]></find>
     <replace><![CDATA[$1 aria-label="{{ phrase('log_in')|for_attr }}"]]></replace>

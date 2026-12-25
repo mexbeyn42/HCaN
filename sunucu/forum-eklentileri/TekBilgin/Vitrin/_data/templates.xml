@@ -17,7 +17,7 @@
 		<div class="{{ $o.tbVitrinKapat ? 'block-body--collapsible' : '' }}{{ ($o.tbVitrinKapat && is_toggled('_tbVitrin')) ? '' : ' is-active' }}" id="tbv-ic">
 			<xf:if is="count($tbV.sekme) > 1">
 				<div class="tbv-s block-tabHeader tabs hScroller" data-xf-init="tabs h-scroller" role="tablist" aria-label="{{ $o.tbVitrinBaslik ?: 'Vitrin' }}">
-					<span class="hScroller-scroll" role="presentation"><xf:foreach loop="$tbV.sekme" key="$k" value="$s" i="$i"><a class="tabs-tab{{ $i == 1 ? ' is-active' : '' }}" role="tab" tabindex="0" id="tbv-s{$k}" aria-controls="tbv-{$k}"><xf:if is="$s.simge && property('tbVSimge') != 'yok'"><xf:fa icon="{$s.simge}" /> </xf:if><span>{$s.baslik}</span></a></xf:foreach></span>
+					<span class="hScroller-scroll" role="presentation"><xf:foreach loop="$tbV.sekme" key="$k" value="$s" i="$i"><button type="button" class="tabs-tab{{ $i == 1 ? ' is-active' : '' }}" role="tab" id="tbv-s{$k}" aria-controls="tbv-{$k}"><xf:if is="$s.simge && property('tbVSimge') != 'yok'"><xf:fa icon="{$s.simge}" /> </xf:if><span>{$s.baslik}</span></button></xf:foreach></span>
 				</div>
 			</xf:if>
 			<ul class="tabPanes tbv-p" role="presentation">
@@ -80,6 +80,8 @@
   <template type="public" title="tb_vitrin_yanit" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$l}" />
 ]]></template>
   <template type="public" title="tb_vitrin.less" version_id="1040070" version_string="1.4.0"><![CDATA[// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
+// Sekmeler gerçek düğme; tarayıcının düğme görünümü sıfırlanır
+.tbv-s button.tabs-tab { appearance: none; margin: 0; border-top: 0; border-left: 0; border-radius: 0; background: none; font-family: inherit; font-weight: inherit; line-height: inherit; text-rendering: inherit; }
 .tbv {
 	--tbv-c: {{ property('tbVResim') ? (property('tbVResimBoy') + 12) . 'px ' : '' }}minmax(0, 1fr){{ property('tbVSonYazan') ? ' 120px' : '' }}{{ property('tbVBolum') ? ' ' . property('tbVBolumEn') . 'px' : '' }}{{ property('tbVTarih') ? ' 120px' : '' }}{{ property('tbVCevap') ? ' 70px' : '' }}{{ property('tbVOkunma') ? ' 70px' : '' }};
 	.tbv-s.block-tabHeader {

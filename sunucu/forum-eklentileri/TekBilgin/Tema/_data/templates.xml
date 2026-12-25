@@ -307,6 +307,8 @@ html[data-template="member_view"] .p-body-header { display: none; }
 // ---- Dokunma alanı en az 24 piksel
 .message--post .tbi-l > a[aria-label] { justify-content: center; width: 24px; height: 24px; margin: -2px -4px -2px -5px; }
 .f-carousel__dots li, .f-carousel__dots button { min-width: 28px !important; }
+// Menü okları ve yan menü kapatma gerçek düğme; tarayıcının düğme görünümü sıfırlanır
+button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-rendering: inherit; }
 ]]></template>
   <template type="public" title="tb_tema_ek" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
 <xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#{$ad}"></use></svg></xf:macro>

@@ -1,4 +1,6 @@
 // Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
+// Sekmeler gerçek düğme; tarayıcının düğme görünümü sıfırlanır
+.tbv-s button.tabs-tab { appearance: none; margin: 0; border-top: 0; border-left: 0; border-radius: 0; background: none; font-family: inherit; font-weight: inherit; line-height: inherit; text-rendering: inherit; }
 .tbv {
 	--tbv-c: {{ property('tbVResim') ? (property('tbVResimBoy') + 12) . 'px ' : '' }}minmax(0, 1fr){{ property('tbVSonYazan') ? ' 120px' : '' }}{{ property('tbVBolum') ? ' ' . property('tbVBolumEn') . 'px' : '' }}{{ property('tbVTarih') ? ' 120px' : '' }}{{ property('tbVCevap') ? ' 70px' : '' }}{{ property('tbVOkunma') ? ' 70px' : '' }};
 	.tbv-s.block-tabHeader {

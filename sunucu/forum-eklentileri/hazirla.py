@@ -145,6 +145,10 @@ T_DEG = [
     deg('tb_main', 'PAGE_CONTAINER', '<div class="p-body-content">', '<div class="p-body-content" role="main">', 'str_replace', 900),
     deg('tb_favicon', 'PAGE_CONTAINER', '<link rel="apple-touch-icon" href="/indir/ikon/forum-180.png?v=3">', '<link rel="icon" href="/forum/favicon.ico" sizes="any">\n\t<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/indir/ikon/forum-180.png?v=3">', 'str_replace', 900),
     deg('tb_gec_yukle', 'PAGE_CONTAINER', '#<script[^>]*\\bsrc="(https://(?:www\\.googletagmanager|fundingchoicesmessages|pagead2)\\.[^"]+)"[^>]*>\\s*</script>#', '<script>tb3("$1")</script>', 'preg_replace', 990),
+    # Adresi olmayan <a> yerine gerçek düğme: açılır menü okları, yan menü kapatma, yüzen "Geri" (görünüş tb_tema.less'te aynı tutulur)
+    deg('tb_dugme_ok', 'PAGE_CONTAINER', r'#<a (data-xf-key="[^"]*"\s+data-xf-click="menu"\s+data-menu-pos-ref="< \.p-navEl"\s+class="p-navEl-splitTrigger")\s+role="button"\s+tabindex="0"([^<>]*)></a>#', '<button type="button" $1$2></button>', 'preg_replace', 1000),
+    deg('tb_dugme_kapat', 'PAGE_CONTAINER', r'#<a (class="offCanvasMenu-closer" data-menu-close="true") role="button" tabindex="0"([^<>]*)></a>#', '<button type="button" $1$2></button>', 'preg_replace', 1000),
+    deg('tb_dugme_geri', 'PAGE_CONTAINER', '<xf:button href="javascript:" class="button--scroll">', '<xf:button class="button--scroll">', 'str_replace', 1000),
     deg('tb_giris_ad', 'PAGE_CONTAINER', '#(p-navgroup-link--logIn")#', '$1 aria-label="{{ phrase(\'log_in\')|for_attr }}"', 'preg_replace', 1000),
     deg('tb_kayit_ad', 'PAGE_CONTAINER', '#(p-navgroup-link--register")#', '$1 aria-label="{{ phrase(\'register\')|for_attr }}"', 'preg_replace', 1000),
     deg('tb_ilk_resim_0', 'bb_code_tag_attach', 'loading="lazy"', '<xf:callback class="TekBilgin\\Kalkan\\Bolum" method="getYukleme"></xf:callback>', 'str_replace', 1000),
