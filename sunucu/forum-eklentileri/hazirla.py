@@ -114,7 +114,7 @@ T_OZ = [
     ('tbCerceveBicim', 'radio', 'solid', 'Çerçeve biçimi', '', 'Mesaj', 'solid=Düz\ndashed=Kesik\ndotted=Noktalı\ndouble=Çift'),
     ('tbCerceveEkip', 'boolean', False, 'Yöneticilerin çerçevesi hep tam olsun', '', 'Mesaj'),
     ('tbCerceveIsik', 'boolean', False, 'Tam çerçeve hafif parlasın', '', 'Mesaj'),
-    ('tbBenzerRenk', 'color', '#1f73b7', 'Benzer konular rengi', 'Seçili sekme, alt çizgi ve önceki / sonraki konu.', 'Mesaj'),
+    ('tbBenzerRenk', 'color', '#1f73b7', 'Benzer konular rengi', 'Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır.', 'Mesaj'),
 ]
 T_DEG = [
     deg('tb_liste_nick', 'thread_list_macros', '#(<div class="structItem-cell structItem-cell--icon">\\s*<div class="structItem-iconContainer">\\s*<xf:avatar user="\\$thread\\.User" size="s"[^>]*/>.*?</div>)#s', '$1<xf:username user="$thread.User" defaultname="{$thread.username}" rich="true" class="tbl-n" />', 'preg_replace', 1000),

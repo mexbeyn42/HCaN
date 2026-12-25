@@ -155,7 +155,7 @@ double=Çift]]></value_parameters>
   <style_property property_name="tbCerceveIsik" group_name="tbTema" title="Tam çerçeve hafif parlasın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="470">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbBenzerRenk" group_name="tbTema" title="Benzer konular rengi" description="Seçili sekme, alt çizgi ve önceki / sonraki konu." property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="480">
+  <style_property property_name="tbBenzerRenk" group_name="tbTema" title="Benzer konular rengi" description="Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır." property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="480">
     <value><![CDATA[{"default": "#1f73b7"}]]></value>
   </style_property>
 </style_properties>

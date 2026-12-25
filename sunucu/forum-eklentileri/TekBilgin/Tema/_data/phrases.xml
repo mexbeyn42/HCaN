@@ -101,7 +101,7 @@
   <phrase title="style_prop.tbCerceveIsik" version_id="1030070" version_string="1.3.0"><![CDATA[Tam çerçeve hafif parlasın]]></phrase>
   <phrase title="style_prop_desc.tbCerceveIsik" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbBenzerRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Benzer konular rengi]]></phrase>
-  <phrase title="style_prop_desc.tbBenzerRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Seçili sekme, alt çizgi ve önceki / sonraki konu.]]></phrase>
+  <phrase title="style_prop_desc.tbBenzerRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır.]]></phrase>
   <phrase title="style_prop_vgroup.Genel" version_id="1030070" version_string="1.3.0"><![CDATA[Genel]]></phrase>
   <phrase title="style_prop_vgroup.AnaSayfa" version_id="1030070" version_string="1.3.0"><![CDATA[Ana sayfa ve kategoriler]]></phrase>
   <phrase title="style_prop_vgroup.KonuListesi" version_id="1030070" version_string="1.3.0"><![CDATA[Konu listesi]]></phrase>
