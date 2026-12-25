@@ -42,6 +42,7 @@
 - Duyuru konuları: 196555 (sabit), 196596, 196598 ve 196599.
 - 25.12.2026: kullanıcı isteğiyle forum hata günlüğü temizlendi; XenForo'ya sunucu istatistiği gönderme ayarı (`collectServerStats`) kapalı, çünkü her seferinde günlüğe hata yazıyordu.
 - VirusTotal: anahtar geçerli ama VirusTotal bu hesaba günde 1 sorgu veriyor (kod hatası değil). Tek Download 1.1.0 parmak izini sunucuda hesaplar, hak yokken kartta doğrudan rapor bağlantısı çıkar. Yayından önce `hazirla.js` çıktısındaki `_data/*.xml` da yüklenmeli.
+- Eklenti yüklerken `preUpgrade()` çağrılmaz: `is_processing` dinleyicileri kapatır, o sırada açılan sayfa günlüğe "Function … is unknown" yazar.
 - Bekleyen: `istemci.js` düzeltmesi (bağlantısız kalan oyun odası iletisi) bir sonraki Bilgin sürümüyle gider. Günlükteki `upgrade-check.json` kaydı XenForo'nun sürüm denetimidir, dokunulmaz.
 - cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.
 - Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.
