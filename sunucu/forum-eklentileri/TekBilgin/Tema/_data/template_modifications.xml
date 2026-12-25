@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template_modifications>
+  <modification type="public" template="forum_view" modification_key="tb_hizli_konu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro id="\{\{ \$templateOverrides\.quick_thread_macro.*?/>#s]]></find>
+    <replace><![CDATA[<xf:if is="property('tbHizliKonu')">$0</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="forum_post_thread" modification_key="tb_konu_aciklama" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:description meta="false">{$forum.title} bölümünde yeni konu</xf:description>
+]]></replace>
+  </modification>
+  <modification type="public" template="forum_post_thread" modification_key="tb_editor_boy" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:editorrow name="message"]]></find>
+    <replace><![CDATA[<xf:editorrow name="message" data-min-height="{{ property('tbEditorBoy') }}"]]></replace>
+  </modification>
+  <modification type="public" template="forum_post_thread" modification_key="tb_konu_secenek" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<hr class="formRowSep" />(\s*<xf:if is="!\$xf\.visitor\.user_id AND[^>]*>.*?<xf:elseif is="\$xf\.visitor\.user_id" />\s*)(.*?)(\s*</xf:if>\s*<xf:captcharow)#s]]></find>
+    <replace><![CDATA[$1<details class="tbo"><summary>Diğer seçenekler <span>takip, konu durumu, arama motoru</span></summary>$2</details>$3]]></replace>
+  </modification>
   <modification type="public" template="thread_list_macros" modification_key="tb_liste_nick" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<div class="structItem-cell structItem-cell--icon">\s*<div class="structItem-iconContainer">\s*<xf:avatar user="\$thread\.User" size="s"[^>]*/>.*?</div>)#s]]></find>
     <replace><![CDATA[$1<xf:username user="$thread.User" defaultname="{$thread.username}" rich="true" class="tbl-n" />]]></replace>

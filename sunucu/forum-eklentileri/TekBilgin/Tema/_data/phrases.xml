@@ -78,6 +78,14 @@
   <phrase title="style_prop_desc.tbBarSayi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbSabitZemin" version_id="1030070" version_string="1.3.0"><![CDATA[Sabit konuların zemini hafif renkli olsun]]></phrase>
   <phrase title="style_prop_desc.tbSabitZemin" version_id="1030070" version_string="1.3.0"><![CDATA[Sabit konu çizgisinin rengi kullanılır.]]></phrase>
+  <phrase title="style_prop.tbHizliKonu" version_id="1030070" version_string="1.3.0"><![CDATA[Listenin başında hızlı konu kutusu]]></phrase>
+  <phrase title="style_prop_desc.tbHizliKonu" version_id="1030070" version_string="1.3.0"><![CDATA[Kapalıyken konu "Konu aç" düğmesiyle açılır.]]></phrase>
+  <phrase title="style_prop.tbListeSerit" version_id="1030070" version_string="1.3.0"><![CDATA[Konular bir beyaz bir gri olsun]]></phrase>
+  <phrase title="style_prop_desc.tbListeSerit" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbEditorBoy" version_id="1030070" version_string="1.3.0"><![CDATA[Konu açarken yazı alanının yüksekliği (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbEditorBoy" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbEditorSabit" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı araçları üstte sabit kalsın]]></phrase>
+  <phrase title="style_prop_desc.tbEditorSabit" version_id="1030070" version_string="1.3.0"><![CDATA[Uzun yazıda sayfa kaydırılınca araç çubuğu ekranın üstünde durur.]]></phrase>
   <phrase title="style_prop.tbTekSatir" version_id="1030070" version_string="1.3.0"><![CDATA[Konu başlığı tek satırlık bar olsun]]></phrase>
   <phrase title="style_prop_desc.tbTekSatir" version_id="1030070" version_string="1.3.0"><![CDATA[Uzun başlık üç nokta ile kısalır, dokununca açılır.]]></phrase>
   <phrase title="style_prop.tbCerceve" version_id="1030070" version_string="1.3.0"><![CDATA[Kıdeme göre resim çerçevesi]]></phrase>

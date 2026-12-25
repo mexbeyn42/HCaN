@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <options>
   <option option_id="tbEtiketAdet" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
-    <default_value>5</default_value>
+    <default_value>4</default_value>
     <edit_format_params>min=0
 max=10</edit_format_params>
     <relation group_id="tbEtiket" display_order="10"/>
   </option>
+  <option option_id="tbEtiketOneri" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbEtiket" display_order="20"/>
+  </option>
   <option option_id="tbEtiketHaric" edit_format="textbox" data_type="string" advanced="0">
     <default_value>89,90,91</default_value>
-    <relation group_id="tbEtiket" display_order="20"/>
+    <relation group_id="tbEtiket" display_order="30"/>
   </option>
 </options>

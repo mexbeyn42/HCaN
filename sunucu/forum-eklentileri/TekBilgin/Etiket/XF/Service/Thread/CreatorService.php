@@ -2,8 +2,10 @@
 
 namespace TekBilgin\Etiket\XF\Service\Thread;
 
+use TekBilgin\Etiket\Oneri;
 use TekBilgin\Etiket\Uretici;
 use XF\Entity\Thread;
+use XF\Repository\UserRepository;
 use XF\Service\Tag\ChangerService;
 
 class CreatorService extends XFCP_CreatorService
@@ -38,7 +40,7 @@ class CreatorService extends XFCP_CreatorService
 	protected function tbEtiketle(Thread $konu)
 	{
 		$o = $this->app->options();
-		$adet = (int) ($o->tbEtiketAdet ?? 5);
+		$adet = (int) ($o->tbEtiketAdet ?? 4);
 		$haric = array_map('intval', explode(',', (string) ($o->tbEtiketHaric ?? '')));
 		$var = $this->db()->fetchAllColumn('SELECT t.tag FROM xf_tag_content c INNER JOIN xf_tag t ON t.tag_id = c.tag_id WHERE c.content_type = ? AND c.content_id = ?', ['thread', $konu->thread_id]);
 		if (!$o->enableTagging || !$adet || count($var) >= min(3, $adet) || in_array($konu->node_id, $haric, true))
@@ -48,7 +50,7 @@ class CreatorService extends XFCP_CreatorService
 		$sinir = $o->tagLength;
 		$enUzun = (int) ($sinir['max'] ?? 0);
 		$onek = $konu->prefix_id ? (string) \XF::app()->templater()->func('prefix_title', ['thread', $konu->prefix_id], false) : '';
-		$yeni = Uretici::uret($konu->title, $onek, $konu->Forum ? $konu->Forum->title : '', $this->tbHavuz($konu->title), $adet, $enUzun ? min(60, $enUzun) : 60);
+		$yeni = Uretici::uret($konu->title, $onek, $konu->Forum ? $konu->Forum->title : '', $this->tbHavuz($konu->title), $adet, $enUzun ? min(60, $enUzun) : 60, $this->tbOneri($konu));
 		$enKisa = (int) ($sinir['min'] ?? 0);
 		$yeni = array_slice(array_filter(array_diff($yeni, $var), fn($e) => mb_strlen($e) >= $enKisa), 0, $adet - count($var));
 		if (!$yeni)
@@ -58,6 +60,17 @@ class CreatorService extends XFCP_CreatorService
 		$d = $this->service(ChangerService::class, 'thread', $konu);
 		$d->addTags($yeni);
 		$d->save(false);
+	}
+
+	/** Yalnız herkese açık konuların başlık sözleri aranır; üyelere özel bölümler dışarı sorulmaz. */
+	protected function tbOneri(Thread $konu): array
+	{
+		if (empty($this->app->options()->tbEtiketOneri) || $konu->discussion_state !== 'visible')
+		{
+			return [];
+		}
+		$acik = \XF::asVisitor($this->repository(UserRepository::class)->getGuestUser(), fn() => $konu->canView());
+		return $acik ? Oneri::getir(Uretici::tohum($konu->title)) : [];
 	}
 
 	/** Sitede en az iki konuda kullanılan ve başlıktaki sözlerle başlayan etiketler. */

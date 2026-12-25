@@ -43,6 +43,8 @@
 - 25.12.2026: kullanıcı isteğiyle forum hata günlüğü temizlendi; XenForo'ya sunucu istatistiği gönderme ayarı (`collectServerStats`) kapalı, çünkü her seferinde günlüğe hata yazıyordu.
 - VirusTotal: anahtar geçerli ama VirusTotal bu hesaba günde 1 sorgu veriyor (kod hatası değil). Tek Download 1.1.0 parmak izini sunucuda hesaplar, hak yokken kartta doğrudan rapor bağlantısı çıkar. Yayından önce `hazirla.js` çıktısındaki `_data/*.xml` da yüklenmeli.
 - Eklenti yüklerken `preUpgrade()` çağrılmaz: `is_processing` dinleyicileri kapatır, o sırada açılan sayfa günlüğe "Function … is unknown" yazar.
+- 25.12.2026: konu listesinde hızlı konu kutusu kapalı (`tbHizliKonu`), satırlar bir beyaz bir gri (`tbListeSerit`); konu açmada `tbEditorBoy`, `tbEditorSabit` ve "Diğer seçenekler" kutusu; bütün sayfa başlıkları bölüm başlığı ölçüsünde. Konu altındaki öne çıkanlar aracı (widget 60, `one_cikan`) yerinden alındı, silinmedi (eski yeri `thread_view_below_quick_reply`).
+- Tek Etiket: 4 etiket, başlığın aynısı yazılmaz; `Oneri.php` Google önerilerini www.google.com üzerinden alır (suggestqueries adresine sunucudan ulaşılamadı), yalnız herkese açık konularda.
 - Bekleyen: `istemci.js` düzeltmesi (bağlantısız kalan oyun odası iletisi) bir sonraki Bilgin sürümüyle gider. Günlükteki `upgrade-check.json` kaydı XenForo'nun sürüm denetimidir, dokunulmaz.
 - cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.
 - Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.
