@@ -8,7 +8,9 @@ class Uretici
 	/** Edilgen soru fiili => arama biçimi ("değiştirilir" => "değiştirme"). Listede olmayanları fiil() kuralla çevirir. */
 	const FIIL = ['kullanılır' => 'kullanımı', 'çalışır' => 'çalışma', 'girilir' => 'girme', 'yapılır' => 'yapma', 'edilir' => 'etme', 'alınır' => 'alma', 'bulunur' => 'bulma', 'olunur' => 'olma', 'yüklenir' => 'yükleme', 'anlaşılır' => 'anlama', 'yapabilirsiniz' => 'yapma', 'yaparım' => 'yapma', 'açarım' => 'açma', 'gelir' => 'gelme', 'olur' => 'olma', 'izlenir' => 'izleme', 'gizlenir' => 'gizleme', 'temizlenir' => 'temizleme', 'güncellenir' => 'güncelleme', 'engellenir' => 'engelleme'];
 	/** Aramada işe yaramayan dolgu sözler. */
-	const DOLGU = ['nasıl', 'neden', 'nedir', 'nelerdir', 'kesin', 'çözüm', 'çözümü', 'çözümleri', 'yöntem', 'yöntemi', 'yöntemleri', 'rehber', 'rehberi', 'adım', 'detaylı', 'ayrıntılı', 'anlatım', 'anlatımı', 'resimli', 'tüm', 'bütün', 'tam', 'en', 'iyi', 'güncel', 'yeni', 'hızlı kolay', 'kolay', 'kolayca', 'basit', 've', 'veya', 'ile', 'için', 'bir', 'bu', 'şu', 'da', 'de', 'mi', 'mı', 'mu', 'mü', 'ne', 'nerede', 'hangi', 'olarak', 'hakkında', 'gibi', 'daha', 'çok', 'türkçe', 'indir', 'sürüm', 'sürümler', 'sürümleri', 'özellikleri', 'avantajları', 'riskleri', 'ipuçları', 'yardım', 'yardımcı olun', 'lütfen', 'acil', 'merhaba', 'selam', 'arkadaşlar', 'her', 'şey', 'bilmeniz', 'gereken', 'gerekenler', 'yolu', 'yolları', 'işte', 'özelliği', 'özelliğini', 'özelliğinin', 'serisi', 'resmi', 'listesi', 'muhteşem', 'yapay', 'zeka', 'herhangi'];
+	const DOLGU = ['nasıl', 'neden', 'nedir', 'nelerdir', 'kesin', 'çözüm', 'çözümü', 'çözümleri', 'yöntem', 'yöntemi', 'yöntemleri', 'rehber', 'rehberi', 'adım', 'detaylı', 'ayrıntılı', 'anlatım', 'anlatımı', 'resimli', 'tüm', 'bütün', 'tam', 'en', 'iyi', 'güncel', 'yeni', 'hızlı kolay', 'kolay', 'kolayca', 'basit', 've', 'veya', 'ile', 'için', 'bir', 'bu', 'şu', 'da', 'de', 'mi', 'mı', 'mu', 'mü', 'ne', 'nerede', 'hangi', 'olarak', 'hakkında', 'gibi', 'daha', 'çok', 'türkçe', 'indir', 'sürüm', 'sürümler', 'sürümleri', 'özellikleri', 'avantajları', 'riskleri', 'ipuçları', 'yardım', 'yardımcı olun', 'lütfen', 'acil', 'merhaba', 'selam', 'arkadaşlar', 'her', 'şey', 'bilmeniz', 'gereken', 'gerekenler', 'yolu', 'yolları', 'işte', 'özelliği', 'özelliğini', 'özelliğinin', 'serisi', 'resmi', 'listesi', 'muhteşem', 'yapay', 'zeka', 'herhangi', 'devam', 'ediyor', 'eden', 'etmesini', 'gelişmiş', 'benzeri', 'çalışan', 'zaman', 'gelecek', 'aldı', 'oldu', 'belli', 'ama', 'fakat', 'muhtemel', 'olası', 'hangisini', 'hangisi', 'detaylar', 'hepsi', 'artık', 'sonra', 'önce', 'and', 'the', 'for', 'with', 'hak.', 'hk.', 'hk'];
+	/** "Android telefonlarda" gibi aramada yazılmayan yer sözleri. */
+	const YER = '~^(?:cihaz|telefon|akıllı|mobil cihaz)(?:lar)?(?:ı|ın|ını|ınız)?(?:n?da|n?dan|ın|a|na|nda|larda|ınızda|ınızdaki|daki)$|^serisinde$~u';
 	const PLATFORM = ['android', 'ios', 'iphone', 'ipad', 'windows', 'mac', 'macos', 'linux', 'samsung', 'xiaomi', 'galaxy', 'chrome', 'pc', 'telefon', 'whatsapp', 'instagram', 'google', 'youtube', 'huawei', 'oppo', 'pixel'];
 
 	/** Öneride başlıkta olmayan söz ancak buradaysa kabul edilir: konuyu değiştirmeyen arama niyetleri. */
@@ -25,13 +27,17 @@ class Uretici
 		return preg_replace_callback('~\S+~u', function ($m)
 		{
 			$w = $m[0];
-			$ing = !preg_match('~[çğıöşüÇĞİÖŞÜ]~u', $w) && (preg_match('~^[A-Z0-9.\-+]{2,}$~', $w) || preg_match('~^(Internet|Instagram|Infinix|Input|Intl|Invis|Image|Install|Intel|Import|Icon|Island)~', $w) || preg_match('~[a-z][A-Z]~', $w));
+			$ing = !preg_match('~[çğıöşüÇĞİÖŞÜ]~u', $w) && (preg_match('~^[A-Z0-9.\-+]{2,}$~', $w) || preg_match('~^I(?!rak|rmak|slak|zgara|sparta|lgaz|lıca)[a-z]+$~', $w) || preg_match('~[a-z][A-Z]~', $w));
 			return $ing ? strtolower($w) : self::kucuk($w);
 		}, $s);
 	}
 
 	protected static function fiil(string $w): string
 	{
+		if (preg_match('~[ae]bilir$~u', $w))
+		{
+			return $w;
+		}
 		if (isset(self::FIIL[$w]))
 		{
 			return self::FIIL[$w];
@@ -63,12 +69,12 @@ class Uretici
 	}
 
 	/** Dolgular atılır, fiil arama biçimine çevrilir, en çok $n kelime kalır. */
-	protected static function oz(string $s, int $n = 6): string
+	protected static function oz(string $s, int $n = 7): string
 	{
 		$c = [];
 		foreach (explode(' ', self::temizle($s)) AS $w)
 		{
-			if ($w === '' || in_array($w, self::DOLGU, true) || preg_match('~^m[ıiuü](?:s[ıiuü]n[ıiuü]z|y[ıiuü]m|d[ıiuü]r)$|m[ae]l[ıi]$~u', $w))
+			if ($w === '' || in_array($w, self::DOLGU, true) || preg_match(self::YER, $w) || preg_match('~^m[ıiuü](?:s[ıiuü]n[ıiuü]z|y[ıiuü]m|d[ıiuü]r)$|m[ae]l[ıi]$~u', $w))
 			{
 				continue;
 			}
@@ -78,6 +84,7 @@ class Uretici
 				continue;
 			}
 			$w = preg_replace(['~(m[ae])n[ıi]n$~u', '~(\p{L}{3,}m[ae]m[ae])s[ıi](?:n[ıi])?$~u'], ['$1', '$1'], $w);
+			$w = preg_match('~^(?:kanunu|oyunu|yakını|kadını|satını|altını|yayını)$|^sorun~u', $w) ? $w : preg_replace('~^(\p{L}{3,}[ıiuü])n[ıiuü]$~u', '$1', $w);
 			$c[] = preg_match('~^(sorun|hata)[ıu]n(?:[ıu]n?)?$~u', $w, $z) ? $z[1] . ($z[1] === 'sorun' ? 'u' : 'sı') : self::fiil($w);
 		}
 		if (count($c) > $n)
@@ -126,8 +133,9 @@ class Uretici
 	 * @param string   $bolum  bölüm adı
 	 * @param string[] $havuz  sitede kullanılan, başlığa yakın etiketler (çok kullanılan önce)
 	 * @param string[] $oneri  Google arama önerileri
+	 * @param string[] $eski   konunun eski etiketleri (yenilemede konuya uyanları korunur)
 	 */
-	public static function uret(string $baslik, string $onek = '', string $bolum = '', array $havuz = [], int $adet = 4, int $enUzun = 60, array $oneri = []): array
+	public static function uret(string $baslik, string $onek = '', string $bolum = '', array $havuz = [], int $adet = 4, int $enUzun = 60, array $oneri = [], array $eski = []): array
 	{
 		$baslik = trim(html_entity_decode($baslik, ENT_QUOTES, 'UTF-8'));
 		$baslik = preg_replace('~[\x{1F000}-\x{1FFFF}\x{2600}-\x{27BF}\x{FE0F}]~u', ' ', $baslik);
@@ -174,8 +182,9 @@ class Uretici
 			$ad = self::temizle(preg_split('~[|(:]|\s[-–]\s~u', $surumlu ? $s[1] : $baslik)[0]);
 			$ad = trim(preg_replace('~\b(v|android|apk|indir)\s*$~u', '', $ad)) ?: $ad;
 			$ad = preg_replace('~^(.{4,}?)\s+için\s.*$~u', '$1', $ad);
-			$ad = implode(' ', array_slice(explode(' ', $ad), 0, 5));
-			$cihaz = preg_match('~(galaxy\s+)?\b((?:s|a|m|note|tab|z fold|z flip)\s?\d{1,2}[a-z]{0,2}(?:\s?(?:plus|ultra|fe|\+))?)(?![\p{L}\d])~u', $tum, $c) ? 'samsung galaxy ' . str_replace(' +', '+', trim($c[2])) : (preg_match('~\b((?:redmi|poco|xiaomi)(?:\s[a-z]*\d+\w*(?:\s(?:pro|ultra|plus))?)?)~u', $tum, $c) ? $c[1] : '');
+			$ad = explode(' ', $ad);
+			$ad = implode(' ', count($ad) > 7 ? array_slice($ad, 0, 3) : $ad);
+			$cihaz = !preg_match('~redmi|poco|xiaomi|huawei|honor|oppo|realme|infinix|tecno~u', $tum) && preg_match('~(galaxy\s+)?\b((?:s|a|m|note|tab|z fold|z flip)\s?\d{1,2}[a-z]{0,2}(?:\s?(?:plus|ultra|fe|\+))?)(?![\p{L}\d])~u', $tum, $c) ? 'samsung galaxy ' . str_replace(' +', '+', trim($c[2])) : (preg_match('~\b((?:redmi|poco|xiaomi)(?:\s[a-z]*\d+\w*(?:\s(?:pro|ultra|plus))?)?)~u', $tum, $c) ? $c[1] : '');
 			$as = preg_match('~android\s*(\d{1,2})~u', $tum, $v) ? 'android ' . $v[1] : '';
 			$ui = preg_match('~(one\s?ui\s*\d(?:\.\d)?|hyperos\s*\d?(?:\.\d)?)~u', $tum, $u) ? $u[1] : '';
 			if (preg_match('~rom|kernel|twrp~u', $o, $t) && $t)
@@ -206,7 +215,7 @@ class Uretici
 				$a[] = $kisaSoru;
 			}
 			$bol = preg_match('~^(.*?\S+\s+olmadan|.*?\p{L}{3,}ken)\s+(.+)$~u', $q, $p) && ($as = self::oz($p[2])) !== '';
-			$bol || array_push($a, implode(' ', array_slice(explode(' ', $oz), self::birim($oz, 4))), $oz);
+			$bol || array_push($a, implode(' ', array_slice(explode(' ', $oz), self::birim($oz, 5))), $oz);
 			if (!$bol && $oz && !$var($oz) && $pl !== "")
 			{
 				$a[] = "$pl $oz";
@@ -219,9 +228,9 @@ class Uretici
 				$kos = self::oz($p[1], 4);
 				$a[] = $kos . ' ' . implode(' ', array_slice(explode(' ', $as), -3));
 			}
-			else if (count($k) > 3)
+			else if (count($k) > 5)
 			{
-				$a[] = ($var(implode(' ', array_slice($k, $z = self::birim($oz, 3)))) ? '' : "$pl ") . implode(' ', array_slice($k, $z));
+				$a[] = ($var(implode(' ', array_slice($k, $z = self::birim($oz, 4)))) ? '' : "$pl ") . implode(' ', array_slice($k, $z));
 			}
 			$ad = self::fiilMi(explode(' ', $q)[count(explode(' ', $q)) - 1]) ? array_slice($k, 0, -1) : $k;
 			!$bol && count($ad) >= 2 && count($ad) <= 4 && $a[] = implode(' ', $ad);
@@ -255,7 +264,7 @@ class Uretici
 		array_splice($a, 2, 0, array_slice($yakin, 0, 2));
 
 		$on = $kisisel ? [] : self::uygun($oneri, $tum, self::kucuk($bolum), $o);
-		$a = array_merge(array_slice($on, 0, 3), $a, $son, array_slice($on, 3));
+		$a = array_merge(array_slice($on, 0, 3), self::iyi($eski, $tum), $a, $son, array_slice($on, 3));
 		return self::sec(array_values(array_filter($a, fn($s) => !self::ayni($s, $tum, self::temizle($soru)))), $adet, $enUzun, $nedir || $fark || $dosya || $surumlu);
 	}
 
@@ -274,6 +283,19 @@ class Uretici
 		{
 			$ib = self::im($b);
 			if ($s === $b || self::im($s) === $ib || (count($ib) >= 4 && !array_diff($ib, self::im($s))))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** "access" ile "accessories" aynı söz değildir: ek dört harfi geçmez. */
+	protected static function yakin(string $w, string $metin): bool
+	{
+		foreach (explode(' ', $metin) AS $b)
+		{
+			if (mb_substr(self::fiil($b), 0, 5) === mb_substr(self::fiil($w), 0, 5) && abs(mb_strlen($b) - mb_strlen($w)) <= 4)
 			{
 				return true;
 			}
@@ -305,7 +327,7 @@ class Uretici
 			foreach (explode(' ', $s) AS $w)
 			{
 				$k = mb_substr(self::fiil($w), 0, 5);
-				if (in_array($k, $kb, true))
+				if (in_array($k, $kb, true) && self::yakin($w, $tum . ' ' . $onek))
 				{
 					$ortak++;
 				}
@@ -347,6 +369,22 @@ class Uretici
 		return $t ?: ($k ? [$k[0]] : []);
 	}
 
+	/** Eski etiketlerden iki ile altı sözlü olup sözlerinin çoğu başlıkta geçenler. */
+	protected static function iyi(array $eski, string $tum): array
+	{
+		$kb = self::im($tum);
+		$r = [];
+		foreach ($eski AS $s)
+		{
+			$s = self::temizle(preg_replace('~(?<!\p{L})ı(?=n(?:te|st|pu|tr))~u', 'i', $s));
+			$w = array_filter(explode(' ', $s), 'strlen');
+			$im = self::im($s);
+			$ortak = count(array_intersect($im, $kb));
+			count($w) >= 2 && count($w) <= 6 && $ortak >= min(2, count($kb)) && $ortak * 2 >= count($im) && $r[] = $s;
+		}
+		return $r;
+	}
+
 	/** Boş, çok uzun, tek harfli ve birbirinin aynısı olanlar elenir. */
 	protected static function sec(array $a, int $adet, int $enUzun, bool $tek = true): array
 	{
@@ -363,7 +401,7 @@ class Uretici
 			}
 			$im = implode(' ', self::im(str_replace('apk indir', 'apk', $s)));
 			// "3 helio g200", "15 16" gibi yarım öbekler etiket olmaz
-			if (isset($gorulen[$im]) || preg_match('~(?:l[ae]r[ıi]n|m[ae]n[ıi]n)$~u', $s) || preg_match('~^\d{1,2}\s(?!ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)~u', $s) || preg_match_all('~\p{L}{2,}~u', $s) < min(2, $kel))
+			if (isset($gorulen[$im]) || preg_match('~(?:l[ae]r[ıi]n|m[ae]n[ıi]n)$~u', $s) || preg_match('~^\d+\.\d|\s(?:and|the|for|to|of|with|ama|ne|en)$|(?:lar|ler|telefon|cihaz)(?:[ıi]n)?d[ae]$|^(?:dan|den|and|to|of|ama)\s|^(?:yeni yöntem|kutlu olsun|(?:android|iphone) (?:ios|benzeri)|(?:iphone|android) (?:android|iphone))$~u', $s) || preg_match('~^\d{1,2}\s(?!ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)~u', $s) || preg_match_all('~\p{L}{2,}~u', $s) < min(2, $kel))
 			{
 				continue;
 			}
@@ -380,6 +418,7 @@ class Uretici
 				break;
 			}
 		}
-		return array_slice(array_merge($r, $yedek), 0, $adet);
+		// Yarım öbekle sayı doldurulmaz: üç düzgün etiket yeter
+		return array_slice(array_merge($r, $yedek), 0, max(count($r), min(3, $adet)));
 	}
 }

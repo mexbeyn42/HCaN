@@ -45,6 +45,7 @@
 - Eklenti yüklerken `preUpgrade()` çağrılmaz: `is_processing` dinleyicileri kapatır, o sırada açılan sayfa günlüğe "Function … is unknown" yazar.
 - 25.12.2026: konu listesinde hızlı konu kutusu kapalı (`tbHizliKonu`), satırlar bir beyaz bir gri (`tbListeSerit`); konu açmada `tbEditorBoy`, `tbEditorSabit` ve "Diğer seçenekler" kutusu; bütün sayfa başlıkları bölüm başlığı ölçüsünde. Konu altındaki öne çıkanlar aracı (widget 60, `one_cikan`) yerinden alındı, silinmedi (eski yeri `thread_view_below_quick_reply`).
 - Tek Etiket: 4 etiket, başlığın aynısı yazılmaz; `Oneri.php` Google önerilerini www.google.com üzerinden alır (suggestqueries adresine sunucudan ulaşılamadı), yalnız herkese açık konularda.
+- 25.12.2026: 89, 90, 91 dışındaki 1.298 konunun etiketleri yenilendi, kullanılmayan etiketler silindi. Yedek sunucuda `~/bilgin-tasima/25aralik-etiket/yedek.gz` (xf_tag, xf_tag_content, konu etiketleri). Bu üç bölüme etiket eklenmez. Google önerileri art arda ~1.100 konu sorulunca yanıt vermeyi kesti; toplu sorma yapılmaz.
 - 6'lı reklam (3907530349) konu sayfasının en altında, bütün konularda: Reklam bölümü, yer `container_content_below`. Reklam kutusu 25 saniye içinde hiç dolmazsa kapanır (erken kapatınca AdSense genişlik 0 görüp hiç doldurmuyordu).
 - Bilgin `index.html` satır içi kodu değişirse baştaki CSP `sha256` değeri ve `sw.js` SURUM da değişmeli; yoksa kod çalışmaz.
 - Ana sayfa başlık barı kapalı (`tbAnaBaslik`). Bölüm sayıları ile toplam satırı (simgesiz, yazısız) aynı üç sütunda; görüntüleme alt bölümleri de sayar (`Kalkan/Bolum.php`).
