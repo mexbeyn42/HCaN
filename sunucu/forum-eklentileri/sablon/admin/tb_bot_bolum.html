@@ -1,0 +1,19 @@
+<xf:title>Kategoriler: {$k.baslik}</xf:title>
+<xf:breadcrumb href="{{ link('tb-bot') }}">Konu Botu</xf:breadcrumb>
+<xf:if is="$liste is empty">
+	<div class="blockMessage blockMessage--error"><xf:if is="$engel">Bu site botları geri çeviriyor ({$kod}), bu yüzden bölümleri de yazıları da okunamıyor. Beğendiğiniz bir yazıyı kendi tarayıcınızda açıp metnini "Bağlantıdan hazırla" sayfasına yapıştırabilirsiniz.<xf:else />Bu sitenin kategori listesi okunamadı. Kaynak RSS ile çalışıyorsa bütün yazıları okunur.</xf:if></div>
+	<div class="buttonGroup"><xf:button href="{{ link('tb-bot/ver') }}" icon="link">Bağlantıdan hazırla</xf:button> <xf:button href="{{ link('tb-bot') }}" class="button--link">Geri dön</xf:button></div>
+<xf:else />
+<xf:form action="{{ link('tb-bot/bolum', $k) }}" class="block">
+	<div class="block-container">
+		<div class="block-row"><input type="search" class="input" id="tbbAra" placeholder="Kategori ara (örneğin Samsung)" aria-label="Kategori ara" autocomplete="off" /></div>
+		<div class="block-body tbb-l"><xf:foreach loop="$liste" value="$x">
+			<label class="tbb-c"><input type="checkbox" name="sec[]" value="{$x.id}"{{ $x.sec ? ' checked="checked"' : '' }} /><span>{$x.ad}</span><small>{$x.say|number} yazı</small><input type="hidden" name="ad[{$x.id}]" value="{$x.ad}" /></label>
+		</xf:foreach></div>
+		<div class="block-row">Hiçbiri seçilmezse kaynağın bütün yazıları okunur. En çok 30 kategori seçilebilir.</div>
+		<xf:submitrow icon="save" sticky="true" />
+	</div>
+</xf:form>
+<style>.tbb-l{max-height:60vh;overflow-y:auto}.tbb-c{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 15px;border-top:1px solid rgba(128,128,128,.2);cursor:pointer}.tbb-c[hidden]{display:none}.tbb-c input{width:18px;height:18px;flex:none}.tbb-c small{margin-left:auto;opacity:.7;white-space:nowrap}</style>
+<script>document.getElementById('tbbAra').addEventListener('input',function(){var a=this.value.toLocaleLowerCase('tr').trim();document.querySelectorAll('.tbb-c').forEach(function(e){e.hidden=a!==''&&e.children[1].textContent.toLocaleLowerCase('tr').indexOf(a)<0})});document.getElementById('tbbAra').addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()})</script>
+</xf:if>

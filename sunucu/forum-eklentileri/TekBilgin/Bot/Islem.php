@@ -16,7 +16,7 @@ class Islem
 	{
 		$db = \XF::db();
 		// Silinen taslak yedi gün geri alınabilir, sonra metni atılır
-		$db->update('xf_tb_bot_is', ['veri' => null], "asama = 'reddedildi' AND veri IS NOT NULL AND tarih < ?", \XF::$time - 7 * 86400);
+		$db->update('xf_tb_bot_is', ['veri' => null], "(asama = 'reddedildi' OR (kaynak_id = 0 AND asama IN ('atlandi', 'hata'))) AND veri IS NOT NULL AND tarih < ?", \XF::$time - 7 * 86400);
 		$gun = Zaman::dilimler()[0] ?? \XF::$time;
 		$gun = min($gun, \XF::$time) - 3 * 3600;
 		$gecti = $db->fetchPairs("SELECT kaynak_id, COUNT(*) FROM xf_tb_bot_is WHERE tarih > ? AND asama NOT IN ('atlandi', 'hata') GROUP BY kaynak_id", $gun);
@@ -33,11 +33,23 @@ class Islem
 			}
 			$durum = 'Yeni yazı bulunamadı';
 			$id = 0;
-			for ($s = 1; $s <= 4 && !$id; $s++)
+			$yas = (int) (\XF::options()->tbKbYas ?? 365);
+			$kat = array_keys(json_decode($k['kategori'], true) ?: []);
+			$alt = $k['altlink'] === '' ? [] : explode("\n", $k['altlink']);
+			$sira = (int) $k['alt_sira'];
+			$engel = [];
+			// Alt bağlantı varsa sırayla gezilir: her seferinde kalınan yerden en çok beş tanesine bakılır
+			for ($s = 1; $s <= ($alt ? min(5, count($alt)) : 4) && !$id; $s++)
 			{
+				$adres = $alt ? $alt[$sira++ % count($alt)] : $k['adres'];
+				$ev = parse_url($adres, PHP_URL_HOST);
+				if (isset($engel[$ev]))
+				{
+					continue;
+				}
 				try
 				{
-					$l = Oku::liste($k['adres'], $s, (int) (\XF::options()->tbKbYas ?? 365));
+					$l = Oku::liste($adres, $alt ? 1 : $s, $yas, $alt ? [] : $kat);
 				}
 				catch (\Throwable $e)
 				{
@@ -45,8 +57,36 @@ class Islem
 				}
 				if (!$l)
 				{
-					$durum = $s === 1 ? (in_array(Oku::$kod, [401, 403, 429, 503], true) ? 'Okunamıyor: site botları geri çeviriyor (' . Oku::$kod . ')' : 'Okunamıyor: sitede WordPress ya da RSS bulunamadı') : $durum;
-					break;
+					$red = in_array(Oku::$kod, [401, 403, 429, 503], true);
+					if ($alt || $s === 1)
+					{
+						$durum = $red ? 'Okunamıyor: site botları geri çeviriyor (' . Oku::$kod . ')' : ($alt ? 'Yeni yazı bulunamadı' : 'Okunamıyor: sitede WordPress ya da RSS bulunamadı');
+					}
+					if (!$alt)
+					{
+						break;
+					}
+					if ($red)
+					{
+						$engel[$ev] = true;
+					}
+					continue;
+				}
+				if ($alt)
+				{
+					// Etiket ve arama sayfalarından yalnız konuyla ilgili rehberler alınır; haberler istek hakkını boşa harcar
+					parse_str((string) parse_url($adres, PHP_URL_QUERY), $q);
+					$soz = array_filter(explode(' ', mb_strtolower(trim((string) ($q['s'] ?? '')))), fn($x) => mb_strlen($x) > 1);
+					$uy = fn($x) => count(array_filter($soz, fn($k) => preg_match('~\b' . preg_quote($k, '~') . '\b~iu', $x['baslik'])));
+					if ($soz || strpos($adres, '/tag/') !== false)
+					{
+						$l = array_values(array_filter($l, fn($x) => preg_match(Oku::REHBER, $x['baslik']) && !preg_match('~\b(leak|rumou?r|daily|beta|deal|save \$)\b~i', $x['baslik']) && (!$soz || $uy($x))));
+					}
+					usort($l, fn($a, $b) => $uy($b) <=> $uy($a));
+					if (!$l)
+					{
+						continue;
+					}
 				}
 				$oz = array_map(fn($x) => md5($x['adres']), $l);
 				$var = $db->fetchAllColumn('SELECT adres_ozet FROM xf_tb_bot_is WHERE adres_ozet IN (' . $db->quote($oz) . ')');
@@ -62,6 +102,10 @@ class Islem
 					break;
 				}
 			}
+			if ($alt)
+			{
+				$db->update('xf_tb_bot_kaynak', ['alt_sira' => $sira % count($alt)], 'kaynak_id = ?', $k['kaynak_id']);
+			}
 			$db->update('xf_tb_bot_kaynak', ['son_bakis' => \XF::$time, 'durum' => $durum], 'kaynak_id = ?', $k['kaynak_id']);
 			if ($id)
 			{
@@ -71,16 +115,55 @@ class Islem
 		return 0;
 	}
 
+	/** Elle verilen bağlantı ya da metinden iş açar. @return int|string iş numarası ya da hata yazısı */
+	public static function ver(string $adres, string $baslik, string $metin, int $bolum)
+	{
+		$db = \XF::db();
+		$oz = md5($adres !== '' ? $adres : $metin);
+		if ($e = $db->fetchRow('SELECT is_id, thread_id FROM xf_tb_bot_is WHERE adres_ozet = ?', $oz))
+		{
+			return 'Bu yazı daha önce alınmış. Son konular listesinden bakabilirsiniz.';
+		}
+		if ($metin !== '')
+		{
+			$k = Oku::metin($metin);
+			$baslik = $baslik !== '' ? $baslik : trim(preg_replace('~\{B\d+\}~', '', strtok($k['metin'], "\n")));
+		}
+		else
+		{
+			$s = Oku::sayfa($adres);
+			if (!$s)
+			{
+				return in_array(Oku::$kod, [401, 403, 429, 503], true)
+					? 'Bu site botları geri çeviriyor (' . Oku::$kod . '). Sayfayı kendi tarayıcınızda açıp yazıyı kopyalayın ve "Metin" kutusuna yapıştırın.'
+					: 'Sayfa okunamadı. Adresi denetleyin ya da yazıyı kopyalayıp "Metin" kutusuna yapıştırın.';
+			}
+			$k = $s['kaynak'];
+			$baslik = $baslik !== '' ? $baslik : $s['baslik'];
+		}
+		if (mb_strlen($k['metin']) < 900)
+		{
+			return 'Metin çok kısa (' . mb_strlen($k['metin']) . ' karakter). İyi bir konu için en az 900 karakter gerekir.';
+		}
+		if (preg_match(Oku::YASAK, $baslik))
+		{
+			return 'Bu konu botun almadığı konulardan (hesap kilidi aşma, kırık yazılım, kampanya gibi).';
+		}
+		$db->insert('xf_tb_bot_is', ['kaynak_id' => 0, 'adres' => mb_substr($adres, 0, 500), 'adres_ozet' => $oz, 'kaynak_baslik' => mb_substr($baslik ?: 'Elle verilen yazı', 0, 250), 'tarih' => \XF::$time, 'veri' => json_encode(['kaynak' => $k, 'bolum' => $bolum])]);
+		return (int) $db->lastInsertId();
+	}
+
 	/** Bir aşama ilerletir. @return bool hemen devam edilebilir mi */
 	public static function ilerle(array $is): bool
 	{
 		$db = \XF::db();
-		$yaz = fn(array $g) => $db->update('xf_tb_bot_is', $g, 'is_id = ?', $is['is_id']);
+		// Bu sırada elle silinen iş geri gelmesin diye aşama da aranır
+		$yaz = fn(array $g) => $db->update('xf_tb_bot_is', $g, 'is_id = ? AND asama = ?', [$is['is_id'], $is['asama']]);
 		// Çalışma yarıda kesilirse aynı iş hemen değil, on dakika sonra yeniden denenir
 		$yaz(['sonraki' => \XF::$time + 600, 'deneme' => $is['deneme'] + 1]);
 		if ($is['deneme'] >= 8)
 		{
-			$yaz(['asama' => 'hata', 'veri' => null]);
+			$yaz(['asama' => 'hata'] + ($is['kaynak_id'] ? ['veri' => null] : []));
 			return false;
 		}
 		try
@@ -95,7 +178,8 @@ class Islem
 			}
 			$son = !in_array($g['asama'], ['yaz', 'denetle', 'yayinla'], true);
 			// onayda: icerik beklemede, veri korunur; publish bunu kullanir
-			$veriKoru = in_array($g['asama'] ?? '', ['onayda', 'yayinla'], true);
+			// elle verilen yazının metni de korunur ki yeniden denenebilsin
+			$veriKoru = in_array($g['asama'] ?? '', ['onayda', 'yayinla'], true) || (!$is['kaynak_id'] && $g['asama'] !== 'yayinda');
 			$yaz($g + ['sonraki' => 0, 'deneme' => 0] + (($son && empty($veriKoru)) ? ['veri' => null] : []));
 			return !$son;
 		}
@@ -118,7 +202,7 @@ class Islem
 			}
 		}
 		$db = \XF::db();
-		$sabit = (int) $db->fetchOne('SELECT node_id FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $is['kaynak_id']);
+		$sabit = $is['kaynak_id'] ? (int) $db->fetchOne('SELECT node_id FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $is['kaynak_id']) : (int) ($v['bolum'] ?? 0);
 		$bol = self::bolumler($sabit);
 		$onek = $db->fetchPairs("SELECT p.prefix_id, (SELECT phrase_text FROM xf_phrase WHERE title = CONCAT('thread_prefix.', p.prefix_id) AND language_id = 0) FROM xf_thread_prefix p WHERE p.prefix_id NOT IN (2, 3, 9, 10)");
 		$ic = self::ilgili($is['kaynak_baslik']);
@@ -245,7 +329,7 @@ class Islem
 				}
 			}
 		}
-		if (!empty($o->tbKbKaynak))
+		if (!empty($o->tbKbKaynak) && $is['adres'] !== '')
 		{
 			$ek['kaynak'] = "[SIZE=2]Yararlanılan kaynak: [URL='" . str_replace(["'", '[', ']'], ['%27', '%5B', '%5D'], $is['adres']) . "']" . preg_replace('~^www\.~', '', parse_url($is['adres'], PHP_URL_HOST)) . '[/URL][/SIZE]';
 		}

@@ -28,6 +28,9 @@ class Setup extends AbstractSetup
 			$t->addColumn('aktif', 'tinyint')->setDefault(1);
 			$t->addColumn('son_bakis', 'int')->setDefault(0);
 			$t->addColumn('durum', 'varchar', 250)->setDefault('');
+			$t->addColumn('kategori', 'varchar', 3000)->setDefault('[]');
+			$t->addColumn('altlink', 'varchar', 4000)->setDefault('');
+			$t->addColumn('alt_sira', 'int')->setDefault(0);
 		});
 		$s->createTable('xf_tb_bot_is', function (Create $t)
 		{
@@ -80,6 +83,21 @@ class Setup extends AbstractSetup
 			$t->addColumn('son_gonderim', 'int')->setDefault(0);
 			$t->addColumn('durum', 'varchar', 250)->setDefault('');
 		});
+	}
+
+	/** 1.5.0: kaynak kategorileri ve alt bağlantılar */
+	public function upgrade1050070Step1()
+	{
+		foreach (['kategori' => ['varchar', 3000, '[]'], 'altlink' => ['varchar', 4000, ''], 'alt_sira' => ['int', null, 0]] AS $ad => [$tur, $boy, $v])
+		{
+			if (!$this->schemaManager()->columnExists('xf_tb_bot_kaynak', $ad))
+			{
+				$this->schemaManager()->alterTable('xf_tb_bot_kaynak', function (\XF\Db\Schema\Alter $t) use ($ad, $tur, $boy, $v)
+				{
+					$t->addColumn($ad, $tur, $boy)->setDefault($v);
+				});
+			}
+		}
 	}
 
 	public function uninstallStep1()

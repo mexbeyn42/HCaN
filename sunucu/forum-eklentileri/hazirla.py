@@ -349,7 +349,7 @@ E.update({
    rota=[('public', 'yonlendirme', '', 'TekBilgin\\Baglanti:Git', 'forums')], nav=[]),
 })
 E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Gemini ile sıfırdan Türkçe konu yazar, kapak ve özet görsellerini çizer, konuyu doğru bölüme açar. Onaylı ya da kendiliğinden yayın.', simge='fa-robot', renk=('pen-line', '#0f766e'),
-  sab=['alert_user_tb_bot_onay.html', 'alert_thread_tb_bot_yayin.html', 'push_user_tb_bot_onay.html', 'push_thread_tb_bot_yayin.html'], asab=['tb_bot_yonet.html', 'tb_bot_kaynak.html', 'tb_bot_onizle.html', 'tb_bot_sil.html', 'tb_bot_hedef_tur.html', 'tb_bot_hedef_form.html'],
+  sab=['alert_user_tb_bot_onay.html', 'alert_thread_tb_bot_yayin.html', 'push_user_tb_bot_onay.html', 'push_thread_tb_bot_yayin.html'], asab=['tb_bot_yonet.html', 'tb_bot_kaynak.html', 'tb_bot_onizle.html', 'tb_bot_sil.html', 'tb_bot_bolum.html', 'tb_bot_ver.html', 'tb_bot_hedef_tur.html', 'tb_bot_hedef_form.html'],
   uz=[('XF\\Service\\Thread\\ApproverService', 'TekBilgin\\Bot\\XF\\Service\\Thread\\ApproverService')], cron=('tbBot', 'TekBilgin\\Bot\\Cron', 'bak', list(range(3, 60, 5))),
   rota=[('admin', 'tb-bot', ':int<kaynak_id,baslik>/', 'TekBilgin\\Bot:Bot', 'tbBot')], nav=[('tbBot', 'content', 15, 'tb-bot', 'fa-robot', 'option', 'Konu Botu')],
   ayar=[('tbKbAcik', 'onoff', 'boolean', '0', '', 'Bot açık olsun', 'Kapalıyken yalnız "Şimdi bir konu hazırla" düğmesi çalışır.'),
@@ -374,7 +374,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1040070, '1.4.0'), 'Tema': (1040070, '1.4.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1040070, '1.4.0')}
+SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1040070, '1.4.0'), 'Tema': (1040070, '1.4.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1050070, '1.5.0')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)

@@ -8,6 +8,9 @@ class Oku
 	/** Hesap kilidi aşma, kırık yazılım, indirim ve reklam yazıları alınmaz. */
 	public const YASAK = '~\b(frp|imei|mdm|icloud (?:bypass|unlock)|crack(?:ed)?|keygen|mod(?:ded)? apk|pirated?|torrent|keybox|spoof\w*|coupons?|deals?|discount|giveaway|sponsored|casino|betting|vpn deal|spy(?:ing)?|hack someone)\b~i';
 
+	/** Rehber türü başlık */
+	public const REHBER = '~\b(how to|how you|fix(?:es)?|guide|tips?|tricks?|install|enable|disable|turn (?:on|off)|set ?up|hidden|settings?|solutions?|not working|root|custom rom|bootloader|best ways?|ways to|things to|customi[sz]e|reset)\b~i';
+
 	/** Son isteğin yanıt kodu: 403 gibi bir yanıt, sitenin botları geri çevirdiğini gösterir */
 	public static $kod = 0;
 
@@ -18,18 +21,28 @@ class Oku
 		return $r && $r->getStatusCode() === 200 ? (string) $r->getBody() : null;
 	}
 
-	/** @return array<int,array{adres:string,baslik:string,wp:int}> en yeniden eskiye */
-	public static function liste(string $adres, int $sayfa, int $gun): array
+	/** @param int[] $kat yalnız bu kategoriler @return array<int,array{adres:string,baslik:string,wp:int}> en yeniden eskiye */
+	public static function liste(string $adres, int $sayfa, int $gun, array $kat = []): array
 	{
 		$p = parse_url($adres);
 		$kok = $p['scheme'] . '://' . $p['host'];
 		$sonra = gmdate('Y-m-d\TH:i:s', \XF::$time - max(1, $gun) * 86400);
 		$bol = array_values(array_filter(explode('/', trim($p['path'] ?? '', '/'))));
 		$ek = '';
-		if ($bol)
+		parse_str($p['query'] ?? '', $q);
+		if ($kat)
 		{
-			$k = json_decode((string) self::al("$kok/wp-json/wp/v2/categories?_fields=id&slug=" . rawurlencode(end($bol))), true);
-			$ek = !empty($k[0]['id']) ? '&categories=' . (int) $k[0]['id'] : null;
+			$ek = '&categories=' . implode(',', array_map('intval', $kat));
+		}
+		elseif (!empty($q['s']))
+		{
+			$ek = '&search=' . rawurlencode(mb_substr((string) $q['s'], 0, 80));
+		}
+		elseif ($bol)
+		{
+			$tur = $bol[0] === 'tag' ? 'tags' : 'categories';
+			$k = json_decode((string) self::al("$kok/wp-json/wp/v2/$tur?_fields=id&slug=" . rawurlencode(end($bol))), true);
+			$ek = !empty($k[0]['id']) ? "&$tur=" . (int) $k[0]['id'] : null;
 		}
 		if ($ek !== null)
 		{
@@ -39,7 +52,7 @@ class Oku
 				return array_map(fn($x) => ['adres' => $x['link'], 'baslik' => self::duz($x['title']['rendered'] ?? ''), 'wp' => (int) $x['id']], $l);
 			}
 		}
-		if ($sayfa > 1)
+		if ($sayfa > 1 || $kat)
 		{
 			return [];
 		}
@@ -62,6 +75,65 @@ class Oku
 			}
 		}
 		return [];
+	}
+
+	/** Sitenin yazı kategorileri, çok yazısı olandan aza. @return array<int,array{id:int,ad:string,say:int}> */
+	public static function kategoriler(string $adres): array
+	{
+		$p = parse_url($adres);
+		$l = [];
+		for ($s = 1; $s <= 3; $s++)
+		{
+			$j = json_decode((string) self::al("{$p['scheme']}://{$p['host']}/wp-json/wp/v2/categories?per_page=100&page=$s&hide_empty=true&orderby=count&order=desc&_fields=id,name,count"), true);
+			if (!is_array($j) || !isset($j[0]['id']))
+			{
+				break;
+			}
+			foreach ($j AS $x)
+			{
+				$l[] = ['id' => (int) $x['id'], 'ad' => self::duz((string) $x['name']), 'say' => (int) $x['count']];
+			}
+			if (count($j) < 100)
+			{
+				break;
+			}
+		}
+		return $l;
+	}
+
+	/** Verilen tek sayfanın başlığı ve metni */
+	public static function sayfa(string $adres): ?array
+	{
+		$s = (string) self::al($adres);
+		if ($s === '')
+		{
+			return null;
+		}
+		$b = preg_match('~<h1\b[^>]*>(.*?)</h1>~is', $s, $m) && self::duz($m[1]) !== '' ? $m[1] : (preg_match('~<title\b[^>]*>(.*?)</title>~is', $s, $m) ? $m[1] : '');
+		$h = preg_match('~<article\b.*?</article>~is', $s, $m) || preg_match('~<main\b.*?</main>~is', $s, $m) ? $m[0] : $s;
+		return ['baslik' => self::duz($b), 'kaynak' => self::coz($h, (string) parse_url($adres, PHP_URL_HOST))];
+	}
+
+	/** Elle yapıştırılan metin; içindeki adresler botun kullandığı {B1} biçimine çevrilir */
+	public static function metin(string $t): array
+	{
+		$b = [];
+		$t = preg_replace_callback('~https?://[^\s<>"\'\])]+~i', function ($m) use (&$b)
+		{
+			$u = rtrim($m[0], '.,;:!?');
+			$k = array_search($u, array_column($b, 0), true);
+			if ($k === false)
+			{
+				if (count($b) >= 40)
+				{
+					return '';
+				}
+				$b[] = [$u, (string) parse_url($u, PHP_URL_HOST)];
+				$k = count($b) - 1;
+			}
+			return $b[$k][1] . ' {B' . ($k + 1) . '}';
+		}, $t);
+		return ['metin' => mb_substr(trim($t), 0, 26000), 'baglanti' => $b];
 	}
 
 	/** @return ?array{metin:string,baglanti:array<int,array{0:string,1:string}>} */

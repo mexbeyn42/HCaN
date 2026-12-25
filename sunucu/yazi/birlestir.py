@@ -1,12 +1,12 @@
 """Türkçe metinde iki dosya (latin + latin-ext) yerine tek dosya: latin alt kümesine ĞğİŞş₺ eklenir.
-Kullanım: python3 birlestir.py  -> poppins-400-tr.woff2, poppins-700-tr.woff2 (gerekir: pip install fonttools brotli)
+Kullanım: python3 birlestir.py  -> poppins-400-tr, 600-tr, 700-tr (gerekir: pip install fonttools brotli)
 """
 import os, tempfile
 from fontTools import merge, subset
 from fontTools.ttLib import TTFont
 
 K = os.path.dirname(os.path.abspath(__file__)); HARF = 'ĞğİŞş₺'
-for kalin in (400, 700):
+for kalin in (400, 600, 700):
     with tempfile.TemporaryDirectory() as g:
         ek = TTFont(f'{K}/poppins-{kalin}-latin-ext.woff2'); ek.flavor = None
         o = subset.Options(layout_features=[], notdef_outline=True, hinting=False)

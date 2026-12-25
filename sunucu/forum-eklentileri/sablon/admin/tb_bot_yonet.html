@@ -17,7 +17,7 @@
 	<div class="tbb-d">
 		<p><span class="tbb-r tbb-r--{{ $acik ? 'yayinda' : 'hata' }}">{{ $acik ? 'Bot açık' : 'Bot kapalı' }}</span> {{ $onay ? 'Konular onayınızı bekler.' : 'Konular kendiliğinden yayınlanır.' }}<xf:if is="$acik && $sonraki"> Sıradaki saat {$sonraki}.</xf:if></p>
 		<div class="tbb-s"><xf:foreach loop="$saatler" value="$s"><span class="tbb-s--{$s.h}" title="{{ $s.h == 'tamam' ? 'Hazırlandı' : ($s.h == 'gecti' ? 'Boş geçti' : 'Bekliyor') }}">{$s.ad}{{ $s.h == 'tamam' ? ' ✓' : '' }}</span></xf:foreach></div>
-		<xf:form action="{{ link('tb-bot/simdi') }}" ajax="true"><xf:button type="submit" class="button--primary" icon="add">Şimdi bir konu hazırla</xf:button></xf:form>
+		<xf:form action="{{ link('tb-bot/simdi') }}" ajax="true"><xf:button type="submit" class="button--primary" icon="add">Şimdi bir konu hazırla</xf:button> <xf:button href="{{ link('tb-bot/ver') }}" icon="link" class="button--link">Bağlantıdan hazırla</xf:button></xf:form>
 	</div>
 </div></div>
 
@@ -39,6 +39,7 @@
 	<h2 class="block-header">Son konular</h2>
 	<nav class="tbb-t" aria-label="Süz"><xf:foreach loop="$suzgec" key="$k" value="$ad"><a href="{{ link('tb-bot', null, {'durum': $k}) }}#konular"{{ $k == $suz ? ' aria-current="true"' : '' }}>{$ad}</a></xf:foreach></nav>
 	<xf:foreach loop="$isler" value="$i"><xf:macro id="is" arg-i="{$i}" /></xf:foreach>
+	<xf:if is="$suz == 'atlandi' && $isler is not empty"><div class="tbb-i"><xf:button href="{{ link('tb-bot/temizle') }}" class="button--link" icon="delete" overlay="true">Atlananların hepsini sil</xf:button></div></xf:if>
 	<xf:if is="$isler is empty"><div class="block-row">Bu listede konu yok.</div></xf:if>
 	</div>
 	<xf:pagenav page="{$sayfa}" perpage="{$boy}" total="{$toplam}" link="tb-bot" params="{$sayfaEk}" wrapperclass="block-outer block-outer--after" />
@@ -51,8 +52,11 @@
 			<div class="tbb-b"><a href="{{ link('tb-bot/edit', $k) }}" data-xf-click="overlay">{$k.baslik}</a></div>
 			<div class="tbb-m">{$k.adres}</div>
 			<div class="tbb-m"><xf:if is="$k.durum"><span class="tbb-r tbb-r--{{ $k.durum == 'Çalışıyor' ? 'yayinda' : 'atlandi' }}">{$k.durum}</span></xf:if><span>{{ $k.Forum ? $k.Forum.Node.title : 'Bölümü bot seçer' }}</span><span>{{ $kaynakSay.{$k.kaynak_id} ? number($kaynakSay.{$k.kaynak_id}) : 0 }} konu</span><xf:if is="$k.gunluk"><span>günde en çok {$k.gunluk}</span></xf:if></div>
+			<xf:if is="$k.altlink"><div class="tbb-m"><span>{{ count($k.getAltlar()) }} alt bağlantı, sırayla gezilir</span></div></xf:if>
+			<xf:if is="$k.kategori && !$k.altlink"><div class="tbb-m"><span>Kategoriler:</span><xf:foreach loop="$k.kategori" value="$ad"><span class="tbb-k">{$ad}</span></xf:foreach></div></xf:if>
 			<div class="tbb-a">
-				<xf:form action="{{ link('tb-bot/simdi', $k) }}" ajax="true"><xf:button type="submit" class="button--link" icon="add">Bundan hazırla</xf:button></xf:form>
+				<xf:form action="{{ link('tb-bot/simdi', $k) }}" ajax="true"><xf:button type="submit" class="button--link" icon="add">Hazırla</xf:button></xf:form>
+				<xf:if is="$k.altlink"><xf:button href="{{ link('tb-bot/edit', $k) }}" class="button--link" overlay="true">Bağlantılar</xf:button><xf:else /><xf:button href="{{ link('tb-bot/bolum', $k) }}" class="button--link">Kategoriler</xf:button></xf:if>
 				<xf:form action="{{ link('tb-bot/ac-kapat', $k) }}"><xf:button type="submit" class="button--link">{{ $k.aktif ? 'Kapat' : 'Aç' }}</xf:button></xf:form>
 				<xf:button href="{{ link('tb-bot/delete', $k) }}" class="button--link tbb-sil" icon="delete" overlay="true">Sil</xf:button>
 			</div>
@@ -90,7 +94,7 @@
 	<div class="tbb-i">
 		<div class="tbb-b"><xf:if is="$i.asama == 'onayda' && !$i.thread_id"><a href="{{ link('tb-bot/onizle', {'kaynak_id': $i.is_id}) }}">{$i.baslik}</a><xf:elseif is="$i.thread_id && $i.asama != 'silindi'" /><a href="{{ link_type('public', 'threads', {'thread_id': $i.thread_id, 'title': $i.baslik}) }}" target="_blank">{$i.baslik}</a><xf:else />{{ $i.baslik ?: $i.kaynak_baslik }}</xf:if></div>
 		<div class="tbb-m"><span class="tbb-r tbb-r--{$i.asama}">{$i.ad}</span><xf:date time="{$i.tarih}" /><xf:if is="$i.kaynak"><span>{$i.kaynak}</span></xf:if><xf:if is="$i.ozgunluk"><span>özgünlük {$i.ozgunluk}</span></xf:if><xf:if is="$i.asama == 'yayinda'"><span>{$i.okunma|number} okunma</span><span>{$i.cevap|number} cevap</span></xf:if></div>
-		<xf:if is="$i.bilgi"><div class="tbb-m">{$i.bilgi}</div></xf:if>
+		<xf:if is="$i.bilgi"><div class="tbb-m"><xf:if is="$i.asama == 'atlandi' || $i.asama == 'hata'"><span><strong>Yayınlanmama nedeni:</strong> {$i.bilgi}</span><xf:else />{$i.bilgi}</xf:if></div></xf:if>
 		<xf:if is="$i.asama == 'onayda' && !$i.thread_id">
 			<div class="tbb-a">
 				<xf:form action="{{ link('tb-bot/yayinla', {'kaynak_id': $i.is_id}) }}"><xf:button type="submit" class="button--cta" icon="save">Yayınla</xf:button></xf:form>
@@ -100,8 +104,11 @@
 		<xf:elseif is="$i.asama == 'atlandi' || $i.asama == 'hata'" />
 			<div class="tbb-a">
 				<xf:form action="{{ link('tb-bot/yeniden', {'kaynak_id': $i.is_id}) }}"><xf:button type="submit" class="button--link" icon="refresh">Yeniden dene</xf:button></xf:form>
-				<xf:button href="{$i.adres}" target="_blank" rel="noopener noreferrer" class="button--link">Kaynağı aç</xf:button>
+				<xf:if is="$i.adres"><xf:button href="{$i.adres}" target="_blank" rel="noopener noreferrer" class="button--link">Kaynağı aç</xf:button></xf:if>
+				<xf:button href="{{ link('tb-bot/reddet', {'kaynak_id': $i.is_id}) }}" class="button--link tbb-sil" icon="delete" overlay="true">Sil</xf:button>
 			</div>
+		<xf:elseif is="$i.asama == 'yaz' || $i.asama == 'denetle'" />
+			<div class="tbb-a"><xf:button href="{{ link('tb-bot/reddet', {'kaynak_id': $i.is_id}) }}" class="button--link tbb-sil" icon="delete" overlay="true">Sil</xf:button></div>
 		<xf:elseif is="$i.asama == 'reddedildi' && $i.taslak" />
 			<div class="tbb-a"><xf:form action="{{ link('tb-bot/geri-al', {'kaynak_id': $i.is_id}) }}"><xf:button type="submit" class="button--link" icon="undo">Geri al</xf:button></xf:form></div>
 		</xf:if>
@@ -115,6 +122,7 @@
 .tbb-i{padding:12px 15px;border-top:1px solid rgba(128,128,128,.22)}.block-header+.tbb-i,.tbb-t+.tbb-i{border-top:0}.tbb-kapali .tbb-b,.tbb-kapali .tbb-m{opacity:.55}
 .tbb-b{font-size:16px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.tbb-m{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:4px;font-size:13px;opacity:.85;overflow-wrap:anywhere}
 .tbb-r{padding:1px 8px;border-radius:3px;background:#5d6673;color:#fff;font-size:12px;font-weight:600}.tbb-r--yayinda{background:#1b7a2b}.tbb-r--onayda{background:#b4530a}.tbb-r--hata,.tbb-r--silindi,.tbb-r--reddedildi{background:#b71c1c}.tbb-r--yaz,.tbb-r--denetle,.tbb-r--yayinla{background:#1f73b7}
+.tbb-k{padding:0 7px;border:1px solid rgba(128,128,128,.4);border-radius:3px}
 .tbb-a{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin-top:10px}.tbb-a form{margin:0}.tbb-a .button{min-height:38px;white-space:nowrap}.tbb-a .tbb-sil{margin-left:auto}
-@media (max-width:480px){.tbb-o{grid-template-columns:repeat(2,1fr)}.tbb-o div:nth-child(2){border-right:0}}
+@media (max-width:480px){.tbb-a{gap:6px}.tbb-a .button{padding-left:9px;padding-right:9px}.tbb-o{grid-template-columns:repeat(2,1fr)}.tbb-o div:nth-child(2){border-right:0}}
 </style>

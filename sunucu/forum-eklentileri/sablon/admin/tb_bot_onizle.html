@@ -8,7 +8,7 @@
 			<xf:selectrow name="bolum" value="{$konu.bolum}" label="Bölüm"><xf:options source="$bolumler" /></xf:selectrow>
 			<xf:inforow>{$is.bilgi}. Görseller ve varsa dosyalar yayınlanırken eklenir.</xf:inforow>
 		</div>
-		<div class="tbb-a"><xf:button type="submit" class="button--cta" icon="save">Yayınla</xf:button><xf:button href="{$is.adres}" target="_blank" rel="noopener noreferrer">Kaynağı aç</xf:button><xf:button href="{{ link('tb-bot/reddet', {'kaynak_id': $is.is_id}) }}" class="button--link tbb-sil" icon="delete" overlay="true">Sil</xf:button></div>
+		<div class="tbb-a"><xf:button type="submit" class="button--cta" icon="save">Yayınla</xf:button><xf:if is="$is.adres"><xf:button href="{$is.adres}" target="_blank" rel="noopener noreferrer">Kaynağı aç</xf:button></xf:if><xf:button href="{{ link('tb-bot/reddet', {'kaynak_id': $is.is_id}) }}" class="button--link tbb-sil" icon="delete" overlay="true">Sil</xf:button></div>
 	</div>
 </xf:form>
 </xf:if>

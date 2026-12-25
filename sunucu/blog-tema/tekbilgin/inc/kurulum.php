@@ -110,7 +110,7 @@ function tkb_adres( $d ) {
 }
 add_action( 'wp_head', function () {
 	echo '<script>', tkb_varlik( 'bas.js' ), '</script>', "\n"; // phpcs:ignore
-	echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-400-latin.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-600-latin.woff2">', "\n";
+	echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-400-tr.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-600-tr.woff2">', "\n";
 	echo '<style>', tkb_varlik( 'tema.css' ), is_singular() ? tkb_varlik( 'yazi.css' ) : '', '</style>', "\n"; // phpcs:ignore
 	echo '<link rel="icon" type="image/png" sizes="192x192" href="/indir/ikon/blog-192.png?v=4"><link rel="apple-touch-icon" href="/indir/ikon/blog-180.png?v=4"><link rel="manifest" href="/indir/blog.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Blog"><meta name="theme-color" content="#2f8ad0">', "\n";
 	// Uygulama kipinde açılış ekranı sayfadan önce gelsin diye beklemeden, tarayıcıda sayfayı bekletmeden yüklenir.

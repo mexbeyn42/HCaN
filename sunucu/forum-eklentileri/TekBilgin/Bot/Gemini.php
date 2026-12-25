@@ -92,7 +92,7 @@ class Gemini
 		}
 		catch (\Throwable $e)
 		{
-			return [0, null, str_replace($a, '***', mb_substr($e->getMessage(), 0, 120))];
+			return [0, null, stripos($e->getMessage(), 'timed out') !== false ? 'zaman aşımı' : str_replace($a, '***', mb_substr($e->getMessage(), 0, 120))];
 		}
 	}
 }

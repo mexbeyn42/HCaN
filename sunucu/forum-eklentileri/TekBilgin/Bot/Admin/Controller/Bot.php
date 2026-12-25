@@ -5,6 +5,7 @@ namespace TekBilgin\Bot\Admin\Controller;
 use TekBilgin\Bot\Entity\Kaynak;
 use TekBilgin\Bot\Islem;
 use TekBilgin\Bot\Job\Hazirla;
+use TekBilgin\Bot\Oku;
 use TekBilgin\Bot\Zaman;
 use XF\Admin\Controller\AbstractController;
 use XF\Mvc\ParameterBag;
@@ -19,7 +20,7 @@ class Bot extends AbstractController
 	}
 
 	protected const SUZ = [
-		'' => ['Hepsi', '1 = 1'],
+		'' => ['Hepsi', "i.asama <> 'reddedildi'"],
 		'yayinda' => ['Yayında', "i.thread_id > 0 AND t.discussion_state = 'visible'"],
 		'atlandi' => ['Atlanan', "i.asama IN ('atlandi', 'hata')"],
 		'silinen' => ['Silinen', "(i.asama = 'reddedildi' OR (i.thread_id > 0 AND (t.thread_id IS NULL OR t.discussion_state = 'deleted')))"],
@@ -45,7 +46,7 @@ class Bot extends AbstractController
 					$x['asama'] = ['visible' => 'yayinda', 'moderated' => 'onayda'][$x['ds']] ?? 'silindi';
 				}
 				$x['ad'] = self::ASAMA[$x['asama']] ?? $x['asama'];
-				$x['kaynak'] = isset($kaynaklar[$x['kaynak_id']]) ? $kaynaklar[$x['kaynak_id']]->baslik : '';
+				$x['kaynak'] = isset($kaynaklar[$x['kaynak_id']]) ? $kaynaklar[$x['kaynak_id']]->baslik : ($x['kaynak_id'] ? '' : 'Elle verildi');
 			}
 			return $l;
 		};
@@ -105,7 +106,16 @@ class Bot extends AbstractController
 		$this->assertPostOnly();
 		/** @var Kaynak $k */
 		$k = $params->kaynak_id ? $this->kaynak($params) : $this->em()->create('TekBilgin\Bot:Kaynak');
-		$this->formAction()->basicEntitySave($k, $this->filter(['baslik' => 'str', 'adres' => 'str', 'node_id' => 'uint', 'gunluk' => 'uint', 'aktif' => 'bool']))->run();
+		// Site değişirse eski sitenin kategori numaraları geçersizdir
+		if ($k->exists() && parse_url($k->adres, PHP_URL_HOST) !== parse_url($this->filter('adres', 'str'), PHP_URL_HOST))
+		{
+			$k->kategori = [];
+		}
+		$this->formAction()->basicEntitySave($k, $this->filter(['baslik' => 'str', 'adres' => 'str', 'node_id' => 'uint', 'gunluk' => 'uint', 'aktif' => 'bool', 'altlink' => 'str']))->run();
+		if (!$params->kaynak_id && $k->altlink === '')
+		{
+			return $this->redirect($this->buildLink('tb-bot/bolum', $k), 'Kaynak eklendi. İsterseniz kategorilerini seçin.');
+		}
 		return $this->redirect($this->buildLink('tb-bot'));
 	}
 
@@ -118,6 +128,65 @@ class Bot extends AbstractController
 	public function actionToggle()
 	{
 		return $this->plugin('XF:Toggle')->actionToggle('TekBilgin\Bot:Kaynak', 'aktif');
+	}
+
+	/** Sitenin kategorilerini listeler, seçilenleri kaydeder */
+	public function actionBolum(ParameterBag $params)
+	{
+		$k = $this->kaynak($params);
+		if ($this->isPost())
+		{
+			$ad = $this->filter('ad', 'array-str');
+			$sec = [];
+			foreach ($this->filter('sec', 'array-uint') AS $id)
+			{
+				if ($id && count($sec) < 30)
+				{
+					$sec[$id] = mb_substr($ad[$id] ?? (string) $id, 0, 60);
+				}
+			}
+			$k->kategori = $sec;
+			$k->son_bakis = 0;
+			$k->save();
+			return $this->redirect($this->buildLink('tb-bot'), $sec ? count($sec) . ' kategori seçildi.' : 'Kaynağın bütün yazıları okunacak.');
+		}
+		$l = Oku::kategoriler($k->adres);
+		foreach ($l AS &$x)
+		{
+			$x['sec'] = isset($k->kategori[$x['id']]);
+		}
+		unset($x);
+		usort($l, fn($a, $b) => $b['sec'] <=> $a['sec']);
+		return $this->view('TekBilgin\Bot:Bolum', 'tb_bot_bolum', ['k' => $k, 'liste' => $l, 'engel' => !$l && in_array(Oku::$kod, [401, 403, 429, 503], true), 'kod' => Oku::$kod]);
+	}
+
+	/** Bağlantı ya da yapıştırılan metinden konu hazırlatır */
+	public function actionVer()
+	{
+		if (!$this->isPost())
+		{
+			return $this->view('TekBilgin\Bot:Ver', 'tb_bot_ver', ['bolumler' => Islem::bolumler()]);
+		}
+		$g = $this->filter(['adres' => 'str', 'baslik' => 'str', 'metin' => 'str', 'bolum' => 'uint']);
+		if ($g['adres'] !== '' && !preg_match('~^https?://~i', $g['adres']))
+		{
+			$g['adres'] = 'https://' . $g['adres'];
+		}
+		if ($g['adres'] !== '' && !filter_var($g['adres'], FILTER_VALIDATE_URL))
+		{
+			return $this->error('Bağlantı geçerli değil.');
+		}
+		if ($g['adres'] === '' && $g['metin'] === '')
+		{
+			return $this->error('Bir bağlantı girin ya da metin yapıştırın.');
+		}
+		$id = Islem::ver($g['adres'], $g['baslik'], $g['metin'], isset(Islem::bolumler()[$g['bolum']]) ? $g['bolum'] : 0);
+		if (!is_int($id))
+		{
+			return $this->error($id);
+		}
+		$this->app->jobManager()->enqueueUnique('tbBot', Hazirla::class, ['is' => $id], false);
+		return $this->redirect($this->buildLink('tb-bot'), 'Konu hazırlanıyor. Bitince bildirim gelir.');
 	}
 
 	public function actionAcKapat(ParameterBag $params)
@@ -139,7 +208,8 @@ class Bot extends AbstractController
 		}
 		if (!($id = Islem::sec(0, (int) $params->kaynak_id)))
 		{
-			return $this->error('Alınacak yeni yazı bulunamadı.');
+			$d = $params->kaynak_id ? (string) $this->app->db()->fetchOne('SELECT durum FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $params->kaynak_id) : '';
+			return $this->error('Alınacak yeni yazı bulunamadı.' . ($d !== '' ? ' ' . $d . '.' : ''));
 		}
 		$this->app->jobManager()->enqueueUnique('tbBot', Hazirla::class, ['is' => $id], false);
 		return $this->redirect($this->buildLink('tb-bot'), 'Konu hazırlanıyor. Bitince bildirim gelir.');
@@ -179,9 +249,9 @@ class Bot extends AbstractController
 	public function actionReddet(ParameterBag $params)
 	{
 		$is = $this->is((int) $params->kaynak_id);
-		if ($is['asama'] !== 'onayda')
+		if ($is['thread_id'] || !in_array($is['asama'], ['onayda', 'atlandi', 'hata', 'yaz', 'denetle'], true))
 		{
-			return $this->error('Bu konu onay beklemiyor.');
+			return $this->error('Bu kayıt silinemez.');
 		}
 		if (!$this->isPost())
 		{
@@ -189,7 +259,18 @@ class Bot extends AbstractController
 		}
 		$this->app->db()->update('xf_tb_bot_is', ['asama' => 'reddedildi', 'tarih' => \XF::$time], 'is_id = ?', $is['is_id']);
 		Islem::onayBildirimiSil((int) $is['is_id']);
-		return $this->redirect($this->buildLink('tb-bot'), 'Taslak silindi. Yedi gün içinde "Silinen" listesinden geri alabilirsiniz.');
+		return $this->redirect($this->buildLink('tb-bot'), 'Silindi.');
+	}
+
+	/** Atlanan ve hata veren bütün kayıtları listeden kaldırır; aynı yazılar yeniden alınmaz */
+	public function actionTemizle()
+	{
+		if (!$this->isPost())
+		{
+			return $this->view('TekBilgin\Bot:Temizle', 'tb_bot_sil', ['hepsi' => (int) $this->app->db()->fetchOne("SELECT COUNT(*) FROM xf_tb_bot_is WHERE thread_id = 0 AND asama IN ('atlandi', 'hata')")]);
+		}
+		$n = $this->app->db()->update('xf_tb_bot_is', ['asama' => 'reddedildi', 'tarih' => \XF::$time], "thread_id = 0 AND asama IN ('atlandi', 'hata')");
+		return $this->redirect($this->buildLink('tb-bot'), "$n kayıt silindi.");
 	}
 
 	public function actionGeriAl(ParameterBag $params)
@@ -200,7 +281,7 @@ class Bot extends AbstractController
 		{
 			return $this->error('Bu taslak geri alınamıyor.');
 		}
-		$this->app->db()->update('xf_tb_bot_is', ['asama' => 'onayda'], 'is_id = ?', $is['is_id']);
+		$this->app->db()->update('xf_tb_bot_is', ['asama' => empty((json_decode($is['veri'], true) ?: [])['konu']) ? 'atlandi' : 'onayda'], 'is_id = ?', $is['is_id']);
 		return $this->redirect($this->buildLink('tb-bot'), 'Taslak geri alındı.');
 	}
 
@@ -213,7 +294,13 @@ class Bot extends AbstractController
 		{
 			return $this->error('Bu yazı yeniden denenemez.');
 		}
-		$this->app->db()->update('xf_tb_bot_is', ['asama' => 'yaz', 'sonraki' => 0, 'deneme' => 0, 'tur' => 0, 'veri' => null, 'bilgi' => ''], 'is_id = ?', $is['is_id']);
+		$v = json_decode((string) $is['veri'], true) ?: [];
+		$v = $is['kaynak_id'] ? [] : array_intersect_key($v, ['kaynak' => 1, 'bolum' => 1]);
+		if (!$v && $is['adres'] === '')
+		{
+			return $this->error('Yapıştırılan metin artık saklanmıyor, yeniden verin.');
+		}
+		$this->app->db()->update('xf_tb_bot_is', ['asama' => 'yaz', 'sonraki' => 0, 'deneme' => 0, 'tur' => 0, 'veri' => $v ? json_encode($v) : null, 'bilgi' => ''], 'is_id = ?', $is['is_id']);
 		$this->app->jobManager()->enqueueUnique('tbBot', Hazirla::class, [], false);
 		return $this->redirect($this->buildLink('tb-bot'), 'Yazı yeniden hazırlanıyor.');
 	}
