@@ -78,6 +78,7 @@ T_OZ = [
     ('tbSimge', 'boolean', True, 'Menü ve düğmelere simge', '', 'Genel'),
     ('tbKonuSayisi', 'number', 2, 'Bölüm başına son konu', '1 ile 5 arası.', 'AnaSayfa'),
     ('tbKonuMobil', 'boolean', False, 'Son konular telefonda da görünsün', 'Kapalıyken telefonda yalnız bölüm adı ve sayılar durur.', 'AnaSayfa'),
+    ('tbAnaBaslik', 'boolean', False, 'Ana sayfada başlık barı', 'Site adı, "Yeni mesajlar" ve "Konu aç" düğmeleri.', 'AnaSayfa'),
     ('tbAciklama', 'boolean', False, 'Bölüm açıklamaları görünsün', '', 'AnaSayfa'),
     ('tbDaralt', 'boolean', True, 'Kategoriler açılıp kapansın', '', 'AnaSayfa'),
     ('tbKapali', 'string', '', 'Başta kapalı gelecek kategoriler', 'Kategori numaraları, virgülle. Üye açarsa açık kalır.', 'AnaSayfa'),

@@ -33,6 +33,10 @@ html:not([data-variation="alternate"]):not([data-renk]) .p-nav-list .p-navEl-lin
 <xf:if is="property('tbEditorSabit')">
 .p-body-content .fr-box.fr-basic { > .fr-toolbar.fr-top { position: sticky; top: 57px; z-index: 20; } > .fr-wrapper { max-height: none !important; } }
 </xf:if>
+// ---- Ana sayfada başlık barı yok; sayfanın adı ekran okuyucuya kalır
+<xf:if is="!property('tbAnaBaslik')">
+html[data-app][data-template="forum_list"] .p-body-header { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0 !important; margin: 0; border: 0; clip-path: inset(50%); &:after, .p-title-pageAction { display: none; } }
+</xf:if>
 // ---- Konu açma sayfası
 html[data-template="forum_post_thread"] .block-body > .formRow:first-of-type > dd { padding-top: 10px; padding-bottom: 0; }
 .js-inlineNewPostFields > .formRow--input.formRow--mergePrev > dd { padding-top: 8px; }
@@ -137,7 +141,7 @@ html[data-template] .p-body-header { position: relative; overflow: hidden; displ
 </xf:if>
 @keyframes tbGuc { 0%, 62%, 100% { transform: none; background: #1f8fd6; opacity: .14; } 70% { transform: translateX(-10px) rotate(-22deg); background: #14a0ea; opacity: .85; } 82% { transform: translateX(-10px) rotate(180deg); background: #e02b3c; opacity: .85; } 92% { transform: translateX(-4px) rotate(360deg); background: #3d444d; opacity: .5; } 99.9% { transform: rotate(360deg); background: #1f8fd6; opacity: .14; } }
 <xf:if is="property('tbTekSatir')">
-html[data-template^="thread_view"] .p-body-header { display: flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 40px 0 5px !important; border-radius: 0; }
+html[data-template^="thread_view"] .p-body-header { display: flex; flex-direction: row; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 40px 0 5px !important; border-radius: 0; }
 html[data-template^="thread_view"] .p-title { display: flex; flex: 1 1 auto; align-items: center; min-width: 0; margin: 0; }
 html[data-template^="thread_view"] .p-title-value { display: flex; flex: 1 1 auto; align-items: center; gap: 7px; min-width: 0; margin: 0; font-size: 13px; font-weight: 600; line-height: 18px; .label-append { display: none; } }
 html[data-template^="thread_view"] .p-title-value .xgt_onek_tasarim { flex: 0 0 auto; display: flex; align-items: center; box-sizing: border-box; height: {{ (property('tbOnBoy') ?: 19) + 1 }}px; margin: 0; padding-top: 0; padding-bottom: 0; line-height: 1; }

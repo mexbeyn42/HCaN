@@ -28,6 +28,8 @@
   <phrase title="style_prop_desc.tbKonuSayisi" version_id="1030070" version_string="1.3.0"><![CDATA[1 ile 5 arası.]]></phrase>
   <phrase title="style_prop.tbKonuMobil" version_id="1030070" version_string="1.3.0"><![CDATA[Son konular telefonda da görünsün]]></phrase>
   <phrase title="style_prop_desc.tbKonuMobil" version_id="1030070" version_string="1.3.0"><![CDATA[Kapalıyken telefonda yalnız bölüm adı ve sayılar durur.]]></phrase>
+  <phrase title="style_prop.tbAnaBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[Ana sayfada başlık barı]]></phrase>
+  <phrase title="style_prop_desc.tbAnaBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[Site adı, "Yeni mesajlar" ve "Konu aç" düğmeleri.]]></phrase>
   <phrase title="style_prop.tbAciklama" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm açıklamaları görünsün]]></phrase>
   <phrase title="style_prop_desc.tbAciklama" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbDaralt" version_id="1030070" version_string="1.3.0"><![CDATA[Kategoriler açılıp kapansın]]></phrase>
