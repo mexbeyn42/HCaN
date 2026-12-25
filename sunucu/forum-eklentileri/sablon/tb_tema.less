@@ -100,6 +100,8 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 @media (max-width: 800px) {
 	.tbk { grid-template-columns: 62px minmax(0, 1fr); gap: 0 8px; }
 }
+// ---- YENİ etiketi: bölüm listesinde ve konu listesinde aynı, yazının tam ortasında
+.node--unread .node-title a:after, .structItem.is-unread .structItem-title a:not(.labelLink):after { content: "YENi"; display: inline-block; position: relative; top: -1px; height: 15px; margin-left: 5px; padding: 0 4px; border-radius: 2px; background: #d3222a; color: #fff; font-size: 10px; font-weight: 600; line-height: 15px; vertical-align: middle; }
 // ---- Kategori başlığı ve bölüm satırları
 .block-header.tbc { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 10px 6px 16px; border: 0 !important; border-top: {{ property('tbKatCizgi') }}px solid @xf-tbTuruncu !important; background: linear-gradient(90deg, {{ property('tbKatZemin1') ? '@xf-tbKatZemin1' : 'transparent' }}, {{ property('tbKatZemin2') ? '@xf-tbKatZemin2' : 'transparent' }}) !important; color: @xf-tbKatYazi !important; text-shadow: none !important; }
 .tbc .block-header--left { flex: 1 1 auto; min-width: 0; a { display: block; color: inherit; font-size: 17px; font-weight: 600; line-height: 1.3; } }

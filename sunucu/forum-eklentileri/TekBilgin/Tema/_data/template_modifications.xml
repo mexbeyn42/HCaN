@@ -59,6 +59,10 @@
     <replace><![CDATA[<xf:page option="ldJsonHtml"><script type="application/ld+json">{{ tb_seo_bolum($forum, $threads)|json(true)|raw }}</script></xf:page>
 ]]></replace>
   </modification>
+  <modification type="public" template="thread_list_macros" modification_key="tb_liste_dogrudan" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
+    <find><![CDATA[link('threads' . (($thread.isUnread() AND !$forceRead) ?]]></find>
+    <replace><![CDATA[link('threads' . (($thread.isUnread() AND !$forceRead AND $thread.reply_count) ?]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_yan" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
     <find><![CDATA[{$sidebarHtml}]]></find>
     <replace><![CDATA[<xf:if is="$template == 'forum_list' && property('tbYanKapali')">{{ tb_yan($sidebarHtml) }}<xf:else />{$sidebarHtml}</xf:if>]]></replace>
