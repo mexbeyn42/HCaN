@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_tema.less" version_id="1070270" version_string="1.7.2"><![CDATA[// Tek Bilgin teması: bütün görünüm burada; ayarlar Tema özellikleri > Tek Bilgin sayfasında
+  <template type="public" title="tb_tema.less" version_id="1070370" version_string="1.7.3"><![CDATA[// Tek Bilgin teması: bütün görünüm burada; ayarlar Tema özellikleri > Tek Bilgin sayfasında
 .tbc .block-desc { display: block; margin: 1px 0 0; font-size: 12px; font-weight: 400; line-height: 1.4; color: inherit !important; opacity: .85; }
 .node-icon > img { width: 26px !important; height: 26px !important; max-width: none; margin: 0 !important; padding: 0 !important; object-fit: contain; }
 .node { position: relative; }
@@ -351,10 +351,10 @@ html[data-template="member_view"] .p-body-header { display: none; }
 // Menü okları ve yan menü kapatma gerçek düğme; tarayıcının düğme görünümü sıfırlanır
 button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-rendering: inherit; }
 ]]></template>
-  <template type="public" title="tb_cihaz" version_id="1070270" version_string="1.7.2"><![CDATA[<xf:macro id="uye" arg-uye="!"><xf:set var="$c" value="{{ tb_cihaz($uye) }}" /><xf:if is="$c"><i class="tbch tbch--{$c.kod}" role="img" title="{$c.ad}" aria-label="{$c.ad}"></i></xf:if></xf:macro>
+  <template type="public" title="tb_cihaz" version_id="1070370" version_string="1.7.3"><![CDATA[<xf:macro id="uye" arg-uye="!"><xf:set var="$c" value="{{ tb_cihaz($uye) }}" /><xf:if is="$c"><i class="tbch tbch--{$c.kod}" role="img" title="{$c.ad}" aria-label="{$c.ad}"></i></xf:if></xf:macro>
 <xf:macro id="toplam"><xf:set var="$l" value="{{ tb_cihazlar() }}" /><xf:if is="$l is not empty"><div class="block-row block-row--minor tbch-l"><xf:foreach loop="$l" value="$c"><span title="{$c.ad}"><i class="tbch tbch--{$c.kod}" aria-hidden="true"></i>{$c.ad} <b>{$c.sayi|number}</b></span></xf:foreach></div></xf:if></xf:macro>
 ]]></template>
-  <template type="public" title="tb_tema_ek" version_id="1070270" version_string="1.7.2"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
+  <template type="public" title="tb_tema_ek" version_id="1070370" version_string="1.7.3"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
 <xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#{$ad}"></use></svg></xf:macro>
 <xf:macro id="konu" arg-t="!">
 <div class="tbk"><div class="tbk-k"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /></div><div class="tbk-m"><a href="{{ $xf.visitor.user_id ? link('threads/post', $t, {'post_id': $t.last_post_id}) : link('threads', $t) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div>
@@ -387,7 +387,7 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 <xf:macro id="okundu"><xf:if is="$xf.visitor.user_id"><script>(function(w,d,z){var a='tbOkunan',g={},o=function(){try{return JSON.parse(localStorage.getItem(a))||{}}catch(e){return {}}},s=function(q,c,y){d.querySelectorAll(q).forEach(function(e){e.classList.remove(c);y&&e.classList.add(y)})},b=function(){var l=o(),k,v;for(k in l){v=l[k];if(v[0]<z||g[k]===v[0])continue;g[k]=v[0];s('.js-threadListItem-'+k,'is-unread');s('.tbv-l>li[data-konu="'+k+'"]','is-yeni');if(v[1]){s('.node--id'+v[1]+' .tbsm','is-yeni');s('.node--id'+v[1],'node--unread','node--read')}}};w.tbOkundu=function(k,n){var l=o(),x;for(x in l)if(z-l[x][0]>86400)delete l[x];l[k]=[z,n];try{localStorage.setItem(a,JSON.stringify(l))}catch(e){}};w.addEventListener('pageshow',b);w.addEventListener('storage',function(e){e.key===a&&b()});d.addEventListener('visibilitychange',function(){d.hidden||b()})})(window,document,{$xf.time})</script></xf:if></xf:macro>
 <xf:macro id="konuokundu" arg-t="!" arg-son="!"><xf:if is="$xf.visitor.user_id && $son && $son.post_date >= $t.last_post_date"><script>window.tbOkundu&&tbOkundu({$t.thread_id},{{ tb_okundu($t.node_id) }})</script></xf:if></xf:macro>
 ]]></template>
-  <template type="public" title="tb_tema_mod" version_id="1070270" version_string="1.7.2"><![CDATA[<xf:comment>Moderasyon işleri: telefonda soldaki menüde, bilgisayarda üst menüde</xf:comment>
+  <template type="public" title="tb_tema_mod" version_id="1070370" version_string="1.7.3"><![CDATA[<xf:comment>Moderasyon işleri: telefonda soldaki menüde, bilgisayarda üst menüde</xf:comment>
 <xf:macro id="satirlar" arg-sinif="menu-linkRow">
 	<!--[XF:mod_tools_menu:top]-->
 	<a href="{{ link('approval-queue') }}" class="{$sinif}">{{ phrase('approval_queue') }}<xf:if is="$xf.session.unapprovedCounts.total"> <b class="tbm-n">{$xf.session.unapprovedCounts.total|number}</b></xf:if></a>
@@ -407,7 +407,7 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 <xf:comment>Soldaki menü kurulunca bütün alt listeler kapalı gelir</xf:comment>
 <xf:macro id="kapali"><script>(function(h){h&&new MutationObserver(function(m,o){o.disconnect();h.querySelectorAll(".offCanvasMenu-subList.is-active,.offCanvasMenu-link--splitToggle.is-active").forEach(function(e){e.classList.remove("is-active")})}).observe(h,{childList:true})})(document.querySelector(".js-headerOffCanvasMenu .js-offCanvasNavTarget"))</script></xf:macro>
 ]]></template>
-  <template type="public" title="tb_alt" version_id="1070270" version_string="1.7.2"><![CDATA[<footer class="p-footer tba" id="footer"><div class="p-footer-inner">
+  <template type="public" title="tb_alt" version_id="1070370" version_string="1.7.3"><![CDATA[<footer class="p-footer tba" id="footer"><div class="p-footer-inner">
 <div class="tba-t"><a class="tba-o" href="/"><img src="/forum/images/tek-bilgin-logo.webp" width="121" height="44" alt="Tek Bilgin" loading="lazy" /></a>
 <p><b>{$xf.options.tbAltBaslik}</b>{$xf.options.tbAltYazi}</p>
 <xf:set var="$tbAlt" value="{{ tb_alt() }}" />

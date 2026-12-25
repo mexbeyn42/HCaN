@@ -9,7 +9,7 @@ namespace TekBilgin\Tema;
  */
 class Stil
 {
-	protected const SURUM = 2;
+	protected const SURUM = 3;
 
 	/** app_pub_complete: sayfa önbelleğinden sonra çalışır, kişiye göre karar verilebilir */
 	public static function tamamla(\XF\App $app, \XF\Http\Response &$response): void
@@ -82,14 +82,25 @@ class Stil
 
 	protected static function oku(string $a)
 	{
-		return function_exists('apcu_fetch') ? apcu_fetch($a) : false;
+		if (!function_exists('apcu_fetch'))
+		{
+			return false;
+		}
+		$r = apcu_fetch($a, $ok);
+		if (!$ok || !is_string($r))
+		{
+			return false;
+		}
+		// APCu yükünü düşürmek için değer sıkıştırılarak saklanır
+		$d = @gzinflate($r);
+		return $d === false ? false : @unserialize($d, ['allowed_classes' => false]);
 	}
 
 	protected static function sakla(string $a, $v): void
 	{
 		if (function_exists('apcu_store'))
 		{
-			apcu_store($a, $v, 86400);
+			apcu_store($a, gzdeflate(serialize($v), 6), 86400);
 		}
 	}
 
