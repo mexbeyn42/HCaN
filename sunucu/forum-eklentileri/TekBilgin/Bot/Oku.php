@@ -29,14 +29,9 @@ class Oku
 		$sonra = gmdate('Y-m-d\TH:i:s', \XF::$time - max(1, $gun) * 86400);
 		$bol = array_values(array_filter(explode('/', trim($p['path'] ?? '', '/'))));
 		$ek = '';
-		parse_str($p['query'] ?? '', $q);
 		if ($kat)
 		{
 			$ek = '&categories=' . implode(',', array_map('intval', $kat));
-		}
-		elseif (!empty($q['s']))
-		{
-			$ek = '&search=' . rawurlencode(mb_substr((string) $q['s'], 0, 80));
 		}
 		elseif ($bol)
 		{
@@ -75,6 +70,30 @@ class Oku
 			}
 		}
 		return [];
+	}
+
+	/**
+	 * Alt bağlantının son 200 yazısı. Sitelerin arama sayfası kullanılmaz (çoğu robots.txt ile kapatır);
+	 * aynı kategoriye bağlı telefonlar listeyi bir kez okur, telefon adı başlıklarda burada aranır.
+	 */
+	public static function altListe(string $adres, int $gun): array
+	{
+		static $l = [];
+		$u = explode('#', $adres)[0];
+		if (!isset($l[$u]))
+		{
+			$l[$u] = [];
+			for ($s = 1; $s <= (strpos($adres, '#') !== false ? 4 : 1); $s++)
+			{
+				$y = self::liste($u, $s, $gun);
+				$l[$u] = array_merge($l[$u], $y);
+				if (count($y) < 50)
+				{
+					break;
+				}
+			}
+		}
+		return $l[$u];
 	}
 
 	/** Sitenin yazı kategorileri, çok yazısı olandan aza. @return array<int,array{id:int,ad:string,say:int}> */

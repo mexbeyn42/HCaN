@@ -49,7 +49,7 @@ class Islem
 				}
 				try
 				{
-					$l = Oku::liste($adres, $alt ? 1 : $s, $yas, $alt ? [] : $kat);
+					$l = $alt ? Oku::altListe($adres, $yas) : Oku::liste($adres, $s, $yas, $kat);
 				}
 				catch (\Throwable $e)
 				{
@@ -74,9 +74,8 @@ class Islem
 				}
 				if ($alt)
 				{
-					// Etiket ve arama sayfalarından yalnız konuyla ilgili rehberler alınır; haberler istek hakkını boşa harcar
-					parse_str((string) parse_url($adres, PHP_URL_QUERY), $q);
-					$soz = array_filter(explode(' ', mb_strtolower(trim((string) ($q['s'] ?? '')))), fn($x) => mb_strlen($x) > 1);
+					// Etiket sayfalarından ve # ile telefon adı verilen bağlantılardan yalnız konuyla ilgili rehberler alınır; haberler istek hakkını boşa harcar
+					$soz = array_filter(explode(' ', mb_strtolower(trim(urldecode((string) parse_url($adres, PHP_URL_FRAGMENT))))), fn($x) => mb_strlen($x) > 1);
 					$uy = fn($x) => count(array_filter($soz, fn($k) => preg_match('~\b' . preg_quote($k, '~') . '\b~iu', $x['baslik'])));
 					if ($soz || strpos($adres, '/tag/') !== false)
 					{
