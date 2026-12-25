@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="admin_navigation.tbBot" version_id="1030070" version_string="1.3.0"><![CDATA[Konu Botu]]></phrase>
-  <phrase title="option_group.tbBot" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Konu Botu]]></phrase>
-  <phrase title="option_group_description.tbBot" version_id="1030070" version_string="1.3.0"><![CDATA[Seçilen sitelerdeki rehberleri okur, Gemini ile sıfırdan Türkçe konu yazar, kapak ve özet görsellerini çizer, konuyu doğru bölüme açar. Onaylı ya da kendiliğinden yayın.]]></phrase>
-  <phrase title="option.tbKbAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Bot açık olsun]]></phrase>
-  <phrase title="option_explain.tbKbAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Kapalıyken yalnız "Şimdi bir konu hazırla" düğmesi çalışır.]]></phrase>
-  <phrase title="option.tbKbYayin" version_id="1030070" version_string="1.3.0"><![CDATA[Yayın]]></phrase>
-  <phrase title="option_explain.tbKbYayin" version_id="1030070" version_string="1.3.0"><![CDATA[Onayda bekleyen konuyu yalnız yöneticiler görür. Konuyu açıp "Onayla" düğmesine basınca yayınlanır.]]></phrase>
-  <phrase title="option.tbKbGunluk" version_id="1030070" version_string="1.3.0"><![CDATA[Günde kaç konu]]></phrase>
-  <phrase title="option_explain.tbKbGunluk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbKbSaatIlk" version_id="1030070" version_string="1.3.0"><![CDATA[İlk konu en erken saat]]></phrase>
-  <phrase title="option_explain.tbKbSaatIlk" version_id="1030070" version_string="1.3.0"><![CDATA[Konular iki saatin arasına eşit yayılır. 24 saate yaymak için 0 ve 24 yazın.]]></phrase>
-  <phrase title="option.tbKbSaatSon" version_id="1030070" version_string="1.3.0"><![CDATA[Son konu en geç saat]]></phrase>
-  <phrase title="option_explain.tbKbSaatSon" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbKbSaatler" version_id="1030070" version_string="1.3.0"><![CDATA[Kesin saatler]]></phrase>
-  <phrase title="option_explain.tbKbSaatler" version_id="1030070" version_string="1.3.0"><![CDATA[Doluysa yukarıdaki üç ayar yerine bunlar geçerlidir. Örnek: 10:00, 13:30, 19:15]]></phrase>
-  <phrase title="option.tbKbYazar" version_id="1030070" version_string="1.3.0"><![CDATA[Konuları açan kullanıcı]]></phrase>
-  <phrase title="option_explain.tbKbYazar" version_id="1030070" version_string="1.3.0"><![CDATA[Bildirim de bu kullanıcıya gelir.]]></phrase>
-  <phrase title="option.tbKbUzun" version_id="1030070" version_string="1.3.0"><![CDATA[Konu uzunluğu]]></phrase>
-  <phrase title="option_explain.tbKbUzun" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbKbGorsel" version_id="1030070" version_string="1.3.0"><![CDATA[Görseller]]></phrase>
-  <phrase title="option_explain.tbKbGorsel" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbKbDosya" version_id="1030070" version_string="1.3.0"><![CDATA[Gerekli dosyalar konuya yüklensin]]></phrase>
-  <phrase title="option_explain.tbKbDosya" version_id="1030070" version_string="1.3.0"><![CDATA[Yalnız GitHub'da açık kaynak lisansıyla yayınlanan araçların resmî son sürümü alınır. Diğerleri resmî bağlantı olarak yazılır.]]></phrase>
-  <phrase title="option.tbKbDosyaBoy" version_id="1030070" version_string="1.3.0"><![CDATA[En büyük dosya (MB)]]></phrase>
-  <phrase title="option_explain.tbKbDosyaBoy" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbKbKaynak" version_id="1030070" version_string="1.3.0"><![CDATA[Konunun sonunda kaynak bağlantısı olsun]]></phrase>
-  <phrase title="option_explain.tbKbKaynak" version_id="1030070" version_string="1.3.0"><![CDATA[Bot yazıyı baştan yazdığı için varsayılanı kapalıdır.]]></phrase>
-  <phrase title="option.tbKbOzgun" version_id="1030070" version_string="1.3.0"><![CDATA[En düşük özgünlük puanı]]></phrase>
-  <phrase title="option_explain.tbKbOzgun" version_id="1030070" version_string="1.3.0"><![CDATA[Altında kalan konu yeniden yazılır, yine olmazsa atlanır.]]></phrase>
-  <phrase title="option.tbKbYas" version_id="1030070" version_string="1.3.0"><![CDATA[En eski kaynak yazı (gün)]]></phrase>
-  <phrase title="option_explain.tbKbYas" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbKbHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Botun konu açmayacağı bölümler]]></phrase>
-  <phrase title="option_explain.tbKbHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
-  <phrase title="option.tbKbAnahtar" version_id="1030070" version_string="1.3.0"><![CDATA[Gemini anahtarı]]></phrase>
-  <phrase title="option_explain.tbKbAnahtar" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbKbModel" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı modelleri]]></phrase>
-  <phrase title="option_explain.tbKbModel" version_id="1030070" version_string="1.3.0"><![CDATA[Sırayla denenir; birinin kotası dolarsa öbürüne geçer.]]></phrase>
-  <phrase title="option.tbKbResimModel" version_id="1030070" version_string="1.3.0"><![CDATA[Görsel modeli]]></phrase>
-  <phrase title="option_explain.tbKbResimModel" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbPayAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Yayınlanan konuları sosyal medyada paylaş]]></phrase>
-  <phrase title="option_explain.tbPayAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.]]></phrase>
-  <phrase title="cron_entry.tbBot" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Konu Botu: saat denetimi]]></phrase>
+  <phrase title="admin_navigation.tbBot" version_id="1040070" version_string="1.4.0"><![CDATA[Konu Botu]]></phrase>
+  <phrase title="option_group.tbBot" version_id="1040070" version_string="1.4.0"><![CDATA[Tek Konu Botu]]></phrase>
+  <phrase title="option_group_description.tbBot" version_id="1040070" version_string="1.4.0"><![CDATA[Seçilen sitelerdeki rehberleri okur, Gemini ile sıfırdan Türkçe konu yazar, kapak ve özet görsellerini çizer, konuyu doğru bölüme açar. Onaylı ya da kendiliğinden yayın.]]></phrase>
+  <phrase title="option.tbKbAcik" version_id="1040070" version_string="1.4.0"><![CDATA[Bot açık olsun]]></phrase>
+  <phrase title="option_explain.tbKbAcik" version_id="1040070" version_string="1.4.0"><![CDATA[Kapalıyken yalnız "Şimdi bir konu hazırla" düğmesi çalışır.]]></phrase>
+  <phrase title="option.tbKbYayin" version_id="1040070" version_string="1.4.0"><![CDATA[Yayın]]></phrase>
+  <phrase title="option_explain.tbKbYayin" version_id="1040070" version_string="1.4.0"><![CDATA[Onayda bekleyen konuyu yalnız yöneticiler görür. Konuyu açıp "Onayla" düğmesine basınca yayınlanır.]]></phrase>
+  <phrase title="option.tbKbGunluk" version_id="1040070" version_string="1.4.0"><![CDATA[Günde kaç konu]]></phrase>
+  <phrase title="option_explain.tbKbGunluk" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbKbSaatIlk" version_id="1040070" version_string="1.4.0"><![CDATA[İlk konu en erken saat]]></phrase>
+  <phrase title="option_explain.tbKbSaatIlk" version_id="1040070" version_string="1.4.0"><![CDATA[Konular iki saatin arasına eşit yayılır. 24 saate yaymak için 0 ve 24 yazın.]]></phrase>
+  <phrase title="option.tbKbSaatSon" version_id="1040070" version_string="1.4.0"><![CDATA[Son konu en geç saat]]></phrase>
+  <phrase title="option_explain.tbKbSaatSon" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbKbSaatler" version_id="1040070" version_string="1.4.0"><![CDATA[Kesin saatler]]></phrase>
+  <phrase title="option_explain.tbKbSaatler" version_id="1040070" version_string="1.4.0"><![CDATA[Doluysa yukarıdaki üç ayar yerine bunlar geçerlidir. Örnek: 10:00, 13:30, 19:15]]></phrase>
+  <phrase title="option.tbKbYazar" version_id="1040070" version_string="1.4.0"><![CDATA[Konuları açan kullanıcı]]></phrase>
+  <phrase title="option_explain.tbKbYazar" version_id="1040070" version_string="1.4.0"><![CDATA[Bildirim de bu kullanıcıya gelir.]]></phrase>
+  <phrase title="option.tbKbUzun" version_id="1040070" version_string="1.4.0"><![CDATA[Konu uzunluğu]]></phrase>
+  <phrase title="option_explain.tbKbUzun" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbKbGorsel" version_id="1040070" version_string="1.4.0"><![CDATA[Görseller]]></phrase>
+  <phrase title="option_explain.tbKbGorsel" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbKbDosya" version_id="1040070" version_string="1.4.0"><![CDATA[Gerekli dosyalar konuya yüklensin]]></phrase>
+  <phrase title="option_explain.tbKbDosya" version_id="1040070" version_string="1.4.0"><![CDATA[Yalnız GitHub'da açık kaynak lisansıyla yayınlanan araçların resmî son sürümü alınır. Diğerleri resmî bağlantı olarak yazılır.]]></phrase>
+  <phrase title="option.tbKbDosyaBoy" version_id="1040070" version_string="1.4.0"><![CDATA[En büyük dosya (MB)]]></phrase>
+  <phrase title="option_explain.tbKbDosyaBoy" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbKbKaynak" version_id="1040070" version_string="1.4.0"><![CDATA[Konunun sonunda kaynak bağlantısı olsun]]></phrase>
+  <phrase title="option_explain.tbKbKaynak" version_id="1040070" version_string="1.4.0"><![CDATA[Bot yazıyı baştan yazdığı için varsayılanı kapalıdır.]]></phrase>
+  <phrase title="option.tbKbOzgun" version_id="1040070" version_string="1.4.0"><![CDATA[En düşük özgünlük puanı]]></phrase>
+  <phrase title="option_explain.tbKbOzgun" version_id="1040070" version_string="1.4.0"><![CDATA[Altında kalan konu yeniden yazılır, yine olmazsa atlanır.]]></phrase>
+  <phrase title="option.tbKbYas" version_id="1040070" version_string="1.4.0"><![CDATA[En eski kaynak yazı (gün)]]></phrase>
+  <phrase title="option_explain.tbKbYas" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbKbHaric" version_id="1040070" version_string="1.4.0"><![CDATA[Botun konu açmayacağı bölümler]]></phrase>
+  <phrase title="option_explain.tbKbHaric" version_id="1040070" version_string="1.4.0"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
+  <phrase title="option.tbKbAnahtar" version_id="1040070" version_string="1.4.0"><![CDATA[Gemini anahtarı]]></phrase>
+  <phrase title="option_explain.tbKbAnahtar" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbKbModel" version_id="1040070" version_string="1.4.0"><![CDATA[Yazı modelleri]]></phrase>
+  <phrase title="option_explain.tbKbModel" version_id="1040070" version_string="1.4.0"><![CDATA[Sırayla denenir; birinin kotası dolarsa öbürüne geçer.]]></phrase>
+  <phrase title="option.tbKbResimModel" version_id="1040070" version_string="1.4.0"><![CDATA[Görsel modeli]]></phrase>
+  <phrase title="option_explain.tbKbResimModel" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbPayAcik" version_id="1040070" version_string="1.4.0"><![CDATA[Yayınlanan konuları sosyal medyada paylaş]]></phrase>
+  <phrase title="option_explain.tbPayAcik" version_id="1040070" version_string="1.4.0"><![CDATA[Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.]]></phrase>
+  <phrase title="cron_entry.tbBot" version_id="1040070" version_string="1.4.0"><![CDATA[Tek Konu Botu: saat denetimi]]></phrase>
 </phrases>

@@ -1,10 +1,20 @@
-<xf:title>Önizleme: {$konu.baslik}</xf:title>
-<xf:pageaction>
-	<xf:form action="{{ link('tb-bot/yayinla', {'kaynak_id': $is.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" class="button--primary" icon="save">Yayınla</xf:button></xf:form>
-	<xf:form action="{{ link('tb-bot/reddet', {'kaynak_id': $is.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" icon="delete">Reddet</xf:button></xf:form>
-</xf:pageaction>
+<xf:title>Önizleme</xf:title>
+<xf:breadcrumb href="{{ link('tb-bot') }}">Konu Botu</xf:breadcrumb>
+<xf:if is="$is.asama == 'onayda'">
+<xf:form action="{{ link('tb-bot/yayinla', {'kaynak_id': $is.is_id}) }}" class="block" id="tbbf">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="baslik" value="{$konu.baslik}" maxlength="150" label="Başlık" />
+			<xf:selectrow name="bolum" value="{$konu.bolum}" label="Bölüm"><xf:options source="$bolumler" /></xf:selectrow>
+			<xf:inforow>{$is.bilgi}. Görseller ve varsa dosyalar yayınlanırken eklenir.</xf:inforow>
+		</div>
+		<div class="tbb-a"><xf:button type="submit" class="button--cta" icon="save">Yayınla</xf:button><xf:button href="{$is.adres}" target="_blank" rel="noopener noreferrer">Kaynağı aç</xf:button><xf:button href="{{ link('tb-bot/reddet', {'kaynak_id': $is.is_id}) }}" class="button--link tbb-sil" icon="delete" overlay="true">Sil</xf:button></div>
+	</div>
+</xf:form>
+</xf:if>
 <div class="block"><div class="block-container"><div class="block-body block-row">
-	<div class="blockMessage blockMessage--info blockMessage--none">Görseller ve varsa indirme dosyaları yalnız "Yayınla" dediğinizde eklenir. Aşağıda yazının metni görünür.</div>
 	<h1 style="margin:10px 0">{$konu.baslik}</h1>
 	<div class="bbWrapper">{$html|raw}</div>
 </div></div></div>
+<xf:if is="$is.asama == 'onayda'"><div class="tbb-a tbb-a--son"><button type="submit" form="tbbf" class="button button--cta">Yayınla</button></div></xf:if>
+<style>.tbb-a{display:flex;align-items:center;gap:8px;padding:12px 15px;border-top:1px solid rgba(128,128,128,.22)}.tbb-a--son{padding:0;border:0}.tbb-a .button{min-height:38px;white-space:nowrap}.tbb-a .tbb-sil{margin-left:auto}</style>

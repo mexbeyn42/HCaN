@@ -1,0 +1,7 @@
+<xf:title>Taslağı sil</xf:title>
+<xf:form action="{{ link('tb-bot/reddet', {'kaynak_id': $is.is_id}) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body"><xf:inforow rowtype="confirm">Bu taslak silinsin mi?<br /><strong>{$is.baslik}</strong><br />Yedi gün içinde "Silinen" listesinden geri alabilirsiniz.</xf:inforow></div>
+		<xf:submitrow rowtype="simple" icon="delete" submit="Sil" />
+	</div>
+</xf:form>

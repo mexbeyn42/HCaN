@@ -8,9 +8,13 @@ class Oku
 	/** Hesap kilidi aşma, kırık yazılım, indirim ve reklam yazıları alınmaz. */
 	public const YASAK = '~\b(frp|imei|mdm|icloud (?:bypass|unlock)|crack(?:ed)?|keygen|mod(?:ded)? apk|pirated?|torrent|keybox|spoof\w*|coupons?|deals?|discount|giveaway|sponsored|casino|betting|vpn deal|spy(?:ing)?|hack someone)\b~i';
 
+	/** Son isteğin yanıt kodu: 403 gibi bir yanıt, sitenin botları geri çevirdiğini gösterir */
+	public static $kod = 0;
+
 	protected static function al(string $u, int $sinir = 6000000): ?string
 	{
 		$r = \XF::app()->http()->reader()->getUntrusted($u, ['time' => 20, 'bytes' => $sinir], null, ['headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; TekBilginBot/1.0; +https://www.tkbilgin.com/forum/)']], $h);
+		self::$kod = $r ? $r->getStatusCode() : 0;
 		return $r && $r->getStatusCode() === 200 ? (string) $r->getBody() : null;
 	}
 

@@ -15,12 +15,19 @@ class Islem
 	public static function sec(int $dilim, int $kaynakId = 0): int
 	{
 		$db = \XF::db();
+		// Silinen taslak yedi gün geri alınabilir, sonra metni atılır
+		$db->update('xf_tb_bot_is', ['veri' => null], "asama = 'reddedildi' AND veri IS NOT NULL AND tarih < ?", \XF::$time - 7 * 86400);
 		$gun = Zaman::dilimler()[0] ?? \XF::$time;
 		$gun = min($gun, \XF::$time) - 3 * 3600;
 		$gecti = $db->fetchPairs("SELECT kaynak_id, COUNT(*) FROM xf_tb_bot_is WHERE tarih > ? AND asama NOT IN ('atlandi', 'hata') GROUP BY kaynak_id", $gun);
 		foreach ($db->fetchAll('SELECT * FROM xf_tb_bot_kaynak WHERE ' . ($kaynakId ? 'kaynak_id = ' . $kaynakId : 'aktif = 1') . ' ORDER BY son_bakis, kaynak_id') AS $k)
 		{
 			if (!$kaynakId && $k['gunluk'] && ($gecti[$k['kaynak_id']] ?? 0) >= $k['gunluk'])
+			{
+				continue;
+			}
+			// Okunamayan siteye her saat değil, günde bir bakılır
+			if (!$kaynakId && $k['son_bakis'] > \XF::$time - 86400 && strpos($k['durum'], 'Okunamıyor') === 0)
 			{
 				continue;
 			}
@@ -38,7 +45,7 @@ class Islem
 				}
 				if (!$l)
 				{
-					$durum = $s === 1 ? 'Site okunamadı ya da WordPress/RSS yok' : $durum;
+					$durum = $s === 1 ? (in_array(Oku::$kod, [401, 403, 429, 503], true) ? 'Okunamıyor: site botları geri çeviriyor (' . Oku::$kod . ')' : 'Okunamıyor: sitede WordPress ya da RSS bulunamadı') : $durum;
 					break;
 				}
 				$oz = array_map(fn($x) => md5($x['adres']), $l);
