@@ -13,7 +13,7 @@
 <xf:macro id="kart" arg-x="!" arg-y="!">
 	<xf:set var="$o" value="{$xf.options}" />
 	<a href="{{ link('threads', $x.t) }}" class="tby-k tby-{$y}">
-		<xf:if is="$o.tbOsResim"><span class="tby-r"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="" width="84" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></span></xf:if>
+		<xf:if is="$o.tbOsResim"><span class="tby-r"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="{$x.t.title}" width="84" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></span></xf:if>
 		<span class="tby-m"><small>{{ $y == 'once' ? $o.tbOsOnceki : $o.tbOsSonraki }}</small><b>{$x.t.title}</b><xf:if is="$o.tbOsBilgi"><span>{$x.t.username} · {{ date($x.t.post_date, 'd.m.Y') }}</span></xf:if></span>
 	</a>
 </xf:macro>

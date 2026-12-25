@@ -71,6 +71,11 @@
     <find><![CDATA[#<footer class="p-footer" id="footer">.*?</footer>#s]]></find>
     <replace><![CDATA[<xf:include template="tb_alt" />]]></replace>
   </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_favicon" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
+    <find><![CDATA[<link rel="apple-touch-icon" href="/indir/ikon/forum-180.png?v=3">]]></find>
+    <replace><![CDATA[<link rel="icon" href="/forum/favicon.ico" sizes="any">
+	<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/indir/ikon/forum-180.png?v=3">]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_gec_yukle" description="[Tek Tema]" execution_order="990" enabled="1" action="preg_replace">
     <find><![CDATA[#<script[^>]*\bsrc="(https://(?:www\.googletagmanager|fundingchoicesmessages|pagead2)\.[^"]+)"[^>]*>\s*</script>#]]></find>
     <replace><![CDATA[<script>tb3("$1")</script>]]></replace>

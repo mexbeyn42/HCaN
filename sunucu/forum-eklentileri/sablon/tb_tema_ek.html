@@ -21,7 +21,7 @@
 </div>
 </xf:macro>
 <xf:macro id="konubilgi" arg-t="!">
-<li class="tbi-l"><a href="https://www.google.com/search?q={$t.title|url}" target="_blank" rel="noopener nofollow" aria-label="Google'da ara" title="Google'da ara"><img src="{{ base_url('styles/google.ico') }}" alt="" width="15" height="15" /></a>
+<li class="tbi-l"><a href="https://www.google.com/search?q={$t.title|url}" target="_blank" rel="noopener nofollow" aria-label="Google'da ara" title="Google'da ara"><img src="{{ base_url('styles/google.ico') }}" alt="Google'da ara" width="15" height="15" /></a>
 <xf:username user="{$t.User}" defaultname="{$t.username}" rich="true" notooltip="true" />
 <a href="{{ link('threads', $t) }}" rel="nofollow"><xf:macro id="ikon" arg-ad="saat" /><xf:date time="{$t.post_date}" /></a>
 <span title="{{ phrase('replies') }}"><xf:macro id="ikon" arg-ad="cevap" />{$t.reply_count|number_short(1)}</span>

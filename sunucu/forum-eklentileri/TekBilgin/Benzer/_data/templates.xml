@@ -14,7 +14,7 @@
 					<xf:foreach loop="$l" value="$x">
 						<xf:set var="$t" value="{$x.t}" />
 						<article class="tbz-o{{ ($o.tbBenzerResim || $o.tbBenzerYazar) ? '' : ' tbz-o--y' }}">
-							<xf:if is="$o.tbBenzerResim || $o.tbBenzerYazar"><div class="tbz-a"><xf:if is="$o.tbBenzerResim"><a href="{{ link('threads', $t) }}" class="tbz-k" tabindex="-1" aria-hidden="true"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="" width="72" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></a></xf:if><xf:if is="$o.tbBenzerYazar"><xf:username user="{$t.User}" defaultname="{$t.username}" rich="true" notooltip="true" /></xf:if></div></xf:if>
+							<xf:if is="$o.tbBenzerResim || $o.tbBenzerYazar"><div class="tbz-a"><xf:if is="$o.tbBenzerResim"><a href="{{ link('threads', $t) }}" class="tbz-k" tabindex="-1" aria-hidden="true"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="{$t.title}" width="72" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></a></xf:if><xf:if is="$o.tbBenzerYazar"><xf:username user="{$t.User}" defaultname="{$t.username}" rich="true" notooltip="true" /></xf:if></div></xf:if>
 							<div class="tbz-m">
 								<h3>{{ $t.prefix_id ? prefix('thread', $t) : '' }}<a href="{{ link('threads', $t) }}">{$t.title}</a></h3>
 								<xf:if is="$o.tbBenzerBilgi"><ul><li><xf:fa icon="fa-comment" /> {$t.reply_count|number_short}</li><li><xf:fa icon="fa-eye" /> {$t.view_count|number_short}</li><li class="tbz-d">{{ date($t.post_date, 'd.m.Y') }}</li></ul></xf:if>
@@ -43,7 +43,7 @@
 <xf:macro id="kart" arg-x="!" arg-y="!">
 	<xf:set var="$o" value="{$xf.options}" />
 	<a href="{{ link('threads', $x.t) }}" class="tby-k tby-{$y}">
-		<xf:if is="$o.tbOsResim"><span class="tby-r"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="" width="84" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></span></xf:if>
+		<xf:if is="$o.tbOsResim"><span class="tby-r"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="{$x.t.title}" width="84" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></span></xf:if>
 		<span class="tby-m"><small>{{ $y == 'once' ? $o.tbOsOnceki : $o.tbOsSonraki }}</small><b>{$x.t.title}</b><xf:if is="$o.tbOsBilgi"><span>{$x.t.username} · {{ date($x.t.post_date, 'd.m.Y') }}</span></xf:if></span>
 	</a>
 </xf:macro>
