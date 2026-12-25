@@ -24,7 +24,9 @@ class Hazirla extends AbstractJob
 		{
 			return $this->complete();
 		}
-		return Islem::ilerle($is) ? $this->resume() : $this->complete();
+		// Bekleyen başka iş varsa sıradaki çalışmada o alınır; ertelenen işin saati ileri atıldığı için döngü olmaz
+		Islem::ilerle($is);
+		return $this->resume();
 	}
 
 	public function getStatusMessage()

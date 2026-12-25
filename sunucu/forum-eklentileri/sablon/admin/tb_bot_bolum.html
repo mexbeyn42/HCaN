@@ -8,7 +8,7 @@
 	<div class="block-container">
 		<div class="block-row"><input type="search" class="input" id="tbbAra" placeholder="Kategori ara (örneğin Samsung)" aria-label="Kategori ara" autocomplete="off" /></div>
 		<div class="block-body tbb-l"><xf:foreach loop="$liste" value="$x">
-			<label class="tbb-c"><input type="checkbox" name="sec[]" value="{$x.id}"{{ $x.sec ? ' checked="checked"' : '' }} /><span>{$x.ad}</span><small>{$x.say|number} yazı</small><input type="hidden" name="ad[{$x.id}]" value="{$x.ad}" /></label>
+			<label class="tbb-c"><input type="checkbox" name="sec[]" value="{$x.id}"{{ $x.sec ? ' checked="checked"' : '' }} /><span>{$x.ad}</span><xf:if is="$x.say"><small>{$x.say|number} yazı</small></xf:if><input type="hidden" name="ad[{$x.id}]" value="{$x.ad}" /></label>
 		</xf:foreach></div>
 		<div class="block-row">Hiçbiri seçilmezse kaynağın bütün yazıları okunur. En çok 30 kategori seçilebilir.</div>
 		<xf:submitrow icon="save" sticky="true" />

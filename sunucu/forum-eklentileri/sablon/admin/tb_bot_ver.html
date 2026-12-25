@@ -3,7 +3,7 @@
 <xf:form action="{{ link('tb-bot/ver') }}" class="block" ajax="true">
 	<div class="block-container">
 		<div class="block-body">
-			<xf:textboxrow name="adres" type="url" dir="ltr" maxlength="500" label="Bağlantı" placeholder="https://" explain="Site botları kabul ediyorsa yalnız bağlantı yeterlidir." />
+			<xf:textboxrow name="adres" type="url" dir="ltr" maxlength="500" label="Bağlantı" placeholder="https://" explain="Site botları kabul ediyorsa yalnız bağlantı yeterlidir. GitHub proje bağlantısı da verebilirsiniz." />
 			<xf:textarearow name="metin" rows="8" label="Metin" explain="XDA gibi botları geri çeviren sitelerde yazıyı kendi tarayıcınızdan kopyalayıp buraya yapıştırın. Bot bunu bilgi olarak kullanır, konuyu baştan kendisi yazar." />
 			<xf:textboxrow name="baslik" maxlength="200" label="Konu başlığı" hint="İsteğe bağlı" explain="Boş bırakılırsa sayfadan ya da metnin ilk satırından alınır." />
 			<xf:selectrow name="bolum" value="0" label="Forum bölümü"><xf:option value="0">Bot konuya göre seçsin</xf:option><xf:options source="$bolumler" /></xf:selectrow>

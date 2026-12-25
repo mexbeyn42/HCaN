@@ -58,6 +58,16 @@ class Islem
 				if (!$l)
 				{
 					$red = in_array(Oku::$kod, [401, 403, 429, 503], true);
+					if (Git::mi($adres))
+					{
+						// 403 burada saatlik istek sınırıdır; konu boşsa sıradaki konuya geçilir
+						$durum = $red ? 'GitHub saatlik sınırı doldu, birazdan yeniden bakılacak' : 'Yeni yazı bulunamadı';
+						if ($red)
+						{
+							break;
+						}
+						continue;
+					}
 					if ($alt || $s === 1)
 					{
 						$durum = $red ? 'Okunamıyor: site botları geri çeviriyor (' . Oku::$kod . ')' : ($alt ? 'Yeni yazı bulunamadı' : 'Okunamıyor: sitede WordPress ya da RSS bulunamadı');
@@ -72,7 +82,7 @@ class Islem
 					}
 					continue;
 				}
-				if ($alt)
+				if ($alt && !Git::mi($adres))
 				{
 					// Etiket sayfalarından ve # ile telefon adı verilen bağlantılardan yalnız konuyla ilgili rehberler alınır; haberler istek hakkını boşa harcar
 					$soz = array_filter(explode(' ', mb_strtolower(trim(urldecode((string) parse_url($adres, PHP_URL_FRAGMENT))))), fn($x) => mb_strlen($x) > 1);
@@ -318,13 +328,15 @@ class Islem
 		if (!empty($o->tbKbDosya))
 		{
 			$gorulen = [];
-			foreach (array_slice($c['dosyalar'], 0, 3) AS $n)
+			// Konu bir GitHub projesiyse kendi dosyası yapay zekânın verdiği numaraya bırakılmaz
+			$proje = Git::depo($is['adres']) ? [$is['adres']] : [];
+			foreach (array_merge($proje, array_map(fn($n) => $v['kaynak']['baglanti'][$n - 1][0] ?? '', array_slice($c['dosyalar'], 0, 3))) AS $n => $da)
 			{
-				$d = isset($v['kaynak']['baglanti'][$n - 1]) ? Dosya::al($v['kaynak']['baglanti'][$n - 1][0]) : null;
+				$d = Dosya::al($da, $proje && !$n);
 				if ($d && !isset($gorulen[$d['depo']]) && count($gorulen) < 2)
 				{
 					$gorulen[$d['depo']] = 1;
-					$ek['dosyalar'][] = '[B]' . strtr($d['ad'], ['[' => '(', ']' => ')']) . "[/B] · sürüm $d[surum] · lisans $d[lisans] · [URL='$d[adres]']resmî indirme sayfası[/URL]\n[ATTACH]" . $koy($d['yol'], $d['ad']) . '[/ATTACH]';
+					$ek['dosyalar'][] = '[B]' . strtr($d['ad'], ['[' => '(', ']' => ')']) . "[/B] · sürüm $d[surum] · lisans $d[lisans] · [URL='$d[adres]']resmî indirme sayfası[/URL]" . ($d['yol'] !== '' ? "\n[ATTACH]" . $koy($d['yol'], $d['ad']) . '[/ATTACH]' : ' (cihazınıza uygun dosyayı seçin)');
 				}
 			}
 		}

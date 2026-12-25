@@ -60,6 +60,7 @@ T;
 			. "\n\nForumda zaten olan konular:\n" . ($var ? '- ' . implode("\n- ", $var) : 'yok')
 			. "\n\nForum içi bağlantı verilebilecek konular:\n" . ($ic ? implode("\n", array_map(fn($n, $x) => '{K' . ($n + 1) . '} ' . $x['title'], array_keys($ic), $ic)) : 'yok')
 			. "\n\nKaynaktaki dış bağlantılar:\n" . ($k['baglanti'] ? implode("\n", array_map(fn($n, $x) => '{B' . ($n + 1) . "} $x[1] ($x[0])", array_keys($k['baglanti']), $k['baglanti'])) : 'yok')
+			. (($k['tur'] ?? '') === 'github' ? "\n\nBu kaynak açık kaynaklı bir projenin kendi belgesidir. Reklam ya da tanıtım sayma: projenin ne işe yaradığını, kimlere uygun olduğunu, gerekenleri, kurulumunu, kullanımını ve risklerini anlatan bir rehber yaz. Başlıkta projenin adı geçsin. Son sürümü {B} bağlantısıyla ver. Kurulabilir bir dosyası ya da son kullanıcıya yararı yoksa (yalnız geliştirici kitaplığı gibi) uygun=false yap. Son sürümde apk ya da zip varsa projenin numarasını dosyalar alanına yaz." : '')
 			. ($not !== '' ? "\n\nÖnceki denemende bulunan ve bu kez düzeltmen gerekenler:\n$not" : '') . "\n\n--- KAYNAK METİN ---\n" . $k['metin'];
 		return Gemini::yazi($t, $i, self::sema());
 	}

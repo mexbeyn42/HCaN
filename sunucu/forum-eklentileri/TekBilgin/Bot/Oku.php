@@ -14,9 +14,9 @@ class Oku
 	/** Son isteğin yanıt kodu: 403 gibi bir yanıt, sitenin botları geri çevirdiğini gösterir */
 	public static $kod = 0;
 
-	protected static function al(string $u, int $sinir = 6000000): ?string
+	public static function al(string $u, int $sinir = 6000000, string $tur = ''): ?string
 	{
-		$r = \XF::app()->http()->reader()->getUntrusted($u, ['time' => 20, 'bytes' => $sinir], null, ['headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; TekBilginBot/1.0; +https://www.tkbilgin.com/forum/)']], $h);
+		$r = \XF::app()->http()->reader()->getUntrusted($u, ['time' => 20, 'bytes' => $sinir], null, ['headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; TekBilginBot/1.0; +https://www.tkbilgin.com/forum/)'] + ($tur === '' ? [] : ['Accept' => $tur])], $h);
 		self::$kod = $r ? $r->getStatusCode() : 0;
 		return $r && $r->getStatusCode() === 200 ? (string) $r->getBody() : null;
 	}
@@ -24,6 +24,10 @@ class Oku
 	/** @param int[] $kat yalnız bu kategoriler @return array<int,array{adres:string,baslik:string,wp:int}> en yeniden eskiye */
 	public static function liste(string $adres, int $sayfa, int $gun, array $kat = []): array
 	{
+		if (Git::mi($adres))
+		{
+			return Git::liste($adres, $sayfa, $kat);
+		}
 		$p = parse_url($adres);
 		$kok = $p['scheme'] . '://' . $p['host'];
 		$sonra = gmdate('Y-m-d\TH:i:s', \XF::$time - max(1, $gun) * 86400);
@@ -99,6 +103,10 @@ class Oku
 	/** Sitenin yazı kategorileri, çok yazısı olandan aza. @return array<int,array{id:int,ad:string,say:int}> */
 	public static function kategoriler(string $adres): array
 	{
+		if (Git::mi($adres))
+		{
+			return array_map(fn($n, $k) => ['id' => $n, 'ad' => $k[0], 'say' => 0], array_keys(Git::KONU), Git::KONU);
+		}
 		$p = parse_url($adres);
 		$l = [];
 		for ($s = 1; $s <= 3; $s++)
@@ -123,6 +131,11 @@ class Oku
 	/** Verilen tek sayfanın başlığı ve metni */
 	public static function sayfa(string $adres): ?array
 	{
+		if ($d = Git::depo($adres))
+		{
+			$k = Git::yazi($d);
+			return $k ? ['baslik' => explode('/', $d)[1], 'kaynak' => $k] : null;
+		}
 		$s = (string) self::al($adres);
 		if ($s === '')
 		{
@@ -158,6 +171,10 @@ class Oku
 	/** @return ?array{metin:string,baglanti:array<int,array{0:string,1:string}>} */
 	public static function yazi(string $adres, int $wp): ?array
 	{
+		if ($d = Git::depo($adres))
+		{
+			return Git::yazi($d);
+		}
 		$p = parse_url($adres);
 		$h = null;
 		if ($wp)
@@ -178,7 +195,7 @@ class Oku
 		return trim(preg_replace('~\s+~u', ' ', html_entity_decode(strip_tags($h), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
 	}
 
-	protected static function coz(string $h, string $host): array
+	public static function coz(string $h, string $host): array
 	{
 		$d = new \DOMDocument();
 		@$d->loadHTML('<?xml encoding="utf-8"?><div>' . $h . '</div>', LIBXML_NONET | LIBXML_NOERROR);
