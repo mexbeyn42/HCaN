@@ -64,6 +64,8 @@
   <phrase title="style_prop_desc.tbGelenBicim" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbGelenYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Kutunun başlığı]]></phrase>
   <phrase title="style_prop_desc.tbGelenYazi" version_id="1030070" version_string="1.3.0"><![CDATA[{saat} ve {sayi} yerine sayılar yazılır.]]></phrase>
+  <phrase title="style_prop.tbYanKapali" version_id="1030070" version_string="1.3.0"><![CDATA[Telefonda alttaki kutular kapalı gelsin]]></phrase>
+  <phrase title="style_prop_desc.tbYanKapali" version_id="1030070" version_string="1.3.0"><![CDATA[En yeni üyeler, son mesajlar, trend içerikler gibi kutular dokununca açılır. Geniş ekranda hep açıktır.]]></phrase>
   <phrase title="style_prop.tbBar" version_id="1030070" version_string="1.3.0"><![CDATA[Sabit ve normal konu ayırıcısı]]></phrase>
   <phrase title="style_prop_desc.tbBar" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="style_prop.tbBarSabit" version_id="1030070" version_string="1.3.0"><![CDATA[Sabit konu yazısı]]></phrase>

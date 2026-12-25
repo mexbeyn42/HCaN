@@ -29,6 +29,17 @@ class Listener
 			$escape = false;
 			return $dene(fn() => Reklam::konu((string) $html, $mesaj), (string) $html);
 		});
+		$templater->addFunction('tb_satir', function ($t, &$escape, $konu) use ($dene)
+		{
+			$escape = false;
+			return $dene(fn() => Veri::satir($t, $konu), '');
+		});
+		// Yan kutuların başlığına aç/kapat düğmesi
+		$templater->addFunction('tb_yan', function ($t, &$escape, $html) use ($dene)
+		{
+			$escape = false;
+			return $dene(fn() => preg_replace_callback('~<div class="block-container">(\s*<h3 class="block-minorHeader">)(.*?)(</h3>)~s', fn($m) => '<div class="block-container tby">' . $m[1] . $m[2] . '<button type="button" class="tby-d" aria-label="' . htmlspecialchars(trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8'))) . ': aç veya kapat" data-xf-click="toggle" data-target="&lt; .tby"></button>' . $m[3], (string) $html) ?? $html, $html);
+		});
 		$templater->addFunction('tb_seo_ana', fn($t, &$escape, $a) => $dene(fn() => Seo::ana($a), []));
 		$templater->addFunction('tb_seo_bolum', fn($t, &$escape, $b, $k) => $dene(fn() => Seo::bolum($b, $k), []));
 	}

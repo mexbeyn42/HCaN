@@ -122,6 +122,11 @@ add_filter( 'the_content', function ( $h ) {
 	}, $h );
 }, 20 );
 
+// Hız: dokunulan ya da üstünde durulan bağlantının sayfası önden iner (kisisel/on.js forumda aynısını yapar).
+add_filter( 'wp_speculation_rules_configuration', function ( $a ) {
+	return is_array( $a ) ? array( 'mode' => 'prefetch', 'eagerness' => 'moderate' ) : $a;
+} );
+
 /* ---------- Arama motorları ---------- */
 const TBR_KATEGORI = array( // bolumler.json
 		'rom' => 'Android ROM İncelemeleri ve Kurulum Rehberleri',

@@ -47,7 +47,9 @@
 - Tek Etiket: 4 etiket, başlığın aynısı yazılmaz; `Oneri.php` Google önerilerini www.google.com üzerinden alır (suggestqueries adresine sunucudan ulaşılamadı), yalnız herkese açık konularda.
 - 6'lı reklam (3907530349) konu sayfasının en altında, bütün konularda: Reklam bölümü, yer `container_content_below`. Reklam kutusu 25 saniye içinde hiç dolmazsa kapanır (erken kapatınca AdSense genişlik 0 görüp hiç doldurmuyordu).
 - Bilgin `index.html` satır içi kodu değişirse baştaki CSP `sha256` değeri ve `sw.js` SURUM da değişmeli; yoksa kod çalışmaz.
-- Ana sayfa başlık barı kapalı (`tbAnaBaslik`). Bölüm sayıları ile Toplam satırı aynı üç sütunda; görüntüleme alt bölümleri de sayar (`Kalkan/Bolum.php`).
+- Ana sayfa başlık barı kapalı (`tbAnaBaslik`). Bölüm sayıları ile toplam satırı (simgesiz, yazısız) aynı üç sütunda; görüntüleme alt bölümleri de sayar (`Kalkan/Bolum.php`).
+- Hız: ziyaretçi sayfaları XenForo sayfa önbelleğinden gelir; bölüm satırındaki son konu HTML'i bellekte durur (`Veri::satir`). `on.js` sonundaki kural bağlantıyı önden indirir (ziyaretçi: moderate, üye: yalnız dokununca). `forum/data/{attachments,avatars,local,assets}/.htaccess` uzun önbellek verir (yalnız sunucuda).
+- Ana sayfada yan kutular 950 pikselin altında kapalı gelir (`tb_yan`, `tbYanKapali`); son 48 saatte gelenler her ekranda kapalı gelir.
 - Bekleyen: `istemci.js` düzeltmesi (bağlantısız kalan oyun odası iletisi) bir sonraki Bilgin sürümüyle gider. Günlükteki `upgrade-check.json` kaydı XenForo'nun sürüm denetimidir, dokunulmaz.
 - cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.
 - Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.

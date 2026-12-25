@@ -17,6 +17,16 @@ class Veri
 		return self::$konular[$bolum] ?? [];
 	}
 
+	/** Bölüm satırındaki son konu, hazır HTML. İçinde görünen bir şey değişince anahtar da değişir. */
+	public static function satir(\XF\Template\Templater $t, \XF\Entity\Thread $k): string
+	{
+		$u = $k->LastPoster;
+		$d = \XF::language();
+		$ad = md5(serialize([$t->getStyleId(), $d->getId(), $d->getTimeZone()->getName(), $k->thread_id, $k->last_post_id, $k->last_post_date, $k->title, $k->prefix_id, $k->last_post_username,
+			$u ? [$u->user_id, $u->username, $u->avatar_date, $u->avatar_highdpi, $u->gravatar, $u->display_style_group_id, $u->is_staff, $u->is_banned] : 0]));
+		return self::sakla('satir' . $ad, 1800, fn() => (string) $t->renderMacro('public:tb_tema_ek', 'konu', ['t' => $k]));
+	}
+
 	protected static function topla(int $adet): array
 	{
 		$sira = self::sakla('son' . $adet, 60, function () use ($adet)

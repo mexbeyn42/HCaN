@@ -117,10 +117,10 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .node-main { align-self: center; min-width: 0; padding: 9px 12px !important; }
 .node-title { margin: 0; font-size: 16px !important; font-weight: 600 !important; line-height: 1.3; }
 .tbb-r { padding: 3px 12px; }
-.tbb-s { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 156px; gap: 0 8px; margin-top: 7px; white-space: nowrap; .tbs { width: 14px; height: 14px; vertical-align: -2px; opacity: .7; } font-size: 13px; line-height: 1.6; color: #62676e; b { color: #15181c; font-weight: 500; } }
+.tbb-s { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 140px; gap: 0 8px; margin-top: 7px; white-space: nowrap; font-size: 13px; line-height: 1.6; color: #62676e; b { color: #15181c; font-weight: 500; } }
 .tbb-a { display: grid; gap: 0; margin-top: 3px; font-size: 13px; a { display: block; padding: 3px 0; line-height: 20px; color: inherit; &:before { content: "{{ property('tbKatOk') }}"; margin-right: 9px; color: @xf-tbTuruncu; font-size: 18px; font-weight: 800; line-height: 1; } } }
 // Kategori toplamı: bölüm satırıyla aynı sütunlar
-.tbb-t { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46%; align-items: center; padding: 9px 0; border-top: 1px solid rgba(120,130,150,.35); background: #e6f1f9; font-size: 12px; &:before, &:after { display: none; } > b { text-align: center; font-weight: 600; } .tbb-s { margin: 0; padding: 0 12px; b { font-weight: 600; } } }
+.tbb-t { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46%; align-items: center; padding: 3px 0; border-top: 1px solid rgba(120,130,150,.35); background: #e6f1f9; font-size: 12px; &:before, &:after { display: none; } > span { display: flex; justify-content: center; .tbs { width: 16px; height: 16px; margin: 0; } } .tbb-s { margin: 0; padding: 0 12px; b { font-weight: 600; } } }
 html[data-variation="alternate"] {
 	.tbc .collapseTrigger { background: rgba(255,255,255,.12); }
 	.block--category .node { background: #1b1f25 !important; border-bottom: 0 !important; }
@@ -131,13 +131,13 @@ html[data-variation="alternate"] {
 @media (max-width: 800px) {
 	.node-body { grid-template-columns: 50px minmax(0, 1fr); }
 	.node-icon { padding-left: 5px !important; }
-	.tbb-t { grid-template-columns: 50px minmax(0, 1fr); font-size: 10.5px; > b { padding-left: 5px; letter-spacing: -.2px; } .tbb-s { padding-right: 4px; } }
+	.tbb-t { grid-template-columns: 50px minmax(0, 1fr); > span { padding-left: 5px; } .tbb-s { padding-right: 4px; } }
 	.node-main { padding-right: 4px !important; }
 	.tbb-r { grid-column: 1 / -1; padding: 0 12px; border-top: 1px solid rgba(120,130,150,.18); }
 	<xf:if is="!property('tbKonuMobil')">.tbb-r { display: none; }</xf:if>
 }
-@media (max-width: 440px) { .tbb-s { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 144px; gap: 0 4px; font-size: 12px; .tbs { width: 13px; height: 13px; margin-right: 3px; } } }
-@media (max-width: 379px) { .tbb-s { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 128px; .tbs { display: none; } } }
+@media (max-width: 440px) { .tbb-s { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 128px; gap: 0 4px; font-size: 12px; } }
+@media (max-width: 379px) { .tbb-s { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 128px; } }
 // ---- Sayfa başlığı
 html[data-template] .p-body-header { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 5px 44px 5px 9px !important; background: @xf-contentBg; border: 1px solid @xf-borderColor; border-left: 4px solid @xf-tbTuruncu; border-radius: 0; text-align: left; }
 .p-body-header .p-description { margin: 3px 0 0; font-size: 12px; line-height: 17px; }
@@ -208,10 +208,21 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .tbo-c .tbo-d { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; box-sizing: border-box; padding: 0 13px; border: 1px solid #d97f00; border-radius: 3px; background: #f39a16; color: #1d1200; font-size: 14px; font-weight: 600; svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; } &:hover { background: #ffad33; text-decoration: none; } }
 @media (max-width: 480px) { .tbo-k { gap: 10px; padding: 10px; font-size: 13px; } .tbo-s { flex-basis: 30px; width: 30px; height: 30px; } .tbo-c .tbo-d { padding: 0 9px; font-size: 12px; } }
 .tbo-c, .tbo-g { grid-column: 1 / -1; }
-.tbo-g { display: block; padding: 11px 14px; background: @xf-contentBg; border: 1px solid @xf-borderColor; border-radius: 6px; font-size: 13px; line-height: 1.9; }
-.tbo-g > b { margin-right: 8px; }
-.tbo-g .avatar { margin-right: 3px; vertical-align: middle; }
-.tbo-g .username { margin-right: 8px; white-space: nowrap; font-weight: 700; }
+.tbo-g > summary { cursor: pointer; list-style: none; user-select: none; &::-webkit-details-marker { display: none; } }
+.tbo-g[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.tbo-u { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border: 1px solid @xf-borderColor; border-top: 0; border-radius: 0 0 4px 4px; background: @xf-contentBg; .username { padding: 3px 9px; border: 1px solid rgba(120,130,150,.32); border-radius: 4px; background: rgba(120,130,150,.08); font-size: 13px; } }
+// Aç/kapat oku: son gelenler ve telefonda alttaki kutular
+.tbo-g > summary:after, .tby-d:after { content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin: -4px 6px 0 auto; border: solid @xf-tbTuruncu; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.tbo-g[open] > summary:after, .tby.is-active .tby-d:after { margin-top: 5px; transform: rotate(225deg); }
+.tby-d { display: none; }
+@media (max-width: {{ property('responsiveWide') }}) {
+	.p-body-sidebar .tby { content-visibility: visible; }
+	.tby > .block-minorHeader { position: relative; padding-right: 40px; }
+	.tby-d { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; width: 100%; padding: 0 12px 0 0; border: 0; background: none; cursor: pointer; }
+	.tby:not(.is-active) > :not(.block-minorHeader) { display: none; }
+	.tby:not(.is-active) > .block-minorHeader { border-bottom: 0; }
+	.p-body-sidebar .block:has(> .tby) { margin-bottom: 8px; }
+}
 @media (max-width: 800px) { .tbo-i { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
 // ---- Moderasyon
 .tbm-n { display: inline-block; min-width: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: #d3222a; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
@@ -294,16 +305,16 @@ html[data-template="member_view"] .p-body-header { display: none; }
 <div class="tbk"><div class="tbk-k"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /></div><div class="tbk-m"><a href="{{ link('threads/post', $t, {'post_id': $t.last_post_id}) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div>
 </xf:macro>
 <xf:macro id="sayilar" arg-x="!" arg-id="!">
-<ul class="tbb-s"><li><xf:macro id="ikon" arg-ad="konu" />{{ phrase('threads') }}: <b>{$x.discussion_count|number_short(1)}</b></li><li><xf:macro id="ikon" arg-ad="mesaj" />{{ phrase('messages') }}: <b>{$x.message_count|number_short(1)}</b></li><li><xf:macro id="ikon" arg-ad="okuma" />{{ phrase('views') }}: <b><xf:callback class="TekBilgin\Kalkan\Bolum" method="getOkuma" params="{{ [$id] }}"></xf:callback></b></li></ul>
+<ul class="tbb-s"><li>{{ phrase('threads') }}: <b>{$x.discussion_count|number_short(1)}</b></li><li>{{ phrase('messages') }}: <b>{$x.message_count|number_short(1)}</b></li><li>{{ phrase('views') }}: <b><xf:callback class="TekBilgin\Kalkan\Bolum" method="getOkuma" params="{{ [$id] }}"></xf:callback></b></li></ul>
 </xf:macro>
 <xf:macro id="toplam" arg-x="!" arg-id="!">
-<div class="block-row tbb-t"><b>{{ phrase('tb_tema_toplam') }}</b><xf:macro id="sayilar" arg-x="{$x}" arg-id="{$id}" /></div>
+<div class="block-row tbb-t"><span title="{{ phrase('tb_tema_toplam') }}"><xf:macro id="ikon" arg-ad="grafik" /><span class="u-srOnly">{{ phrase('tb_tema_toplam') }}</span></span><xf:macro id="sayilar" arg-x="{$x}" arg-id="{$id}" /></div>
 </xf:macro>
 <xf:macro id="bar" arg-tur="!" arg-n="0"><xf:if is="property('tbBar')"><div class="tbs-b {$tur}"><xf:if is="property('tbBarSimge')"><xf:fa icon="{{ $tur == 'sabit' ? 'fa-thumbtack' : 'fa-comments-alt' }}" /></xf:if>{{ $tur == 'sabit' ? property('tbBarSabit') : property('tbBarNormal') }}<xf:if is="property('tbBarSayi') && $n"> <small>{$n|number}</small></xf:if></div></xf:if></xf:macro>
 <xf:macro id="cevrim" arg-w="!" arg-s="!">
 <div class="block tbo-i"{{ widget_data($w) }}>
 	<div class="tbo-k tbo-c"><svg class="tbo-s" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 4h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6v-2h6V6H9v2H7V6a2 2 0 0 1 2-2z"/><path class="a" d="m13 13 3-3 2 2 2.500-2.500V12L18 14.500l-2-2-2 2z"/><circle cx="7" cy="12" r="3"/><path d="M1 20.500a4.500 4.500 0 0 1 4.500-4.500h3a4.500 4.500 0 0 1 4.500 4.500.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5z"/></svg><div>Şu anda sitemizde<b><xf:callback class="TekBilgin\Kalkan\Bolum" method="getCevrimici"></xf:callback> <small>kullanıcı aktif</small></b></div><a href="{{ link('online') }}" class="tbo-d" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.200 19a6.500 6.500 0 0 1 11.600 0"/></svg>Çevrim içi kullanıcılar</a></div>
-	<xf:if is="property('tbGelen')"><xf:set var="$g" value="{{ tb_gelenler(property('tbGelenSaat'), property('tbGelenAdet'), property('tbGelenSira')) }}" /><xf:if is="$g"><xf:set var="$b" value="{{ property('tbGelenBicim') }}" /><div class="tbo-g"><b>{{ property('tbGelenYazi')|replace({'{saat}': $g.saat, '{sayi}': number($g.n)}) }}</b><xf:foreach loop="$g.uye" value="$u"><xf:if is="$b != 'ad'"><xf:avatar user="$u" size="xxs" notooltip="true" title="{$u.username}" /> </xf:if><xf:if is="$b != 'resim'"><xf:username user="$u" rich="true" notooltip="true" /> </xf:if></xf:foreach></div></xf:if></xf:if>
+	<xf:if is="property('tbGelen')"><xf:set var="$g" value="{{ tb_gelenler(property('tbGelenSaat'), property('tbGelenAdet'), property('tbGelenSira')) }}" /><xf:if is="$g"><xf:set var="$b" value="{{ property('tbGelenBicim') }}" /><details class="tbo-g"><summary class="tbo-k"><svg class="tbo-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.500" r="4.500"/><path d="M1 20a6 6 0 0 1 6-6h3.500a7 7 0 0 0 1.500 7H2a1 1 0 0 1-1-1z"/><path class="a" d="M17.500 12a5.500 5.500 0 1 1 0 11 5.500 5.500 0 0 1 0-11zm-.8 2.500v3.500l2.600 1.600.8-1.300-1.800-1.100v-2.700z"/></svg><div>{{ property('tbGelenYazi')|replace({'{saat}': $g.saat, '{sayi}': number($g.n)}) }}<b>{$g.n|number} <small>üye</small></b></div></summary><div class="tbo-u"><xf:foreach loop="$g.uye" value="$u"><xf:if is="$b != 'ad'"><xf:avatar user="$u" size="xxs" notooltip="true" title="{$u.username}" /> </xf:if><xf:if is="$b != 'resim'"><xf:username user="$u" rich="true" notooltip="true" /> </xf:if></xf:foreach></div></details></xf:if></xf:if>
 	<div class="tbo-k"><svg class="tbo-s" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3 3h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7l-3.500 3V14H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M18 8h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-.5v3L17 19h-6a2 2 0 0 1-2-2v-1h5a4 4 0 0 0 4-4z"/></svg><div>{{ phrase('threads') }}<b>{$s.threads|number}</b></div></div>
 	<div class="tbo-k"><svg class="tbo-s" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 3c4.400 0 8 2.700 8 6s-3.600 6-8 6c-1 0-2-.1-2.800-.4L2 16.500l1.500-3.300C2 12.100 1 10.600 1 9c0-3.300 3.600-6 8-6z"/><path d="M18.900 9.200c2.400.8 4.100 2.600 4.100 4.800 0 1.500-.8 2.800-2.100 3.800L22 21l-3.900-1.700c-.8.200-1.600.3-2.400.3-3 0-5.500-1.400-6.500-3.300 5.200 0 9.700-3 9.700-7.100z"/></svg><div>{{ phrase('messages') }}<b>{$s.messages|number}</b></div></div>
 	<div class="tbo-k"><svg class="tbo-s" viewBox="0 0 24 24" aria-hidden="true"><g class="a"><circle cx="4.500" cy="8" r="2.500"/><circle cx="19.500" cy="8" r="2.500"/><path d="M1 15.500A3.500 3.500 0 0 1 4.500 12h1L6 18H1.500a.5.5 0 0 1-.5-.5zM23 15.500a3.500 3.500 0 0 0-3.500-3.500h-1L18 18h4.500a.5.5 0 0 0 .5-.5z"/></g><circle cx="12" cy="8" r="4"/><path d="M5 19a5.500 5.500 0 0 1 5.500-5.500h3A5.500 5.500 0 0 1 19 19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/></svg><div>{{ phrase('members') }}<b>{$s.users|number}</b></div></div>

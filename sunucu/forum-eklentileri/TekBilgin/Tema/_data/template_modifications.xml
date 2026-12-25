@@ -59,6 +59,10 @@
     <replace><![CDATA[<xf:page option="ldJsonHtml"><script type="application/ld+json">{{ tb_seo_bolum($forum, $threads)|json(true)|raw }}</script></xf:page>
 ]]></replace>
   </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_yan" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
+    <find><![CDATA[{$sidebarHtml}]]></find>
+    <replace><![CDATA[<xf:if is="$template == 'forum_list' && property('tbYanKapali')">{{ tb_yan($sidebarHtml) }}<xf:else />{$sidebarHtml}</xf:if>]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_alt" description="[Tek Tema]" execution_order="900" enabled="1" action="preg_replace">
     <find><![CDATA[#<footer class="p-footer" id="footer">.*?</footer>#s]]></find>
     <replace><![CDATA[<xf:include template="tb_alt" />]]></replace>
@@ -137,7 +141,7 @@
 				<xf:if is="$depth == 2 && $children is not empty"><ul class="tbb-a"><xf:foreach loop="$children" value="$tbC"><li><xf:if is="is_addon_active('TekBilgin/Simge') && $tbC.record.tb_simge && property('tbSmAlt')"><xf:macro id="tb_simge::kutu" arg-node="{$tbC.record}" arg-alt="{{ true }}" /></xf:if><a href="{{ link($tbC.record.node_type_id == 'Forum' ? 'forums' : ($tbC.record.node_type_id == 'Category' ? 'categories' : ($tbC.record.node_type_id == 'Page' ? 'pages' : ($tbC.record.node_type_id == 'LinkForum' ? 'link-forums' : 'search-forums'))), $tbC.record) }}">{$tbC.record.title}</a></li></xf:foreach></ul></xf:if>
 				<xf:if is="$bonusInfo is not empty">$1</xf:if>
 			</div>
-			<xf:if is="!{$extras.privateInfo}"><div class="tbb-r"><xf:foreach loop="{{ tb_son_konu($node.node_id, property('tbKonuSayisi')) }}" value="$tbT"><xf:macro id="tb_tema_ek::konu" arg-t="{$tbT}" /></xf:foreach></div></xf:if>
+			<xf:if is="!{$extras.privateInfo}"><div class="tbb-r"><xf:foreach loop="{{ tb_son_konu($node.node_id, property('tbKonuSayisi')) }}" value="$tbT">{{ tb_satir($tbT) }}</xf:foreach></div></xf:if>
 		</div>
 	</div>
 	]]></replace>
