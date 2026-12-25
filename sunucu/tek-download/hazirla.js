@@ -42,7 +42,7 @@ const S = [
   ["tekDlReklam", "onoff", "boolean", "1", "", "Cevaplarda dosyaların altında yatay reklam", "Konunun ilk mesajında reklam, dosya olsa da olmasa da yazının altında çıkar."],
   ["tekDlReklamSayfa", "spinbox", "positive_integer", "2", "", "Bir sayfada en çok kaç dosya reklamı olsun?", ""],
   ["tekDlReklamMusteri", "textbox", "string", "ca-pub-7173821337229444", "", "AdSense yayıncı numarası", ""],
-  ["tekDlReklamYer", "textbox", "string", "7979302997", "", "AdSense reklam birimi numarası", ""],
+  ["tekDlReklamYer", "textbox", "string", "2029781390", "", "AdSense reklam birimi numarası", ""],
 ];
 veri("options", S.map(([id, bicim, tip, on, par,,, ek], i) => `  <option option_id="${id}" edit_format="${bicim}" data_type="${tip}"${ek || ""} advanced="0">\n    <default_value>${x(on)}</default_value>${par ? `\n    <edit_format_params>${x(par)}</edit_format_params>` : ""}\n    <relation group_id="tekDownload" display_order="${(i + 1) * 10}"/>\n  </option>`));
 veri("permissions", [`  <permission permission_group_id="general" permission_id="tekDlIndirenler" permission_type="flag" interface_group_id="generalPermissions" display_order="9000"/>`]);

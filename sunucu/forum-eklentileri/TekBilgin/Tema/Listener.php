@@ -4,6 +4,11 @@ namespace TekBilgin\Tema;
 
 class Listener
 {
+	public static function baglanti(\XF\App $app, \XF\Http\Response &$response)
+	{
+		Baglanti::sayfa($app, $response);
+	}
+
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
 		$dene = function (\Closure $f, $bos)

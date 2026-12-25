@@ -132,14 +132,14 @@
   <phrase title="option_explain.tbPaylasHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
   <phrase title="option.tbPaylasKart" version_id="1030070" version_string="1.3.0"><![CDATA[X kart biçimi]]></phrase>
   <phrase title="option_explain.tbPaylasKart" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbRk" version_id="1030070" version_string="1.3.0"><![CDATA[Kapak resminin altında reklam]]></phrase>
-  <phrase title="option_explain.tbRk" version_id="1030070" version_string="1.3.0"><![CDATA[Konunun ilk mesajında çıkar. Resim yoksa yazının başında durur.]]></phrase>
+  <phrase title="option.tbRk" version_id="1030070" version_string="1.3.0"><![CDATA[Yazının içinde reklam]]></phrase>
+  <phrase title="option_explain.tbRk" version_id="1030070" version_string="1.3.0"><![CDATA[Konunun ilk mesajında paragraf aralarında çıkar. Yazının üstündeki ve altındaki reklamlar Reklam bölümünden gelir.]]></phrase>
   <phrase title="option.tbRkBirim" version_id="1030070" version_string="1.3.0"><![CDATA[Bu reklamın AdSense birim numarası]]></phrase>
   <phrase title="option_explain.tbRkBirim" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı içi (in-article) birim olmalı.]]></phrase>
   <phrase title="option.tbRkEnAz" version_id="1030070" version_string="1.3.0"><![CDATA[En az kaç harflik yazıda çıksın]]></phrase>
-  <phrase title="option_explain.tbRkEnAz" version_id="1030070" version_string="1.3.0"><![CDATA[Kısa yazıda iki reklam üst üste gelmesin diye.]]></phrase>
-  <phrase title="option.tbRkOrta" version_id="1030070" version_string="1.3.0"><![CDATA[Uzun yazının içinde de reklam]]></phrase>
-  <phrase title="option_explain.tbRkOrta" version_id="1030070" version_string="1.3.0"><![CDATA[Paragraf arasına, en çok iki tane.]]></phrase>
+  <phrase title="option_explain.tbRkEnAz" version_id="1030070" version_string="1.3.0"><![CDATA[En az 1000 harf sayılır.]]></phrase>
+  <phrase title="option.tbRkOrta" version_id="1030070" version_string="1.3.0"><![CDATA[Uzun yazıda ikinci reklam]]></phrase>
+  <phrase title="option_explain.tbRkOrta" version_id="1030070" version_string="1.3.0"><![CDATA[Kapalıyken yazının içinde en çok bir reklam olur.]]></phrase>
   <phrase title="option.tbRkAralik" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı içindeki reklamlar arasında kaç harf olsun]]></phrase>
   <phrase title="option_explain.tbRkAralik" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
 </phrases>

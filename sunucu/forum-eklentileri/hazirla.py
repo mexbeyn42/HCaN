@@ -170,17 +170,17 @@ T_DEG = [
 ]
 S = 'TekBilgin\\%s\\Listener'
 E = {
- 'Tema': dict(ad='Tek Tema', ac='Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.', simge='fa-palette', renk=('palette', '#1b3558'), dinle='sablon',
+ 'Tema': dict(ad='Tek Tema', ac='Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.', simge='fa-palette', renk=('palette', '#1b3558'), dinle='sablon', dinle2=[('app_complete', 'baglanti', '')],
    sab=['tb_tema.less', 'tb_tema_ek.html', 'tb_tema_mod.html', 'tb_alt.html'], deg=T_DEG, oz=T_OZ, ayar=[('tbPaylas', 'onoff', 'boolean', '1', '', 'Paylaşım resmi', 'Konu bağlantısı WhatsApp, Facebook ya da X\'te paylaşılınca çıkan resim ilk mesajdan seçilir.'),
      ('tbPaylasResim', 'textbox', 'string', 'https://www.tkbilgin.com/wp-content/uploads/2026/12/tekbilgin-kapak.webp', '', 'Yedek paylaşım resmi', 'Konuda uygun resim yoksa bu kullanılır. En iyi boy 1200 x 630.'),
      ('tbPaylasEn', 'spinbox', 'positive_integer', '200', 'min=0\nmax=1200\nstep=50', 'En az genişlik (piksel)', 'Bundan küçük ekler paylaşım resmi olmaz.'),
      ('tbPaylasDis', 'onoff', 'boolean', '1', '', 'Başka siteden gelen resim de olsun', 'Haberlerde kaynağın resmi kullanılır.'),
      ('tbPaylasHaric', 'textbox', 'string', '', '', 'Hep yedek resim kullanılacak bölümler', 'Bölüm numaraları, virgülle.'),
      ('tbPaylasKart', 'radio', 'string', 'summary_large_image', 'summary_large_image=Büyük resim\nsummary=Küçük resim', 'X kart biçimi', ''),
-     ('tbRk', 'onoff', 'boolean', '1', '', 'Kapak resminin altında reklam', 'Konunun ilk mesajında çıkar. Resim yoksa yazının başında durur.'),
-     ('tbRkBirim', 'textbox', 'string', '9620149628', '', 'Bu reklamın AdSense birim numarası', 'Yazı içi (in-article) birim olmalı.'),
-     ('tbRkEnAz', 'spinbox', 'positive_integer', '250', 'min=0\nmax=5000\nstep=50', 'En az kaç harflik yazıda çıksın', 'Kısa yazıda iki reklam üst üste gelmesin diye.'),
-     ('tbRkOrta', 'onoff', 'boolean', '1', '', 'Uzun yazının içinde de reklam', 'Paragraf arasına, en çok iki tane.'),
+     ('tbRk', 'onoff', 'boolean', '1', '', 'Yazının içinde reklam', 'Konunun ilk mesajında paragraf aralarında çıkar. Yazının üstündeki ve altındaki reklamlar Reklam bölümünden gelir.'),
+     ('tbRkBirim', 'textbox', 'string', '7249255732', '', 'Bu reklamın AdSense birim numarası', 'Yazı içi (in-article) birim olmalı.'),
+     ('tbRkEnAz', 'spinbox', 'positive_integer', '250', 'min=0\nmax=5000\nstep=50', 'En az kaç harflik yazıda çıksın', 'En az 1000 harf sayılır.'),
+     ('tbRkOrta', 'onoff', 'boolean', '1', '', 'Uzun yazıda ikinci reklam', 'Kapalıyken yazının içinde en çok bir reklam olur.'),
      ('tbRkAralik', 'spinbox', 'positive_integer', '2500', 'min=1000\nmax=10000\nstep=250', 'Yazı içindeki reklamlar arasında kaç harf olsun', '')],
    soz={'tb_tema_toplam': 'Toplam', 'admin_navigation.tbTema': 'Gelişmiş Tema Ayarları', 'admin_navigation.tbTemaOnek': 'Ön Ek ve Afiş Ayarları', 'admin_navigation.tbTemaKutu': 'Açılır Kutu Ayarları'}),
  'Etiket': dict(ad='Tek Etiket', ac='Konu açılırken başlıktan, insanların aramada yazdığı biçimde dört anahtar kelime çıkarır ve konuya ekler; Google arama önerilerinden yararlanır.', simge='fa-tags', renk=('tags', '#4c7f1f'),
