@@ -1,0 +1,33 @@
+<?php
+/** Yazı sayfası. */
+defined( 'ABSPATH' ) || exit;
+get_header();
+the_post();
+// phpcs:disable WordPress.Security.EscapeOutput
+$p   = get_post();
+$ad  = tkb_baslik( $p );
+$url = get_permalink();
+$ben = tkb_benzer( $p->ID, 7 );
+echo tkb_iz( $ad );
+?>
+<div class="tb-iki"><div class="tb-ana">
+<article class="tbk ty" data-y="<?php the_ID(); ?>">
+<header class="ty-b"><h1><?php echo esc_html( $ad ); ?></h1>
+<div class="ty-k"><?php $k = tkb_kat( $p->ID ); if ( $k ) : ?><a class="tbe" style="--r:<?php echo tkb_renk( $k ); ?>" href="<?php echo esc_url( get_category_link( $k ) ); ?>"><?php echo tkb_simge( 'k-' . $k->slug, 'k-genel' ), esc_html( $k->name ); ?></a><?php endif; ?><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo tkb_simge( 'takvim' ), esc_html( get_the_date( 'j M Y' ) ); ?></time><span><?php echo tkb_simge( 'saat' ), tkb_okuma_suresi( $p ); ?> dk</span><span><?php echo tkb_simge( 'goz' ), tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_okunma', true ) ); ?></span></div></header>
+<?php if ( has_post_thumbnail() ) : ?><figure class="ty-r"><?php echo wp_get_attachment_image( get_post_thumbnail_id(), array( 850, 0 ), false, array( 'alt' => $ad, 'class' => '', 'sizes' => '(max-width:960px) 100vw, 850px', 'loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async' ) ); ?></figure><?php endif; ?>
+<div class="ty-m"><?php the_content(); ?></div>
+<?php wp_link_pages( array( 'before' => '<nav class="tbp">', 'after' => '</nav>' ) ); ?>
+<footer class="ty-s">
+<div class="ty-d"><button type="button" class="ty-beg" aria-pressed="false"><?php echo tkb_simge( 'kalp' ); ?><span>Beğen</span> <b><?php echo tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_begeni', true ) ); ?></b></button><button type="button" class="ty-pay" aria-expanded="false" aria-controls="ty-pay"><?php echo tkb_simge( 'paylas' ); ?>Paylaş</button></div>
+<div id="ty-pay" class="ty-pl" hidden><?php echo tkb_paylas( $url, $ad ); ?><button type="button" data-kopya="<?php echo esc_url( $url ); ?>">Bağlantıyı kopyala</button></div>
+<?php $e = get_the_tags(); if ( $e ) : ?><div class="ty-e" aria-label="Etiketler"><?php foreach ( array_slice( $e, 0, 12 ) as $t ) : ?><a href="<?php echo esc_url( get_tag_link( $t ) ); ?>"><?php echo esc_html( $t->name ); ?></a><?php endforeach; ?></div><?php endif; ?>
+</footer>
+</article>
+<?php echo tkb_reklam( 'coklu' ); ?>
+<?php if ( $ben ) : ?><section class="tbk"><div class="tbk-b"><h2>Benzer yazılar</h2></div><?php echo tkb_liste( array_slice( $ben, 1 ) ?: $ben, true, false ); ?></section><?php endif; ?>
+<?php if ( comments_open() || get_comments_number() ) { comments_template(); } ?>
+</div>
+<?php tkb_yan(); ?>
+</div>
+<?php
+get_footer();
