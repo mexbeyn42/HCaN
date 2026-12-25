@@ -4,6 +4,9 @@ namespace TekBilgin\Bot;
 
 class Gemini
 {
+	/** Kaçıncı deneme: her denemede sıradaki modelden başlanır, takılan model işi kilitlemez */
+	public static int $deneme = 0;
+
 	/** @return array{0:?array,1:string} çözülmüş JSON ve hata yazısı */
 	public static function yazi(string $talimat, string $istek, array $sema): array
 	{
@@ -67,7 +70,9 @@ class Gemini
 
 	protected static function modeller(): array
 	{
-		return array_values(array_filter(array_map('trim', preg_split('~[\s,]+~', (string) (\XF::options()->tbKbModel ?? '')))));
+		$l = array_values(array_filter(array_map('trim', preg_split('~[\s,]+~', (string) (\XF::options()->tbKbModel ?? '')))));
+		$n = $l ? self::$deneme % count($l) : 0;
+		return array_merge(array_slice($l, $n), array_slice($l, 0, $n));
 	}
 
 	protected static function cagir(string $model, array $g, int $sure): array

@@ -78,6 +78,7 @@ class Islem
 		}
 		try
 		{
+			Gemini::$deneme = (int) $is['deneme'];
 			$v = json_decode((string) $is['veri'], true) ?: [];
 			$g = ['yaz' => [self::class, 'yaz'], 'denetle' => [self::class, 'denetle'], 'yayinla' => [self::class, 'yayinla']][$is['asama']]($is, $v);
 			if (isset($g['bekle']))
