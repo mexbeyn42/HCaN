@@ -113,12 +113,17 @@ class Bot extends AbstractController
 		$this->assertPostOnly();
 		$is = $this->is((int) $params->kaynak_id);
 		$this->app->db()->update('xf_tb_bot_is', ['asama' => 'reddedildi', 'veri' => null, 'bilgi' => 'Elle reddedildi'], 'is_id = ?', $is['is_id']);
+		Islem::onayBildirimiSil((int) $is['is_id']);
 		return $this->redirect($this->buildLink('tb-bot'));
 	}
 
 	public function actionOnizle(ParameterBag $params)
 	{
 		$is = $this->is((int) $params->kaynak_id);
+		if ($is['thread_id'])
+		{
+			return $this->redirect($this->app->router('public')->buildLink('canonical:threads', ['thread_id' => $is['thread_id'], 'title' => $is['baslik']]));
+		}
 		$v = json_decode((string) $is['veri'], true) ?: [];
 		if (empty($v['konu']))
 		{

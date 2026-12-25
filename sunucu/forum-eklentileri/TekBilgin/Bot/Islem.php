@@ -173,7 +173,7 @@ class Islem
 		{
 			if ($u = self::yazarKullanici())
 			{
-				\XF::repository(UserAlertRepository::class)->alert($u, 0, '', 'user', $u->user_id, 'tb_bot_onay', ['is_id' => (int) $is['is_id'], 'baslik' => mb_substr($v['konu']['baslik'], 0, 120)]);
+				\XF::repository(UserAlertRepository::class)->alert($u, $u->user_id, $u->username, 'user', $u->user_id, 'tb_bot_onay', ['is_id' => (int) $is['is_id'], 'baslik' => mb_substr($v['konu']['baslik'], 0, 120)]);
 			}
 			return ['asama' => 'onayda', 'ozgunluk' => (int) $d['ozgunluk'], 'bilgi' => $bilgi];
 		}
@@ -266,9 +266,22 @@ class Islem
 			return $k;
 		});
 		\XF::db()->update('xf_tb_bot_is', ['thread_id' => $konu->thread_id], 'is_id = ?', $is['is_id']);
-		\XF::repository(UserAlertRepository::class)->alert($u, 0, '', 'thread', $konu->thread_id, 'tb_bot_yayin', ['is_id' => (int) $is['is_id']]);
+		self::onayBildirimiSil((int) $is['is_id']);
+		\XF::repository(UserAlertRepository::class)->alert($u, $u->user_id, $u->username, 'thread', $konu->thread_id, 'tb_bot_yayin', ['is_id' => (int) $is['is_id']]);
 		\TekBilgin\Bot\Paylasim::enqueue($konu->thread_id);
 		return ['asama' => 'yayinda', 'thread_id' => $konu->thread_id];
+	}
+
+	/** Konu yayınlanınca ya da reddedilince "onayını bekliyor" bildirimi kalkar */
+	public static function onayBildirimiSil(int $is): void
+	{
+		foreach (\XF::finder('XF:UserAlert')->where('content_type', 'user')->where('action', 'tb_bot_onay')->fetch() AS $b)
+		{
+			if ((int) ($b->extra_data['is_id'] ?? 0) === $is)
+			{
+				$b->delete();
+			}
+		}
 	}
 
 	public static function yazarKullanici(): ?User

@@ -14,7 +14,9 @@ const TKB_REKLAM  = array(
 function tkb_reklam( $tur ) {
 	if ( ! tkb_reklam_uygun() ) { return ''; }
 	list( $yer, $ek ) = TKB_REKLAM[ $tur ];
-	return '<div class="tb-rk tb-rk-' . $tur . '"><ins class="adsbygoogle" style="display:block" data-ad-client="' . TKB_MUSTERI . '" data-ad-slot="' . $yer . '" ' . $ek . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>';
+	// Ana sayfadaki kutu hiç boş görünmez: reklam gelene kadar (ya da gelmezse) kendi tanıtımımız durur.
+	$biz = 'yatay' === $tur ? '<div class="tb-rk-biz"><b>Takıldığın yeri foruma sor</b><span>Root, ROM, Windows ve telefon sorunlarına çözüm</span><p><a href="/forum/">Foruma git</a><a href="/indir/">Uygulamalar</a></p></div>' : '';
+	return '<div class="tb-rk tb-rk-' . $tur . '">' . $biz . '<ins class="adsbygoogle" style="display:block" data-ad-client="' . TKB_MUSTERI . '" data-ad-slot="' . $yer . '" ' . $ek . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>';
 }
 // Hata, arama, iletişim ve gizlilik gibi sayfalarda reklam çıkmaz (AdSense kuralı: içeriği olmayan sayfada reklam olmaz).
 function tkb_reklam_uygun() {
