@@ -295,6 +295,12 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .tb-tema-son { color: inherit; }
 // ---- Konu içindeki reklamlar yazıya ve indirme düğmesine yapışmasın
 .message--post .message-body .tb-rk:has(ins[data-ad-status=filled]) { margin: 14px 0; }
+// İlk ekrandaki reklamın yeri baştan ayrılır, dolunca sayfa kaymaz
+.tb-rk.tb-rk-ust { position: relative; min-height: 90px; &:not(:has(ins[data-ad-status=filled]))::before { content: 'Reklam'; position: absolute; top: 50%; left: 0; right: 0; font-size: 11px; line-height: 1; color: @xf-textColorMuted; opacity: .6; } }
+@media (max-width: 650px) { .tb-rk.tb-rk-ust { min-height: 280px; } }
+// Yazı içi reklam: dar, ortada, üstünde küçük etiket
+.message--post .message-body .tb-rk-ic > ins.adsbygoogle { max-width: 600px; }
+.message--post .message-body .tb-rk-ic:has(ins[data-ad-status=filled]) { flex-direction: column; align-items: center; margin: 18px 0; &::before { content: 'Reklam'; font-size: 11px; line-height: 1; margin-bottom: 5px; color: @xf-textColorMuted; } }
 // ---- Dokunma alanı en az 24 piksel
 .message--post .tbi-l > a[aria-label] { justify-content: center; width: 24px; height: 24px; margin: -2px -4px -2px -5px; }
 .f-carousel__dots li, .f-carousel__dots button { min-width: 28px !important; }

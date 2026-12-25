@@ -2,11 +2,11 @@
 
 namespace TekBilgin\Tema;
 
-/** Konunun ilk mesajında kapak resminin altına (resim yoksa yazının başına), uzun yazıda paragraf aralarına da reklam koyar. */
+/** Konunun ilk mesajında paragraf aralarına reklam koyar; yazının başına ve sonuna koymaz (oradakiler Reklam bölümünden gelir). */
 class Reklam
 {
-	/** Resimden önce bundan çok yazı varsa o resim kapak sayılmaz. */
-	const KAPAK = 400;
+	/** İlk reklamdan önce ve son reklamdan sonra en az bu kadar harf olur. */
+	const PAY = 500;
 
 	public static function konu(string $html, $mesaj): string
 	{
@@ -15,17 +15,14 @@ class Reklam
 		{
 			return $html;
 		}
-		// Çok kısa yazıda yalnız yazının altındaki reklam kalır
-		if (mb_strlen(trim(strip_tags($html))) < (int) ($o->tbRkEnAz ?? 250))
+		// Kısa yazıda yalnız yazının üstündeki ve altındaki reklam kalır
+		if (mb_strlen(trim(strip_tags($html))) < max(2 * self::PAY, (int) ($o->tbRkEnAz ?? 250)))
 		{
 			return $html;
 		}
-		$kutu = '<div class="tb-rk" role="complementary" aria-label="Reklam"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="' . htmlspecialchars($o->tekDlReklamMusteri ?? 'ca-pub-7173821337229444') . '" data-ad-slot="' . htmlspecialchars($o->tbRkBirim ?? '9620149628') . '" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
-		$yerler = [self::yer($html)];
-		if ($o->tbRkOrta ?? true)
-		{
-			$yerler = array_merge($yerler, self::ara($html, $yerler[0], max(1000, (int) ($o->tbRkAralik ?? 2500))));
-		}
+		$kutu = '<div class="tb-rk tb-rk-ic" role="complementary" aria-label="Reklam"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="' . htmlspecialchars($o->tekDlReklamMusteri ?? 'ca-pub-7173821337229444') . '" data-ad-slot="' . htmlspecialchars($o->tbRkBirim ?? '7249255732') . '" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
+		$bas = preg_match('~^\s*<div class="bbWrapper">~', $html, $m) ? strlen($m[0]) : 0;
+		$yerler = self::ara($html, $bas, max(1000, (int) ($o->tbRkAralik ?? 2500)), ($o->tbRkOrta ?? true) ? 2 : 1);
 		foreach (array_reverse($yerler) as $y)
 		{
 			$html = substr($html, 0, $y) . $kutu . substr($html, $y);
@@ -33,13 +30,13 @@ class Reklam
 		return $html;
 	}
 
-	/** Uzun yazıda paragraf aralarından en çok iki yer. Liste, tablo, kod, alıntı ve bağlantı içine girmez; resim ve indirme düğmesinin dibine konmaz. */
-	protected static function ara(string $html, int $bas, int $aralik): array
+	/** Paragraf arasından ya da bölüm başlığının önünden en çok $adet yer. Liste, tablo, kod, alıntı ve bağlantı içine girmez; resim ve indirme düğmesinin dibine konmaz. */
+	protected static function ara(string $html, int $bas, int $aralik, int $adet): array
 	{
 		$parca = preg_split('~(<[^>]*>)~', substr($html, $bas), -1, PREG_SPLIT_DELIM_CAPTURE);
 		$yer = $yigin = [];
 		$y = $bas;
-		$yazi = $son = $derin = 0;
+		$yazi = $son = $derin = $resim = 0;
 		$toplam = array_sum(array_map(fn($x) => $x === '' || $x[0] === '<' ? 0 : mb_strlen(trim($x)), $parca));
 		foreach ($parca as $i => $x)
 		{
@@ -48,6 +45,21 @@ class Reklam
 			{
 				$yazi += mb_strlen(trim($x));
 				continue;
+			}
+			if (preg_match('~^<(?:img|iframe|video)\b~i', $x))
+			{
+				$resim = $yazi;
+			}
+			$uygun = $derin <= 0 && $yazi - $son >= ($yer ? $aralik : self::PAY) && $toplam - $yazi >= self::PAY && (!$resim || $yazi - $resim >= 80);
+			if ($uygun && preg_match('~^<h[2-4]\b~i', $x))
+			{
+				$yer[] = $y - strlen($x);
+				$son = $yazi;
+				$uygun = false;
+				if (count($yer) >= $adet)
+				{
+					break;
+				}
 			}
 			if (preg_match('~^<(/?)(div|ul|ol|table|blockquote|pre|a|button|details|aside|figure|script|b|i|u|span|h[1-6])\b~i', $x, $m))
 			{
@@ -63,7 +75,7 @@ class Reklam
 				}
 				continue;
 			}
-			if ($derin > 0 || $yazi - $son < $aralik || $toplam - $yazi < 600 || !preg_match('~^<br\b~i', $x))
+			if (!$uygun || !preg_match('~^<br\b~i', $x))
 			{
 				continue;
 			}
@@ -74,31 +86,12 @@ class Reklam
 			{
 				$yer[] = $y;
 				$son = $yazi;
-				if (count($yer) === 2)
+				if (count($yer) >= $adet)
 				{
 					break;
 				}
 			}
 		}
 		return $yer;
-	}
-
-	protected static function yer(string $html): int
-	{
-		$bas = preg_match('~^\s*<div class="bbWrapper">~', $html, $m) ? strlen($m[0]) : 0;
-		if (!preg_match('~<img\b[^>]*\bclass="bbImage[^>]*>~', $html, $m, PREG_OFFSET_CAPTURE))
-		{
-			return $bas;
-		}
-		$once = substr($html, 0, $m[0][1]);
-		if (mb_strlen(trim(strip_tags($once))) > self::KAPAK || preg_match('~<table|bbCodeBlock|bbCodeSpoiler|<[ou]l\b~', $once))
-		{
-			return $bas;
-		}
-		$y = $m[0][1] + strlen($m[0][0]);
-		// Resmi saran bağlantı ve kutu kapandıktan, varsa satır sonundan sonra
-		preg_match('~\G(?:\s*</(?:a|div|span|b|i|u)>)*(?:\s*<br\s*/?>)?~', $html, $k, 0, $y);
-		$ara = $k[0] ?? '';
-		return str_contains($ara, '</div>') && substr_count($once, '<div') < 2 ? $bas : $y + strlen($ara);
 	}
 }
