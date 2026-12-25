@@ -60,7 +60,7 @@
 					<xf:foreach loop="$hedefler" value="$h">
 						<xf:datarow>
 							<xf:main href="{{ link('tb-bot/hedef-duzenle', $h) }}" label="{$h.baslik}" hint="{$h.ad}" explain="{$h.durum}" />
-							<xf:cell class="dataList-cell--action"><xf:form action="{{ link('tb-bot/hedef-dene', $h) }}" class="u-inlineBlock"><xf:button type="submit" class="button--small">Dene</xf:button></xf:form></xf:cell>
+							<xf:cell class="dataList-cell--action"><xf:button type="submit" class="button--small" formaction="{{ link('tb-bot/hedef-dene', $h) }}" data-prevent-ajax="true">Dene</xf:button></xf:cell>
 							<xf:toggle name="aktif[{$h.hedef_id}]" selected="{$h.aktif}" class="dataList-cell--separated" submit="true" tooltip="Hedefi aç ya da kapat" />
 							<xf:delete href="{{ link('tb-bot/hedef-sil', $h) }}" />
 						</xf:datarow>

@@ -11,7 +11,7 @@ use XF\Mvc\ParameterBag;
 
 class Bot extends AbstractController
 {
-	protected const ASAMA = ['yaz' => 'Yazılıyor', 'denetle' => 'Denetleniyor', 'ac' => 'Görseller hazırlanıyor', 'onayda' => 'Onayınızı bekliyor', 'yayinda' => 'Yayında', 'atlandi' => 'Atlandı', 'hata' => 'Hata', 'silindi' => 'Silindi', 'reddedildi' => 'Reddedildi', 'yayinla' => 'Yayınlanıyor'];
+	protected const ASAMA = ['yaz' => 'Yazılıyor', 'denetle' => 'Denetleniyor', 'onayda' => 'Onayınızı bekliyor', 'yayinda' => 'Yayında', 'atlandi' => 'Atlandı', 'hata' => 'Hata', 'silindi' => 'Silindi', 'reddedildi' => 'Reddedildi', 'yayinla' => 'Yayınlanıyor'];
 
 	protected function preDispatchController($action, ParameterBag $params)
 	{
@@ -83,7 +83,7 @@ class Bot extends AbstractController
 	public function actionSimdi(ParameterBag $params)
 	{
 		$this->assertPostOnly();
-		if ($this->app->db()->fetchOne("SELECT 1 FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'ac')"))
+		if ($this->app->db()->fetchOne("SELECT 1 FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'yayinla')"))
 		{
 			return $this->error('Hazırlanan bir konu var, bitince yeniden deneyin.');
 		}

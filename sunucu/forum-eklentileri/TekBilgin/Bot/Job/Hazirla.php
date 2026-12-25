@@ -19,7 +19,7 @@ class Hazirla extends AbstractJob
 			$this->data['dilim'] = null;
 			return $this->data['is'] ? $this->resume() : $this->complete();
 		}
-		$is = $db->fetchRow("SELECT * FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'ac') AND sonraki <= ? ORDER BY is_id LIMIT 1", \XF::$time);
+		$is = $db->fetchRow("SELECT * FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'yayinla') AND sonraki <= ? ORDER BY is_id LIMIT 1", \XF::$time);
 		if (!$is)
 		{
 			return $this->complete();

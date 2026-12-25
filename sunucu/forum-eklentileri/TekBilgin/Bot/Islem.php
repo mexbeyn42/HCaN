@@ -181,6 +181,10 @@ class Islem
 
 	public static function yayinla(array $is, array $v): array
 	{
+		if ($is['thread_id'])
+		{
+			return ['asama' => 'yayinda']; // konu açılmış, yalnız son adım yarıda kalmış
+		}
 		$o = \XF::options();
 		$c = $v['konu'];
 		$u = self::yazarKullanici();

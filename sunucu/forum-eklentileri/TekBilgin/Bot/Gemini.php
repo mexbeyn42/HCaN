@@ -14,7 +14,7 @@ class Gemini
 			$g = [
 				'systemInstruction' => ['parts' => [['text' => $talimat]]],
 				'contents' => [['role' => 'user', 'parts' => [['text' => $istek]]]],
-				'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 24000, 'thinkingConfig' => ['thinkingLevel' => 'low']],
+				'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 48000, 'thinkingConfig' => ['thinkingLevel' => 'low']],
 			];
 			[$kod, $j, $h] = self::cagir($m, $g, 110);
 			if ($kod === 400 && stripos($h, 'think') !== false)
