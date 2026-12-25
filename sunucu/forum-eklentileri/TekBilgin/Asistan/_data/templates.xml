@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_asistan_rozet" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:if is="tb_asistan_mi($user, $fallbackName)"><xf:css src="tb_asistan.less" /><div class="tbas-r"><xf:fa icon="fa-robot" /> Yapay zekâ</div></xf:if>
+  <template type="public" title="tb_asistan_rozet" version_id="1000170" version_string="1.0.1"><![CDATA[<xf:if is="tb_asistan_mi($user, $fallbackName)"><xf:css src="tb_asistan.less" /><div class="tbas-r"><xf:fa icon="fa-robot" /> Yapay zekâ</div></xf:if>
 ]]></template>
-  <template type="public" title="tb_asistan.less" version_id="1000070" version_string="1.0.0"><![CDATA[.tbas-r { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 3px 9px; border-radius: 3px; background: #5b3fd1; color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; }
+  <template type="public" title="tb_asistan.less" version_id="1000170" version_string="1.0.1"><![CDATA[.tbas-r { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 3px 9px; border-radius: 3px; background: #5b3fd1; color: #fff; font-size: 12px; font-weight: 600; line-height: 1.4; }
 ]]></template>
-  <template type="admin" title="tb_asistan" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:title>Yapay Asistan</xf:title>
+  <template type="admin" title="tb_asistan" version_id="1000170" version_string="1.0.1"><![CDATA[<xf:title>Yapay Asistan</xf:title>
 <xf:pageaction><xf:button href="{{ link('options/groups', {'group_id': 'tbAsistan'}) }}" icon="cog">Ayarlar</xf:button></xf:pageaction>
 
 <xf:if is="!$acik"><div class="blockMessage blockMessage--warning">Asistan kapalı. Ayarlardan "Asistan açık olsun" seçeneğini işaretleyin.</div></xf:if>

@@ -46,9 +46,9 @@ class Sira
 
 	public static function cagriMi(string $m): bool
 	{
-		$ad = preg_quote(self::ad(), '~');
+		$ad = preg_replace('~\\s+~', '\\\\s*', preg_quote(self::ad(), '~'));
 		$h = trim((string) (\XF::options()->tbAsHesap ?? ''));
-		$ad .= $h !== '' ? '|' . preg_quote($h, '~') : '';
+		$ad .= $h !== '' ? '|' . preg_replace('~\\s+~', '\\\\s*', preg_quote($h, '~')) : '';
 		return (bool) preg_match('~@\s?(?:\[USER=\d+\]@?)?(?:' . $ad . ')|\[QUOTE="(?:' . $ad . ')[",]|\[USER=\d+\]@?(?:' . $ad . ')\[/USER\]~iu', $m);
 	}
 

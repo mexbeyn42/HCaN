@@ -1,48 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="style_prop_group.tbBaglanti" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Bilgin: Bağlantılar]]></phrase>
-  <phrase title="style_prop_group_desc.tbBaglanti" version_id="1030070" version_string="1.3.0"><![CDATA[Dış bağlantılar güvenli çıkış sayfasından açılır, ziyaretçiye mesajdaki bağlantılar gizlenir. Alan adı ve bölüm hariç tutulabilir.]]></phrase>
-  <phrase title="style_prop.tbBgBicim" version_id="1030070" version_string="1.3.0"><![CDATA[Uyarının biçimi]]></phrase>
-  <phrase title="style_prop_desc.tbBgBicim" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBgSimge" version_id="1030070" version_string="1.3.0"><![CDATA[Kilit simgesi görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbBgSimge" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBgZemin" version_id="1030070" version_string="1.3.0"><![CDATA[Kutunun zemini]]></phrase>
-  <phrase title="style_prop_desc.tbBgZemin" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBgYaziRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Kutunun yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbBgYaziRenk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBgSimgeZemin" version_id="1030070" version_string="1.3.0"><![CDATA[Simgenin zemini]]></phrase>
-  <phrase title="style_prop_desc.tbBgSimgeZemin" version_id="1030070" version_string="1.3.0"><![CDATA[Çıkış sayfasındaki harf kutusu da bu renktedir.]]></phrase>
-  <phrase title="style_prop.tbBgSimgeRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Simgenin rengi]]></phrase>
-  <phrase title="style_prop_desc.tbBgSimgeRenk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBgKose" version_id="1030070" version_string="1.3.0"><![CDATA[Köşe yuvarlaklığı (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbBgKose" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBgPunto" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı boyu (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbBgPunto" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop_vgroup.BgGizli" version_id="1030070" version_string="1.3.0"><![CDATA[Ziyaretçiye gizlenen bağlantı]]></phrase>
-  <phrase title="option_group.tbBaglanti" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Bağlantı]]></phrase>
-  <phrase title="option_group_description.tbBaglanti" version_id="1030070" version_string="1.3.0"><![CDATA[Dış bağlantılar güvenli çıkış sayfasından açılır, ziyaretçiye mesajdaki bağlantılar gizlenir. Alan adı ve bölüm hariç tutulabilir.]]></phrase>
-  <phrase title="option.tbBgCikis" version_id="1030070" version_string="1.3.0"><![CDATA[Dış bağlantılarda çıkış sayfası]]></phrase>
-  <phrase title="option_explain.tbBgCikis" version_id="1030070" version_string="1.3.0"><![CDATA[Bağlantı önce "siteden ayrılıyorsun" sayfasını açar.]]></phrase>
-  <phrase title="option.tbBgSure" version_id="1030070" version_string="1.3.0"><![CDATA[Kaç saniye sonra kendiliğinden açılsın]]></phrase>
-  <phrase title="option_explain.tbBgSure" version_id="1030070" version_string="1.3.0"><![CDATA[0 yazılırsa yalnız düğmeyle açılır.]]></phrase>
-  <phrase title="option.tbBgCikisHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Doğrudan açılacak siteler]]></phrase>
-  <phrase title="option_explain.tbBgCikisHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Her satıra bir alan adı: github.com. Alt alan adları da sayılır. tkbilgin.com zaten doğrudan açılır.]]></phrase>
-  <phrase title="option.tbBgBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[Çıkış sayfasının başlığı]]></phrase>
-  <phrase title="option_explain.tbBgBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbBgAciklama" version_id="1030070" version_string="1.3.0"><![CDATA[Çıkış sayfasının açıklaması]]></phrase>
-  <phrase title="option_explain.tbBgAciklama" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbBgGit" version_id="1030070" version_string="1.3.0"><![CDATA[Devam düğmesinin yazısı]]></phrase>
-  <phrase title="option_explain.tbBgGit" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbBgGizle" version_id="1030070" version_string="1.3.0"><![CDATA[Mesajlardaki bağlantılar ziyaretçiye gizlensin]]></phrase>
-  <phrase title="option_explain.tbBgGizle" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbBgGizleIc" version_id="1030070" version_string="1.3.0"><![CDATA[Kendi sitemizin bağlantıları da gizlensin]]></phrase>
-  <phrase title="option_explain.tbBgGizleIc" version_id="1030070" version_string="1.3.0"><![CDATA[Kapalıyken tkbilgin.com bağlantıları herkese açıktır.]]></phrase>
-  <phrase title="option.tbBgGizleHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Ziyaretçiye açık kalacak siteler]]></phrase>
-  <phrase title="option_explain.tbBgGizleHaric" version_id="1030070" version_string="1.3.0"><![CDATA[Her satıra bir alan adı.]]></phrase>
-  <phrase title="option.tbBgGizleBolum" version_id="1030070" version_string="1.3.0"><![CDATA[Bağlantıların gizlenmeyeceği bölümler]]></phrase>
-  <phrase title="option_explain.tbBgGizleBolum" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
-  <phrase title="option.tbBgYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Gizli bağlantının yerine çıkan yazı]]></phrase>
-  <phrase title="option_explain.tbBgYazi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbBgDugme" version_id="1030070" version_string="1.3.0"><![CDATA[Yazının sonundaki bağlantı]]></phrase>
-  <phrase title="option_explain.tbBgDugme" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop_group.tbBaglanti" version_id="1030170" version_string="1.3.1"><![CDATA[Tek Bilgin: Bağlantılar]]></phrase>
+  <phrase title="style_prop_group_desc.tbBaglanti" version_id="1030170" version_string="1.3.1"><![CDATA[Dış bağlantılar güvenli çıkış sayfasından açılır, ziyaretçiye mesajdaki bağlantılar gizlenir. Alan adı ve bölüm hariç tutulabilir.]]></phrase>
+  <phrase title="style_prop.tbBgBicim" version_id="1030170" version_string="1.3.1"><![CDATA[Uyarının biçimi]]></phrase>
+  <phrase title="style_prop_desc.tbBgBicim" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBgSimge" version_id="1030170" version_string="1.3.1"><![CDATA[Kilit simgesi görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbBgSimge" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBgZemin" version_id="1030170" version_string="1.3.1"><![CDATA[Kutunun zemini]]></phrase>
+  <phrase title="style_prop_desc.tbBgZemin" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBgYaziRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Kutunun yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbBgYaziRenk" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBgSimgeZemin" version_id="1030170" version_string="1.3.1"><![CDATA[Simgenin zemini]]></phrase>
+  <phrase title="style_prop_desc.tbBgSimgeZemin" version_id="1030170" version_string="1.3.1"><![CDATA[Çıkış sayfasındaki harf kutusu da bu renktedir.]]></phrase>
+  <phrase title="style_prop.tbBgSimgeRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Simgenin rengi]]></phrase>
+  <phrase title="style_prop_desc.tbBgSimgeRenk" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBgKose" version_id="1030170" version_string="1.3.1"><![CDATA[Köşe yuvarlaklığı (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbBgKose" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBgPunto" version_id="1030170" version_string="1.3.1"><![CDATA[Yazı boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbBgPunto" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop_vgroup.BgGizli" version_id="1030170" version_string="1.3.1"><![CDATA[Ziyaretçiye gizlenen bağlantı]]></phrase>
+  <phrase title="option_group.tbBaglanti" version_id="1030170" version_string="1.3.1"><![CDATA[Tek Bağlantı]]></phrase>
+  <phrase title="option_group_description.tbBaglanti" version_id="1030170" version_string="1.3.1"><![CDATA[Dış bağlantılar güvenli çıkış sayfasından açılır, ziyaretçiye mesajdaki bağlantılar gizlenir. Alan adı ve bölüm hariç tutulabilir.]]></phrase>
+  <phrase title="option.tbBgCikis" version_id="1030170" version_string="1.3.1"><![CDATA[Dış bağlantılarda çıkış sayfası]]></phrase>
+  <phrase title="option_explain.tbBgCikis" version_id="1030170" version_string="1.3.1"><![CDATA[Bağlantı önce "siteden ayrılıyorsun" sayfasını açar.]]></phrase>
+  <phrase title="option.tbBgSure" version_id="1030170" version_string="1.3.1"><![CDATA[Kaç saniye sonra kendiliğinden açılsın]]></phrase>
+  <phrase title="option_explain.tbBgSure" version_id="1030170" version_string="1.3.1"><![CDATA[0 yazılırsa yalnız düğmeyle açılır.]]></phrase>
+  <phrase title="option.tbBgCikisHaric" version_id="1030170" version_string="1.3.1"><![CDATA[Doğrudan açılacak siteler]]></phrase>
+  <phrase title="option_explain.tbBgCikisHaric" version_id="1030170" version_string="1.3.1"><![CDATA[Her satıra bir alan adı: github.com. Alt alan adları da sayılır. tkbilgin.com zaten doğrudan açılır.]]></phrase>
+  <phrase title="option.tbBgBaslik" version_id="1030170" version_string="1.3.1"><![CDATA[Çıkış sayfasının başlığı]]></phrase>
+  <phrase title="option_explain.tbBgBaslik" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="option.tbBgAciklama" version_id="1030170" version_string="1.3.1"><![CDATA[Çıkış sayfasının açıklaması]]></phrase>
+  <phrase title="option_explain.tbBgAciklama" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="option.tbBgGit" version_id="1030170" version_string="1.3.1"><![CDATA[Devam düğmesinin yazısı]]></phrase>
+  <phrase title="option_explain.tbBgGit" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="option.tbBgGizle" version_id="1030170" version_string="1.3.1"><![CDATA[Mesajlardaki bağlantılar ziyaretçiye gizlensin]]></phrase>
+  <phrase title="option_explain.tbBgGizle" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="option.tbBgGizleIc" version_id="1030170" version_string="1.3.1"><![CDATA[Kendi sitemizin bağlantıları da gizlensin]]></phrase>
+  <phrase title="option_explain.tbBgGizleIc" version_id="1030170" version_string="1.3.1"><![CDATA[Kapalıyken tkbilgin.com bağlantıları herkese açıktır.]]></phrase>
+  <phrase title="option.tbBgGizleHaric" version_id="1030170" version_string="1.3.1"><![CDATA[Ziyaretçiye açık kalacak siteler]]></phrase>
+  <phrase title="option_explain.tbBgGizleHaric" version_id="1030170" version_string="1.3.1"><![CDATA[Her satıra bir alan adı.]]></phrase>
+  <phrase title="option.tbBgGizleBolum" version_id="1030170" version_string="1.3.1"><![CDATA[Bağlantıların gizlenmeyeceği bölümler]]></phrase>
+  <phrase title="option_explain.tbBgGizleBolum" version_id="1030170" version_string="1.3.1"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
+  <phrase title="option.tbBgYazi" version_id="1030170" version_string="1.3.1"><![CDATA[Gizli bağlantının yerine çıkan yazı]]></phrase>
+  <phrase title="option_explain.tbBgYazi" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="option.tbBgDugme" version_id="1030170" version_string="1.3.1"><![CDATA[Yazının sonundaki bağlantı]]></phrase>
+  <phrase title="option_explain.tbBgDugme" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
 </phrases>
