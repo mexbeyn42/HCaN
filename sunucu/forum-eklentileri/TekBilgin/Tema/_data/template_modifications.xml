@@ -79,6 +79,14 @@
     <find><![CDATA[#(/indir/yazi/poppins-[47]00)-latin\.woff2\) format\('woff2'\);unicode-range:U\+0-FF,#]]></find>
     <replace><![CDATA[$1-tr.woff2) format('woff2');unicode-range:U+0-FF,U+11E-11F,U+130,U+15E-15F,U+20BA,]]></replace>
   </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_okundu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[</head>]]></find>
+    <replace><![CDATA[<xf:macro id="tb_tema_ek::okundu" /></head>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_konu_okundu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_tema_ek::konuokundu" arg-t="{$thread}" arg-son="{$lastPost}" />]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_main" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
     <find><![CDATA[<div class="p-body-content">]]></find>
     <replace><![CDATA[<div class="p-body-content" role="main">]]></replace>

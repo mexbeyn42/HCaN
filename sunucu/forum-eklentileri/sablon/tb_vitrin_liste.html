@@ -22,7 +22,7 @@
 		<xf:foreach loop="$l" value="$t">
 			<xf:set var="$yeni" value="{{ $xf.visitor.user_id && $t.isUnread() }}" />
 			<xf:set var="$on" value="{{ $xf.options.tbVitrinOnizle && $t.canPreview() }}" />
-			<li class="{{ $yeni ? 'is-yeni' : '' }}">
+			<li class="{{ $yeni ? 'is-yeni' : '' }}" data-konu="{$t.thread_id}">
 				<xf:if is="property('tbVResim')"><span class="tbv-a"><xf:avatar user="$t.User" size="s" defaultname="{$t.username}" /><xf:if is="property('tbVOnline') && $t.User && $t.User.isOnline()"><i class="tbv-o" title="Çevrim içi"></i></xf:if><xf:if is="property('tbVKendi') && $t.getUserPostCount()"><xf:avatar user="$xf.visitor" size="xxs" href="" class="tbv-k" title="Bu konuda mesajın var" /></xf:if></span></xf:if>
 				<div class="tbv-b">
 					<a href="{{ $hedef == 'son' ? link('threads/post', $t, {'post_id': $t.last_post_id}) : (($hedef == 'yeni' && $yeni) ? link('threads/unread', $t) : link('threads', $t)) }}"{{ $t.isSearchEngineIndexable() ? '' : ' rel="nofollow"' }} data-xf-init="{{ $on ? 'preview-tooltip' : '' }}" data-preview-url="{{ $on ? link('threads/preview', $t) : '' }}"><xf:if is="property('tbVOnek')">{{ prefix('thread', $t) }}</xf:if>{$t.title}</a>

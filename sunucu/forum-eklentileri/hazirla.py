@@ -142,6 +142,8 @@ T_DEG = [
     # Yazı tipi (25 Aralık): latin + latin-ext yerine Türkçe harfleri de içeren tek dosya, ikisi önden iner; ana içerik işareti
     deg('tb_yazi_onden', 'hbl_ozel_fontlar', r'#<link rel="preload"[^>]*/indir/yazi/poppins-400-latin\.woff2" />#', '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-400-tr.woff2" /><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-700-tr.woff2" />', 'preg_replace', 900),
     deg('tb_yazi_tek', 'hbl_ozel_fontlar', r"#(/indir/yazi/poppins-[47]00)-latin\.woff2\) format\('woff2'\);unicode-range:U\+0-FF,#", "$1-tr.woff2) format('woff2');unicode-range:U+0-FF,U+11E-11F,U+130,U+15E-15F,U+20BA,", 'preg_replace', 910),
+    deg('tb_okundu', 'PAGE_CONTAINER', '</head>', '<xf:macro id="tb_tema_ek::okundu" /></head>', 'str_replace', 1000),
+    deg('tb_konu_okundu', 'thread_view', r'#\A#', '<xf:macro id="tb_tema_ek::konuokundu" arg-t="{$thread}" arg-son="{$lastPost}" />'),
     deg('tb_main', 'PAGE_CONTAINER', '<div class="p-body-content">', '<div class="p-body-content" role="main">', 'str_replace', 900),
     deg('tb_favicon', 'PAGE_CONTAINER', '<link rel="apple-touch-icon" href="/indir/ikon/forum-180.png?v=3">', '<link rel="icon" href="/forum/favicon.ico" sizes="any">\n\t<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/indir/ikon/forum-180.png?v=3">', 'str_replace', 900),
     deg('tb_gec_yukle', 'PAGE_CONTAINER', '#<script[^>]*\\bsrc="(https://(?:www\\.googletagmanager|fundingchoicesmessages|pagead2)\\.[^"]+)"[^>]*>\\s*</script>#', '<script>tb3("$1")</script>', 'preg_replace', 990),
@@ -374,7 +376,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1040070, '1.4.0'), 'Tema': (1050070, '1.5.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060070, '1.6.0')}
+SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1050070, '1.5.0'), 'Tema': (1060070, '1.6.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060070, '1.6.0')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)

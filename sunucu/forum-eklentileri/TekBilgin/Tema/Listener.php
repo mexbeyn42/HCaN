@@ -40,6 +40,11 @@ class Listener
 			$escape = false;
 			return $dene(fn() => Reklam::konu((string) $html, $mesaj), (string) $html);
 		});
+		// Konu açılınca bölümünde okunmamış konu kalmadıysa bölümün numarası, kaldıysa 0
+		$templater->addFunction('tb_okundu', function ($t, &$escape, $bolum) use ($dene)
+		{
+			return $dene(fn() => (int) \XF::db()->fetchOne('SELECT f.node_id FROM xf_forum f INNER JOIN xf_forum_read r ON r.node_id = f.node_id AND r.user_id = ? WHERE f.node_id = ? AND r.forum_read_date >= f.last_post_date', [\XF::visitor()->user_id, $bolum]), 0);
+		});
 		$templater->addFunction('tb_satir', function ($t, &$escape, $konu) use ($dene)
 		{
 			$escape = false;

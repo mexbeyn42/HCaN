@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_vitrin" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:macro id="kutu" arg-yer="">
+  <template type="public" title="tb_vitrin" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:macro id="kutu" arg-yer="">
 <xf:if is="$xf.options.tbVitrinSayfa == 'hepsi' || $xf.reply.template == 'forum_list'"><xf:set var="$tbV" value="{{ tb_vitrin($yer) }}" /></xf:if>
 <xf:if is="$tbV.sekme">
 <xf:css src="tb_vitrin.less" />
@@ -36,7 +36,7 @@
 </xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_vitrin_liste" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:macro id="satirlar" arg-s="!" arg-l="!">
+  <template type="public" title="tb_vitrin_liste" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:macro id="satirlar" arg-s="!" arg-l="!">
 <xf:set var="$uye" value="{{ $s.tur == 'uye_mesaj' || $s.tur == 'uye_tepki' }}" />
 <xf:if is="$l is empty">
 	<div class="tbv-bos">Burada henüz bir şey yok.</div>
@@ -60,7 +60,7 @@
 		<xf:foreach loop="$l" value="$t">
 			<xf:set var="$yeni" value="{{ $xf.visitor.user_id && $t.isUnread() }}" />
 			<xf:set var="$on" value="{{ $xf.options.tbVitrinOnizle && $t.canPreview() }}" />
-			<li class="{{ $yeni ? 'is-yeni' : '' }}">
+			<li class="{{ $yeni ? 'is-yeni' : '' }}" data-konu="{$t.thread_id}">
 				<xf:if is="property('tbVResim')"><span class="tbv-a"><xf:avatar user="$t.User" size="s" defaultname="{$t.username}" /><xf:if is="property('tbVOnline') && $t.User && $t.User.isOnline()"><i class="tbv-o" title="Çevrim içi"></i></xf:if><xf:if is="property('tbVKendi') && $t.getUserPostCount()"><xf:avatar user="$xf.visitor" size="xxs" href="" class="tbv-k" title="Bu konuda mesajın var" /></xf:if></span></xf:if>
 				<div class="tbv-b">
 					<a href="{{ $hedef == 'son' ? link('threads/post', $t, {'post_id': $t.last_post_id}) : (($hedef == 'yeni' && $yeni) ? link('threads/unread', $t) : link('threads', $t)) }}"{{ $t.isSearchEngineIndexable() ? '' : ' rel="nofollow"' }} data-xf-init="{{ $on ? 'preview-tooltip' : '' }}" data-preview-url="{{ $on ? link('threads/preview', $t) : '' }}"><xf:if is="property('tbVOnek')">{{ prefix('thread', $t) }}</xf:if>{$t.title}</a>
@@ -77,9 +77,9 @@
 </xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_vitrin_yanit" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$l}" />
+  <template type="public" title="tb_vitrin_yanit" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$l}" />
 ]]></template>
-  <template type="public" title="tb_vitrin.less" version_id="1040070" version_string="1.4.0"><![CDATA[// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
+  <template type="public" title="tb_vitrin.less" version_id="1050070" version_string="1.5.0"><![CDATA[// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
 // Sekmeler gerçek düğme; tarayıcının düğme görünümü sıfırlanır
 .tbv-s button.tabs-tab { appearance: none; margin: 0; border-top: 0; border-left: 0; border-radius: 0; background: none; font-family: inherit; font-weight: inherit; line-height: inherit; text-rendering: inherit; }
 .tbv {
@@ -96,15 +96,21 @@
 	<xf:if is="property('tbVUyeRenk') == 'hep'">.tbv-s.block-tabHeader .tabs-tab.is-active { background: linear-gradient(180deg, var(--tb-g1, @xf-tbVSecili), var(--tb-g2, @xf-tbVSecili)); color: #fff; }</xf:if>
 	<xf:if is="property('tbVSimge') == 'mobil'">@media (max-width: {{ property('tbVDar') }}px) { .tbv-s .tabs-tab:not(.is-active) i + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }</xf:if>
 }
-.tbv-p { <xf:if is="property('tbVBoy')">max-height: {{ property('tbVBoy') }}px; overflow-y: auto; overscroll-behavior: auto;</xf:if> {{ property('tbVKaydir') ? 'scrollbar-width: thin;' : 'scrollbar-width: none;' }} font-size: {{ property('tbVPunto') ?: 13 }}px; line-height: 1.2; }
+// Satır boyu sabittir ve liste tam satırda biter: en alttaki konu yarım görünmez
+<xf:set var="$satir" value="{{ max((property('tbVResim') ? property('tbVResimBoy') : 0) + 3, property('tbVSatir') * 2 + 22) }}" />
+<xf:set var="$adet" value="{{ max(1, floor(property('tbVBoy') / $satir)) }}" />
+.tbv { --tbv-r: {$satir}px; --tbv-n: {$adet}; }
+.tbv-p { <xf:if is="property('tbVBoy')">max-height: calc(var(--tbv-r) * var(--tbv-n)); overflow-y: auto; overscroll-behavior: auto; scroll-snap-type: y proximity;</xf:if> {{ property('tbVKaydir') ? 'scrollbar-width: thin;' : 'scrollbar-width: none;' }} font-size: {{ property('tbVPunto') ?: 13 }}px; line-height: 1.2; }
 .tbv-p { margin: 0; padding: 0; list-style: none; }
 .tbv-l { margin: 0; padding: 0; list-style: none; counter-reset: tbv; }
 .tbv-l > li, .tbv-u {
 	display: grid; grid-template-columns: var(--tbv-c); align-items: stretch; border-bottom: 1px solid @xf-tbVSatirCizgi;
 	> * { padding: {{ property('tbVSatir') }}px 1px; min-width: 0; }
 }
-.tbv-l > li { min-height: {{ property('tbVResim') ? property('tbVResimBoy') + 2 : 22 }}px; background: @xf-contentBg; content-visibility: auto; contain-intrinsic-size: auto 28px; }
-.tbv-l > li:last-child { border-bottom: 0; }
+.tbv-l > li, .tbv-u { box-sizing: border-box; height: var(--tbv-r); }
+.tbv-l > li { background: @xf-contentBg; scroll-snap-align: start; content-visibility: auto; contain-intrinsic-size: auto {$satir}px; }
+.tbv-b > a { max-height: calc(var(--tbv-r) - 1px); }
+.tbv-l > li:last-child { border-bottom-color: transparent; }
 <xf:if is="property('tbVSerit')">.tbv-l > li:nth-child(even) { background: @xf-tbVSeritRenk; }</xf:if>
 .tbv-l--uye > li { grid-template-columns: {{ property('tbVResimBoy') + 12 }}px minmax(0, 1fr) 70px 70px; }
 .tbv-l .tbv-a { position: relative; display: flex; align-items: center; justify-content: center; padding-top: 1px; padding-bottom: 1px; .avatar { width: {{ property('tbVResimBoy') }}px; height: {{ property('tbVResimBoy') }}px; font-size: max(8px, {{ property('tbVResimBoy') - 9 }}px); line-height: 1; } .tbv-k { position: absolute; right: 2px; bottom: 0; width: 13px; height: 13px; font-size: 8px; } }
@@ -123,13 +129,13 @@
 	.tbv { --tbv-c: {{ property('tbVResim') ? (property('tbVResimBoy') + 12) . 'px ' : '' }}minmax(0, 1fr){{ (property('tbVMobil') == 'cevap' && property('tbVCevap')) ? ' 44px' : '' }}; }
 	.tbv-f, .tbv-y, .tbv-t, .tbv-l:not(.tbv-l--uye) .tbv-n, .tbv-u .tbv-n { display: none; }
 	<xf:if is="property('tbVMobil') == 'cevap' && property('tbVCevap')">.tbv-l .tbv-n[title="Cevap"], .tbv-u .tbv-n:not(.tbv-n + .tbv-n) { display: flex; }</xf:if>
-	<xf:if is="property('tbVMobil') == 'iki'">.tbv-m { display: block; line-height: 15px; }</xf:if>
+	<xf:if is="property('tbVMobil') == 'iki'">.tbv { --tbv-r: {{ $satir + 16 }}px; --tbv-n: {{ max(1, floor(property('tbVBoy') / ($satir + 16))) }}; } .tbv-m { display: block; line-height: 15px; }</xf:if>
 }
 html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4; }
 <xf:if is="property('tbVUyeRenk') != 'yok'">html[data-variation="alternate"] .tbv .tbv-s.block-tabHeader .tabs-tab.is-active { background: linear-gradient(180deg, var(--tb-g1, @xf-tbVSecili), var(--tb-g2, @xf-tbVSecili)); color: #fff; }</xf:if>
 @media print { .tbv { display: none; } }
 ]]></template>
-  <template type="admin" title="tb_vitrin_yonet" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:title>Vitrin</xf:title>
+  <template type="admin" title="tb_vitrin_yonet" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:title>Vitrin</xf:title>
 <xf:pageaction>
 	<div class="buttonGroup">
 		<xf:button href="{{ link('tb-vitrin/add') }}" icon="add" overlay="true">Sekme ekle</xf:button>
@@ -168,7 +174,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 	<div class="blockMessage">Sekme yok. "Sekme ekle" ile başla.</div>
 </xf:if>
 ]]></template>
-  <template type="admin" title="tb_vitrin_tur" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:title>Sekme ekle</xf:title>
+  <template type="admin" title="tb_vitrin_tur" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:title>Sekme ekle</xf:title>
 <div class="block">
 	<div class="block-container">
 		<ul class="block-body">
@@ -179,7 +185,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 	</div>
 </div>
 ]]></template>
-  <template type="admin" title="tb_vitrin_duzenle" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Sekme ekle' : 'Sekmeyi düzenle: ' . $s.baslik }}</xf:title>
+  <template type="admin" title="tb_vitrin_duzenle" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Sekme ekle' : 'Sekmeyi düzenle: ' . $s.baslik }}</xf:title>
 <xf:pageaction if="$s.isUpdate()"><xf:button href="{{ link('tb-vitrin/delete', $s) }}" icon="delete" overlay="true" /></xf:pageaction>
 <xf:form action="{{ link('tb-vitrin/save', $s) }}" class="block" ajax="true">
 	<div class="block-container">
