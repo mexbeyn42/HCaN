@@ -8,11 +8,12 @@ tkb_resim_hazirla( $yazilar );
 // phpcs:disable WordPress.Security.EscapeOutput
 if ( is_home() && ! is_paged() ) :
 	$kayan = array_slice( $yazilar, 0, 5 );
+	$bel   = fn( $ad, $is ) => tkb_bellek( 'ana-' . $ad . ':' . tkb_surum(), 1800, fn() => tkb_liste( $is() ) );
 	$sekme = array(
 		'Yeni'       => tkb_liste( array_slice( $yazilar, 9 ) ),
-		'Çok okunan' => tkb_liste( tkb_okunan( 11 ) ),
-		'Beğenilen'  => tkb_liste( tkb_yazilar( array( 'meta_key' => 'tkb_begeni', 'orderby' => 'meta_value_num' ), 11 ) ), // phpcs:ignore
-		'Karışık'    => tkb_liste( tkb_yazilar( array( 'orderby' => 'rand' ), 11, 900 ) ),
+		'Çok okunan' => $bel( 'okunan', fn() => tkb_okunan( 11 ) ),
+		'Beğenilen'  => $bel( 'begeni', fn() => tkb_yazilar( array( 'meta_key' => 'tkb_begeni', 'orderby' => 'meta_value_num' ), 11 ) ), // phpcs:ignore
+		'Karışık'    => $bel( 'karisik', fn() => tkb_yazilar( array( 'orderby' => 'rand' ), 11 ) ),
 	);
 	$forum = tkb_forum_konulari();
 	if ( $forum ) { $sekme['Forumdan'] = tkb_forum_liste( $forum ); }
@@ -38,11 +39,15 @@ if ( is_home() && ! is_paged() ) :
 <?php if ( $wp_query->max_num_pages > 1 ) : ?><a class="tb-hep" href="<?php echo esc_url( get_pagenum_link( 2 ) ); ?>">Bütün yazılar (<?php echo esc_html( number_format_i18n( $wp_query->found_posts ) ); ?>) ›</a><?php endif; ?>
 </section>
 <div class="tb-kler"><?php
+	echo tkb_bellek( 'ana-bolum:' . tkb_surum(), 1800, function () {
+	$h = '';
 	foreach ( get_categories( array( 'orderby' => 'count', 'order' => 'DESC', 'hide_empty' => true ) ) as $kat ) {
 		$l = tkb_yazilar( array( 'cat' => $kat->term_id ), 5 );
 		if ( ! $l ) { continue; }
-		echo '<details class="tbk" open data-k="', (int) $kat->term_id, '"><summary><span class="tbi" style="--r:', tkb_renk( $kat ), '">', tkb_simge( 'k-' . $kat->slug, 'k-genel' ), '</span><h2>', esc_html( $kat->name ), '</h2><small>', number_format_i18n( $kat->count ), ' yazı</small></summary>', tkb_liste( $l, false, false ), '<a class="tb-hep" href="', esc_url( get_category_link( $kat ) ), '">', esc_html( $kat->name ), ': hepsi ›</a></details>';
+		$h .= '<details class="tbk" open data-k="' . (int) $kat->term_id . '"><summary><span class="tbi" style="--r:' . tkb_renk( $kat ) . '">' . tkb_simge( 'k-' . $kat->slug, 'k-genel' ) . '</span><h2>' . esc_html( $kat->name ) . '</h2><small>' . number_format_i18n( $kat->count ) . ' yazı</small></summary>' . tkb_liste( $l, false, false ) . '<a class="tb-hep" href="' . esc_url( get_category_link( $kat ) ) . '">' . esc_html( $kat->name ) . ': hepsi ›</a></details>';
 	}
+	return $h;
+	} );
 	?></div>
 </div>
 <?php tkb_yan(); ?>

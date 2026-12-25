@@ -1,3 +1,4 @@
+NOT: 25.12.2026'dan beri Blog bölümü kapalı; işi blog-tema/ yapıyor. Forum kısmı geçerli.
 Arama motoru düzeltmeleri ve AdSense yerleşimi.
 Blog:   tekbilgin-seo-reklam eklentisi. Kapatınca tema ayarlarındaki eski reklamlar geri gelir.
         Yazı: 2. paragraftan sonra, 10+ paragrafta 7., 18+ paragrafta 13. paragraftan sonra; yazı sonunda bir çoklu reklam.

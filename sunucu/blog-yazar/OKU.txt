@@ -1,3 +1,4 @@
+ESKİ: 25.12.2026'da yerini blog-bot/ aldı; sira.inc.php artık çalışmaz.
 Blog yazarı: temanın "ParsPilot" bölümü forum konularını yapay zekâyla yeniden yazar, altına konunun bağlantısını koyar.
 sira.inc.php   Forumdaki eski teknik konuları bir kez Pilot'un sırasına ekler (çok okunan önce). Gizli/yanıt isteyen bölümler, alıntılar, e-postalar ve bağlantılar yazıya gitmez; daha önce kullanılan konu atlanır.
 Hız: Pilot ayarlarındaki günlük sınır (6) ve bir seferlik sayı (1). Yeni konular sırada öne geçer.

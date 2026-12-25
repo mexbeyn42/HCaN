@@ -18,7 +18,7 @@
 
 ## Nerede ne var
 - `kisisel/` ortak betik (halka, geçiş, renk) · `tek-download/` dosya kartları · `kalkan/` bot koruması ve yönetim paneli
-- `seo-reklam/` arama başlıkları (`bolumler.json`) ve reklamlar · `blog-yazar/` forum konularından blog yazısı · `uygulamalar/`, `indir` sayfası ve APK
+- `seo-reklam/` arama başlıkları (`bolumler.json`) ve reklamlar · `blog-tema/` blogun kendi teması (canlıda; `OKU.txt`) · `blog-bot/` forumdan blog yazısı, günde en çok 5 · `blog-yazar/` eski yol, kullanılmıyor · `uygulamalar/`, `indir` sayfası ve APK
 
 - `forum-gorunum/` yalnız simgeler: `kategori.svg` (sunucuda `js/tekbilgin/bolum.svg`) ve `gri/` (ad, asıl simgeyle aynı olmalı; yoksa renkli olan görünür) · forumun bütün görünümü `forum-eklentileri/sablon/tb_tema.less`, `tb_tema_ek.html`, `tb_tema_mod.html`, `tb_alt.html` içinde; blogun pars-footer-1.php dosyası `tb_alt.html` ile aynı tutulur · `giris.html` Bilgin giriş ekranının kopyası
 - Dış betikler (reklam, sayaç) `kisisel/on.js` içindeki `tb3` ile ilk dokunuşta ya da 7 saniye sonra iner.

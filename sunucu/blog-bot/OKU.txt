@@ -1,0 +1,5 @@
+Blog botu: forumdaki eski Android/teknoloji konularını Gemini ile yeniden yazar. Ayar: WordPress > Araçlar > Blog Botu.
+Paket: python3 hazirla.py cikti.zip (kapak çizici ve simgeler forum botundan alınır; tek kaynak forum-eklentileri/TekBilgin/Bot).
+Günde en çok 5 (TKBB_EN_COK), 09-22 arasına yayılır. Konu: misafire açık, 30 günden eski, kullanılmamış, blogda benzeri yok, çok okunan önce; kategoriler döner.
+Gündem bölümleri (89, 90, 91) hiç alınmaz. [HIDE] ve alıntı kısımları yazıya gitmez. Kaynağa %30'dan çok benzeyen yazı atılır.
+Kapak sunucuda çizilir, dışarıdan resim alınmaz. Anahtar veritabanında (tkbb_ayar), depoda yok.

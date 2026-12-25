@@ -1,3 +1,4 @@
+NOT: 25.12.2026'dan beri WordPress eklentisi kapalı; işi blog-tema/ yapıyor. Forum kısmı geçerli.
 Forum (XenForo) ve WordPress için Bilgin görünümlü üst kısım.
 WordPress: tekbilgin-ust-kisim klasörü bir eklentidir; kapatınca eski başlık döner.
 Forum: forum-extra.less içeriği temadaki extra.less şablonunun sonundadır (BAŞI / SONU işaretli),
