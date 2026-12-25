@@ -200,12 +200,7 @@ class Bot extends AbstractController
 	public function actionHedefSil(ParameterBag $params)
 	{
 		$h = $this->hedef($params);
-		if ($this->isPost())
-		{
-			$h->delete();
-			return $this->redirect($this->buildLink('tb-bot') . '#paylasim');
-		}
-		return $this->view('', 'public:tb_empty', [])->setJsonParam('message', '');
+		return $this->plugin('XF:Delete')->actionDelete($h, $this->buildLink('tb-bot/hedef-sil', $h), $this->buildLink('tb-bot/hedef-duzenle', $h), $this->buildLink('tb-bot') . '#paylasim', $h->baslik ?: $h->ad);
 	}
 
 	public function actionHedefToggle()
