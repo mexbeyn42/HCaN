@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_vitrin" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:macro id="kutu" arg-yer="">
+  <template type="public" title="tb_vitrin" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:macro id="kutu" arg-yer="">
 <xf:if is="$xf.options.tbVitrinSayfa == 'hepsi' || $xf.reply.template == 'forum_list'"><xf:set var="$tbV" value="{{ tb_vitrin($yer) }}" /></xf:if>
 <xf:if is="$tbV.sekme">
 <xf:css src="tb_vitrin.less" />
@@ -36,7 +36,7 @@
 </xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_vitrin_liste" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:macro id="satirlar" arg-s="!" arg-l="!">
+  <template type="public" title="tb_vitrin_liste" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:macro id="satirlar" arg-s="!" arg-l="!">
 <xf:set var="$uye" value="{{ $s.tur == 'uye_mesaj' || $s.tur == 'uye_tepki' }}" />
 <xf:if is="$l is empty">
 	<div class="tbv-bos">Burada henüz bir şey yok.</div>
@@ -77,9 +77,9 @@
 </xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_vitrin_yanit" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$l}" />
+  <template type="public" title="tb_vitrin_yanit" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$l}" />
 ]]></template>
-  <template type="public" title="tb_vitrin.less" version_id="1030070" version_string="1.3.0"><![CDATA[// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
+  <template type="public" title="tb_vitrin.less" version_id="1040070" version_string="1.4.0"><![CDATA[// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
 .tbv {
 	--tbv-c: {{ property('tbVResim') ? (property('tbVResimBoy') + 12) . 'px ' : '' }}minmax(0, 1fr){{ property('tbVSonYazan') ? ' 120px' : '' }}{{ property('tbVBolum') ? ' ' . property('tbVBolumEn') . 'px' : '' }}{{ property('tbVTarih') ? ' 120px' : '' }}{{ property('tbVCevap') ? ' 70px' : '' }}{{ property('tbVOkunma') ? ' 70px' : '' }};
 	.tbv-s.block-tabHeader {
@@ -127,7 +127,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 <xf:if is="property('tbVUyeRenk') != 'yok'">html[data-variation="alternate"] .tbv .tbv-s.block-tabHeader .tabs-tab.is-active { background: linear-gradient(180deg, var(--tb-g1, @xf-tbVSecili), var(--tb-g2, @xf-tbVSecili)); color: #fff; }</xf:if>
 @media print { .tbv { display: none; } }
 ]]></template>
-  <template type="admin" title="tb_vitrin_yonet" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Vitrin</xf:title>
+  <template type="admin" title="tb_vitrin_yonet" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:title>Vitrin</xf:title>
 <xf:pageaction>
 	<div class="buttonGroup">
 		<xf:button href="{{ link('tb-vitrin/add') }}" icon="add" overlay="true">Sekme ekle</xf:button>
@@ -166,7 +166,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 	<div class="blockMessage">Sekme yok. "Sekme ekle" ile başla.</div>
 </xf:if>
 ]]></template>
-  <template type="admin" title="tb_vitrin_tur" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Sekme ekle</xf:title>
+  <template type="admin" title="tb_vitrin_tur" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:title>Sekme ekle</xf:title>
 <div class="block">
 	<div class="block-container">
 		<ul class="block-body">
@@ -177,7 +177,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 	</div>
 </div>
 ]]></template>
-  <template type="admin" title="tb_vitrin_duzenle" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Sekme ekle' : 'Sekmeyi düzenle: ' . $s.baslik }}</xf:title>
+  <template type="admin" title="tb_vitrin_duzenle" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Sekme ekle' : 'Sekmeyi düzenle: ' . $s.baslik }}</xf:title>
 <xf:pageaction if="$s.isUpdate()"><xf:button href="{{ link('tb-vitrin/delete', $s) }}" icon="delete" overlay="true" /></xf:pageaction>
 <xf:form action="{{ link('tb-vitrin/save', $s) }}" class="block" ajax="true">
 	<div class="block-container">

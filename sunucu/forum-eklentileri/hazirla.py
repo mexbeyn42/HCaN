@@ -17,6 +17,8 @@ ONEKAD = {1: 'Nasıl Yapılır?', 2: 'Nedir?', 3: 'Root', 4: 'Yardım', 5: 'Duyu
 AFISAD = {'kurucu': 'Kurucu afişi', 'moderator': 'Moderatör afişi', 'premium': 'Premium afişi', 'kayitli': 'Kayıtlı üye afişi', 'misafir': 'Misafir afişi'}
 # seçilebilen simgeler
 SIMGE = {'wrench': 'Anahtar (tamir)', 'book-open': 'Açık kitap', 'key-round': 'Anahtar', 'life-buoy': 'Can simidi', 'megaphone': 'Megafon', 'bandage': 'Yara bandı', 'cpu': 'İşlemci', 'image': 'Resim', 'rotate-ccw': 'Geri dön', 'layers': 'Katmanlar', 'wand-sparkles': 'Sihirli değnek', 'lightbulb': 'Ampul', 'git-compare': 'Karşılaştır', 'usb': 'USB', 'app-window': 'Pencere', 'newspaper': 'Gazete', 'smartphone': 'Telefon', 'crown': 'Taç', 'shield-check': 'Kalkan', 'gem': 'Elmas', 'user-check': 'Onaylı üye', 'user': 'Üye', 'star': 'Yıldız', 'heart': 'Kalp', 'flame': 'Alev', 'zap': 'Şimşek', 'bell': 'Zil', 'rocket': 'Roket', 'trophy': 'Kupa', 'medal': 'Madalya', 'download': 'İndir', 'settings': 'Dişli', 'terminal': 'Komut satırı', 'code': 'Kod', 'bug': 'Böcek', 'lock': 'Kilit', 'circle-help': 'Soru işareti', 'circle-check': 'Onay', 'triangle-alert': 'Uyarı', 'info': 'Bilgi', 'gift': 'Hediye', 'pin': 'Raptiye', 'package': 'Paket', 'camera': 'Kamera', 'music': 'Nota', 'gamepad-2': 'Oyun kolu', 'battery-charging': 'Pil', 'wifi': 'Kablosuz ağ'}
+# yalnız ön ek ve afişlerde seçilen ek simgeler (kutu.svg büyümesin diye ayrı)
+SIMGE_EK = {'laptop': 'Dizüstü', 'monitor': 'Ekran', 'tablet': 'Tablet', 'watch': 'Saat', 'tv': 'Televizyon', 'headphones': 'Kulaklık', 'speaker': 'Hoparlör', 'printer': 'Yazıcı', 'router': 'Modem', 'bluetooth': 'Bluetooth', 'cable': 'Kablo', 'plug': 'Fiş', 'hard-drive': 'Disk', 'memory-stick': 'Bellek', 'server': 'Sunucu', 'cloud': 'Bulut', 'globe': 'Dünya', 'bot': 'Robot', 'brain': 'Beyin', 'sparkles': 'Parıltı', 'puzzle': 'Eklenti', 'palette': 'Palet', 'brush': 'Fırça', 'video': 'Video', 'play': 'Oynat', 'mic': 'Mikrofon', 'film': 'Film', 'file-text': 'Belge', 'file-archive': 'Arşiv dosyası', 'folder': 'Klasör', 'save': 'Kaydet', 'upload': 'Yükle', 'link': 'Bağlantı', 'search': 'Büyüteç', 'clock': 'Saat (zaman)', 'calendar': 'Takvim', 'map-pin': 'Konum', 'shopping-cart': 'Sepet', 'tag': 'Etiket', 'percent': 'İndirim', 'banknote': 'Para', 'message-circle': 'Konuşma', 'circle-question-mark': 'Soru (daire)', 'thumbs-up': 'Beğeni', 'users': 'Üyeler', 'flag': 'Bayrak', 'target': 'Hedef', 'graduation-cap': 'Mezuniyet', 'scale': 'Terazi', 'hammer': 'Çekiç', 'scissors': 'Makas', 'eye': 'Göz', 'sun': 'Güneş', 'moon': 'Ay', 'snowflake': 'Kar tanesi', 'coffee': 'Kahve', 'car': 'Araba', 'swords': 'Kılıçlar', 'ban': 'Yasak', 'archive': 'Arşiv', 'check': 'Tik', 'x': 'Çarpı', 'plus': 'Artı'}
 YAZI = '#fff=Beyaz\n#1d1500=Koyu'
 O_OZ = [
     ('tbOnBicim', 'radio', '2px', 'Köşeler', '', 'OnekGenel', '0=Köşeli\n2px=Az yuvarlak\n6px=Yuvarlak\n99px=Hap'),
@@ -32,16 +34,15 @@ O_OZ = [
     ('tbOnSurekli', 'boolean', False, 'Listede de sürekli oynasın', 'Kapalıyken listede iki kez oynar ve durur.', 'OnekGenel'),
 ]
 O_VG = {'OnekGenel': 'Bütün ön ek ve afişler'}
-for i, (sm, z, y) in list(ONEK.items()) + list(AFIS.items()):
-    n = str(i).capitalize(); ad = ONEKAD.get(i) or AFISAD[i]; O_VG['Onek' + n] = ad
-    O_OZ += [('tbOnS' + n, 'select', sm, ad + ': simge', '', 'Onek' + n, '\n'.join(f'{a}={b}' for a, b in SIMGE.items())), ('tbOnZ' + n, 'color', z, ad + ': renk', '', 'Onek' + n), ('tbOnY' + n, 'radio', '#fff' if y == '#fff' else '#1d1500', ad + ': yazı', '', 'Onek' + n, YAZI)]
+_ph = lambda d: '[' + ', '.join(f"'{k}' => ['s' => '{v[0]}', 'z' => '{v[1]}', 'y' => '{v[2]}']" for k, v in d.items()) + ']'
+open(K + '/TekBilgin/Onek/Temel.php', 'w').write("<?php\n// hazirla.py üretir: başlangıç tasarımları ve seçilebilen simgeler\nreturn [\n\t'onek' => " + _ph(ONEK) + ",\n\t'afis' => " + _ph(AFIS) + ",\n\t'simge' => [" + ', '.join(f"'{k}' => '{v}'" for k, v in {**SIMGE, **SIMGE_EK}.items()) + "],\n];\n")
 T_VG = {'Genel': 'Genel', 'AnaSayfa': 'Ana sayfa ve kategoriler', 'KonuListesi': 'Konu listesi', 'Mesaj': 'Konu sayfası ve mesajlar'}
 def sab(a): return open(f'{K}/sablon/{a}').read().replace('{SIMGELER}', ''.join(f'<label title="{b}"><input type="radio" name="tbks" value="{i}" aria-label="{b}" /><svg aria-hidden="true"><use href="{{$g}}#{i}"></use></svg></label>' for i, b in SIMGE.items()))
 if LUC:
-    r = lambda sec, n: sec + " { .tbsim({{ property('tbOnS%s') }}); --z: @xf-tbOnZ%s; --y: {{ property('tbOnY%s') }}; }" % (n, n, n)
-    open(K + '/sablon/tb_onek_simge.less', 'w').write('// hazirla.py üretir: simge listesi, ön ek ve afişler\n' + '\n'.join([f'.tbsim({a}) {{ --s: url({veriurl(a)}); }}' for a in SIMGE] + [r(f'.xgt_onek_tasarim.\\:{i}', i) for i in ONEK] + [r(f'.tbo.tbo--{i}', i.capitalize()) for i in AFIS]) + '\n')
+    open(K + '/sablon/tb_onek_simge.less', 'w').write('// hazirla.py üretir: simge listesi (yalnız kullanılan simge sayfaya gider)\n' + '\n'.join(f'.tbsim({a}) {{ --s: url({veriurl(a)}); }}' for a in {**SIMGE, **SIMGE_EK}) + '\n')
     os.makedirs(K + '/js', exist_ok=True)
     open(K + '/js/rozet.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg">' + ''.join(f'<symbol id="{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(v)}</symbol>' for k, v in ROZET.items()) + '</svg>')
+    open(K + '/js/onek.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg">' + ''.join(f'<symbol id="{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{simge(k)}</symbol>' for k in {**SIMGE, **SIMGE_EK}) + '</svg>')
     open(K + '/js/kutu.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg">' + ''.join(f'<symbol id="{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(v)}</symbol>' for k, v in ((x, x) for x in SIMGE)) + '</svg>')
 K_OZ = [
     ('tbSpKalin', 'boolean', True, 'Düğme yazısı kalın olsun', '', 'KutuDugme'),
@@ -186,16 +187,23 @@ E = {
      ('tbRkBirim', 'textbox', 'string', '7249255732', '', 'Bu reklamın AdSense birim numarası', 'Yazı içi (in-article) birim olmalı.'),
      ('tbRkEnAz', 'spinbox', 'positive_integer', '250', 'min=0\nmax=5000\nstep=50', 'En az kaç harflik yazıda çıksın', 'En az 1000 harf sayılır.'),
      ('tbRkOrta', 'onoff', 'boolean', '1', '', 'Uzun yazıda ikinci reklam', 'Kapalıyken yazının içinde en çok bir reklam olur.'),
-     ('tbRkAralik', 'spinbox', 'positive_integer', '2500', 'min=1000\nmax=10000\nstep=250', 'Yazı içindeki reklamlar arasında kaç harf olsun', '')],
-   soz={'tb_tema_toplam': 'Toplam', 'admin_navigation.tbTema': 'Gelişmiş Tema Ayarları', 'admin_navigation.tbTemaOnek': 'Ön Ek ve Afiş Ayarları', 'admin_navigation.tbTemaKutu': 'Açılır Kutu Ayarları'}),
+     ('tbRkAralik', 'spinbox', 'positive_integer', '2500', 'min=1000\nmax=10000\nstep=250', 'Yazı içindeki reklamlar arasında kaç harf olsun', ''),
+     ('tbAltBaslik', 'textbox', 'string', 'Türkçe teknoloji topluluğu', '', 'Sayfa altı: başlık', ''),
+     ('tbAltYazi', 'textbox', 'string', 'Android, Samsung ve Xiaomi rehberleri, ROM dosyaları ve hata çözümleri.', 'rows=2', 'Sayfa altı: tanıtım yazısı', ''),
+     ('tbAltSosyal', 'textbox', 'string', 'x | https://x.com/tekbilgin\nig | https://www.instagram.com/tekbilgin\nfb | https://www.facebook.com/share/g/195j8oAZ2L/\npn | https://www.pinterest.com/tekbilgin\nyt | https://www.youtube.com/tekbilgin', 'rows=6', 'Sayfa altı: sosyal hesaplar', 'Her satır: kısa ad | adres. Kısa adlar: x, ig (Instagram), fb (Facebook), pn (Pinterest), yt (YouTube), tg (Telegram), wa (WhatsApp), dc (Discord), tt (TikTok). Satırı silersen simge kalkar.'),
+     ('tbAltListe', 'textbox', 'string', '# Rehberler\nAndroid rehberi | /forum/konular/android-nasil-yapilir.28/\nPC rehberi | /forum/konular/pc-nasil-yapilir.27/\nRoot ve ADB | /forum/konular/system-nasil-yapilir.92/\nTerimler sözlüğü | /forum/konular/terimler-sozlugu-nedir.53/\nSoru sor | /forum/konular/mobil-cihazlar-soru.54/\n# Dosyalar ve ROM\nSamsung ROM | /forum/konular/samsung-rom.36/\nSamsung root | /forum/konular/samsung-root.35/\nSamsung TWRP | /forum/konular/samsung-twrp.66/\nXiaomi ROM | /forum/konular/xiaomi-rom.71/\nAndroid APK | /forum/konular/uygulamalar.77/\n# Tek Bilgin\nBlog | https://www.tkbilgin.com/\nBilgin dersleri | https://bilgin.tkbilgin.com/\nUygulamalar | /indir/\nDuyurular | /forum/konular/duyurular.2/\nRSS | {rss}\n# Kurallar\nForum kuralları | {kurallar}\nGizlilik | {gizlilik}\nÇerezler | {cerezler}\nYardım | {yardim}\nİletişim | {iletisim}', 'rows=16', 'Sayfa altı: sütunlar', '# ile başlayan satır sütunun başlığıdır. Altındaki satırlar: yazı | adres. Hazır adresler: {kurallar}, {gizlilik}, {cerezler}, {yardim}, {iletisim}, {rss}.'),
+     ('tbAltSon', 'textbox', 'string', 'Tek Bilgin © 2021-{yil} · İçerikler izinsiz kopyalanamaz.', '', 'Sayfa altı: son satır', '{yil} yerine içinde bulunulan yıl yazılır.')],
+   soz={'tb_tema_toplam': 'Toplam', 'admin_navigation.tbTema': 'Gelişmiş Tema Ayarları', 'admin_navigation.tbTemaOnek': 'Ön Ek ve Afiş', 'admin_navigation.tbTemaKutu': 'Açılır Kutu Ayarları'}),
  'Etiket': dict(ad='Tek Etiket', ac='Konu açılırken başlıktan, insanların aramada yazdığı biçimde dört anahtar kelime çıkarır ve konuya ekler; Google arama önerilerinden yararlanır.', simge='fa-tags', renk=('tags', '#4c7f1f'),
    uz=[('XF\\Service\\Thread\\CreatorService', 'TekBilgin\\Etiket\\XF\\Service\\Thread\\CreatorService')],
-   ayar=[('tbEtiketAdet', 'spinbox', 'positive_integer', '4', 'min=0\nmax=10', 'Konu başına anahtar kelime', 'Üye 3 ya da daha çok etiket yazdıysa eklenmez. 0 yazılırsa eklenti durur.'), ('tbEtiketOneri', 'onoff', 'boolean', '1', '', 'Google arama önerilerinden yararlan', 'Yalnız herkese açık konularda, başlıktaki birkaç söz Google önerilerinde aranır. Kapalıyken etiketler yalnız başlıktan çıkar.'), ('tbEtiketHaric', 'textbox', 'string', '89,90,91', '', 'Hariç bölümler', 'Anahtar kelime yazılmayacak bölümlerin numaraları, virgülle. RSS ile gelen haberler zaten hariçtir.')],
+   ayar=[('tbEtiketAdet', 'spinbox', 'positive_integer', '4', 'min=0\nmax=10', 'Konu başına anahtar kelime', 'Üye 3 ya da daha çok etiket yazdıysa eklenmez. 0 yazılırsa eklenti durur.'), ('tbEtiketOneri', 'onoff', 'boolean', '1', '', 'Google arama önerilerinden yararlan', 'Yalnız herkese açık konularda, başlıktaki birkaç söz Google önerilerinde aranır. Kapalıyken etiketler yalnız başlıktan çıkar.'), ('tbEtiketHaric', 'textbox', 'string', '89,90,91', '', 'Hariç bölümler', 'Anahtar kelime yazılmayacak bölümlerin numaraları, virgülle. RSS ile gelen haberler zaten hariçtir.'), ('tbEtiketYasak', 'textbox', 'string', '', 'rows=3', 'Yazılmayacak sözler', 'Virgülle ya da alt alta. Bu sözlerin geçtiği anahtar kelime eklenmez.')],
    deg=[deg('tb_etiket_not', 'tag_macros', r'#(<xf:explain>\s*\{\{ phrase\(\'multiple_tags_may_be_separated_by_commas\'\) \}\})#', "$1<xf:if is=\"$xf.options.tbEtiketAdet && $xf.reply.template == 'forum_post_thread'\"> {{ phrase('tb_etiket_not') }}</xf:if>")],
    soz={'tb_etiket_not': 'Boş bırakırsan konu başlığına uygun anahtar kelimeler kendiliğinden yazılır.'}),
  'Benzer': dict(ad='Tek Benzer Konular', ac='Konu altında sekmeli liste: benzer konular, bölümün en yenileri, bölümün en çok okunanları. İlk mesajın altında önceki ve sonraki konu. Hepsi ayarlanabilir.', simge='fa-layer-group', renk=('layers', '#1f73b7'), dinle='sablon',
    sab=['tb_benzer.html', 'tb_onceki.html', 'tb_benzer.less'], ayar=[('tbBenzerAdet', 'spinbox', 'positive_integer', '6', 'min=3\nmax=10', 'Sekme başına konu', ''),
-     ('tbBenzer1', 'onoff', 'boolean', '1', '', 'Birinci sekme: benzer konular', ''), ('tbBenzerAd1', 'textbox', 'string', 'Benzer', '', 'Birinci sekmenin adı', ''),
+     ('tbBenzer1', 'onoff', 'boolean', '1', '', 'Birinci sekme: benzer konular', ''), ('tbBenzerIlk', 'radio', 'string', 'benzer', 'benzer=Benzer konular\nyeni=Bölümün en yenileri\nhit=Bölümün çok okunanları', 'Başta açık gelen sekme', ''),
+     ('tbBenzerKim', 'radio', 'string', 'hepsi', 'hepsi=Herkes\nuye=Yalnız üyeler\nmisafir=Yalnız ziyaretçiler', 'Kim görsün', ''),
+     ('tbBenzerMobil', 'radio', 'string', '0', '0=Bilgisayardaki kadar\n3=3\n4=4\n5=5\n6=6\n8=8', 'Telefonda sekme başına konu', ''), ('tbBenzerAd1', 'textbox', 'string', 'Benzer', '', 'Birinci sekmenin adı', ''),
      ('tbBenzer2', 'onoff', 'boolean', '1', '', 'İkinci sekme: bölümün en yenileri', ''), ('tbBenzerAd2', 'textbox', 'string', 'En yeni', '', 'İkinci sekmenin adı', ''),
      ('tbBenzer3', 'onoff', 'boolean', '1', '', 'Üçüncü sekme: bölümün çok okunanları', ''), ('tbBenzerAd3', 'textbox', 'string', 'Çok okunan', '', 'Üçüncü sekmenin adı', ''),
      ('tbBenzerGun', 'spinbox', 'positive_integer', '90', 'min=7\nmax=3650', 'Çok okunanlar kaç günden seçilsin', 'Yeterli konu yoksa bütün zamanlara bakılır.'),
@@ -214,8 +222,8 @@ E = {
    deg=[deg('tb_benzer', 'thread_view', '<xf:extension id="below_quick_reply"></xf:extension>', '<xf:extension id="below_quick_reply"></xf:extension>\n<xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="ust" /><xf:include template="tb_benzer" /><xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="alt" />', 'str_replace'),
         deg('tb_onceki', 'thread_view', '<xf:extension id="messages_block_body_after_post"></xf:extension>', '<xf:extension id="messages_block_body_after_post"></xf:extension><xf:if is="$post.post_id == $thread.first_post_id"><xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="ilk" /></xf:if>', 'str_replace'),
         deg('tb_onceki_sabit', 'thread_view', '<xf:extension id="above_messages_below_pinned"></xf:extension>', '<xf:extension id="above_messages_below_pinned"></xf:extension><xf:if is="$pinnedPost && $page == 1"><xf:macro id="tb_onceki::kutu" arg-konu="{$thread}" arg-yer="ilk" /></xf:if>', 'str_replace')]),
- 'Onek': dict(ad='Tek Ön Ek ve Afiş', ac='Konu ön eklerinin ve üye afişlerinin (Kurucu, Moderatör, Premium) hareketli simgeli yeni tasarımı. Her birinin rengi, simgesi ve hareketi ayarlanır.', simge='fa-bookmark', renk=('bookmark', '#e8890c'),
-   sab=['tb_onek.less', 'tb_onek_simge.less'], oz=O_OZ, deg=[deg('tb_onek', 'PAGE_CONTAINER', r'#\A#', '<xf:css src="tb_onek.less" />')]),
+ 'Onek': dict(ad='Tek Ön Ek ve Afiş', ac='Konu ön eklerinin ve üye afişlerinin (Kurucu, Moderatör, Premium) hareketli simgeli yeni tasarımı. İstediğin kadar ön ek eklenir; her birinin rengi, simgesi ve hareketi ayrı ayarlanır.', simge='fa-bookmark', renk=('bookmark', '#e8890c'),
+   dinle='sablon', sab=['tb_onek.less', 'tb_onek_simge.less'], asab=['tb_onek_yonet.html', 'tb_onek_form.html'], rota=[('admin', 'tb-onek', '', 'TekBilgin\\Onek:Onek', 'tbTemaOnek')], oz=O_OZ, deg=[deg('tb_onek', 'PAGE_CONTAINER', r'#\A#', '<xf:css src="tb_onek.less" />')]),
  'Kutu': dict(ad='Tek Açılır Kutu', ac='Mesajlardaki açılır (gizli) kutu: kalın başlık, simge, düğme ve kutu renkleri, alt alta satırlar. Editördeki gizli metin düğmesinden eklenir.', simge='fa-caret-square-down', renk=('square-chevron-down', '#1f73b7'), dinle='sablon',
    sab=['tb_kutu.html', 'tb_kutu.less', 'tb_kutu_pencere.html'], oz=K_OZ, bb=[('satir', '<div class="tbku-r"><span>{text}</span></div>', '<div>{text}</div>', '{text}')],
    ayar=[('tbKutuSatir', 'spinbox', 'positive_integer', '10', 'min=1\nmax=30', 'En çok kaç alt satır eklenebilsin', '')], soz={'custom_bb_code_title.satir': 'Açılır kutu satırı', 'custom_bb_code_desc.satir': 'Açılır kutunun içindeki tek satır.', 'custom_bb_code_example.satir': '', 'custom_bb_code_output.satir': ''},
@@ -224,7 +232,9 @@ E = {
    sab=['tb_rozet_profil.html', 'tb_rozet_mini.html', 'tb_rozet.less'], cron=('tbRozetSaatlik', 'TekBilgin\\Rozet\\Cron\\Saatlik', 'calis', 17),
    ayar=[('tbRozetMini', 'spinbox', 'integer', '4', 'min=0\nmax=10', 'Mesajda kaç rozet görünsün', '0 yazılırsa mesajlarda rozet çıkmaz.'),
      ('tbRozetDuzey', 'radio', 'string', '2', '1=Bronz ve üstü\n2=Gümüş ve üstü\n3=Altın ve üstü\n4=Yalnız elmas', 'Mesajda hangi düzeyler görünsün', ''),
-     ('tbRozetPuan', 'onoff', 'boolean', '1', '', 'Profilde puan yazsın', ''), ('tbRozetKonu', 'spinbox', 'integer', '5', 'min=0\nmax=20', 'Profilde çok okunan konu sayısı', '0 yazılırsa liste çıkmaz.')],
+     ('tbRozetPuan', 'onoff', 'boolean', '1', '', 'Profilde puan yazsın', ''), ('tbRozetKonu', 'spinbox', 'integer', '5', 'min=0\nmax=20', 'Profilde çok okunan konu sayısı', '0 yazılırsa liste çıkmaz.'),
+     ('tbRozetListe', 'textbox', 'string', 'm | Söz ustası | mesaj | 10, 100, 500, 2000\nk | Yazar | konu | 5, 25, 100, 500\no | Okunan kalem | okunma | 1000, 10000, 100000, 1000000\nt | Beğenilen | tepki puanı | 10, 100, 500, 2500\nv | Takdir eden | verilen tepki | 10, 50, 250, 1000\nb | Kâşif | farklı bölüm | 3, 10, 20, 40\nc | Çözüm bulan | çözüm | 1, 5, 20, 50\nd | Paylaşımcı | dosya | 5, 25, 100, 500\nu | Ödül avcısı | kupa | 1, 3, 6, 9\ny | Kıdemli | yıl | 1, 2, 3, 5', 'rows=11', 'Rozetler', 'Her satır: harf | ad | birim | bronz, gümüş, altın, elmas için gereken sayı. Satırı silersen o rozet kalkar, yerini değiştirirsen sırası değişir. Baştaki harf değişmez.'),
+     ('tbRozetAdlar', 'textbox', 'string', 'Bronz, Gümüş, Altın, Elmas', '', 'Düzeylerin adı', 'Dört ad, virgülle.'), ('tbRozetPuanlar', 'textbox', 'string', '10, 25, 60, 120', '', 'Düzeylerin puanı', 'Dört sayı, virgülle. Sıralama bir saat içinde yenilenir.')],
    deg=[deg('tb_rozet_mini', 'message_macros', r'#(<xf:userbanners user="\$user" tag="div" class="message-userBanner"[^\n]*/>)#', '$1\n\t\t\t<xf:include template="tb_rozet_mini" />'),
         deg('tb_rozet_profil', 'member_view', r'#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#', '<xf:include template="tb_rozet_profil" />\n\t\t$1')]),
 }
@@ -303,7 +313,7 @@ E.update({
    dinle2=[('entity_structure', 'dugum', 'XF\\Entity\\Node'), ('icon_usage_analyzer_steps', 'simge', '')], sab=['tb_simge.html', 'tb_simge.less'], asab=['tb_simge_form.html', 'tb_simge_yonet.html'], oz=SM_OZ, deg=SM_DEG,
    uz=[(f'XF\\Admin\\Controller\\{c}Controller', f'TekBilgin\\Simge\\XF\\Admin\\Controller\\{c}Controller') for c in ('Category', 'Forum', 'LinkForum', 'Page', 'SearchForum')],
    rota=[('admin', 'tb-simge', '', 'TekBilgin\\Simge:Simge', 'tbSimge')], nav=[('tbSimge', 'appearance', 13, 'tb-simge', 'fa-icons', 'node', 'Bölüm Simgeleri')]),
- 'Vitrin': dict(ad='Tek Vitrin', ac='Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır.', simge='fa-table-list', renk=('layout-list', '#4338ca'), dinle='sablon',
+ 'Vitrin': dict(ad='Tek Vitrin', ac='Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır.', simge='fa-th-list', renk=('layout-list', '#4338ca'), dinle='sablon',
    dinle2=[('icon_usage_analyzer_steps', 'simge', '')], sab=['tb_vitrin.html', 'tb_vitrin_liste.html', 'tb_vitrin_yanit.html', 'tb_vitrin.less'], asab=['tb_vitrin_yonet.html', 'tb_vitrin_tur.html', 'tb_vitrin_duzenle.html'], oz=V_OZ,
    ayar=[('tbVitrinYer', 'radio', 'string', 'ekmek_ust', 'ekmek_ust=Sayfanın en üstünde\nekmek_alt=Başlığın üstünde\nicerik_ust=İçeriğin üstünde\nicerik_alt=İçeriğin altında\nelle=Kendim yerleştireceğim', 'Vitrin nerede çıksın', 'Kendin yerleştirmek için reklam ya da şablona şunu yaz: &lt;xf:macro id="tb_vitrin::kutu" arg-yer="elle" /&gt;'),
      ('tbVitrinSayfa', 'radio', 'string', 'ana', 'ana=Yalnız ana sayfa\nhepsi=Bütün sayfalar', 'Hangi sayfalarda', ''),
@@ -359,9 +369,11 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbPayAcik', 'onoff', 'boolean', '0', '', 'Yayınlanan konuları sosyal medyada paylaş', 'Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.')])
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
+# yeni sürümü çıkan eklentiler; öbürleri 1.3.0
+SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1040070, '1.4.0'), 'Tema': (1040070, '1.4.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0')}
 for a, e in E.items():
-    y = f'{K}/TekBilgin/{a}/'; surum = 'version_id="1030070" version_string="1.3.0"'; os.makedirs(y + '_data', exist_ok=True)
-    json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=1030070, version_string='1.3.0', dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
+    y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
+    json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
     def veri(ad, l):
         if l: open(f'{y}_data/{ad}.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<{ad}>\n' + '\n'.join(l) + f'\n</{ad}>\n')
     veri('templates', [f'  <template type="public" title="{s.removesuffix(".html")}" {surum}>{cd(sab(s))}</template>' for s in e.get('sab', [])] + [f'  <template type="admin" title="{s.removesuffix(".html")}" {surum}>{cd(sab("admin/" + s))}</template>' for s in e.get('asab', [])])
@@ -388,7 +400,7 @@ for a, e in E.items():
         for i, *_, ad in e['nav']: soz['admin_navigation.' + i] = ad
     if a == 'Tema':
         veri('routes', ['  <route route_type="admin" route_prefix="tb-tema" controller="TekBilgin\\Tema:Tema" context="tbTema"/>'])
-        veri('admin_navigation', [f'  <admin_navigation_entry navigation_id="{i}" parent_navigation_id="appearance" display_order="{n}" link="{l}" icon="{f}" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>' for i, n, l, f in [('tbTema', 10, 'tb-tema', 'fa-palette'), ('tbTemaOnek', 11, 'tb-tema/onek', 'fa-bookmark'), ('tbTemaKutu', 12, 'tb-tema/kutu', 'fa-caret-square-down')]])
+        veri('admin_navigation', [f'  <admin_navigation_entry navigation_id="{i}" parent_navigation_id="appearance" display_order="{n}" link="{l}" icon="{f}" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>' for i, n, l, f in [('tbTema', 10, 'tb-tema', 'fa-palette'), ('tbTemaOnek', 11, 'tb-onek', 'fa-bookmark'), ('tbTemaKutu', 12, 'tb-tema/kutu', 'fa-caret-square-down')]])
     if e.get('ayar'):
         g = 'tb' + a; veri('option_groups', [f'  <group group_id="{g}" icon="{e["simge"]}" display_order="5010" debug_only="0"/>']); soz['option_group.' + g] = e['ad']; soz['option_group_description.' + g] = e['ac']
         veri('options', [f'  <option option_id="{i}" edit_format="{b}" data_type="{t}" advanced="0">\n    <default_value>{d}</default_value>' + (f'\n    <edit_format_params>{p}</edit_format_params>' if p else '') + f'\n    <relation group_id="{g}" display_order="{(n + 1) * 10}"/>\n  </option>' for n, (i, b, t, d, p, _, _) in enumerate(e['ayar'])])
@@ -397,10 +409,11 @@ for a, e in E.items():
     veri('phrases', [f'  <phrase title="{k}" {surum}>{cd(v)}</phrase>' for k, v in soz.items()])
     if ZIP:
         os.makedirs(ZIP, exist_ok=True)
-        with zipfile.ZipFile(f'{ZIP}/TekBilgin-{a}-1.3.0.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(f'{ZIP}/TekBilgin-{a}-{ys}.zip', 'w', zipfile.ZIP_DEFLATED) as z:
             for d, _, f in os.walk(y): [z.write(os.path.join(d, x), 'upload/src/addons/TekBilgin/' + os.path.relpath(os.path.join(d, x), K + '/TekBilgin')) for x in sorted(f)]
             if a == 'Tema': z.write(K + '/../forum-gorunum/kategori.svg', 'upload/js/tekbilgin/bolum.svg')
             if a == 'Kutu': [z.write(f'{K}/js/{x}', f'upload/js/tekbilgin/{x}') for x in ('kutu.svg', 'tek-kutu.js')]
             if a == 'Vitrin': z.write(K + '/js/tek-vitrin.js', 'upload/js/tekbilgin/tek-vitrin.js')
+            if a == 'Onek': z.write(K + '/js/onek.svg', 'upload/js/tekbilgin/onek.svg')
             if a == 'Rozet': z.write(K + '/js/rozet.svg', 'upload/js/tekbilgin/rozet.svg')
 print('hazır')

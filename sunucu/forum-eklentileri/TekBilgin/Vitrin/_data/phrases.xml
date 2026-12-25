@@ -1,102 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="style_prop_group.tbVitrin" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Bilgin: Vitrin]]></phrase>
-  <phrase title="style_prop_group_desc.tbVitrin" version_id="1030070" version_string="1.3.0"><![CDATA[Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır.]]></phrase>
-  <phrase title="style_prop.tbVBoy" version_id="1030070" version_string="1.3.0"><![CDATA[Listenin en çok yüksekliği (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbVBoy" version_id="1030070" version_string="1.3.0"><![CDATA[Uzun liste kendi içinde kayar. 0 yazılırsa liste sonuna kadar açık durur.]]></phrase>
-  <phrase title="style_prop.tbVKaydir" version_id="1030070" version_string="1.3.0"><![CDATA[Kaydırma çubuğu görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbVKaydir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVDar" version_id="1030070" version_string="1.3.0"><![CDATA[Dar görünüm kaç pikselden başlasın]]></phrase>
-  <phrase title="style_prop_desc.tbVDar" version_id="1030070" version_string="1.3.0"><![CDATA[Ekran bundan darsa telefon görünümü çıkar.]]></phrase>
-  <phrase title="style_prop.tbVMobil" version_id="1030070" version_string="1.3.0"><![CDATA[Telefonda satır]]></phrase>
-  <phrase title="style_prop_desc.tbVMobil" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVCizgi" version_id="1030070" version_string="1.3.0"><![CDATA[Sekme çubuğunun çerçevesi]]></phrase>
-  <phrase title="style_prop_desc.tbVCizgi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVUst" version_id="1030070" version_string="1.3.0"><![CDATA[Sekme çubuğunun üst çizgisi]]></phrase>
-  <phrase title="style_prop_desc.tbVUst" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVAra" version_id="1030070" version_string="1.3.0"><![CDATA[Sekmelerin arasındaki çizgi]]></phrase>
-  <phrase title="style_prop_desc.tbVAra" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Sekme yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbVYazi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSecili" version_id="1030070" version_string="1.3.0"><![CDATA[Seçili sekmenin zemini]]></phrase>
-  <phrase title="style_prop_desc.tbVSecili" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSeciliYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Seçili sekmenin yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbVSeciliYazi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVAlt" version_id="1030070" version_string="1.3.0"><![CDATA[Seçili sekmenin alt çizgisi]]></phrase>
-  <phrase title="style_prop_desc.tbVAlt" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVUyeRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Seçili sekme, üyenin kişiselleştirmede seçtiği renkte olsun]]></phrase>
-  <phrase title="style_prop_desc.tbVUyeRenk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVUzeri" version_id="1030070" version_string="1.3.0"><![CDATA[Üstüne gelinen sekmenin zemini]]></phrase>
-  <phrase title="style_prop_desc.tbVUzeri" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVUzeriYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Üstüne gelinen sekmenin yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbVUzeriYazi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSekmePunto" version_id="1030070" version_string="1.3.0"><![CDATA[Sekme yazı boyu (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbVSekmePunto" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSimge" version_id="1030070" version_string="1.3.0"><![CDATA[Sekme simgeleri]]></phrase>
-  <phrase title="style_prop_desc.tbVSimge" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVPunto" version_id="1030070" version_string="1.3.0"><![CDATA[Satır yazı boyu (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbVPunto" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSatir" version_id="1030070" version_string="1.3.0"><![CDATA[Satırın üst ve alt boşluğu (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbVSatir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSatirCizgi" version_id="1030070" version_string="1.3.0"><![CDATA[Satır çizgisi]]></phrase>
-  <phrase title="style_prop_desc.tbVSatirCizgi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSerit" version_id="1030070" version_string="1.3.0"><![CDATA[Satırlar bir açık bir koyu olsun]]></phrase>
-  <phrase title="style_prop_desc.tbVSerit" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVSeritRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Koyu satırın rengi]]></phrase>
-  <phrase title="style_prop_desc.tbVSeritRenk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVKalin" version_id="1030070" version_string="1.3.0"><![CDATA[Okunmamış konu kalın yazılsın]]></phrase>
-  <phrase title="style_prop_desc.tbVKalin" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVOnek" version_id="1030070" version_string="1.3.0"><![CDATA[Ön ek görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbVOnek" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[Sütun adları görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbVBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[Listenin üstüne Konu, Bölüm, Cevap, Okunma yazar.]]></phrase>
-  <phrase title="style_prop.tbVSira" version_id="1030070" version_string="1.3.0"><![CDATA[Sıra numarası]]></phrase>
-  <phrase title="style_prop_desc.tbVSira" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVResim" version_id="1030070" version_string="1.3.0"><![CDATA[Üye resmi]]></phrase>
-  <phrase title="style_prop_desc.tbVResim" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVResimBoy" version_id="1030070" version_string="1.3.0"><![CDATA[Üye resminin boyu (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbVResimBoy" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVOnline" version_id="1030070" version_string="1.3.0"><![CDATA[Çevrim içi noktası]]></phrase>
-  <phrase title="style_prop_desc.tbVOnline" version_id="1030070" version_string="1.3.0"><![CDATA[Üye resmi açıkken çalışır.]]></phrase>
-  <phrase title="style_prop.tbVKendi" version_id="1030070" version_string="1.3.0"><![CDATA[Üyenin yazdığı konularda küçük resmi]]></phrase>
-  <phrase title="style_prop_desc.tbVKendi" version_id="1030070" version_string="1.3.0"><![CDATA[Üye resmi açıkken çalışır.]]></phrase>
-  <phrase title="style_prop.tbVSonYazan" version_id="1030070" version_string="1.3.0"><![CDATA[Son yazan]]></phrase>
-  <phrase title="style_prop_desc.tbVSonYazan" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVBolum" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm adı]]></phrase>
-  <phrase title="style_prop_desc.tbVBolum" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVBolumEn" version_id="1030070" version_string="1.3.0"><![CDATA[Bölüm adının genişliği (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbVBolumEn" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVTarih" version_id="1030070" version_string="1.3.0"><![CDATA[Tarih]]></phrase>
-  <phrase title="style_prop_desc.tbVTarih" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVCevap" version_id="1030070" version_string="1.3.0"><![CDATA[Cevap sayısı]]></phrase>
-  <phrase title="style_prop_desc.tbVCevap" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbVOkunma" version_id="1030070" version_string="1.3.0"><![CDATA[Okunma sayısı]]></phrase>
-  <phrase title="style_prop_desc.tbVOkunma" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="style_prop_vgroup.VitGenel" version_id="1030070" version_string="1.3.0"><![CDATA[Genel]]></phrase>
-  <phrase title="style_prop_vgroup.VitSekme" version_id="1030070" version_string="1.3.0"><![CDATA[Sekmeler]]></phrase>
-  <phrase title="style_prop_vgroup.VitSatir" version_id="1030070" version_string="1.3.0"><![CDATA[Satırlar]]></phrase>
-  <phrase title="style_prop_vgroup.VitSutun" version_id="1030070" version_string="1.3.0"><![CDATA[Satırda görünecekler]]></phrase>
-  <phrase title="admin_navigation.tbVitrin" version_id="1030070" version_string="1.3.0"><![CDATA[Vitrin]]></phrase>
-  <phrase title="option_group.tbVitrin" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Vitrin]]></phrase>
-  <phrase title="option_group_description.tbVitrin" version_id="1030070" version_string="1.3.0"><![CDATA[Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır.]]></phrase>
-  <phrase title="option.tbVitrinYer" version_id="1030070" version_string="1.3.0"><![CDATA[Vitrin nerede çıksın]]></phrase>
-  <phrase title="option_explain.tbVitrinYer" version_id="1030070" version_string="1.3.0"><![CDATA[Kendin yerleştirmek için reklam ya da şablona şunu yaz: &lt;xf:macro id="tb_vitrin::kutu" arg-yer="elle" /&gt;]]></phrase>
-  <phrase title="option.tbVitrinSayfa" version_id="1030070" version_string="1.3.0"><![CDATA[Hangi sayfalarda]]></phrase>
-  <phrase title="option_explain.tbVitrinSayfa" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbVitrinKim" version_id="1030070" version_string="1.3.0"><![CDATA[Kim görsün]]></phrase>
-  <phrase title="option_explain.tbVitrinKim" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbVitrinAdet" version_id="1030070" version_string="1.3.0"><![CDATA[Sekme başına satır]]></phrase>
-  <phrase title="option_explain.tbVitrinAdet" version_id="1030070" version_string="1.3.0"><![CDATA[Sekmenin kendi sayısı varsa o geçerlidir.]]></phrase>
-  <phrase title="option.tbVitrinHedef" version_id="1030070" version_string="1.3.0"><![CDATA[Başlığa tıklayınca açılan yer]]></phrase>
-  <phrase title="option_explain.tbVitrinHedef" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbVitrinOnizle" version_id="1030070" version_string="1.3.0"><![CDATA[Üstüne gelince konunun önizlemesi çıksın]]></phrase>
-  <phrase title="option_explain.tbVitrinOnizle" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbVitrinBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[Vitrinin başlığı]]></phrase>
-  <phrase title="option_explain.tbVitrinBaslik" version_id="1030070" version_string="1.3.0"><![CDATA[Boşsa başlık çıkmaz.]]></phrase>
-  <phrase title="option.tbVitrinKapat" version_id="1030070" version_string="1.3.0"><![CDATA[Ziyaretçi vitrini kapatabilsin]]></phrase>
-  <phrase title="option_explain.tbVitrinKapat" version_id="1030070" version_string="1.3.0"><![CDATA[Başlığa tıklayınca kapanır, seçim hatırlanır.]]></phrase>
-  <phrase title="option.tbVitrinHatirla" version_id="1030070" version_string="1.3.0"><![CDATA[Son seçilen sekme hatırlansın]]></phrase>
-  <phrase title="option_explain.tbVitrinHatirla" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
-  <phrase title="option.tbVitrinYenile" version_id="1030070" version_string="1.3.0"><![CDATA[Kaç saniyede bir kendiliğinden tazelensin]]></phrase>
-  <phrase title="option_explain.tbVitrinYenile" version_id="1030070" version_string="1.3.0"><![CDATA[Yalnız üyelerde çalışır. En az 30. 0 yazılırsa kapalıdır.]]></phrase>
+  <phrase title="style_prop_group.tbVitrin" version_id="1040070" version_string="1.4.0"><![CDATA[Tek Bilgin: Vitrin]]></phrase>
+  <phrase title="style_prop_group_desc.tbVitrin" version_id="1040070" version_string="1.4.0"><![CDATA[Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır.]]></phrase>
+  <phrase title="style_prop.tbVBoy" version_id="1040070" version_string="1.4.0"><![CDATA[Listenin en çok yüksekliği (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbVBoy" version_id="1040070" version_string="1.4.0"><![CDATA[Uzun liste kendi içinde kayar. 0 yazılırsa liste sonuna kadar açık durur.]]></phrase>
+  <phrase title="style_prop.tbVKaydir" version_id="1040070" version_string="1.4.0"><![CDATA[Kaydırma çubuğu görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbVKaydir" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVDar" version_id="1040070" version_string="1.4.0"><![CDATA[Dar görünüm kaç pikselden başlasın]]></phrase>
+  <phrase title="style_prop_desc.tbVDar" version_id="1040070" version_string="1.4.0"><![CDATA[Ekran bundan darsa telefon görünümü çıkar.]]></phrase>
+  <phrase title="style_prop.tbVMobil" version_id="1040070" version_string="1.4.0"><![CDATA[Telefonda satır]]></phrase>
+  <phrase title="style_prop_desc.tbVMobil" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVCizgi" version_id="1040070" version_string="1.4.0"><![CDATA[Sekme çubuğunun çerçevesi]]></phrase>
+  <phrase title="style_prop_desc.tbVCizgi" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVUst" version_id="1040070" version_string="1.4.0"><![CDATA[Sekme çubuğunun üst çizgisi]]></phrase>
+  <phrase title="style_prop_desc.tbVUst" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVAra" version_id="1040070" version_string="1.4.0"><![CDATA[Sekmelerin arasındaki çizgi]]></phrase>
+  <phrase title="style_prop_desc.tbVAra" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVYazi" version_id="1040070" version_string="1.4.0"><![CDATA[Sekme yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbVYazi" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSecili" version_id="1040070" version_string="1.4.0"><![CDATA[Seçili sekmenin zemini]]></phrase>
+  <phrase title="style_prop_desc.tbVSecili" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSeciliYazi" version_id="1040070" version_string="1.4.0"><![CDATA[Seçili sekmenin yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbVSeciliYazi" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVAlt" version_id="1040070" version_string="1.4.0"><![CDATA[Seçili sekmenin alt çizgisi]]></phrase>
+  <phrase title="style_prop_desc.tbVAlt" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVUyeRenk" version_id="1040070" version_string="1.4.0"><![CDATA[Seçili sekme, üyenin kişiselleştirmede seçtiği renkte olsun]]></phrase>
+  <phrase title="style_prop_desc.tbVUyeRenk" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVUzeri" version_id="1040070" version_string="1.4.0"><![CDATA[Üstüne gelinen sekmenin zemini]]></phrase>
+  <phrase title="style_prop_desc.tbVUzeri" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVUzeriYazi" version_id="1040070" version_string="1.4.0"><![CDATA[Üstüne gelinen sekmenin yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbVUzeriYazi" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSekmePunto" version_id="1040070" version_string="1.4.0"><![CDATA[Sekme yazı boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbVSekmePunto" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSimge" version_id="1040070" version_string="1.4.0"><![CDATA[Sekme simgeleri]]></phrase>
+  <phrase title="style_prop_desc.tbVSimge" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVPunto" version_id="1040070" version_string="1.4.0"><![CDATA[Satır yazı boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbVPunto" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSatir" version_id="1040070" version_string="1.4.0"><![CDATA[Satırın üst ve alt boşluğu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbVSatir" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSatirCizgi" version_id="1040070" version_string="1.4.0"><![CDATA[Satır çizgisi]]></phrase>
+  <phrase title="style_prop_desc.tbVSatirCizgi" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSerit" version_id="1040070" version_string="1.4.0"><![CDATA[Satırlar bir açık bir koyu olsun]]></phrase>
+  <phrase title="style_prop_desc.tbVSerit" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVSeritRenk" version_id="1040070" version_string="1.4.0"><![CDATA[Koyu satırın rengi]]></phrase>
+  <phrase title="style_prop_desc.tbVSeritRenk" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVKalin" version_id="1040070" version_string="1.4.0"><![CDATA[Okunmamış konu kalın yazılsın]]></phrase>
+  <phrase title="style_prop_desc.tbVKalin" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVOnek" version_id="1040070" version_string="1.4.0"><![CDATA[Ön ek görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbVOnek" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVBaslik" version_id="1040070" version_string="1.4.0"><![CDATA[Sütun adları görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbVBaslik" version_id="1040070" version_string="1.4.0"><![CDATA[Listenin üstüne Konu, Bölüm, Cevap, Okunma yazar.]]></phrase>
+  <phrase title="style_prop.tbVSira" version_id="1040070" version_string="1.4.0"><![CDATA[Sıra numarası]]></phrase>
+  <phrase title="style_prop_desc.tbVSira" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVResim" version_id="1040070" version_string="1.4.0"><![CDATA[Üye resmi]]></phrase>
+  <phrase title="style_prop_desc.tbVResim" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVResimBoy" version_id="1040070" version_string="1.4.0"><![CDATA[Üye resminin boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbVResimBoy" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVOnline" version_id="1040070" version_string="1.4.0"><![CDATA[Çevrim içi noktası]]></phrase>
+  <phrase title="style_prop_desc.tbVOnline" version_id="1040070" version_string="1.4.0"><![CDATA[Üye resmi açıkken çalışır.]]></phrase>
+  <phrase title="style_prop.tbVKendi" version_id="1040070" version_string="1.4.0"><![CDATA[Üyenin yazdığı konularda küçük resmi]]></phrase>
+  <phrase title="style_prop_desc.tbVKendi" version_id="1040070" version_string="1.4.0"><![CDATA[Üye resmi açıkken çalışır.]]></phrase>
+  <phrase title="style_prop.tbVSonYazan" version_id="1040070" version_string="1.4.0"><![CDATA[Son yazan]]></phrase>
+  <phrase title="style_prop_desc.tbVSonYazan" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVBolum" version_id="1040070" version_string="1.4.0"><![CDATA[Bölüm adı]]></phrase>
+  <phrase title="style_prop_desc.tbVBolum" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVBolumEn" version_id="1040070" version_string="1.4.0"><![CDATA[Bölüm adının genişliği (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbVBolumEn" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVTarih" version_id="1040070" version_string="1.4.0"><![CDATA[Tarih]]></phrase>
+  <phrase title="style_prop_desc.tbVTarih" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVCevap" version_id="1040070" version_string="1.4.0"><![CDATA[Cevap sayısı]]></phrase>
+  <phrase title="style_prop_desc.tbVCevap" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbVOkunma" version_id="1040070" version_string="1.4.0"><![CDATA[Okunma sayısı]]></phrase>
+  <phrase title="style_prop_desc.tbVOkunma" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop_vgroup.VitGenel" version_id="1040070" version_string="1.4.0"><![CDATA[Genel]]></phrase>
+  <phrase title="style_prop_vgroup.VitSekme" version_id="1040070" version_string="1.4.0"><![CDATA[Sekmeler]]></phrase>
+  <phrase title="style_prop_vgroup.VitSatir" version_id="1040070" version_string="1.4.0"><![CDATA[Satırlar]]></phrase>
+  <phrase title="style_prop_vgroup.VitSutun" version_id="1040070" version_string="1.4.0"><![CDATA[Satırda görünecekler]]></phrase>
+  <phrase title="admin_navigation.tbVitrin" version_id="1040070" version_string="1.4.0"><![CDATA[Vitrin]]></phrase>
+  <phrase title="option_group.tbVitrin" version_id="1040070" version_string="1.4.0"><![CDATA[Tek Vitrin]]></phrase>
+  <phrase title="option_group_description.tbVitrin" version_id="1040070" version_string="1.4.0"><![CDATA[Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır.]]></phrase>
+  <phrase title="option.tbVitrinYer" version_id="1040070" version_string="1.4.0"><![CDATA[Vitrin nerede çıksın]]></phrase>
+  <phrase title="option_explain.tbVitrinYer" version_id="1040070" version_string="1.4.0"><![CDATA[Kendin yerleştirmek için reklam ya da şablona şunu yaz: &lt;xf:macro id="tb_vitrin::kutu" arg-yer="elle" /&gt;]]></phrase>
+  <phrase title="option.tbVitrinSayfa" version_id="1040070" version_string="1.4.0"><![CDATA[Hangi sayfalarda]]></phrase>
+  <phrase title="option_explain.tbVitrinSayfa" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbVitrinKim" version_id="1040070" version_string="1.4.0"><![CDATA[Kim görsün]]></phrase>
+  <phrase title="option_explain.tbVitrinKim" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbVitrinAdet" version_id="1040070" version_string="1.4.0"><![CDATA[Sekme başına satır]]></phrase>
+  <phrase title="option_explain.tbVitrinAdet" version_id="1040070" version_string="1.4.0"><![CDATA[Sekmenin kendi sayısı varsa o geçerlidir.]]></phrase>
+  <phrase title="option.tbVitrinHedef" version_id="1040070" version_string="1.4.0"><![CDATA[Başlığa tıklayınca açılan yer]]></phrase>
+  <phrase title="option_explain.tbVitrinHedef" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbVitrinOnizle" version_id="1040070" version_string="1.4.0"><![CDATA[Üstüne gelince konunun önizlemesi çıksın]]></phrase>
+  <phrase title="option_explain.tbVitrinOnizle" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbVitrinBaslik" version_id="1040070" version_string="1.4.0"><![CDATA[Vitrinin başlığı]]></phrase>
+  <phrase title="option_explain.tbVitrinBaslik" version_id="1040070" version_string="1.4.0"><![CDATA[Boşsa başlık çıkmaz.]]></phrase>
+  <phrase title="option.tbVitrinKapat" version_id="1040070" version_string="1.4.0"><![CDATA[Ziyaretçi vitrini kapatabilsin]]></phrase>
+  <phrase title="option_explain.tbVitrinKapat" version_id="1040070" version_string="1.4.0"><![CDATA[Başlığa tıklayınca kapanır, seçim hatırlanır.]]></phrase>
+  <phrase title="option.tbVitrinHatirla" version_id="1040070" version_string="1.4.0"><![CDATA[Son seçilen sekme hatırlansın]]></phrase>
+  <phrase title="option_explain.tbVitrinHatirla" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbVitrinYenile" version_id="1040070" version_string="1.4.0"><![CDATA[Kaç saniyede bir kendiliğinden tazelensin]]></phrase>
+  <phrase title="option_explain.tbVitrinYenile" version_id="1040070" version_string="1.4.0"><![CDATA[Yalnız üyelerde çalışır. En az 30. 0 yazılırsa kapalıdır.]]></phrase>
 </phrases>

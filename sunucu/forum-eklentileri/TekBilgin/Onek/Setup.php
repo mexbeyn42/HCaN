@@ -48,5 +48,8 @@ class Setup extends AbstractSetup
 			}
 		}
 		$this->app->registry()->delete('tbOnekEski');
+		$this->app->registry()->delete('tbOnek');
+		$this->db()->update('xf_thread_prefix', ['css_class' => 'label label--primary'], "css_class LIKE 'xgt\\_onek\\_tasarim :p%'");
+		$this->app->repository('XF:ThreadPrefix')->rebuildPrefixCache();
 	}
 }

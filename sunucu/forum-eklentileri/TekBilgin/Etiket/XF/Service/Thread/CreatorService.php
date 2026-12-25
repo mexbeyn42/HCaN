@@ -51,6 +51,9 @@ class CreatorService extends XFCP_CreatorService
 		$enUzun = (int) ($sinir['max'] ?? 0);
 		$onek = $konu->prefix_id ? (string) \XF::app()->templater()->func('prefix_title', ['thread', $konu->prefix_id], false) : '';
 		$yeni = Uretici::uret($konu->title, $onek, $konu->Forum ? $konu->Forum->title : '', $this->tbHavuz($konu->title), $adet, $enUzun ? min(60, $enUzun) : 60, $this->tbOneri($konu));
+		// "Yazılmayacak sözler" ayarındaki sözün geçtiği etiket atılır
+		$yasak = array_filter(array_map(fn($s) => Uretici::kucuk(trim($s)), preg_split('~[,\r\n]+~', (string) ($o->tbEtiketYasak ?? ''))), 'strlen');
+		$yeni = array_filter($yeni, fn($e) => !array_filter($yasak, fn($s) => strpos(" $e ", " $s ") !== false));
 		$enKisa = (int) ($sinir['min'] ?? 0);
 		$yeni = array_slice(array_filter(array_diff($yeni, $var), fn($e) => mb_strlen($e) >= $enKisa), 0, $adet - count($var));
 		if (!$yeni)

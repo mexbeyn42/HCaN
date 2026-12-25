@@ -55,4 +55,54 @@ max=10000
 step=250</edit_format_params>
     <relation group_id="tbTema" display_order="110"/>
   </option>
+  <option option_id="tbAltBaslik" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Türkçe teknoloji topluluğu</default_value>
+    <relation group_id="tbTema" display_order="120"/>
+  </option>
+  <option option_id="tbAltYazi" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Android, Samsung ve Xiaomi rehberleri, ROM dosyaları ve hata çözümleri.</default_value>
+    <edit_format_params>rows=2</edit_format_params>
+    <relation group_id="tbTema" display_order="130"/>
+  </option>
+  <option option_id="tbAltSosyal" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>x | https://x.com/tekbilgin
+ig | https://www.instagram.com/tekbilgin
+fb | https://www.facebook.com/share/g/195j8oAZ2L/
+pn | https://www.pinterest.com/tekbilgin
+yt | https://www.youtube.com/tekbilgin</default_value>
+    <edit_format_params>rows=6</edit_format_params>
+    <relation group_id="tbTema" display_order="140"/>
+  </option>
+  <option option_id="tbAltListe" edit_format="textbox" data_type="string" advanced="0">
+    <default_value># Rehberler
+Android rehberi | /forum/konular/android-nasil-yapilir.28/
+PC rehberi | /forum/konular/pc-nasil-yapilir.27/
+Root ve ADB | /forum/konular/system-nasil-yapilir.92/
+Terimler sözlüğü | /forum/konular/terimler-sozlugu-nedir.53/
+Soru sor | /forum/konular/mobil-cihazlar-soru.54/
+# Dosyalar ve ROM
+Samsung ROM | /forum/konular/samsung-rom.36/
+Samsung root | /forum/konular/samsung-root.35/
+Samsung TWRP | /forum/konular/samsung-twrp.66/
+Xiaomi ROM | /forum/konular/xiaomi-rom.71/
+Android APK | /forum/konular/uygulamalar.77/
+# Tek Bilgin
+Blog | https://www.tkbilgin.com/
+Bilgin dersleri | https://bilgin.tkbilgin.com/
+Uygulamalar | /indir/
+Duyurular | /forum/konular/duyurular.2/
+RSS | {rss}
+# Kurallar
+Forum kuralları | {kurallar}
+Gizlilik | {gizlilik}
+Çerezler | {cerezler}
+Yardım | {yardim}
+İletişim | {iletisim}</default_value>
+    <edit_format_params>rows=16</edit_format_params>
+    <relation group_id="tbTema" display_order="150"/>
+  </option>
+  <option option_id="tbAltSon" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Tek Bilgin © 2021-{yil} · İçerikler izinsiz kopyalanamaz.</default_value>
+    <relation group_id="tbTema" display_order="160"/>
+  </option>
 </options>

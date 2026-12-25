@@ -24,4 +24,26 @@ max=10</edit_format_params>
 max=20</edit_format_params>
     <relation group_id="tbRozet" display_order="40"/>
   </option>
+  <option option_id="tbRozetListe" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>m | Söz ustası | mesaj | 10, 100, 500, 2000
+k | Yazar | konu | 5, 25, 100, 500
+o | Okunan kalem | okunma | 1000, 10000, 100000, 1000000
+t | Beğenilen | tepki puanı | 10, 100, 500, 2500
+v | Takdir eden | verilen tepki | 10, 50, 250, 1000
+b | Kâşif | farklı bölüm | 3, 10, 20, 40
+c | Çözüm bulan | çözüm | 1, 5, 20, 50
+d | Paylaşımcı | dosya | 5, 25, 100, 500
+u | Ödül avcısı | kupa | 1, 3, 6, 9
+y | Kıdemli | yıl | 1, 2, 3, 5</default_value>
+    <edit_format_params>rows=11</edit_format_params>
+    <relation group_id="tbRozet" display_order="50"/>
+  </option>
+  <option option_id="tbRozetAdlar" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Bronz, Gümüş, Altın, Elmas</default_value>
+    <relation group_id="tbRozet" display_order="60"/>
+  </option>
+  <option option_id="tbRozetPuanlar" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>10, 25, 60, 120</default_value>
+    <relation group_id="tbRozet" display_order="70"/>
+  </option>
 </options>

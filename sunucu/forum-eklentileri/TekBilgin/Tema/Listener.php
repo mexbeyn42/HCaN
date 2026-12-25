@@ -24,6 +24,7 @@ class Listener
 			}
 		};
 		$templater->addFunction('tb_son_konu', fn($t, &$escape, $bolum, $adet = 2) => $dene(fn() => Veri::sonKonular((int) $bolum, (int) $adet), []));
+		$templater->addFunction('tb_alt', fn($t, &$escape) => $dene(fn() => Alt::getir(), []));
 		$templater->addFunction('tb_gelenler', fn($t, &$escape, $saat = 24, $adet = 60, $sira = 'son') => $dene(fn() => Veri::gelenler((int) $saat, (int) $adet, (string) $sira), []));
 		$templater->addFunction('tb_kat_acik', fn($t, &$escape, $no) => $dene(fn() => Veri::katAcik((int) $no, $t->getStyle()), true));
 		$templater->addFunction('tb_paylas', fn($t, &$escape, $konu, $ilk = null) => $dene(fn() => Paylas::konu($konu, $ilk), []));

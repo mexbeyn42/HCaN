@@ -15,16 +15,27 @@ class Liste
 		$o = \XF::options();
 		$adet = max(3, min(10, (int) ($o->tbBenzerAdet ?? 6)));
 		$n = (int) $konu->node_id;
+		$kim = $o->tbBenzerKim ?? 'hepsi';
+		if ($kim !== 'hepsi' && ($kim === 'uye') !== (bool) \XF::visitor()->user_id)
+		{
+			return [];
+		}
 		if (in_array($n, self::haric('tbBenzerHaric'), true))
 		{
 			return [];
 		}
 		$gun = max(7, (int) ($o->tbBenzerGun ?? 90));
 		$id = array_filter([
-			'benzer' => ($o->tbBenzer1 ?? true) ? self::benzer($konu) : [],
+			'benzer' => ($o->tbBenzer1 ?? true) ? self::sakla('b' . $konu->thread_id . '-' . (int) ($o->tbBenzerBolum ?? 0), 1800, fn() => self::benzer($konu)) : [],
 			'yeni' => ($o->tbBenzer2 ?? true) ? self::sakla("yeni$n", 600, fn() => self::bolum($n, 'post_date', $gun)) : [],
 			'hit' => ($o->tbBenzer3 ?? true) ? self::sakla("hit$n-$gun", 3600, fn() => self::bolum($n, 'view_count', $gun)) : [],
 		]);
+		// Seçilen sekme başa gelir ve açık başlar
+		$ilk = $o->tbBenzerIlk ?? 'benzer';
+		if (isset($id[$ilk]))
+		{
+			$id = [$ilk => $id[$ilk]] + $id;
+		}
 		if (!$id)
 		{
 			return [];
@@ -239,6 +250,15 @@ class Liste
 		{
 			return [];
 		}
+		$id = array_keys($konular);
+		sort($id);
+		$r = self::sakla('k' . md5(implode(',', $id)), 1800, fn() => self::kapakBul($konular));
+		$f = \XF::app()->stringFormatter();
+		return array_map(fn($u) => $u !== '' && $u[0] !== '/' ? ($f->getProxiedUrlIfActive('image', $u) ?: $u) : $u, $r);
+	}
+
+	protected static function kapakBul(array $konular): array
+	{
 		$db = \XF::db();
 		$id = array_keys($konular);
 		$r = $db->fetchPairs('SELECT thread_id, kapak FROM xf_tb_benzer WHERE kapak IS NOT NULL AND kapak_tarih > ' . (\XF::$time - 14 * 86400) . ' AND thread_id IN (' . $db->quote($id) . ')');
@@ -279,7 +299,6 @@ class Liste
 			}
 			$db->query('INSERT INTO xf_tb_benzer (thread_id, benzer, tarih, kapak, kapak_tarih) VALUES ' . implode(',', $deger) . ' ON DUPLICATE KEY UPDATE kapak = VALUES(kapak), kapak_tarih = VALUES(kapak_tarih)');
 		}
-		$f = \XF::app()->stringFormatter();
-		return array_map(fn($u) => $u !== '' && $u[0] !== '/' ? ($f->getProxiedUrlIfActive('image', $u) ?: $u) : $u, $r);
+		return $r;
 	}
 }

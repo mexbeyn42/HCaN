@@ -7,16 +7,13 @@ const TKB_REKLAM  = array(
 	'yazi'  => array( '9620149628', 'data-ad-layout="in-article" data-ad-format="fluid"' ),  // yazı içi
 	'esnek' => array( '2029781390', 'data-ad-format="auto" data-full-width-responsive="true"' ),
 	'kare'  => array( '7979302997', 'data-ad-format="rectangle" data-full-width-responsive="true"' ),
-	'yatay' => array( '6437945449', '' ),                                                     // boyu biçim dosyasında sabit
 	'coklu' => array( '3907530349', 'data-ad-format="autorelaxed"' ),                         // içerik önerili
 );
 
 function tkb_reklam( $tur ) {
 	if ( ! tkb_reklam_uygun() ) { return ''; }
 	list( $yer, $ek ) = TKB_REKLAM[ $tur ];
-	// Ana sayfadaki kutu hiç boş görünmez: reklam gelene kadar (ya da gelmezse) kendi tanıtımımız durur.
-	$biz = 'yatay' === $tur ? '<div class="tb-rk-biz"><b>Takıldığın yeri foruma sor</b><span>Root, ROM, Windows ve telefon sorunlarına çözüm</span><p><a href="/forum/">Foruma git</a><a href="/indir/">Uygulamalar</a></p></div>' : '';
-	return '<div class="tb-rk tb-rk-' . $tur . '">' . $biz . '<ins class="adsbygoogle" style="display:block" data-ad-client="' . TKB_MUSTERI . '" data-ad-slot="' . $yer . '" ' . $ek . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>';
+	return '<div class="tb-rk tb-rk-' . $tur . '"><ins class="adsbygoogle" style="display:block" data-ad-client="' . TKB_MUSTERI . '" data-ad-slot="' . $yer . '" ' . $ek . '></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></div>';
 }
 // Hata, arama, iletişim ve gizlilik gibi sayfalarda reklam çıkmaz (AdSense kuralı: içeriği olmayan sayfada reklam olmaz).
 function tkb_reklam_uygun() {

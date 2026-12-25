@@ -14,4 +14,9 @@ max=10</edit_format_params>
     <default_value>89,90,91</default_value>
     <relation group_id="tbEtiket" display_order="30"/>
   </option>
+  <option option_id="tbEtiketYasak" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <edit_format_params>rows=3</edit_format_params>
+    <relation group_id="tbEtiket" display_order="40"/>
+  </option>
 </options>

@@ -2,7 +2,7 @@
 <xf:if is="$tbB">
 <xf:css src="tb_benzer.less" />
 <xf:set var="$o" value="{$xf.options}" />
-<div class="block tbz{{ $o.tbBenzerSutun == 1 ? ' tbz--1' : '' }}">
+<div class="block tbz{{ $o.tbBenzerSutun == 1 ? ' tbz--1' : '' }}{{ $o.tbBenzerMobil ? ' tbz--m' . $o.tbBenzerMobil : '' }}">
 	<div class="block-container">
 		<xf:foreach loop="$tbB" key="$k" value="$l" i="$i"><input type="radio" name="tbz" id="tbz-{$k}" class="tbz-r" autocomplete="off"{{ $i == 1 ? ' checked' : '' }} /></xf:foreach>
 		<div class="tbz-s"><xf:foreach loop="$tbB" key="$k" value="$l"><label for="tbz-{$k}"><xf:fa icon="{{ $k == 'benzer' ? 'fa-layer-group' : ($k == 'yeni' ? 'fa-clock' : 'fa-fire') }}" /> {{ $k == 'benzer' ? $o.tbBenzerAd1 : ($k == 'yeni' ? $o.tbBenzerAd2 : $o.tbBenzerAd3) }}</label></xf:foreach></div>

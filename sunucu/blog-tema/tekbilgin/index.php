@@ -31,7 +31,7 @@ if ( is_home() && ! is_paged() ) :
 </div>
 <?php foreach ( array_slice( $yazilar, 5, 4 ) as $p ) { echo tkb_kart( $p ); } ?>
 </section>
-<?php echo tkb_reklam( 'yatay' ); ?>
+<aside class="tb-tanit"><b>Takıldığın yeri foruma sor</b><span>Root, ROM, Windows ve telefon sorunlarına çözüm</span><p><a href="/forum/">Foruma git</a><a href="/indir/">Uygulamalar</a></p></aside>
 <div class="tb-iki"><div class="tb-ana">
 <section class="tbk tbt" aria-label="Yazılar">
 <div class="tbt-s" role="tablist" aria-label="Yazılar"><?php $i = 0; foreach ( $sekme as $ad => $l ) : ?><button type="button" role="tab" id="tbt-s<?php echo (int) $i; ?>" aria-controls="tbt-p<?php echo (int) $i; ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>"<?php echo $i ? ' tabindex="-1"' : ''; ?>><i class="tbi" style="--r:<?php echo $simge[ $ad ][1]; ?>"><?php echo tkb_simge( $simge[ $ad ][0] ); ?></i><?php echo esc_html( $ad ); ?></button><?php $i++; endforeach; ?></div>
@@ -39,6 +39,7 @@ if ( is_home() && ! is_paged() ) :
 <?php $i = 0; foreach ( $sekme as $l ) : ?><div role="tabpanel" id="tbt-p<?php echo (int) $i; ?>" aria-labelledby="tbt-s<?php echo (int) $i; ?>"<?php echo $i ? ' hidden' : ''; ?>><?php echo $l; ?></div><?php $i++; endforeach; ?>
 <?php if ( $wp_query->max_num_pages > 1 ) { echo tkb_hep( get_pagenum_link( 2 ), 'Bütün yazılar', $wp_query->found_posts ); } ?>
 </section>
+<?php echo tkb_reklam( 'esnek' ); ?>
 <div class="tb-kler"><?php
 	echo tkb_bellek( 'ana-bolum:' . tkb_surum(), 1800, function () {
 	$h = '';

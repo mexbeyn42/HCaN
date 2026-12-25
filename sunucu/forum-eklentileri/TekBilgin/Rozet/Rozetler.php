@@ -7,35 +7,70 @@ use XF\Entity\User;
 /** Rozet, puan ve seviye hesabı. Sayılar forumun kendi verisinden gelir; tablo yalnız hazır sonucu tutar. */
 class Rozetler
 {
-	/** anahtar => [ad, açıklama, dört düzeyin eşiği] */
-	const ROZET = [
-		'm' => ['Söz ustası', 'mesaj', [10, 100, 500, 2000]],
-		'k' => ['Yazar', 'konu', [5, 25, 100, 500]],
-		'o' => ['Okunan kalem', 'okunma', [1000, 10000, 100000, 1000000]],
-		't' => ['Beğenilen', 'tepki puanı', [10, 100, 500, 2500]],
-		'v' => ['Takdir eden', 'verilen tepki', [10, 50, 250, 1000]],
-		'b' => ['Kâşif', 'farklı bölüm', [3, 10, 20, 40]],
-		'c' => ['Çözüm bulan', 'çözüm', [1, 5, 20, 50]],
-		'd' => ['Paylaşımcı', 'dosya', [5, 25, 100, 500]],
-		'u' => ['Ödül avcısı', 'kupa', [1, 3, 6, 9]],
-		'y' => ['Kıdemli', 'yıl', [1, 2, 3, 5]],
-	];
-	const DUZEY = ['', 'Bronz', 'Gümüş', 'Altın', 'Elmas'];
-	const PUAN = [0, 10, 25, 60, 120];
+	/** Yalnız anahtar listesi; ad, birim ve eşikler yönetimdeki "Rozetler" ayarından okunur */
+	const ANAHTAR = ['m', 'k', 'o', 't', 'v', 'b', 'c', 'd', 'u', 'y'];
 
 	protected static $gelen = [];
 
-	protected static function duzey(string $k, int $n): int
+	/** anahtar => [ad, birim, dört düzeyin eşiği]. Bozuk satır atlanır; hiç satır kalmazsa rozet çıkmaz. */
+	public static function liste(): array
 	{
-		return count(array_filter(self::ROZET[$k][2], fn($e) => $n >= $e));
+		static $r = null;
+		if ($r === null)
+		{
+			$r = [];
+			foreach (preg_split('~\R~', (string) (\XF::options()->tbRozetListe ?? '')) AS $s)
+			{
+				$p = array_map('trim', explode('|', $s));
+				$e = array_values(array_filter(array_map(fn($x) => (int) preg_replace('~\D~', '', $x), explode(',', $p[3] ?? ''))));
+				sort($e);
+				if (in_array($p[0], self::ANAHTAR, true) && ($p[1] ?? '') !== '' && count($e) === 4)
+				{
+					$r[$p[0]] = [$p[1], $p[2], $e];
+				}
+			}
+		}
+		return $r;
 	}
 
-	/** Sayılar JSON olarak: tek üye için bir anahtar sorgusu, aynı sayfada yinelenmez. */
+	/** Düzey adları; 0: henüz yok */
+	public static function duzeyler(): array
+	{
+		$a = array_map('trim', explode(',', (string) (\XF::options()->tbRozetAdlar ?? '')));
+		return array_merge([''], array_map(fn($i) => ($a[$i] ?? '') !== '' ? $a[$i] : ['Bronz', 'Gümüş', 'Altın', 'Elmas'][$i], [0, 1, 2, 3]));
+	}
+
+	/** Düzey başına toplam puan */
+	protected static function puanlar(): array
+	{
+		$a = explode(',', (string) (\XF::options()->tbRozetPuanlar ?? ''));
+		return array_merge([0], array_map(fn($i) => isset($a[$i]) && is_numeric(trim($a[$i])) ? max(0, (int) $a[$i]) : [10, 25, 60, 120][$i], [0, 1, 2, 3]));
+	}
+
+	protected static function duzey(string $k, int $n): int
+	{
+		$l = self::liste();
+		return isset($l[$k]) ? count(array_filter($l[$k][2], fn($e) => $n >= $e)) : 0;
+	}
+
+	protected static function bellek(int $u): string
+	{
+		return 'tbrz:' . \XF::config('db')['dbname'] . ':' . $u;
+	}
+
+	/** Sayılar JSON olarak. Sunucu belleğinde 15 dakika durur: konu sayfasında her yazar için ayrı sorgu yapılmaz. */
 	protected static function veri(User $u): array
 	{
 		if (!isset(self::$gelen[$u->user_id]))
 		{
-			self::$gelen[$u->user_id] = json_decode((string) \XF::db()->fetchOne('SELECT veri FROM xf_tb_rozet WHERE user_id = ?', $u->user_id), true) ?: [];
+			$b = function_exists('apcu_enabled') && apcu_enabled();
+			$v = $b ? apcu_fetch(self::bellek($u->user_id), $var) : null;
+			if (empty($var))
+			{
+				$v = json_decode((string) \XF::db()->fetchOne('SELECT veri FROM xf_tb_rozet WHERE user_id = ?', $u->user_id), true) ?: [];
+				$b && apcu_store(self::bellek($u->user_id), $v, 900);
+			}
+			self::$gelen[$u->user_id] = $v;
 		}
 		return self::$gelen[$u->user_id];
 	}
@@ -61,13 +96,15 @@ class Rozetler
 		$dil = \XF::language();
 		$r = [];
 		$puan = 0;
-		foreach (self::ROZET AS $k => [$ad, $ac, $esik])
+		$adlar = self::duzeyler();
+		$puanlar = self::puanlar();
+		foreach (self::liste() AS $k => [$ad, $ac, $esik])
 		{
 			$n = (int) ($v[$k] ?? 0);
 			$d = self::duzey($k, $n);
-			$puan += self::PUAN[$d];
+			$puan += $puanlar[$d];
 			$hedef = $esik[min($d, 3)];
-			$r[$k] = ['k' => $k, 'ad' => $ad, 'd' => $d, 'duzey' => self::DUZEY[$d], 'yuzde' => min(100, (int) floor($n * 100 / $hedef)), 'yazi' => ($d < 4 ? $dil->numberFormat($n) . '/' . $dil->numberFormat($hedef) : $dil->numberFormat($n)) . ' ' . $ac];
+			$r[$k] = ['k' => $k, 'ad' => $ad, 'd' => $d, 'duzey' => $adlar[$d], 'yuzde' => min(100, (int) floor($n * 100 / $hedef)), 'yazi' => ($d < 4 ? $dil->numberFormat($n) . '/' . $dil->numberFormat($hedef) : $dil->numberFormat($n)) . ' ' . $ac];
 		}
 		if ($kisa)
 		{
@@ -76,7 +113,7 @@ class Rozetler
 			usort($r, fn($a, $b) => $b['d'] <=> $a['d']);
 			return array_slice($r, 0, $adet);
 		}
-		return ['puan' => $puan, 'rozet' => $r, 'kazanilan' => count(array_filter($r, fn($x) => $x['d'] > 0))];
+		return ['puan' => $puan, 'rozet' => $r, 'ilk' => $adlar[1], 'kazanilan' => count(array_filter($r, fn($x) => $x['d'] > 0))];
 	}
 
 	/** Üyenin en çok okunan konuları (yalnız bakan kişinin görebildikleri). */
@@ -122,6 +159,7 @@ class Rozetler
 				}
 			}
 		}
+		$puanlar = self::puanlar();
 		foreach (array_chunk($v, 500, true) AS $p)
 		{
 			$d = [];
@@ -130,11 +168,15 @@ class Rozetler
 				$puan = 0;
 				foreach ($x AS $k => $n)
 				{
-					$puan += self::PUAN[self::duzey($k, $n)];
+					$puan += $puanlar[self::duzey($k, $n)];
 				}
 				$d[] = '(' . (int) $u . ', ' . $puan . ', ' . $db->quote(json_encode(array_filter($x) ?: ['m' => 0])) . ', ' . \XF::$time . ')';
 			}
 			$db->query('INSERT INTO xf_tb_rozet (user_id, puan, veri, tarih) VALUES ' . implode(',', $d) . ' ON DUPLICATE KEY UPDATE puan = VALUES(puan), veri = VALUES(veri), tarih = VALUES(tarih)');
+		}
+		if ($id && function_exists('apcu_enabled') && apcu_enabled())
+		{
+			apcu_delete(array_map([self::class, 'bellek'], $id));
 		}
 		return count($v);
 	}

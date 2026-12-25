@@ -3,9 +3,9 @@
 <xf:css src="tb_rozet.less" />
 <xf:set var="$tbS" value="{{ base_url('js/tekbilgin/rozet.svg?v=2') }}" />
 <div class="tbr">
-	<h3>Başarı rozetleri <small>{$tbR.kazanilan}/10<xf:if is="$xf.options.tbRozetPuan"> · {$tbR.puan|number} puan</xf:if></small></h3>
+	<h3>Başarı rozetleri <small>{$tbR.kazanilan}/{$tbR.rozet|count}<xf:if is="$xf.options.tbRozetPuan"> · {$tbR.puan|number} puan</xf:if></small></h3>
 	<ul class="tbr-g">
-		<xf:foreach loop="$tbR.rozet" value="$x"><li class="tbr-d{$x.d}"><i class="tbr-i tbrr-{$x.k} tbr-d{$x.d}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i><div class="tbr-y"><b>{$x.ad}</b><span>{{ $x.duzey ?: 'Bronz için' }} · {$x.yazi}</span></div><div class="tbr-c"><i style="width:{$x.yuzde}%"></i></div></li></xf:foreach>
+		<xf:foreach loop="$tbR.rozet" value="$x"><li class="tbr-d{$x.d}"><i class="tbr-i tbrr-{$x.k} tbr-d{$x.d}"><svg aria-hidden="true"><use href="{$tbS}#{$x.k}"></use></svg></i><div class="tbr-y"><b>{$x.ad}</b><span>{{ $x.duzey ?: $tbR.ilk . ' için' }} · {$x.yazi}</span></div><div class="tbr-c"><i style="width:{$x.yuzde}%"></i></div></li></xf:foreach>
 	</ul>
 	<xf:set var="$tbK" value="{{ $xf.options.tbRozetKonu ? tb_uye_konu($user, $xf.options.tbRozetKonu) : [] }}" />
 	<xf:if is="$tbK">
