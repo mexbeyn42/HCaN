@@ -2,13 +2,18 @@
     "legacy_addon_id": "",
     "title": "Tek Konu Botu",
     "description": "Seçilen sitelerdeki rehberleri okur, Gemini ile sıfırdan Türkçe konu yazar, kapak ve özet görsellerini çizer, konuyu doğru bölüme açar. Onaylı ya da kendiliğinden yayın.",
-    "version_id": 1060170,
-    "version_string": "1.6.1",
+    "version_id": 1060270,
+    "version_string": "1.6.2",
     "dev": "Tek Bilgin",
-    "dev_url": "",
+    "dev_url": "https://www.tkbilgin.com/",
     "faq_url": "",
-    "support_url": "",
-    "extra_urls": [],
+    "support_url": "https://www.tkbilgin.com/forum/",
+    "extra_urls": [
+        [
+            "Tek Bilgin",
+            "https://www.tkbilgin.com/"
+        ]
+    ],
     "require": {
         "XF": [
             2030000,

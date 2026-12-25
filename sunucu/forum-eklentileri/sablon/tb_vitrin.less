@@ -32,7 +32,7 @@
 .tbv-l > li:last-child { border-bottom-color: transparent; }
 <xf:if is="property('tbVSerit')">.tbv-l > li:nth-child(even) { background: @xf-tbVSeritRenk; }</xf:if>
 .tbv-l--uye > li { grid-template-columns: {{ property('tbVResimBoy') + 12 }}px minmax(0, 1fr) 70px 70px; }
-.tbv-l .tbv-a { position: relative; display: flex; align-items: center; justify-content: center; padding-top: 1px; padding-bottom: 1px; .avatar { width: {{ property('tbVResimBoy') }}px; height: {{ property('tbVResimBoy') }}px; font-size: max(8px, {{ property('tbVResimBoy') - 9 }}px); line-height: 1; } .tbv-k { position: absolute; right: 2px; bottom: 0; width: 13px; height: 13px; font-size: 8px; } }
+.tbv-l .tbv-a { position: relative; display: flex; align-items: center; justify-content: center; padding-top: 1px; padding-bottom: 1px; .avatar { width: {{ property('tbVResimBoy') }}px; height: {{ property('tbVResimBoy') }}px; font-size: max(8px, {{ property('tbVResimBoy') - 9 }}px); line-height: 1; }}
 .tbv-o { position: absolute; left: 4px; bottom: 1px; width: 8px; height: 8px; border-radius: 50%; background: #3f9b2f; box-shadow: 0 0 0 1px @xf-contentBg; }
 .tbv-b { align-self: center; > a, > .username { .m-overflowEllipsis(); display: block; line-height: 17px; } }
 .tbv-m { display: none; color: @xf-textColorMuted; font-size: 11px; .m-overflowEllipsis(); }

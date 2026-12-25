@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="alert_user_tb_bot_onay" version_id="1060170" version_string="1.6.1"><![CDATA[Yeni konu hazır, onayını bekliyor: <a href="{$xf.options.boardUrl}/admin.php?tb-bot/{$alert.extra_data.is_id}/onizle" class="fauxBlockLink-blockLink">{$alert.extra_data.baslik}</a>]]></template>
-  <template type="public" title="alert_thread_tb_bot_yayin" version_id="1060170" version_string="1.6.1"><![CDATA[Yeni konu yayınlandı: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a>]]></template>
-  <template type="public" title="push_user_tb_bot_onay" version_id="1060170" version_string="1.6.1"><![CDATA[Yeni konu hazır, onayını bekliyor: {$alert.extra_data.baslik}
+  <template type="public" title="alert_user_tb_bot_onay" version_id="1060270" version_string="1.6.2"><![CDATA[Yeni konu hazır, onayını bekliyor: <a href="{$xf.options.boardUrl}/admin.php?tb-bot/{$alert.extra_data.is_id}/onizle" class="fauxBlockLink-blockLink">{$alert.extra_data.baslik}</a>]]></template>
+  <template type="public" title="alert_thread_tb_bot_yayin" version_id="1060270" version_string="1.6.2"><![CDATA[Yeni konu yayınlandı: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a>]]></template>
+  <template type="public" title="push_user_tb_bot_onay" version_id="1060270" version_string="1.6.2"><![CDATA[Yeni konu hazır, onayını bekliyor: {$alert.extra_data.baslik}
 <push:url>{$xf.options.boardUrl}/admin.php?tb-bot/{$alert.extra_data.is_id}/onizle</push:url>]]></template>
-  <template type="public" title="push_thread_tb_bot_yayin" version_id="1060170" version_string="1.6.1"><![CDATA[Yeni konu yayınlandı: {$content.title}
+  <template type="public" title="push_thread_tb_bot_yayin" version_id="1060270" version_string="1.6.2"><![CDATA[Yeni konu yayınlandı: {$content.title}
 <push:url>{{ link('canonical:threads', $content) }}</push:url>]]></template>
-  <template type="admin" title="tb_bot_yonet" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>Konu Botu</xf:title>
+  <template type="admin" title="tb_bot_yonet" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>Konu Botu</xf:title>
 <xf:pageaction>
 	<div class="buttonGroup">
 		<xf:button href="{{ link('tb-bot/add') }}" icon="add" overlay="true">Kaynak ekle</xf:button>
@@ -125,7 +125,7 @@
 <style>
 .tbb-o{display:grid;grid-template-columns:repeat(4,1fr)}.tbb-o div{padding:12px 6px;text-align:center;border-right:1px solid rgba(128,128,128,.22);border-bottom:1px solid rgba(128,128,128,.22)}.tbb-o div:last-child{border-right:0}.tbb-o b{display:block;font-size:22px;line-height:1.25}.tbb-o span{font-size:13px;opacity:.75}.tbb-dikkat b{color:#c2570a}
 .tbb-d{display:grid;gap:12px;padding:12px 15px}.tbb-d p{margin:0}
-.tbb-s{display:flex;flex-wrap:wrap;gap:6px}.tbb-s span{padding:3px 9px;border:1px solid rgba(128,128,128,.4);border-radius:4px;font-variant-numeric:tabular-nums}.tbb-s .tbb-s--tamam{border-color:#1b7a2b;background:rgba(27,122,43,.13)}.tbb-s .tbb-s--gecti{opacity:.5}.tbb-s .tbb-s--sirada{border-color:#1f73b7;background:#1f73b7;color:#fff}
+.tbb-s{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:4px}.tbb-s span{flex:0 0 auto}.tbb-s span{padding:3px 9px;border:1px solid rgba(128,128,128,.4);border-radius:4px;font-variant-numeric:tabular-nums}.tbb-s .tbb-s--tamam{border-color:#1b7a2b;background:rgba(27,122,43,.13)}.tbb-s .tbb-s--gecti{opacity:.5}.tbb-s .tbb-s--sirada{border-color:#1f73b7;background:#1f73b7;color:#fff}
 .tbb-t{display:flex;overflow-x:auto;border-bottom:1px solid rgba(128,128,128,.22)}.tbb-t a{padding:10px 15px;white-space:nowrap;border-bottom:3px solid transparent}.tbb-t a[aria-current]{border-color:#e8890c;font-weight:700}
 .tbb-i{padding:12px 15px;border-top:1px solid rgba(128,128,128,.22)}.block-header+.tbb-i,.tbb-t+.tbb-i{border-top:0}.tbb-kapali .tbb-b,.tbb-kapali .tbb-m{opacity:.55}
 .tbb-b{font-size:16px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.tbb-m{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:4px;font-size:13px;opacity:.85;overflow-wrap:anywhere}
@@ -135,7 +135,7 @@
 @media (max-width:480px){.tbb-a{gap:6px}.tbb-a .button{padding-left:9px;padding-right:9px}.tbb-o{grid-template-columns:repeat(2,1fr)}.tbb-o div:nth-child(2){border-right:0}}
 </style>
 ]]></template>
-  <template type="admin" title="tb_bot_kaynak" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>{{ $k.isInsert() ? 'Kaynak ekle' : 'Kaynağı düzenle: ' . $k.baslik }}</xf:title>
+  <template type="admin" title="tb_bot_kaynak" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>{{ $k.isInsert() ? 'Kaynak ekle' : 'Kaynağı düzenle: ' . $k.baslik }}</xf:title>
 <xf:form action="{{ link('tb-bot/save', $k) }}" class="block" ajax="true">
 	<div class="block-container">
 		<div class="block-body">
@@ -150,7 +150,7 @@
 	</div>
 </xf:form>
 ]]></template>
-  <template type="admin" title="tb_bot_onizle" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>Önizleme</xf:title>
+  <template type="admin" title="tb_bot_onizle" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>Önizleme</xf:title>
 <xf:breadcrumb href="{{ link('tb-bot') }}">Konu Botu</xf:breadcrumb>
 <xf:if is="$is.asama == 'onayda'">
 <xf:form action="{{ link('tb-bot/yayinla', {'kaynak_id': $is.is_id}) }}" class="block" id="tbbf">
@@ -171,7 +171,7 @@
 <xf:if is="$is.asama == 'onayda'"><div class="tbb-a tbb-a--son"><button type="submit" form="tbbf" class="button button--cta">Yayınla</button></div></xf:if>
 <style>.tbb-a{display:flex;align-items:center;gap:8px;padding:12px 15px;border-top:1px solid rgba(128,128,128,.22)}.tbb-a--son{padding:0;border:0}.tbb-a .button{min-height:38px;white-space:nowrap}.tbb-a .tbb-sil{margin-left:auto}</style>
 ]]></template>
-  <template type="admin" title="tb_bot_sil" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>Sil</xf:title>
+  <template type="admin" title="tb_bot_sil" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>Sil</xf:title>
 <xf:form action="{{ $is ? link('tb-bot/reddet', {'kaynak_id': $is.is_id}) : link('tb-bot/temizle') }}" class="block" ajax="true">
 	<div class="block-container">
 		<div class="block-body"><xf:inforow rowtype="confirm"><xf:if is="$is">Bu kayıt silinsin mi?<br /><strong>{{ $is.baslik ?: $is.kaynak_baslik }}</strong><xf:if is="$is.asama == 'onayda'"><br />Yedi gün içinde "Silinen" listesinden geri alabilirsiniz.</xf:if><xf:else />Atlanan {$hepsi|number} kaydın hepsi silinsin mi?</xf:if><br />Bot aynı yazıyı yeniden almaz.</xf:inforow></div>
@@ -179,7 +179,7 @@
 	</div>
 </xf:form>
 ]]></template>
-  <template type="admin" title="tb_bot_bolum" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>Kategoriler: {$k.baslik}</xf:title>
+  <template type="admin" title="tb_bot_bolum" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>Kategoriler: {$k.baslik}</xf:title>
 <xf:breadcrumb href="{{ link('tb-bot') }}">Konu Botu</xf:breadcrumb>
 <xf:if is="$liste is empty">
 	<div class="blockMessage blockMessage--error"><xf:if is="$engel">Bu site botları geri çeviriyor ({$kod}), bu yüzden bölümleri de yazıları da okunamıyor. Beğendiğiniz bir yazıyı kendi tarayıcınızda açıp metnini "Bağlantıdan hazırla" sayfasına yapıştırabilirsiniz.<xf:else />Bu sitenin kategori listesi okunamadı. Kaynak RSS ile çalışıyorsa bütün yazıları okunur.</xf:if></div>
@@ -199,7 +199,7 @@
 <script>document.getElementById('tbbAra').addEventListener('input',function(){var a=this.value.toLocaleLowerCase('tr').trim();document.querySelectorAll('.tbb-c').forEach(function(e){e.hidden=a!==''&&e.children[1].textContent.toLocaleLowerCase('tr').indexOf(a)<0})});document.getElementById('tbbAra').addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()})</script>
 </xf:if>
 ]]></template>
-  <template type="admin" title="tb_bot_ver" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>Bağlantıdan hazırla</xf:title>
+  <template type="admin" title="tb_bot_ver" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>Bağlantıdan hazırla</xf:title>
 <xf:breadcrumb href="{{ link('tb-bot') }}">Konu Botu</xf:breadcrumb>
 <xf:form action="{{ link('tb-bot/ver') }}" class="block" ajax="true">
 	<div class="block-container">
@@ -213,14 +213,14 @@
 	</div>
 </xf:form>
 ]]></template>
-  <template type="admin" title="tb_bot_hedef_tur" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>Paylaşım hedefi ekle</xf:title>
+  <template type="admin" title="tb_bot_hedef_tur" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>Paylaşım hedefi ekle</xf:title>
 <div class="block"><div class="block-container"><ul class="blockLinkList">
 	<xf:foreach loop="$turler" key="$k" value="$ad">
 		<li><a href="{{ link('tb-bot/hedef-ekle', null, {'tur': $k}) }}">{$ad}</a></li>
 	</xf:foreach>
 </ul></div></div>
 ]]></template>
-  <template type="admin" title="tb_bot_hedef_form" version_id="1060170" version_string="1.6.1"><![CDATA[<xf:title>{{ $h.isInsert() ? 'Hedef ekle: ' . $turAd : 'Hedefi düzenle: ' . $h.baslik }}</xf:title>
+  <template type="admin" title="tb_bot_hedef_form" version_id="1060270" version_string="1.6.2"><![CDATA[<xf:title>{{ $h.isInsert() ? 'Hedef ekle: ' . $turAd : 'Hedefi düzenle: ' . $h.baslik }}</xf:title>
 <xf:form action="{{ link('tb-bot/hedef-kaydet', $h) }}" class="block" ajax="true">
 	<div class="block-container"><div class="block-body">
 		<xf:hiddenval name="tur" value="{$h.tur}" />

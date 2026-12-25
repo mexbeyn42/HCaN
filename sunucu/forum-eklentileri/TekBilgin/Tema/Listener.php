@@ -14,6 +14,29 @@ class Listener
 		Stil::tamamla($app, $response);
 	}
 
+	public static function marka(\XF\App $app, \XF\Http\Response &$response)
+	{
+		Marka::ekle($app, $response);
+	}
+
+	/** Çevrim içi listesindeki cihaz simgeleri */
+	public static function ziyaretci(\XF\App $app)
+	{
+		if (!empty($app->options()->tbCihaz))
+		{
+			Cihaz::ziyaretci($app);
+		}
+	}
+
+	public static function uye(\XF\Entity\User &$visitor)
+	{
+		if ($visitor->user_id && !empty(\XF::options()->tbCihaz))
+		{
+			// Olay anında ziyaretçi henüz yerine konmamıştır
+			\XF::runOnce('tbCihaz', fn() => Cihaz::uye($visitor));
+		}
+	}
+
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
 		$dene = function (\Closure $f, $bos)
@@ -56,6 +79,8 @@ class Listener
 			$escape = false;
 			return $dene(fn() => preg_replace_callback('~<div class="block-container">(\s*<h3 class="block-minorHeader">)(.*?)(</h3>)~s', fn($m) => '<div class="block-container tby">' . $m[1] . $m[2] . '<button type="button" class="tby-d" aria-label="' . htmlspecialchars(trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8'))) . ': aç veya kapat" data-xf-click="toggle" data-target="&lt; .tby"></button>' . $m[3], (string) $html) ?? $html, $html);
 		});
+		$templater->addFunction('tb_cihaz', fn($t, &$escape, $uye) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::bul((int) $uye), []));
+		$templater->addFunction('tb_cihazlar', fn($t, &$escape) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::toplam(), []));
 		$templater->addFunction('tb_seo_ana', fn($t, &$escape, $a) => $dene(fn() => Seo::ana($a), []));
 		$templater->addFunction('tb_seo_bolum', fn($t, &$escape, $b, $k) => $dene(fn() => Seo::bolum($b, $k), []));
 	}

@@ -49,7 +49,7 @@ Kurallar:
 - bolumler: 5-8 bölüm. Adım adım işlem varsa "adimlar" parçası kullan, her adım tam bir cümle olsun. Veri kaybı, garanti ya da kilitlenme riski varsa "uyari" ekle. Karşılaştırılacak bilgi varsa "tablo" kullan (sutunlar ve satirlar dolu olsun). Komutlar "kod" parçasında, metin alanında.
 - bilgi: konuyu özetleyen 3-6 satırlık kısa tablo (örneğin Zorluk, Gerekenler, Desteklenen sürüm). Yalnız kaynaktan bilinenler.
 - kapak: kapak resmine yazılacak en çok 40 karakterlik kısa başlık. kartlar: 1 ya da 2 özet resim; her birinde 3-6 madde, her madde en çok 55 karakter, işaretsiz düz yazı; bolum_sirasi resmin konacağı bölümün sırası (1'den başlar).
-- sss: 3-4 gerçekçi soru ve kısa cevap. etiketler: 4 kısa etiket, küçük harf, insanların arayacağı sözler.
+- sss: 3-4 gerçekçi soru ve kısa cevap. etiketler: 5 arama ifadesi, küçük harf, doğru Türkçe harflerle, her biri 2-5 sözcük ve en çok 45 harf. Konunun tam işini anlatsın, insanların Google'a yazdığı gibi olsun (örnek: "samsung boot loop çözümü", "telefon logoda kaldı", "galaxy s24 recovery moduna alma"). "android", "samsung", "yazılım", "rehber" gibi tek başına genel söz yazma, birbirinin aynısı olmasın.
 - onek ve bolum: verilen listelerden konuya en uygun numara; uygun ön ek yoksa 0.
 - dosyalar: kaynaktaki bağlantılardan, işlem için gereken ve github.com üzerinde yayınlanan araçların numaraları (en çok 2). Yoksa boş.
 - "Forumda zaten olan konular" listesinde aynı işi aynı cihaz, program ya da konu için anlatan bir başlık varsa (sözleri farklı olsa da) uygun=false yap, neden alanına "Forumda var: " ve o başlığı yaz. Yalnız aynı markadan ya da genel alandan olması aynı konu demek değildir; başka model, sürüm ailesi ya da başka işlem ayrı konudur.

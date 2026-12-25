@@ -172,6 +172,9 @@ T_DEG = [
     deg('tb_istatistik', 'widget_forum_statistics', '#^.*$#s', '<xf:macro id="tb_tema_ek::cevrim" arg-w="{$widget}" arg-s="{$forumStatistics}" />', 'preg_replace', 1000),
     deg('tb_mod_kaldir', 'PAGE_CONTAINER', '#<xf:if is="\\$xf\\.visitor\\.is_moderator">\\s*<xf:set var="\\$tbIs".*?<!--\\[XF:mod_tools_menu:bottom\\]-->\\s*</div>\\s*</div>\\s*</xf:if>#s', '', 'preg_replace', 1000),
     deg('tb_mod_rozet', 'PAGE_CONTAINER', '#(p-nav-menuTrigger"[^>]*>\\s*<i aria-hidden="true"></i>)#s', '$1<xf:macro id="tb_tema_mod::rozet" />', 'preg_replace', 1000),
+    deg('tb_cihaz_kutu', 'widget_members_online', '#<li>(<xf:username user="\\$user" rich="true" class="\\{\\{ !\\$user\\.visible)#', '<li><xf:macro id="tb_cihaz::uye" arg-uye="{$user.user_id}" />$1', 'preg_replace', 1000),
+    deg('tb_cihaz_toplam', 'widget_members_online', '#<div class="block-footer">\\s*<span class="block-footer-counter">\\{\\{ phrase\\(\'online_now#', '<xf:macro id="tb_cihaz::toplam" />$0', 'preg_replace', 1000),
+    deg('tb_cihaz_sayfa', 'online_list', '<h3 class="contentRow-header"><xf:username user="$activity.User" rich="true" /></h3>', '<h3 class="contentRow-header"><xf:macro id="tb_cihaz::uye" arg-uye="{$activity.user_id}" /><xf:username user="$activity.User" rich="true" /></h3>', 'str_replace', 1000),
     deg('tb_mod_menu', 'PAGE_CONTAINER', '<div class="js-offCanvasNavTarget"></div>', '<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div><xf:macro id="tb_tema_mod::kapali" />', 'str_replace', 1000),
     deg('tb_mod_ust', 'PAGE_CONTAINER', '#(<ul class="p-nav-list js-offCanvasNavSource">.*?)(</ul>)#s', '$1<xf:macro id="tb_tema_mod::ust" />$2', 'preg_replace', 1000),
     deg('tb_cerceve', 'message_macros', '#<xf:avatar user="\\$user" size="(m|s)" defaultname="\\{\\$fallbackName\\}"#', '$0 class="{{ tb_cerceve($user) }}"', 'preg_replace', 1000),
@@ -182,8 +185,8 @@ T_DEG = [
 ]
 S = 'TekBilgin\\%s\\Listener'
 E = {
- 'Tema': dict(ad='Tek Tema', ac='Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.', simge='fa-palette', renk=('palette', '#1b3558'), dinle='sablon', dinle2=[('app_complete', 'baglanti', ''), ('app_pub_complete', 'stil', '')],
-   sab=['tb_tema.less', 'tb_tema_ek.html', 'tb_tema_mod.html', 'tb_alt.html'], deg=T_DEG, oz=T_OZ, ayar=[('tbPaylas', 'onoff', 'boolean', '1', '', 'Paylaşım resmi', 'Konu bağlantısı WhatsApp, Facebook ya da X\'te paylaşılınca çıkan resim ilk mesajdan seçilir.'),
+ 'Tema': dict(ad='Tek Tema', ac='Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.', simge='fa-palette', renk=('palette', '#1b3558'), dinle='sablon', dinle2=[('app_complete', 'baglanti', ''), ('app_pub_complete', 'stil', ''), ('app_pub_complete', 'marka', ''), ('app_setup', 'ziyaretci', 'XF\\Pub\\App'), ('visitor_setup', 'uye', '')],
+   sab=['tb_tema.less', 'tb_cihaz.html', 'tb_tema_ek.html', 'tb_tema_mod.html', 'tb_alt.html'], deg=T_DEG, oz=T_OZ, ayar=[('tbCihaz', 'onoff', 'boolean', '1', '', 'Çevrim içi üyelerin cihazı görünsün', 'Android, iPhone, Windows gibi. Yalnız sunucu belleğinde tutulur.'), ('tbPaylas', 'onoff', 'boolean', '1', '', 'Paylaşım resmi', 'Konu bağlantısı WhatsApp, Facebook ya da X\'te paylaşılınca çıkan resim ilk mesajdan seçilir.'),
      ('tbPaylasResim', 'textbox', 'string', 'https://www.tkbilgin.com/wp-content/uploads/2026/12/tekbilgin-kapak.webp', '', 'Yedek paylaşım resmi', 'Konuda uygun resim yoksa bu kullanılır. En iyi boy 1200 x 630.'),
      ('tbPaylasEn', 'spinbox', 'positive_integer', '200', 'min=0\nmax=1200\nstep=50', 'En az genişlik (piksel)', 'Bundan küçük ekler paylaşım resmi olmaz.'),
      ('tbPaylasDis', 'onoff', 'boolean', '1', '', 'Başka siteden gelen resim de olsun', 'Haberlerde kaynağın resmi kullanılır.'),
@@ -285,7 +288,6 @@ V_OZ = [
     ('tbVResim', 'boolean', True, 'Üye resmi', '', 'VitSutun'),
     ('tbVResimBoy', 'number', 25, 'Üye resminin boyu (piksel)', '', 'VitSutun'),
     ('tbVOnline', 'boolean', False, 'Çevrim içi noktası', 'Üye resmi açıkken çalışır.', 'VitSutun'),
-    ('tbVKendi', 'boolean', True, 'Üyenin yazdığı konularda küçük resmi', 'Üye resmi açıkken çalışır.', 'VitSutun'),
     ('tbVSonYazan', 'boolean', False, 'Son yazan', '', 'VitSutun'),
     ('tbVBolum', 'boolean', True, 'Bölüm adı', '', 'VitSutun'),
     ('tbVBolumEn', 'number', 163, 'Bölüm adının genişliği (piksel)', '', 'VitSutun'),
@@ -385,13 +387,36 @@ E['Dil'] = dict(ad='Tek Dil', ac='Her konunun üstünde Türkçe ve English sekm
     ('tbDlOto', 'onoff', 'boolean', '1', '', 'Yurt dışından gelene İngilizce açılsın', 'Türkiye, Kıbrıs, Azerbaycan, Kazakistan, Kırgızistan, Özbekistan ve Türkmenistan ile cihaz dili Türkçe olanlarda Türkçe açılır. Botlara her zaman Türkçe gösterilir. Ziyaretçinin seçtiği dil hatırlanır.'),
     ('tbDlGunluk', 'spinbox', 'positive_integer', '200', 'min=1\nmax=5000', 'Günde en çok kaç konu çevrilsin', 'Hazır çeviriler bu sınıra girmez.'),
     ('tbDlOnce', 'spinbox', 'positive_integer', '1', 'min=0\nmax=5', 'Saatte kaç konu önceden hazırlansın', 'En çok okunan konulardan başlanır. 0 yazılırsa yalnız istenen konular çevrilir.')])
+E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız kalan sorulara forumun kendi konularına dayanarak cevap yazar, ekran görüntüsünü okur, adıyla çağrılınca devam eder ve yeni üyelerin reklam ya da hakaret içeren mesajlarını yetkililere bildirir.', simge='fa-robot', renk=('bot', '#5b3fd1'),
+  dinle='sablon', dinle2=[('entity_post_save', 'mesaj', 'XF\\Entity\\Post')], sab=['tb_asistan_rozet.html', 'tb_asistan.less'], asab=['tb_asistan.html'],
+  deg=[deg('tb_asistan_rozet', 'message_macros', r'#<xf:userbanners user="\$user" tag="div" class="message-userBanner"[^\n]*/>#', '$0\n\t\t\t<xf:include template="tb_asistan_rozet" />', 'preg_replace', 1100)],
+  rota=[('admin', 'tb-asistan', ':int<is_id,title>/', 'TekBilgin\\Asistan:Asistan', 'tbAsistan')], nav=[('tbAsistan', 'content', 14, 'tb-asistan', 'fa-robot', 'option', 'Yapay Asistan')],
+  ayar=[('tbAsAcik', 'onoff', 'boolean', '1', '', 'Asistan açık olsun', 'Gemini anahtarını Konu Botu ayarlarından alır.'),
+    ('tbAsKonu', 'onoff', 'boolean', '1', '', 'Cevapsız sorulara cevap yazsın', 'Yönetimin ve Konu Botu’nun açtığı konulara yazmaz.'),
+    ('tbAsBekle', 'spinbox', 'positive_integer', '10', 'min=0\nmax=1440', 'Kaç dakika beklesin', 'Bu sürede bir üye cevap verirse asistan yazmaz.'),
+    ('tbAsCagri', 'onoff', 'boolean', '1', '', 'Çağrılınca cevap versin', 'Mesajda @ ile adı yazılırsa ya da cevabı alıntılanırsa.'),
+    ('tbAsYayin', 'radio', 'string', 'oto', 'oto=Hemen yayınlansın\nonay=Önce ben onaylayayım', 'Cevaplar', 'Onay bekleyenler Yapay Asistan sayfasında durur.'),
+    ('tbAsEmin', 'spinbox', 'positive_integer', '65', 'min=0\nmax=100', 'En az ne kadar emin olsun', 'Altında kalırsa cevap yazmaz.'),
+    ('tbAsResim', 'onoff', 'boolean', '1', '', 'Ekran görüntülerini okusun', 'Mesaja eklenen en çok iki resim.'),
+    ('tbAsAd', 'textbox', 'string', 'Tek Asistan', '', 'Asistanın adı', 'Üyelik gerekmez, cevaplarda bu ad yazar.'),
+    ('tbAsHesap', 'username', 'string', '', '', 'Üye hesabıyla yazsın (isteğe bağlı)', 'Boş kalırsa yukarıdaki adla yazar.'),
+    ('tbAsBolum', 'textbox', 'string', '', '', 'Yalnız bu bölümler', 'Bölüm numaraları, virgülle. Boşsa bütün bölümler.'),
+    ('tbAsHaric', 'textbox', 'string', '2,3,4,12,54,89,90,91', '', 'Karışmayacağı bölümler', 'Bölüm numaraları, virgülle.'),
+    ('tbAsGunluk', 'spinbox', 'positive_integer', '40', 'min=1\nmax=1000', 'Günde en çok kaç cevap', ''),
+    ('tbAsKonuSinir', 'spinbox', 'positive_integer', '5', 'min=1\nmax=50', 'Bir konuda günde en çok kaç cevap', ''),
+    ('tbAsKisiSinir', 'spinbox', 'positive_integer', '8', 'min=1\nmax=100', 'Bir üyeye günde en çok kaç cevap', ''),
+    ('tbAsDenet', 'onoff', 'boolean', '1', '', 'Yeni üyelerin mesajlarını denetlesin', 'Reklam, hakaret ve zararlı paylaşımı yetkililere rapor eder. Mesajı silmez.'),
+    ('tbAsDenetSinir', 'spinbox', 'positive_integer', '20', 'min=1\nmax=1000', 'Kaç mesaja kadar yeni üye sayılsın', ''),
+    ('tbAsDenetEsik', 'spinbox', 'positive_integer', '80', 'min=30\nmax=100', 'Rapor için en az puan', ''),
+    ('tbAsModel', 'textbox', 'string', 'gemini-3.5-flash, gemini-3.5-flash-lite', '', 'Cevap modelleri', 'Sırayla denenir.'),
+    ('tbAsDenetModel', 'textbox', 'string', 'gemini-3.5-flash-lite, gemini-3.5-flash', '', 'Denetim modelleri', '')])
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1050170, '1.5.1'), 'Tema': (1060370, '1.6.3'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060170, '1.6.1'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1')}
+SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1060070, '1.6.0'), 'Tema': (1070170, '1.7.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060270, '1.6.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1000070, '1.0.0')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
-    json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
+    json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='https://www.tkbilgin.com/', faq_url='', support_url='https://www.tkbilgin.com/forum/', extra_urls=[['Tek Bilgin', 'https://www.tkbilgin.com/']], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
     def veri(ad, l):
         if l: open(f'{y}_data/{ad}.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<{ad}>\n' + '\n'.join(l) + f'\n</{ad}>\n')
     veri('templates', [f'  <template type="public" title="{s.removesuffix(".html")}" {surum}>{cd(sab(s))}</template>' for s in e.get('sab', [])] + [f'  <template type="admin" title="{s.removesuffix(".html")}" {surum}>{cd(sab("admin/" + s))}</template>' for s in e.get('asab', [])])

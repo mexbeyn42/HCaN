@@ -71,7 +71,6 @@ class Liste
 		{
 			$with[] = 'Read|' . $visitor->user_id;
 			$with[] = 'Forum.Read|' . $visitor->user_id;
-			$with[] = 'UserPosts|' . $visitor->user_id;
 		}
 		$r = [];
 		// Görülemeyen konu çıkarsa eksik kalan yer sıradaki adaylarla doldurulur
@@ -131,6 +130,9 @@ class Liste
 				case 'cok_tepki': $q = "$bas AND t.first_post_reaction_score > 0$once$k ORDER BY t.first_post_reaction_score DESC, t.thread_id DESC"; break;
 				case 'cok_okunan': $q = "$bas AND t.view_count > 1$once$k ORDER BY t.view_count DESC, t.thread_id DESC"; break;
 				case 'one_cikan': $q = "SELECT t.thread_id FROM xf_featured_content f INNER JOIN xf_thread t ON t.thread_id = f.content_id WHERE f.content_type = 'thread' AND f.content_visible = 1$k ORDER BY f.feature_date DESC"; break;
+				case 'sabit': $q = "$bas AND t.sticky = 1$k ORDER BY t.last_post_date DESC"; break;
+				case 'cok_indirilen':
+					$q = "SELECT t.thread_id FROM xf_attachment a INNER JOIN xf_attachment_data d ON d.data_id = a.data_id AND d.width = 0 INNER JOIN xf_post p ON p.post_id = a.content_id AND p.message_state = 'visible' INNER JOIN xf_thread t ON t.thread_id = p.thread_id WHERE a.content_type = 'post' AND a.view_count > 0$once$k GROUP BY t.thread_id ORDER BY SUM(a.view_count) DESC, t.thread_id DESC"; break;
 				case 'gundem':
 					$g = $t - ($gun ?: 7) * 86400;
 					$q = "$bas AND t.last_post_date > $g AND t.post_date > $g$k ORDER BY t.view_count + 15 * t.reply_count + 10 * t.first_post_reaction_score DESC, t.thread_id DESC"; break;
@@ -173,8 +175,12 @@ class Liste
 
 	protected static function uyeler(string $tur, int $adet): array
 	{
-		$alan = $tur === 'uye_tepki' ? 'reaction_score' : 'message_count';
-		$id = self::sakla("$tur$adet", 900, fn() => self::sayilar("SELECT user_id FROM xf_user WHERE user_state = 'valid' AND is_banned = 0 AND $alan > 0 ORDER BY $alan DESC LIMIT $adet"));
+		$iyi = "user_state = 'valid' AND is_banned = 0";
+		$alan = ['uye_tepki' => 'reaction_score', 'uye_yeni' => 'register_date'][$tur] ?? 'message_count';
+		$q = $tur === 'uye_ay'
+			? 'SELECT u.user_id FROM (SELECT user_id, COUNT(*) AS n FROM xf_post WHERE post_date > ' . (\XF::$time - 30 * 86400) . " AND user_id > 0 AND message_state = 'visible' GROUP BY user_id) p INNER JOIN xf_user u ON u.user_id = p.user_id WHERE $iyi ORDER BY p.n DESC, u.user_id LIMIT $adet"
+			: "SELECT user_id FROM xf_user WHERE $iyi AND $alan > 0 ORDER BY $alan DESC LIMIT $adet";
+		$id = self::sakla("$tur$adet", 900, fn() => self::sayilar($q));
 		return $id ? \XF::em()->findByIds('XF:User', $id, ['Profile', 'Option'])->sortByList($id)->filter(fn(Entity $u) => !\XF::visitor()->isIgnoring($u->user_id))->toArray() : [];
 	}
 

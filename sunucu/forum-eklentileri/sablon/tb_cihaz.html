@@ -1,0 +1,2 @@
+<xf:macro id="uye" arg-uye="!"><xf:set var="$c" value="{{ tb_cihaz($uye) }}" /><xf:if is="$c"><i class="tbch tbch--{$c.kod}" role="img" title="{$c.ad}" aria-label="{$c.ad}"></i></xf:if></xf:macro>
+<xf:macro id="toplam"><xf:set var="$l" value="{{ tb_cihazlar() }}" /><xf:if is="$l is not empty"><div class="block-row block-row--minor tbch-l"><xf:foreach loop="$l" value="$c"><span title="{$c.ad}"><i class="tbch tbch--{$c.kod}" aria-hidden="true"></i>{$c.ad} <b>{$c.sayi|number}</b></span></xf:foreach></div></xf:if></xf:macro>

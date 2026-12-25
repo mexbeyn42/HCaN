@@ -8,15 +8,15 @@ class Gemini
 	public static int $deneme = 0;
 
 	/** @return array{0:?array,1:string} çözülmüş JSON ve hata yazısı */
-	public static function yazi(string $talimat, string $istek, array $sema): array
+	public static function yazi(string $talimat, string $istek, array $sema, array $ek = [], string $model = ''): array
 	{
 		$hata = 'Model yok';
 		$bas = microtime(true);
-		foreach (self::modeller() AS $m)
+		foreach (self::modeller($model) AS $m)
 		{
 			$g = [
 				'systemInstruction' => ['parts' => [['text' => $talimat]]],
-				'contents' => [['role' => 'user', 'parts' => [['text' => $istek]]]],
+				'contents' => [['role' => 'user', 'parts' => array_merge($ek, [['text' => $istek]])]],
 				'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 48000, 'thinkingConfig' => ['thinkingLevel' => 'low']],
 			];
 			[$kod, $j, $h] = self::cagir($m, $g, 110);
@@ -68,9 +68,9 @@ class Gemini
 		return null;
 	}
 
-	protected static function modeller(): array
+	protected static function modeller(string $model = ''): array
 	{
-		$l = array_values(array_filter(array_map('trim', preg_split('~[\s,]+~', (string) (\XF::options()->tbKbModel ?? '')))));
+		$l = array_values(array_filter(array_map('trim', preg_split('~[\s,]+~', trim($model) !== '' ? $model : (string) (\XF::options()->tbKbModel ?? '')))));
 		$n = $l ? self::$deneme % count($l) : 0;
 		return array_merge(array_slice($l, $n), array_slice($l, 0, $n));
 	}

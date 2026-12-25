@@ -3,4 +3,7 @@
   <listener event_id="templater_setup" execute_order="10" callback_class="TekBilgin\Tema\Listener" callback_method="sablon" active="1"/>
   <listener event_id="app_complete" execute_order="10" callback_class="TekBilgin\Tema\Listener" callback_method="baglanti" hint="" active="1"/>
   <listener event_id="app_pub_complete" execute_order="10" callback_class="TekBilgin\Tema\Listener" callback_method="stil" hint="" active="1"/>
+  <listener event_id="app_pub_complete" execute_order="10" callback_class="TekBilgin\Tema\Listener" callback_method="marka" hint="" active="1"/>
+  <listener event_id="app_setup" execute_order="10" callback_class="TekBilgin\Tema\Listener" callback_method="ziyaretci" hint="XF\Pub\App" active="1"/>
+  <listener event_id="visitor_setup" execute_order="10" callback_class="TekBilgin\Tema\Listener" callback_method="uye" hint="" active="1"/>
 </code_event_listeners>

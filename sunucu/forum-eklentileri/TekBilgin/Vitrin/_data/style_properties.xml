@@ -93,25 +93,22 @@ yok=Yalnız yazı]]></value_parameters>
   <style_property property_name="tbVOnline" group_name="tbVitrin" title="Çevrim içi noktası" description="Üye resmi açıkken çalışır." property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="280">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbVKendi" group_name="tbVitrin" title="Üyenin yazdığı konularda küçük resmi" description="Üye resmi açıkken çalışır." property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="290">
-    <value><![CDATA[true]]></value>
-  </style_property>
-  <style_property property_name="tbVSonYazan" group_name="tbVitrin" title="Son yazan" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="300">
+  <style_property property_name="tbVSonYazan" group_name="tbVitrin" title="Son yazan" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="290">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbVBolum" group_name="tbVitrin" title="Bölüm adı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="310">
+  <style_property property_name="tbVBolum" group_name="tbVitrin" title="Bölüm adı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="300">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbVBolumEn" group_name="tbVitrin" title="Bölüm adının genişliği (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="VitSutun" display_order="320">
+  <style_property property_name="tbVBolumEn" group_name="tbVitrin" title="Bölüm adının genişliği (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="VitSutun" display_order="310">
     <value><![CDATA[163]]></value>
   </style_property>
-  <style_property property_name="tbVTarih" group_name="tbVitrin" title="Tarih" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="330">
+  <style_property property_name="tbVTarih" group_name="tbVitrin" title="Tarih" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="320">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbVCevap" group_name="tbVitrin" title="Cevap sayısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="340">
+  <style_property property_name="tbVCevap" group_name="tbVitrin" title="Cevap sayısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="330">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbVOkunma" group_name="tbVitrin" title="Okunma sayısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="350">
+  <style_property property_name="tbVOkunma" group_name="tbVitrin" title="Okunma sayısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="VitSutun" display_order="340">
     <value><![CDATA[true]]></value>
   </style_property>
 </style_properties>

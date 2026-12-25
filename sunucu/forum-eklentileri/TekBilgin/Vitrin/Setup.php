@@ -56,7 +56,7 @@ class Setup extends AbstractSetup
 		}
 		if (!$l)
 		{
-			foreach (['yeni_konu', 'yeni_mesaj', 'one_cikan', 'cok_mesaj', 'cok_tepki', 'cok_okunan'] AS $tur)
+			foreach (['yeni_konu', 'yeni_mesaj', 'sabit', 'one_cikan', 'cok_mesaj', 'cok_tepki', 'cok_okunan'] AS $tur)
 			{
 				$l[] = [$tur, Turler::LISTE[$tur][0], Turler::LISTE[$tur][1], 1, []];
 			}
@@ -65,6 +65,26 @@ class Setup extends AbstractSetup
 		{
 			$db->insert('xf_tb_vitrin', ['tur' => $tur, 'baslik' => mb_substr($baslik, 0, 60), 'simge' => mb_substr($simge, 0, 60), 'sira' => ($n + 1) * 10, 'aktif' => $aktif, 'ayar' => json_encode($ayar + Turler::AYAR)]);
 		}
+	}
+
+	public function upgrade1060070Step1()
+	{
+		self::yeniSekmeler();
+	}
+
+	/** 1.6.0 ile gelen sekmeler: yoksa eklenir */
+	public static function yeniSekmeler(): void
+	{
+		$db = \XF::db();
+		foreach (['sabit' => 35, 'cok_indirilen' => 85, 'uye_ay' => 90, 'uye_yeni' => 95] AS $tur => $sira)
+		{
+			if (!$db->fetchOne('SELECT COUNT(*) FROM xf_tb_vitrin WHERE tur = ?', $tur))
+			{
+				$db->insert('xf_tb_vitrin', ['tur' => $tur, 'baslik' => Turler::LISTE[$tur][0], 'simge' => str_replace('fa-', 'fad fa-', Turler::LISTE[$tur][1]), 'sira' => $sira, 'aktif' => 1, 'ayar' => json_encode(Turler::AYAR)]);
+			}
+		}
+		Liste::temizle();
+		\XF::repository('XF:Icon')->enqueueUsageAnalyzer('tb_vitrin');
 	}
 
 	public function postInstall(array &$stateChanges)

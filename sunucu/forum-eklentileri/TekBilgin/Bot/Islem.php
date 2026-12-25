@@ -358,7 +358,8 @@ class Islem
 			$s->logIp(false);
 			$s->setDiscussionState('visible');
 			$sinir = (int) (\XF::options()->tagLength['max'] ?? 0) ?: 60;
-			$s->setTags(array_slice(array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(strtr(trim($e, " #,"), [',' => ' ', 'I' => 'ı', 'İ' => 'i'])), $c['etiketler']), fn($e) => mb_strlen($e) > 1 && mb_strlen($e) <= $sinir))), 0, 5));
+			// Tek sözcüklü genel etiketler alınmaz; eksik kalırsa Tek Etiket başlıktan tamamlar
+			$s->setTags(array_slice(array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(strtr(trim($e, " #,"), [',' => ' ', 'I' => 'ı', 'İ' => 'i'])), $c['etiketler']), fn($e) => mb_strlen($e) > 6 && mb_strlen($e) <= $sinir && preg_match('~\S\s+\S~u', $e)))), 0, 5));
 			if (!$s->validate($hata))
 			{
 				throw new \RuntimeException(implode(' ', array_map('strval', $hata)));
@@ -455,7 +456,7 @@ class Islem
 	}
 
 	/** İç bağlantı adayları: en az iki ortak sözü olan herkese açık konular */
-	protected static function ilgili(string $baslik): array
+	public static function ilgili(string $baslik): array
 	{
 		$a = self::sozler($baslik);
 		$p = [];
@@ -474,7 +475,7 @@ class Islem
 		{
 			if ($t->discussion_state === 'visible' && \XF::asVisitor($misafir, fn() => $t->canView()) && count($l) < 6)
 			{
-				$l[] = ['title' => $t->title, 'adres' => \XF::app()->router('public')->buildLink('canonical:threads', $t)];
+				$l[] = ['id' => $t->thread_id, 'title' => $t->title, 'adres' => \XF::app()->router('public')->buildLink('canonical:threads', $t)];
 			}
 		}
 		return $l;

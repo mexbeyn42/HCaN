@@ -226,6 +226,20 @@ html[data-template="member_view"] .p-body-header { display: none; }
 	.p-body-sidebar .block:has(> .tby) { margin-bottom: 8px; }
 }
 @media (max-width: 800px) { .tbo-i { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+// ---- Çevrim içi olanların cihazı
+.tbch { display: inline-block; width: 15px; height: 15px; margin-right: 4px; vertical-align: -2px; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.tbch-l { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; > span { display: inline-flex; align-items: center; white-space: nowrap; } b { margin-left: 4px; } }
+.tbch--android { color: #2f9e44; -webkit-mask-image: url("{{ base_url('styles/fa/brands/android.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/android.svg') }}"); }
+.tbch--iphone { color: #6b7280; -webkit-mask-image: url("{{ base_url('styles/fa/brands/apple.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/apple.svg') }}"); }
+.tbch--ipad { color: #6b7280; -webkit-mask-image: url("{{ base_url('styles/fa/brands/apple.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/apple.svg') }}"); }
+.tbch--mac { color: #6b7280; -webkit-mask-image: url("{{ base_url('styles/fa/brands/apple.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/apple.svg') }}"); }
+.tbch--windows { color: #1c7ed6; -webkit-mask-image: url("{{ base_url('styles/fa/brands/windows.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/windows.svg') }}"); }
+.tbch--linux { color: #c98a00; -webkit-mask-image: url("{{ base_url('styles/fa/brands/linux.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/linux.svg') }}"); }
+.tbch--chromeos { color: #1c7ed6; -webkit-mask-image: url("{{ base_url('styles/fa/brands/chrome.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/chrome.svg') }}"); }
+.tbch--tv { color: #7048e8; -webkit-mask-image: url("{{ base_url('styles/fa/regular/tv.svg') }}"); mask-image: url("{{ base_url('styles/fa/regular/tv.svg') }}"); }
+.tbch--web { color: #0c8599; -webkit-mask-image: url("{{ base_url('styles/fa/regular/globe.svg') }}"); mask-image: url("{{ base_url('styles/fa/regular/globe.svg') }}"); }
+// Sayfa yenilenirken sağ üstte çıkan mavi kareler görünmesin; üstteki ince çizgi kalır
+.globalAction-block { display: none !important; }
 // ---- Moderasyon
 .tbm-n { display: inline-block; min-width: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: #d3222a; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 // Admin: yazısız, diğer simgelerle aynı ölçü ve hizada

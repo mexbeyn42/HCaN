@@ -1,5 +1,5 @@
 <xf:macro id="satirlar" arg-s="!" arg-l="!">
-<xf:set var="$uye" value="{{ $s.tur == 'uye_mesaj' || $s.tur == 'uye_tepki' }}" />
+<xf:set var="$uye" value="{{ in_array($s.tur, ['uye_mesaj', 'uye_tepki', 'uye_ay', 'uye_yeni']) }}" />
 <xf:if is="$l is empty">
 	<div class="tbv-bos">Burada henüz bir şey yok.</div>
 <xf:elseif is="$uye" />
@@ -8,8 +8,9 @@
 			<li>
 				<span class="tbv-a"><xf:avatar user="$u" size="s" /></span>
 				<span class="tbv-b"><xf:username user="$u" rich="true" /></span>
+				<xf:if is="$s.tur == 'uye_yeni'"><span class="tbv-t" title="Kayıt"><xf:date time="{$u.register_date}" /></span></xf:if>
 				<span class="tbv-n" title="Mesaj">{$u.message_count|number_short}</span>
-				<span class="tbv-n" title="Tepki puanı">{$u.reaction_score|number_short}</span>
+				<xf:if is="$s.tur != 'uye_yeni'"><span class="tbv-n" title="Tepki puanı">{$u.reaction_score|number_short}</span></xf:if>
 			</li>
 		</xf:foreach>
 	</ol>
@@ -23,7 +24,7 @@
 			<xf:set var="$yeni" value="{{ $xf.visitor.user_id && $t.isUnread() }}" />
 			<xf:set var="$on" value="{{ $xf.options.tbVitrinOnizle && $t.canPreview() }}" />
 			<li class="{{ $yeni ? 'is-yeni' : '' }}" data-konu="{$t.thread_id}">
-				<xf:if is="property('tbVResim')"><span class="tbv-a"><xf:avatar user="$t.User" size="s" defaultname="{$t.username}" /><xf:if is="property('tbVOnline') && $t.User && $t.User.isOnline()"><i class="tbv-o" title="Çevrim içi"></i></xf:if><xf:if is="property('tbVKendi') && $t.getUserPostCount()"><xf:avatar user="$xf.visitor" size="xxs" href="" class="tbv-k" title="Bu konuda mesajın var" /></xf:if></span></xf:if>
+				<xf:if is="property('tbVResim')"><span class="tbv-a"><xf:avatar user="$t.User" size="s" defaultname="{$t.username}" /><xf:if is="property('tbVOnline') && $t.User && $t.User.isOnline()"><i class="tbv-o" title="Çevrim içi"></i></xf:if></span></xf:if>
 				<div class="tbv-b">
 					<a href="{{ ($hedef == 'son' && $xf.visitor.user_id) ? link('threads/post', $t, {'post_id': $t.last_post_id}) : (($hedef == 'yeni' && $yeni) ? link('threads/unread', $t) : link('threads', $t)) }}"{{ $t.isSearchEngineIndexable() ? '' : ' rel="nofollow"' }} data-xf-init="{{ $on ? 'preview-tooltip' : '' }}" data-preview-url="{{ $on ? link('threads/preview', $t) : '' }}"><xf:if is="property('tbVOnek')">{{ prefix('thread', $t) }}</xf:if>{$t.title}</a>
 					<xf:if is="property('tbVMobil') == 'iki'"><small class="tbv-m">{$t.Forum.title}<xf:if is="property('tbVCevap')"> · {$t.reply_count|number_short} cevap</xf:if><xf:if is="property('tbVOkunma')"> · {$t.view_count|number_short} okunma</xf:if></small></xf:if>

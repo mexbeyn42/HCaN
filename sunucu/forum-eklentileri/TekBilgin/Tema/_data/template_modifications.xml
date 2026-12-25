@@ -213,6 +213,18 @@
     <find><![CDATA[#(p-nav-menuTrigger"[^>]*>\s*<i aria-hidden="true"></i>)#s]]></find>
     <replace><![CDATA[$1<xf:macro id="tb_tema_mod::rozet" />]]></replace>
   </modification>
+  <modification type="public" template="widget_members_online" modification_key="tb_cihaz_kutu" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<li>(<xf:username user="\$user" rich="true" class="\{\{ !\$user\.visible)#]]></find>
+    <replace><![CDATA[<li><xf:macro id="tb_cihaz::uye" arg-uye="{$user.user_id}" />$1]]></replace>
+  </modification>
+  <modification type="public" template="widget_members_online" modification_key="tb_cihaz_toplam" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<div class="block-footer">\s*<span class="block-footer-counter">\{\{ phrase\('online_now#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_cihaz::toplam" />$0]]></replace>
+  </modification>
+  <modification type="public" template="online_list" modification_key="tb_cihaz_sayfa" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<h3 class="contentRow-header"><xf:username user="$activity.User" rich="true" /></h3>]]></find>
+    <replace><![CDATA[<h3 class="contentRow-header"><xf:macro id="tb_cihaz::uye" arg-uye="{$activity.user_id}" /><xf:username user="$activity.User" rich="true" /></h3>]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_menu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<div class="js-offCanvasNavTarget"></div>]]></find>
     <replace><![CDATA[<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div><xf:macro id="tb_tema_mod::kapali" />]]></replace>
