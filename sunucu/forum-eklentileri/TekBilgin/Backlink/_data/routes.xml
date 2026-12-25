@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="admin" route_prefix="tb-backlink" format=":int&lt;site_id,ad&gt;/" controller="TekBilgin\Backlink:Backlink" context="tbBacklink"/>
+</routes>

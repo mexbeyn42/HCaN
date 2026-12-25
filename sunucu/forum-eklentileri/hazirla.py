@@ -373,10 +373,15 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbModel', 'textbox', 'string', 'gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.7-flash', '', 'Yazı modelleri', 'Sırayla denenir; birinin kotası dolarsa öbürüne geçer.'),
     ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', ''),
     ('tbPayAcik', 'onoff', 'boolean', '0', '', 'Yayınlanan konuları sosyal medyada paylaş', 'Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.')])
+E['Backlink'] = dict(ad='Tek Backlink', ac='Siteye bağlantı alınabilecek kaynaklar, hazır metinler ve alınan bağlantıların takibi. Bağlantının durup durmadığını ve dofollow olup olmadığını haftada bir kendisi denetler, ziyaretçi yollayan siteleri bulur.', simge='fa-link', renk=('milestone', '#7c3aed'),
+  asab=['tb_backlink_yonet.html', 'tb_backlink_form.html'], cron=('tbBacklink', 'TekBilgin\\Backlink\\Cron', 'saat', 17),
+  rota=[('admin', 'tb-backlink', ':int<site_id,ad>/', 'TekBilgin\\Backlink:Backlink', 'tbBacklink')], nav=[('tbBacklink', 'content', 16, 'tb-backlink', 'fa-link', 'option', 'Backlink Takibi')],
+  ayar=[('tbBlGun', 'spinbox', 'positive_integer', '7', 'min=1\nmax=30', 'Bağlantılar kaç günde bir denetlensin', 'Saatte en çok üç bağlantıya bakılır, sunucuya yük olmaz.'),
+    ('tbBlGelen', 'onoff', 'boolean', '1', '', 'Ziyaretçi yollayan siteleri bul', 'Sunucunun erişim günlüğündeki yeni satırlar saatte bir okunur. IP ya da kişisel bilgi saklanmaz.')])
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1050070, '1.5.0'), 'Tema': (1060070, '1.6.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060070, '1.6.0')}
+SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1050170, '1.5.1'), 'Tema': (1060170, '1.6.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060070, '1.6.0'), 'Backlink': (1000070, '1.0.0')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
@@ -411,7 +416,7 @@ for a, e in E.items():
         g = 'tb' + a; veri('option_groups', [f'  <group group_id="{g}" icon="{e["simge"]}" display_order="5010" debug_only="0"/>']); soz['option_group.' + g] = e['ad']; soz['option_group_description.' + g] = e['ac']
         veri('options', [f'  <option option_id="{i}" edit_format="{b}" data_type="{t}" advanced="0">\n    <default_value>{d}</default_value>' + (f'\n    <edit_format_params>{p}</edit_format_params>' if p else '') + f'\n    <relation group_id="{g}" display_order="{(n + 1) * 10}"/>\n  </option>' for n, (i, b, t, d, p, _, _) in enumerate(e['ayar'])])
         for i, _, _, _, _, ad, ac in e['ayar']: soz['option.' + i] = ad; soz['option_explain.' + i] = ac
-    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': saat denetimi' if a == 'Bot' else ': saatlik sayım')
+    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': saat denetimi' if a in ('Bot', 'Backlink') else ': saatlik sayım')
     veri('phrases', [f'  <phrase title="{k}" {surum}>{cd(v)}</phrase>' for k, v in soz.items()])
     if ZIP:
         os.makedirs(ZIP, exist_ok=True)

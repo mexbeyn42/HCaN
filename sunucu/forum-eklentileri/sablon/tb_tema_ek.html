@@ -1,7 +1,7 @@
 <xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
 <xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#{$ad}"></use></svg></xf:macro>
 <xf:macro id="konu" arg-t="!">
-<div class="tbk"><div class="tbk-k"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /></div><div class="tbk-m"><a href="{{ link('threads/post', $t, {'post_id': $t.last_post_id}) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div>
+<div class="tbk"><div class="tbk-k"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /></div><div class="tbk-m"><a href="{{ $xf.visitor.user_id ? link('threads/post', $t, {'post_id': $t.last_post_id}) : link('threads', $t) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div>
 </xf:macro>
 <xf:macro id="sayilar" arg-x="!" arg-id="!">
 <ul class="tbb-s"><li>{{ phrase('threads') }}: <b>{$x.discussion_count|number_short(1)}</b></li><li>{{ phrase('messages') }}: <b>{$x.message_count|number_short(1)}</b></li><li>{{ phrase('views') }}: <b><xf:callback class="TekBilgin\Kalkan\Bolum" method="getOkuma" params="{{ [$id] }}"></xf:callback></b></li></ul>

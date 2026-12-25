@@ -1,0 +1,23 @@
+{
+    "legacy_addon_id": "",
+    "title": "Tek Backlink",
+    "description": "Siteye bağlantı alınabilecek kaynaklar, hazır metinler ve alınan bağlantıların takibi. Bağlantının durup durmadığını ve dofollow olup olmadığını haftada bir kendisi denetler, ziyaretçi yollayan siteleri bulur.",
+    "version_id": 1000070,
+    "version_string": "1.0.0",
+    "dev": "Tek Bilgin",
+    "dev_url": "",
+    "faq_url": "",
+    "support_url": "",
+    "extra_urls": [],
+    "require": {
+        "XF": [
+            2030000,
+            "XenForo 2.3.0+"
+        ],
+        "php": [
+            "8.0.0",
+            "PHP 8.0+"
+        ]
+    },
+    "icon": "simge.png"
+}
