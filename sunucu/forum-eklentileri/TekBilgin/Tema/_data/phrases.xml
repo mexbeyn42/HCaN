@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="tb_tema_toplam" version_id="1030070" version_string="1.3.0"><![CDATA[Kategori toplamı]]></phrase>
+  <phrase title="tb_tema_toplam" version_id="1030070" version_string="1.3.0"><![CDATA[Toplam]]></phrase>
   <phrase title="admin_navigation.tbTema" version_id="1030070" version_string="1.3.0"><![CDATA[Gelişmiş Tema Ayarları]]></phrase>
   <phrase title="admin_navigation.tbTemaOnek" version_id="1030070" version_string="1.3.0"><![CDATA[Ön Ek ve Afiş Ayarları]]></phrase>
   <phrase title="admin_navigation.tbTemaKutu" version_id="1030070" version_string="1.3.0"><![CDATA[Açılır Kutu Ayarları]]></phrase>
@@ -136,4 +136,8 @@
   <phrase title="option_explain.tbRkBirim" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı içi (in-article) birim olmalı.]]></phrase>
   <phrase title="option.tbRkEnAz" version_id="1030070" version_string="1.3.0"><![CDATA[En az kaç harflik yazıda çıksın]]></phrase>
   <phrase title="option_explain.tbRkEnAz" version_id="1030070" version_string="1.3.0"><![CDATA[Kısa yazıda iki reklam üst üste gelmesin diye.]]></phrase>
+  <phrase title="option.tbRkOrta" version_id="1030070" version_string="1.3.0"><![CDATA[Uzun yazının içinde de reklam]]></phrase>
+  <phrase title="option_explain.tbRkOrta" version_id="1030070" version_string="1.3.0"><![CDATA[Paragraf arasına, en çok iki tane.]]></phrase>
+  <phrase title="option.tbRkAralik" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı içindeki reklamlar arasında kaç harf olsun]]></phrase>
+  <phrase title="option_explain.tbRkAralik" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
 </phrases>

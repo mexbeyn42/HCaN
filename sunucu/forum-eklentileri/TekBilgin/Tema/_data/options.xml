@@ -44,4 +44,15 @@ max=5000
 step=50</edit_format_params>
     <relation group_id="tbTema" display_order="90"/>
   </option>
+  <option option_id="tbRkOrta" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbTema" display_order="100"/>
+  </option>
+  <option option_id="tbRkAralik" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>2500</default_value>
+    <edit_format_params>min=1000
+max=10000
+step=250</edit_format_params>
+    <relation group_id="tbTema" display_order="110"/>
+  </option>
 </options>

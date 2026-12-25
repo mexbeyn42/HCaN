@@ -34,7 +34,7 @@
 - Yapısal veri `TekBilgin/Tema/Seo.php`: ana sayfa kurum ve site, bölümde konu listesi, konuda resim ve güncelleme tarihi. Gizli kelime konmaz (Google cezası). Benzer konu sekmeleri JavaScript kullanmaz; anahtar kelimeler kapalı `details` içindedir.
 - OpenGraphImage ve PrevNextThread yerine: paylaşım resmi `Tema/Paylas.php` (Seçenekler > Tek Tema), önceki/sonraki konu `Benzer/Liste.php komsu()` + `tb_onceki`. 
 - Ön ek ve afiş renk/simge/hareket ayarı: Görünüm > Ön Ek ve Afiş Ayarları (`O_OZ`). LESS özel değişkenine renk `--z: @xf-ad` diye yazılır, `var(--xf-ad)` yalnız HSL sayıları verir. Şablonda `a || b ? x : y` parantezsiz yanlış çalışır.
-- Konu reklamları: üstteki `Tema/Reklam.php` (kapak resminin altı, resim yoksa yazı başı; Seçenekler > Tek Tema), yazı altındaki XenForo reklamı no 11 (dosya olsa da olmasa da). Tek Download reklamı yalnız cevaplarda.
+- Konu reklamları: üstteki `Tema/Reklam.php` (kapak resminin altı, resim yoksa yazı başı; Seçenekler > Tek Tema; uzun yazıda paragraf arasına en çok iki tane: `tbRkOrta`, `tbRkAralik`), yazı altındaki XenForo reklamı no 11 (dosya olsa da olmasa da). Tek Download reklamı yalnız cevaplarda.
 - VirusTotal: kayıtlı hesabın günlük hakkı 1 istek (normali 500); 254 dosya sırada. Kod sağlam, çözüm hesap tarafında.
 - Telefonda bölüm satırında son konular gizlidir (ayar: tbKonuMobil). Konu bilgisi satırı ilk mesajın üstündedir (`tb_tema_ek::konubilgi`).
 - Yedek: `~/bilgin-tasima/24aralik-gece-oncesi`, `25aralik-tema-oncesi` (önceki: `24aralik-eklenti-oncesi`, `24aralik-chrome-oncesi`).
@@ -45,6 +45,9 @@
 - Eklenti yüklerken `preUpgrade()` çağrılmaz: `is_processing` dinleyicileri kapatır, o sırada açılan sayfa günlüğe "Function … is unknown" yazar.
 - 25.12.2026: konu listesinde hızlı konu kutusu kapalı (`tbHizliKonu`), satırlar bir beyaz bir gri (`tbListeSerit`); konu açmada `tbEditorBoy`, `tbEditorSabit` ve "Diğer seçenekler" kutusu; bütün sayfa başlıkları bölüm başlığı ölçüsünde. Konu altındaki öne çıkanlar aracı (widget 60, `one_cikan`) yerinden alındı, silinmedi (eski yeri `thread_view_below_quick_reply`).
 - Tek Etiket: 4 etiket, başlığın aynısı yazılmaz; `Oneri.php` Google önerilerini www.google.com üzerinden alır (suggestqueries adresine sunucudan ulaşılamadı), yalnız herkese açık konularda.
+- 6'lı reklam (3907530349) konu sayfasının en altında, bütün konularda: Reklam bölümü, yer `container_content_below`. Reklam kutusu 25 saniye içinde hiç dolmazsa kapanır (erken kapatınca AdSense genişlik 0 görüp hiç doldurmuyordu).
+- Bilgin `index.html` satır içi kodu değişirse baştaki CSP `sha256` değeri ve `sw.js` SURUM da değişmeli; yoksa kod çalışmaz.
+- Ana sayfa başlık barı kapalı (`tbAnaBaslik`). Bölüm sayıları ile Toplam satırı aynı üç sütunda; görüntüleme alt bölümleri de sayar (`Kalkan/Bolum.php`).
 - Bekleyen: `istemci.js` düzeltmesi (bağlantısız kalan oyun odası iletisi) bir sonraki Bilgin sürümüyle gider. Günlükteki `upgrade-check.json` kaydı XenForo'nun sürüm denetimidir, dokunulmaz.
 - cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.
 - Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.

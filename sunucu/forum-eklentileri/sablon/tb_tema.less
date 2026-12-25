@@ -100,7 +100,6 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 @media (max-width: 800px) {
 	.tbk { grid-template-columns: 62px minmax(0, 1fr); gap: 0 8px; }
 }
-@media (max-width: 420px) { .tbb-t { gap: 4px 10px; font-size: 12px; } .tbb-t .tbs { width: 14px; height: 14px; margin-right: 3px; } }
 // ---- Kategori başlığı ve bölüm satırları
 .block-header.tbc { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 10px 6px 16px; border: 0 !important; border-top: {{ property('tbKatCizgi') }}px solid @xf-tbTuruncu !important; background: linear-gradient(90deg, {{ property('tbKatZemin1') ? '@xf-tbKatZemin1' : 'transparent' }}, {{ property('tbKatZemin2') ? '@xf-tbKatZemin2' : 'transparent' }}) !important; color: @xf-tbKatYazi !important; text-shadow: none !important; }
 .tbc .block-header--left { flex: 1 1 auto; min-width: 0; a { display: block; color: inherit; font-size: 17px; font-weight: 600; line-height: 1.3; } }
@@ -116,22 +115,27 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .node-main { align-self: center; min-width: 0; padding: 9px 12px !important; }
 .node-title { margin: 0; font-size: 16px !important; font-weight: 600 !important; line-height: 1.3; }
 .tbb-r { padding: 3px 12px; }
-.tbb-s { display: flex; justify-content: space-between; gap: 2px 8px; font-size: 13px; line-height: 1.6; color: #62676e; b { color: #15181c; font-weight: 500; } }
+.tbb-s { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 156px; gap: 0 8px; margin-top: 7px; white-space: nowrap; .tbs { width: 14px; height: 14px; vertical-align: -2px; opacity: .7; } font-size: 13px; line-height: 1.6; color: #62676e; b { color: #15181c; font-weight: 500; } }
 .tbb-a { display: grid; gap: 0; margin-top: 3px; font-size: 13px; a { display: block; padding: 3px 0; line-height: 20px; color: inherit; &:before { content: "{{ property('tbKatOk') }}"; margin-right: 9px; color: @xf-tbTuruncu; font-size: 18px; font-weight: 800; line-height: 1; } } }
-.tbb-t { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 9px 14px; border-top: 1px solid rgba(120,130,150,.35); background: #f8f8f9; font-size: 13px; .tbs { display: none; } > span:first-child { font-weight: 600; .tbs { display: inline-block; } } b { color: #565b62; } }
+// Kategori toplamı: bölüm satırıyla aynı sütunlar
+.tbb-t { display: grid; grid-template-columns: 58px minmax(0, 1fr) 46%; align-items: center; padding: 9px 0; border-top: 1px solid rgba(120,130,150,.35); background: #e6f1f9; font-size: 12px; &:before, &:after { display: none; } > b { text-align: center; font-weight: 600; } .tbb-s { margin: 0; padding: 0 12px; b { font-weight: 600; } } }
 html[data-variation="alternate"] {
 	.tbc .collapseTrigger { background: rgba(255,255,255,.12); }
 	.block--category .node { background: #1b1f25 !important; border-bottom: 0 !important; }
 	<xf:if is="property('tbKatSerit')">.block--category .node:nth-child(even) { background: #22262d !important; }</xf:if>
 	.tbb-s { color: #a3a9b2; b { color: #f1f2f4; } }
-	.tbb-t { background: #1b1f25; b { color: #c9ced5; } }
+	.tbb-t { background: #1a2a38; }
 }
 @media (max-width: 800px) {
 	.node-body { grid-template-columns: 50px minmax(0, 1fr); }
 	.node-icon { padding-left: 5px !important; }
+	.tbb-t { grid-template-columns: 50px minmax(0, 1fr); font-size: 10.5px; > b { padding-left: 5px; letter-spacing: -.2px; } .tbb-s { padding-right: 4px; } }
+	.node-main { padding-right: 4px !important; }
 	.tbb-r { grid-column: 1 / -1; padding: 0 12px; border-top: 1px solid rgba(120,130,150,.18); }
 	<xf:if is="!property('tbKonuMobil')">.tbb-r { display: none; }</xf:if>
 }
+@media (max-width: 440px) { .tbb-s { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 144px; gap: 0 4px; font-size: 12px; .tbs { width: 13px; height: 13px; margin-right: 3px; } } }
+@media (max-width: 379px) { .tbb-s { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 128px; .tbs { display: none; } } }
 // ---- Sayfa başlığı
 html[data-template] .p-body-header { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: 46px; box-sizing: border-box; padding: 5px 44px 5px 9px !important; background: @xf-contentBg; border: 1px solid @xf-borderColor; border-left: 4px solid @xf-tbTuruncu; border-radius: 0; text-align: left; }
 .p-body-header .p-description { margin: 3px 0 0; font-size: 12px; line-height: 17px; }

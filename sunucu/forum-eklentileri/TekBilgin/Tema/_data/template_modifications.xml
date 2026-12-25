@@ -151,7 +151,7 @@
 				<xf:if is="property('tbDaralt')"><button type="button" class="collapseTrigger collapseTrigger--block{{ $tbA ? ' is-active' : '' }}" aria-label="Aç veya kapat" data-xf-click="toggle" data-target=".block--category{$node.node_id} .block-body" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_node-{$node.node_id}"></button></xf:if>
 			</h2>
 			<div class="block-body block-body--collapsible{{ $tbA ? ' is-active' : '' }}">$2</div>
-			<xf:if is="property('tbToplam')"><xf:macro id="tb_tema_ek::toplam" arg-x="{$extras}" /></xf:if>
+			<xf:if is="property('tbToplam')"><xf:macro id="tb_tema_ek::toplam" arg-x="{$extras}" arg-id="{$node.node_id}" /></xf:if>
 		</div>
 	</div>
 </xf:macro>]]></replace>

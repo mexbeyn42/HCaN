@@ -4,10 +4,10 @@
 <div class="tbk"><div class="tbk-k"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /></div><div class="tbk-m"><a href="{{ link('threads/post', $t, {'post_id': $t.last_post_id}) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div>
 </xf:macro>
 <xf:macro id="sayilar" arg-x="!" arg-id="!">
-<ul class="tbb-s"><li>{{ phrase('threads') }}: <b>{$x.discussion_count|number_short(1)}</b></li><li>{{ phrase('messages') }}: <b>{$x.message_count|number_short(1)}</b></li><li>{{ phrase('views') }}: <b><xf:callback class="TekBilgin\Kalkan\Bolum" method="getOkuma" params="{{ [$id] }}"></xf:callback></b></li></ul>
+<ul class="tbb-s"><li><xf:macro id="ikon" arg-ad="konu" />{{ phrase('threads') }}: <b>{$x.discussion_count|number_short(1)}</b></li><li><xf:macro id="ikon" arg-ad="mesaj" />{{ phrase('messages') }}: <b>{$x.message_count|number_short(1)}</b></li><li><xf:macro id="ikon" arg-ad="okuma" />{{ phrase('views') }}: <b><xf:callback class="TekBilgin\Kalkan\Bolum" method="getOkuma" params="{{ [$id] }}"></xf:callback></b></li></ul>
 </xf:macro>
-<xf:macro id="toplam" arg-x="!">
-<div class="block-row tbb-t"><span><xf:macro id="ikon" arg-ad="grafik" />{{ phrase('tb_tema_toplam') }}</span> <span><xf:macro id="ikon" arg-ad="konu" />{{ phrase('threads') }}: <b>{$x.discussion_count|number_short(1)}</b></span> <span><xf:macro id="ikon" arg-ad="mesaj" />{{ phrase('messages') }}: <b>{$x.message_count|number_short(1)}</b></span></div>
+<xf:macro id="toplam" arg-x="!" arg-id="!">
+<div class="block-row tbb-t"><b>{{ phrase('tb_tema_toplam') }}</b><xf:macro id="sayilar" arg-x="{$x}" arg-id="{$id}" /></div>
 </xf:macro>
 <xf:macro id="bar" arg-tur="!" arg-n="0"><xf:if is="property('tbBar')"><div class="tbs-b {$tur}"><xf:if is="property('tbBarSimge')"><xf:fa icon="{{ $tur == 'sabit' ? 'fa-thumbtack' : 'fa-comments-alt' }}" /></xf:if>{{ $tur == 'sabit' ? property('tbBarSabit') : property('tbBarNormal') }}<xf:if is="property('tbBarSayi') && $n"> <small>{$n|number}</small></xf:if></div></xf:if></xf:macro>
 <xf:macro id="cevrim" arg-w="!" arg-s="!">
