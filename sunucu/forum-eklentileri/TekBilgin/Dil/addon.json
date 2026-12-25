@@ -1,0 +1,23 @@
+{
+    "legacy_addon_id": "",
+    "title": "Tek Dil",
+    "description": "Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi ilk istendiğinde Gemini ile bir kez çevrilir, kaydedilir ve sonra hazır gelir. Konu Botu ile aynı anahtarı kullanır.",
+    "version_id": 1000170,
+    "version_string": "1.0.1",
+    "dev": "Tek Bilgin",
+    "dev_url": "",
+    "faq_url": "",
+    "support_url": "",
+    "extra_urls": [],
+    "require": {
+        "XF": [
+            2030000,
+            "XenForo 2.3.0+"
+        ],
+        "php": [
+            "8.0.0",
+            "PHP 8.0+"
+        ]
+    },
+    "icon": "simge.png"
+}

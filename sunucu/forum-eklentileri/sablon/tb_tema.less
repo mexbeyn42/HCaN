@@ -243,8 +243,22 @@ html[data-template="member_view"] .p-body-header { display: none; }
 // Bildirim sayısı: simgenin sağ üst köşesinde yuvarlak rozet, kutunun kenarına taşmaz
 .p-nav .p-nav-opposite .p-navgroup-link.badgeContainer:after { left: auto; right: ~"calc(50% - 15px)"; top: ~"calc(50% - 17px)"; box-sizing: border-box; min-width: 15px; height: 15px; margin: 0; padding: 0 3px; border: 0; border-radius: 8px; box-shadow: 0 0 0 1.5px @xf-contentBg; font-size: 9.5px; font-weight: 700; line-height: 15px; letter-spacing: 0; text-align: center; font-variant-numeric: tabular-nums; }
 .p-nav .p-nav-opposite .p-navgroup-link.badgeContainer--highlighted:after { background: #d3222a; color: #fff; }
-.tbm-m > b { display: block; padding: 10px 15px 2px; font-weight: 700; }
-.tbm-m .offCanvasMenu-link { padding: 9px 15px 9px 30px; }
+// Soldaki menü: simgeli satırlar, alt listeler kapalı gelir
+.js-headerOffCanvasMenu {
+	.offCanvasMenu-list > li, .tbm-m { border: 0; border-bottom: 1px solid rgba(120,130,150,.28); }
+	.offCanvasMenu-list > li > .offCanvasMenu-linkHolder > a, .tbm-m > summary { display: flex; align-items: center; min-height: 46px; box-sizing: border-box; padding: 4px 12px; font-size: 16px; font-weight: 400; }
+	.offCanvasMenu-list > li > .offCanvasMenu-linkHolder > a.offCanvasMenu-link--splitToggle { justify-content: center; width: 48px; padding: 0; }
+	.p-offCanvasRegisterLink { .offCanvasMenu-separator { border-top: 1px solid rgba(120,130,150,.28); } .offCanvasMenu-link { display: flex; align-items: center; min-height: 46px; box-sizing: border-box; padding: 4px 12px; font-size: 16px; } }
+	.offCanvasMenu-list > li > .is-selected > .offCanvasMenu-link:first-child { padding-left: 12px; }
+	.offCanvasMenu-list .offCanvasMenu-link.offCanvasMenu-link--splitToggle:before { border-left-color: rgba(120,130,150,.4); }
+	.offCanvasMenu-list > li > .is-selected { color: @xf-linkColor; background: rgba(60,130,220,.13); box-shadow: inset 3px 0 0 @xf-tbTuruncu; }
+	.offCanvasMenu-subList { padding: 0 0 6px 33px; }
+	.offCanvasMenu-subList .offCanvasMenu-link, .tbm-m .offCanvasMenu-link { padding: 9px 12px; font-size: 14px; }
+}
+.tbm-m > summary { cursor: pointer; list-style: none; &::-webkit-details-marker { display: none; } &:after { .m-faBase(); .m-faContent(@fa-var-chevron-down); margin-left: auto; margin-right: 5px; font-size: 14px; } }
+.tbm-m > summary .tbm-n { margin-left: 6px; }
+.tbm-m[open] > summary:after { transform: rotate(180deg); }
+.tbm-m > .offCanvasMenu-link { margin-left: 33px; }
 @media (max-width: 800px) { .message:not(.message--forceColumns) .message-userDetails .userBanner { display: inline-flex; } }
 <xf:if is="property('tbCerceve')">
 // ---- Avatar çerçevesi: kıdeme göre dört renk
@@ -270,7 +284,14 @@ html[data-template="member_view"] .p-body-header { display: none; }
 }
 .p-navEl a, .menu-linkRow, .js-offCanvasNavTarget a {
 	&[data-nav-id="newPosts"] { .tbi(@fa-var-search-plus); } &[data-nav-id="findThreads"], &[data-nav-id="searchForums"] { .tbi(@fa-var-search); } &[data-nav-id="watched"], &[data-nav-id="watchedThreads"], &[data-nav-id="watchedForums"] { .tbi(@fa-var-eye); } &[data-nav-id="markForumsRead"] { .tbi(@fa-var-check); }
+	&[data-nav-id="featured"] { .tbi(@fa-var-star); } &[data-nav-id="whatsNewPosts"] { .tbi(@fa-var-search-plus); } &[data-nav-id="whatsNewProfilePosts"], &[data-nav-id="searchProfilePosts"] { .tbi(@fa-var-comment); } &[data-nav-id="whatsNewNewsFeed"] { .tbi(@fa-var-rss); } &[data-nav-id="forumList"] { .tbi(@fa-var-list); }
 	&[data-nav-id="registeredMembers"], &[data-nav-id="currentVisitors"] { .tbi(@fa-var-users); } &[data-nav-id="newProfilePosts"] { .tbi(@fa-var-comment); } &[data-nav-id="latestActivity"] { .tbi(@fa-var-rss); }
+}
+.js-headerOffCanvasMenu {
+	.tbm-m > summary { .tbi(@fa-var-gavel); }
+	.js-offCanvasNavTarget .offCanvasMenu-list > li > .offCanvasMenu-linkHolder > a { &[data-nav-id="home"] { .tbi(@fa-var-home); } &[data-nav-id="forums"] { .tbi(@fa-var-comments); } &[data-nav-id="whatsNew"] { .tbi(@fa-var-newspaper); } &[data-nav-id="members"] { .tbi(@fa-var-users); } &[data-nav-id="uygulamalar"] { .tbi(@fa-var-download); } }
+	.p-offCanvasRegisterLink a { &[href*="/login"] { .tbi(@fa-var-sign-in); } &[href*="/register"] { .tbi(@fa-var-user-plus); } }
+	.offCanvasMenu-list > li > .offCanvasMenu-linkHolder > a:not(.offCanvasMenu-link--splitToggle):before, .tbm-m > summary:before, .p-offCanvasRegisterLink a:before { flex: none; width: 24px; margin-right: 6px; font-size: 18px; text-align: center; color: @xf-linkColor; }
 }
 </xf:if>
 // ---- Alt kısım

@@ -1,0 +1,11 @@
+<xf:comment>Konunun ilk mesajı üstünde dil sekmeleri. Betik ve çeviri yalnız English seçilince iner, sayfaya yük bindirmez.</xf:comment>
+<xf:macro id="sekme" arg-post="!">
+<xf:css src="tb_dil.less" />
+<div class="tbdl" id="tbdl" role="group" aria-label="Dil / Language" data-id="{$post.post_id}" data-url="{{ link('tb-dil') }}" data-js="{{ base_url('js/tekbilgin/tek-dil.js?v=2') }}">
+<button type="button" class="tbdl-d is-acik" data-dil="tr" aria-pressed="true"><i class="tbdl-b tbdl-b--tr" aria-hidden="true"></i>Türkçe</button><button type="button" class="tbdl-d" data-dil="en" aria-pressed="false" lang="en"><i class="tbdl-b tbdl-b--en" aria-hidden="true"></i>English</button><span class="tbdl-n" role="status" aria-live="polite"></span>
+</div>
+<script>(function(k,oto){var y=0,g=function(d){k.dataset.istek=d;if(window.tbDil)return tbDil(k,d);if(d=="tr"||y)return;y=1;var s=document.createElement("script");s.src=k.dataset.js;s.onerror=function(){y=0;s.remove()};document.head.appendChild(s)},
+yabanci=function(){var n=navigator,u=n.userAgent,z=Intl.DateTimeFormat().resolvedOptions().timeZone||"",l=(n.languages||[n.language||"tr"]).join();return !n.webdriver&&!/bot|crawl|spider|slurp|google|bing|yandex|baidu|facebook|whatsapp|telegram|preview|lighthouse|headless|gtmetrix|pingdom|monitor|scan|python|curl|wget/i.test(u)&&/\//.test(z)&&!/^Etc\/|^(Europe|Asia)\/Istanbul$|^(Asia|Europe)\/(Nicosia|Famagusta|Baku|Almaty|Qyzylorda|Qostanay|Aqtau|Aqtobe|Atyrau|Oral|Bishkek|Tashkent|Samarkand|Ashgabat|Ashkhabad)$/.test(z)&&!/(^|,)(tr|az|kk|ky|uz|tk)\b/i.test(l)};
+k.onclick=function(e){var b=e.target.closest("button");if(!b)return;delete k.dataset.oto;try{localStorage.setItem("tbDil",b.dataset.dil)}catch(x){}g(b.dataset.dil)};
+try{var c=localStorage.getItem("tbDil");if(c?c=="en":oto&&yabanci()){k.dataset.oto=1;document.addEventListener("DOMContentLoaded",function(){k.dataset.istek||g("en")})}}catch(x){}})(document.getElementById("tbdl"),{{ $xf.options.tbDlOto ? 1 : 0 }})</script>
+</xf:macro>

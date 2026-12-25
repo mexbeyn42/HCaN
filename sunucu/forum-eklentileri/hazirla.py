@@ -172,7 +172,7 @@ T_DEG = [
     deg('tb_istatistik', 'widget_forum_statistics', '#^.*$#s', '<xf:macro id="tb_tema_ek::cevrim" arg-w="{$widget}" arg-s="{$forumStatistics}" />', 'preg_replace', 1000),
     deg('tb_mod_kaldir', 'PAGE_CONTAINER', '#<xf:if is="\\$xf\\.visitor\\.is_moderator">\\s*<xf:set var="\\$tbIs".*?<!--\\[XF:mod_tools_menu:bottom\\]-->\\s*</div>\\s*</div>\\s*</xf:if>#s', '', 'preg_replace', 1000),
     deg('tb_mod_rozet', 'PAGE_CONTAINER', '#(p-nav-menuTrigger"[^>]*>\\s*<i aria-hidden="true"></i>)#s', '$1<xf:macro id="tb_tema_mod::rozet" />', 'preg_replace', 1000),
-    deg('tb_mod_menu', 'PAGE_CONTAINER', '<div class="js-offCanvasNavTarget"></div>', '<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div>', 'str_replace', 1000),
+    deg('tb_mod_menu', 'PAGE_CONTAINER', '<div class="js-offCanvasNavTarget"></div>', '<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div><xf:macro id="tb_tema_mod::kapali" />', 'str_replace', 1000),
     deg('tb_mod_ust', 'PAGE_CONTAINER', '#(<ul class="p-nav-list js-offCanvasNavSource">.*?)(</ul>)#s', '$1<xf:macro id="tb_tema_mod::ust" />$2', 'preg_replace', 1000),
     deg('tb_cerceve', 'message_macros', '#<xf:avatar user="\\$user" size="(m|s)" defaultname="\\{\\$fallbackName\\}"#', '$0 class="{{ tb_cerceve($user) }}"', 'preg_replace', 1000),
     deg('tb_konu_ac_ust', 'forum_view', '#<xf:pageaction if="\\$forum\\.canCreateThread\\(\\).*?</xf:pageaction>#s', '', 'preg_replace', 1000),
@@ -378,10 +378,17 @@ E['Backlink'] = dict(ad='Tek Backlink', ac='Siteye bağlantı alınabilecek kayn
   rota=[('admin', 'tb-backlink', ':int<site_id,ad>/', 'TekBilgin\\Backlink:Backlink', 'tbBacklink')], nav=[('tbBacklink', 'content', 16, 'tb-backlink', 'fa-link', 'option', 'Backlink Takibi')],
   ayar=[('tbBlGun', 'spinbox', 'positive_integer', '7', 'min=1\nmax=30', 'Bağlantılar kaç günde bir denetlensin', 'Saatte en çok üç bağlantıya bakılır, sunucuya yük olmaz.'),
     ('tbBlGelen', 'onoff', 'boolean', '1', '', 'Ziyaretçi yollayan siteleri bul', 'Sunucunun erişim günlüğündeki yeni satırlar saatte bir okunur. IP ya da kişisel bilgi saklanmaz.')])
+E['Dil'] = dict(ad='Tek Dil', ac='Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi ilk istendiğinde Gemini ile bir kez çevrilir, kaydedilir ve sonra hazır gelir. Konu Botu ile aynı anahtarı kullanır.', simge='fa-language', renk=('languages', '#1d4ed8'),
+  sab=['tb_dil.html', 'tb_dil.less'], cron=('tbDil', 'TekBilgin\\Dil\\Cron', 'saat', 41), rota=[('public', 'tb-dil', '', 'TekBilgin\\Dil:Dil', '')],
+  deg=[deg('tb_dil_sekme', 'post_macros', '#<xf:macro id="post_user_content" arg-post="\\{\\$post\\}" arg-thread="\\{\\$thread\\}" />#', '<xf:if is="$post.isFirstPost()"><xf:macro id="tb_dil::sekme" arg-post="{$post}" /></xf:if>\n$0', 'preg_replace', 1000)],
+  ayar=[('tbDlModel', 'textbox', 'string', 'gemini-3.5-flash-lite, gemini-3.5-flash', '', 'Çeviri modelleri', 'Virgülle ayrılır. Biri yanıt vermezse sıradaki denenir.'),
+    ('tbDlOto', 'onoff', 'boolean', '1', '', 'Yurt dışından gelene İngilizce açılsın', 'Türkiye, Kıbrıs, Azerbaycan, Kazakistan, Kırgızistan, Özbekistan ve Türkmenistan ile cihaz dili Türkçe olanlarda Türkçe açılır. Botlara her zaman Türkçe gösterilir. Ziyaretçinin seçtiği dil hatırlanır.'),
+    ('tbDlGunluk', 'spinbox', 'positive_integer', '200', 'min=1\nmax=5000', 'Günde en çok kaç konu çevrilsin', 'Hazır çeviriler bu sınıra girmez.'),
+    ('tbDlOnce', 'spinbox', 'positive_integer', '1', 'min=0\nmax=5', 'Saatte kaç konu önceden hazırlansın', 'En çok okunan konulardan başlanır. 0 yazılırsa yalnız istenen konular çevrilir.')])
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1050170, '1.5.1'), 'Tema': (1060270, '1.6.2'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060170, '1.6.1'), 'Backlink': (1000070, '1.0.0')}
+SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1050170, '1.5.1'), 'Tema': (1060370, '1.6.3'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1060170, '1.6.1'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
@@ -416,7 +423,7 @@ for a, e in E.items():
         g = 'tb' + a; veri('option_groups', [f'  <group group_id="{g}" icon="{e["simge"]}" display_order="5010" debug_only="0"/>']); soz['option_group.' + g] = e['ad']; soz['option_group_description.' + g] = e['ac']
         veri('options', [f'  <option option_id="{i}" edit_format="{b}" data_type="{t}" advanced="0">\n    <default_value>{d}</default_value>' + (f'\n    <edit_format_params>{p}</edit_format_params>' if p else '') + f'\n    <relation group_id="{g}" display_order="{(n + 1) * 10}"/>\n  </option>' for n, (i, b, t, d, p, _, _) in enumerate(e['ayar'])])
         for i, _, _, _, _, ad, ac in e['ayar']: soz['option.' + i] = ad; soz['option_explain.' + i] = ac
-    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': saat denetimi' if a in ('Bot', 'Backlink') else ': saatlik sayım')
+    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': önden çeviri' if a == 'Dil' else ': saat denetimi' if a in ('Bot', 'Backlink') else ': saatlik sayım')
     veri('phrases', [f'  <phrase title="{k}" {surum}>{cd(v)}</phrase>' for k, v in soz.items()])
     if ZIP:
         os.makedirs(ZIP, exist_ok=True)
@@ -424,6 +431,7 @@ for a, e in E.items():
             for d, _, f in os.walk(y): [z.write(os.path.join(d, x), 'upload/src/addons/TekBilgin/' + os.path.relpath(os.path.join(d, x), K + '/TekBilgin')) for x in sorted(f)]
             if a == 'Tema': z.write(K + '/../forum-gorunum/kategori.svg', 'upload/js/tekbilgin/bolum.svg')
             if a == 'Kutu': [z.write(f'{K}/js/{x}', f'upload/js/tekbilgin/{x}') for x in ('kutu.svg', 'tek-kutu.js')]
+            if a == 'Dil': z.write(K + '/js/tek-dil.js', 'upload/js/tekbilgin/tek-dil.js')
             if a == 'Vitrin': z.write(K + '/js/tek-vitrin.js', 'upload/js/tekbilgin/tek-vitrin.js')
             if a == 'Onek': z.write(K + '/js/onek.svg', 'upload/js/tekbilgin/onek.svg')
             if a == 'Rozet': z.write(K + '/js/rozet.svg', 'upload/js/tekbilgin/rozet.svg')

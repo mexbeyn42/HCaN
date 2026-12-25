@@ -8,11 +8,12 @@
 <xf:macro id="rozet"><xf:if is="$xf.visitor.is_moderator"><xf:set var="$n" value="{{ $xf.session.unapprovedCounts.total + ($xf.options.reportIntoForumId ? 0 : $xf.session.reportCounts.total) }}" /><xf:if is="$n"><b class="tbm-n">{$n|number}</b></xf:if></xf:if></xf:macro>
 <xf:macro id="menu">
 <xf:if is="$xf.visitor.is_moderator"><xf:set var="$n" value="{{ $xf.session.unapprovedCounts.total + ($xf.options.reportIntoForumId ? 0 : $xf.session.reportCounts.total) }}" />
-	<div class="tbm-m"><b>Mod<xf:if is="$n"> <span class="tbm-n">{$n|number}</span></xf:if></b><xf:macro id="satirlar" arg-sinif="offCanvasMenu-link" /></div>
-	<hr class="offCanvasMenu-separator" /></xf:if>
+	<details class="tbm-m"><summary>Mod<xf:if is="$n"> <span class="tbm-n">{$n|number}</span></xf:if></summary><xf:macro id="satirlar" arg-sinif="offCanvasMenu-link" /></details></xf:if>
 </xf:macro>
 <xf:macro id="ust">
 <xf:if is="$xf.visitor.is_moderator"><xf:set var="$n" value="{{ $xf.session.unapprovedCounts.total + ($xf.options.reportIntoForumId ? 0 : $xf.session.reportCounts.total) }}" />
 	<li class="tbm-d"><a href="{{ link('approval-queue') }}" class="p-navEl-link" data-xf-click="menu" data-xf-key="alt+m" aria-expanded="false" aria-haspopup="true">Mod<xf:if is="$n"> <b class="tbm-n">{$n|number}</b></xf:if></a>
 	<div class="menu" data-menu="menu" aria-hidden="true"><div class="menu-content"><h4 class="menu-header">{{ phrase('moderator_tools') }}</h4><xf:macro id="satirlar" /></div></div></li></xf:if>
 </xf:macro>
+<xf:comment>Soldaki menü kurulunca bütün alt listeler kapalı gelir</xf:comment>
+<xf:macro id="kapali"><script>(function(h){h&&new MutationObserver(function(m,o){o.disconnect();h.querySelectorAll(".offCanvasMenu-subList.is-active,.offCanvasMenu-link--splitToggle.is-active").forEach(function(e){e.classList.remove("is-active")})}).observe(h,{childList:true})})(document.querySelector(".js-headerOffCanvasMenu .js-offCanvasNavTarget"))</script></xf:macro>

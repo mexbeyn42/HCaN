@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbDlModel" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>gemini-3.5-flash-lite, gemini-3.5-flash</default_value>
+    <relation group_id="tbDil" display_order="10"/>
+  </option>
+  <option option_id="tbDlOto" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbDil" display_order="20"/>
+  </option>
+  <option option_id="tbDlGunluk" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>200</default_value>
+    <edit_format_params>min=1
+max=5000</edit_format_params>
+    <relation group_id="tbDil" display_order="30"/>
+  </option>
+  <option option_id="tbDlOnce" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>1</default_value>
+    <edit_format_params>min=0
+max=5</edit_format_params>
+    <relation group_id="tbDil" display_order="40"/>
+  </option>
+</options>

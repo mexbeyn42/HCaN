@@ -215,7 +215,7 @@
   </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_menu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<div class="js-offCanvasNavTarget"></div>]]></find>
-    <replace><![CDATA[<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div>]]></replace>
+    <replace><![CDATA[<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div><xf:macro id="tb_tema_mod::kapali" />]]></replace>
   </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<ul class="p-nav-list js-offCanvasNavSource">.*?)(</ul>)#s]]></find>
