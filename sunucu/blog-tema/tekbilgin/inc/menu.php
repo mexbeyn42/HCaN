@@ -1,5 +1,5 @@
 <?php
-/** Üst şerit, duyuru satırı ve yan menü. Menüler Görünüm > Menüler'den düzenlenir; çıktı bellekte tutulur. */
+/** Duyuru satırı, yan menü ve sayfanın altındaki bölüm ızgarası. Menüler Görünüm > Menüler'den düzenlenir; çıktı bellekte tutulur. */
 defined( 'ABSPATH' ) || exit;
 
 function tkb_menu_oge( $yer ) {
@@ -18,7 +18,7 @@ function tkb_menu_simge( $o ) {
 	return tkb_simge( 'k-genel' );
 }
 function tkb_serit() {
-	$h = tkb_bellek( 'serit:' . tkb_surum(), HOUR_IN_SECONDS, function () {
+	return tkb_bellek( 'altserit:' . tkb_surum(), HOUR_IN_SECONDS, function () {
 		$l = tkb_menu_oge( 'serit' );
 		$h = '';
 		foreach ( $l as $o ) {
@@ -26,7 +26,7 @@ function tkb_serit() {
 			$a  = array_filter( $l, fn( $x ) => $x['ust'] === $o['id'] );
 			$h .= '<li' . ( $a ? ' class="alt"' : '' ) . '><a href="' . esc_url( $o['u'] ) . '"><span>' . tkb_menu_simge( $o ) . '</span>' . esc_html( str_replace( ' - Nasıl Yapılır?', ' nasıl yapılır?', $o['ad'] ) ) . '</a>';
 			if ( $a ) {
-				$h .= '<ul>';
+				$h .= '<ul data-ad="' . esc_attr( $o['ad'] ) . '" aria-label="' . esc_attr( $o['ad'] ) . '">';
 				foreach ( $a as $x ) { $h .= '<li><a href="' . esc_url( $x['u'] ) . '">' . esc_html( $x['ad'] ) . '</a></li>'; }
 				$h .= '</ul>';
 			}
@@ -34,6 +34,9 @@ function tkb_serit() {
 		}
 		return $h ? '<nav class="tb-serit" aria-label="Bölümler"><ul class="tb-kap">' . $h . '</ul></nav>' : '';
 	} );
+}
+function tkb_duyuru() {
+	$h = '';
 	$f = tkb_forum_konulari();
 	if ( $f ) {
 		$h .= '<div class="tb-duy" data-z="' . time() . '"><div class="tb-kap"><i class="tb-guc" aria-hidden="true"></i><div class="tb-duy-l">';

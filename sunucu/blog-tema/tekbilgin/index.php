@@ -17,8 +17,9 @@ if ( is_home() && ! is_paged() ) :
 	);
 	$forum = tkb_forum_konulari();
 	if ( $forum ) { $sekme['Forumdan'] = tkb_forum_liste( $forum ); }
+	$simge = array( 'Yeni' => array( 'yeni', '#1d6aa8' ), 'Çok okunan' => array( 'goz', '#b45309' ), 'Beğenilen' => array( 'kalp', '#b91c1c' ), 'Karışık' => array( 'karisik', '#7c3aed' ), 'Forumdan' => array( 'forum', '#15803d' ) );
 	?>
-<h1 class="tb-h1">Tek Bilgin - Android ve Teknoloji Platformu</h1>
+<h1 class="tb-gizli">Tek Bilgin - Android ve Teknoloji Platformu</h1>
 <div class="tb-hik" role="group" aria-label="Son yazılar"><?php foreach ( array_slice( $yazilar, 5, 14 ) as $p ) : $r = get_post_thumbnail_id( $p ); if ( ! $r ) { continue; } ?><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><img src="<?php echo esc_url( tkb_kucuk( $r ) ); ?>" alt="" width="66" height="66" loading="lazy" decoding="async"><span><?php echo esc_html( tkb_baslik( $p ) ); ?></span></a><?php endforeach; ?></div>
 <section class="tbo" aria-label="Öne çıkan yazılar">
 <div class="tbm" role="group" aria-roledescription="kayan manşet" aria-label="Manşet">
@@ -33,10 +34,10 @@ if ( is_home() && ! is_paged() ) :
 <?php echo tkb_reklam( 'yatay' ); ?>
 <div class="tb-iki"><div class="tb-ana">
 <section class="tbk tbt" aria-label="Yazılar">
-<div class="tbt-s" role="tablist" aria-label="Yazılar"><?php $i = 0; foreach ( $sekme as $ad => $l ) : ?><button type="button" role="tab" id="tbt-s<?php echo (int) $i; ?>" aria-controls="tbt-p<?php echo (int) $i; ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>"<?php echo $i ? ' tabindex="-1"' : ''; ?>><?php echo esc_html( $ad ); ?></button><?php $i++; endforeach; ?></div>
+<div class="tbt-s" role="tablist" aria-label="Yazılar"><?php $i = 0; foreach ( $sekme as $ad => $l ) : ?><button type="button" role="tab" id="tbt-s<?php echo (int) $i; ?>" aria-controls="tbt-p<?php echo (int) $i; ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>"<?php echo $i ? ' tabindex="-1"' : ''; ?>><i class="tbi" style="--r:<?php echo $simge[ $ad ][1]; ?>"><?php echo tkb_simge( $simge[ $ad ][0] ); ?></i><?php echo esc_html( $ad ); ?></button><?php $i++; endforeach; ?></div>
 <div class="tbl-u" aria-hidden="true"><span>Yazı</span><span>Tarih</span><span>Okunma</span><span>Beğeni</span></div>
 <?php $i = 0; foreach ( $sekme as $l ) : ?><div role="tabpanel" id="tbt-p<?php echo (int) $i; ?>" aria-labelledby="tbt-s<?php echo (int) $i; ?>"<?php echo $i ? ' hidden' : ''; ?>><?php echo $l; ?></div><?php $i++; endforeach; ?>
-<?php if ( $wp_query->max_num_pages > 1 ) : ?><a class="tb-hep" href="<?php echo esc_url( get_pagenum_link( 2 ) ); ?>">Bütün yazılar (<?php echo esc_html( number_format_i18n( $wp_query->found_posts ) ); ?>) ›</a><?php endif; ?>
+<?php if ( $wp_query->max_num_pages > 1 ) { echo tkb_hep( get_pagenum_link( 2 ), 'Bütün yazılar', $wp_query->found_posts ); } ?>
 </section>
 <div class="tb-kler"><?php
 	echo tkb_bellek( 'ana-bolum:' . tkb_surum(), 1800, function () {
@@ -44,7 +45,7 @@ if ( is_home() && ! is_paged() ) :
 	foreach ( get_categories( array( 'orderby' => 'count', 'order' => 'DESC', 'hide_empty' => true ) ) as $kat ) {
 		$l = tkb_yazilar( array( 'cat' => $kat->term_id ), 5 );
 		if ( ! $l ) { continue; }
-		$h .= '<details class="tbk" open data-k="' . (int) $kat->term_id . '"><summary><span class="tbi" style="--r:' . tkb_renk( $kat ) . '">' . tkb_simge( 'k-' . $kat->slug, 'k-genel' ) . '</span><h2>' . esc_html( $kat->name ) . '</h2><small>' . number_format_i18n( $kat->count ) . ' yazı</small></summary>' . tkb_liste( $l, false, false ) . '<a class="tb-hep" href="' . esc_url( get_category_link( $kat ) ) . '">' . esc_html( $kat->name ) . ': hepsi ›</a></details>';
+		$h .= '<details class="tbk" open data-k="' . (int) $kat->term_id . '"><summary><span class="tbi" style="--r:' . tkb_renk( $kat ) . '">' . tkb_simge( 'k-' . $kat->slug, 'k-genel' ) . '</span><h2>' . esc_html( $kat->name ) . '</h2><small>' . number_format_i18n( $kat->count ) . ' yazı</small></summary>' . tkb_liste( $l, false, 'kisa' ) . tkb_hep( get_category_link( $kat ), $kat->name, $kat->count, tkb_renk( $kat ) ) . '</details>';
 	}
 	return $h;
 	} );

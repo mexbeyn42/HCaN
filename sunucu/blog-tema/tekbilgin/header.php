@@ -21,10 +21,10 @@
 <a class="d-giris" href="<?php echo esc_url( wp_login_url() ); ?>" rel="nofollow" aria-label="Giriş yap" title="Giriş yap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v16h-7"/><path class="y" d="M3 12h11M10 8l4 4-4 4"/></svg></a>
 <?php else : $tkb_u = wp_get_current_user(); ?>
 <?php if ( current_user_can( 'edit_posts' ) ) : ?><a class="d-kalkan" href="<?php echo esc_url( admin_url() ); ?>" aria-label="Yönetim paneli" title="Yönetim paneli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="y" d="m8.5 12 2.5 2.5 4.5-5"/></svg></a><?php endif; ?>
-<a class="d-uye" href="<?php echo esc_url( get_edit_profile_url() ); ?>" aria-label="<?php echo esc_attr( $tkb_u->display_name ); ?>" title="<?php echo esc_attr( $tkb_u->display_name ); ?>"><b><?php echo esc_html( mb_strtoupper( mb_substr( $tkb_u->display_name, 0, 1 ) ) ); ?></b></a>
+<a class="d-uye" href="<?php echo esc_url( get_edit_profile_url() ); ?>" aria-label="<?php echo esc_attr( $tkb_u->display_name ); ?>" title="<?php echo esc_attr( $tkb_u->display_name ); ?>"><b><?php echo tkb_avatar( $tkb_u ); // phpcs:ignore ?></b></a>
 <?php endif; ?>
 </div></div>
 <form id="tb-ara" class="tb-arak" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>" hidden><div class="tb-kap"><input type="search" name="s" value="<?php echo esc_attr( get_search_query( false ) ); ?>" aria-label="Blogda ara" placeholder="Blogda ara" maxlength="100" required><button>Ara</button></div></form>
 </header>
-<?php echo tkb_serit(); // phpcs:ignore ?>
+<?php echo tkb_duyuru(); // phpcs:ignore ?>
 <main id="icerik" class="tb"><div class="tb-icer">

@@ -139,10 +139,8 @@ add_action( 'wp_head', function () {
 	echo '<script type="application/ld+json">', wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $g ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ), '</script>', "\n"; // phpcs:ignore
 }, 1 );
 
-/** Görünen sayfa yolu. */
-function tkb_iz( $son ) {
-	$h = '<nav class="tb-iz" aria-label="Konum"><a href="' . esc_url( home_url( '/' ) ) . '">Ana sayfa</a>';
+/** Görünen sayfa yolu; biçimi forumunkiyle aynı. Yazıda, forumdaki gibi, son halka yazının bölümüdür. */
+function tkb_iz( $son = '' ) {
 	$k = is_singular( 'post' ) ? tkb_kat( get_the_ID() ) : null;
-	if ( $k ) { $h .= ' › <a href="' . esc_url( get_category_link( $k ) ) . '">' . esc_html( $k->name ) . '</a>'; }
-	return $h . ' › <span>' . esc_html( $son ) . '</span></nav>';
+	return '<nav class="tb-iz" aria-label="Konum"><a href="' . esc_url( home_url( '/' ) ) . '">Ana sayfa</a>' . ( $k ? '<a href="' . esc_url( get_category_link( $k ) ) . '">' . esc_html( $k->name ) . '</a>' : '' ) . ( '' === $son ? '' : '<span>' . esc_html( $son ) . '</span>' ) . '</nav>';
 }

@@ -53,14 +53,19 @@ function tkb_etiket( $kat ) {
 	return $kat ? '<span class="tbe" style="--r:' . tkb_renk( $kat ) . '">' . tkb_simge( 'k-' . $kat->slug, 'k-genel' ) . esc_html( $kat->name ) . '</span>' : '';
 }
 
-/** Forumdaki konu satırının blog karşılığı. */
+/** Bölüm kutusunun altındaki düğme. $ad ekran okuyucuya hangi bölüm olduğunu söyler. */
+function tkb_hep( $adres, $ad, $sayi, $renk = '' ) {
+	return '<div class="tb-hep"><a href="' . esc_url( $adres ) . '"' . ( $renk ? ' style="--r:' . $renk . '"' : '' ) . '><span class="tb-gizli">' . esc_html( $ad ) . ': </span>Tümünü gör <b>' . number_format_i18n( $sayi ) . '</b>' . tkb_simge( 'ok' ) . '</a></div>';
+}
+
+/** Forumdaki konu satırının blog karşılığı. $sayili: true tarih, okunma ve beğeni; 'kisa' tarih ve okunma; false yalnız başlık. */
 function tkb_satir( $p, $etiketli = true, $sayili = true ) {
 	$r = get_post_thumbnail_id( $p );
 	$h = '<li class="tbs"><a class="tbs-a" href="' . esc_url( get_permalink( $p ) ) . '">';
 	$h .= $r ? '<img src="' . esc_url( tkb_kucuk( $r ) ) . '" alt="" width="64" height="40" loading="lazy" decoding="async">' : '<span class="tbs-bos">' . tkb_simge( 'k-genel' ) . '</span>';
 	$h .= '<span class="tbs-m">' . ( $etiketli ? tkb_etiket( tkb_kat( $p->ID ) ) . ' ' : '' ) . '<span class="tbs-b">' . esc_html( tkb_baslik( $p ) ) . '</span></span>';
 	if ( $sayili ) {
-		$h .= '<span class="tbs-k"><time datetime="' . esc_attr( get_the_date( 'Y-m-d', $p ) ) . '">' . esc_html( get_the_date( 'j M Y', $p ) ) . '</time><span class="tbs-g">' . tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_okunma', true ) ) . '</span><span class="tbs-l">' . tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_begeni', true ) ) . '</span></span>';
+		$h .= '<span class="tbs-k"><time datetime="' . esc_attr( get_the_date( 'Y-m-d', $p ) ) . '">' . esc_html( get_the_date( 'j M Y', $p ) ) . '</time><span class="tbs-g">' . tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_okunma', true ) ) . '</span>' . ( 'kisa' === $sayili ? '' : '<span class="tbs-l">' . tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_begeni', true ) ) . '</span>' ) . '</span>';
 	}
 	return $h . '</a></li>';
 }

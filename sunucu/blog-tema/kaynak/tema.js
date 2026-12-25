@@ -20,7 +20,7 @@ var ab=q("[data-ara]"),af=d.getElementById("tb-ara");
 if(ab&&af)ab.addEventListener("click",function(){af.hidden=!af.hidden;ab.setAttribute("aria-expanded",!af.hidden);if(!af.hidden)q("input",af).focus()});
 var mb=q(".tb-mdug"),mn=d.getElementById("tb-menu");
 if(mb&&mn){mb.addEventListener("click",function(){mn.showModal();mb.setAttribute("aria-expanded","true")});mn.addEventListener("close",function(){mb.setAttribute("aria-expanded","false")});mn.addEventListener("click",function(e){if(e.target===mn||e.target.closest(".tb-menu-x"))mn.close()})}
-all(".tb-menu li a,.tb-cubuk a").forEach(function(a){if(a.pathname===location.pathname&&!location.search)a.setAttribute("aria-current","page")});
+all(".tb-menu li a").forEach(function(a){if(a.pathname===location.pathname&&!location.search)a.setAttribute("aria-current","page")});
 /* Duyuru satırı: 6 saniyede bir değişir; sayfa önbellekten geldiyse küçük bir dosyadan tazelenir */
 var du=q(".tb-duy");
 if(du){var dl=q(".tb-duy-l",du),di=0,dd=0;

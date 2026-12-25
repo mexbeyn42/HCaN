@@ -11,6 +11,23 @@ add_action( 'login_form_register', function () {
 	exit;
 } );
 
+/** Üyenin forumdaki avatarı (forumdaki kullanıcı adı = blogda görünen ad); yoksa adının baş harfi. Yalnız oturumu açık üyeye çizilir, o sayfalar ortak önbelleğe girmez. */
+function tkb_avatar( $uye ) {
+	$a = tkb_bellek( 'avatar:' . $uye->display_name, 1800, function () use ( $uye ) {
+		$vt = tkb_forum_vt();
+		if ( ! $vt ) { return ''; }
+		$s = $vt->prepare( 'SELECT user_id, avatar_date FROM xf_user WHERE username = ? AND avatar_date > 0' );
+		if ( ! $s ) { return ''; }
+		$ad = $uye->display_name; // Blogdaki giriş adı forumdakinden farklı; görünen ad aynı.
+		$s->bind_param( 's', $ad );
+		$s->execute();
+		$r = $s->get_result()->fetch_row();
+		$vt->close();
+		return $r ? '/forum/data/avatars/m/' . intdiv( $r[0], 1000 ) . '/' . $r[0] . '.jpg?' . $r[1] : '';
+	} );
+	return $a ? '<img src="' . esc_url( $a ) . '" alt="" width="32" height="32">' : esc_html( mb_strtoupper( mb_substr( $uye->display_name, 0, 1 ) ) );
+}
+
 function tkb_giris_penceresi() {
 	if ( is_user_logged_in() ) { return; }
 	?>

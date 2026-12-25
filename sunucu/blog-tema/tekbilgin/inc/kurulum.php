@@ -10,7 +10,7 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	add_image_size( 'tkb-450', 450 );
 	add_image_size( 'tkb-850', 850 );
-	register_nav_menus( array( 'serit' => 'Üst şerit', 'yan' => 'Yan menü' ) );
+	register_nav_menus( array( 'serit' => 'Alt bölüm ızgarası', 'yan' => 'Yan menü' ) );
 } );
 if ( ! isset( $content_width ) ) {
 	$content_width = 850;
