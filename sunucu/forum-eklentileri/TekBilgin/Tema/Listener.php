@@ -9,6 +9,11 @@ class Listener
 		Baglanti::sayfa($app, $response);
 	}
 
+	public static function stil(\XF\App $app, \XF\Http\Response &$response)
+	{
+		Stil::tamamla($app, $response);
+	}
+
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
 		$dene = function (\Closure $f, $bos)

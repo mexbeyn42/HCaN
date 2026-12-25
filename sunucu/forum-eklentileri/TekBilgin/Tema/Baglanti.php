@@ -18,7 +18,8 @@ class Baglanti
 			return;
 		}
 		$h = $response->body();
-		if (!is_string($h) || stripos($h, '</body>') === false)
+		// Sayfa önbelleğinden gelen zaten işlenmiştir
+		if (!is_string($h) || stripos($h, '</body>') === false || strpos($h, self::BALON) !== false)
 		{
 			return;
 		}

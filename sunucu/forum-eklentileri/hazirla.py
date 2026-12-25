@@ -180,7 +180,7 @@ T_DEG = [
 ]
 S = 'TekBilgin\\%s\\Listener'
 E = {
- 'Tema': dict(ad='Tek Tema', ac='Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.', simge='fa-palette', renk=('palette', '#1b3558'), dinle='sablon', dinle2=[('app_complete', 'baglanti', '')],
+ 'Tema': dict(ad='Tek Tema', ac='Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.', simge='fa-palette', renk=('palette', '#1b3558'), dinle='sablon', dinle2=[('app_complete', 'baglanti', ''), ('app_pub_complete', 'stil', '')],
    sab=['tb_tema.less', 'tb_tema_ek.html', 'tb_tema_mod.html', 'tb_alt.html'], deg=T_DEG, oz=T_OZ, ayar=[('tbPaylas', 'onoff', 'boolean', '1', '', 'Paylaşım resmi', 'Konu bağlantısı WhatsApp, Facebook ya da X\'te paylaşılınca çıkan resim ilk mesajdan seçilir.'),
      ('tbPaylasResim', 'textbox', 'string', 'https://www.tkbilgin.com/wp-content/uploads/2026/12/tekbilgin-kapak.webp', '', 'Yedek paylaşım resmi', 'Konuda uygun resim yoksa bu kullanılır. En iyi boy 1200 x 630.'),
      ('tbPaylasEn', 'spinbox', 'positive_integer', '200', 'min=0\nmax=1200\nstep=50', 'En az genişlik (piksel)', 'Bundan küçük ekler paylaşım resmi olmaz.'),
@@ -374,7 +374,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1040070, '1.4.0'), 'Tema': (1040070, '1.4.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1050070, '1.5.0')}
+SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1040070, '1.4.0'), 'Tema': (1050070, '1.5.0'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1050070, '1.5.0')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='', faq_url='', support_url='', extra_urls=[], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)

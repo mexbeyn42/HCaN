@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_tema.less" version_id="1040070" version_string="1.4.0"><![CDATA[// Tek Bilgin teması: bütün görünüm burada; ayarlar Tema özellikleri > Tek Bilgin sayfasında
+  <template type="public" title="tb_tema.less" version_id="1050070" version_string="1.5.0"><![CDATA[// Tek Bilgin teması: bütün görünüm burada; ayarlar Tema özellikleri > Tek Bilgin sayfasında
 .tbc .block-desc { display: block; margin: 1px 0 0; font-size: 12px; font-weight: 400; line-height: 1.4; color: inherit !important; opacity: .85; }
 .node-icon > img { width: 26px !important; height: 26px !important; max-width: none; margin: 0 !important; padding: 0 !important; object-fit: contain; }
 .node { position: relative; }
@@ -310,7 +310,7 @@ html[data-template="member_view"] .p-body-header { display: none; }
 // Menü okları ve yan menü kapatma gerçek düğme; tarayıcının düğme görünümü sıfırlanır
 button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-rendering: inherit; }
 ]]></template>
-  <template type="public" title="tb_tema_ek" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
+  <template type="public" title="tb_tema_ek" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
 <xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#{$ad}"></use></svg></xf:macro>
 <xf:macro id="konu" arg-t="!">
 <div class="tbk"><div class="tbk-k"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /></div><div class="tbk-m"><a href="{{ link('threads/post', $t, {'post_id': $t.last_post_id}) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div>
@@ -340,7 +340,7 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 <span title="{{ phrase('views') }}"><xf:macro id="ikon" arg-ad="okuma" />{{ $t.view_count > $t.reply_count ? $t.view_count|number_short(1) : number_short($t.reply_count + 1) }}</span><xf:if is="$t.featured"> <span class="label label--accent">{{ phrase('featured') }}</span></xf:if></li>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_tema_mod" version_id="1040070" version_string="1.4.0"><![CDATA[<xf:comment>Moderasyon işleri: telefonda soldaki menüde, bilgisayarda üst menüde</xf:comment>
+  <template type="public" title="tb_tema_mod" version_id="1050070" version_string="1.5.0"><![CDATA[<xf:comment>Moderasyon işleri: telefonda soldaki menüde, bilgisayarda üst menüde</xf:comment>
 <xf:macro id="satirlar" arg-sinif="menu-linkRow">
 	<!--[XF:mod_tools_menu:top]-->
 	<a href="{{ link('approval-queue') }}" class="{$sinif}">{{ phrase('approval_queue') }}<xf:if is="$xf.session.unapprovedCounts.total"> <b class="tbm-n">{$xf.session.unapprovedCounts.total|number}</b></xf:if></a>
@@ -359,7 +359,7 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 	<div class="menu" data-menu="menu" aria-hidden="true"><div class="menu-content"><h4 class="menu-header">{{ phrase('moderator_tools') }}</h4><xf:macro id="satirlar" /></div></div></li></xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_alt" version_id="1040070" version_string="1.4.0"><![CDATA[<footer class="p-footer tba" id="footer"><div class="p-footer-inner">
+  <template type="public" title="tb_alt" version_id="1050070" version_string="1.5.0"><![CDATA[<footer class="p-footer tba" id="footer"><div class="p-footer-inner">
 <div class="tba-t"><a class="tba-o" href="/"><img src="/forum/images/tek-bilgin-logo.webp" width="121" height="44" alt="Tek Bilgin" loading="lazy" /></a>
 <p><b>{$xf.options.tbAltBaslik}</b>{$xf.options.tbAltYazi}</p>
 <xf:set var="$tbAlt" value="{{ tb_alt() }}" />
