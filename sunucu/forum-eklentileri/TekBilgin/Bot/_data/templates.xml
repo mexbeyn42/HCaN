@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="alert_thread_tb_bot_onay" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu hazır, onayınızı bekliyor: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a>]]></template>
+  <template type="public" title="alert_user_tb_bot_onay" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu hazır, onayını bekliyor: <a href="{$xf.options.boardUrl}/admin.php?tb-bot/onizle/{$alert.extra_data.is_id}/">{$alert.extra_data.baslik}</a>]]></template>
   <template type="public" title="alert_thread_tb_bot_yayin" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu yayınlandı: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a>]]></template>
-  <template type="public" title="push_thread_tb_bot_onay" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu hazır, onayınızı bekliyor: {$content.title}
-<push:url>{{ link('canonical:threads', $content) }}</push:url>]]></template>
+  <template type="public" title="push_user_tb_bot_onay" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu hazır, onayını bekliyor: {$alert.extra_data.baslik}
+<push:url>{$xf.options.boardUrl}/admin.php?tb-bot/onizle/{$alert.extra_data.is_id}/</push:url>]]></template>
   <template type="public" title="push_thread_tb_bot_yayin" version_id="1030070" version_string="1.3.0"><![CDATA[Yeni konu yayınlandı: {$content.title}
 <push:url>{{ link('canonical:threads', $content) }}</push:url>]]></template>
   <template type="admin" title="tb_bot_yonet" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Konu Botu</xf:title>
@@ -42,7 +42,13 @@
 			<xf:datalist>
 				<xf:foreach loop="$isler" value="$i">
 					<xf:datarow>
-						<xf:main href="{{ $i.thread_id ? link_type('public', 'threads', $i) : $i.adres }}" target="_blank" label="{{ $i.baslik ?: $i.kaynak_baslik }}" hint="{$i.ad}{{ $i.ozgunluk ? ' · özgünlük ' . $i.ozgunluk : '' }}" explain="{$i.bilgi}" />
+						<xf:main href="{{ $i.asama == 'onayda' ? link('tb-bot/onizle', {'kaynak_id': $i.is_id}) : ($i.thread_id ? link_type('public', 'threads', $i) : $i.adres) }}" target="{{ $i.asama == 'onayda' ? '_self' : '_blank' }}" label="{{ $i.baslik ?: $i.kaynak_baslik }}" hint="{$i.ad}{{ $i.ozgunluk ? ' · özgünlük ' . $i.ozgunluk : '' }}" explain="{$i.bilgi}" />
+						<xf:if is="$i.asama == 'onayda'">
+							<xf:cell class="dataList-cell--action">
+								<xf:form action="{{ link('tb-bot/yayinla', {'kaynak_id': $i.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" class="button--cta button--small" icon="save">Yayınla</xf:button></xf:form>
+								<xf:form action="{{ link('tb-bot/reddet', {'kaynak_id': $i.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" class="button--small" icon="delete" /></xf:form>
+							</xf:cell>
+						</xf:if>
 						<xf:cell class="dataList-cell--min"><xf:date time="{$i.tarih}" /></xf:cell>
 					</xf:datarow>
 				</xf:foreach>
@@ -50,7 +56,31 @@
 		</div>
 	</div></div>
 </xf:if>
-]]></template>
+
+<a name="paylasim"></a>
+<xf:form action="{{ link('tb-bot/hedef-toggle') }}" class="block" ajax="true">
+	<div class="block-container">
+		<h2 class="block-header">Sosyal medya paylaşımı</h2>
+		<div class="block-body">
+			<xf:formrow label="Durum">{{ $payAcik ? 'Açık — yayınlanan her konu etkin hedeflere paylaşılır' : 'Kapalı' }} · <a href="{{ link('options/groups', {'group_id': 'tbBot'}) }}">Ayarlar</a></xf:formrow>
+			<xf:if is="$hedefler is not empty">
+				<xf:datalist>
+					<xf:foreach loop="$hedefler" value="$h">
+						<xf:datarow>
+							<xf:main href="{{ link('tb-bot/hedef-duzenle', $h) }}" label="{$h.baslik}" hint="{$h.ad}" explain="{$h.durum}" />
+							<xf:cell class="dataList-cell--action"><xf:form action="{{ link('tb-bot/hedef-dene', $h) }}" class="u-inlineBlock"><xf:button type="submit" class="button--small">Dene</xf:button></xf:form></xf:cell>
+							<xf:toggle name="aktif[{$h.hedef_id}]" selected="{$h.aktif}" class="dataList-cell--separated" submit="true" tooltip="Hedefi aç ya da kapat" />
+							<xf:delete href="{{ link('tb-bot/hedef-sil', $h) }}" />
+						</xf:datarow>
+					</xf:foreach>
+				</xf:datalist>
+			<xf:else />
+				<div class="blockMessage">Hedef yok. Giriş bilgilerinizi girip bir hedef ekleyin.</div>
+			</xf:if>
+		</div>
+		<div class="block-footer"><xf:button href="{{ link('tb-bot/hedef-ekle') }}" icon="add" overlay="true">Hedef ekle</xf:button></div>
+	</div>
+</xf:form>]]></template>
   <template type="admin" title="tb_bot_kaynak" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>{{ $k.isInsert() ? 'Kaynak ekle' : 'Kaynağı düzenle: ' . $k.baslik }}</xf:title>
 <xf:form action="{{ link('tb-bot/save', $k) }}" class="block" ajax="true">
 	<div class="block-container">
@@ -62,6 +92,38 @@
 			<xf:checkboxrow><xf:option name="aktif" selected="$k.aktif" label="Kaynak açık" /></xf:checkboxrow>
 		</div>
 		<xf:submitrow icon="save" />
+	</div>
+</xf:form>
+]]></template>
+  <template type="admin" title="tb_bot_onizle" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Önizleme: {$konu.baslik}</xf:title>
+<xf:pageaction>
+	<xf:form action="{{ link('tb-bot/yayinla', {'kaynak_id': $is.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" class="button--primary" icon="save">Yayınla</xf:button></xf:form>
+	<xf:form action="{{ link('tb-bot/reddet', {'kaynak_id': $is.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" icon="delete">Reddet</xf:button></xf:form>
+</xf:pageaction>
+<div class="block"><div class="block-container"><div class="block-body block-row">
+	<div class="blockMessage blockMessage--info blockMessage--none">Görseller ve varsa indirme dosyaları yalnız "Yayınla" dediğinizde eklenir. Aşağıda yazının metni görünür.</div>
+	<h1 style="margin:10px 0">{$konu.baslik}</h1>
+	<div class="bbWrapper">{$html|raw}</div>
+</div></div></div>
+]]></template>
+  <template type="admin" title="tb_bot_hedef_tur" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Paylaşım hedefi ekle</xf:title>
+<div class="block"><div class="block-container"><ul class="blockLinkList">
+	<xf:foreach loop="$turler" key="$k" value="$ad">
+		<li><a href="{{ link('tb-bot/hedef-ekle', null, {'tur': $k}) }}">{$ad}</a></li>
+	</xf:foreach>
+</ul></div></div>
+]]></template>
+  <template type="admin" title="tb_bot_hedef_form" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>{{ $h.isInsert() ? 'Hedef ekle: ' . $turAd : 'Hedefi düzenle: ' . $h.baslik }}</xf:title>
+<xf:form action="{{ link('tb-bot/hedef-kaydet', $h) }}" class="block" ajax="true">
+	<div class="block-container"><div class="block-body">
+		<xf:hiddenval name="tur" value="{$h.tur}" />
+		<xf:textboxrow name="baslik" value="{$h.baslik}" maxlength="80" label="Ad" explain="Listede görünür. Boşsa tür adı kullanılır." />
+		<xf:foreach loop="$alanlar" value="$alan">
+			<xf:textboxrow name="ayar[{$alan.ad}]" value="{$alan.deger}" dir="ltr" label="{$alan.etiket}" autocomplete="off" />
+		</xf:foreach>
+		<xf:checkboxrow><xf:option name="aktif" selected="{$h.aktif}" label="Hedef açık" /></xf:checkboxrow>
+	</div>
+	<xf:submitrow icon="save" />
 	</div>
 </xf:form>
 ]]></template>

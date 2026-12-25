@@ -1,0 +1,10 @@
+<xf:title>Önizleme: {$konu.baslik}</xf:title>
+<xf:pageaction>
+	<xf:form action="{{ link('tb-bot/yayinla', {'kaynak_id': $is.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" class="button--primary" icon="save">Yayınla</xf:button></xf:form>
+	<xf:form action="{{ link('tb-bot/reddet', {'kaynak_id': $is.is_id}) }}" class="u-inlineBlock"><xf:button type="submit" icon="delete">Reddet</xf:button></xf:form>
+</xf:pageaction>
+<div class="block"><div class="block-container"><div class="block-body block-row">
+	<div class="blockMessage blockMessage--info blockMessage--none">Görseller ve varsa indirme dosyaları yalnız "Yayınla" dediğinizde eklenir. Aşağıda yazının metni görünür.</div>
+	<h1 style="margin:10px 0">{$konu.baslik}</h1>
+	<div class="bbWrapper">{$html|raw}</div>
+</div></div></div>

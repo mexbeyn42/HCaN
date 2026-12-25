@@ -61,7 +61,7 @@ max=300</edit_format_params>
     <relation group_id="tbBot" display_order="110"/>
   </option>
   <option option_id="tbKbKaynak" edit_format="onoff" data_type="boolean" advanced="0">
-    <default_value>1</default_value>
+    <default_value>0</default_value>
     <relation group_id="tbBot" display_order="120"/>
   </option>
   <option option_id="tbKbOzgun" edit_format="spinbox" data_type="positive_integer" advanced="0">
@@ -85,11 +85,15 @@ max=3650</edit_format_params>
     <relation group_id="tbBot" display_order="160"/>
   </option>
   <option option_id="tbKbModel" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash, gemini-3.5-flash-lite</default_value>
+    <default_value>gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.7-flash</default_value>
     <relation group_id="tbBot" display_order="170"/>
   </option>
   <option option_id="tbKbResimModel" edit_format="textbox" data_type="string" advanced="0">
     <default_value>gemini-3.1-flash-image</default_value>
     <relation group_id="tbBot" display_order="180"/>
+  </option>
+  <option option_id="tbPayAcik" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbBot" display_order="190"/>
   </option>
 </options>

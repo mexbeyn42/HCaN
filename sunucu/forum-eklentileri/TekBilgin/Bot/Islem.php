@@ -79,14 +79,16 @@ class Islem
 		try
 		{
 			$v = json_decode((string) $is['veri'], true) ?: [];
-			$g = ['yaz' => [self::class, 'yaz'], 'denetle' => [self::class, 'denetle'], 'ac' => [self::class, 'ac']][$is['asama']]($is, $v);
+			$g = ['yaz' => [self::class, 'yaz'], 'denetle' => [self::class, 'denetle'], 'yayinla' => [self::class, 'yayinla']][$is['asama']]($is, $v);
 			if (isset($g['bekle']))
 			{
 				$yaz(['sonraki' => time() + $g['bekle'], 'bilgi' => mb_substr($g['bilgi'], 0, 500)]);
 				return false;
 			}
-			$son = !in_array($g['asama'], ['yaz', 'denetle', 'ac'], true);
-			$yaz($g + ['sonraki' => 0, 'deneme' => 0] + ($son ? ['veri' => null] : []));
+			$son = !in_array($g['asama'], ['yaz', 'denetle', 'yayinla'], true);
+			// onayda: icerik beklemede, veri korunur; publish bunu kullanir
+			$veriKoru = in_array($g['asama'] ?? '', ['onayda', 'yayinla'], true);
+			$yaz($g + ['sonraki' => 0, 'deneme' => 0] + (($son && empty($veriKoru)) ? ['veri' => null] : []));
 			return !$son;
 		}
 		catch (\Throwable $e)
@@ -112,7 +114,7 @@ class Islem
 		$bol = self::bolumler($sabit);
 		$onek = $db->fetchPairs("SELECT p.prefix_id, (SELECT phrase_text FROM xf_phrase WHERE title = CONCAT('thread_prefix.', p.prefix_id) AND language_id = 0) FROM xf_thread_prefix p WHERE p.prefix_id NOT IN (2, 3, 9, 10)");
 		$ic = self::ilgili($is['kaynak_baslik']);
-		[$c, $h] = Yazar::yaz($is['kaynak_baslik'], $v['kaynak'], $bol, $onek, $ic, $sabit, $v['not'] ?? '');
+		[$c, $h] = Yazar::yaz($is['kaynak_baslik'], $v['kaynak'], $bol, $onek, $ic, $sabit, self::yakin($is['kaynak_baslik'], 50), $v['not'] ?? '');
 		if (!$c)
 		{
 			return ['bekle' => 1200, 'bilgi' => "Gemini yanıt vermedi, yeniden denenecek ($h)"];
@@ -152,24 +154,36 @@ class Islem
 
 	protected static function denetle(array $is, array $v): array
 	{
-		[$d, $h] = Yazar::denetle($v['konu'], $v['kaynak']);
+		[$d, $h] = Yazar::denetle($v['konu'], $v['kaynak'], self::yakin($v['konu']['baslik'], 30));
 		if (!$d)
 		{
 			return ['bekle' => 1200, 'bilgi' => "Denetim için Gemini bekleniyor ($h)"];
+		}
+		if (trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']))
+		{
+			return ['asama' => 'atlandi', 'bilgi' => 'Forumda aynı konu var: ' . mb_substr($d['ayni_konu'], 0, 200)];
 		}
 		if ($d['ozgunluk'] < (int) (\XF::options()->tbKbOzgun ?? 70) || $d['dogruluk'] < 80 || $d['dil'] < 70)
 		{
 			return self::tekrar($is, $v, '- ' . implode("\n- ", array_slice($d['sorunlar'], 0, 6)) . ($d['ozgunluk'] < 70 ? "\n- Çeviri gibi duruyor; kurguyu ve cümleleri tamamen değiştir." : ''), "Özgünlük $d[ozgunluk], doğruluk $d[dogruluk], dil $d[dil]");
 		}
-		return ['asama' => 'ac', 'ozgunluk' => (int) $d['ozgunluk'], 'bilgi' => "$is[bilgi] · doğruluk $d[dogruluk], dil $d[dil]"];
+		$bilgi = "$is[bilgi] · doğruluk $d[dogruluk], dil $d[dil]";
+		if (\XF::options()->tbKbYayin !== 'otomatik')
+		{
+			if ($u = self::yazarKullanici())
+			{
+				\XF::repository(UserAlertRepository::class)->alert($u, 0, '', 'user', $u->user_id, 'tb_bot_onay', ['is_id' => (int) $is['is_id'], 'baslik' => mb_substr($v['konu']['baslik'], 0, 120)]);
+			}
+			return ['asama' => 'onayda', 'ozgunluk' => (int) $d['ozgunluk'], 'bilgi' => $bilgi];
+		}
+		return ['asama' => 'yayinla', 'ozgunluk' => (int) $d['ozgunluk'], 'bilgi' => $bilgi];
 	}
 
-	protected static function ac(array $is, array $v): array
+	public static function yayinla(array $is, array $v): array
 	{
 		$o = \XF::options();
 		$c = $v['konu'];
-		/** @var User $u */
-		$u = \XF::em()->findOne('XF:User', ['username' => trim((string) $o->tbKbYazar)]);
+		$u = self::yazarKullanici();
 		/** @var Forum $f */
 		$f = \XF::em()->find('XF:Forum', $c['bolum'], 'Node');
 		if (!$u || !$f)
@@ -224,8 +238,7 @@ class Islem
 			$ek['kaynak'] = "[SIZE=2]Yararlanılan kaynak: [URL='" . str_replace(["'", '[', ']'], ['%27', '%5B', '%5D'], $is['adres']) . "']" . preg_replace('~^www\.~', '', parse_url($is['adres'], PHP_URL_HOST)) . '[/URL][/SIZE]';
 		}
 		$mesaj = (new Yazar($v['kaynak']['baglanti'], $v['ic'] ?? []))->kod($c, $ek);
-		$onay = ($o->tbKbYayin ?? 'onay') !== 'otomatik';
-		$konu = \XF::asVisitor($u, function () use ($f, $u, $c, $mesaj, $onek, $hash, $onay)
+		$konu = \XF::asVisitor($u, function () use ($f, $u, $c, $mesaj, $onek, $hash)
 		{
 			/** @var CreatorService $s */
 			$s = \XF::service(CreatorService::class, $f);
@@ -233,9 +246,10 @@ class Islem
 			$s->setPerformValidations(false);
 			$s->setContent($c['baslik'], $mesaj);
 			$s->setPrefix($onek);
+			$s->logIp(false);
 			$s->setAttachmentHash($hash);
 			$s->logIp(false);
-			$s->setDiscussionState($onay ? 'moderated' : 'visible');
+			$s->setDiscussionState('visible');
 			$sinir = (int) (\XF::options()->tagLength['max'] ?? 0) ?: 60;
 			$s->setTags(array_slice(array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(strtr(trim($e, " #,"), [',' => ' ', 'I' => 'ı', 'İ' => 'i'])), $c['etiketler']), fn($e) => mb_strlen($e) > 1 && mb_strlen($e) <= $sinir))), 0, 5));
 			if (!$s->validate($hata))
@@ -243,15 +257,18 @@ class Islem
 				throw new \RuntimeException(implode(' ', array_map('strval', $hata)));
 			}
 			$k = $s->save();
-			if (!$onay)
-			{
-				$s->sendNotifications();
-			}
+			$s->sendNotifications();
 			return $k;
 		});
 		\XF::db()->update('xf_tb_bot_is', ['thread_id' => $konu->thread_id], 'is_id = ?', $is['is_id']);
-		\XF::repository(UserAlertRepository::class)->alert($u, 0, '', 'thread', $konu->thread_id, $onay ? 'tb_bot_onay' : 'tb_bot_yayin');
-		return ['asama' => $onay ? 'onayda' : 'yayinda', 'thread_id' => $konu->thread_id];
+		\XF::repository(UserAlertRepository::class)->alert($u, 0, '', 'thread', $konu->thread_id, 'tb_bot_yayin', ['is_id' => (int) $is['is_id']]);
+		\TekBilgin\Bot\Paylasim::enqueue($konu->thread_id);
+		return ['asama' => 'yayinda', 'thread_id' => $konu->thread_id];
+	}
+
+	public static function yazarKullanici(): ?User
+	{
+		return \XF::em()->findOne('XF:User', ['username' => trim((string) \XF::options()->tbKbYazar)]);
 	}
 
 	/** Botun konu açabileceği bölümler: açık forumlar, haber ve duyuru bölümleri hariç */
@@ -287,6 +304,34 @@ class Islem
 			}
 		}
 		return null;
+	}
+
+	/** Başlığa en yakın forum konuları; az geçen söz (model, program adı) daha ağır sayılır */
+	protected static function yakin(string $baslik, int $adet): array
+	{
+		$a = self::sozler($baslik);
+		$l = $say = [];
+		foreach (self::basliklar() AS $t)
+		{
+			if ($o = array_intersect($a, self::sozler($t['title'])))
+			{
+				$l[$t['title']] = $o;
+				foreach ($o AS $s)
+				{
+					$say[$s] = ($say[$s] ?? 0) + 1;
+				}
+			}
+		}
+		$l = array_map(fn($o) => array_sum(array_map(fn($s) => 1 / log(2 + $say[$s]), $o)), $l);
+		arsort($l);
+		return array_map('strval', array_slice(array_keys($l), 0, $adet));
+	}
+
+	/** Gemini'nin söylediği başlık gerçekten forumda mı (uydurma başlıkla konu elenmesin) */
+	protected static function varMi(string $baslik): bool
+	{
+		$d = fn($x) => preg_replace('~[^\p{L}\p{N}]+~u', '', mb_strtolower($x));
+		return in_array($d($baslik), array_map(fn($t) => $d($t['title']), self::basliklar()), true);
 	}
 
 	/** İç bağlantı adayları: en az iki ortak sözü olan herkese açık konular */

@@ -26,7 +26,7 @@
   <phrase title="option.tbKbDosyaBoy" version_id="1030070" version_string="1.3.0"><![CDATA[En büyük dosya (MB)]]></phrase>
   <phrase title="option_explain.tbKbDosyaBoy" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
   <phrase title="option.tbKbKaynak" version_id="1030070" version_string="1.3.0"><![CDATA[Konunun sonunda kaynak bağlantısı olsun]]></phrase>
-  <phrase title="option_explain.tbKbKaynak" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="option_explain.tbKbKaynak" version_id="1030070" version_string="1.3.0"><![CDATA[Bot yazıyı baştan yazdığı için varsayılanı kapalıdır.]]></phrase>
   <phrase title="option.tbKbOzgun" version_id="1030070" version_string="1.3.0"><![CDATA[En düşük özgünlük puanı]]></phrase>
   <phrase title="option_explain.tbKbOzgun" version_id="1030070" version_string="1.3.0"><![CDATA[Altında kalan konu yeniden yazılır, yine olmazsa atlanır.]]></phrase>
   <phrase title="option.tbKbYas" version_id="1030070" version_string="1.3.0"><![CDATA[En eski kaynak yazı (gün)]]></phrase>
@@ -39,5 +39,7 @@
   <phrase title="option_explain.tbKbModel" version_id="1030070" version_string="1.3.0"><![CDATA[Sırayla denenir; birinin kotası dolarsa öbürüne geçer.]]></phrase>
   <phrase title="option.tbKbResimModel" version_id="1030070" version_string="1.3.0"><![CDATA[Görsel modeli]]></phrase>
   <phrase title="option_explain.tbKbResimModel" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbPayAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Yayınlanan konuları sosyal medyada paylaş]]></phrase>
+  <phrase title="option_explain.tbPayAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.]]></phrase>
   <phrase title="cron_entry.tbBot" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Konu Botu: saat denetimi]]></phrase>
 </phrases>

@@ -138,6 +138,7 @@ T_DEG = [
     deg('tb_liste_dogrudan', 'thread_list_macros', "link('threads' . (($thread.isUnread() AND !$forceRead) ?", "link('threads' . (($thread.isUnread() AND !$forceRead AND $thread.reply_count) ?", 'str_replace', 900),
     deg('tb_yan', 'PAGE_CONTAINER', '{$sidebarHtml}', '<xf:if is="$template == \'forum_list\' && property(\'tbYanKapali\')">{{ tb_yan($sidebarHtml) }}<xf:else />{$sidebarHtml}</xf:if>', 'str_replace', 900),
     deg('tb_alt', 'PAGE_CONTAINER', '#<footer class="p-footer" id="footer">.*?</footer>#s', '<xf:include template="tb_alt" />', 'preg_replace', 900),
+    deg('tb_favicon', 'PAGE_CONTAINER', '<link rel="apple-touch-icon" href="/indir/ikon/forum-180.png?v=3">', '<link rel="icon" href="/forum/favicon.ico" sizes="any">\n\t<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/indir/ikon/forum-180.png?v=3">', 'str_replace', 900),
     deg('tb_gec_yukle', 'PAGE_CONTAINER', '#<script[^>]*\\bsrc="(https://(?:www\\.googletagmanager|fundingchoicesmessages|pagead2)\\.[^"]+)"[^>]*>\\s*</script>#', '<script>tb3("$1")</script>', 'preg_replace', 990),
     deg('tb_giris_ad', 'PAGE_CONTAINER', '#(p-navgroup-link--logIn")#', '$1 aria-label="{{ phrase(\'log_in\')|for_attr }}"', 'preg_replace', 1000),
     deg('tb_kayit_ad', 'PAGE_CONTAINER', '#(p-navgroup-link--register")#', '$1 aria-label="{{ phrase(\'register\')|for_attr }}"', 'preg_replace', 1000),
@@ -330,7 +331,7 @@ E.update({
    rota=[('public', 'yonlendirme', '', 'TekBilgin\\Baglanti:Git', 'forums')], nav=[]),
 })
 E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Gemini ile sıfırdan Türkçe konu yazar, kapak ve özet görsellerini çizer, konuyu doğru bölüme açar. Onaylı ya da kendiliğinden yayın.', simge='fa-robot', renk=('pen-line', '#0f766e'),
-  sab=['alert_thread_tb_bot_onay.html', 'alert_thread_tb_bot_yayin.html', 'push_thread_tb_bot_onay.html', 'push_thread_tb_bot_yayin.html'], asab=['tb_bot_yonet.html', 'tb_bot_kaynak.html'],
+  sab=['alert_user_tb_bot_onay.html', 'alert_thread_tb_bot_yayin.html', 'push_user_tb_bot_onay.html', 'push_thread_tb_bot_yayin.html'], asab=['tb_bot_yonet.html', 'tb_bot_kaynak.html', 'tb_bot_onizle.html', 'tb_bot_hedef_tur.html', 'tb_bot_hedef_form.html'],
   uz=[('XF\\Service\\Thread\\ApproverService', 'TekBilgin\\Bot\\XF\\Service\\Thread\\ApproverService')], cron=('tbBot', 'TekBilgin\\Bot\\Cron', 'bak', list(range(3, 60, 5))),
   rota=[('admin', 'tb-bot', ':int<kaynak_id,baslik>/', 'TekBilgin\\Bot:Bot', 'tbBot')], nav=[('tbBot', 'content', 15, 'tb-bot', 'fa-robot', 'option', 'Konu Botu')],
   ayar=[('tbKbAcik', 'onoff', 'boolean', '0', '', 'Bot açık olsun', 'Kapalıyken yalnız "Şimdi bir konu hazırla" düğmesi çalışır.'),
@@ -344,13 +345,14 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbGorsel', 'radio', 'string', 'cizim', 'cizim=Bot çizsin (ücretsiz)\ngemini=Kapağı Gemini üretsin (ücretli kota ister, olmazsa bot çizer)\nyok=Resim olmasın', 'Görseller', ''),
     ('tbKbDosya', 'onoff', 'boolean', '1', '', 'Gerekli dosyalar konuya yüklensin', "Yalnız GitHub'da açık kaynak lisansıyla yayınlanan araçların resmî son sürümü alınır. Diğerleri resmî bağlantı olarak yazılır."),
     ('tbKbDosyaBoy', 'spinbox', 'positive_integer', '60', 'min=1\nmax=300', 'En büyük dosya (MB)', ''),
-    ('tbKbKaynak', 'onoff', 'boolean', '1', '', 'Konunun sonunda kaynak bağlantısı olsun', ''),
+    ('tbKbKaynak', 'onoff', 'boolean', '0', '', 'Konunun sonunda kaynak bağlantısı olsun', 'Bot yazıyı baştan yazdığı için varsayılanı kapalıdır.'),
     ('tbKbOzgun', 'spinbox', 'positive_integer', '70', 'min=40\nmax=95', 'En düşük özgünlük puanı', 'Altında kalan konu yeniden yazılır, yine olmazsa atlanır.'),
     ('tbKbYas', 'spinbox', 'positive_integer', '365', 'min=7\nmax=3650', 'En eski kaynak yazı (gün)', ''),
     ('tbKbHaric', 'textbox', 'string', '2,3,4,45,54,12,42,52,56,89,90,91', '', 'Botun konu açmayacağı bölümler', 'Bölüm numaraları, virgülle.'),
     ('tbKbAnahtar', 'textbox', 'string', '', '', 'Gemini anahtarı', ''),
-    ('tbKbModel', 'textbox', 'string', 'gemini-3.8-flash, gemini-3.7-flash, gemini-3.5-flash, gemini-3.5-flash-lite', '', 'Yazı modelleri', 'Sırayla denenir; birinin kotası dolarsa öbürüne geçer.'),
-    ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', '')])
+    ('tbKbModel', 'textbox', 'string', 'gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.7-flash', '', 'Yazı modelleri', 'Sırayla denenir; birinin kotası dolarsa öbürüne geçer.'),
+    ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', ''),
+    ('tbPayAcik', 'onoff', 'boolean', '0', '', 'Yayınlanan konuları sosyal medyada paylaş', 'Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.')])
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 for a, e in E.items():

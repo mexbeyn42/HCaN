@@ -11,7 +11,7 @@ use XF\Mvc\ParameterBag;
 
 class Bot extends AbstractController
 {
-	protected const ASAMA = ['yaz' => 'Yazılıyor', 'denetle' => 'Denetleniyor', 'ac' => 'Görseller hazırlanıyor', 'onayda' => 'Onayınızı bekliyor', 'yayinda' => 'Yayında', 'atlandi' => 'Atlandı', 'hata' => 'Hata', 'silindi' => 'Silindi'];
+	protected const ASAMA = ['yaz' => 'Yazılıyor', 'denetle' => 'Denetleniyor', 'ac' => 'Görseller hazırlanıyor', 'onayda' => 'Onayınızı bekliyor', 'yayinda' => 'Yayında', 'atlandi' => 'Atlandı', 'hata' => 'Hata', 'silindi' => 'Silindi', 'reddedildi' => 'Reddedildi', 'yayinla' => 'Yayınlanıyor'];
 
 	protected function preDispatchController($action, ParameterBag $params)
 	{
@@ -38,6 +38,9 @@ class Bot extends AbstractController
 			'acik' => !empty($this->options()->tbKbAcik),
 			'onay' => ($this->options()->tbKbYayin ?? 'onay') !== 'otomatik',
 			'anahtar' => trim((string) $this->options()->tbKbAnahtar) !== '',
+			'hedefler' => $this->finder('TekBilgin\\Bot:Hedef')->order(['sira', 'hedef_id'])->fetch(),
+			'payAcik' => !empty($this->options()->tbPayAcik),
+			'turler' => array_map(fn($t) => $t[0], \TekBilgin\Bot\Paylasim::TUR),
 		]);
 	}
 
@@ -90,6 +93,143 @@ class Bot extends AbstractController
 		}
 		$this->app->jobManager()->enqueueUnique('tbBot', Hazirla::class, ['is' => $id], false);
 		return $this->redirect($this->buildLink('tb-bot'), 'Konu hazırlanıyor. Bitince bildirim gelir.');
+	}
+
+	public function actionYayinla(ParameterBag $params)
+	{
+		$this->assertPostOnly();
+		$is = $this->is((int) $params->kaynak_id);
+		if ($is['asama'] !== 'onayda')
+		{
+			return $this->error('Bu konu onay beklemiyor.');
+		}
+		$this->app->db()->update('xf_tb_bot_is', ['asama' => 'yayinla', 'sonraki' => 0, 'deneme' => 0], 'is_id = ?', $is['is_id']);
+		$this->app->jobManager()->enqueueUnique('tbBot', \TekBilgin\Bot\Job\Hazirla::class, [], false);
+		return $this->redirect($this->buildLink('tb-bot'), 'Konu yayınlanıyor. Görseller ve varsa dosyalar hazırlanıp bölüme açılacak.');
+	}
+
+	public function actionReddet(ParameterBag $params)
+	{
+		$this->assertPostOnly();
+		$is = $this->is((int) $params->kaynak_id);
+		$this->app->db()->update('xf_tb_bot_is', ['asama' => 'reddedildi', 'veri' => null, 'bilgi' => 'Elle reddedildi'], 'is_id = ?', $is['is_id']);
+		return $this->redirect($this->buildLink('tb-bot'));
+	}
+
+	public function actionOnizle(ParameterBag $params)
+	{
+		$is = $this->is((int) $params->kaynak_id);
+		$v = json_decode((string) $is['veri'], true) ?: [];
+		if (empty($v['konu']))
+		{
+			return $this->error('Bu konunun önizlemesi yok.');
+		}
+		$html = \TekBilgin\Bot\Onizleme::html($v['konu'], $v['ic'] ?? []);
+		return $this->view('TekBilgin\Bot:Onizle', 'tb_bot_onizle', ['is' => $is, 'konu' => $v['konu'], 'html' => $html]);
+	}
+
+	protected function is(int $id): array
+	{
+		$is = $this->app->db()->fetchRow('SELECT * FROM xf_tb_bot_is WHERE is_id = ?', $id);
+		if (!$is)
+		{
+			throw $this->exception($this->notFound());
+		}
+		return $is;
+	}
+
+	// ---- Paylaşım hedefleri ----
+
+	public function actionHedefler()
+	{
+		return $this->redirect($this->buildLink('tb-bot') . '#paylasim');
+	}
+
+	public function actionHedefEkle()
+	{
+		$tur = $this->filter('tur', 'str');
+		if (!isset(\TekBilgin\Bot\Paylasim::TUR[$tur]))
+		{
+			return $this->view('TekBilgin\Bot:HedefTur', 'tb_bot_hedef_tur', ['turler' => array_map(fn($t) => $t[0], \TekBilgin\Bot\Paylasim::TUR)]);
+		}
+		$h = $this->em()->create('TekBilgin\Bot:Hedef');
+		$h->tur = $tur;
+		return $this->hedefForm($h);
+	}
+
+	public function actionHedefDuzenle(ParameterBag $params)
+	{
+		return $this->hedefForm($this->hedef($params));
+	}
+
+	protected function hedefForm(\TekBilgin\Bot\Entity\Hedef $h)
+	{
+		$alanlar = [];
+		foreach (\TekBilgin\Bot\Paylasim::TUR[$h->tur][1] AS $ad => $etiket)
+		{
+			$alanlar[] = ['ad' => $ad, 'etiket' => $etiket, 'deger' => (string) ($h->ayar[$ad] ?? '')];
+		}
+		return $this->view('TekBilgin\Bot:HedefForm', 'tb_bot_hedef_form', ['h' => $h, 'alanlar' => $alanlar, 'turAd' => \TekBilgin\Bot\Paylasim::TUR[$h->tur][0]]);
+	}
+
+	public function actionHedefKaydet(ParameterBag $params)
+	{
+		$this->assertPostOnly();
+		$h = $params->kaynak_id ? $this->hedef($params) : $this->em()->create('TekBilgin\Bot:Hedef');
+		if ($h->isInsert())
+		{
+			$h->tur = $this->filter('tur', 'str');
+		}
+		if (!isset(\TekBilgin\Bot\Paylasim::TUR[$h->tur]))
+		{
+			return $this->error('Bilinmeyen hedef türü.');
+		}
+		$g = $this->filter(['baslik' => 'str', 'aktif' => 'bool', 'ayar' => 'array-str']);
+		$ayar = [];
+		foreach (array_keys(\TekBilgin\Bot\Paylasim::TUR[$h->tur][1]) AS $k)
+		{
+			$ayar[$k] = trim((string) ($g['ayar'][$k] ?? ''));
+		}
+		$h->baslik = $g['baslik'] ?: \TekBilgin\Bot\Paylasim::TUR[$h->tur][0];
+		$h->aktif = $g['aktif'];
+		$h->ayar = $ayar;
+		$h->save();
+		return $this->redirect($this->buildLink('tb-bot') . '#paylasim');
+	}
+
+	public function actionHedefSil(ParameterBag $params)
+	{
+		$h = $this->hedef($params);
+		if ($this->isPost())
+		{
+			$h->delete();
+			return $this->redirect($this->buildLink('tb-bot') . '#paylasim');
+		}
+		return $this->view('', 'public:tb_empty', [])->setJsonParam('message', '');
+	}
+
+	public function actionHedefToggle()
+	{
+		return $this->plugin('XF:Toggle')->actionToggle('TekBilgin\Bot:Hedef', 'aktif');
+	}
+
+	public function actionHedefDene(ParameterBag $params)
+	{
+		$this->assertPostOnly();
+		$h = $this->hedef($params);
+		$t = $this->finder('XF:Thread')->where('discussion_state', 'visible')->order('thread_id', 'desc')->fetchOne();
+		if (!$t)
+		{
+			return $this->error('Denemek için yayında bir konu yok.');
+		}
+		[$ok, $not] = \TekBilgin\Bot\Gonderici::gonder($h->tur, $h->ayar, $t);
+		$h->fastUpdate('durum', ($ok ? 'Deneme tamam' : 'Deneme hatası') . ($not ? ": $not" : ''));
+		return $this->redirect($this->buildLink('tb-bot') . '#paylasim', $ok ? 'Deneme gönderimi yapıldı: ' . $t->title : 'Hata: ' . $not);
+	}
+
+	protected function hedef(ParameterBag $params): \TekBilgin\Bot\Entity\Hedef
+	{
+		return $this->assertRecordExists('TekBilgin\Bot:Hedef', $params->kaynak_id);
 	}
 
 	protected function kaynak(ParameterBag $params): Kaynak

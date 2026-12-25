@@ -66,9 +66,26 @@ class Setup extends AbstractSetup
 		}
 	}
 
+	public function installStep3()
+	{
+		$this->schemaManager()->createTable('xf_tb_bot_hedef', function (\XF\Db\Schema\Create $t)
+		{
+			$t->checkExists(true);
+			$t->addColumn('hedef_id', 'int')->autoIncrement();
+			$t->addColumn('tur', 'varchar', 20);
+			$t->addColumn('baslik', 'varchar', 80)->setDefault('');
+			$t->addColumn('ayar', 'blob');
+			$t->addColumn('aktif', 'tinyint')->setDefault(1);
+			$t->addColumn('sira', 'int')->setDefault(10);
+			$t->addColumn('son_gonderim', 'int')->setDefault(0);
+			$t->addColumn('durum', 'varchar', 250)->setDefault('');
+		});
+	}
+
 	public function uninstallStep1()
 	{
 		$this->schemaManager()->dropTable('xf_tb_bot_kaynak');
 		$this->schemaManager()->dropTable('xf_tb_bot_is');
+		$this->schemaManager()->dropTable('xf_tb_bot_hedef');
 	}
 }

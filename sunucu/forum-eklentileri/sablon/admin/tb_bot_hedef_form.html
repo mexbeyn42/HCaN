@@ -1,0 +1,13 @@
+<xf:title>{{ $h.isInsert() ? 'Hedef ekle: ' . $turAd : 'Hedefi düzenle: ' . $h.baslik }}</xf:title>
+<xf:form action="{{ link('tb-bot/hedef-kaydet', $h) }}" class="block" ajax="true">
+	<div class="block-container"><div class="block-body">
+		<xf:hiddenval name="tur" value="{$h.tur}" />
+		<xf:textboxrow name="baslik" value="{$h.baslik}" maxlength="80" label="Ad" explain="Listede görünür. Boşsa tür adı kullanılır." />
+		<xf:foreach loop="$alanlar" value="$alan">
+			<xf:textboxrow name="ayar[{$alan.ad}]" value="{$alan.deger}" dir="ltr" label="{$alan.etiket}" autocomplete="off" />
+		</xf:foreach>
+		<xf:checkboxrow><xf:option name="aktif" selected="{$h.aktif}" label="Hedef açık" /></xf:checkboxrow>
+	</div>
+	<xf:submitrow icon="save" />
+	</div>
+</xf:form>
