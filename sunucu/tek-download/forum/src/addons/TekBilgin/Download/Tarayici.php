@@ -26,6 +26,28 @@ class Tarayici
 		}
 	}
 
+	/** Bekleyen dosyaların parmak izini sunucuda hesaplar: günlük hak bitse de kartta VirusTotal raporunun bağlantısı çıkar. */
+	public static function izler(int $sure = 8): void
+	{
+		$db = \XF::db();
+		$son = microtime(true) + $sure;
+		foreach ($db->fetchAllColumn("SELECT data_id FROM xf_tek_dl_dosya WHERE durum = 0 AND sha256 = '' ORDER BY data_id DESC LIMIT 100") AS $id)
+		{
+			$a = \XF::finder('XF:Attachment')->where(['data_id' => $id, 'content_type' => 'post', 'unassociated' => 0])->fetchOne();
+			$y = $a ? Dosyalar::yol($a) : null;
+			$db->update('xf_tek_dl_dosya', $y ? ['sha256' => hash_file('sha256', $y)] : ['durum' => 3, 'tarih' => time()], 'data_id = ?', $id);
+			if (microtime(true) > $son)
+			{
+				return;
+			}
+		}
+	}
+
+	public static function izBekliyor(): bool
+	{
+		return (bool) \XF::db()->fetchOne("SELECT 1 FROM xf_tek_dl_dosya WHERE durum = 0 AND sha256 = '' LIMIT 1");
+	}
+
 	/** Sırada iş kaldıysa true. */
 	public static function adim(): bool
 	{
@@ -34,6 +56,7 @@ class Tarayici
 			return false;
 		}
 		$db = \XF::db();
+		self::izler();
 		$bul = "SELECT * FROM xf_tek_dl_dosya WHERE durum IN (0, 4) AND sonraki <= ? ORDER BY durum DESC, data_id DESC LIMIT 1";
 		$d = $db->fetchRow($bul, time());
 		if (!$d || $d['durum'] == 0)

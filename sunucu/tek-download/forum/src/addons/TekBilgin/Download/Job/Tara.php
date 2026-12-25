@@ -15,7 +15,8 @@ class Tara extends AbstractJob
 		}
 		// Ücretsiz sınır dakikada 4 istek: bir dosya en çok üç istek harcar.
 		$r = $this->resume();
-		$r->continueDate = \XF::$time + max(30, Tarayici::vt()->kalan());
+		// Parmak izi bekleyen dosya varken hakkın yenilenmesi beklenmez.
+		$r->continueDate = \XF::$time + (Tarayici::izBekliyor() ? 45 : max(30, Tarayici::vt()->kalan()));
 		return $r;
 	}
 

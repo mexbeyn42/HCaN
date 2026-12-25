@@ -18,6 +18,8 @@
 			<xf:if is="$vt">
 				<xf:if is="$vt.durum == 1">
 					<a class="tekdl-vt tekdl-vt--{{ $vt.zararli + $vt.supheli ? 'uyari' : 'temiz' }}" href="https://www.virustotal.com/gui/file/{$vt.sha256}" target="_blank" rel="nofollow noopener"><svg aria-hidden="true"><use href="{$ikon}#k-kalkan"></use></svg>VirusTotal: {{ $vt.zararli + $vt.supheli }}/{$vt.toplam} {{ $vt.zararli + $vt.supheli ? 'uyarı' : 'temiz' }} <u>Rapor</u></a>
+				<xf:elseif is="$vt.durum == 0 AND $vt.sha256" />
+					<a class="tekdl-vt" href="https://www.virustotal.com/gui/file/{$vt.sha256}" target="_blank" rel="nofollow noopener"><svg aria-hidden="true"><use href="{$ikon}#k-kalkan"></use></svg>VirusTotal'da <u>raporuna bak</u></a>
 				<xf:elseif is="$vt.durum == 0 OR $vt.durum == 4" />
 					<span class="tekdl-vt">VirusTotal: {{ $vt.durum == 4 ? 'taranıyor' : 'sırada' }}</span>
 				</xf:if>

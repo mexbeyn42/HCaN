@@ -26,7 +26,7 @@
 - `android/chrome/` Chrome tabanlı üç uygulama (`yap.sh`) · `android/bagimsiz/` Chrome'suz sürümler · `logo/` K işareti düzeltilmiş logo
 
 ## Durum (24 Aralık 2026, akşam)
-- Yayında: Tek Tema 1.3.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer sekiz eklenti 1.3.0, Tek Kalkan 1.1.0 (artık kurulu eklenti; önceden kayıtları sahipsizdi, "Yüklenebilir" görünüyordu), Tek Download 1.0.9, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 97, konu 97, blog 99.
+- Yayında: Tek Tema 1.3.0 (ayar yeri: yönetim paneli > Görünüm > Gelişmiş Tema Ayarları), diğer sekiz eklenti 1.3.0, Tek Kalkan 1.1.0 (artık kurulu eklenti; önceden kayıtları sahipsizdi, "Yüklenebilir" görünüyordu), Tek Download 1.1.0, Chrome tabanlı uygulama 2.2, bağımsız 1.9. Telefonda hız: forum 97, konu 97, blog 99.
 - Stil 15'in `extra.less` dosyasının sonunda yalnız `include('tb_tema.less')` vardır. Ana renkler stil 15'in paletindedir. Tarih biçimi `d.m.Y`.
 - XenGenTr eklentilerinin yerine kendi eklentilerimiz geçti (sıfırdan yazıldı): `Vitrin` (ana sayfadaki sekmeli konu ve üye listeleri, 13 tür, `admin.php?tb-vitrin`), `Simge` (bölüm simgeleri, `admin.php?tb-simge`, resimler `data/assets/tb_bolum/`), `Baglanti` (ziyaretçiye gizli bağlantı ve çıkış sayfası, `/yonlendirme/`). XGTForumIkonlari, XGTForumistatistik, XGTHariciBaglantiYonlendir ve ZiyaretcilereLinkGizle kayıt, tablo ve dosyalarıyla kaldırıldı; yedek sunucuda `~/bilgin-tasima/24aralik-xgt-oncesi/`. `.xgt_onek_tasarim` yalnız konu ön eklerinin CSS sınıfıdır, durur.
 - Sekme tuzağı: XF.Tabs panellerinin kabı `ul` olmalı (`div` olursa sekmeler açılmaz) ve sekmeler sayfa yüklendikten biraz sonra hazır olur. Veri tabanındaki Font Awesome adları forumun simge dosyasına `icon_usage_analyzer_steps` dinleyicisiyle girer.
@@ -41,6 +41,7 @@
 - Etiketsiz 153 eski konuya anahtar kelime eklendi. "Sekme başına konu" ayarını kullanıcı 5 yaptı; değiştirilmez.
 - Duyuru konuları: 196555 (sabit), 196596, 196598 ve 196599.
 - 25.12.2026: kullanıcı isteğiyle forum hata günlüğü temizlendi; XenForo'ya sunucu istatistiği gönderme ayarı (`collectServerStats`) kapalı, çünkü her seferinde günlüğe hata yazıyordu.
+- VirusTotal: anahtar geçerli ama VirusTotal bu hesaba günde 1 sorgu veriyor (kod hatası değil). Tek Download 1.1.0 parmak izini sunucuda hesaplar, hak yokken kartta doğrudan rapor bağlantısı çıkar. Yayından önce `hazirla.js` çıktısındaki `_data/*.xml` da yüklenmeli.
 - Bekleyen: `istemci.js` düzeltmesi (bağlantısız kalan oyun odası iletisi) bir sonraki Bilgin sürümüyle gider. Günlükteki `upgrade-check.json` kaydı XenForo'nun sürüm denetimidir, dokunulmaz.
 - cPanel ziyaret istatistikleri kullanıcı onayıyla silindi (yalnız ayar dosyaları kaldı); cPanel yenilerini kendisi yazar.
 - Denenmedi: gerçek telefonda Chrome bildirimi, reklamın dolması, üye girişiyle Mod menüsü ve konu açma.

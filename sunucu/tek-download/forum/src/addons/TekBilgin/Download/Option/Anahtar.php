@@ -29,14 +29,14 @@ class Anahtar
 				$option->error('VirusTotal bu anahtarı tanımadı. Hesabındaki API anahtarını yeniden kopyala.', $option->option_id);
 				return false;
 			}
-			$hak = $gunluk === null ? '' : ', günlük hak ' . $gunluk;
+			$hak = $gunluk === null ? '' : ', günde ' . $gunluk . ' sorgu';
 		}
 		if (!Tarayici::vt()->anahtarYaz($deger))
 		{
 			$option->error('Anahtar kaydedilemedi: sunucudaki tek-download klasörüne yazılamıyor.', $option->option_id);
 			return false;
 		}
-		$deger = $deger === '' ? '' : 'Kayıtlı (sonu ' . substr($deger, -4) . $hak . ')';
+		$deger = $deger === '' ? '' : 'Anahtar kayıtlı (sonu ' . substr($deger, -4) . $hak . ')';
 		\XF::runOnce('tekDlTara', function ()
 		{
 			Tarayici::baslat();

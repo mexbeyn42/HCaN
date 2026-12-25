@@ -24,7 +24,7 @@
 .tekdl-bil b{font-weight:600;color:var(--tdl-yazi)}
 .tekdl-vt{display:inline-flex;align-items:center;gap:5px;max-width:100%;margin-top:5px;padding:3px 7px;box-sizing:border-box;border:1px solid rgba(120,135,155,.4);border-radius:7px;background:rgba(120,135,155,.12);color:var(--tdl-soluk);font-weight:600;font-size:11px;white-space:nowrap}
 .tekdl-vt svg{width:13px;height:13px;flex:0 0 auto}
-.tekdl-vt u{color:#2563eb;font-weight:500;text-decoration:none}
+.tekdl-vt u{color:inherit;font-weight:500}
 .tekdl .tekdl-vt--temiz{color:var(--tdl-iyi);border-color:rgba(16,160,90,.45);background:rgba(16,160,90,.11)}
 .tekdl .tekdl-vt--uyari{color:var(--tdl-orta);border-color:rgba(214,130,0,.5);background:rgba(214,130,0,.12)}
 .tekdl-dug{display:flex;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--tdl-cizgi)}
