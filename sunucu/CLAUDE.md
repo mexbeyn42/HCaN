@@ -16,6 +16,14 @@
 - Canlıda değişiklikten önce yedek alınır. XenForo çekirdeğine, lisansına ve eklenti telif yazılarına dokunulmaz.
 - Şifre, anahtar ve kişisel bilgi depoya yazılmaz.
 
+## Bilgin (26.12.2026'da bu çalışmayla birleştirildi; ana çalışma `hcan/tkbilgin-test`)
+- Bütün işler (forum, blog, Bilgin, APK) bu dalda yürür. `main` ve `hcan/eager-allen-ccsyvx` bu dalın içindedir, ayrı iş yoktur.
+- GitHub'daki canlı Bilgin (`main`, `gh-pages`) ve canlı Supabase kullanıcı açıkça "yayınla" demeden değişmez; birleştirme isteği yayın izni değildir.
+- Yayın yolu (izin gelince): commit > dal > `main` > `sh arac/yayinla.sh`. Yalnız hazırlık: `sh arac/yayinla.sh hazirla <boş klasör>`. Betik HEAD'deki commit'i yayınlar. `gh-pages` elle düzenlenmez. Güvenlik ilkesi: `node arac/csp.js denetle`.
+- APK: GitHub Actions "APK derle" imzasız üretir; sürüm `android/app/build.gradle` içinde. İmza anahtarı depoda değildir, kullanıcıya verildi. Android doğrulaması `mexbeyn42.github.io` deposundaki `.well-known/assetlinks.json`; silinirse uygulamada adres çubuğu çıkar.
+- Kullanıcı tercihleri: gidilecek her yerin doğrudan bağlantısı verilir; güvenlik, hız ve önbellek her işte denetlenir; uygulama içindeki üst logo eski hâliyle kalır; uygulama ikonu karedir, köşeli değildir; APK adı `Bilgin.apk`; oyunlarda satır başına 4 oyun.
+- Tuzaklar: `bellek.js` `SB.rpc` üzerine yazar; `stil.css` içindeki birleşik `:is(...)` kuralları silinmez; ikon renk sayısı azaltılmaz (bantlaşır); `index.html` satır içi betik değişirse CSP özeti de değişir; eski `paket-*.js` yayında bir süre kalır; 1.0 APK'sı başka anahtarla imzalıydı, üstüne kurulmaz.
+
 ## Nerede ne var
 - `kisisel/` ortak betik (halka, geçiş, renk) · `tek-download/` dosya kartları · `kalkan/` bot koruması ve yönetim paneli
 - `seo-reklam/` arama başlıkları (`bolumler.json`) ve reklamlar · `blog-tema/` blogun kendi teması (canlıda; `OKU.txt`) · `blog-bot/` forumdan blog yazısı, günde en çok 5 · `blog-yazar/` eski yol, kullanılmıyor · `uygulamalar/`, `indir` sayfası ve APK
