@@ -99,3 +99,4 @@
 - Tema stili (`tb_govde`, `tb_tema`) yönetim paneline yüklenmez: `extra.less` içinde `$xf.style.getId()` koşulu (panel stili 0'dır). `.tbs` temada 16 piksellik simgedir; panelin sunucu durumu kökü `.tb-sunucu`.
 - Bekleyen: tek konulu 4.107 forum etiketi dizine açık; blogda 3'ten az yazılı etiket noindex.
 - 26.12.2026 (10): `wp-mail.php` kapatıldı (`.htaccess` + temada `enable_post_by_email_configuration` süzgeci): can@ posta kutusuna bağlıydı, adresi açan herkes postaları blog taslağına çevirip kutudan sildiriyordu.
+- 26.12.2026 (11): Kullanıcının isteğiyle sunucudaki bütün eski yedekler silindi. Yukarıdaki notlarda geçen `~/bilgin-tasima/...` yedekleri artık YOK. Yalnız `~/bilgin-tasima/webp/` durur (`webp.php` görevi kullanır, silinmez); `~/bilgin-imza/` APK imza anahtarıdır, dokunulmaz.
