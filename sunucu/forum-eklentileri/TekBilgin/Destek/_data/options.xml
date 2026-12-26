@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbDsBolum" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>12,54</default_value>
+    <relation group_id="tbDestek" display_order="10"/>
+  </option>
+  <option option_id="tbDsAsistan" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbDestek" display_order="20"/>
+  </option>
+  <option option_id="tbDsBekle" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>2</default_value>
+    <edit_format_params>min=0
+max=1440</edit_format_params>
+    <relation group_id="tbDestek" display_order="30"/>
+  </option>
+  <option option_id="tbDsAna" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbDestek" display_order="40"/>
+  </option>
+  <option option_id="tbDsOnek" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbDestek" display_order="50"/>
+  </option>
+</options>

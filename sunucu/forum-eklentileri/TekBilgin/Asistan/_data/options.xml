@@ -59,7 +59,7 @@ max=100</edit_format_params>
     <relation group_id="tbAsistan" display_order="130"/>
   </option>
   <option option_id="tbAsHaric" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>2,3,4,12,54,89,90,91</default_value>
+    <default_value>2,3,4,89,90,91</default_value>
     <relation group_id="tbAsistan" display_order="140"/>
   </option>
   <option option_id="tbAsGunluk" edit_format="spinbox" data_type="positive_integer" advanced="0">

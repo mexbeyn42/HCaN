@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_kutu" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:css src="bb_code.less" />
+  <template type="public" title="tb_kutu" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:css src="bb_code.less" />
 <xf:css src="tb_kutu.less" />
 <xf:set var="$k" value="{{ tb_kutu($title) }}" />
 <xf:set var="$s" value="{{ $k.simge ?: property('tbSpSimge') }}" />
@@ -14,7 +14,7 @@
 	</div>
 </div>
 ]]></template>
-  <template type="public" title="tb_kutu.less" version_id="1030070" version_string="1.3.0"><![CDATA[// ---- Açılır kutu (gizli metin). Kutunun kendi rengi --k* ile gelir, yoksa ayardaki renk kullanılır.
+  <template type="public" title="tb_kutu.less" version_id="1030170" version_string="1.3.1"><![CDATA[// ---- Açılır kutu (gizli metin). Kutunun kendi rengi --k* ile gelir, yoksa ayardaki renk kullanılır.
 .tbku > .bbCodeSpoiler-button.button { border-radius: {{ property('tbSpKose') }}px; font-size: {{ property('tbSpPunto') ?: 12 }}px; font-weight: {{ property('tbSpKalin') ? 700 : 400 }}; <xf:if is="property('tbSpoilerTam')">display: flex; width: 100%; max-width: none;</xf:if> }
 .tbku > .bbCodeSpoiler-button > .button-text { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .tbku .bbCodeSpoiler-button-title { font-weight: inherit; }
@@ -45,7 +45,7 @@
 .tbkp-on { padding: 4px 0; }
 #editor_spoiler_form { .formRow > dt, .formRow > dd { padding-top: 5px; padding-bottom: 5px; } .formRow-label { font-size: 12px; } .formRow-explain { margin-top: 2px; font-size: 11px; } .input { height: 28px; padding: 3px 7px; font-size: 13px; } .button { min-height: 0; padding: 4px 9px; font-size: 12px; } .formSubmitRow-controls { padding-top: 5px; padding-bottom: 5px; } }
 ]]></template>
-  <template type="public" title="tb_kutu_pencere" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Açılır kutu ekle</xf:title>
+  <template type="public" title="tb_kutu_pencere" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:title>Açılır kutu ekle</xf:title>
 <xf:css src="bb_code.less" />
 <xf:css src="tb_kutu.less" />
 <xf:js src="tekbilgin/tek-kutu.js" />

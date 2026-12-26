@@ -2,7 +2,9 @@
 
 namespace TekBilgin\Asistan;
 
+use TekBilgin\Destek\Destek;
 use XF\Entity\Post;
+use XF\Entity\Thread;
 use XF\Entity\User;
 
 /** Hangi mesaja bakılacağını belirler ve işi sıraya koyar */
@@ -38,6 +40,12 @@ class Sira
 		return $yalniz ? in_array($n, $yalniz, true) : !in_array($n, self::sayilar((string) ($o->tbAsHaric ?? '')), true);
 	}
 
+	/** Tek Destek'in bölümleri: asistan burada her soruya bakar, konu sahibinin her yazdığını izler */
+	public static function destek(Thread $k): bool
+	{
+		return !empty(\XF::options()->tbDsAsistan) && class_exists(Destek::class) && Destek::icinde($k->node_id);
+	}
+
 	/** Ucuz ön eleme: soruya benzemeyen konu için yapay zekâya hiç gidilmez */
 	public static function soruMu(string $t): bool
 	{
@@ -56,7 +64,7 @@ class Sira
 	{
 		$o = \XF::options();
 		$k = $p->Thread;
-		if (empty($o->tbAsAcik) || !$k || !$k->Forum || $p->message_state !== 'visible' || $k->discussion_state !== 'visible' || self::kendisi((int) $p->user_id, (string) $p->username) || !self::bolumUygun($k->node_id) || $p->post_date < \XF::$time - 86400)
+		if (empty($o->tbAsAcik) || !$k || !$k->Forum || $p->message_state !== 'visible' || $k->discussion_state !== 'visible' || self::kendisi((int) $p->user_id, (string) $p->username) || !(($ds = self::destek($k)) || self::bolumUygun($k->node_id)) || $p->post_date < \XF::$time - 86400)
 		{
 			return;
 		}
@@ -65,6 +73,11 @@ class Sira
 		if (!empty($o->tbAsDenet) && $u && !$u->is_staff && $u->message_count <= (int) ($o->tbAsDenetSinir ?? 20))
 		{
 			self::ekle($p, 'denet', 5);
+		}
+		if ($ds && $u && $k->discussion_open && $u->user_id === $k->user_id)
+		{
+			self::ekle($p, $p->isFirstPost() ? 'konu' : 'devam', $p->isFirstPost() ? max(0, (int) (\XF::options()->tbDsBekle ?? 2)) * 60 : 0);
+			return;
 		}
 		if ($p->isFirstPost())
 		{

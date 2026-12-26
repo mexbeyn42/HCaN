@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="forum_overview_wrapper" modification_key="tb_destek_ana" description="[Tek Destek]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:ad position="forum_overview_bottom" />]]></find>
+    <replace><![CDATA[<xf:if is="$xf.options.tbDsAna"><xf:macro id="tb_destek::kutu" /></xf:if>
+<xf:ad position="forum_overview_bottom" />]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_destek_bolum" description="[Tek Destek]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:ad position="forum_view_below_thread_list" arg-forum="{$forum}" />]]></find>
+    <replace><![CDATA[<xf:if is="tb_destek_mi($forum.node_id)"><xf:macro id="tb_destek::kutu" /></xf:if>
+<xf:ad position="forum_view_below_thread_list" arg-forum="{$forum}" />]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_destek_konu" description="[Tek Destek]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:extension id="above_messages"></xf:extension>]]></find>
+    <replace><![CDATA[<xf:macro id="tb_destek::cubuk" arg-konu="{$thread}" /><xf:extension id="above_messages"></xf:extension>]]></replace>
+  </modification>
+  <modification type="public" template="post_macros" modification_key="tb_destek_mesaj" description="[Tek Destek]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:macro id="post_action_bar"[^>]*>\s*<xf:if contentcheck="true">\s*<div class="actionBar-set actionBar-set--external">\s*<xf:contentcheck>)#]]></find>
+    <replace><![CDATA[$1<xf:macro id="tb_destek::mesaj" arg-konu="{$thread}" arg-mesaj="{$post}" />]]></replace>
+  </modification>
+</template_modifications>

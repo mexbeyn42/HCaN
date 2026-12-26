@@ -1,0 +1,40 @@
+<?php
+
+namespace TekBilgin\Destek;
+
+use XF\Mvc\Entity\Entity;
+
+class Listener
+{
+	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
+	{
+		$dene = function (callable $is)
+		{
+			try
+			{
+				return $is();
+			}
+			catch (\Throwable $e)
+			{
+				\XF::logException($e, false, 'Tek Destek: ');
+				return [];
+			}
+		};
+		$templater->addFunction('tb_destek_ozet', fn($t, &$escape) => $dene(fn() => Destek::ozet()));
+		$templater->addFunction('tb_destek_durum', fn($t, &$escape, $k) => $k instanceof \XF\Entity\Thread ? $dene(fn() => Destek::durum($k)) : []);
+		$templater->addFunction('tb_destek_mi', fn($t, &$escape, $bolum) => Destek::icinde((int) $bolum));
+	}
+
+	public static function konu(Entity $k)
+	{
+		Destek::kayit($k);
+	}
+
+	public static function konuSil(Entity $k)
+	{
+		if (Destek::icinde((int) $k->node_id))
+		{
+			Destek::sil((int) $k->thread_id);
+		}
+	}
+}

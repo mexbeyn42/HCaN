@@ -6,7 +6,7 @@ use GuzzleHttp\Promise\Utils;
 use TekBilgin\Bot\Gemini;
 
 /**
- * Cevaptan önce internette araştırma: Vikipedi (Türkçe, İngilizce), GitHub sürümleri, Stack Exchange, endoflife.date.
+ * Cevaptan önce internette araştırma: Vikipedi (Türkçe, İngilizce), GitHub sürümleri ve hata kayıtları, Stack Exchange, endoflife.date.
  * Hepsi herkese açık resmî arayüzlerdir, anahtar istemez. Dışarıya yalnız kısa arama sözcükleri gider,
  * üyenin yazısı ve adı gitmez. Bir kaynak açılmazsa onsuz devam edilir.
  */
@@ -57,6 +57,10 @@ class Arastir
 		{
 			$is['github'] = 'https://api.github.com/repos/' . $depo['full_name'] . '/releases?per_page=4';
 		}
+		if ($depo && $al('soru_en'))
+		{
+			$is['hata'] = 'https://api.github.com/search/issues?' . http_build_query(['q' => 'repo:' . $depo['full_name'] . ' is:issue ' . $al('soru_en'), 'per_page' => 3]);
+		}
 		$soru = array_column($r['soru']['items'] ?? [], null, 'question_id');
 		if ($soru)
 		{
@@ -73,6 +77,10 @@ class Arastir
 				$m .= "\n- {$x['tag_name']}, " . substr((string) $x['published_at'], 0, 10) . (empty($x['prerelease']) ? '' : ', ön sürüm') . ($n < 2 ? ': ' . self::kirp((string) ($x['body'] ?? ''), 900) : '');
 			}
 			$l[] = ['ad' => 'GitHub: ' . $depo['full_name'], 'adres' => $depo['html_url'] . '/releases', 'metin' => $m];
+		}
+		foreach (array_slice($r2['hata']['items'] ?? [], 0, 2) AS $x)
+		{
+			$l[] = ['ad' => 'GitHub hata kaydı: ' . $x['title'], 'adres' => $x['html_url'], 'metin' => substr((string) $x['created_at'], 0, 10) . ', ' . ($x['state'] === 'closed' ? 'kapandı' : 'açık') . ': ' . self::kirp((string) ($x['body'] ?? ''), 900)];
 		}
 		if (!empty($r['surum'][0]['cycle']))
 		{

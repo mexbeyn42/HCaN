@@ -25,7 +25,7 @@ class Asistan extends AbstractController
 		foreach ($l AS &$r)
 		{
 			$r['durum_ad'] = Cevap::DURUM[$r['durum']] ?? $r['durum'];
-			$r['tur_ad'] = ['konu' => 'Yeni konu', 'bot' => 'Bot konusu', 'cagri' => 'Çağrıldı', 'elle' => 'Elle', 'denet' => 'Denetim'][$r['tur']] ?? $r['tur'];
+			$r['tur_ad'] = ['konu' => 'Yeni konu', 'bot' => 'Bot konusu', 'cagri' => 'Çağrıldı', 'devam' => 'Konu sahibi yazdı', 'elle' => 'Elle', 'denet' => 'Denetim'][$r['tur']] ?? $r['tur'];
 			$r['adres'] = $this->app->router('public')->buildLink('canonical:posts', ['post_id' => $r['yanit_id'] ?: $r['post_id']]);
 		}
 		$say = $db->fetchPairs('SELECT durum, COUNT(*) FROM xf_tb_asistan WHERE tarih > ? GROUP BY durum', \XF::$time - 30 * 86400);

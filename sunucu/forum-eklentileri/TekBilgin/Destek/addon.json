@@ -1,0 +1,32 @@
+{
+    "legacy_addon_id": "",
+    "title": "Tek Destek",
+    "description": "Destek bölümleri için Sorun, Destek, Yardım ve Çözüldü ön ekleri. Konu sahibi tek düğmeyle ya da sorununun bittiğini yazarak konuyu çözüldü yapar. Açık, çözülen ve toplam konular Destek Merkezi kutusunda görünür. Tek Asistan bu bölümlerdeki her soruya bakar.",
+    "version_id": 1000170,
+    "version_string": "1.0.1",
+    "dev": "Tek Bilgin",
+    "dev_url": "https://www.tkbilgin.com/",
+    "faq_url": "",
+    "support_url": "https://www.tkbilgin.com/forum/",
+    "extra_urls": [
+        [
+            "Tek Bilgin",
+            "https://www.tkbilgin.com/"
+        ]
+    ],
+    "require": {
+        "XF": [
+            2030000,
+            "XenForo 2.3.0+"
+        ],
+        "php": [
+            "8.0.0",
+            "PHP 8.0+"
+        ],
+        "TekBilgin/Onek": [
+            1040070,
+            "Tek Ön Ek 1.4.0+"
+        ]
+    },
+    "icon": "simge.png"
+}
