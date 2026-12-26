@@ -150,7 +150,9 @@ html[data-variation="alternate"] .p-description [style*="color"],html[data-varia
 .message-body .tb-rk:has(ins[data-ad-status=filled]){margin:0}
 // Yazı büyütme ayarı reklamı büyütmez
 .p-body .tb-rk{zoom:~"calc(1/(var(--tb-b,1)*var(--tb-o,1)))"}
-.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}
+.tb-rk.tb-yok{display:none}
+.tb-rk.tb-yok:has(ins[data-ad-status=filled]){display:flex}
+.tb-rk:has(ins[data-ad-status=unfilled]){display:none !important}
 // ---- REKLAM SONU ----
 // ---- KİŞİSELLEŞTİRME BAŞI ----
 html[data-boy=k]{--tb-o:.89}html[data-boy=b]{--tb-o:1.11}html[data-boy=c]{--tb-o:1.24}
@@ -182,6 +184,7 @@ html[data-renk=celik]{--tb-act:#3b5266;--tb-act-g:#4c667d;--tb-v:#6f8ea8;--tb-g1
 html[data-renk=celik][data-variation=alternate]{--xf-paletteColor2--h:207;--xf-paletteColor2--s:25%;--xf-paletteColor2--l:76%;--xf-paletteColor3--h:208;--xf-paletteColor3--s:24%;--xf-paletteColor3--l:39%;--xf-paletteColor4--h:208;--xf-paletteColor4--s:24%;--xf-paletteColor4--l:39%;--xf-paletteColor5--h:208;--xf-paletteColor5--s:24%;--xf-paletteColor5--l:47%;--xf-paletteAccent2--h:208;--xf-paletteAccent2--s:24%;--xf-paletteAccent2--l:39%}
 html[data-renk] .p-pageWrapper{background:~"radial-gradient(circle at 12px 12px,rgba(0,0,0,.05) 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,color-mix(in srgb,var(--tb-v) 16%,#f6f8fb),color-mix(in srgb,var(--tb-v) 9%,#f3f1f8) 55%,color-mix(in srgb,var(--tb-v) 18%,#f6f8fb)) fixed"}
 html[data-renk][data-variation=alternate] .p-pageWrapper{background:~"radial-gradient(circle at 12px 12px,rgba(255,255,255,.05) 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,color-mix(in srgb,var(--tb-v) 10%,#12161f),color-mix(in srgb,var(--tb-v) 6%,#14131c) 55%,color-mix(in srgb,var(--tb-v) 12%,#10151b)) fixed"}
+@supports not (color:color-mix(in srgb,red,blue)){html[data-renk]{--tb-g1:var(--tb-a)} html[data-renk] .p-pageWrapper{background:#eef1f6} html[data-renk][data-variation=alternate] .p-pageWrapper{background:#12161f}}
 html[data-zemin=duz] .p-pageWrapper{background:#eaf0f7}
 html[data-zemin=duz][data-variation=alternate] .p-pageWrapper{background:#10141a}
 html[data-zemin=beyaz] .p-pageWrapper{background:#fff}

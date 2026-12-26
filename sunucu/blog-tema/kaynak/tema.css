@@ -72,7 +72,7 @@ html[data-theme=dark] .tb-dug{border-color:#343c46;background:linear-gradient(#1
 /* Reklam: yeri önceden ayrılır */
 .tb-rk{display:flex;justify-content:center;width:100%;margin:10px 0;clear:both;text-align:center;overflow:hidden}.tb-rk>ins{flex:0 0 auto;width:100%;margin:0}
 .tb-tanit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;margin:10px 0;padding:9px 12px;background:linear-gradient(120deg,#17456e,#1f73b7);border-top:3px solid #f39a16;color:#fff;font-size:13px;text-align:center}.tb-tanit b{font-size:17px}.tb-tanit p{display:flex;gap:8px;margin:0}.tb-tanit a{padding:7px 16px;border-radius:4px;background:#fff;color:#17456e;font-weight:600;text-decoration:none}.tb-rk-yazi,.tb-rk-esnek,.tb-rk-kare,.tb-rk-coklu{min-height:280px}
-.tb-rksiz .tb-rk,.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none!important}
+.tb-rk.tb-yok{display:none}.tb-rk.tb-yok:has(ins[data-ad-status=filled]){display:flex}.tb-rksiz .tb-rk{display:none!important}.tb-rk:has(ins[data-ad-status=unfilled]){display:none!important}
 /* Bölüm */
 .tbk{background:var(--k);border-top:2px solid var(--tur);border-radius:4px;box-shadow:var(--gol);margin:0 0 12px;overflow:hidden}
 .tbk summary,.tbk-b{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;background:var(--kb);border-bottom:1px solid var(--c);list-style:none}
@@ -230,6 +230,7 @@ html[data-kose=keskin] body :not(:is(i,svg,svg *,input[type=radio],.tbk-r *)){bo
 html[data-kose=yuvarlak] :is(.tbk,.tb-hik,.tbm,.tbo a,.tb-serit a,input:not([type=radio],[type=checkbox]),textarea){border-radius:16px!important}
 html[data-renk] body{background:radial-gradient(circle at 12px 12px,rgba(0,0,0,.05) 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,color-mix(in srgb,var(--tb-v) 16%,#f6f8fb),color-mix(in srgb,var(--tb-v) 9%,#f3f1f8) 55%,color-mix(in srgb,var(--tb-v) 18%,#f6f8fb)) fixed}
 html[data-renk][data-theme=dark] body{background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.05) 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,color-mix(in srgb,var(--tb-v) 10%,#12161f),color-mix(in srgb,var(--tb-v) 12%,#10151b)) fixed}
+@supports not (color:color-mix(in srgb,red,blue)){html[data-renk] body{background:#eef1f6}html[data-renk][data-theme=dark] body{background:#12161f}.tb-serit a{border:1px solid var(--c)}.tb-forumda,.tk-kutu{border:1px solid var(--c);background:var(--kb)}}
 html[data-zemin=duz] body{background:#eaf0f7}html[data-zemin=duz][data-theme=dark] body{background:#10141a}html[data-zemin=beyaz] body{background:#fff}html[data-zemin=beyaz][data-theme=dark] body{background:#000}
 html[data-zemin=gri] body{background:#d9dce0}
 html[data-zemin=gri][data-theme=dark] body{background:#24272b}
