@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tek Bilgin Blog Botu
  * Description: Forumda açılan son Android ve teknoloji konusunu birkaç saat sonra Gemini ile blog yazısına çevirir; yeni konu yoksa eskilerden seçer. Günde en çok 5 yazı; iş arka planda yapılır, ziyaretçi beklemez.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Tek Bilgin
  * Author URI: https://www.tkbilgin.com/
  * License: Telif hakkı Tek Bilgin

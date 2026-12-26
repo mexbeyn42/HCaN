@@ -76,7 +76,8 @@ class Cevap
 		$o = \XF::options();
 		$gun = \XF::$time - 86400;
 		$iyi = "durum IN ('yazildi', 'onay') AND bitis > $gun";
-		if ((int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE $iyi") >= (int) ($o->tbAsGunluk ?? 40))
+		// Bot konularının yorumu ve eski konu kapanışları üyelerin hakkından yemez
+		if ($tur !== 'bot' && (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE tur NOT IN ('bot', 'arsiv') AND $iyi") >= (int) ($o->tbAsGunluk ?? 40))
 		{
 			return 'Günlük sınır doldu';
 		}
