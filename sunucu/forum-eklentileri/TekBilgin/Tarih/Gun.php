@@ -25,11 +25,11 @@ class Gun
 		return $g->format('j') . ' ' . self::AY[(int) $g->format('n')];
 	}
 
-	/** Yarın, saat 11'den sonra hazırlanır: Gemini'nin günlük hakkı o saatte yenilenir. @return \DateTime[] */
+	/** Yarının konusu 23.00'ten sonra hazırlanır. @return \DateTime[] */
 	public static function bakilacak(): array
 	{
 		$b = self::simdi();
-		return (int) $b->format('G') >= 11 ? [$b, (clone $b)->modify('+1 day')] : [$b];
+		return (int) $b->format('G') >= 23 ? [$b, (clone $b)->modify('+1 day')] : [$b];
 	}
 
 	public static function satir(\DateTime $g): ?array
@@ -45,7 +45,7 @@ class Gun
 		{
 			return true;
 		}
-		if ($s['durum'] === 'yayinda' || $s['sonraki'] > time() || $s['deneme'] >= 15)
+		if ($s['durum'] === 'yayinda' || $s['sonraki'] > time() || $s['deneme'] >= 40)
 		{
 			return false;
 		}
@@ -81,7 +81,7 @@ class Gun
 		}
 		catch (Bekle $e)
 		{
-			$db->update('xf_tb_tarih', ['sonraki' => time() + min(5400, 300 * 2 ** $s['deneme']), 'bilgi' => mb_substr($e->getMessage(), 0, 300)], 'gun = ?', $anahtar);
+			$db->update('xf_tb_tarih', ['sonraki' => time() + min(1800, 300 * 2 ** min(5, $s['deneme'])), 'bilgi' => mb_substr($e->getMessage(), 0, 300)], 'gun = ?', $anahtar);
 		}
 		catch (\Throwable $e)
 		{

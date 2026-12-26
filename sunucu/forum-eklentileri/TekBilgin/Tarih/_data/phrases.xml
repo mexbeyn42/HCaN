@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="admin_navigation.tbTarih" version_id="1010170" version_string="1.1.1"><![CDATA[Tarihte Bugün]]></phrase>
-  <phrase title="option_group.tbTarih" version_id="1010170" version_string="1.1.1"><![CDATA[Tek Tarihte Bugün]]></phrase>
-  <phrase title="option_group_description.tbTarih" version_id="1010170" version_string="1.1.1"><![CDATA[Her gün o günün tarihini anlatan konu açar: önce Türkiye, sonra dünya. Kapağını çizer, ana sayfada barını gösterir. Bilgiyi Vikipedi’den alır, Gemini anahtarını Konu Botu ayarlarından kullanır.]]></phrase>
-  <phrase title="option.tbTrAcik" version_id="1010170" version_string="1.1.1"><![CDATA[Her gün konu açsın]]></phrase>
-  <phrase title="option_explain.tbTrAcik" version_id="1010170" version_string="1.1.1"><![CDATA[Öğlene doğru yarının konusunu hazırlar, gece yarısından sonra yayınlar.]]></phrase>
-  <phrase title="option.tbTrBolum" version_id="1010170" version_string="1.1.1"><![CDATA[Bölüm numarası]]></phrase>
-  <phrase title="option_explain.tbTrBolum" version_id="1010170" version_string="1.1.1"><![CDATA[Konular bu bölümde açılır.]]></phrase>
-  <phrase title="option.tbTrYazar" version_id="1010170" version_string="1.1.1"><![CDATA[Konuyu açan üye]]></phrase>
-  <phrase title="option_explain.tbTrYazar" version_id="1010170" version_string="1.1.1"><![CDATA[]]></phrase>
-  <phrase title="option.tbTrBar" version_id="1010170" version_string="1.1.1"><![CDATA[Ana sayfada bar göstersin]]></phrase>
-  <phrase title="option_explain.tbTrBar" version_id="1010170" version_string="1.1.1"><![CDATA[Tıklayınca günün konusu açılır.]]></phrase>
-  <phrase title="option.tbTrYer" version_id="1010170" version_string="1.1.1"><![CDATA[Bar nerede çıksın]]></phrase>
-  <phrase title="option_explain.tbTrYer" version_id="1010170" version_string="1.1.1"><![CDATA[Vitrin ile aynı yer seçilirse bar vitrinin altında durur.]]></phrase>
-  <phrase title="cron_entry.tbTarih" version_id="1010170" version_string="1.1.1"><![CDATA[Tek Tarihte Bugün: saat denetimi]]></phrase>
+  <phrase title="admin_navigation.tbTarih" version_id="1010270" version_string="1.1.2"><![CDATA[Tarihte Bugün]]></phrase>
+  <phrase title="option_group.tbTarih" version_id="1010270" version_string="1.1.2"><![CDATA[Tek Tarihte Bugün]]></phrase>
+  <phrase title="option_group_description.tbTarih" version_id="1010270" version_string="1.1.2"><![CDATA[Her gün o günün tarihini anlatan konu açar: önce Türkiye, sonra dünya. Kapağını çizer, ana sayfada barını gösterir. Bilgiyi Vikipedi’den alır, Gemini anahtarını Konu Botu ayarlarından kullanır.]]></phrase>
+  <phrase title="option.tbTrAcik" version_id="1010270" version_string="1.1.2"><![CDATA[Her gün konu açsın]]></phrase>
+  <phrase title="option_explain.tbTrAcik" version_id="1010270" version_string="1.1.2"><![CDATA[Yarının konusunu 23.00’te hazırlar, 00.00’dan sonra yayınlar.]]></phrase>
+  <phrase title="option.tbTrBolum" version_id="1010270" version_string="1.1.2"><![CDATA[Bölüm numarası]]></phrase>
+  <phrase title="option_explain.tbTrBolum" version_id="1010270" version_string="1.1.2"><![CDATA[Konular bu bölümde açılır.]]></phrase>
+  <phrase title="option.tbTrYazar" version_id="1010270" version_string="1.1.2"><![CDATA[Konuyu açan üye]]></phrase>
+  <phrase title="option_explain.tbTrYazar" version_id="1010270" version_string="1.1.2"><![CDATA[]]></phrase>
+  <phrase title="option.tbTrBar" version_id="1010270" version_string="1.1.2"><![CDATA[Ana sayfada bar göstersin]]></phrase>
+  <phrase title="option_explain.tbTrBar" version_id="1010270" version_string="1.1.2"><![CDATA[Tıklayınca günün konusu açılır.]]></phrase>
+  <phrase title="option.tbTrYer" version_id="1010270" version_string="1.1.2"><![CDATA[Bar nerede çıksın]]></phrase>
+  <phrase title="option_explain.tbTrYer" version_id="1010270" version_string="1.1.2"><![CDATA[Vitrin ile aynı yer seçilirse bar vitrinin altında durur.]]></phrase>
+  <phrase title="cron_entry.tbTarih" version_id="1010270" version_string="1.1.2"><![CDATA[Tek Tarihte Bugün: saat denetimi]]></phrase>
 </phrases>

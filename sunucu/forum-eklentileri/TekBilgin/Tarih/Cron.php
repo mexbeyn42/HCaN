@@ -4,7 +4,7 @@ namespace TekBilgin\Tarih;
 
 class Cron
 {
-	/** Saat 11'den sonra yarının konusu hazırlanır, gece yarısından sonra yayınlanır */
+	/** Saat 23'ten sonra yarının konusu hazırlanır, gece yarısından sonra yayınlanır */
 	public static function bak()
 	{
 		if (empty(\XF::options()->tbTrAcik))
