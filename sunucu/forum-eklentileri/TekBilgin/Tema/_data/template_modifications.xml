@@ -32,8 +32,10 @@
   </modification>
   <modification type="public" template="extra.less" modification_key="tb_stil" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#\A(?!.*tb_tema\.less)#s]]></find>
-    <replace><![CDATA[{{ include('tb_govde.less') }}
+    <replace><![CDATA[<xf:if is="$xf.style.getId()">
+{{ include('tb_govde.less') }}
 {{ include('tb_tema.less') }}
+</xf:if>
 ]]></replace>
   </modification>
   <modification type="public" template="thread_view" modification_key="tb_konu_ac_konu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">

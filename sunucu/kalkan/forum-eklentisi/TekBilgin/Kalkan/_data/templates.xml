@@ -224,7 +224,7 @@
 </style>
 ]]></template>
   <template type="admin" title="tb_kalkan_sunucu" version_id="0"><![CDATA[<style>
-.tbs { --f: #2a7fc4; --w: #e07a10; --b: #12936f; color: #1c2b39; }
+.tb-sunucu { --f: #2a7fc4; --w: #e07a10; --b: #12936f; color: #1c2b39; }
 .tbs-k { margin: 0 0 12px; border: 1px solid color-mix(in srgb, var(--r) 28%, #fff); border-radius: 6px; background: linear-gradient(color-mix(in srgb, var(--r) 22%, #fff), color-mix(in srgb, var(--r) 7%, #fff)); box-shadow: 0 2px 5px rgba(20, 40, 60, .12); }
 .tbs-k:last-child { margin-bottom: 0; }
 .r-1 { --r: #17857a; } .r-2 { --r: #7a4fb5; } .r-3 { --r: #2470b8; } .r-4 { --r: #2a8054; } .r-5 { --r: #b5670f; } .r-6 { --r: #4d6480; } .r-7 { --r: #a83a68; } .r-8 { --r: #0b7a94; }
@@ -251,7 +251,7 @@
 .tbs-kart > small { display: block; color: #54677a; font-size: 11.5px; overflow-wrap: anywhere; }
 .tbs-olcu { height: 6px; margin: 4px 0; border-radius: 3px; background: color-mix(in srgb, var(--r) 18%, #fff); overflow: hidden; }
 .tbs-olcu i { display: block; height: 100%; background: var(--r); }
-.tbs .is-yuksek { --r: #c62828; }
+.tb-sunucu .is-yuksek { --r: #c62828; }
 .is-forum { --r: var(--f); } .is-wp { --r: var(--w); } .is-bilgin { --r: var(--b); }
 .tbs-q1 { --r: #2a7fc4; } .tbs-q2 { --r: #b07d00; } .tbs-q3 { --r: #75838f; } .tbs-q4 { --r: #2a8054; } .tbs-q5 { --r: #7a4fb5; }
 .tbs-kart.tbs-d1 { --r: #c98a00; } .tbs-kart.tbs-d2 { --r: #c62828; }
@@ -300,7 +300,7 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .tbs-canli::before, .tbs-oyna svg { animation: none; } }
 </style>
 <div class="block" id="sunucu-durumu"><div class="block-container">
-	<div class="block-body block-row tbs">
+	<div class="block-body block-row tb-sunucu">
 		<details class="tbs-k r-1" id="tbs-canli" open="open" data-v="{{ $canli|json }}" data-temel="{{ $temel|json }}" data-ikon="{$ikon}" data-adres="{$adres}">
 			<summary><xf:macro id="ikon" arg-ad="hiz" /><span>Şu anki durum</span><small class="tbs-canli"></small></summary>
 			<div class="tbs-ic">
