@@ -14,6 +14,7 @@ add_action( 'admin_post_tkbb', function () {
 		$a             = (array) get_option( 'tkbb_ayar', array() );
 		$a['acik']     = empty( $i['acik'] ) ? 0 : 1;
 		$a['gunluk']   = min( TKBB_EN_COK, max( 1, (int) ( $i['gunluk'] ?? 5 ) ) );
+		$a['bekle']    = min( 24, max( 1, (int) ( $i['bekle'] ?? TKBB_BEKLE ) ) );
 		$a['kip']      = 'draft' === ( $i['kip'] ?? '' ) ? 'draft' : 'publish';
 		$a['model']    = sanitize_text_field( $i['model'] ?? '' );
 		$yeni          = trim( sanitize_text_field( $i['anahtar'] ?? '' ) );
@@ -26,7 +27,7 @@ add_action( 'admin_post_tkbb', function () {
 	exit;
 } );
 function tkbb_sayfa() {
-	$a = (array) get_option( 'tkbb_ayar', array() ) + array( 'acik' => 0, 'gunluk' => 5, 'kip' => 'publish', 'model' => '', 'anahtar' => '' );
+	$a = (array) get_option( 'tkbb_ayar', array() ) + array( 'acik' => 0, 'gunluk' => 5, 'bekle' => TKBB_BEKLE, 'kip' => 'publish', 'model' => '', 'anahtar' => '' );
 	$d = get_transient( 'tkbb_durum' );
 	delete_transient( 'tkbb_durum' );
 	$s = wp_next_scheduled( 'tkbb_saat' );
@@ -38,6 +39,7 @@ function tkbb_sayfa() {
 <table class="form-table">
 <tr><th>Bot</th><td><label><input type="checkbox" name="acik" value="1" <?php checked( $a['acik'] ); ?>> Açık</label></td></tr>
 <tr><th><label for="g">Günlük yazı</label></th><td><input id="g" type="number" name="gunluk" min="1" max="<?php echo (int) TKBB_EN_COK; ?>" value="<?php echo (int) $a['gunluk']; ?>"> en çok <?php echo (int) TKBB_EN_COK; ?></td></tr>
+<tr><th><label for="b">Forumla ara</label></th><td><input id="b" type="number" name="bekle" min="1" max="24" value="<?php echo (int) $a['bekle']; ?>"> saat. Yeni konu, forumda açıldıktan en az bu kadar sonra bloga yazılır.</td></tr>
 <tr><th>Yazı hazır olunca</th><td><label><input type="radio" name="kip" value="publish" <?php checked( $a['kip'], 'publish' ); ?>> Yayınla</label>&nbsp; <label><input type="radio" name="kip" value="draft" <?php checked( $a['kip'], 'draft' ); ?>> Taslak bırak</label></td></tr>
 <tr><th><label for="k">Gemini anahtarı</label></th><td><input id="k" type="password" name="anahtar" class="regular-text" autocomplete="new-password" placeholder="<?php echo $a['anahtar'] ? 'Kayıtlı; değiştirmek için yaz' : 'Anahtarı yaz'; ?>"></td></tr>
 <tr><th><label for="m">Modeller</label></th><td><input id="m" name="model" class="large-text" value="<?php echo esc_attr( $a['model'] ); ?>"></td></tr>

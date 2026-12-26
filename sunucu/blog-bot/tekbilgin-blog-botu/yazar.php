@@ -30,7 +30,7 @@ function tkbb_metin( $m ) {
 	$m = preg_replace( array( '~\[url[^\]]*\](.*?)\[/url\]~is', '~\[img[^\]]*\].*?\[/img\]|\[attach[^\]]*\].*?\[/attach\]~is', '~\[\*\]~', '~\[/?(heading|center|table|tr|list|spoiler|hr)[^\]]*\]~i', '~\[/?[a-z]+(=[^\]]*)?( [^\]]*)?\]~i', '~https?://\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.]+~u' ), array( '$1', ' ', "\n- ", "\n", '', '' ), $m );
 	return trim( preg_replace( array( '~[ \t]+~u', "~\n\s*\n+~" ), array( ' ', "\n" ), (string) $m ) );
 }
-/** Sıradaki konu: misafire açık, eski, daha önce kullanılmamış, blogda benzeri olmayan, en çok okunan. */
+/** Sıradaki konu: misafire açık, daha önce kullanılmamış, blogda benzeri olmayan. Önce bekleme süresi dolmuş en yeni konu; yoksa eskilerden en çok okunan. */
 function tkbb_konu() {
 	global $wpdb;
 	$atla = array_map( 'intval', array_keys( (array) get_option( 'tkbb_atla', array() ) ) );
@@ -51,10 +51,21 @@ function tkbb_konu() {
 	$son = (array) get_option( 'tkbb_kat', array() );
 	$kat = array_keys( TKBB_BOLUM );
 	usort( $kat, fn( $a, $b ) => ( $son[ $a ] ?? 0 ) <=> ( $son[ $b ] ?? 0 ) );
+	$bol = array(); // Forum bölümü => blog kategorisi
 	foreach ( $kat as $k ) {
-		$b = array_intersect( TKBB_BOLUM[ $k ], $acik );
-		if ( ! $b || ! term_exists( $k, 'category' ) ) { continue; }
-		$r = $vt->query( "SELECT t.thread_id, t.title, t.first_post_id FROM xf_thread t WHERE t.discussion_state = 'visible' AND t.discussion_type <> 'redirect' AND t.post_date < " . ( time() - TKBB_YAS * DAY_IN_SECONDS ) . ' AND t.node_id IN (' . implode( ',', $b ) . ') ORDER BY t.view_count DESC LIMIT 1500' );
+		if ( term_exists( $k, 'category' ) ) { $bol += array_fill_keys( array_intersect( TKBB_BOLUM[ $k ], $acik ), $k ); }
+	}
+	if ( ! $bol ) { $vt->close(); return null; }
+	$ayar  = (array) get_option( 'tkbb_ayar', array() );
+	$bekle = max( 1, (int) ( $ayar['bekle'] ?? TKBB_BEKLE ) );
+	$sor   = fn( $b, $kosul, $sira ) => $vt->query( "SELECT t.thread_id, t.title, t.first_post_id, t.node_id FROM xf_thread t WHERE t.discussion_state = 'visible' AND t.discussion_type <> 'redirect' AND $kosul AND t.node_id IN (" . implode( ',', $b ) . ") ORDER BY $sira LIMIT 1500" );
+	$adim  = array( array( array_keys( $bol ), 't.post_date BETWEEN ' . ( time() - TKBB_TAZE * HOUR_IN_SECONDS ) . ' AND ' . ( time() - $bekle * HOUR_IN_SECONDS ), 't.post_date DESC' ) );
+	foreach ( $kat as $k ) {
+		$b = array_keys( $bol, $k, true );
+		if ( $b ) { $adim[] = array( $b, 't.post_date < ' . ( time() - TKBB_YAS * DAY_IN_SECONDS ), 't.view_count DESC' ); }
+	}
+	foreach ( $adim as $s ) {
+		$r = $sor( ...$s );
 		while ( $r && ( $t = $r->fetch_assoc() ) ) {
 			if ( isset( $atla[ (int) $t['thread_id'] ] ) ) { continue; }
 			$soz = tkbb_soz( $t['title'] );
@@ -65,7 +76,7 @@ function tkbb_konu() {
 			if ( mb_strlen( $m ) < 700 ) { continue; }
 			$vt->close();
 			$ad = sanitize_title( $t['title'] );
-			return array( 'id' => (int) $t['thread_id'], 'baslik' => $t['title'], 'metin' => mb_substr( $m, 0, 12000 ), 'kat' => $k, 'url' => home_url( '/forum/konu/' . ( $ad && false === strpos( $ad, '%' ) ? $ad . '.' : '' ) . (int) $t['thread_id'] . '/' ) );
+			return array( 'id' => (int) $t['thread_id'], 'baslik' => $t['title'], 'metin' => mb_substr( $m, 0, 12000 ), 'kat' => $bol[ (int) $t['node_id'] ], 'url' => home_url( '/forum/konu/' . ( $ad && false === strpos( $ad, '%' ) ? $ad . '.' : '' ) . (int) $t['thread_id'] . '/' ) );
 		}
 	}
 	$vt->close();
@@ -111,7 +122,7 @@ function tkbb_sema() {
 	), array( 'uygun', 'neden', 'baslik', 'ozet', 'giris', 'bolumler', 'bilgi', 'sss', 'etiketler', 'kapak', 'simge' ) );
 }
 function tkbb_talimat() {
-	return 'Sen Türkçe bir teknoloji blogunun deneyimli yazarısın. Bugünün tarihi: ' . wp_date( 'j F Y' ) . '. Kaynak, aynı sitenin forumundaki eski bir konudur; güncel yılı ya da yeni sürümleri "sahte" sayma.
+	return 'Sen Türkçe bir teknoloji blogunun deneyimli yazarısın. Bugünün tarihi: ' . wp_date( 'j F Y' ) . '. Kaynak, aynı sitenin forumundaki bir konudur; güncel yılı ya da yeni sürümleri "sahte" sayma.
 - Konuyu blog okuru için kendi kurgunla, sıfırdan ve doğal Türkçeyle yaz. Cümleleri, sırayı ve başlıkları kaynaktan alma.
 - Model, sürüm, dosya adı, menü adı ve komutlar kaynakla birebir aynı kalsın. Kaynakta olmayan sürüm, tarih, sayı, fiyat, özellik ya da dosya uydurma. Kaynak eskiyse bilginin hangi sürüm ya da dönem için geçerli olduğunu belirt.
 - "Denedim", "test ettik" gibi deneyim uydurma. "Günümüzde", "sonuç olarak", "umarım" gibi kalıplarla başlama ya da bitirme. Tekrar yapma; kaynak kısaysa kısa yaz. Toplam 450-900 kelime. Okura "siz" de.

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Tek Bilgin Blog Botu
- * Description: Forumdaki eski Android ve teknoloji konularını Gemini ile blog yazısına çevirir. Günde en çok 5 yazı; iş arka planda yapılır, ziyaretçi beklemez.
- * Version: 1.0.0
+ * Description: Forumda açılan son Android ve teknoloji konusunu birkaç saat sonra Gemini ile blog yazısına çevirir; yeni konu yoksa eskilerden seçer. Günde en çok 5 yazı; iş arka planda yapılır, ziyaretçi beklemez.
+ * Version: 1.1.0
  * Author: Tek Bilgin
  * Author URI: https://www.tkbilgin.com/
  * License: Telif hakkı Tek Bilgin
@@ -11,7 +11,9 @@ defined( 'ABSPATH' ) || exit;
 
 const TKBB_EN_COK = 5;                          // Günlük üst sınır; ayardan artırılamaz
 const TKBB_HARIC  = array( 89, 90, 91 );        // Gündem bölümleri
-const TKBB_YAS    = 30;                         // En az bu kadar gün önce açılmış konular
+const TKBB_YAS    = 30;                         // Yeni konu yoksa en az bu kadar gün önce açılmış konular
+const TKBB_BEKLE  = 3;                          // Yeni konu forumda açıldıktan kaç saat sonra bloga alınır (ayardan değişir)
+const TKBB_TAZE   = 48;                         // Kaç saatten yeni konular "yeni" sayılır
 const TKBB_BOLUM  = array(                      // Blog kategorisi => forum bölümleri
 	12   => array( 28, 65, 78, 67, 11, 13, 87, 77 ),
 	13   => array( 27, 88 ),

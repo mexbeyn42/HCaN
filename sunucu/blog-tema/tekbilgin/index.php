@@ -12,7 +12,7 @@ if ( is_home() && ! is_paged() ) :
 	$kayan = array_slice( $yazilar, 0, $man );
 	$bel   = fn( $ad, $is ) => tkb_bellek( 'ana-' . $ad . ':' . tkb_surum(), 1800, fn() => tkb_liste( $is() ) );
 	$sekme = array(
-		'Yeni'       => tkb_liste( array_slice( $yazilar, $man + 4, $say ) ),
+		'Yeni'       => tkb_liste( array_slice( $yazilar, 0, $say ) ),
 		'Çok okunan' => $bel( 'okunan', fn() => tkb_okunan( $say ) ),
 		'Beğenilen'  => $bel( 'begeni', fn() => tkb_yazilar( array( 'meta_key' => 'tkb_begeni', 'orderby' => 'meta_value_num' ), $say ) ), // phpcs:ignore
 		'Karışık'    => $bel( 'karisik', fn() => tkb_yazilar( array( 'orderby' => 'rand' ), $say ) ),
