@@ -69,7 +69,8 @@ class Sira
 		if ($p->isFirstPost())
 		{
 			// Bot ve yönetim duyuru, rehber açar; onlara cevap yazılmaz
-			if (!empty($o->tbAsKonu) && $u && !$u->is_staff && $k->discussion_open && self::soruMu($k->title . ' ' . $p->message))
+			if (!empty($o->tbAsKonu) && $u && !$u->is_staff && $k->discussion_open && self::soruMu($k->title . ' ' . $p->message)
+				&& !\XF::db()->fetchOne("SELECT is_id FROM xf_tb_asistan WHERE post_id = ? AND tur = 'bot'", $p->post_id))
 			{
 				self::ekle($p, 'konu', max(0, (int) ($o->tbAsBekle ?? 10)) * 60);
 			}
@@ -78,6 +79,19 @@ class Sira
 		{
 			self::ekle($p, 'cagri', 0);
 		}
+	}
+
+	/** Konu Botu ve Tarihte Bugün konuyu açar açmaz çağırır: beklemeden tamamlayıcı bilgi yorumu yazılır */
+	public static function bot(int $konu): void
+	{
+		$o = \XF::options();
+		$k = \XF::em()->find('XF:Thread', $konu, ['FirstPost', 'Forum']);
+		if (empty($o->tbAsAcik) || empty($o->tbAsBot) || !$k || !$k->FirstPost || $k->discussion_state !== 'visible' || !self::bolumUygun($k->node_id))
+		{
+			return;
+		}
+		\XF::db()->update('xf_tb_asistan', ['durum' => 'gecildi', 'bilgi' => 'Bot konusu olarak ele alındı', 'bitis' => time()], "post_id = ? AND tur = 'konu' AND durum = 'sirada'", $k->first_post_id);
+		self::ekle($k->FirstPost, 'bot', 0);
 	}
 
 	public static function ekle(Post $p, string $tur, int $sonra): int

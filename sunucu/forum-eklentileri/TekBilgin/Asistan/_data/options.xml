@@ -8,92 +8,96 @@
     <default_value>1</default_value>
     <relation group_id="tbAsistan" display_order="20"/>
   </option>
+  <option option_id="tbAsBot" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbAsistan" display_order="30"/>
+  </option>
   <option option_id="tbAsBekle" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
     <default_value>10</default_value>
     <edit_format_params>min=0
 max=1440</edit_format_params>
-    <relation group_id="tbAsistan" display_order="30"/>
+    <relation group_id="tbAsistan" display_order="40"/>
   </option>
   <option option_id="tbAsCagri" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
-    <relation group_id="tbAsistan" display_order="40"/>
+    <relation group_id="tbAsistan" display_order="50"/>
   </option>
   <option option_id="tbAsYayin" edit_format="radio" data_type="string" advanced="0">
     <default_value>oto</default_value>
     <edit_format_params>oto=Hemen yayınlansın
 onay=Önce ben onaylayayım</edit_format_params>
-    <relation group_id="tbAsistan" display_order="50"/>
+    <relation group_id="tbAsistan" display_order="60"/>
   </option>
   <option option_id="tbAsEmin" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
     <default_value>65</default_value>
     <edit_format_params>min=0
 max=100</edit_format_params>
-    <relation group_id="tbAsistan" display_order="60"/>
+    <relation group_id="tbAsistan" display_order="70"/>
   </option>
   <option option_id="tbAsResim" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
-    <relation group_id="tbAsistan" display_order="70"/>
+    <relation group_id="tbAsistan" display_order="80"/>
   </option>
   <option option_id="tbAsAra" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
-    <relation group_id="tbAsistan" display_order="80"/>
+    <relation group_id="tbAsistan" display_order="90"/>
   </option>
   <option option_id="tbAsAd" edit_format="textbox" data_type="string" advanced="0">
     <default_value>Tek Asistan</default_value>
-    <relation group_id="tbAsistan" display_order="90"/>
+    <relation group_id="tbAsistan" display_order="100"/>
   </option>
   <option option_id="tbAsHesap" edit_format="username" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbAsistan" display_order="100"/>
+    <relation group_id="tbAsistan" display_order="110"/>
   </option>
   <option option_id="tbAsBolum" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbAsistan" display_order="110"/>
+    <relation group_id="tbAsistan" display_order="120"/>
   </option>
   <option option_id="tbAsHaric" edit_format="textbox" data_type="string" advanced="0">
     <default_value>2,3,4,12,54,89,90,91</default_value>
-    <relation group_id="tbAsistan" display_order="120"/>
+    <relation group_id="tbAsistan" display_order="130"/>
   </option>
   <option option_id="tbAsGunluk" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>40</default_value>
     <edit_format_params>min=1
 max=1000</edit_format_params>
-    <relation group_id="tbAsistan" display_order="130"/>
+    <relation group_id="tbAsistan" display_order="140"/>
   </option>
   <option option_id="tbAsKonuSinir" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>5</default_value>
     <edit_format_params>min=1
 max=50</edit_format_params>
-    <relation group_id="tbAsistan" display_order="140"/>
+    <relation group_id="tbAsistan" display_order="150"/>
   </option>
   <option option_id="tbAsKisiSinir" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>8</default_value>
     <edit_format_params>min=1
 max=100</edit_format_params>
-    <relation group_id="tbAsistan" display_order="150"/>
+    <relation group_id="tbAsistan" display_order="160"/>
   </option>
   <option option_id="tbAsDenet" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>1</default_value>
-    <relation group_id="tbAsistan" display_order="160"/>
+    <relation group_id="tbAsistan" display_order="170"/>
   </option>
   <option option_id="tbAsDenetSinir" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>20</default_value>
     <edit_format_params>min=1
 max=1000</edit_format_params>
-    <relation group_id="tbAsistan" display_order="170"/>
+    <relation group_id="tbAsistan" display_order="180"/>
   </option>
   <option option_id="tbAsDenetEsik" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>80</default_value>
     <edit_format_params>min=30
 max=100</edit_format_params>
-    <relation group_id="tbAsistan" display_order="180"/>
+    <relation group_id="tbAsistan" display_order="190"/>
   </option>
   <option option_id="tbAsModel" edit_format="textbox" data_type="string" advanced="0">
     <default_value>gemini-3.5-flash, gemini-3.5-flash-lite</default_value>
-    <relation group_id="tbAsistan" display_order="190"/>
+    <relation group_id="tbAsistan" display_order="200"/>
   </option>
   <option option_id="tbAsDenetModel" edit_format="textbox" data_type="string" advanced="0">
     <default_value>gemini-3.5-flash-lite, gemini-3.5-flash</default_value>
-    <relation group_id="tbAsistan" display_order="200"/>
+    <relation group_id="tbAsistan" display_order="210"/>
   </option>
 </options>

@@ -320,6 +320,10 @@ class Gun
 			$d->sendNotifications();
 			return $k;
 		});
+		if (!$eski || $k->thread_id !== $eski->thread_id)
+		{
+			\TekBilgin\Bot\Islem::yorumlat($k->thread_id);
+		}
 		// Barda sırayla görünen olaylar: önce manşet, sonra Türkiye ve dünyadan ikişer olay
 		$l = [['yil' => $m['yil'], 'metin' => $v['yazi']['kapak']]];
 		foreach (array_merge(array_slice(array_reverse(array_diff($v['secim']['turkiye'], [$v['secim']['manset']])), 0, 2), array_slice(array_reverse(array_diff($v['secim']['dunya'], [$v['secim']['manset']])), 0, 2)) AS $n)

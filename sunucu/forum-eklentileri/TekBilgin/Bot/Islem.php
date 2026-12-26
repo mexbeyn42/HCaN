@@ -376,7 +376,24 @@ class Islem
 		self::onayBildirimiSil((int) $is['is_id']);
 		\XF::repository(UserAlertRepository::class)->alert($u, $u->user_id, $u->username, 'thread', $konu->thread_id, 'tb_bot_yayin', ['is_id' => (int) $is['is_id']]);
 		\TekBilgin\Bot\Paylasim::enqueue($konu->thread_id);
+		self::yorumlat($konu->thread_id);
 		return ['asama' => 'yayinda', 'thread_id' => $konu->thread_id];
+	}
+
+	/** Tek Asistan kuruluysa yeni konunun altına hemen bilgi yorumu yazar; aksaması yayını bozmaz */
+	public static function yorumlat(int $konu): void
+	{
+		try
+		{
+			if (\XF::isAddOnActive('TekBilgin/Asistan') && is_callable(['TekBilgin\Asistan\Sira', 'bot']))
+			{
+				\TekBilgin\Asistan\Sira::bot($konu);
+			}
+		}
+		catch (\Throwable $e)
+		{
+			\XF::logException($e, false, 'Tek Asistan: ');
+		}
 	}
 
 	/** Konu yayınlanınca ya da reddedilince "onayını bekliyor" bildirimi kalkar */
