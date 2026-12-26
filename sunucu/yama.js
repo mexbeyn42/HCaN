@@ -60,6 +60,10 @@ const ONYUKLE = `if(document.documentElement.classList.contains("kapida")){const
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = h.match(/<script>([\s\S]*?)<\/script>/)[1];
   const y = e.replace(`{ k: .8, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")]`, `{ n: .9, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")] || .8`) + ["olcu", "gecis"].map(x => fs.readFileSync(path.join(__dirname, `kisisel/${x}.js`), "utf8")).concat(GUN, ONYUKLE).join("");
   if (!h.includes(oz(e)) || !y.includes("n: .9")) throw new Error("index.html: satır içi betik bulunamadı"); yaz("index.html", h.replace(e, () => y).replace(oz(e), () => oz(y))); }
+// Saklanan üst çubuk geri konurken logo hep güncel sayfadan gelir (eski kayıtta tek parça resim ya da süs kalmış olabilir).
+{ const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).filter(x => x.includes("bilgin-ust8")), u = "u.firstElementChild.innerHTML = h;";
+  if (e.length !== 1 || !h.includes(oz(e[0])) || e[0].split(u).length !== 2) throw new Error("index.html: üst çubuk betiği bulunamadı");
+  const y = e[0].replace(u, `const l = u.querySelector(".lo"); ${u} u.querySelector(".lo")?.replaceWith(l);`); yaz("index.html", h.replace(e[0], () => y).replace(oz(e[0]), () => oz(y))); }
 // Giriş ekranı, betikler inmeden hazır durur (giris.html: canlıdaki #app içeriğinin kopyası; uygulama açılınca aynısını kendisi çizer).
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).filter(x => x.includes("Üyenin sayfası"));
   if (e.length !== 1 || !h.includes(oz(e[0]))) throw new Error("index.html: üye sayfası betiği bulunamadı");
