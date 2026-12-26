@@ -136,3 +136,6 @@ function tkb_kucult( $h ) {
 add_action( 'template_redirect', function () {
 	if ( ! is_feed() && ! is_embed() && ! is_robots() ) { ob_start( 'tkb_kucult' ); }
 }, 1 );
+
+/* E-postayla yazı yayınlama kapalı (wp-mail.php); .htaccess engeli kalksa da çalışmaz. */
+add_filter( 'enable_post_by_email_configuration', '__return_false' );

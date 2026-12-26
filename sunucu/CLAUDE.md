@@ -98,3 +98,4 @@
 - 26.12.2026 (9): Kullanıcı onayıyla artıklar silindi, yedek `~/bilgin-tasima/26aralik-temizlik/`: 17 `pars_*` tablosu (`pars_ebulten_subscribers` ve `pars_pilot_settings` duruyor), 27.628 eski eklenti meta kaydı (`_pars_pilot_source_url`, `_pars_view_count`, `pars_likes`, `rank_math_description`, `_yoast_wpseo_metadesc` kullanılıyor, silinmez), 11 ek + 3 video kopyası, artık klasörler (`dosya/`).
 - Tema stili (`tb_govde`, `tb_tema`) yönetim paneline yüklenmez: `extra.less` içinde `$xf.style.getId()` koşulu (panel stili 0'dır). `.tbs` temada 16 piksellik simgedir; panelin sunucu durumu kökü `.tb-sunucu`.
 - Bekleyen: tek konulu 4.107 forum etiketi dizine açık; blogda 3'ten az yazılı etiket noindex.
+- 26.12.2026 (10): `wp-mail.php` kapatıldı (`.htaccess` + temada `enable_post_by_email_configuration` süzgeci): can@ posta kutusuna bağlıydı, adresi açan herkes postaları blog taslağına çevirip kutudan sildiriyordu.

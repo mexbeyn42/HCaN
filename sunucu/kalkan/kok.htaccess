@@ -4,6 +4,8 @@ RewriteEngine On
 RewriteRule ^cdn-cgi/ - [G,L]
 # Eski uzaktan yonetim kapisi: kullanilmiyor, sifre denemelerinde kullanilir
 RewriteRule ^xmlrpc\.php$ - [F,NC,L]
+# E-postayla yazi yayinlama kapisi: disaridan acan herkes posta kutusunu bosaltabiliyordu
+RewriteRule ^wp-mail\.php$ - [F,NC,L]
 RewriteCond %{HTTP_HOST} !^bilgin\. [NC]
 RewriteCond %{REQUEST_URI} !^/(robots\.txt|ads\.txt|\.well-known/) [NC]
 RewriteCond %{HTTP_USER_AGENT} (HeadlessChrome|PhantomJS|sqlmap|nikto|wpscan|nuclei|masscan|zgrab|gobuster|dirbuster|python-requests|python-urllib|aiohttp|Go-http-client|scrapy|libwww-perl|SemrushBot|AhrefsBot|DotBot|MJ12bot|BLEXBot|DataForSeoBot|serpstatbot|ExaSearchBot|OctenSearchBot|ShapBot|Bytespider|GPTBot|ClaudeBot|CCBot|Amazonbot|meta-externalagent|Chrome/[1-5][0-9]\.) [NC]
