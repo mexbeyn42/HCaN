@@ -2,11 +2,9 @@
 
 namespace TekBilgin\Tema;
 
-/** Profildeki "Kullandıkları" kartları (XenForo üye alanları; üye hesap ayrıntılarından kendisi doldurur) ve yönetimin üyeye verdiği yıldız (xf_tb_yildiz). */
+/** Profildeki "Kullandıkları" kartları (XenForo üye alanları; üye hesap ayrıntılarından kendisi doldurur) ve kurucunun üyeye verdiği altın yıldız (xf_tb_yildiz). */
 class Uye
 {
-	const EN_COK = 5;
-
 	/** alan => [başlık, açıklama, simge, renk, seçenekler (boşsa yazı kutusu)] */
 	const ALAN = [
 		'tb_telefon' => ['Kullandığı telefon', 'Örnek: Samsung Galaxy S24 Ultra', 'telefon', '#1f73b7', []],
@@ -73,8 +71,27 @@ class Uye
 		return $n;
 	}
 
-	/** Üyenin yıldızı (0-5). Yıldızlı üye azdır; hepsi bir kerede okunur ve sunucu belleğinde durur. */
-	public static function yildiz(int $uye): int
+	/** Yıldızı yalnız ayardaki üye (kurucu) verebilir; öbür yöneticiler veremez */
+	public static function yildizVeren(): bool
+	{
+		$v = \XF::visitor();
+		return $v->user_id && $v->user_id === (int) (\XF::options()->tbYildizVeren ?? 0);
+	}
+
+	/** Ayar denetimi: yetkiyi ancak o anda yetkili olan üye devredebilir */
+	public static function ayarDenetle(&$deger, \XF\Entity\Option $ayar): bool
+	{
+		$eski = (int) $ayar->getExistingValue('option_value');
+		if ($ayar->isInsert() || (int) $deger === $eski || \XF::visitor()->user_id === $eski)
+		{
+			return true;
+		}
+		$ayar->error('Yıldız verme yetkisini yalnız şu anda yetkili olan üye değiştirebilir.', $ayar->option_id);
+		return false;
+	}
+
+	/** Üyenin yıldızı var mı. Yıldızlı üye azdır; hepsi bir kerede okunur ve sunucu belleğinde durur. */
+	public static function yildiz(int $uye): bool
 	{
 		static $l;
 		if ($l === null)
@@ -87,15 +104,14 @@ class Uye
 				$acik && apcu_store('tb-yildiz', $l, 3600);
 			}
 		}
-		return min(self::EN_COK, (int) ($l[$uye] ?? 0));
+		return !empty($l[$uye]);
 	}
 
-	public static function yildizVer(int $uye, int $sayi, int $veren): void
+	public static function yildizVer(int $uye, bool $ver, int $veren = 0): void
 	{
-		$sayi = max(0, min(self::EN_COK, $sayi));
-		if ($sayi)
+		if ($ver)
 		{
-			\XF::db()->insert('xf_tb_yildiz', ['user_id' => $uye, 'sayi' => $sayi, 'veren' => $veren, 'tarih' => \XF::$time], false, 'sayi = VALUES(sayi), veren = VALUES(veren), tarih = VALUES(tarih)');
+			\XF::db()->insert('xf_tb_yildiz', ['user_id' => $uye, 'sayi' => 1, 'veren' => $veren, 'tarih' => \XF::$time], false, 'sayi = 1');
 		}
 		else
 		{

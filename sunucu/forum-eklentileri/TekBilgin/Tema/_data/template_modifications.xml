@@ -366,7 +366,7 @@ $1]]></replace>
   </modification>
   <modification type="public" template="member_view" modification_key="tb_uye_yildiz" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<div class="memberHeader-blurbContainer">]]></find>
-    <replace><![CDATA[<div class="memberHeader-blurbContainer"><xf:macro id="tb_uye::ver" arg-uye="{$user}" />]]></replace>
+    <replace><![CDATA[<div class="memberHeader-blurbContainer"><xf:macro id="tb_uye::ust" arg-uye="{$user}" />]]></replace>
   </modification>
   <modification type="public" template="member_view" modification_key="tb_uye_giris" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(</div>\s*</div>\s*</div>\s*</xf:profilebanner>)#]]></find>

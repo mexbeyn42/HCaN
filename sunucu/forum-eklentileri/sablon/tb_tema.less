@@ -374,14 +374,12 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 .bbCodeBlock--expandable { .bbCodeBlock-expandContent { max-height: 42em; max-height: 28lh; } &.is-expanded .bbCodeBlock-expandContent { max-height: none; } .bbCodeBlock-expandLink { top: ~"calc(42em - 60px)"; top: ~"calc(28lh - 60px)"; bottom: auto; height: 76px; } }
 // Mesajdaki "Yeni", ana sayfadaki "YENi" rozetinin aynısı
 .message-newIndicator, a.message-newIndicator { display: inline-block; padding: 0; border: 0; background: none; font-size: 0 !important; line-height: 0; vertical-align: middle; &:after { content: "YENi"; display: inline-block; height: 15px; padding: 0 4px; border-radius: 2px; background: #d3222a; color: #fff; font-size: 10px; font-weight: 600; line-height: 15px; } }
-// ---- Yıldız: dar ekranda rozetlerin yanında tek kare (yıldız + sayı), dikey üye sütununda ve profilde yan yana yıldızlar
-.tbys { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 22px; height: 22px; margin-top: 5px; padding: 0 4px; border-bottom: 2px solid #b97800; border-radius: 3px; background: #ffc531; color: #6b4300; font-size: 12px; line-height: 20px; svg { flex: none; width: 13px; height: 13px; } }
-@media (max-width: 650px) { .message:not(.message--forceColumns) .message-userDetails .tbys svg ~ svg { display: none; } }
-@media (min-width: 651px) { .message-userDetails .tbys { display: flex; width: 112px; margin: 5px auto 0; b { display: none; } } }
-.message--forceColumns .message-userDetails .tbys { display: flex; b { display: none; } }
-.memberHeader .tbys { margin: 0; b { display: none; } }
+// ---- Altın yıldız: mesajda rozetlerin yanında, dikey üye sütununda giriş simgelerinin solunda, profilde rozetlerle aynı satırda
+.tbys { display: inline-flex; flex: none; width: 22px; height: 22px; margin-top: 5px; vertical-align: top; svg { width: 100%; height: 100%; } }
+@media (min-width: 651px) { .message-userDetails { text-align: center; } .message-userDetails .tbys + .tbcs { display: inline-flex; width: auto; gap: 4px; margin: 5px 0 0 2px; } }
 html[data-simge=yok] .message-userDetails .tbys { display: none; }
-.tbyv { display: flex; flex-wrap: wrap; align-items: center; margin: 2px 0 0 -4px; button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 32px; padding: 0; border: 0; background: none; color: rgba(120,130,150,.45); cursor: pointer; touch-action: manipulation; } button.is-dolu { color: #f0a800; } svg { width: 21px; height: 21px; } span, .tbyv-s { width: auto; margin-left: 6px; padding: 0 6px; color: @xf-textColorMuted; font-size: 12px; } }
+.tbup { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 7px 0 5px; &:empty { display: none; } .tbr-i { width: 24px; height: 24px; border-bottom-width: 2px; } .tbys { width: 26px; height: 26px; margin: 0 0 0 2px; } form { margin: 0 0 0 2px; } }
+.tbyv { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px 0 5px; border: 1px solid rgba(120,130,150,.4); border-radius: 4px; background: @xf-contentBg; color: inherit; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; touch-action: manipulation; svg { width: 20px; height: 20px; filter: grayscale(1); opacity: .55; } &.is-dolu svg { filter: none; opacity: 1; } }
 // ---- Profil: başlık, sayılar, kullandıkları
 .memberHeader-main { background: linear-gradient(120deg, rgba(47,138,208,.16), rgba(242,147,13,.10) 60%, transparent) !important; }
 .memberHeader--withBanner .memberHeader-main { background-image: none; }
