@@ -53,6 +53,7 @@ class Listener
 		try
 		{
 			Cihaz::sil((int) $entity->user_id);
+			Uye::yildizVer((int) $entity->user_id, 0, 0);
 		}
 		catch (\Throwable $e)
 		{
@@ -122,6 +123,8 @@ class Listener
 		$templater->addFunction('tb_cihaz', fn($t, &$escape, $uye) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::bul((int) $uye), []));
 		$templater->addFunction('tb_cihaz_son', fn($t, &$escape, $uye) => $dene(fn() => empty(\XF::options()->tbCihazSon) ? [] : Cihaz::son($uye), []));
 		$templater->addFunction('tb_cihazlar', fn($t, &$escape) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::toplam(), []));
+		$templater->addFunction('tb_uye_bilgi', fn($t, &$escape, $u) => $dene(fn() => Uye::bilgi($u), []));
+		$templater->addFunction('tb_yildiz', fn($t, &$escape, $uye) => $dene(fn() => Uye::yildiz((int) $uye), 0));
 		$templater->addFunction('tb_seo_ana', fn($t, &$escape, $a) => $dene(fn() => Seo::ana($a), []));
 		$templater->addFunction('tb_seo_bolum', fn($t, &$escape, $b, $k) => $dene(fn() => Seo::bolum($b, $k), []));
 	}

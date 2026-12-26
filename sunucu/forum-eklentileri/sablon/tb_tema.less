@@ -248,7 +248,8 @@ html[data-template="member_view"] .p-body-header { display: none; }
 // Dar ekranda ad, afişler ve rozetler ayrı satırda; son giriş simgeleri rozetlerin yanında. Satır kırma :after ile, ekran ne kadar geniş olursa olsun rozetler afişlerin yanına çıkmaz.
 @media (max-width: 650px) { .message:not(.message--forceColumns) .message-userDetails { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-start;
 	> * { flex: 0 0 100%; min-width: 0; } > .userBanner { flex: 0 0 auto; margin-right: 4px; }
-	&:after { content: ""; order: 1; flex: 0 0 100%; height: 0; } > .tbr-m, > .tbcs { order: 2; flex: 0 0 auto; justify-content: flex-start; } > .tbr-m { margin-right: 14px; } } }
+	&:after { content: ""; order: 1; flex: 0 0 100%; height: 0; } > .tbr-m, > .tbys, > .tbcs { order: 2; flex: 0 0 auto; justify-content: flex-start; } > .tbr-m + .tbys { margin-left: 4px; }
+	> .tbr-m ~ .tbcs, > .tbys ~ .tbcs { margin-left: ~"clamp(8px, calc(9vw - 16px), 40px)"; } } }
 @media (min-width: 651px) { .message-userDetails .tbcs { gap: 8px; width: 112px; margin: 5px auto 0; } }
 // Sayfa yenilenirken sağ üstte çıkan mavi kareler görünmesin; üstteki ince çizgi kalır
 .globalAction-block { display: none !important; }
@@ -373,3 +374,20 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 .bbCodeBlock--expandable { .bbCodeBlock-expandContent { max-height: 42em; max-height: 28lh; } &.is-expanded .bbCodeBlock-expandContent { max-height: none; } .bbCodeBlock-expandLink { top: ~"calc(42em - 60px)"; top: ~"calc(28lh - 60px)"; bottom: auto; height: 76px; } }
 // Mesajdaki "Yeni", ana sayfadaki "YENi" rozetinin aynısı
 .message-newIndicator, a.message-newIndicator { display: inline-block; padding: 0; border: 0; background: none; font-size: 0 !important; line-height: 0; vertical-align: middle; &:after { content: "YENi"; display: inline-block; height: 15px; padding: 0 4px; border-radius: 2px; background: #d3222a; color: #fff; font-size: 10px; font-weight: 600; line-height: 15px; } }
+// ---- Yıldız: dar ekranda rozetlerin yanında tek kare (yıldız + sayı), dikey üye sütununda ve profilde yan yana yıldızlar
+.tbys { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 22px; height: 22px; margin-top: 5px; padding: 0 4px; border-bottom: 2px solid #b97800; border-radius: 3px; background: #ffc531; color: #6b4300; font-size: 12px; line-height: 20px; svg { flex: none; width: 13px; height: 13px; } }
+@media (max-width: 650px) { .message:not(.message--forceColumns) .message-userDetails .tbys svg ~ svg { display: none; } }
+@media (min-width: 651px) { .message-userDetails .tbys { display: flex; width: 112px; margin: 5px auto 0; b { display: none; } } }
+.message--forceColumns .message-userDetails .tbys { display: flex; b { display: none; } }
+.memberHeader .tbys { margin: 0; b { display: none; } }
+html[data-simge=yok] .message-userDetails .tbys { display: none; }
+.tbyv { display: flex; flex-wrap: wrap; align-items: center; margin: 2px 0 0 -4px; button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 32px; padding: 0; border: 0; background: none; color: rgba(120,130,150,.45); cursor: pointer; touch-action: manipulation; } button.is-dolu { color: #f0a800; } svg { width: 21px; height: 21px; } span, .tbyv-s { width: auto; margin-left: 6px; padding: 0 6px; color: @xf-textColorMuted; font-size: 12px; } }
+// ---- Profil: başlık, sayılar, kullandıkları
+.memberHeader-main { background: linear-gradient(120deg, rgba(47,138,208,.16), rgba(242,147,13,.10) 60%, transparent) !important; }
+.memberHeader--withBanner .memberHeader-main { background-image: none; }
+.memberHeader-avatar .avatarWrapper { box-shadow: 0 0 0 2px @xf-contentBg, 0 0 0 4px @xf-tbAcikMavi; }
+.memberHeader .tbcs { justify-content: flex-start; margin-top: 7px; }
+.memberHeader-stats { padding: 10px 0 0; border: 0; background: none; .pairJustifier { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; margin: 0; } .pairs.pairs--rows { display: flex; flex-direction: column-reverse; min-width: 0; margin: 0; padding: 8px 4px 7px; border: 1px solid rgba(120,130,150,.25); border-bottom: 3px solid @xf-tbAcikMavi; border-radius: 4px; background: rgba(120,130,150,.08); text-align: center; } dd { font-size: 18px; font-weight: 700; line-height: 1.3; } dt { font-size: 11px; line-height: 1.4; } .pairs.pairs--rows:nth-child(2n) { border-bottom-color: @xf-tbTuruncu; } }
+.tbub h3 { display: flex; align-items: center; justify-content: space-between; margin-top: 0; a { font-size: 13px; font-weight: 400; } }
+.tbub .tbr-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tbub .tbr-y b { font-size: 13px; } .tbub-b { margin: 0; font-size: 13px; }
+@media (max-width: 650px) { .tbub .tbr-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

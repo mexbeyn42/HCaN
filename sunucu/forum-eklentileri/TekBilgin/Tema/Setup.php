@@ -35,8 +35,31 @@ class Setup extends AbstractSetup
 		$this->installStep1();
 	}
 
+	/** Yönetimin verdiği yıldız ve profildeki üye alanları */
+	public function installStep2()
+	{
+		if (!$this->schemaManager()->tableExists('xf_tb_yildiz'))
+		{
+			$this->schemaManager()->createTable('xf_tb_yildiz', function (Create $t)
+			{
+				$t->addColumn('user_id', 'int')->primaryKey();
+				$t->addColumn('sayi', 'tinyint')->setDefault(0);
+				$t->addColumn('veren', 'int')->setDefault(0);
+				$t->addColumn('tarih', 'int')->setDefault(0);
+			});
+		}
+		Uye::alanKur();
+	}
+
+	public function upgrade1091470Step1()
+	{
+		$this->installStep2();
+	}
+
+	/** Üye alanları kalır: içinde üyelerin yazdıkları vardır */
 	public function uninstallStep1()
 	{
+		$this->schemaManager()->dropTable('xf_tb_yildiz');
 		$this->schemaManager()->dropTable('xf_tb_cihaz');
 	}
 }

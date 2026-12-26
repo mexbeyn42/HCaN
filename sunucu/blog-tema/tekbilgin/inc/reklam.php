@@ -43,7 +43,7 @@ add_action( 'init', function () {
 } );
 add_action( 'wp_head', function () {
 	if ( tkb_reklam_uygun() ) {
-		echo '<script>(function(d){if(/(^|; )tb_rk=g?b/.test(d.cookie)){d.documentElement.classList.add("tb-rksiz");return}tb3("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=', TKB_MUSTERI, '")})(document)</script>', "\n"; // phpcs:ignore
+		echo '<script>(function(d){if(/(^|; )tb_rk=g?b/.test(d.cookie)){d.documentElement.classList.add("tb-rksiz");return}tb3("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=', TKB_MUSTERI, '",1);var l=d.createElement("link");l.rel="preconnect";l.href="https://googleads.g.doubleclick.net";d.head.appendChild(l)})(document)</script>', "\n"; // phpcs:ignore
 	}
 }, 21 );
 

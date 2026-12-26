@@ -1,174 +1,174 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="tb_tema_toplam" version_id="1091370" version_string="1.9.13"><![CDATA[Toplam]]></phrase>
-  <phrase title="admin_navigation.tbTema" version_id="1091370" version_string="1.9.13"><![CDATA[Gelişmiş Tema Ayarları]]></phrase>
-  <phrase title="admin_navigation.tbTemaOnek" version_id="1091370" version_string="1.9.13"><![CDATA[Ön Ek ve Afiş]]></phrase>
-  <phrase title="admin_navigation.tbTemaKutu" version_id="1091370" version_string="1.9.13"><![CDATA[Açılır Kutu Ayarları]]></phrase>
-  <phrase title="style_prop_group.tbTema" version_id="1091370" version_string="1.9.13"><![CDATA[Tek Bilgin: Gelişmiş Tema Ayarları]]></phrase>
-  <phrase title="style_prop_group_desc.tbTema" version_id="1091370" version_string="1.9.13"><![CDATA[Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.]]></phrase>
-  <phrase title="style_prop.tbKare" version_id="1091370" version_string="1.9.13"><![CDATA[Resimler kare olsun]]></phrase>
-  <phrase title="style_prop_desc.tbKare" version_id="1091370" version_string="1.9.13"><![CDATA[Kapatılırsa üye resimleri temanın kendi köşe ayarını kullanır.]]></phrase>
-  <phrase title="style_prop.tbKose" version_id="1091370" version_string="1.9.13"><![CDATA[Resim köşe yuvarlaklığı]]></phrase>
-  <phrase title="style_prop_desc.tbKose" version_id="1091370" version_string="1.9.13"><![CDATA[0 tam köşeli yapar.]]></phrase>
-  <phrase title="style_prop.tbTuruncu" version_id="1091370" version_string="1.9.13"><![CDATA[Vurgu rengi (turuncu)]]></phrase>
-  <phrase title="style_prop_desc.tbTuruncu" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbMesajBaslik" version_id="1091370" version_string="1.9.13"><![CDATA[Konu içindeki başlıkların rengi]]></phrase>
-  <phrase title="style_prop_desc.tbMesajBaslik" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbAcikMavi" version_id="1091370" version_string="1.9.13"><![CDATA[Etiket kenarının rengi]]></phrase>
-  <phrase title="style_prop_desc.tbAcikMavi" version_id="1091370" version_string="1.9.13"><![CDATA[Etiketin üstüne gelince.]]></phrase>
-  <phrase title="style_prop.tbIkon" version_id="1091370" version_string="1.9.13"><![CDATA[Sayı kartı simgesi (koyu ton)]]></phrase>
-  <phrase title="style_prop_desc.tbIkon" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbIkon2" version_id="1091370" version_string="1.9.13"><![CDATA[Sayı kartı simgesi (açık ton)]]></phrase>
-  <phrase title="style_prop_desc.tbIkon2" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbGuc" version_id="1091370" version_string="1.9.13"><![CDATA[Başlıktaki hareketli logo]]></phrase>
-  <phrase title="style_prop_desc.tbGuc" version_id="1091370" version_string="1.9.13"><![CDATA[Sayfa başlığının sağındaki silik simge.]]></phrase>
-  <phrase title="style_prop.tbOynat" version_id="1091370" version_string="1.9.13"><![CDATA[Ön ek ve afiş simgeleri oynasın]]></phrase>
-  <phrase title="style_prop_desc.tbOynat" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSimge" version_id="1091370" version_string="1.9.13"><![CDATA[Menü ve düğmelere simge]]></phrase>
-  <phrase title="style_prop_desc.tbSimge" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbKonuSayisi" version_id="1091370" version_string="1.9.13"><![CDATA[Bölüm başına son konu]]></phrase>
-  <phrase title="style_prop_desc.tbKonuSayisi" version_id="1091370" version_string="1.9.13"><![CDATA[1 ile 5 arası.]]></phrase>
-  <phrase title="style_prop.tbKonuMobil" version_id="1091370" version_string="1.9.13"><![CDATA[Son konular telefonda da görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbKonuMobil" version_id="1091370" version_string="1.9.13"><![CDATA[Kapalıyken telefonda yalnız bölüm adı ve sayılar durur.]]></phrase>
-  <phrase title="style_prop.tbAnaBaslik" version_id="1091370" version_string="1.9.13"><![CDATA[Ana sayfada başlık barı]]></phrase>
-  <phrase title="style_prop_desc.tbAnaBaslik" version_id="1091370" version_string="1.9.13"><![CDATA[Site adı, "Yeni mesajlar" ve "Konu aç" düğmeleri.]]></phrase>
-  <phrase title="style_prop.tbAciklama" version_id="1091370" version_string="1.9.13"><![CDATA[Bölüm açıklamaları görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbAciklama" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbDaralt" version_id="1091370" version_string="1.9.13"><![CDATA[Kategoriler açılıp kapansın]]></phrase>
-  <phrase title="style_prop_desc.tbDaralt" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbKapali" version_id="1091370" version_string="1.9.13"><![CDATA[Başta kapalı gelecek kategoriler]]></phrase>
-  <phrase title="style_prop_desc.tbKapali" version_id="1091370" version_string="1.9.13"><![CDATA[Kategori numaraları, virgülle. Üye açarsa açık kalır.]]></phrase>
-  <phrase title="style_prop.tbKatZemin1" version_id="1091370" version_string="1.9.13"><![CDATA[Kategori başlığı zemini (sol)]]></phrase>
-  <phrase title="style_prop_desc.tbKatZemin1" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbKatZemin2" version_id="1091370" version_string="1.9.13"><![CDATA[Kategori başlığı zemini (sağ)]]></phrase>
-  <phrase title="style_prop_desc.tbKatZemin2" version_id="1091370" version_string="1.9.13"><![CDATA[İki renk aynı yapılırsa geçiş kalkar.]]></phrase>
-  <phrase title="style_prop.tbKatYazi" version_id="1091370" version_string="1.9.13"><![CDATA[Kategori başlığı yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbKatYazi" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbKatCizgi" version_id="1091370" version_string="1.9.13"><![CDATA[Başlığın üst çizgisi (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbKatCizgi" version_id="1091370" version_string="1.9.13"><![CDATA[0 yazılırsa çizgi kalkar.]]></phrase>
-  <phrase title="style_prop.tbKatSimge" version_id="1091370" version_string="1.9.13"><![CDATA[Başlığın sağındaki silik simge]]></phrase>
-  <phrase title="style_prop_desc.tbKatSimge" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbKatSerit" version_id="1091370" version_string="1.9.13"><![CDATA[Satırlar bir koyu bir açık olsun]]></phrase>
-  <phrase title="style_prop_desc.tbKatSerit" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbKatOk" version_id="1091370" version_string="1.9.13"><![CDATA[Alt bölüm işareti]]></phrase>
-  <phrase title="style_prop_desc.tbKatOk" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbToplam" version_id="1091370" version_string="1.9.13"><![CDATA[Kategori toplamları]]></phrase>
-  <phrase title="style_prop_desc.tbToplam" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbGelen" version_id="1091370" version_string="1.9.13"><![CDATA[Son gelen üyeler]]></phrase>
-  <phrase title="style_prop_desc.tbGelen" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbGelenSaat" version_id="1091370" version_string="1.9.13"><![CDATA[Son gelenler kaç saat]]></phrase>
-  <phrase title="style_prop_desc.tbGelenSaat" version_id="1091370" version_string="1.9.13"><![CDATA[1 ile 168 arası.]]></phrase>
-  <phrase title="style_prop.tbGelenAdet" version_id="1091370" version_string="1.9.13"><![CDATA[En çok kaç üye yazılsın]]></phrase>
-  <phrase title="style_prop_desc.tbGelenAdet" version_id="1091370" version_string="1.9.13"><![CDATA[1 ile 60 arası.]]></phrase>
-  <phrase title="style_prop.tbGelenSira" version_id="1091370" version_string="1.9.13"><![CDATA[Üyelerin sırası]]></phrase>
-  <phrase title="style_prop_desc.tbGelenSira" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbGelenBicim" version_id="1091370" version_string="1.9.13"><![CDATA[Üyeler nasıl görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbGelenBicim" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbGelenYazi" version_id="1091370" version_string="1.9.13"><![CDATA[Kutunun başlığı]]></phrase>
-  <phrase title="style_prop_desc.tbGelenYazi" version_id="1091370" version_string="1.9.13"><![CDATA[{saat} ve {sayi} yerine sayılar yazılır.]]></phrase>
-  <phrase title="style_prop.tbYanKapali" version_id="1091370" version_string="1.9.13"><![CDATA[Telefonda alttaki kutular kapalı gelsin]]></phrase>
-  <phrase title="style_prop_desc.tbYanKapali" version_id="1091370" version_string="1.9.13"><![CDATA[En yeni üyeler, son mesajlar, trend içerikler gibi kutular dokununca açılır. Geniş ekranda hep açıktır.]]></phrase>
-  <phrase title="style_prop.tbBar" version_id="1091370" version_string="1.9.13"><![CDATA[Sabit ve normal konu ayırıcısı]]></phrase>
-  <phrase title="style_prop_desc.tbBar" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBarSabit" version_id="1091370" version_string="1.9.13"><![CDATA[Sabit konu yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbBarSabit" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBarNormal" version_id="1091370" version_string="1.9.13"><![CDATA[Normal konu yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbBarNormal" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBarSabitRenk" version_id="1091370" version_string="1.9.13"><![CDATA[Sabit konu çizgisi]]></phrase>
-  <phrase title="style_prop_desc.tbBarSabitRenk" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBarNormalRenk" version_id="1091370" version_string="1.9.13"><![CDATA[Normal konu çizgisi]]></phrase>
-  <phrase title="style_prop_desc.tbBarNormalRenk" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBarSimge" version_id="1091370" version_string="1.9.13"><![CDATA[Ayırıcıda simge olsun]]></phrase>
-  <phrase title="style_prop_desc.tbBarSimge" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBarSayi" version_id="1091370" version_string="1.9.13"><![CDATA[Ayırıcıda konu sayısı yazsın]]></phrase>
-  <phrase title="style_prop_desc.tbBarSayi" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSabitZemin" version_id="1091370" version_string="1.9.13"><![CDATA[Sabit konuların zemini hafif renkli olsun]]></phrase>
-  <phrase title="style_prop_desc.tbSabitZemin" version_id="1091370" version_string="1.9.13"><![CDATA[Sabit konu çizgisinin rengi kullanılır.]]></phrase>
-  <phrase title="style_prop.tbHizliKonu" version_id="1091370" version_string="1.9.13"><![CDATA[Listenin başında hızlı konu kutusu]]></phrase>
-  <phrase title="style_prop_desc.tbHizliKonu" version_id="1091370" version_string="1.9.13"><![CDATA[Kapalıyken konu "Konu aç" düğmesiyle açılır.]]></phrase>
-  <phrase title="style_prop.tbListeSerit" version_id="1091370" version_string="1.9.13"><![CDATA[Konular bir beyaz bir gri olsun]]></phrase>
-  <phrase title="style_prop_desc.tbListeSerit" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbEditorBoy" version_id="1091370" version_string="1.9.13"><![CDATA[Konu açarken yazı alanının yüksekliği (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbEditorBoy" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbEditorSabit" version_id="1091370" version_string="1.9.13"><![CDATA[Yazı araçları üstte sabit kalsın]]></phrase>
-  <phrase title="style_prop_desc.tbEditorSabit" version_id="1091370" version_string="1.9.13"><![CDATA[Uzun yazıda sayfa kaydırılınca araç çubuğu ekranın üstünde durur.]]></phrase>
-  <phrase title="style_prop.tbTekSatir" version_id="1091370" version_string="1.9.13"><![CDATA[Konu başlığı tek satırlık bar olsun]]></phrase>
-  <phrase title="style_prop_desc.tbTekSatir" version_id="1091370" version_string="1.9.13"><![CDATA[Uzun başlık üç nokta ile kısalır, dokununca açılır.]]></phrase>
-  <phrase title="style_prop.tbCerceve" version_id="1091370" version_string="1.9.13"><![CDATA[Kıdeme göre resim çerçevesi]]></phrase>
-  <phrase title="style_prop_desc.tbCerceve" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveKalin" version_id="1091370" version_string="1.9.13"><![CDATA[Çerçeve kalınlığı (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveKalin" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveGun" version_id="1091370" version_string="1.9.13"><![CDATA[Çerçeve günleri]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveGun" version_id="1091370" version_string="1.9.13"><![CDATA[Dört kenarın renkleneceği üyelik günü, virgülle.]]></phrase>
-  <phrase title="style_prop.tbCerceveUst" version_id="1091370" version_string="1.9.13"><![CDATA[Üst kenar]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveUst" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveSag" version_id="1091370" version_string="1.9.13"><![CDATA[Sağ kenar]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveSag" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveAlt" version_id="1091370" version_string="1.9.13"><![CDATA[Alt kenar]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveAlt" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveSol" version_id="1091370" version_string="1.9.13"><![CDATA[Sol kenar]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveSol" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveBicim" version_id="1091370" version_string="1.9.13"><![CDATA[Çerçeve biçimi]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveBicim" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveEkip" version_id="1091370" version_string="1.9.13"><![CDATA[Yöneticilerin çerçevesi hep tam olsun]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveEkip" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbCerceveIsik" version_id="1091370" version_string="1.9.13"><![CDATA[Tam çerçeve hafif parlasın]]></phrase>
-  <phrase title="style_prop_desc.tbCerceveIsik" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbUyeKod" version_id="1091370" version_string="1.9.13"><![CDATA[Üyelikte resimli güvenlik kodu]]></phrase>
-  <phrase title="style_prop_desc.tbUyeKod" version_id="1091370" version_string="1.9.13"><![CDATA[Resimdeki beş rakam yazılır.]]></phrase>
-  <phrase title="style_prop.tbUyeKutu" version_id="1091370" version_string="1.9.13"><![CDATA[Üyelikte "Ben insanım" kutusu]]></phrase>
-  <phrase title="style_prop_desc.tbUyeKutu" version_id="1091370" version_string="1.9.13"><![CDATA[Dokununca tarayıcı arkada küçük bir hesap yapar. Güvenlik kodu kapalıysa bu kutu her zaman çıkar.]]></phrase>
-  <phrase title="style_prop.tbHizliSira" version_id="1091370" version_string="1.9.13"><![CDATA[Hızlı giriş düğmelerinin sırası]]></phrase>
-  <phrase title="style_prop_desc.tbHizliSira" version_id="1091370" version_string="1.9.13"><![CDATA[Virgülle. Yazılmayanlar sona gelir.]]></phrase>
-  <phrase title="style_prop.tbHizliUst" version_id="1091370" version_string="1.9.13"><![CDATA[Üye olurken hızlı giriş düğmeleri görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbHizliUst" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbGirisYazi" version_id="1091370" version_string="1.9.13"><![CDATA[Giriş penceresinin üst yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbGirisYazi" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbUyeYazi" version_id="1091370" version_string="1.9.13"><![CDATA[Üyelik penceresinin üst yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbUyeYazi" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbBenzerRenk" version_id="1091370" version_string="1.9.13"><![CDATA[Benzer konular rengi]]></phrase>
-  <phrase title="style_prop_desc.tbBenzerRenk" version_id="1091370" version_string="1.9.13"><![CDATA[Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır.]]></phrase>
-  <phrase title="style_prop_vgroup.Genel" version_id="1091370" version_string="1.9.13"><![CDATA[Genel]]></phrase>
-  <phrase title="style_prop_vgroup.AnaSayfa" version_id="1091370" version_string="1.9.13"><![CDATA[Ana sayfa ve kategoriler]]></phrase>
-  <phrase title="style_prop_vgroup.KonuListesi" version_id="1091370" version_string="1.9.13"><![CDATA[Konu listesi]]></phrase>
-  <phrase title="style_prop_vgroup.Mesaj" version_id="1091370" version_string="1.9.13"><![CDATA[Konu sayfası ve mesajlar]]></phrase>
-  <phrase title="style_prop_vgroup.Uyelik" version_id="1091370" version_string="1.9.13"><![CDATA[Giriş ve üyelik]]></phrase>
-  <phrase title="option_group.tbTema" version_id="1091370" version_string="1.9.13"><![CDATA[Tek Tema]]></phrase>
-  <phrase title="option_group_description.tbTema" version_id="1091370" version_string="1.9.13"><![CDATA[Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.]]></phrase>
-  <phrase title="option.tbCihaz" version_id="1091370" version_string="1.9.13"><![CDATA[Çevrim içi üyelerin cihazı görünsün]]></phrase>
-  <phrase title="option_explain.tbCihaz" version_id="1091370" version_string="1.9.13"><![CDATA[Android, iPhone, Windows gibi. Yalnız sunucu belleğinde tutulur.]]></phrase>
-  <phrase title="option.tbCihazSon" version_id="1091370" version_string="1.9.13"><![CDATA[Üyenin son girişi simgeyle görünsün]]></phrase>
-  <phrase title="option_explain.tbCihazSon" version_id="1091370" version_string="1.9.13"><![CDATA[Mesajlarda ve çevrim içi listesinde tarayıcı, işletim sistemi ve ülke. IP adresi gösterilmez ve saklanmaz. Çevrim içi durumunu gizleyen üyede çıkmaz.]]></phrase>
-  <phrase title="option.tbPaylas" version_id="1091370" version_string="1.9.13"><![CDATA[Paylaşım resmi]]></phrase>
-  <phrase title="option_explain.tbPaylas" version_id="1091370" version_string="1.9.13"><![CDATA[Konu bağlantısı WhatsApp, Facebook ya da X'te paylaşılınca çıkan resim ilk mesajdan seçilir.]]></phrase>
-  <phrase title="option.tbPaylasResim" version_id="1091370" version_string="1.9.13"><![CDATA[Yedek paylaşım resmi]]></phrase>
-  <phrase title="option_explain.tbPaylasResim" version_id="1091370" version_string="1.9.13"><![CDATA[Konuda uygun resim yoksa bu kullanılır. En iyi boy 1200 x 630.]]></phrase>
-  <phrase title="option.tbPaylasEn" version_id="1091370" version_string="1.9.13"><![CDATA[En az genişlik (piksel)]]></phrase>
-  <phrase title="option_explain.tbPaylasEn" version_id="1091370" version_string="1.9.13"><![CDATA[Bundan küçük ekler paylaşım resmi olmaz.]]></phrase>
-  <phrase title="option.tbPaylasDis" version_id="1091370" version_string="1.9.13"><![CDATA[Başka siteden gelen resim de olsun]]></phrase>
-  <phrase title="option_explain.tbPaylasDis" version_id="1091370" version_string="1.9.13"><![CDATA[Haberlerde kaynağın resmi kullanılır.]]></phrase>
-  <phrase title="option.tbPaylasHaric" version_id="1091370" version_string="1.9.13"><![CDATA[Hep yedek resim kullanılacak bölümler]]></phrase>
-  <phrase title="option_explain.tbPaylasHaric" version_id="1091370" version_string="1.9.13"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
-  <phrase title="option.tbPaylasKart" version_id="1091370" version_string="1.9.13"><![CDATA[X kart biçimi]]></phrase>
-  <phrase title="option_explain.tbPaylasKart" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="option.tbRk" version_id="1091370" version_string="1.9.13"><![CDATA[Yazının içinde reklam]]></phrase>
-  <phrase title="option_explain.tbRk" version_id="1091370" version_string="1.9.13"><![CDATA[Konunun ilk mesajında paragraf aralarında çıkar. Yazının üstündeki ve altındaki reklamlar Reklam bölümünden gelir.]]></phrase>
-  <phrase title="option.tbRkBirim" version_id="1091370" version_string="1.9.13"><![CDATA[Bu reklamın AdSense birim numarası]]></phrase>
-  <phrase title="option_explain.tbRkBirim" version_id="1091370" version_string="1.9.13"><![CDATA[Yazı içi (in-article) birim olmalı.]]></phrase>
-  <phrase title="option.tbRkEnAz" version_id="1091370" version_string="1.9.13"><![CDATA[En az kaç harflik yazıda çıksın]]></phrase>
-  <phrase title="option_explain.tbRkEnAz" version_id="1091370" version_string="1.9.13"><![CDATA[En az 1000 harf sayılır.]]></phrase>
-  <phrase title="option.tbRkOrta" version_id="1091370" version_string="1.9.13"><![CDATA[Uzun yazıda ikinci reklam]]></phrase>
-  <phrase title="option_explain.tbRkOrta" version_id="1091370" version_string="1.9.13"><![CDATA[Kapalıyken yazının içinde en çok bir reklam olur.]]></phrase>
-  <phrase title="option.tbRkAralik" version_id="1091370" version_string="1.9.13"><![CDATA[Yazı içindeki reklamlar arasında kaç harf olsun]]></phrase>
-  <phrase title="option_explain.tbRkAralik" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="option.tbAltBaslik" version_id="1091370" version_string="1.9.13"><![CDATA[Sayfa altı: başlık]]></phrase>
-  <phrase title="option_explain.tbAltBaslik" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="option.tbAltYazi" version_id="1091370" version_string="1.9.13"><![CDATA[Sayfa altı: tanıtım yazısı]]></phrase>
-  <phrase title="option_explain.tbAltYazi" version_id="1091370" version_string="1.9.13"><![CDATA[]]></phrase>
-  <phrase title="option.tbAltSosyal" version_id="1091370" version_string="1.9.13"><![CDATA[Sayfa altı: sosyal hesaplar]]></phrase>
-  <phrase title="option_explain.tbAltSosyal" version_id="1091370" version_string="1.9.13"><![CDATA[Her satır: kısa ad | adres. Kısa adlar: x, ig (Instagram), fb (Facebook), pn (Pinterest), yt (YouTube), tg (Telegram), wa (WhatsApp), dc (Discord), tt (TikTok). Satırı silersen simge kalkar.]]></phrase>
-  <phrase title="option.tbAltListe" version_id="1091370" version_string="1.9.13"><![CDATA[Sayfa altı: sütunlar]]></phrase>
-  <phrase title="option_explain.tbAltListe" version_id="1091370" version_string="1.9.13"><![CDATA[# ile başlayan satır sütunun başlığıdır. Altındaki satırlar: yazı | adres. Hazır adresler: {kurallar}, {gizlilik}, {cerezler}, {yardim}, {iletisim}, {rss}.]]></phrase>
-  <phrase title="option.tbAltSon" version_id="1091370" version_string="1.9.13"><![CDATA[Sayfa altı: son satır]]></phrase>
-  <phrase title="option_explain.tbAltSon" version_id="1091370" version_string="1.9.13"><![CDATA[{yil} yerine içinde bulunulan yıl yazılır.]]></phrase>
+  <phrase title="tb_tema_toplam" version_id="1091670" version_string="1.9.16"><![CDATA[Toplam]]></phrase>
+  <phrase title="admin_navigation.tbTema" version_id="1091670" version_string="1.9.16"><![CDATA[Gelişmiş Tema Ayarları]]></phrase>
+  <phrase title="admin_navigation.tbTemaOnek" version_id="1091670" version_string="1.9.16"><![CDATA[Ön Ek ve Afiş]]></phrase>
+  <phrase title="admin_navigation.tbTemaKutu" version_id="1091670" version_string="1.9.16"><![CDATA[Açılır Kutu Ayarları]]></phrase>
+  <phrase title="style_prop_group.tbTema" version_id="1091670" version_string="1.9.16"><![CDATA[Tek Bilgin: Gelişmiş Tema Ayarları]]></phrase>
+  <phrase title="style_prop_group_desc.tbTema" version_id="1091670" version_string="1.9.16"><![CDATA[Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.]]></phrase>
+  <phrase title="style_prop.tbKare" version_id="1091670" version_string="1.9.16"><![CDATA[Resimler kare olsun]]></phrase>
+  <phrase title="style_prop_desc.tbKare" version_id="1091670" version_string="1.9.16"><![CDATA[Kapatılırsa üye resimleri temanın kendi köşe ayarını kullanır.]]></phrase>
+  <phrase title="style_prop.tbKose" version_id="1091670" version_string="1.9.16"><![CDATA[Resim köşe yuvarlaklığı]]></phrase>
+  <phrase title="style_prop_desc.tbKose" version_id="1091670" version_string="1.9.16"><![CDATA[0 tam köşeli yapar.]]></phrase>
+  <phrase title="style_prop.tbTuruncu" version_id="1091670" version_string="1.9.16"><![CDATA[Vurgu rengi (turuncu)]]></phrase>
+  <phrase title="style_prop_desc.tbTuruncu" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbMesajBaslik" version_id="1091670" version_string="1.9.16"><![CDATA[Konu içindeki başlıkların rengi]]></phrase>
+  <phrase title="style_prop_desc.tbMesajBaslik" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbAcikMavi" version_id="1091670" version_string="1.9.16"><![CDATA[Etiket kenarının rengi]]></phrase>
+  <phrase title="style_prop_desc.tbAcikMavi" version_id="1091670" version_string="1.9.16"><![CDATA[Etiketin üstüne gelince.]]></phrase>
+  <phrase title="style_prop.tbIkon" version_id="1091670" version_string="1.9.16"><![CDATA[Sayı kartı simgesi (koyu ton)]]></phrase>
+  <phrase title="style_prop_desc.tbIkon" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbIkon2" version_id="1091670" version_string="1.9.16"><![CDATA[Sayı kartı simgesi (açık ton)]]></phrase>
+  <phrase title="style_prop_desc.tbIkon2" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbGuc" version_id="1091670" version_string="1.9.16"><![CDATA[Başlıktaki hareketli logo]]></phrase>
+  <phrase title="style_prop_desc.tbGuc" version_id="1091670" version_string="1.9.16"><![CDATA[Sayfa başlığının sağındaki silik simge.]]></phrase>
+  <phrase title="style_prop.tbOynat" version_id="1091670" version_string="1.9.16"><![CDATA[Ön ek ve afiş simgeleri oynasın]]></phrase>
+  <phrase title="style_prop_desc.tbOynat" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSimge" version_id="1091670" version_string="1.9.16"><![CDATA[Menü ve düğmelere simge]]></phrase>
+  <phrase title="style_prop_desc.tbSimge" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbKonuSayisi" version_id="1091670" version_string="1.9.16"><![CDATA[Bölüm başına son konu]]></phrase>
+  <phrase title="style_prop_desc.tbKonuSayisi" version_id="1091670" version_string="1.9.16"><![CDATA[1 ile 5 arası.]]></phrase>
+  <phrase title="style_prop.tbKonuMobil" version_id="1091670" version_string="1.9.16"><![CDATA[Son konular telefonda da görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbKonuMobil" version_id="1091670" version_string="1.9.16"><![CDATA[Kapalıyken telefonda yalnız bölüm adı ve sayılar durur.]]></phrase>
+  <phrase title="style_prop.tbAnaBaslik" version_id="1091670" version_string="1.9.16"><![CDATA[Ana sayfada başlık barı]]></phrase>
+  <phrase title="style_prop_desc.tbAnaBaslik" version_id="1091670" version_string="1.9.16"><![CDATA[Site adı, "Yeni mesajlar" ve "Konu aç" düğmeleri.]]></phrase>
+  <phrase title="style_prop.tbAciklama" version_id="1091670" version_string="1.9.16"><![CDATA[Bölüm açıklamaları görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbAciklama" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbDaralt" version_id="1091670" version_string="1.9.16"><![CDATA[Kategoriler açılıp kapansın]]></phrase>
+  <phrase title="style_prop_desc.tbDaralt" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbKapali" version_id="1091670" version_string="1.9.16"><![CDATA[Başta kapalı gelecek kategoriler]]></phrase>
+  <phrase title="style_prop_desc.tbKapali" version_id="1091670" version_string="1.9.16"><![CDATA[Kategori numaraları, virgülle. Üye açarsa açık kalır.]]></phrase>
+  <phrase title="style_prop.tbKatZemin1" version_id="1091670" version_string="1.9.16"><![CDATA[Kategori başlığı zemini (sol)]]></phrase>
+  <phrase title="style_prop_desc.tbKatZemin1" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbKatZemin2" version_id="1091670" version_string="1.9.16"><![CDATA[Kategori başlığı zemini (sağ)]]></phrase>
+  <phrase title="style_prop_desc.tbKatZemin2" version_id="1091670" version_string="1.9.16"><![CDATA[İki renk aynı yapılırsa geçiş kalkar.]]></phrase>
+  <phrase title="style_prop.tbKatYazi" version_id="1091670" version_string="1.9.16"><![CDATA[Kategori başlığı yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbKatYazi" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbKatCizgi" version_id="1091670" version_string="1.9.16"><![CDATA[Başlığın üst çizgisi (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbKatCizgi" version_id="1091670" version_string="1.9.16"><![CDATA[0 yazılırsa çizgi kalkar.]]></phrase>
+  <phrase title="style_prop.tbKatSimge" version_id="1091670" version_string="1.9.16"><![CDATA[Başlığın sağındaki silik simge]]></phrase>
+  <phrase title="style_prop_desc.tbKatSimge" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbKatSerit" version_id="1091670" version_string="1.9.16"><![CDATA[Satırlar bir koyu bir açık olsun]]></phrase>
+  <phrase title="style_prop_desc.tbKatSerit" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbKatOk" version_id="1091670" version_string="1.9.16"><![CDATA[Alt bölüm işareti]]></phrase>
+  <phrase title="style_prop_desc.tbKatOk" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbToplam" version_id="1091670" version_string="1.9.16"><![CDATA[Kategori toplamları]]></phrase>
+  <phrase title="style_prop_desc.tbToplam" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbGelen" version_id="1091670" version_string="1.9.16"><![CDATA[Son gelen üyeler]]></phrase>
+  <phrase title="style_prop_desc.tbGelen" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbGelenSaat" version_id="1091670" version_string="1.9.16"><![CDATA[Son gelenler kaç saat]]></phrase>
+  <phrase title="style_prop_desc.tbGelenSaat" version_id="1091670" version_string="1.9.16"><![CDATA[1 ile 168 arası.]]></phrase>
+  <phrase title="style_prop.tbGelenAdet" version_id="1091670" version_string="1.9.16"><![CDATA[En çok kaç üye yazılsın]]></phrase>
+  <phrase title="style_prop_desc.tbGelenAdet" version_id="1091670" version_string="1.9.16"><![CDATA[1 ile 60 arası.]]></phrase>
+  <phrase title="style_prop.tbGelenSira" version_id="1091670" version_string="1.9.16"><![CDATA[Üyelerin sırası]]></phrase>
+  <phrase title="style_prop_desc.tbGelenSira" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbGelenBicim" version_id="1091670" version_string="1.9.16"><![CDATA[Üyeler nasıl görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbGelenBicim" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbGelenYazi" version_id="1091670" version_string="1.9.16"><![CDATA[Kutunun başlığı]]></phrase>
+  <phrase title="style_prop_desc.tbGelenYazi" version_id="1091670" version_string="1.9.16"><![CDATA[{saat} ve {sayi} yerine sayılar yazılır.]]></phrase>
+  <phrase title="style_prop.tbYanKapali" version_id="1091670" version_string="1.9.16"><![CDATA[Telefonda alttaki kutular kapalı gelsin]]></phrase>
+  <phrase title="style_prop_desc.tbYanKapali" version_id="1091670" version_string="1.9.16"><![CDATA[En yeni üyeler, son mesajlar, trend içerikler gibi kutular dokununca açılır. Geniş ekranda hep açıktır.]]></phrase>
+  <phrase title="style_prop.tbBar" version_id="1091670" version_string="1.9.16"><![CDATA[Sabit ve normal konu ayırıcısı]]></phrase>
+  <phrase title="style_prop_desc.tbBar" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBarSabit" version_id="1091670" version_string="1.9.16"><![CDATA[Sabit konu yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbBarSabit" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBarNormal" version_id="1091670" version_string="1.9.16"><![CDATA[Normal konu yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbBarNormal" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBarSabitRenk" version_id="1091670" version_string="1.9.16"><![CDATA[Sabit konu çizgisi]]></phrase>
+  <phrase title="style_prop_desc.tbBarSabitRenk" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBarNormalRenk" version_id="1091670" version_string="1.9.16"><![CDATA[Normal konu çizgisi]]></phrase>
+  <phrase title="style_prop_desc.tbBarNormalRenk" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBarSimge" version_id="1091670" version_string="1.9.16"><![CDATA[Ayırıcıda simge olsun]]></phrase>
+  <phrase title="style_prop_desc.tbBarSimge" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBarSayi" version_id="1091670" version_string="1.9.16"><![CDATA[Ayırıcıda konu sayısı yazsın]]></phrase>
+  <phrase title="style_prop_desc.tbBarSayi" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSabitZemin" version_id="1091670" version_string="1.9.16"><![CDATA[Sabit konuların zemini hafif renkli olsun]]></phrase>
+  <phrase title="style_prop_desc.tbSabitZemin" version_id="1091670" version_string="1.9.16"><![CDATA[Sabit konu çizgisinin rengi kullanılır.]]></phrase>
+  <phrase title="style_prop.tbHizliKonu" version_id="1091670" version_string="1.9.16"><![CDATA[Listenin başında hızlı konu kutusu]]></phrase>
+  <phrase title="style_prop_desc.tbHizliKonu" version_id="1091670" version_string="1.9.16"><![CDATA[Kapalıyken konu "Konu aç" düğmesiyle açılır.]]></phrase>
+  <phrase title="style_prop.tbListeSerit" version_id="1091670" version_string="1.9.16"><![CDATA[Konular bir beyaz bir gri olsun]]></phrase>
+  <phrase title="style_prop_desc.tbListeSerit" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbEditorBoy" version_id="1091670" version_string="1.9.16"><![CDATA[Konu açarken yazı alanının yüksekliği (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbEditorBoy" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbEditorSabit" version_id="1091670" version_string="1.9.16"><![CDATA[Yazı araçları üstte sabit kalsın]]></phrase>
+  <phrase title="style_prop_desc.tbEditorSabit" version_id="1091670" version_string="1.9.16"><![CDATA[Uzun yazıda sayfa kaydırılınca araç çubuğu ekranın üstünde durur.]]></phrase>
+  <phrase title="style_prop.tbTekSatir" version_id="1091670" version_string="1.9.16"><![CDATA[Konu başlığı tek satırlık bar olsun]]></phrase>
+  <phrase title="style_prop_desc.tbTekSatir" version_id="1091670" version_string="1.9.16"><![CDATA[Uzun başlık üç nokta ile kısalır, dokununca açılır.]]></phrase>
+  <phrase title="style_prop.tbCerceve" version_id="1091670" version_string="1.9.16"><![CDATA[Kıdeme göre resim çerçevesi]]></phrase>
+  <phrase title="style_prop_desc.tbCerceve" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveKalin" version_id="1091670" version_string="1.9.16"><![CDATA[Çerçeve kalınlığı (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveKalin" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveGun" version_id="1091670" version_string="1.9.16"><![CDATA[Çerçeve günleri]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveGun" version_id="1091670" version_string="1.9.16"><![CDATA[Dört kenarın renkleneceği üyelik günü, virgülle.]]></phrase>
+  <phrase title="style_prop.tbCerceveUst" version_id="1091670" version_string="1.9.16"><![CDATA[Üst kenar]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveUst" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveSag" version_id="1091670" version_string="1.9.16"><![CDATA[Sağ kenar]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveSag" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveAlt" version_id="1091670" version_string="1.9.16"><![CDATA[Alt kenar]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveAlt" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveSol" version_id="1091670" version_string="1.9.16"><![CDATA[Sol kenar]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveSol" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveBicim" version_id="1091670" version_string="1.9.16"><![CDATA[Çerçeve biçimi]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveBicim" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveEkip" version_id="1091670" version_string="1.9.16"><![CDATA[Yöneticilerin çerçevesi hep tam olsun]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveEkip" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbCerceveIsik" version_id="1091670" version_string="1.9.16"><![CDATA[Tam çerçeve hafif parlasın]]></phrase>
+  <phrase title="style_prop_desc.tbCerceveIsik" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbUyeKod" version_id="1091670" version_string="1.9.16"><![CDATA[Üyelikte resimli güvenlik kodu]]></phrase>
+  <phrase title="style_prop_desc.tbUyeKod" version_id="1091670" version_string="1.9.16"><![CDATA[Resimdeki beş rakam yazılır.]]></phrase>
+  <phrase title="style_prop.tbUyeKutu" version_id="1091670" version_string="1.9.16"><![CDATA[Üyelikte "Ben insanım" kutusu]]></phrase>
+  <phrase title="style_prop_desc.tbUyeKutu" version_id="1091670" version_string="1.9.16"><![CDATA[Dokununca tarayıcı arkada küçük bir hesap yapar. Güvenlik kodu kapalıysa bu kutu her zaman çıkar.]]></phrase>
+  <phrase title="style_prop.tbHizliSira" version_id="1091670" version_string="1.9.16"><![CDATA[Hızlı giriş düğmelerinin sırası]]></phrase>
+  <phrase title="style_prop_desc.tbHizliSira" version_id="1091670" version_string="1.9.16"><![CDATA[Virgülle. Yazılmayanlar sona gelir.]]></phrase>
+  <phrase title="style_prop.tbHizliUst" version_id="1091670" version_string="1.9.16"><![CDATA[Üye olurken hızlı giriş düğmeleri görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbHizliUst" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbGirisYazi" version_id="1091670" version_string="1.9.16"><![CDATA[Giriş penceresinin üst yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbGirisYazi" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbUyeYazi" version_id="1091670" version_string="1.9.16"><![CDATA[Üyelik penceresinin üst yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbUyeYazi" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbBenzerRenk" version_id="1091670" version_string="1.9.16"><![CDATA[Benzer konular rengi]]></phrase>
+  <phrase title="style_prop_desc.tbBenzerRenk" version_id="1091670" version_string="1.9.16"><![CDATA[Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır.]]></phrase>
+  <phrase title="style_prop_vgroup.Genel" version_id="1091670" version_string="1.9.16"><![CDATA[Genel]]></phrase>
+  <phrase title="style_prop_vgroup.AnaSayfa" version_id="1091670" version_string="1.9.16"><![CDATA[Ana sayfa ve kategoriler]]></phrase>
+  <phrase title="style_prop_vgroup.KonuListesi" version_id="1091670" version_string="1.9.16"><![CDATA[Konu listesi]]></phrase>
+  <phrase title="style_prop_vgroup.Mesaj" version_id="1091670" version_string="1.9.16"><![CDATA[Konu sayfası ve mesajlar]]></phrase>
+  <phrase title="style_prop_vgroup.Uyelik" version_id="1091670" version_string="1.9.16"><![CDATA[Giriş ve üyelik]]></phrase>
+  <phrase title="option_group.tbTema" version_id="1091670" version_string="1.9.16"><![CDATA[Tek Tema]]></phrase>
+  <phrase title="option_group_description.tbTema" version_id="1091670" version_string="1.9.16"><![CDATA[Forumun görünümü ve Gelişmiş Tema Ayarları. Kategori kapatma, son gelenler, sabit konu ayırıcısı, resim çerçevesi, simgeler ve gizli metin başlığı burada, tek yerde.]]></phrase>
+  <phrase title="option.tbCihaz" version_id="1091670" version_string="1.9.16"><![CDATA[Çevrim içi üyelerin cihazı görünsün]]></phrase>
+  <phrase title="option_explain.tbCihaz" version_id="1091670" version_string="1.9.16"><![CDATA[Android, iPhone, Windows gibi. Yalnız sunucu belleğinde tutulur.]]></phrase>
+  <phrase title="option.tbCihazSon" version_id="1091670" version_string="1.9.16"><![CDATA[Üyenin son girişi simgeyle görünsün]]></phrase>
+  <phrase title="option_explain.tbCihazSon" version_id="1091670" version_string="1.9.16"><![CDATA[Mesajlarda ve çevrim içi listesinde tarayıcı, işletim sistemi ve ülke. IP adresi gösterilmez ve saklanmaz. Çevrim içi durumunu gizleyen üyede çıkmaz.]]></phrase>
+  <phrase title="option.tbPaylas" version_id="1091670" version_string="1.9.16"><![CDATA[Paylaşım resmi]]></phrase>
+  <phrase title="option_explain.tbPaylas" version_id="1091670" version_string="1.9.16"><![CDATA[Konu bağlantısı WhatsApp, Facebook ya da X'te paylaşılınca çıkan resim ilk mesajdan seçilir.]]></phrase>
+  <phrase title="option.tbPaylasResim" version_id="1091670" version_string="1.9.16"><![CDATA[Yedek paylaşım resmi]]></phrase>
+  <phrase title="option_explain.tbPaylasResim" version_id="1091670" version_string="1.9.16"><![CDATA[Konuda uygun resim yoksa bu kullanılır. En iyi boy 1200 x 630.]]></phrase>
+  <phrase title="option.tbPaylasEn" version_id="1091670" version_string="1.9.16"><![CDATA[En az genişlik (piksel)]]></phrase>
+  <phrase title="option_explain.tbPaylasEn" version_id="1091670" version_string="1.9.16"><![CDATA[Bundan küçük ekler paylaşım resmi olmaz.]]></phrase>
+  <phrase title="option.tbPaylasDis" version_id="1091670" version_string="1.9.16"><![CDATA[Başka siteden gelen resim de olsun]]></phrase>
+  <phrase title="option_explain.tbPaylasDis" version_id="1091670" version_string="1.9.16"><![CDATA[Haberlerde kaynağın resmi kullanılır.]]></phrase>
+  <phrase title="option.tbPaylasHaric" version_id="1091670" version_string="1.9.16"><![CDATA[Hep yedek resim kullanılacak bölümler]]></phrase>
+  <phrase title="option_explain.tbPaylasHaric" version_id="1091670" version_string="1.9.16"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
+  <phrase title="option.tbPaylasKart" version_id="1091670" version_string="1.9.16"><![CDATA[X kart biçimi]]></phrase>
+  <phrase title="option_explain.tbPaylasKart" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="option.tbRk" version_id="1091670" version_string="1.9.16"><![CDATA[Yazının içinde reklam]]></phrase>
+  <phrase title="option_explain.tbRk" version_id="1091670" version_string="1.9.16"><![CDATA[Konunun ilk mesajında paragraf aralarında çıkar. Yazının üstündeki ve altındaki reklamlar Reklam bölümünden gelir.]]></phrase>
+  <phrase title="option.tbRkBirim" version_id="1091670" version_string="1.9.16"><![CDATA[Bu reklamın AdSense birim numarası]]></phrase>
+  <phrase title="option_explain.tbRkBirim" version_id="1091670" version_string="1.9.16"><![CDATA[Yazı içi (in-article) birim olmalı.]]></phrase>
+  <phrase title="option.tbRkEnAz" version_id="1091670" version_string="1.9.16"><![CDATA[En az kaç harflik yazıda çıksın]]></phrase>
+  <phrase title="option_explain.tbRkEnAz" version_id="1091670" version_string="1.9.16"><![CDATA[En az 1000 harf sayılır.]]></phrase>
+  <phrase title="option.tbRkOrta" version_id="1091670" version_string="1.9.16"><![CDATA[Uzun yazıda ikinci reklam]]></phrase>
+  <phrase title="option_explain.tbRkOrta" version_id="1091670" version_string="1.9.16"><![CDATA[Kapalıyken yazının içinde en çok bir reklam olur.]]></phrase>
+  <phrase title="option.tbRkAralik" version_id="1091670" version_string="1.9.16"><![CDATA[Yazı içindeki reklamlar arasında kaç harf olsun]]></phrase>
+  <phrase title="option_explain.tbRkAralik" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="option.tbAltBaslik" version_id="1091670" version_string="1.9.16"><![CDATA[Sayfa altı: başlık]]></phrase>
+  <phrase title="option_explain.tbAltBaslik" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="option.tbAltYazi" version_id="1091670" version_string="1.9.16"><![CDATA[Sayfa altı: tanıtım yazısı]]></phrase>
+  <phrase title="option_explain.tbAltYazi" version_id="1091670" version_string="1.9.16"><![CDATA[]]></phrase>
+  <phrase title="option.tbAltSosyal" version_id="1091670" version_string="1.9.16"><![CDATA[Sayfa altı: sosyal hesaplar]]></phrase>
+  <phrase title="option_explain.tbAltSosyal" version_id="1091670" version_string="1.9.16"><![CDATA[Her satır: kısa ad | adres. Kısa adlar: x, ig (Instagram), fb (Facebook), pn (Pinterest), yt (YouTube), tg (Telegram), wa (WhatsApp), dc (Discord), tt (TikTok). Satırı silersen simge kalkar.]]></phrase>
+  <phrase title="option.tbAltListe" version_id="1091670" version_string="1.9.16"><![CDATA[Sayfa altı: sütunlar]]></phrase>
+  <phrase title="option_explain.tbAltListe" version_id="1091670" version_string="1.9.16"><![CDATA[# ile başlayan satır sütunun başlığıdır. Altındaki satırlar: yazı | adres. Hazır adresler: {kurallar}, {gizlilik}, {cerezler}, {yardim}, {iletisim}, {rss}.]]></phrase>
+  <phrase title="option.tbAltSon" version_id="1091670" version_string="1.9.16"><![CDATA[Sayfa altı: son satır]]></phrase>
+  <phrase title="option_explain.tbAltSon" version_id="1091670" version_string="1.9.16"><![CDATA[{yil} yerine içinde bulunulan yıl yazılır.]]></phrase>
 </phrases>

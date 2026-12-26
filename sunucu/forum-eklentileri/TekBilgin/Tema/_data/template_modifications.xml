@@ -356,8 +356,36 @@ $1]]></replace>
   </modification>
   <modification type="public" template="message_macros" modification_key="tb_cihaz_son_mesaj" description="[Tek Tema]" execution_order="2000" enabled="1" action="preg_replace">
     <find><![CDATA[#(</div>\s*<xf:if is="\$user\.user_id">\s*<xf:set var="\$extras")#]]></find>
-    <replace><![CDATA[<xf:if is="$user.user_id"><xf:macro id="tb_cihaz::son" arg-uye="{$user}" /></xf:if>
+    <replace><![CDATA[<xf:if is="$user.user_id"><xf:macro id="tb_uye::yildiz" arg-uye="{$user.user_id}" /><xf:macro id="tb_cihaz::son" arg-uye="{$user}" /></xf:if>
 $1]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_uye_kart" description="[Tek Tema]" execution_order="5" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_uye::kart" arg-uye="{$user}" />
+		$1]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_uye_yildiz" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="memberHeader-blurbContainer">]]></find>
+    <replace><![CDATA[<div class="memberHeader-blurbContainer"><xf:macro id="tb_uye::ver" arg-uye="{$user}" />]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_uye_giris" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(</div>\s*</div>\s*</div>\s*</xf:profilebanner>)#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_cihaz::son" arg-uye="{$user}" />
+$1]]></replace>
+  </modification>
+  <modification type="public" template="account_details" modification_key="tb_uye_alan" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:macro id="custom_fields_macros::custom_fields_edit"[^>]*?arg-group="personal")#s]]></find>
+    <replace><![CDATA[<span class="u-anchorTarget" id="tb-uye"></span>
+$1]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_takip_kaldir" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if is=\"\$thread\.canWatch\(\)\">\s*<xf:button href=\"\{\{ link\('threads/watch'.*?</xf:button>\s*</xf:if>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_takip_menu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<!--[XF:thread_tools_menu:top]-->]]></find>
+    <replace><![CDATA[<!--[XF:thread_tools_menu:top]-->
+<xf:if is="$thread.canWatch()"><a href="{{ link('threads/watch', $thread) }}" class="menu-linkRow" data-xf-click="switch-overlay" data-menu-closer="true" data-sk-watch="{{ phrase('watch') }}" data-sk-unwatch="{{ phrase('unwatch') }}"><xf:if is="{$thread.Watch.{$xf.visitor.user_id}}">{{ phrase('unwatch') }}<xf:else />{{ phrase('watch') }}</xf:if></a></xf:if>]]></replace>
   </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_menu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<div class="js-offCanvasNavTarget"></div>]]></find>
