@@ -22,7 +22,7 @@ Header set X-Content-Type-Options "nosniff"
 Header set X-Frame-Options "SAMEORIGIN"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-Header set Strict-Transport-Security "max-age=86400"
+Header set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 # END Tek Bilgin hiz ve guvenlik
 

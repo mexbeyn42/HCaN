@@ -182,6 +182,11 @@ $1]]></replace>
 </xf:foreach></xf:head>
 <xf:page option="ldJsonHtml">]]></replace>
   </modification>
+  <modification type="public" template="tag_view" modification_key="tb_seo_etiket" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:macro id="metadata_macros::metadata" arg-description="{$tag.tag} hakkında {$totalResults|number} konu: anlatımlar, çözümler ve indirme bilgileri Tek Bilgin Forum’da.{{ $page > 1 ? ' Sayfa ' . $page . '.' : '' }}" arg-shareUrl="{{ link('canonical:tags', $tag) }}" />
+]]></replace>
+  </modification>
   <modification type="public" template="forum_list" modification_key="tb_seo_ana" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#\A#]]></find>
     <replace><![CDATA[<xf:page option="ldJsonHtml"><script type="application/ld+json">{{ tb_seo_ana(['https://x.com/tekbilgin','https://www.instagram.com/tekbilgin','https://www.facebook.com/share/g/195j8oAZ2L/','https://www.pinterest.com/tekbilgin','https://www.youtube.com/tekbilgin'])|json(true)|raw }}</script></xf:page>

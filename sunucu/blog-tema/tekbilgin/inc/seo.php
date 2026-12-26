@@ -56,7 +56,7 @@ function tkb_seo() {
 		$k = 'post' === $p->post_type ? tkb_kat( $p->ID ) : null;
 		if ( $k ) { $s['kat'] = $k->name; $s['yol'][] = array( $k->name, get_category_link( $k ) ); }
 		$s['yol'][] = array( $ad, $s['adres'] );
-	} elseif ( is_category() || is_tag() ) {
+	} elseif ( ( is_category() || is_tag() ) && get_queried_object() instanceof WP_Term ) {
 		$t          = get_queried_object();
 		$s['ad']    = ( TKB_KAT_BASLIK[ $t->slug ] ?? $t->name ) . $ek . ' | ' . TKB_AD;
 		$s['ack']   = tkb_kes( $t->description ) ?: ( $t->name . ' hakkında ' . number_format_i18n( $t->count ) . ' yazı: rehberler, haberler ve çözümler Tek Bilgin’de.' );
@@ -82,7 +82,7 @@ add_filter( 'pre_get_document_title', fn() => tkb_seo()['ad'], 99 );
 
 // Aramalar, tarih arşivleri ve bir iki yazılık etiketler aynı yazıları yinelediği için dizine girmez; bağlantıları izlenir.
 add_filter( 'wp_robots', function ( $r ) {
-	if ( is_search() || is_404() || is_date() || ( is_tag() && get_queried_object()->count < 3 ) ) { return array( 'noindex' => true, 'follow' => true ); }
+	if ( is_search() || is_404() || is_date() || ( is_tag() && ( get_queried_object()->count ?? 0 ) < 3 ) ) { return array( 'noindex' => true, 'follow' => true ); }
 	if ( empty( $r['noindex'] ) ) { $r += array( 'max-snippet' => '-1', 'max-video-preview' => '-1' ); $r['max-image-preview'] = 'large'; }
 	return $r;
 }, 30 );
@@ -144,3 +144,16 @@ function tkb_iz( $son = '' ) {
 	$k = is_singular( 'post' ) ? tkb_kat( get_the_ID() ) : null;
 	return '<nav class="tb-iz" aria-label="Konum"><a href="' . esc_url( home_url( '/' ) ) . '">Ana sayfa</a>' . ( $k ? '<a href="' . esc_url( get_category_link( $k ) ) . '">' . esc_html( $k->name ) . '</a>' : '' ) . ( '' === $son ? '' : '<span>' . esc_html( $son ) . '</span>' ) . '</nav>';
 }
+
+/* Eski adresler /haber/ biçimindeydi; bölüm artık /category/haber/. 404 yerine doğru yere kalıcı yönlenir. */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) { return; }
+	$y = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( ! preg_match( '~^([a-z0-9-]+)(?:/page/(\d+))?$~', $y, $m ) ) { return; }
+	$k = get_category_by_slug( $m[1] );
+	if ( ! $k || ! $k->count ) { return; }
+	$a = get_category_link( $k );
+	if ( ! empty( $m[2] ) && $m[2] > 1 && $m[2] <= ceil( $k->count / max( 1, (int) get_option( 'posts_per_page' ) ) ) ) { $a .= 'page/' . (int) $m[2] . '/'; }
+	wp_safe_redirect( $a, 301 );
+	exit;
+}, 5 );
