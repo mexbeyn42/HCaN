@@ -40,9 +40,13 @@ yama("index.html", [
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
 // Telefona kurulunca çıkan simge ve koyu açılış ekranı (uygulamanın içindeki logolar değişmez)
 for (const b of ["180", "192", "512", "maske-512"]) fs.copyFileSync(path.join(__dirname, `uygulamalar/ikon/bilgin-${b}.png`), path.join(K, `ikon/bilgin-${b}.png`));
-fs.copyFileSync(path.join(__dirname, "logo/logo-ust2.webp"), path.join(K, "ikon/logo-ust2.webp")); // K işareti düzgün bakan logo
+// Üst logo: yazı ve dönen halka ayrı çizim (logo/yap.py); resmi ikiye bölünce K'nın köşesi halkayla dönüyordu.
+{ const L = JSON.parse(fs.readFileSync(path.join(__dirname, "logo/css.json"), "utf8")), svg = u => decodeURIComponent(u.slice(u.indexOf(",") + 1, -2));
+  yaz("ikon/logo-yazi.svg", svg(L.yazi)); yaz("ikon/logo-halka.svg", svg(L.halka)); fs.unlinkSync(path.join(K, "ikon/logo-ust2.webp"));
+  yama("index.html", [['<img src="ikon/logo-ust2.webp" alt="Tek Bilgin" width="77" height="28"><img class="gc" src="ikon/logo-ust2.webp" alt="" width="77" height="28">', '<img src="ikon/logo-yazi.svg" alt="Tek Bilgin" width="82" height="28"><img class="gc" src="ikon/logo-halka.svg" alt="" width="82" height="28">']]);
+  yama("stil.css", [["header .lo{display:grid;flex:0 1 77px}header .lo img{grid-area:1/1;clip-path:inset(0 33% 0 0)}header .lo .gc{clip-path:inset(0 0 0 67%);transform-origin:83.3% 50.4%}", `header .lo{display:grid;flex:0 1 82px}header .lo img{grid-area:1/1;width:100%;max-width:82px}header .lo .gc{transform-origin:${L.kok}}`]]); }
 yama("sw.js", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=4", 1]]);
-yama("index.html", [["ikon/okul3-apple-180.png", "ikon/bilgin-180.png?v=4"], ["ikon/logo-ust2.webp", "ikon/logo-ust2.webp?v=2", 1], [`<link rel="icon" type="image/png" href="ikon/okul3-192.png">`, `<link rel="icon" type="image/png" href="ikon/bilgin-192.png?v=4">`]]);
+yama("index.html", [["ikon/okul3-apple-180.png", "ikon/bilgin-180.png?v=4"], [`<link rel="icon" type="image/png" href="ikon/okul3-192.png">`, `<link rel="icon" type="image/png" href="ikon/bilgin-192.png?v=4">`]]);
 // Karşılama resmi betikler beklenmeden inmeye başlar (yalnız giriş yapmamış ziyaretçide).
 const ONYUKLE = `if(document.documentElement.classList.contains("kapida")){const l=document.createElement("link");l.rel="preload";l.as="image";l.href="karsilama.svg";document.head.append(l)}\n`;
 // Varsayılan boyut "Küçük"; uygulama olarak açılınca bütün telefonlarda aynı ölçü. Satır içi betiğin izin özeti yenilenir.

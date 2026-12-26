@@ -127,7 +127,8 @@ T_OZ = [
     ('tbCerceveBicim', 'radio', 'solid', 'Çerçeve biçimi', '', 'Mesaj', 'solid=Düz\ndashed=Kesik\ndotted=Noktalı\ndouble=Çift'),
     ('tbCerceveEkip', 'boolean', False, 'Yöneticilerin çerçevesi hep tam olsun', '', 'Mesaj'),
     ('tbCerceveIsik', 'boolean', False, 'Tam çerçeve hafif parlasın', '', 'Mesaj'),
-    ('tbUyeKod', 'boolean', True, 'Üyelikte resimli güvenlik kodu', 'Resimdeki beş rakam yazılır, arkada bir de hesap denetimi çalışır. Kapatılırsa "Ben insanım" kutusu gelir.', 'Uyelik'),
+    ('tbUyeKod', 'boolean', True, 'Üyelikte resimli güvenlik kodu', 'Resimdeki beş rakam yazılır.', 'Uyelik'),
+    ('tbUyeKutu', 'boolean', True, 'Üyelikte "Ben insanım" kutusu', 'Dokununca tarayıcı arkada küçük bir hesap yapar. Güvenlik kodu kapalıysa bu kutu her zaman çıkar.', 'Uyelik'),
     ('tbHizliSira', 'string', 'google, facebook, github', 'Hızlı giriş düğmelerinin sırası', 'Virgülle. Yazılmayanlar sona gelir.', 'Uyelik'),
     ('tbHizliUst', 'boolean', True, 'Üye olurken hızlı giriş düğmeleri görünsün', '', 'Uyelik'),
     ('tbGirisYazi', 'string', 'Tek Bilgin’e hoş geldiniz', 'Giriş penceresinin üst yazısı', '', 'Uyelik'),
@@ -149,12 +150,15 @@ T_DEG = [
     deg('tb_ilk_alinti', 'post_macros', r'#(<xf:if is="\$xf\.options\.multiQuote AND \$xf\.visitor\.user_id">\s*<a href="\{\$quoteLink\}".*?data-quote-href="\{\{ link\(\'posts/quote\', \$post\) \}\}">\{\{ phrase\(\'reply\'\) \}\}</a>)(?!\s*</xf:if>\s*</xf:if>\s*</xf:contentcheck>)#s', '<xf:if is="!$post.isFirstPost()">$1</xf:if>'),
     *[deg(k, **v) for k, v in json.load(open(K + '/sablon/ust_degisiklik.json')).items()],
     # Giriş ve üyelik: XenForo'nun formu durur, çevresi ve sırası değişir (görünüş tb_giris.less)
-    deg('tb_giris_bas', 'login', r'#\A#', '<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ tb_sira($providers, property(\'tbHizliSira\')) }}" /><div class="tbu"><p class="tbu-u"><b>{{ property(\'tbGirisYazi\') }}</b>Hesabınızla giriş yapın, kaldığınız yerden devam edin.</p>'),
+    deg('tb_giris_bas', 'login', r'#\A#', '<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ tb_sira($providers, property(\'tbHizliSira\')) }}" /><div class="tbu"><p class="tbu-u"><b>{{ property(\'tbGirisYazi\') }}</b>Kaldığınız yerden devam edin.</p>'),
     deg('tb_giris_gecis', 'login', r'#<li>\s*<xf:form action="\{\{ link\(\'login/login\'\) \}\}" data-xf-init="webauthn".*?</xf:form>\s*</li>#s', ''),
     deg('tb_giris_veya', 'login', '<div class="blocks-textJoiner">', '<div class="tbu-v">veya</div><div class="blocks-textJoiner">', 'str_replace'),
     deg('tb_giris_son', 'login', r'#\z#', '<xf:if is="$xf.options.registrationSetup.enabled"><p class="tbu-a">Hesabınız yok mu? <a href="{{ link(\'register\') }}">Üye olun</a></p></xf:if></div>'),
-    deg('tb_uye_bas', 'register_form', r'#\A#', '<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ property(\'tbHizliUst\') ? tb_sira($providers, property(\'tbHizliSira\')) : [] }}" /><div class="tbu tbu--k"><p class="tbu-u"><b>{{ property(\'tbUyeYazi\') }}</b>Üyelik ücretsizdir ve hesabınız hemen açılır. Bütün alanlar doldurulmalıdır.</p>'),
+    deg('tb_uye_bas', 'register_form', r'#\A#', '<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ property(\'tbHizliUst\') ? tb_sira($providers, property(\'tbHizliSira\')) : [] }}" /><div class="tbu tbu--k"><p class="tbu-u"><b>{{ property(\'tbUyeYazi\') }}</b>Üyelik ücretsizdir, hesabınız hemen açılır.</p>'),
     deg('tb_uye_veya', 'register_form', '<xf:form action="{{ link(\'register/register\') }}"', '<xf:if is="$providers is not empty"><div class="tbu-v">veya bilgilerinizi yazın</div></xf:if><xf:form action="{{ link(\'register/register\') }}"', 'str_replace'),
+    # Doğum tarihi: gün, ay, yıl sırası ve ay kutusunda "Ay" yazısı
+    deg('tb_dogum_sira', 'helper_user_dob_edit', r'#(<xf:select name="dob_month".*?</xf:select>)\s*(<span class="inputGroup-splitter"></span>)\s*(<xf:textbox name="dob_day".*?/>)#s', '$3\n$2\n$1'),
+    deg('tb_dogum_ay', 'helper_user_dob_edit', '<xf:option value="0"></xf:option>', '<xf:option value="0">{{ phrase(\'month\') }}</xf:option>', 'str_replace'),
     deg('tb_uye_son', 'register_form', r'#\z#', '<p class="tbu-a">Zaten üye misiniz? <a href="{{ link(\'login\') }}">Giriş yapın</a></p></div>'),
     # Hesap menüsü simgeleri: adres dile göre değişir, sınıf değişmez
     deg('tb_menu_simge', 'account_visitor_menu', r'#(<a href="\{\{ link\(\'(?:account/|whats-new/|search/)([a-z-]+)\'[^>]*?class="menu-linkRow)"#', '$1 tbh tbh--$2"'),
@@ -462,7 +466,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1090270, '1.9.2'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1020270, '1.2.2'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1090370, '1.9.3'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1020270, '1.2.2'), 'Baglanti': (1030170, '1.3.1')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='https://www.tkbilgin.com/', faq_url='', support_url='https://www.tkbilgin.com/forum/', extra_urls=[['Tek Bilgin', 'https://www.tkbilgin.com/']], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)

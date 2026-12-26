@@ -85,7 +85,7 @@ $2]]></replace>
   </modification>
   <modification type="public" template="login" modification_key="tb_giris_bas" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#\A#]]></find>
-    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ tb_sira($providers, property('tbHizliSira')) }}" /><div class="tbu"><p class="tbu-u"><b>{{ property('tbGirisYazi') }}</b>Hesabınızla giriş yapın, kaldığınız yerden devam edin.</p>]]></replace>
+    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ tb_sira($providers, property('tbHizliSira')) }}" /><div class="tbu"><p class="tbu-u"><b>{{ property('tbGirisYazi') }}</b>Kaldığınız yerden devam edin.</p>]]></replace>
   </modification>
   <modification type="public" template="login" modification_key="tb_giris_gecis" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#<li>\s*<xf:form action="\{\{ link\(\'login/login\'\) \}\}" data-xf-init="webauthn".*?</xf:form>\s*</li>#s]]></find>
@@ -101,11 +101,21 @@ $2]]></replace>
   </modification>
   <modification type="public" template="register_form" modification_key="tb_uye_bas" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#\A#]]></find>
-    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ property('tbHizliUst') ? tb_sira($providers, property('tbHizliSira')) : [] }}" /><div class="tbu tbu--k"><p class="tbu-u"><b>{{ property('tbUyeYazi') }}</b>Üyelik ücretsizdir ve hesabınız hemen açılır. Bütün alanlar doldurulmalıdır.</p>]]></replace>
+    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ property('tbHizliUst') ? tb_sira($providers, property('tbHizliSira')) : [] }}" /><div class="tbu tbu--k"><p class="tbu-u"><b>{{ property('tbUyeYazi') }}</b>Üyelik ücretsizdir, hesabınız hemen açılır.</p>]]></replace>
   </modification>
   <modification type="public" template="register_form" modification_key="tb_uye_veya" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
     <find><![CDATA[<xf:form action="{{ link('register/register') }}"]]></find>
     <replace><![CDATA[<xf:if is="$providers is not empty"><div class="tbu-v">veya bilgilerinizi yazın</div></xf:if><xf:form action="{{ link('register/register') }}"]]></replace>
+  </modification>
+  <modification type="public" template="helper_user_dob_edit" modification_key="tb_dogum_sira" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:select name="dob_month".*?</xf:select>)\s*(<span class="inputGroup-splitter"></span>)\s*(<xf:textbox name="dob_day".*?/>)#s]]></find>
+    <replace><![CDATA[$3
+$2
+$1]]></replace>
+  </modification>
+  <modification type="public" template="helper_user_dob_edit" modification_key="tb_dogum_ay" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:option value="0"></xf:option>]]></find>
+    <replace><![CDATA[<xf:option value="0">{{ phrase('month') }}</xf:option>]]></replace>
   </modification>
   <modification type="public" template="register_form" modification_key="tb_uye_son" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#\z#]]></find>

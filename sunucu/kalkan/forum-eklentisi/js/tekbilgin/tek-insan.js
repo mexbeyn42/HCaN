@@ -1,80 +1,71 @@
-// İnsan doğrulaması: güvenlik kodu ya da "Ben insanım" kutusu (TekBilgin\Kalkan\Captcha\Insan)
+// İnsan doğrulaması: "Ben insanım" kutusu ve resimdeki güvenlik kodu (TekBilgin\Kalkan\Captcha\Insan)
 ((window, document) =>
 {
 	'use strict'
 	XF.TbInsan = XF.Element.newHandler({
-		options: { soru: '', zorluk: 14, url: '', kod: '' },
+		options: { soru: '', zorluk: 14, url: '' },
 		hata: 0,
 		init ()
 		{
-			this.kutu = this.target.querySelector('input[type=checkbox]')
-			this.yazi = this.target.querySelector('[role=status]')
-			this.alan = this.target.querySelector('input[name=tb_insan]')
-			if (this.options.kod) { this.kodKur(); return }
-			this.kutu.addEventListener('click', (e) =>
+			const t = this.target, form = t.closest('form')
+			this.kutu = t.querySelector('input[type=checkbox]')
+			this.kod = t.querySelector('input[name=tb_kod]')
+			this.alan = t.querySelector('input[name=tb_insan]')
+			// Hesap kutuya dokununca başlar; kutu kapatılmışsa kişi formla ilgilenince arkada başlar
+			const basla = () => { if (!this.calisiyor && !this.alan.value) this.coz() }
+			this.kutu?.addEventListener('click', (e) =>
 			{
 				if (!e.isTrusted || this.calisiyor || this.alan.value) { e.preventDefault(); return }
-				this.coz()
+				basla()
 			})
-			const form = this.target.closest('form')
-			// Kutu işaretlenmeden gönderilirse önce onu hatırlat.
-			if (form) form.addEventListener('submit', (e) =>
-			{
-				if (this.alan.value || !this.target.isConnected) return
-				e.preventDefault(); e.stopImmediatePropagation()
-				this.yaz('Önce bu kutuya dokun', this.calisiyor ? 'Kontrol bitmek üzere…' : 'Sonra yeniden gönder', '#d03b3b')
-				this.target.scrollIntoView({ block: 'center', behavior: 'smooth' })
-			}, true)
-			if (form) XF.on(form, 'ajax-submit:error', () => { if (this.target.isConnected && ++this.hata > 4) this.yenile() })
-		},
-		/** Rakamları kişi yazar; hesap o sırada arkada kendiliğinden biter */
-		kodKur ()
-		{
-			this.giris = this.target.querySelector('input[name=tb_kod]')
-			const form = this.target.closest('form')
-			const basla = () => { if (!this.calisiyor && !this.alan.value) this.coz() }
-			this.target.querySelector('button').addEventListener('click', () => this.yenile())
-			this.giris.addEventListener('focus', basla)
+			this.kod?.addEventListener('input', () => this.durum('Resimdeki beş rakamı yazın.'))
+			t.querySelector('.tbi-k button')?.addEventListener('click', () => this.yenile())
 			if (!form) return
-			form.addEventListener('focusin', basla, { once: true })
+			if (!this.kutu) form.addEventListener('focusin', basla, { once: true })
 			form.addEventListener('submit', (e) =>
 			{
-				if (!this.target.isConnected) return
-				if (!/^\d{5}$/.test(this.giris.value.trim()))
+				if (!t.isConnected) return
+				const dur = () => { e.preventDefault(); e.stopImmediatePropagation() }
+				if (this.kod && !/^\d{5}$/.test(this.kod.value.trim()))
 				{
-					e.preventDefault(); e.stopImmediatePropagation()
-					this.durum('Resimdeki beş rakamı yazın.', 'kotu'); this.giris.focus()
+					dur(); this.durum('Resimdeki beş rakamı yazın.', 'kotu'); this.kod.focus()
 				}
 				else if (!this.alan.value)
 				{
-					// Hesap bitince form kendiliğinden gider
-					e.preventDefault(); e.stopImmediatePropagation()
-					this.bekleyen = e.submitter || true; this.durum('Kontrol ediliyor…'); basla()
+					dur()
+					if (this.kutu && !this.calisiyor)
+					{
+						this.yaz('Önce bu kutuya dokunun', 'Sonra yeniden gönderin', 'kotu')
+						t.scrollIntoView({ block: 'center', behavior: 'smooth' })
+						return
+					}
+					// Hesap sürüyor: bitince form kendiliğinden gider
+					this.bekleyen = e.submitter || true; basla()
 				}
 			}, true)
-			XF.on(form, 'ajax-submit:error', () => { if (this.target.isConnected && ++this.hata % 3 === 0) this.yenile() })
+			XF.on(form, 'ajax-submit:error', () => { if (t.isConnected && ++this.hata % 3 === 0) this.yenile() })
 		},
 		durum (y, tur)
 		{
 			const s = this.target.querySelector('.tbi-d')
-			s.textContent = y; s.className = 'tbi-d' + (tur ? ' is-' + tur : '')
+			if (s) { s.textContent = y; s.className = 'tbi-d' + (tur ? ' is-' + tur : '') }
 		},
-		yaz (a, b, renk)
+		yaz (a, b, tur)
 		{
-			this.yazi.innerHTML = '<b></b><br /><small></small>'
-			this.yazi.firstChild.textContent = a
-			this.yazi.lastChild.textContent = b
-			this.yazi.firstChild.style.color = renk || ''
+			const k = this.target.querySelector('.tbi-i')
+			if (!k) { if (tur === 'kotu') this.durum(a + '. ' + b + '.', tur); return }
+			k.className = 'tbi-i is-' + tur
+			k.querySelector('b').textContent = a; k.querySelector('small').textContent = b
 		},
 		async coz ()
 		{
 			this.calisiyor = true
-			if (!this.options.kod) { this.kutu.checked = true; this.yaz('Kontrol ediliyor…', 'Birkaç saniye sürer') }
+			if (this.kutu) this.kutu.checked = true
+			this.yaz('Kontrol ediliyor…', 'Birkaç saniye sürer', 'bak')
 			try
 			{
 				if (navigator.webdriver) throw new Error()
-				const ust = 1 << (16 - this.options.zorluk), y = new TextEncoder(), s = this.options.soru + '.'
-				const bas = Date.now()
+				const ust = 1 << (16 - this.options.zorluk), y = new TextEncoder(), s = this.options.soru + '.', bas = Date.now()
 				let i = 0
 				for (;; i++)
 				{
@@ -82,23 +73,19 @@
 					if (h[0] === 0 && h[1] < ust) break
 				}
 				await new Promise((t) => setTimeout(t, Math.max(0, 2500 - (Date.now() - bas))))
+				if (!this.target.isConnected) return
 				this.alan.value = s + i
-				if (this.options.kod)
-				{
-					this.calisiyor = false
-					const g = this.bekleyen
-					if (g) { this.bekleyen = null; this.target.closest('form').requestSubmit(g === true ? undefined : g) }
-					return
-				}
-				this.yaz('Teşekkürler, insansın ✓', 'Devam edebilirsin', '#2b8a3e')
+				this.calisiyor = false
+				this.yaz('Doğrulandı', 'Teşekkürler, devam edebilirsiniz', 'iyi')
+				const g = this.bekleyen
+				if (g) { this.bekleyen = null; this.target.closest('form').requestSubmit(g === true ? undefined : g) }
 			}
 			catch (e)
 			{
-				if (this.options.kod) { this.calisiyor = false; this.bekleyen = null; this.durum('Doğrulanamadı, sayfayı yenileyip yeniden deneyin.', 'kotu'); return }
-				this.kutu.checked = false
-				this.yaz('Doğrulanamadı', 'Sayfayı yenileyip yeniden dene', '#d03b3b')
+				this.calisiyor = false; this.bekleyen = null
+				if (this.kutu) this.kutu.checked = false
+				this.yaz('Doğrulanamadı', 'Sayfayı yenileyip yeniden deneyin', 'kotu')
 			}
-			this.calisiyor = false
 		},
 		yenile ()
 		{

@@ -7,8 +7,8 @@ use XF\Template\Templater;
 use XF\Util\Ip;
 
 /**
- * İnsan doğrulaması, iki kat: resimdeki beş rakamı kişi yazar, tarayıcısı arkada küçük bir hesap yapar.
- * Rakamlar tema özelliklerinden (tbUyeKod) kapatılırsa yerine "Ben insanım" kutusu gelir.
+ * İnsan doğrulaması: "Ben insanım" kutusuna dokununca tarayıcı küçük bir hesap yapar, ayrıca kişi resimdeki beş rakamı yazar.
+ * İkisi tema özelliklerinden ayrı ayrı kapatılır (tbUyeKutu, tbUyeKod); kod kapalıysa kutu her zaman çıkar.
  * Dışarıdan bir hizmet ya da anahtar gerekmez. Ayarlar > Üyelik > doğrulama yöntemi olarak seçilir.
  */
 class Insan extends AbstractCaptcha
@@ -40,14 +40,15 @@ class Insan extends AbstractCaptcha
 		return (int) apcu_inc('tbk:in:' . $ad, 1, $ok, $sn);
 	}
 
+	/** Ayar her zaman ana temadan okunur: form gönderilirken sayfanın teması henüz yüklü olmayabilir */
+	protected function ayar(string $ad): bool
+	{
+		return (bool) ($this->app->style((int) $this->app->options()->defaultStyleId)->getProperty($ad, true) ?? true);
+	}
+
 	protected function kodVar(): bool
 	{
-		if (!function_exists('imagettftext'))
-		{
-			return false;
-		}
-		// Form gönderilirken sayfanın teması henüz yüklü olmayabilir; ayar her zaman ana temadan okunur, okunamazsa kod istenir
-		return (bool) ($this->app->style((int) $this->app->options()->defaultStyleId)->getProperty('tbUyeKod', true) ?? true);
+		return function_exists('imagettftext') && $this->ayar('tbUyeKod');
 	}
 
 	/** Rakamlar sorudan gizli anahtarla türer; sayfaya yalnız resmi gider */
@@ -111,20 +112,23 @@ class Insan extends AbstractCaptcha
 		$k = \XF::$time . '.' . bin2hex(random_bytes(8));
 		$yenile = htmlspecialchars($this->app->router('public')->buildLink('misc/captcha'));
 
-		$bas = '<div data-xf-init="tb-insan" data-soru="' . $k . '.' . $this->imza($k) . '" data-zorluk="' . self::ZORLUK . '" data-url="' . $yenile . '"';
-		$son = '<input type="hidden" name="tb_insan" value="" /><noscript>Bu adım için tarayıcıda JavaScript açık olmalı.</noscript></div>';
-		if ($this->kodVar())
+		$templater->includeCss('public:tb_giris.less');
+		$kod = $this->kodVar();
+		$h = '<div class="tbi" data-xf-init="tb-insan" data-soru="' . $k . '.' . $this->imza($k) . '" data-zorluk="' . self::ZORLUK . '" data-url="' . $yenile . '">';
+		if ($kod)
 		{
-			$templater->includeCss('public:tb_giris.less');
-			return $bas . ' data-kod="1"><div class="tbi-k"><img src="' . $this->resim($this->kod($k)) . '" width="140" height="48" alt="Beş rakamlı güvenlik kodu" />'
+			$h .= '<div class="tbi-k"><img src="' . $this->resim($this->kod($k)) . '" width="140" height="48" alt="Beş rakamlı güvenlik kodu" />'
 				. '<button type="button" title="Başka kod göster" aria-label="Başka kod göster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>'
 				. '<input type="text" class="input" name="tb_kod" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="Güvenlik kodu" aria-label="Resimdeki beş rakam" /></div>'
-				. '<small class="tbi-d" role="status">Resimdeki beş rakamı yazın.</small>' . $son;
+				. '<small class="tbi-d" role="status">Resimdeki beş rakamı yazın.</small>';
 		}
-		return $bas . ' style="max-width:340px">'
-			. '<label style="display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1px solid rgba(127,137,158,.5);border-radius:8px;cursor:pointer;user-select:none">'
-			. '<input type="checkbox" style="width:24px;height:24px;margin:0;flex:none;accent-color:#2b8a3e" />'
-			. '<span role="status"><b>Ben insanım</b><br /><small>Kutuya dokun</small></span></label>' . $son;
+		if (!$kod || $this->ayar('tbUyeKutu'))
+		{
+			$h .= '<label class="tbi-i"><input type="checkbox" /><span class="tbi-t" aria-hidden="true"></span>'
+				. '<span class="tbi-y" role="status"><b>Ben insanım</b><small>Kutuya dokunun</small></span>'
+				. '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></label>';
+		}
+		return $h . '<input type="hidden" name="tb_insan" value="" /><noscript>Bu adım için tarayıcıda JavaScript açık olmalı.</noscript></div>';
 	}
 
 	public function isValid()

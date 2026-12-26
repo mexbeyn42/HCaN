@@ -176,22 +176,25 @@ double=Çift]]></value_parameters>
   <style_property property_name="tbCerceveIsik" group_name="tbTema" title="Tam çerçeve hafif parlasın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="540">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbUyeKod" group_name="tbTema" title="Üyelikte resimli güvenlik kodu" description="Resimdeki beş rakam yazılır, arkada bir de hesap denetimi çalışır. Kapatılırsa &quot;Ben insanım&quot; kutusu gelir." property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="550">
+  <style_property property_name="tbUyeKod" group_name="tbTema" title="Üyelikte resimli güvenlik kodu" description="Resimdeki beş rakam yazılır." property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="550">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbHizliSira" group_name="tbTema" title="Hızlı giriş düğmelerinin sırası" description="Virgülle. Yazılmayanlar sona gelir." property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="560">
+  <style_property property_name="tbUyeKutu" group_name="tbTema" title="Üyelikte &quot;Ben insanım&quot; kutusu" description="Dokununca tarayıcı arkada küçük bir hesap yapar. Güvenlik kodu kapalıysa bu kutu her zaman çıkar." property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="560">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbHizliSira" group_name="tbTema" title="Hızlı giriş düğmelerinin sırası" description="Virgülle. Yazılmayanlar sona gelir." property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="570">
     <value><![CDATA["google, facebook, github"]]></value>
   </style_property>
-  <style_property property_name="tbHizliUst" group_name="tbTema" title="Üye olurken hızlı giriş düğmeleri görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="570">
+  <style_property property_name="tbHizliUst" group_name="tbTema" title="Üye olurken hızlı giriş düğmeleri görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="580">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbGirisYazi" group_name="tbTema" title="Giriş penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="580">
+  <style_property property_name="tbGirisYazi" group_name="tbTema" title="Giriş penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="590">
     <value><![CDATA["Tek Bilgin’e hoş geldiniz"]]></value>
   </style_property>
-  <style_property property_name="tbUyeYazi" group_name="tbTema" title="Üyelik penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="590">
+  <style_property property_name="tbUyeYazi" group_name="tbTema" title="Üyelik penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="600">
     <value><![CDATA["Aramıza katılın"]]></value>
   </style_property>
-  <style_property property_name="tbBenzerRenk" group_name="tbTema" title="Benzer konular rengi" description="Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır." property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="600">
+  <style_property property_name="tbBenzerRenk" group_name="tbTema" title="Benzer konular rengi" description="Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır." property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="610">
     <value><![CDATA[{"default": "#1f73b7"}]]></value>
   </style_property>
 </style_properties>
