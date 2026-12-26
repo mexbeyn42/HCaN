@@ -52,6 +52,23 @@ class Listener
 			}
 		};
 		$templater->addFunction('tb_son_konu', fn($t, &$escape, $bolum, $adet = 2) => $dene(fn() => Veri::sonKonular((int) $bolum, (int) $adet), []));
+		// Hızlı giriş düğmeleri istenen sırada
+		$templater->addFunction('tb_sira', function ($t, &$escape, $l, $sira = '') use ($dene)
+		{
+			return $dene(function () use ($l, $sira)
+			{
+				$l = $l instanceof \XF\Mvc\Entity\AbstractCollection ? $l->toArray() : (array) $l;
+				$y = [];
+				foreach (preg_split('~[\s,]+~', mb_strtolower((string) $sira), -1, PREG_SPLIT_NO_EMPTY) AS $k)
+				{
+					if (isset($l[$k]))
+					{
+						$y[$k] = $l[$k];
+					}
+				}
+				return $y + $l;
+			}, $l);
+		});
 		$templater->addFunction('tb_alt', fn($t, &$escape) => $dene(fn() => Alt::getir(), []));
 		$templater->addFunction('tb_gelenler', fn($t, &$escape, $saat = 24, $adet = 60, $sira = 'son') => $dene(fn() => Veri::gelenler((int) $saat, (int) $adet, (string) $sira), []));
 		$templater->addFunction('tb_kat_acik', fn($t, &$escape, $no) => $dene(fn() => Veri::katAcik((int) $no, $t->getStyle()), true));

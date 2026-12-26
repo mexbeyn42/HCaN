@@ -1,5 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template_modifications>
+  <modification type="public" template="login" modification_key="tb_giris_bas" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ tb_sira($providers, property('tbHizliSira')) }}" /><div class="tbu"><p class="tbu-u"><b>{{ property('tbGirisYazi') }}</b>Hesabınızla giriş yapın, kaldığınız yerden devam edin.</p>]]></replace>
+  </modification>
+  <modification type="public" template="login" modification_key="tb_giris_gecis" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<li>\s*<xf:form action="\{\{ link\(\'login/login\'\) \}\}" data-xf-init="webauthn".*?</xf:form>\s*</li>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="login" modification_key="tb_giris_veya" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="blocks-textJoiner">]]></find>
+    <replace><![CDATA[<div class="tbu-v">veya</div><div class="blocks-textJoiner">]]></replace>
+  </modification>
+  <modification type="public" template="login" modification_key="tb_giris_son" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\z#]]></find>
+    <replace><![CDATA[<xf:if is="$xf.options.registrationSetup.enabled"><p class="tbu-a">Hesabınız yok mu? <a href="{{ link('register') }}">Üye olun</a></p></xf:if></div>]]></replace>
+  </modification>
+  <modification type="public" template="register_form" modification_key="tb_uye_bas" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ property('tbHizliUst') ? tb_sira($providers, property('tbHizliSira')) : [] }}" /><div class="tbu tbu--k"><p class="tbu-u"><b>{{ property('tbUyeYazi') }}</b>Üyelik ücretsizdir ve hesabınız hemen açılır. Bütün alanlar doldurulmalıdır.</p>]]></replace>
+  </modification>
+  <modification type="public" template="register_form" modification_key="tb_uye_veya" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:form action="{{ link('register/register') }}"]]></find>
+    <replace><![CDATA[<xf:if is="$providers is not empty"><div class="tbu-v">veya bilgilerinizi yazın</div></xf:if><xf:form action="{{ link('register/register') }}"]]></replace>
+  </modification>
+  <modification type="public" template="register_form" modification_key="tb_uye_son" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\z#]]></find>
+    <replace><![CDATA[<p class="tbu-a">Zaten üye misiniz? <a href="{{ link('login') }}">Giriş yapın</a></p></div>]]></replace>
+  </modification>
+  <modification type="public" template="account_visitor_menu" modification_key="tb_menu_simge" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<a href="\{\{ link\(\'(?:account/|whats-new/|search/)([a-z-]+)\'[^>]*?class="menu-linkRow)"#]]></find>
+    <replace><![CDATA[$1 tbh tbh--$2"]]></replace>
+  </modification>
+  <modification type="public" template="account_visitor_menu" modification_key="tb_menu_stil" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:css src="tb_hesap.less" />]]></replace>
+  </modification>
+  <modification type="public" template="account_visitor_menu" modification_key="tb_menu_cikis" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<a href="\{\{ link\(\'logout\'[^>]*?class="menu-linkRow)"#]]></find>
+    <replace><![CDATA[$1 tbh tbh--cikis"]]></replace>
+  </modification>
   <modification type="public" template="forum_view" modification_key="tb_hizli_konu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#<xf:macro id="\{\{ \$templateOverrides\.quick_thread_macro.*?/>#s]]></find>
     <replace><![CDATA[<xf:if is="property('tbHizliKonu')">$0</xf:if>]]></replace>

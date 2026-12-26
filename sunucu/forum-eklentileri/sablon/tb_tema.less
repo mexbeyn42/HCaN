@@ -295,11 +295,6 @@ html[data-template="member_view"] .p-body-header { display: none; }
 // ---- Menü ve düğme simgeleri
 .tbi(@i) { &:before { .m-faBase(); .m-faContent(@i); display: inline-block; margin-right: 6px; } }
 .actionBar-action { &--edit { .tbi(@fa-var-edit); } &--report { .tbi(@fa-var-exclamation-triangle); } &--ip { .tbi(@fa-var-search); } &--delete { .tbi(@fa-var-trash-alt); } &--warn { .tbi(@fa-var-engine-warning); } &--history { .tbi(@fa-var-history); } &--spam { .tbi(@fa-var-sensor-alert); } }
-.js-visitorMenuBody a, .p-body-sideNavContent a.blockLink {
-	&[href*="account/account-details"] { .tbi(@fa-var-user-cog); } &[href*="account/security"] { .tbi(@fa-var-shield-check); } &[href*="account/privacy"] { .tbi(@fa-var-user-secret); } &[href*="account/preferences"] { .tbi(@fa-var-cog); }
-	&[href*="account/signature"] { .tbi(@fa-var-signature); } &[href*="account/connected-accounts"] { .tbi(@fa-var-link); } &[href*="account/following"] { .tbi(@fa-var-eye); } &[href*="account/ignored"] { .tbi(@fa-var-user-minus); } &[href*="account/upgrades"] { .tbi(@fa-var-user-clock); }
-	&[href*="account/alerts"] { .tbi(@fa-var-bell); } &[href*="account/reactions"] { .tbi(@fa-var-thumbs-up); } &[href*="account/bookmarks"] { .tbi(@fa-var-bookmark); } &[href*="whats-new/news-feed"] { .tbi(@fa-var-rss); } &[href*="search/member"] { .tbi(@fa-var-comments); } &[href*="/logout"] { .tbi(@fa-var-sign-out); }
-}
 .p-navEl a, .menu-linkRow, .js-offCanvasNavTarget a {
 	&[data-nav-id="newPosts"] { .tbi(@fa-var-search-plus); } &[data-nav-id="findThreads"], &[data-nav-id="searchForums"] { .tbi(@fa-var-search); } &[data-nav-id="watched"], &[data-nav-id="watchedThreads"], &[data-nav-id="watchedForums"] { .tbi(@fa-var-eye); } &[data-nav-id="markForumsRead"] { .tbi(@fa-var-check); }
 	&[data-nav-id="featured"] { .tbi(@fa-var-star); } &[data-nav-id="whatsNewPosts"] { .tbi(@fa-var-search-plus); } &[data-nav-id="whatsNewProfilePosts"], &[data-nav-id="searchProfilePosts"] { .tbi(@fa-var-comment); } &[data-nav-id="whatsNewNewsFeed"] { .tbi(@fa-var-rss); } &[data-nav-id="forumList"] { .tbi(@fa-var-list); }
