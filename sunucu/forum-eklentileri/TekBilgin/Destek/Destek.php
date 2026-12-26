@@ -5,7 +5,7 @@ namespace TekBilgin\Destek;
 use XF\Entity\Thread;
 
 /**
- * Destek bölümlerinde her konu bir türle (Sorun, Destek, Yardım) açılır, bitince ön eki Çözüldü olur.
+ * Destek bölümlerinde her konu bir türle (Sorun, Destek, Yardım, Soru) açılır, bitince ön eki Çözüldü olur.
  * Konunun ön eki tek doğrudur; xf_tb_destek yalnız ilk türü ve kapanış bilgisini saklar.
  */
 class Destek
@@ -14,6 +14,7 @@ class Destek
 		'sorun' => ['Sorun', ['s' => 'triangle-alert', 'z' => '#c62828', 'y' => '#ffffff'], 21],
 		'destek' => ['Destek', ['s' => 'headphones', 'z' => '#15508f', 'y' => '#ffffff'], 22],
 		'yardim' => ['Yardım', ['s' => 'life-buoy', 'z' => '#b45309', 'y' => '#ffffff'], 23],
+		'soru' => ['Soru', ['s' => 'circle-help', 'z' => '#5b3fd1', 'y' => '#ffffff'], 23],
 		'cozuldu' => ['Çözüldü', ['s' => 'circle-check', 'z' => '#1b7a2b', 'y' => '#ffffff'], 24],
 	];
 
@@ -197,7 +198,7 @@ class Destek
 			$acik && apcu_store('tb-destek', $v, 300);
 		}
 		$ad = array_flip($o);
-		$r = ['acik' => 0, 'kapali' => 0, 'tur' => []];
+		$r = ['acik' => 0, 'kapali' => 0, 'soru' => $o['soru'] ?? 0, 'tur' => []];
 		foreach (array_diff_key(self::TUR, ['cozuldu' => 0]) AS $t => $x)
 		{
 			$r['tur'][$t] = ['ad' => $x[0], 'simge' => $x[1]['s'], 'renk' => $x[1]['z'], 'acik' => 0, 'kapali' => 0];
@@ -220,6 +221,12 @@ class Destek
 		$r['son'] = $v['son'] ? \XF::finder('XF:Thread')->where('thread_id', $v['son'])->with(['Forum', 'Forum.Node', "Forum.Node.Permissions|$i"])->fetch()->filter(fn($k) => $k->canView())->sortByList($v['son'])->slice(0, 5) : [];
 		$r['bolum'] = \XF::finder('XF:Forum')->where('node_id', $b)->with(['Node', "Node.Permissions|$i"])->fetch()->filter(fn($f) => $f->canView());
 		return $r;
+	}
+
+	/** Bölümde yeni konunun hazır gelen ön eki: adında Soru geçen bölümde Soru, ötekilerde Yardım */
+	protected static function acilis(\XF\Entity\Forum $f, array $o): int
+	{
+		return preg_match('~\bsoru~iu', $f->title) ? $o['soru'] : $o['yardim'];
 	}
 
 	/** Ön ekleri açar, tasarımını verir, bölümlere bağlar. İkinci kez çalışırsa var olanı kullanır. */
@@ -249,7 +256,7 @@ class Destek
 			// Çözüldü elle seçilmez: konu sahibi düğmeyle, asistan kendiliğinden kapatır; yetkililer isterse seçer
 			$p->allowed_user_group_ids = $t === 'cozuldu' ? [3, 4] : [-1];
 			$p->save();
-			\TekBilgin\Onek\Tasarim::yaz('onek', $a, \TekBilgin\Onek\Tasarim::temizle($tasarim));
+			\TekBilgin\Onek\Tasarim::yaz('onek', $a, \TekBilgin\Onek\Tasarim::temizle($tasarim + ['k' => '', 'h' => '']));
 			$o[$t] = $p->prefix_id;
 		}
 		\XF::repository('XF:Option')->updateOption('tbDsOnek', implode(', ', array_map(fn($t) => "$t={$o[$t]}", array_keys(self::TUR))));
@@ -259,7 +266,7 @@ class Destek
 			if ($f = $em->find('XF:Forum', $n))
 			{
 				$f->require_prefix = true;
-				$f->default_prefix_id = $o['yardim'];
+				$f->default_prefix_id = self::acilis($f, $o);
 				$f->save();
 			}
 		}

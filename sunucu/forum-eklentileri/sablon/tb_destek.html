@@ -15,7 +15,7 @@
 			<xf:else /><p>Şu anda açık konu yok.</p></xf:if>
 		</div>
 	</div>
-	<div class="tbd-a"><p>Telefonunuzda sorun mu var? Yazın, Tek Asistan birkaç dakikada yanıtlasın.</p><div><xf:foreach loop="$d.bolum" value="$f"><xf:if is="$f.canCreateThread() || !$xf.visitor.user_id"><a href="{{ $xf.visitor.user_id ? link('forums/post-thread', $f) : link('forums', $f) }}"><svg aria-hidden="true"><use href="{$s}#{{ $f.node_id == 54 ? 'circle-help' : 'life-buoy' }}"></use></svg>{$f.Node.title}</a></xf:if></xf:foreach></div></div>
+	<div class="tbd-a"><p>Telefonunuzda sorun mu var? Yazın, Tek Asistan birkaç dakikada yanıtlasın.</p><div><xf:foreach loop="$d.bolum" value="$f"><xf:if is="$f.canCreateThread() || !$xf.visitor.user_id"><a href="{{ $xf.visitor.user_id ? link('forums/post-thread', $f, {'prefix_id': $f.default_prefix_id}) : link('forums', $f) }}"><svg aria-hidden="true"><use href="{$s}#{{ $f.default_prefix_id == $d.soru ? 'circle-help' : 'life-buoy' }}"></use></svg>{{ $f.default_prefix_id == $d.soru ? 'Soru sor' : 'Yardım iste' }}</a></xf:if></xf:foreach></div></div>
 </div></div></xf:if></xf:macro>
 
 <xf:macro id="cubuk" arg-konu="!"><xf:set var="$d" value="{{ tb_destek_durum($konu) }}" />

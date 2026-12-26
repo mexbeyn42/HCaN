@@ -475,7 +475,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
     ('tbAsDenetEsik', 'spinbox', 'positive_integer', '80', 'min=30\nmax=100', 'Rapor için en az puan', ''),
     ('tbAsModel', 'textbox', 'string', 'gemini-3.5-flash, gemini-3.5-flash-lite', '', 'Cevap modelleri', 'Sırayla denenir.'),
     ('tbAsDenetModel', 'textbox', 'string', 'gemini-3.5-flash-lite, gemini-3.5-flash', '', 'Denetim modelleri', '')])
-E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, Yardım ve Çözüldü ön ekleri. Konu sahibi tek düğmeyle ya da sorununun bittiğini yazarak konuyu çözüldü yapar. Açık, çözülen ve toplam konular Destek Merkezi kutusunda görünür. Tek Asistan bu bölümlerdeki her soruya bakar.', simge='fa-life-ring', renk=('life-buoy', '#1b7a2b'),
+E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, Yardım, Soru ve Çözüldü ön ekleri. Konu sahibi tek düğmeyle ya da sorununun bittiğini yazarak konuyu çözüldü yapar. Açık, çözülen ve toplam konular Destek Merkezi kutusunda görünür. Tek Asistan bu bölümlerdeki her soruya bakar.', simge='fa-life-ring', renk=('life-buoy', '#1b7a2b'),
   dinle='sablon', dinle2=[('entity_post_save', 'konu', 'XF\\Entity\\Thread'), ('entity_post_delete', 'konuSil', 'XF\\Entity\\Thread')], sab=['tb_destek.html', 'tb_destek.less', 'alert_thread_tb_destek_cozuldu.html', 'alert_thread_tb_destek_bak.html', 'push_thread_tb_destek_cozuldu.html', 'push_thread_tb_destek_bak.html'], cron=('tbDestek', 'TekBilgin\\Destek\\Cron', 'saat', 27),
   rota=[('public', 'tb-destek', ':int<thread_id,title>/', 'TekBilgin\\Destek:Destek', 'forums')],
   deg=[deg('tb_destek_ana', 'forum_overview_wrapper', '<xf:ad position="forum_overview_bottom" />', '<xf:if is="$xf.options.tbDsAna"><xf:macro id="tb_destek::kutu" /></xf:if>\n<xf:ad position="forum_overview_bottom" />', 'str_replace', 1000),
@@ -491,7 +491,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1010170, '1.1.1'), 'Tema': (1092070, '1.9.20'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1040270, '1.4.2'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020170, '1.2.1'), 'Tema': (1092070, '1.9.20'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1040270, '1.4.2'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
