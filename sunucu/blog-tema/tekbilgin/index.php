@@ -23,7 +23,7 @@ if ( is_home() && ! is_paged() ) :
 	$simge = array( 'Yeni' => array( 'yeni', '#1d6aa8' ), 'Çok okunan' => array( 'goz', '#b45309' ), 'Beğenilen' => array( 'kalp', '#b91c1c' ), 'Karışık' => array( 'karisik', '#7c3aed' ), 'Forumdan' => array( 'forum', '#15803d' ) );
 	?>
 <h1 class="tb-gizli">Tek Bilgin - Android ve Teknoloji Platformu</h1>
-<?php if ( tkb_ayar( 'hik' ) ) : ?><div class="tb-hik" role="group" aria-label="Son yazılar"><?php foreach ( array_slice( $yazilar, $man, 14 ) as $p ) : $r = get_post_thumbnail_id( $p ); if ( ! $r ) { continue; } ?><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><img src="<?php echo esc_url( tkb_kucuk( $r ) ); ?>" alt="" width="66" height="66" loading="lazy" decoding="async"><span><?php echo esc_html( tkb_baslik( $p ) ); ?></span></a><?php endforeach; ?></div><?php endif; ?>
+<?php if ( tkb_ayar( 'hik' ) ) : ?><div class="tb-hik" role="group" aria-label="Son yazılar"><?php foreach ( array_slice( $yazilar, $man, 14 ) as $p ) : $r = get_post_thumbnail_id( $p ); if ( ! $r ) { continue; } ?><a href="<?php echo esc_url( get_permalink( $p ) ); ?>"><img src="<?php echo esc_url( tkb_kucuk( $r ) ); ?>" alt="<?php echo esc_attr( tkb_baslik( $p ) . ' görseli' ); ?>" width="66" height="66" loading="lazy" decoding="async"><span><?php echo esc_html( tkb_baslik( $p ) ); ?></span></a><?php endforeach; ?></div><?php endif; ?>
 
 <section class="tbo" aria-label="Öne çıkan yazılar">
 <div class="tbm" role="group" aria-roledescription="kayan manşet" aria-label="Manşet">

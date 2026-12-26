@@ -62,7 +62,7 @@ function tkb_hep( $adres, $ad, $sayi, $renk = '' ) {
 function tkb_satir( $p, $etiketli = true, $sayili = true ) {
 	$r = get_post_thumbnail_id( $p );
 	$h = '<li class="tbs"><a class="tbs-a" href="' . esc_url( get_permalink( $p ) ) . '">';
-	$h .= $r ? '<img src="' . esc_url( tkb_kucuk( $r ) ) . '" alt="" width="64" height="40" loading="lazy" decoding="async">' : '<span class="tbs-bos">' . tkb_simge( 'k-genel' ) . '</span>';
+	$h .= $r ? '<img src="' . esc_url( tkb_kucuk( $r ) ) . '" alt="' . esc_attr( tkb_baslik( $p ) . ' görseli' ) . '" width="64" height="40" loading="lazy" decoding="async">' : '<span class="tbs-bos">' . tkb_simge( 'k-genel' ) . '</span>';
 	$h .= '<span class="tbs-m">' . ( $etiketli ? tkb_etiket( tkb_kat( $p->ID ) ) . ' ' : '' ) . '<span class="tbs-b">' . esc_html( tkb_baslik( $p ) ) . '</span></span>';
 	if ( $sayili ) {
 		$h .= '<span class="tbs-k"><time datetime="' . esc_attr( get_the_date( 'Y-m-d', $p ) ) . '">' . esc_html( get_the_date( 'j M Y', $p ) ) . '</time><span class="tbs-g">' . tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_okunma', true ) ) . '</span>' . ( 'kisa' === $sayili ? '' : '<span class="tbs-l">' . tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_begeni', true ) ) . '</span>' ) . '</span>';
@@ -80,7 +80,7 @@ function tkb_kart( $p, $buyuk = false, $ilk = false ) {
 	$h = '<a href="' . esc_url( get_permalink( $p ) ) . '">';
 	$r = get_post_thumbnail_id( $p );
 	if ( $r ) {
-		$h .= wp_get_attachment_image( $r, $buyuk ? array( 768, 432 ) : array( 450, 253 ), false, array( 'alt' => '', 'class' => '', 'sizes' => $buyuk ? '(max-width:700px) 100vw, 600px' : '(max-width:700px) 50vw, 300px', 'loading' => $ilk ? 'eager' : 'lazy', 'fetchpriority' => $ilk ? 'high' : 'auto', 'decoding' => 'async' ) );
+		$h .= wp_get_attachment_image( $r, $buyuk ? array( 768, 432 ) : array( 450, 253 ), false, array( 'alt' => tkb_baslik( $p ) . ' görseli', 'class' => '', 'sizes' => $buyuk ? '(max-width:700px) 100vw, 600px' : '(max-width:700px) 50vw, 300px', 'loading' => $ilk ? 'eager' : 'lazy', 'fetchpriority' => $ilk ? 'high' : 'auto', 'decoding' => 'async' ) );
 	}
 	return $h . '<span class="tbo-y">' . tkb_etiket( tkb_kat( $p->ID ) ) . '<b>' . esc_html( tkb_baslik( $p ) ) . '</b></span></a>';
 }

@@ -28,7 +28,7 @@ function dgit(y){var a=all("a",dl),n=a.length;if(n<2)return;a[di%n].hidden=true;
 all("button",du).forEach(function(b){b.addEventListener("click",function(){dgit(+b.dataset.y)})});
 [["mouseenter",1],["mouseleave",0],["focusin",1],["focusout",0]].forEach(function(o){du.addEventListener(o[0],function(){dd=o[1]})});
 setInterval(function(){if(!dd&&!d.hidden)dgit(1)},6000);
-if(Date.now()/1000-du.dataset.z>600)addEventListener("load",function(){fetch("/wp-content/uploads/tb-kucuk/forum.json").then(function(r){return r.ok?r.json():[]}).then(function(l){all("a",dl).forEach(function(a,i){if(l[i]){a.textContent=l[i].b;a.href=l[i].u}})}).catch(function(){})})}
+if(Date.now()/1000-du.dataset.z>600)addEventListener("load",function(){fetch("/wp-content/uploads/tb-kucuk/forum.json").then(function(r){return r.ok?r.json():[]}).then(function(l){all("a",dl).forEach(function(a,i){if(l[i]){a.textContent=a.title=l[i].b;a.href=l[i].u}})}).catch(function(){})})}
 /* Yazı: okunma, beğeni, paylaşma, video */
 var y=q("article[data-y]"),say=function(t){var f=new URLSearchParams({t:t,i:y.dataset.y});return navigator.sendBeacon&&navigator.sendBeacon("/wp-content/themes/tekbilgin/say.php",f)};
 if(y){var ok=function(){if(d.visibilityState==="visible"&&!d.prerendering){d.removeEventListener("visibilitychange",ok);setTimeout(function(){say("g")},3000)}};d.addEventListener("visibilitychange",ok);ok();

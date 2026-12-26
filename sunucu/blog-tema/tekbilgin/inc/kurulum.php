@@ -110,9 +110,9 @@ function tkb_adres( $d ) {
 }
 add_action( 'wp_head', function () {
 	echo '<script>', tkb_varlik( 'bas.js' ), '</script>', "\n"; // phpcs:ignore
-	echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-400-tr.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="/indir/yazi/poppins-600-tr.woff2">', "\n";
+	echo '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-400-tr.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-600-tr.woff2">', "\n";
 	echo '<style>', tkb_varlik( 'tema.css' ), is_singular() ? tkb_varlik( 'yazi.css' ) : '', '</style>', "\n"; // phpcs:ignore
-	echo '<link rel="icon" type="image/png" sizes="192x192" href="/indir/ikon/blog-192.png?v=4"><link rel="apple-touch-icon" href="/indir/ikon/blog-180.png?v=4"><link rel="manifest" href="/indir/blog.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Blog"><meta name="theme-color" content="#2f8ad0">', "\n";
+	echo '<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=5"><link rel="icon" type="image/png" sizes="192x192" href="/indir/ikon/blog-192.png?v=4"><link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/indir/ikon/blog-180.png?v=4"><link rel="manifest" href="/indir/blog.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Blog"><meta name="theme-color" content="#2f8ad0">', "\n";
 	// Uygulama kipinde açılış ekranı sayfadan önce gelsin diye beklemeden, tarayıcıda sayfayı bekletmeden yüklenir.
 	$s = esc_url( tkb_adres( 'son.js' ) );
 	echo '<script>(function(u){try{if(sessionStorage.getItem("tbUyg")){document.write("<script src=\'"+u+"\'><\/script>");return}}catch(e){}var s=document.createElement("script");s.src=u;s.defer=true;document.head.appendChild(s)})("', $s, '")</script>', "\n"; // phpcs:ignore

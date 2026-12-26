@@ -49,6 +49,24 @@ function tkb_simge_yaz( $h ) {
 	}
 	return str_replace( '<!--tkb-simge-->', $s . '</svg>', $h );
 }
+/** title'ı olmayan her bağlantıya, içindeki yazı başlığından (yoksa kendi metninden) title verir. */
+function tkb_baglanti_adi( $h ) {
+	return preg_replace_callback( '~<(script|style|textarea)\b.*?</\1>(*SKIP)(*FAIL)|<a\b((?:[^>"\']++|"[^"]*"|\'[^\']*\')*+)>(.*?)</a>~s', function ( $m ) {
+		if ( preg_match( '~\stitle=~', $m[2] ) ) { return $m[0]; }
+		if ( preg_match( '~\saria-label="([^"]+)"~', $m[2], $a ) ) {
+			$t = $a[1];
+		} else {
+			$t = preg_match( '~class="tbs-b">(.*?)</span>~s', $m[3], $a ) || preg_match( '~<(?:span class="tbo-y"|small)>.*<b>(.*?)</b>~s', $m[3], $a ) ? $a[1] : $m[3];
+			$t = trim( preg_replace( '~\s+~u', ' ', wp_strip_all_tags( str_replace( '<', ' <', $t ) ) ) );
+			if ( '' === $t && preg_match( '~\salt="([^"]+)"~', $m[3], $a ) ) { $t = $a[1]; }
+		}
+		return '' === $t ? $m[0] : '<a title="' . esc_attr( $t ) . '"' . $m[2] . '>' . $m[3] . '</a>';
+	}, $h ) ?? $h;
+}
+// Sayfa her açılışta sunucuya sorulur (ETag ile); değişmediyse yeniden inmez, yeni yazı hemen görünür.
 add_action( 'template_redirect', function () {
-	if ( ! is_feed() && ! is_embed() && ! is_robots() ) { ob_start( 'tkb_simge_yaz' ); }
+	if ( ! is_user_logged_in() && ! is_404() && ! is_feed() && ! is_preview() && ! post_password_required() && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && ! headers_sent() ) { header( 'Cache-Control: public, max-age=0, must-revalidate' ); }
+}, 3 );
+add_action( 'template_redirect', function () {
+	if ( ! is_feed() && ! is_embed() && ! is_robots() ) { ob_start( fn( $h ) => tkb_simge_yaz( tkb_baglanti_adi( $h ) ) ); }
 }, 2 );

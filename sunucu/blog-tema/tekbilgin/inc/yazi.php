@@ -55,7 +55,7 @@ add_filter( 'the_content', function ( $h ) {
 		$b = tkb_benzer( get_the_ID(), 1 );
 		if ( $b ) {
 			$r = get_post_thumbnail_id( $b[0] );
-			$p[ intdiv( count( $p ), 2 ) ] .= '<a class="tb-oku" href="' . esc_url( get_permalink( $b[0] ) ) . '">' . ( $r ? '<img src="' . esc_url( tkb_kucuk( $r ) ) . '" alt="" width="96" height="60" loading="lazy" decoding="async">' : '' ) . '<span><small>Bunu da oku</small><b>' . esc_html( tkb_baslik( $b[0] ) ) . '</b></span>' . tkb_simge( 'ok' ) . '</a>';
+			$p[ intdiv( count( $p ), 2 ) ] .= '<a class="tb-oku" href="' . esc_url( get_permalink( $b[0] ) ) . '">' . ( $r ? '<img src="' . esc_url( tkb_kucuk( $r ) ) . '" alt="' . esc_attr( tkb_baslik( $b[0] ) . ' görseli' ) . '" width="96" height="60" loading="lazy" decoding="async">' : '' ) . '<span><small>Bunu da oku</small><b>' . esc_html( tkb_baslik( $b[0] ) ) . '</b></span>' . tkb_simge( 'ok' ) . '</a>';
 			$h = implode( '', $p );
 		}
 	}

@@ -12,7 +12,7 @@ add_action( 'init', function () {
 	$video = function ( $a ) {
 		if ( ! preg_match( '~(?:v=|youtu\.be/|embed/|shorts/)([\w-]{11})~', (string) ( $a['url'] ?? '' ), $m ) ) { return ''; }
 		// Oynatıcı, dokununca yüklenir; sayfa açılışında YouTube'dan yalnız kapak iner.
-		return '<button type="button" class="tk-video" data-v="' . $m[1] . '" aria-label="Videoyu oynat"><img src="https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><i></i></button>';
+		return '<button type="button" class="tk-video" data-v="' . $m[1] . '" aria-label="Videoyu oynat"><img src="https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg" alt="Video önizlemesi" width="480" height="360" loading="lazy"><i></i></button>';
 	};
 	$tur = array( 'warning' => 'uyari', 'important' => 'uyari', 'danger' => 'tehlike', 'success' => 'tamam', 'black' => 'koyu' );
 	$k   = array(
