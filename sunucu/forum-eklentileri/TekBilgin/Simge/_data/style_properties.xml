@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style_properties>
   <style_property property_name="tbSmBoy" group_name="tbSimge" title="Simge boyu (piksel)" description="20 ile 64 arası." property_type="value" value_type="number" has_variations="0" value_group="SimgeGenel" display_order="10">
-    <value><![CDATA[26]]></value>
+    <value><![CDATA[36]]></value>
   </style_property>
   <style_property property_name="tbSmMobil" group_name="tbSimge" title="Telefonda simge boyu (piksel)" description="0 yazılırsa yukarıdaki boy kullanılır." property_type="value" value_type="number" has_variations="0" value_group="SimgeGenel" display_order="20">
     <value><![CDATA[0]]></value>

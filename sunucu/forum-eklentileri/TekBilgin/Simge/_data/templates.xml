@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_simge" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:macro id="kutu" arg-node="!" arg-yeni="{{ false }}" arg-alt="{{ false }}">
+  <template type="public" title="tb_simge" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:macro id="kutu" arg-node="!" arg-yeni="{{ false }}" arg-alt="{{ false }}">
 <xf:set var="$s" value="{{ tb_simge($node, $yeni, property('tbSmRenk')) }}" />
 <xf:if is="$s"><xf:css src="tb_simge.less" /><span class="tbsm{{ $alt ? ' tbsm--alt' : '' }}{{ $s.gri ? ' tbsm--gri' : '' }}{{ $s.cizim ? ' tbsm--cizim' : '' }}{{ $yeni ? ' is-yeni' : '' }}" style="{{ $s.zemin ? 'background:' . $s.zemin . ';' : '' }}{{ $s.renk ? 'color:' . $s.renk : '' }}"><xf:if is="$s.tur == 'resim'"><img src="{$s.d}" alt="{$node.title}" width="{{ $alt ? 16 : property('tbSmBoy') }}" height="{{ $alt ? 16 : property('tbSmBoy') }}" loading="lazy" decoding="async" /><xf:elseif is="$s.tur == 'fa'" /><xf:fa icon="{$s.d}" /><xf:else /><b>{$s.d}</b></xf:if></span></xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_simge.less" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:set var="$boy" value="{{ property('tbSmBoy') > 13 ? property('tbSmBoy') : 26 }}" />
+  <template type="public" title="tb_simge.less" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:set var="$boy" value="{{ property('tbSmBoy') > 13 ? property('tbSmBoy') : 26 }}" />
 <xf:set var="$en" value="{{ $boy + (property('tbSmZemin') != 'yok' ? 10 : 0) }}" />
 <xf:if is="$en > 36">.node .node-body { grid-template-columns: {{ $en + 20 }}px minmax(0, 1fr) 46%; @media (max-width: 800px) { grid-template-columns: {{ $en + 20 }}px minmax(0, 1fr); } }</xf:if>
 .node-icon { width: {{ $boy + 10 + (property('tbSmZemin') != 'yok' ? 10 : 0) }}px; }
@@ -23,7 +23,7 @@
 <xf:if is="property('tbSmMobil')">@media (max-width: 650px) { .node-icon { width: {{ property('tbSmMobil') + 12 }}px; } .tbsm:not(.tbsm--alt) { width: {{ property('tbSmMobil') }}px; height: {{ property('tbSmMobil') }}px; img { width: 100%; height: 100%; } i { font-size: {{ property('tbSmMobil') - 6 }}px !important; } } }</xf:if>
 .subNodeLink:has(.tbsm):before { display: none; }
 ]]></template>
-  <template type="admin" title="tb_simge_form" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:macro id="satir" arg-node="!">
+  <template type="admin" title="tb_simge_form" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:macro id="satir" arg-node="!">
 	<hr class="formRowSep" />
 	<xf:hiddenval name="tb_simge_form">1</xf:hiddenval>
 	<xf:assetuploadrow name="tb_simge" value="{$node.tb_simge}" asset="tb_bolum" maxlength="200" dir="ltr"
@@ -41,7 +41,7 @@
 	<xf:if is="$s.tur == 'resim'"><img src="{$s.d}" alt="" width="22" height="22" loading="lazy" style="vertical-align: middle; object-fit: contain" /><xf:elseif is="$s.tur == 'fa'" /><xf:fa icon="{$s.d}" /><xf:elseif is="$s" /><b>{$s.d}</b></xf:if>
 </xf:macro>
 ]]></template>
-  <template type="admin" title="tb_simge_yonet" version_id="1030070" version_string="1.3.0"><![CDATA[<xf:title>Bölüm Simgeleri</xf:title>
+  <template type="admin" title="tb_simge_yonet" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:title>Bölüm Simgeleri</xf:title>
 <xf:pageaction>
 	<xf:button href="{{ link('styles/style-properties/group', $tema, {'group': 'tbSimge'}) }}" icon="cog">Görünüm ayarları</xf:button>
 </xf:pageaction>

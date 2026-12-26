@@ -250,7 +250,7 @@ E = {
 }
 G = lambda acik, koyu: {'default': acik, 'alternate': koyu}
 SM_OZ = [
-    ('tbSmBoy', 'number', 26, 'Simge boyu (piksel)', '20 ile 64 arası.', 'SimgeGenel'),
+    ('tbSmBoy', 'number', 36, 'Simge boyu (piksel)', '20 ile 64 arası.', 'SimgeGenel'),
     ('tbSmMobil', 'number', 0, 'Telefonda simge boyu (piksel)', '0 yazılırsa yukarıdaki boy kullanılır.', 'SimgeGenel'),
     ('tbSmRenk', 'radio', 'gri', 'Resimlerin rengi', '', 'SimgeGenel', 'gri=Hep gri\nokunan=Yeni mesaj varsa renkli, yoksa gri\nrenkli=Hep renkli'),
     ('tbSmUst', 'boolean', False, 'Üstüne gelince simge büyüsün', '', 'SimgeGenel'),
@@ -432,7 +432,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1070570, '1.7.5'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1020170, '1.2.1'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1070670, '1.7.6'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1020170, '1.2.1'), 'Baglanti': (1030170, '1.3.1')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='https://www.tkbilgin.com/', faq_url='', support_url='https://www.tkbilgin.com/forum/', extra_urls=[['Tek Bilgin', 'https://www.tkbilgin.com/']], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
