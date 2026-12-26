@@ -384,6 +384,17 @@ E['Backlink'] = dict(ad='Tek Backlink', ac='Siteye bağlantı alınabilecek kayn
   rota=[('admin', 'tb-backlink', ':int<site_id,ad>/', 'TekBilgin\\Backlink:Backlink', 'tbBacklink')], nav=[('tbBacklink', 'content', 16, 'tb-backlink', 'fa-link', 'option', 'Backlink Takibi')],
   ayar=[('tbBlGun', 'spinbox', 'positive_integer', '7', 'min=1\nmax=30', 'Bağlantılar kaç günde bir denetlensin', 'Saatte en çok üç bağlantıya bakılır, sunucuya yük olmaz.'),
     ('tbBlGelen', 'onoff', 'boolean', '1', '', 'Ziyaretçi yollayan siteleri bul', 'Sunucunun erişim günlüğündeki yeni satırlar saatte bir okunur. IP ya da kişisel bilgi saklanmaz.')])
+TK = lambda y: '<xf:macro id="tb_tarih::kutu" arg-yer="%s" />' % y
+E['Tarih'] = dict(ad='Tek Tarihte Bugün', ac='Her gün o günün tarihini anlatan konu açar: önce Türkiye, sonra dünya. Kapağını çizer, ana sayfada barını gösterir. Bilgiyi Vikipedi’den alır, Gemini anahtarını Konu Botu ayarlarından kullanır.', simge='fa-calendar-star', renk=('calendar-days', '#c4122f'), dinle='sablon',
+  sab=['tb_tarih.html', 'tb_tarih.less'], asab=['tb_tarih_yonet.html'], cron=('tbTarih', 'TekBilgin\\Tarih\\Cron', 'bak', list(range(1, 60, 5))),
+  rota=[('admin', 'tb-tarih', '', 'TekBilgin\\Tarih:Tarih', 'tbTarih')], nav=[('tbTarih', 'content', 15, 'tb-tarih', 'fa-calendar-star', 'option', 'Tarihte Bugün')],
+  deg=[deg('tb_tarih_ekmek_ust', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_above" />', TK('ekmek_ust') + '\n$0', 'str_replace', 490), deg('tb_tarih_ekmek_alt', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_below" />', TK('ekmek_alt') + '\n$0', 'str_replace', 490),
+    deg('tb_tarih_icerik_ust', 'PAGE_CONTAINER', '<xf:ad position="container_content_above" />', TK('icerik_ust') + '\n$0', 'str_replace', 490), deg('tb_tarih_icerik_alt', 'PAGE_CONTAINER', '<xf:ad position="container_content_below" />', '$0\n' + TK('icerik_alt'), 'str_replace', 510)],
+  ayar=[('tbTrAcik', 'onoff', 'boolean', '1', '', 'Her gün konu açsın', 'Öğlene doğru yarının konusunu hazırlar, gece yarısından sonra yayınlar.'),
+    ('tbTrBolum', 'spinbox', 'positive_integer', '56', 'min=1', 'Bölüm numarası', 'Konular bu bölümde açılır.'),
+    ('tbTrYazar', 'username', 'string', 'CaN', '', 'Konuyu açan üye', ''),
+    ('tbTrBar', 'onoff', 'boolean', '1', '', 'Ana sayfada bar göstersin', 'Tıklayınca günün konusu açılır.'),
+    ('tbTrYer', 'radio', 'string', 'ekmek_ust', 'ekmek_ust=Sayfanın en üstünde\nekmek_alt=Başlığın üstünde\nicerik_ust=İçeriğin üstünde\nicerik_alt=İçeriğin altında', 'Bar nerede çıksın', 'Vitrin ile aynı yer seçilirse bar vitrinin üstünde durur.')])
 E['Dil'] = dict(ad='Tek Dil', ac='Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi ilk istendiğinde Gemini ile bir kez çevrilir, kaydedilir ve sonra hazır gelir. Konu Botu ile aynı anahtarı kullanır.', simge='fa-language', renk=('languages', '#1d4ed8'),
   sab=['tb_dil.html', 'tb_dil.less'], cron=('tbDil', 'TekBilgin\\Dil\\Cron', 'saat', 41), rota=[('public', 'tb-dil', '', 'TekBilgin\\Dil:Dil', '')],
   deg=[deg('tb_dil_sekme', 'post_macros', '#<xf:macro id="post_user_content" arg-post="\\{\\$post\\}" arg-thread="\\{\\$thread\\}" />#', '<xf:if is="$post.isFirstPost()"><xf:macro id="tb_dil::sekme" arg-post="{$post}" /></xf:if>\n$0', 'preg_replace', 1000)],
@@ -418,7 +429,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1070470, '1.7.4'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1070170, '1.7.1'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1010270, '1.1.2'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1000070, '1.0.0'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1070470, '1.7.4'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1070170, '1.7.1'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1010270, '1.1.2'), 'Baglanti': (1030170, '1.3.1')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='https://www.tkbilgin.com/', faq_url='', support_url='https://www.tkbilgin.com/forum/', extra_urls=[['Tek Bilgin', 'https://www.tkbilgin.com/']], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
@@ -453,7 +464,7 @@ for a, e in E.items():
         g = 'tb' + a; veri('option_groups', [f'  <group group_id="{g}" icon="{e["simge"]}" display_order="5010" debug_only="0"/>']); soz['option_group.' + g] = e['ad']; soz['option_group_description.' + g] = e['ac']
         veri('options', [f'  <option option_id="{i}" edit_format="{b}" data_type="{t}" advanced="0">\n    <default_value>{d}</default_value>' + (f'\n    <edit_format_params>{p}</edit_format_params>' if p else '') + f'\n    <relation group_id="{g}" display_order="{(n + 1) * 10}"/>\n  </option>' for n, (i, b, t, d, p, _, _) in enumerate(e['ayar'])])
         for i, _, _, _, _, ad, ac in e['ayar']: soz['option.' + i] = ad; soz['option_explain.' + i] = ac
-    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': önden çeviri' if a == 'Dil' else ': saat denetimi' if a in ('Bot', 'Backlink') else ': saatlik sayım')
+    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': önden çeviri' if a == 'Dil' else ': saat denetimi' if a in ('Bot', 'Backlink', 'Tarih') else ': saatlik sayım')
     veri('phrases', [f'  <phrase title="{k}" {surum}>{cd(v)}</phrase>' for k, v in soz.items()])
     if ZIP:
         os.makedirs(ZIP, exist_ok=True)

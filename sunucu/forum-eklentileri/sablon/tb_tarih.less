@@ -1,0 +1,47 @@
+// Ana sayfadaki "Tarihte Bugün Ne Oldu?" barı. Olaylar sırayla döner; betik yok, boyu sabit
+.tbgun {
+	display: flex; align-items: center; gap: 12px; min-height: 64px; margin-bottom: @xf-elementSpacer; padding: 8px 12px 8px 8px; box-sizing: border-box; overflow: hidden;
+	color: #fff; background: linear-gradient(100deg, #174a86, #0c2348 62%, #7d0d20); border-left: 4px solid #ffc20e; border-radius: @xf-blockBorderRadius; box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+	&:hover, &:focus { color: #fff; text-decoration: none; }
+	&:hover .tbgun-d { background: #ffc20e; color: #0c2348; }
+	&:focus-visible { outline: 2px solid #ffc20e; outline-offset: 2px; }
+}
+.tbgun-t { flex: none; width: 50px; border-radius: 6px; overflow: hidden; text-align: center; background: #fff; color: #0c2348;
+	i { display: block; padding: 1px 0; background: #c4122f; color: #fff; font-size: 11px; line-height: 15px; font-style: normal; font-weight: 600; }
+	b { display: block; font-size: 23px; line-height: 30px; font-weight: 700; }
+}
+.tbgun-g { flex: 1; min-width: 0; }
+.tbgun-g strong { display: block; color: #ffd24a; font-size: 15px; line-height: 20px; font-weight: 700; }
+.tbgun-l { display: grid; }
+.tbgun-o { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 22px;
+	em { font-style: normal; font-weight: 700; margin-right: 3px; }
+	& + & { opacity: 0; }
+}
+.tbgun-d { flex: none; padding: 5px 11px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 6px; font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; transition: background .15s, color .15s; }
+@media (max-width: 600px) {
+	.tbgun-o { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; font-size: 13px; line-height: 18px; }
+	.tbgun-l { min-height: 36px; align-items: center; }
+	.tbgun { gap: 10px; }
+	.tbgun-d { padding: 5px 8px; font-size: 0; .fa--xf { font-size: 13px; } }
+}
+@keyframes tbgun2 { 0% { opacity: 0; transform: translateY(6px); } 3.0%, 47.0% { opacity: 1; transform: none; } 50.0%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes tbgun3 { 0% { opacity: 0; transform: translateY(6px); } 2.0%, 31.3% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes tbgun4 { 0% { opacity: 0; transform: translateY(6px); } 1.5%, 23.5% { opacity: 1; transform: none; } 25.0%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes tbgun5 { 0% { opacity: 0; transform: translateY(6px); } 1.2%, 18.8% { opacity: 1; transform: none; } 20.0%, 100% { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: no-preference) {
+	.tbgun--2 .tbgun-o { opacity: 0; animation: tbgun2 12s linear infinite both; }
+	.tbgun--2 .tbgun-o:nth-child(2) { animation-delay: 6s; }
+	.tbgun--3 .tbgun-o { opacity: 0; animation: tbgun3 18s linear infinite both; }
+	.tbgun--3 .tbgun-o:nth-child(2) { animation-delay: 6s; }
+	.tbgun--3 .tbgun-o:nth-child(3) { animation-delay: 12s; }
+	.tbgun--4 .tbgun-o { opacity: 0; animation: tbgun4 24s linear infinite both; }
+	.tbgun--4 .tbgun-o:nth-child(2) { animation-delay: 6s; }
+	.tbgun--4 .tbgun-o:nth-child(3) { animation-delay: 12s; }
+	.tbgun--4 .tbgun-o:nth-child(4) { animation-delay: 18s; }
+	.tbgun--5 .tbgun-o { opacity: 0; animation: tbgun5 30s linear infinite both; }
+	.tbgun--5 .tbgun-o:nth-child(2) { animation-delay: 6s; }
+	.tbgun--5 .tbgun-o:nth-child(3) { animation-delay: 12s; }
+	.tbgun--5 .tbgun-o:nth-child(4) { animation-delay: 18s; }
+	.tbgun--5 .tbgun-o:nth-child(5) { animation-delay: 24s; }
+	.tbgun:hover .tbgun-o, .tbgun:focus-visible .tbgun-o { animation-play-state: paused; }
+}
