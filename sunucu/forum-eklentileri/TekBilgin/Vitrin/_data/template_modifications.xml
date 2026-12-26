@@ -23,7 +23,7 @@ $0]]></replace>
   <modification type="public" template="thread_view" modification_key="tb_vitrin_sabitle" description="[Tek Vitrin]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<!--[XF:thread_tools_menu:before_footer]-->]]></find>
     <replace><![CDATA[<xf:if is="$thread.canStickUnstick() OR $xf.visitor.is_admin">
-				<form action="{{ link('tb-vitrin-sabit', $thread) }}" method="post" class="tbv-pinform">
+				<form action="{{ link('tb-vitrin-sabit', $thread) }}" method="post" class="tbv-pinform"><xf:css>.tbv-pinform { margin: 0; } button.tbv-pin { display: block; width: 100%; margin: 0; text-align: start; border-top: 0; border-right: 0; border-bottom: 0; border-radius: 0; outline-offset: -2px; background: none; font: inherit; cursor: pointer; }</xf:css>
 					<xf:csrf />
 					<button type="submit" class="menu-linkRow tbv-pin"><xf:if is="$thread.tb_vitrin_sabit">{{ phrase('tb_vitrin_sabit_kaldir') }}<xf:else />{{ phrase('tb_vitrin_sabitle') }}</xf:if></button>
 				</form>

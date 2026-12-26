@@ -239,6 +239,10 @@ class Islem
 			return self::tekrar($is, $v, 'Metnin bir kısmı kaynakla kelime kelime aynı; bütün cümleleri kendin kur.', "Kaynakla %$o ortak");
 		}
 		$c['bolum'] = $sabit ?: (isset($bol[$c['bolum']]) ? (int) $c['bolum'] : 28);
+		if (!$sabit && ($b = self::bolumSec($c['baslik'], (string) $c['giris'], Yazar::duzMetin($c))))
+		{
+			$c['bolum'] = $b;
+		}
 		return ['asama' => 'denetle', 'baslik' => mb_substr($c['baslik'], 0, 150), 'bilgi' => "$kelime kelime, " . $c['_model'], 'veri' => json_encode(['konu' => $c, 'ic' => $ic] + $v)];
 	}
 
@@ -392,12 +396,35 @@ class Islem
 		return \XF::em()->findOne('XF:User', ['username' => trim((string) \XF::options()->tbKbYazar)]);
 	}
 
-	/** Botun konu açabileceği bölümler: açık forumlar, haber ve duyuru bölümleri hariç */
+	/** Yazılmış konuya en uygun bölüm; bölümlerin açıklamalarına bakan ayrı bir çağrıyla seçilir. Yanıt gelmezse 0. */
+	public static function bolumSec(string $baslik, string $giris, string $metin): int
+	{
+		$bol = self::bolumler();
+		if (!$bol)
+		{
+			return 0;
+		}
+		$ac = \XF::db()->fetchPairs('SELECT node_id, description FROM xf_node WHERE node_id IN (' . implode(',', array_keys($bol)) . ')');
+		foreach ($bol AS $id => &$ad)
+		{
+			$a = trim(preg_replace('~\s+~u', ' ', html_entity_decode(strip_tags((string) $ac[$id]))));
+			$ad .= $a !== '' ? ' — ' . mb_substr($a, 0, 220) : '';
+		}
+		unset($ad);
+		[$v] = Yazar::bolumSec($baslik, $giris, $metin, $bol);
+		return isset($bol[(int) ($v['bolum'] ?? 0)]) ? (int) $v['bolum'] : 0;
+	}
+
+	/** Botun konu açabileceği bölümler: ziyaretçiye açık forumlar, haber ve duyuru bölümleri hariç */
 	public static function bolumler(int $sabit = 0): array
 	{
 		$db = \XF::db();
 		$haric = array_filter(array_map('intval', explode(',', (string) (\XF::options()->tbKbHaric ?? '')))) ?: [0];
-		return $db->fetchPairs("SELECT n.node_id, CONCAT(IFNULL(u.title, ''), ' > ', n.title) FROM xf_node n INNER JOIN xf_forum f ON f.node_id = n.node_id LEFT JOIN xf_node u ON u.node_id = n.parent_node_id WHERE n.node_type_id = 'Forum' AND ((f.allow_index = 'allow' AND f.allow_posting = 1 AND n.node_id NOT IN (" . implode(',', $haric) . ')) OR n.node_id = ?) ORDER BY n.lft', $sabit);
+		$l = $db->fetchPairs("SELECT n.node_id, CONCAT(IFNULL(u.title, ''), ' > ', n.title) FROM xf_node n INNER JOIN xf_forum f ON f.node_id = n.node_id LEFT JOIN xf_node u ON u.node_id = n.parent_node_id WHERE n.node_type_id = 'Forum' AND ((f.allow_index = 'allow' AND f.allow_posting = 1 AND n.node_id NOT IN (" . implode(',', $haric) . ')) OR n.node_id = ?) ORDER BY n.lft', $sabit);
+		// Premium gibi ziyaretçinin giremediği bölümlere konu açılmaz
+		$f = \XF::em()->findByIds('XF:Forum', array_keys($l), 'Node');
+		$acik = \XF::asVisitor(\XF::repository('XF:User')->getGuestUser(), fn() => array_keys($f->filter(fn($x) => $x->canView())->toArray()));
+		return array_filter($l, fn($id) => $id === $sabit || in_array($id, $acik, true), ARRAY_FILTER_USE_KEY);
 	}
 
 	protected static function basliklar(): array

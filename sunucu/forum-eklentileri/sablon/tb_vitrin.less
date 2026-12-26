@@ -54,10 +54,6 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 <xf:if is="property('tbVUyeRenk') != 'yok'">html[data-variation="alternate"] .tbv .tbv-s.block-tabHeader .tabs-tab.is-active { background: linear-gradient(180deg, var(--tb-g1, @xf-tbVSecili), var(--tb-g2, @xf-tbVSecili)); color: #fff; }</xf:if>
 @media print { .tbv { display: none; } }
 
-/* Konu menüsündeki "Ana sayfada sabitle" düğmesi menü satırı gibi dursun */
-.menu .tbv-pinform { margin: 0; }
-.menu .tbv-pin { display: block; width: 100%; text-align: start; border-top: 0; border-right: 0; border-bottom: 0; border-radius: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
-
 /* Sabit konular / Normal konular başlık barları: satırlarla aynı boyda, listenin hizası bozulmaz */
 .tbv-l > li.tbv-bar {
 	--b: @xf-tbTuruncu; display: flex; align-items: center; gap: 8px; padding: 0 12px; counter-increment: none; font-size: 13px;
