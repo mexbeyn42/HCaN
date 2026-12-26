@@ -6,6 +6,8 @@ RewriteCond %{REQUEST_URI} !/robots\.txt$ [NC]
 RewriteCond %{HTTP_USER_AGENT} (HeadlessChrome|PhantomJS|sqlmap|nikto|wpscan|nuclei|masscan|zgrab|gobuster|dirbuster|python-requests|python-urllib|aiohttp|Go-http-client|scrapy|libwww-perl|SemrushBot|AhrefsBot|DotBot|MJ12bot|BLEXBot|DataForSeoBot|serpstatbot|ExaSearchBot|OctenSearchBot|ShapBot|Bytespider|GPTBot|ClaudeBot|CCBot|Amazonbot|meta-externalagent|Chrome/[1-5][0-9]\.) [NC]
 RewriteRule ^ - [F,L]
 RewriteRule (^|/)(\.git|\.env|error_log$|htaccess\.txt$) - [F,NC,L]
+# Sunucu surumlerini herkese gosteren sinama sayfasi (dosya yerinde durur)
+RewriteRule ^xenwp\.php$ - [F,NC,L]
 # Gorunum degistirme baglantisi yalniz site icinden calisir
 RewriteCond %{HTTP_COOKIE} !xf_user=
 RewriteCond %{HTTP_REFERER} !^https?://(www\.)?tkbilgin\.com/ [NC]

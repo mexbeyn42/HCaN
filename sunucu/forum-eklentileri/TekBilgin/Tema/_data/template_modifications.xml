@@ -5,6 +5,10 @@
     <replace><![CDATA[<head>
 <xf:include template="tb_kisisel" />]]></replace>
   </modification>
+  <modification type="public" template="google_analytics" modification_key="tb_olcum_tek" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A.*\z#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_bas" description="[Tek Tema]" execution_order="5" enabled="1" action="preg_replace">
     <find><![CDATA[#<meta charset="utf-8" />(?=\s*<title><xf:title )#]]></find>
     <replace><![CDATA[$0
