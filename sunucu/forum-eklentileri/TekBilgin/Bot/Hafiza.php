@@ -28,13 +28,13 @@ class Hafiza
 		$db = \XF::db();
 		$oz = md5(mb_strtolower($q) . "|$en|$boy");
 		$var = $db->fetchRow('SELECT bilgi_id, metin, puan, tarih FROM xf_tb_bilgi WHERE ozet = ?', $oz);
-		if ($var && $var['puan'] >= 0 && $var['tarih'] > \XF::$time - self::TAZE && ($l = json_decode($var['metin'], true)))
+		if ($var && $var['puan'] >= 0 && $var['tarih'] > \XF::$time - self::TAZE && ($l = json_decode($var['metin'], true)) && self::dolu($l, $boy))
 		{
 			$db->query('UPDATE xf_tb_bilgi SET kullanim = kullanim + 1, thread_id = IF(? > 0, ?, thread_id) WHERE bilgi_id = ?', [$konu, $konu, $var['bilgi_id']]);
 			return $l;
 		}
 		$l = Ara::bul($baslik, $mesaj, $en, $boy);
-		if ($l)
+		if ($l && self::dolu($l, $boy))
 		{
 			$db->query('INSERT INTO xf_tb_bilgi (ozet, soru, metin, kim, thread_id, tarih) VALUES (?, ?, ?, ?, ?, ?)
 				ON DUPLICATE KEY UPDATE metin = VALUES(metin), kim = VALUES(kim), thread_id = VALUES(thread_id), tarih = VALUES(tarih), puan = GREATEST(puan, 0)',
@@ -49,6 +49,12 @@ class Hafiza
 			}
 		}
 		return $l;
+	}
+
+	/** Uzun yazı için toplanan sonuç zayıfsa saklanmaz, sonraki denemede yeniden aranır */
+	protected static function dolu(array $l, int $boy): bool
+	{
+		return $boy <= 3000 || (count(array_unique(array_map(fn($x) => parse_url($x['adres'], PHP_URL_HOST), $l))) > 1 && array_sum(array_map(fn($x) => mb_strlen($x['metin']), $l)) > 3000);
 	}
 
 	/** Benzer araştırmalardan en iyi iki sonuç; sözlerin çoğu ortak değilse alınmaz */

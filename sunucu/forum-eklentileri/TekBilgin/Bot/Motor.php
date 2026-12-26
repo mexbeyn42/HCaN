@@ -84,7 +84,19 @@ class Motor
 	/** Konunun kaynak metni: birkaç sayfa ve Vikipedi yan yana. İki ayrı site bulunmazsa konu yazılmaz. */
 	public static function derle(string $q): ?array
 	{
-		$l = Hafiza::ara($q, '', 'bot', 0, 6, 5000);
+		// İki ayrı arama: konunun kendisi ve çevresindeki sorunlar
+		$l = [];
+		foreach ([$q, $q . ' sorun çözüm ayarlar'] AS $s)
+		{
+			foreach (Hafiza::ara($s, '', 'bot', 0, 5, 5000) AS $x)
+			{
+				if (!isset($l[$x['adres']]) && mb_strlen($x['metin']) > 200)
+				{
+					$l[$x['adres']] = $x;
+				}
+			}
+		}
+		$l = array_slice(array_values($l), 0, 8);
 		$ev = array_unique(array_map(fn($x) => parse_url($x['adres'], PHP_URL_HOST), $l));
 		if (count($ev) < 2)
 		{
