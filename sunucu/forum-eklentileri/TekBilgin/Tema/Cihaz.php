@@ -2,10 +2,14 @@
 
 namespace TekBilgin\Tema;
 
-/** Çevrim içi olanların cihazı ve tarayıcısı. Yalnız sunucu belleğinde durur, veri tabanına ve sayfa hızına dokunmaz. */
+/**
+ * Çevrim içi olanların cihazı (yalnız sunucu belleğinde) ve üyenin son girişindeki tarayıcı, işletim sistemi, ülke (xf_tb_cihaz).
+ * Tabloya yalnız üçünden biri değişince yazılır; IP saklanmaz. Ülke sunucudaki ulke4.bin'den bulunur, dışarıya sorulmaz.
+ */
 class Cihaz
 {
 	const AD = ['android' => 'Android', 'iphone' => 'iPhone', 'ipad' => 'iPad', 'windows' => 'Windows', 'mac' => 'Mac', 'linux' => 'Linux', 'chromeos' => 'Chromebook', 'tv' => 'Televizyon', 'web' => 'Web'];
+	const TARAYICI = ['Uygulama' => 'uygulama', 'Edge' => 'edge', 'Opera' => 'opera', 'Samsung İnternet' => 'samsung', 'Yandex' => 'yandex', 'UC Browser' => 'uc', 'Brave' => 'brave', 'Vivaldi' => 'vivaldi', 'Firefox' => 'firefox', 'Chrome' => 'chrome', 'Safari' => 'safari'];
 
 	public static function tani(string $ua): ?array
 	{
@@ -23,7 +27,7 @@ class Cihaz
 			}
 		}
 		$t = '';
-		foreach (['Uygulama' => '; wv\)|tekbilgin', 'Edge' => 'edga?/|edgios/', 'Opera' => 'opr/|opera', 'Samsung İnternet' => 'samsungbrowser', 'Yandex' => 'yabrowser', 'Brave' => 'brave', 'Vivaldi' => 'vivaldi', 'Firefox' => 'firefox|fxios', 'Chrome' => 'chrome|crios', 'Safari' => 'safari'] AS $k => $r)
+		foreach (['Uygulama' => '; wv\)|tekbilgin', 'Edge' => 'edga?/|edgios/', 'Opera' => 'opr/|opera', 'Samsung İnternet' => 'samsungbrowser', 'Yandex' => 'yabrowser', 'UC Browser' => 'ucbrowser|ucweb', 'Brave' => 'brave', 'Vivaldi' => 'vivaldi', 'Firefox' => 'firefox|fxios', 'Chrome' => 'chrome|crios', 'Safari' => 'safari'] AS $k => $r)
 		{
 			if (preg_match("~$r~i", $ua))
 			{
@@ -44,13 +48,15 @@ class Cihaz
 		return max(5, (int) (\XF::options()->onlineStatusTimeout ?? 15)) * 60;
 	}
 
-	protected static function yaz(string $k, ?array $c): void
+	protected static function yaz(string $k, ?array $c): bool
 	{
 		// Aynı kişi için dakikada bir yazılır
 		if ($c && apcu_add("tbch:y:$k", 1, 60))
 		{
 			apcu_store("tbch:$k", $c, self::sure());
+			return true;
 		}
+		return false;
 	}
 
 	/** Ziyaretçi: sayfa önbellekten verilse de sayılır */
@@ -69,8 +75,90 @@ class Cihaz
 	{
 		if ($u->user_id && self::acik() && $u->user_id === \XF::visitor()->user_id)
 		{
-			self::yaz('u:' . $u->user_id, self::tani((string) \XF::app()->request()->getServer('HTTP_USER_AGENT')));
+			$i = \XF::app()->request();
+			$c = self::tani((string) $i->getServer('HTTP_USER_AGENT'));
+			if (self::yaz('u:' . $u->user_id, $c) && !empty(\XF::options()->tbCihazSon))
+			{
+				self::sonYaz($u->user_id, [$c[0], self::TARAYICI[$c[1]] ?? 'web', self::ulke((string) $i->getIp())]);
+			}
 		}
+	}
+
+	/** IPv4 adresinin ülkesi (TR gibi) ya da boş. Dosya: 4 bayt başlangıç adresi + 2 bayt ülke, sıralı; ikili arama 19 adım. */
+	public static function ulke(string $ip): string
+	{
+		$n = ip2long($ip);
+		$f = $n === false ? false : @fopen(__DIR__ . '/ulke4.bin', 'rb');
+		if (!$f)
+		{
+			return '';
+		}
+		$a = 0;
+		$z = intdiv(fstat($f)['size'], 6) - 1;
+		$u = '';
+		while ($a <= $z)
+		{
+			$o = ($a + $z) >> 1;
+			fseek($f, $o * 6);
+			$k = fread($f, 6);
+			if (unpack('N', $k)[1] <= $n)
+			{
+				$u = substr($k, 4);
+				$a = $o + 1;
+			}
+			else
+			{
+				$z = $o - 1;
+			}
+		}
+		fclose($f);
+		return preg_match('~^(?!AP|ZZ|XX)[A-Z]{2}$~', $u) ? $u : '';
+	}
+
+	protected static function sonYaz(int $uye, array $y): void
+	{
+		$e = self::sonOku($uye);
+		$y[2] = $y[2] ?: ($e[2] ?? '');
+		if ($y !== $e)
+		{
+			\XF::db()->insert('xf_tb_cihaz', ['user_id' => $uye, 'isletim' => $y[0], 'tarayici' => $y[1], 'ulke' => $y[2]], false, 'isletim = VALUES(isletim), tarayici = VALUES(tarayici), ulke = VALUES(ulke)');
+			apcu_store("tbch-son:$uye", $y, 86400);
+		}
+	}
+
+	/** [işletim, tarayıcı, ülke] ya da boş; bir gün sunucu belleğinde durur */
+	protected static function sonOku(int $uye): array
+	{
+		static $l = [];
+		if (!isset($l[$uye]))
+		{
+			$acik = self::acik();
+			$c = $acik ? apcu_fetch("tbch-son:$uye") : false;
+			if (!is_array($c))
+			{
+				$s = \XF::db()->fetchRow('SELECT isletim, tarayici, ulke FROM xf_tb_cihaz WHERE user_id = ?', $uye);
+				$c = $s ? array_values($s) : [];
+				$acik && apcu_store("tbch-son:$uye", $c, 86400);
+			}
+			$l[$uye] = $c;
+		}
+		return $l[$uye];
+	}
+
+	/** Son girişin simgeleri: [['dosya' => 't-chrome', 'ad' => 'Chrome'], ...]. Çevrim içi durumunu gizleyen üyeninki yalnız kendine ve yetkiliye görünür. */
+	public static function son($u): array
+	{
+		$v = \XF::visitor();
+		if (!($u instanceof \XF\Entity\User) || !$u->user_id || (!$u->visible && $v->user_id !== $u->user_id && !$v->canBypassUserPrivacy()) || !($c = self::sonOku($u->user_id)))
+		{
+			return [];
+		}
+		$r = [['dosya' => 't-' . $c[1], 'ad' => array_search($c[1], self::TARAYICI, true) ?: 'Web tarayıcısı'], ['dosya' => 's-' . $c[0], 'ad' => self::AD[$c[0]] ?? 'Web']];
+		if ($c[2])
+		{
+			$r[] = ['dosya' => 'u-' . strtolower($c[2]), 'ad' => class_exists('Locale') ? \Locale::getDisplayRegion('-' . $c[2], 'tr') : $c[2]];
+		}
+		return $r;
 	}
 
 	/** ['kod' => 'android', 'ad' => 'Android · Chrome'] ya da boş */

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_tema.less" version_id="1090670" version_string="1.9.6"><![CDATA[// Tek Bilgin teması: bütün görünüm burada; ayarlar Tema özellikleri > Tek Bilgin sayfasında
+  <template type="public" title="tb_tema.less" version_id="1090770" version_string="1.9.7"><![CDATA[// Tek Bilgin teması: bütün görünüm burada; ayarlar Tema özellikleri > Tek Bilgin sayfasında
 .tbc .block-desc { display: block; margin: 1px 0 0; font-size: 12px; font-weight: 400; line-height: 1.4; color: inherit !important; opacity: .85; }
 .node-icon > img { width: 36px !important; height: 36px !important; max-width: none; margin: 0 !important; padding: 0 !important; object-fit: contain; }
 .node { position: relative; }
@@ -242,6 +242,12 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .tbch--chromeos { color: #1c7ed6; -webkit-mask-image: url("{{ base_url('styles/fa/brands/chrome.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/chrome.svg') }}"); }
 .tbch--tv { color: #7048e8; -webkit-mask-image: url("{{ base_url('styles/fa/regular/tv.svg') }}"); mask-image: url("{{ base_url('styles/fa/regular/tv.svg') }}"); }
 .tbch--web { color: #0c8599; -webkit-mask-image: url("{{ base_url('styles/fa/regular/globe.svg') }}"); mask-image: url("{{ base_url('styles/fa/regular/globe.svg') }}"); }
+// ---- Son giriş: tarayıcı, işletim sistemi, ülke
+.tbcs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; margin-top: 5px; }
+.tbcs img { box-sizing: border-box; width: 22px; height: 22px; padding: 2px; border: 1px solid #cfd6de; border-bottom: 2px solid #8fa1b3; border-radius: 3px; background: #fff; }
+.tbcs img[src*="/u-"] { padding: 0; object-fit: cover; }
+.contentRow .tbcs { justify-content: flex-start; }
+@media (max-width: 650px) { .message:not(.message--forceColumns) .tbcs { justify-content: flex-start; } }
 // Sayfa yenilenirken sağ üstte çıkan mavi kareler görünmesin; üstteki ince çizgi kalır
 .globalAction-block { display: none !important; }
 // ---- Moderasyon
@@ -357,7 +363,7 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 @keyframes tb-cevrimici { 0% { transform: scale(1); opacity: .65; } 60%, 100% { transform: scale(2.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .message .message-avatar-online:after { animation: none !important; } }
 ]]></template>
-  <template type="public" title="tb_govde.less" version_id="1090670" version_string="1.9.6"><![CDATA[// Tek Bilgin teması, gövde: yazı tipi, sayfa düzeni, üst kısım, gece görünümü, kişiselleştirme.
+  <template type="public" title="tb_govde.less" version_id="1090770" version_string="1.9.7"><![CDATA[// Tek Bilgin teması, gövde: yazı tipi, sayfa düzeni, üst kısım, gece görünümü, kişiselleştirme.
 // Kutular, bölüm listesi, konu ve profil görünümü tb_tema.less içindedir.
 @tb-yazi: Poppins, Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 html, body, button, input, optgroup, select, textarea, .avatar-update, .message-body, .bbCodePreview-content, .codeEditor--proportional, .fr-box.fr-basic .fr-element { font-family: @tb-yazi !important; }
@@ -578,7 +584,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not
 /* "Konu aç": beyaz yazı okunur zeminde */
 .p-body .buttonGroup > a.button { &.button--cta, &.button--icon--write { background: #0b7a80; border-color: #0b7a80; color: #fff; &:hover { background: #09656a; } } }
 ]]></template>
-  <template type="public" title="tb_bas" version_id="1090670" version_string="1.9.6"><![CDATA[<xf:comment>Sayfanın baş kısmı: arama motoru, yazı tipi, ölçüm ve reklam. tb3() tb_kisisel içindedir, dış betikleri ilk dokunuşa ya da 7. saniyeye bırakır.</xf:comment>
+  <template type="public" title="tb_bas" version_id="1090770" version_string="1.9.7"><![CDATA[<xf:comment>Sayfanın baş kısmı: arama motoru, yazı tipi, ölçüm ve reklam. tb3() tb_kisisel içindedir, dış betikleri ilk dokunuşa ya da 7. saniyeye bırakır.</xf:comment>
 <xf:if is="!$head.metaNoindex"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /></xf:if>
 <xf:if is="!$head.meta_canonical_url"><link rel="canonical" href="{{ $xf.fullUri|split('?')|first }}" /></xf:if>
 <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-400-tr.woff2" /><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-700-tr.woff2" />
@@ -589,7 +595,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not
 <xf:if is="!$xf.visitor.isMemberOf($xf.options.tbReklamGizli.forum)"><script>tb3("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7173821337229444")</script></xf:if>
 <script>(function(d,k){var m=/(?:^|; )tb_rk=(\w*)/.exec(d.cookie);if((m?m[1]:"")!==k)d.cookie="tb_rk="+k+";domain=.tkbilgin.com;path=/;max-age="+(k?2592000:0)+";secure;samesite=lax"})(document,"{{ $xf.visitor.isMemberOf($xf.options.tbReklamGizli.bilgin) ? 'g' : '' }}{{ $xf.visitor.isMemberOf($xf.options.tbReklamGizli.blog) ? 'b' : '' }}")</script>
 ]]></template>
-  <template type="public" title="tb_kisisel" version_id="1090670" version_string="1.9.6"><![CDATA[<script>(function(){var n=navigator,s=screen,k,G=623,son;try{k=sessionStorage.getItem("tbUyg")}catch(e){}
+  <template type="public" title="tb_kisisel" version_id="1090770" version_string="1.9.7"><![CDATA[<script>(function(){var n=navigator,s=screen,k,G=623,son;try{k=sessionStorage.getItem("tbUyg")}catch(e){}
 if(!(k||/[?&]uyg=1/.test(location.search)||n.standalone||/TekBilgin\//.test(n.userAgent)||matchMedia("(display-mode:standalone)").matches||/^android-app:\/\/com\.tkbilgin/.test(document.referrer)))return;
 try{sessionStorage.setItem("tbUyg","1")}catch(e){}if(Math.min(s.width,s.height)>=600)return;
 function kur(){var m=document.querySelector("meta[name=viewport]"),y,g;if(!m)return false;y=s.orientation&&s.orientation.type?/^land/.test(s.orientation.type):Math.abs(window.orientation||0)===90;g=y?Math.round(G*Math.max(s.width,s.height)/Math.min(s.width,s.height)):G;if(son===g)return true;son=g;
@@ -649,7 +655,7 @@ if(v)setTimeout(function(){yaz("tema",v)},50)},false);
 (function(){var L=[],A,O=["scroll","touchstart","pointerdown","mousemove","keydown","wheel"],o={passive:true,capture:true};function in1(u){var s=document.createElement("script"),g=/pagead2/.test(u);s.async=true;if(g){s.crossOrigin="anonymous";s.onerror=function(){bos(0)};setTimeout(function(){bos(1)},25000)}s.src=u;document.head.appendChild(s)}function bos(k){document.querySelectorAll(".tb-rk").forEach(function(r){if(!k||!r.querySelector("iframe"))r.classList.add("tb-yok")})}function ac(e){if(A||e&&(!e.isTrusted||e.type==="scroll"&&scrollY<40||e.type==="mousemove"&&!e.movementX&&!e.movementY))return;A=1;O.forEach(function(t){removeEventListener(t,ac,o)});L.forEach(in1);}window.tb3=function(u){A?in1(u):L.push(u)};O.forEach(function(t){addEventListener(t,ac,o)});addEventListener("load",function(){setTimeout(ac,7000)})})();
 (function(){function v(a){a.setAttribute("data-google-vignette","false")}function h(){document.querySelectorAll("a[href]:not([data-google-vignette])").forEach(v)}document.readyState=="loading"?addEventListener("DOMContentLoaded",h):h();addEventListener("load",h);["pointerdown","click"].forEach(function(t){addEventListener(t,function(e){var a=e.target.closest&&e.target.closest("a[href]");a&&v(a)},true)})})();
 addEventListener("load",function(){if(!HTMLScriptElement.supports||!HTMLScriptElement.supports("speculationrules")||document.querySelector("script[type=speculationrules]"))return;var u=document.documentElement.getAttribute("data-logged-in")==="true"||document.body.classList.contains("logged-in"),s=document.createElement("script");s.type="speculationrules";s.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:"/*"},{not:{href_matches:["/*\\?(.+)","/wp-*","/indir/*","/forum/admin.php*","/forum/log*","/forum/eklentiler/*","/forum/hesap/*","/forum/data/*","/forum/tb-*"]}},{not:{selector_matches:"[download],[target=_blank],[data-xf-click]"}}]},eagerness:u?"conservative":"moderate"}]});document.head.appendChild(s)});</script>]]></template>
-  <template type="public" title="tb_giris.less" version_id="1090670" version_string="1.9.6"><![CDATA[// Giriş ve üyelik: etiketler alanın üstünde, alanlar büyük, hızlı giriş düğmeleri eşit
+  <template type="public" title="tb_giris.less" version_id="1090770" version_string="1.9.7"><![CDATA[// Giriş ve üyelik: etiketler alanın üstünde, alanlar büyük, hızlı giriş düğmeleri eşit
 .tbu { --ks: 10px; max-width: 460px; margin: 0 auto 14px; overflow: hidden; border: 1px solid @xf-borderColor; border-radius: 14px; background: @xf-contentBg; box-shadow: 0 6px 22px rgba(20,40,70,.1); }
 .overlay:has(.tbu) { max-width: 480px; }
 .overlay .tbu { max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
@@ -710,7 +716,7 @@ addEventListener("load",function(){if(!HTMLScriptElement.supports||!HTMLScriptEl
 .tbi-d { display: block; margin-top: 6px; font-size: 12.5px; color: @xf-textColorMuted; &.is-iyi { color: #2b8a3e; } &.is-kotu { color: #d03b3b; } }
 @media (max-width: 380px) { .tbi-k { grid-template-columns: auto minmax(0, 1fr); } .tbi-k input.input { grid-column: ~"1 / -1"; } }
 ]]></template>
-  <template type="public" title="tb_hesap.less" version_id="1090670" version_string="1.9.6"><![CDATA[// hazirla.py üretir: hesap menüsü simgeleri (sayfanın içinde gider, ayrı istek yok)
+  <template type="public" title="tb_hesap.less" version_id="1090770" version_string="1.9.7"><![CDATA[// hazirla.py üretir: hesap menüsü simgeleri (sayfanın içinde gider, ayrı istek yok)
 .tbh { display: flex; align-items: center; gap: 9px; &:before { content: ""; flex: none; width: 18px; height: 18px; background: @xf-tbIkon; -webkit-mask: var(--s) center/contain no-repeat; mask: var(--s) center/contain no-repeat; } }
 .tbh--cikis { color: #c62828; &:before { background: #c62828; } }
 .tbh--news-feed { --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11a9 9 0 0 1 9 9' /%3E %3Cpath d='M4 4a16 16 0 0 1 16 16' /%3E %3Ccircle cx='5' cy='19' r='1' /%3E%3C/svg%3E"); }
@@ -727,10 +733,11 @@ addEventListener("load",function(){if(!HTMLScriptElement.supports||!HTMLScriptEl
 .tbh--ignored { --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' /%3E %3Ccircle cx='9' cy='7' r='4' /%3E %3Cline x1='17' x2='22' y1='8' y2='13' /%3E %3Cline x1='22' x2='17' y1='8' y2='13' /%3E%3C/svg%3E"); }
 .tbh--cikis { --s: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 17 5-5-5-5' /%3E %3Cpath d='M21 12H9' /%3E %3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4' /%3E%3C/svg%3E"); }
 ]]></template>
-  <template type="public" title="tb_cihaz" version_id="1090670" version_string="1.9.6"><![CDATA[<xf:macro id="uye" arg-uye="!"><xf:set var="$c" value="{{ tb_cihaz($uye) }}" /><xf:if is="$c"><i class="tbch tbch--{$c.kod}" role="img" title="{$c.ad}" aria-label="{$c.ad}"></i></xf:if></xf:macro>
+  <template type="public" title="tb_cihaz" version_id="1090770" version_string="1.9.7"><![CDATA[<xf:macro id="uye" arg-uye="!"><xf:set var="$c" value="{{ tb_cihaz($uye) }}" /><xf:if is="$c"><i class="tbch tbch--{$c.kod}" role="img" title="{$c.ad}" aria-label="{$c.ad}"></i></xf:if></xf:macro>
 <xf:macro id="toplam"><xf:set var="$l" value="{{ tb_cihazlar() }}" /><xf:if is="$l is not empty"><div class="block-row block-row--minor tbch-l"><xf:foreach loop="$l" value="$c"><span title="{$c.ad}"><i class="tbch tbch--{$c.kod}" aria-hidden="true"></i>{$c.ad} <b>{$c.sayi|number}</b></span></xf:foreach></div></xf:if></xf:macro>
+<xf:macro id="son" arg-uye="!"><xf:set var="$l" value="{{ tb_cihaz_son($uye) }}" /><xf:if is="$l is not empty"><div class="tbcs" role="group" aria-label="Son giriş"><xf:foreach loop="$l" value="$c"><img src="{{ base_url('js/tekbilgin/cihaz/') }}{$c.dosya}.webp" alt="{$c.ad}" title="{$c.ad}" width="22" height="22" loading="lazy" decoding="async" /></xf:foreach></div></xf:if></xf:macro>
 ]]></template>
-  <template type="public" title="tb_tema_ek" version_id="1090670" version_string="1.9.6"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
+  <template type="public" title="tb_tema_ek" version_id="1090770" version_string="1.9.7"><![CDATA[<xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
 <xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#{$ad}"></use></svg></xf:macro>
 <xf:macro id="konu" arg-t="!">
 <div class="tbk"><div class="tbk-k"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /></div><div class="tbk-m"><a href="{{ $xf.visitor.user_id ? link('threads/post', $t, {'post_id': $t.last_post_id}) : link('threads', $t) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div>
@@ -763,7 +770,7 @@ addEventListener("load",function(){if(!HTMLScriptElement.supports||!HTMLScriptEl
 <xf:macro id="okundu"><xf:if is="$xf.visitor.user_id"><script>(function(w,d,z){var a='tbOkunan',g={},o=function(){try{return JSON.parse(localStorage.getItem(a))||{}}catch(e){return {}}},s=function(q,c,y){d.querySelectorAll(q).forEach(function(e){e.classList.remove(c);y&&e.classList.add(y)})},b=function(){var l=o(),k,v;for(k in l){v=l[k];if(v[0]<z||g[k]===v[0])continue;g[k]=v[0];s('.js-threadListItem-'+k,'is-unread');s('.tbv-l>li[data-konu="'+k+'"]','is-yeni');if(v[1]){s('.node--id'+v[1]+' .tbsm','is-yeni');s('.node--id'+v[1],'node--unread','node--read')}}};w.tbOkundu=function(k,n){var l=o(),x;for(x in l)if(z-l[x][0]>86400)delete l[x];l[k]=[z,n];try{localStorage.setItem(a,JSON.stringify(l))}catch(e){}};w.addEventListener('pageshow',b);w.addEventListener('storage',function(e){e.key===a&&b()});d.addEventListener('visibilitychange',function(){d.hidden||b()})})(window,document,{$xf.time})</script></xf:if></xf:macro>
 <xf:macro id="konuokundu" arg-t="!" arg-son="!"><xf:if is="$xf.visitor.user_id && $son && $son.post_date >= $t.last_post_date"><script>window.tbOkundu&&tbOkundu({$t.thread_id},{{ tb_okundu($t.node_id) }})</script></xf:if></xf:macro>
 ]]></template>
-  <template type="public" title="tb_tema_mod" version_id="1090670" version_string="1.9.6"><![CDATA[<xf:comment>Moderasyon işleri: telefonda soldaki menüde, bilgisayarda üst menüde</xf:comment>
+  <template type="public" title="tb_tema_mod" version_id="1090770" version_string="1.9.7"><![CDATA[<xf:comment>Moderasyon işleri: telefonda soldaki menüde, bilgisayarda üst menüde</xf:comment>
 <xf:macro id="satirlar" arg-sinif="menu-linkRow">
 	<!--[XF:mod_tools_menu:top]-->
 	<a href="{{ link('approval-queue') }}" class="{$sinif}">{{ phrase('approval_queue') }}<xf:if is="$xf.session.unapprovedCounts.total"> <b class="tbm-n">{$xf.session.unapprovedCounts.total|number}</b></xf:if></a>
@@ -783,7 +790,7 @@ addEventListener("load",function(){if(!HTMLScriptElement.supports||!HTMLScriptEl
 <xf:comment>Soldaki menü kurulunca bütün alt listeler kapalı gelir</xf:comment>
 <xf:macro id="kapali"><script>(function(h){h&&new MutationObserver(function(m,o){o.disconnect();h.querySelectorAll(".offCanvasMenu-subList.is-active,.offCanvasMenu-link--splitToggle.is-active").forEach(function(e){e.classList.remove("is-active")})}).observe(h,{childList:true})})(document.querySelector(".js-headerOffCanvasMenu .js-offCanvasNavTarget"))</script></xf:macro>
 ]]></template>
-  <template type="public" title="tb_alt" version_id="1090670" version_string="1.9.6"><![CDATA[<footer class="p-footer tba" id="footer"><div class="p-footer-inner">
+  <template type="public" title="tb_alt" version_id="1090770" version_string="1.9.7"><![CDATA[<footer class="p-footer tba" id="footer"><div class="p-footer-inner">
 <div class="tba-t"><a class="tba-o" href="/"><img src="/forum/images/tek-bilgin.svg" width="129" height="44" alt="Tek Bilgin" loading="lazy" /></a>
 <p><b>{$xf.options.tbAltBaslik}</b>{$xf.options.tbAltYazi}</p>
 <xf:set var="$tbAlt" value="{{ tb_alt() }}" />

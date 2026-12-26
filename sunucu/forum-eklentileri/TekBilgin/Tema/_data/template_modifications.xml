@@ -344,9 +344,15 @@ $1]]></replace>
     <find><![CDATA[#<div class="block-footer">\s*<span class="block-footer-counter">\{\{ phrase\('online_now#]]></find>
     <replace><![CDATA[<xf:macro id="tb_cihaz::toplam" />$0]]></replace>
   </modification>
-  <modification type="public" template="online_list" modification_key="tb_cihaz_sayfa" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
-    <find><![CDATA[<h3 class="contentRow-header"><xf:username user="$activity.User" rich="true" /></h3>]]></find>
-    <replace><![CDATA[<h3 class="contentRow-header"><xf:macro id="tb_cihaz::uye" arg-uye="{$activity.user_id}" /><xf:username user="$activity.User" rich="true" /></h3>]]></replace>
+  <modification type="public" template="online_list" modification_key="tb_cihaz_son_liste" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<li><xf:date time="\{\$activity\.view_date\}" /></li>.*?</ul>\s*</div>)#s]]></find>
+    <replace><![CDATA[$1
+<xf:if is="$activity.User"><xf:macro id="tb_cihaz::son" arg-uye="{$activity.User}" /></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="message_macros" modification_key="tb_cihaz_son_mesaj" description="[Tek Tema]" execution_order="2000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(</div>\s*<xf:if is="\$user\.user_id">\s*<xf:set var="\$extras")#]]></find>
+    <replace><![CDATA[<xf:if is="$user.user_id"><xf:macro id="tb_cihaz::son" arg-uye="{$user}" /></xf:if>
+$1]]></replace>
   </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_menu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<div class="js-offCanvasNavTarget"></div>]]></find>

@@ -240,6 +240,12 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .tbch--chromeos { color: #1c7ed6; -webkit-mask-image: url("{{ base_url('styles/fa/brands/chrome.svg') }}"); mask-image: url("{{ base_url('styles/fa/brands/chrome.svg') }}"); }
 .tbch--tv { color: #7048e8; -webkit-mask-image: url("{{ base_url('styles/fa/regular/tv.svg') }}"); mask-image: url("{{ base_url('styles/fa/regular/tv.svg') }}"); }
 .tbch--web { color: #0c8599; -webkit-mask-image: url("{{ base_url('styles/fa/regular/globe.svg') }}"); mask-image: url("{{ base_url('styles/fa/regular/globe.svg') }}"); }
+// ---- Son giriş: tarayıcı, işletim sistemi, ülke
+.tbcs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; margin-top: 5px; }
+.tbcs img { box-sizing: border-box; width: 22px; height: 22px; padding: 2px; border: 1px solid #cfd6de; border-bottom: 2px solid #8fa1b3; border-radius: 3px; background: #fff; }
+.tbcs img[src*="/u-"] { padding: 0; object-fit: cover; }
+.contentRow .tbcs { justify-content: flex-start; }
+@media (max-width: 650px) { .message:not(.message--forceColumns) .tbcs { justify-content: flex-start; } }
 // Sayfa yenilenirken sağ üstte çıkan mavi kareler görünmesin; üstteki ince çizgi kalır
 .globalAction-block { display: none !important; }
 // ---- Moderasyon
