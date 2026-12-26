@@ -345,3 +345,12 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .f-carousel__dots li, .f-carousel__dots button { min-width: 28px !important; }
 // Menü okları ve yan menü kapatma gerçek düğme; tarayıcının düğme görünümü sıfırlanır
 button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-rendering: inherit; }
+
+// ---- Çevrimiçi işareti: üst kısımdaki avatarla aynı yeşil nokta, çevresinde yavaş yayılan halka (yalnız transform/opacity)
+.message .message-avatar-wrapper .message-avatar-online, .message:not(.message--forceColumns) .message-avatar .avatar + .message-avatar-online {
+	left: auto; right: -3px; bottom: -3px; box-sizing: border-box; width: 14px; height: 14px; margin: 0; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #93c572; font-size: 0;
+	&:before { display: none; }
+	&:after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #93c572; opacity: 0; pointer-events: none; animation: tb-cevrimici 2.8s ease-out infinite; }
+}
+@keyframes tb-cevrimici { 0% { transform: scale(1); opacity: .65; } 60%, 100% { transform: scale(2.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .message .message-avatar-online:after { animation: none !important; } }
