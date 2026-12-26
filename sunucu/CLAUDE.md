@@ -11,6 +11,7 @@
 - Bilinen bilgi yeniden araştırılmaz; aşağıdaki "Durum" güncel tutulur.
 
 ## Kurallar
+- **Ek ücret yok:** Ücret doğurabilecek hiçbir şey (kredi, ücretli API, plan yükseltme, deneme süresi sonunda paraya dönen hizmet, otomatik yenileme) kullanıcıya sorulup açık onay alınmadan kullanılmaz, açılmaz, önerilen yol yapılmaz. Yalnız ücretsiz servis ve anahtar; ücretsiz sınır dolunca beklenir, ücretliye geçilmez.
 - Kullanıcıyla kısa ve sade Türkçe yazılır.
 - `main`, `gh-pages`, `uygulama/`, `supabase/` değişmez; yalnız `hcan/tkbilgin-test` dalı.
 - Canlıda değişiklikten önce yedek alınır. XenForo çekirdeğine, lisansına ve eklenti telif yazılarına dokunulmaz.
