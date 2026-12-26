@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cron>
+  <entry entry_id="tbDestek" cron_class="TekBilgin\Destek\Cron" cron_method="saat" active="1"><![CDATA[{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":[27]}]]></entry>
+</cron>

@@ -146,6 +146,12 @@ class Destek
 	/** Konunun üstündeki çubuk */
 	public static function durum(Thread $k): array
 	{
+		static $b = [];
+		return $b[$k->thread_id . '-' . $k->prefix_id] ??= self::durumBul($k);
+	}
+
+	protected static function durumBul(Thread $k): array
+	{
 		if (!self::icinde($k->node_id))
 		{
 			return [];
@@ -159,6 +165,17 @@ class Destek
 			$r['mesaj'] = $x['post_id'] && \XF::db()->fetchOne("SELECT 1 FROM xf_post WHERE post_id = ? AND thread_id = ? AND message_state = 'visible'", [$x['post_id'], $k->thread_id]) ? (int) $x['post_id'] : 0;
 		}
 		return $r;
+	}
+
+	/** Mesajın altında: 'sec' çözüm düğmesi, 'cozum' konunun çözümü olan mesaj, boşsa hiçbiri */
+	public static function mesaj(Thread $k, \XF\Entity\Post $p): string
+	{
+		if (!self::icinde($k->node_id) || $p->isFirstPost() || $p->message_state !== 'visible')
+		{
+			return '';
+		}
+		$d = self::durum($k);
+		return $d['cozuk'] ? ($d['mesaj'] === $p->post_id ? 'cozum' : '') : ($d['yetki'] && $p->user_id !== $k->user_id ? 'sec' : '');
 	}
 
 	/** Destek Merkezi kutusu: sayılar beş dakika bellekte durur, konu açılıp kapanınca yenilenir */

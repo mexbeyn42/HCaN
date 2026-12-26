@@ -22,6 +22,7 @@ class Listener
 		};
 		$templater->addFunction('tb_destek_ozet', fn($t, &$escape) => $dene(fn() => Destek::ozet()));
 		$templater->addFunction('tb_destek_durum', fn($t, &$escape, $k) => $k instanceof \XF\Entity\Thread ? $dene(fn() => Destek::durum($k)) : []);
+		$templater->addFunction('tb_destek_mesaj', fn($t, &$escape, $k, $p) => $k instanceof \XF\Entity\Thread && $p instanceof \XF\Entity\Post ? ($dene(fn() => Destek::mesaj($k, $p)) ?: '') : '');
 		$templater->addFunction('tb_destek_mi', fn($t, &$escape, $bolum) => Destek::icinde((int) $bolum));
 	}
 

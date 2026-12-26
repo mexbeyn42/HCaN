@@ -1,50 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="admin_navigation.tbAsistan" version_id="1030170" version_string="1.3.1"><![CDATA[Yapay Asistan]]></phrase>
-  <phrase title="option_group.tbAsistan" version_id="1030170" version_string="1.3.1"><![CDATA[Tek Asistan]]></phrase>
-  <phrase title="option_group_description.tbAsistan" version_id="1030170" version_string="1.3.1"><![CDATA[Yapay zekâ yardımcısı. Cevapsız kalan sorulara forumun kendi konularına dayanarak cevap yazar, ekran görüntüsünü okur, adıyla çağrılınca devam eder ve yeni üyelerin reklam ya da hakaret içeren mesajlarını yetkililere bildirir.]]></phrase>
-  <phrase title="option.tbAsAcik" version_id="1030170" version_string="1.3.1"><![CDATA[Asistan açık olsun]]></phrase>
-  <phrase title="option_explain.tbAsAcik" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="option.tbAsAnahtar" version_id="1030170" version_string="1.3.1"><![CDATA[Asistanın kendi Gemini anahtarı]]></phrase>
-  <phrase title="option_explain.tbAsAnahtar" version_id="1030170" version_string="1.3.1"><![CDATA[Girilirse Asistan yalnız bunu kullanır, Konu Botu’nun günlük hakkından yemez. Boşsa ortak anahtar kullanılır.]]></phrase>
-  <phrase title="option.tbAsKonu" version_id="1030170" version_string="1.3.1"><![CDATA[Cevapsız sorulara cevap yazsın]]></phrase>
-  <phrase title="option_explain.tbAsKonu" version_id="1030170" version_string="1.3.1"><![CDATA[Yetkili üyelerin açtığı konulara yazmaz.]]></phrase>
-  <phrase title="option.tbAsBot" version_id="1030170" version_string="1.3.1"><![CDATA[Bot konularına hemen yorum yazsın]]></phrase>
-  <phrase title="option_explain.tbAsBot" version_id="1030170" version_string="1.3.1"><![CDATA[Konu Botu ve Tarihte Bugün konu açınca altına ek bilgi ve ilgili forum konularını yazar.]]></phrase>
-  <phrase title="option.tbAsBekle" version_id="1030170" version_string="1.3.1"><![CDATA[Kaç dakika beklesin]]></phrase>
-  <phrase title="option_explain.tbAsBekle" version_id="1030170" version_string="1.3.1"><![CDATA[Bu sürede bir üye cevap verirse asistan yazmaz.]]></phrase>
-  <phrase title="option.tbAsCagri" version_id="1030170" version_string="1.3.1"><![CDATA[Çağrılınca cevap versin]]></phrase>
-  <phrase title="option_explain.tbAsCagri" version_id="1030170" version_string="1.3.1"><![CDATA[Mesajda @ ile adı yazılırsa ya da cevabı alıntılanırsa.]]></phrase>
-  <phrase title="option.tbAsYayin" version_id="1030170" version_string="1.3.1"><![CDATA[Cevaplar]]></phrase>
-  <phrase title="option_explain.tbAsYayin" version_id="1030170" version_string="1.3.1"><![CDATA[Onay bekleyenler Yapay Asistan sayfasında durur.]]></phrase>
-  <phrase title="option.tbAsEmin" version_id="1030170" version_string="1.3.1"><![CDATA[En az ne kadar emin olsun]]></phrase>
-  <phrase title="option_explain.tbAsEmin" version_id="1030170" version_string="1.3.1"><![CDATA[Altında kalırsa cevap yazmaz.]]></phrase>
-  <phrase title="option.tbAsResim" version_id="1030170" version_string="1.3.1"><![CDATA[Ekran görüntülerini okusun]]></phrase>
-  <phrase title="option_explain.tbAsResim" version_id="1030170" version_string="1.3.1"><![CDATA[Mesaja eklenen en çok iki resim.]]></phrase>
-  <phrase title="option.tbAsAra" version_id="1030170" version_string="1.3.1"><![CDATA[İnternette araştırsın]]></phrase>
-  <phrase title="option_explain.tbAsAra" version_id="1030170" version_string="1.3.1"><![CDATA[Vikipedi, GitHub sürümleri, Stack Exchange ve endoflife.date. Kullandığı kaynakları cevabın altına yazar.]]></phrase>
-  <phrase title="option.tbAsAd" version_id="1030170" version_string="1.3.1"><![CDATA[Asistanın adı]]></phrase>
-  <phrase title="option_explain.tbAsAd" version_id="1030170" version_string="1.3.1"><![CDATA[Üyelik gerekmez, cevaplarda bu ad yazar.]]></phrase>
-  <phrase title="option.tbAsHesap" version_id="1030170" version_string="1.3.1"><![CDATA[Üye hesabıyla yazsın (isteğe bağlı)]]></phrase>
-  <phrase title="option_explain.tbAsHesap" version_id="1030170" version_string="1.3.1"><![CDATA[Boş kalırsa yukarıdaki adla yazar.]]></phrase>
-  <phrase title="option.tbAsBolum" version_id="1030170" version_string="1.3.1"><![CDATA[Yalnız bu bölümler]]></phrase>
-  <phrase title="option_explain.tbAsBolum" version_id="1030170" version_string="1.3.1"><![CDATA[Bölüm numaraları, virgülle. Boşsa bütün bölümler.]]></phrase>
-  <phrase title="option.tbAsHaric" version_id="1030170" version_string="1.3.1"><![CDATA[Karışmayacağı bölümler]]></phrase>
-  <phrase title="option_explain.tbAsHaric" version_id="1030170" version_string="1.3.1"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
-  <phrase title="option.tbAsGunluk" version_id="1030170" version_string="1.3.1"><![CDATA[Günde en çok kaç cevap]]></phrase>
-  <phrase title="option_explain.tbAsGunluk" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="option.tbAsKonuSinir" version_id="1030170" version_string="1.3.1"><![CDATA[Bir konuda günde en çok kaç cevap]]></phrase>
-  <phrase title="option_explain.tbAsKonuSinir" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="option.tbAsKisiSinir" version_id="1030170" version_string="1.3.1"><![CDATA[Bir üyeye günde en çok kaç cevap]]></phrase>
-  <phrase title="option_explain.tbAsKisiSinir" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="option.tbAsDenet" version_id="1030170" version_string="1.3.1"><![CDATA[Yeni üyelerin mesajlarını denetlesin]]></phrase>
-  <phrase title="option_explain.tbAsDenet" version_id="1030170" version_string="1.3.1"><![CDATA[Reklam, hakaret ve zararlı paylaşımı yetkililere rapor eder. Mesajı silmez.]]></phrase>
-  <phrase title="option.tbAsDenetSinir" version_id="1030170" version_string="1.3.1"><![CDATA[Kaç mesaja kadar yeni üye sayılsın]]></phrase>
-  <phrase title="option_explain.tbAsDenetSinir" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="option.tbAsDenetEsik" version_id="1030170" version_string="1.3.1"><![CDATA[Rapor için en az puan]]></phrase>
-  <phrase title="option_explain.tbAsDenetEsik" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="option.tbAsModel" version_id="1030170" version_string="1.3.1"><![CDATA[Cevap modelleri]]></phrase>
-  <phrase title="option_explain.tbAsModel" version_id="1030170" version_string="1.3.1"><![CDATA[Sırayla denenir.]]></phrase>
-  <phrase title="option.tbAsDenetModel" version_id="1030170" version_string="1.3.1"><![CDATA[Denetim modelleri]]></phrase>
-  <phrase title="option_explain.tbAsDenetModel" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="admin_navigation.tbAsistan" version_id="1040270" version_string="1.4.2"><![CDATA[Yapay Asistan]]></phrase>
+  <phrase title="option_group.tbAsistan" version_id="1040270" version_string="1.4.2"><![CDATA[Tek Asistan]]></phrase>
+  <phrase title="option_group_description.tbAsistan" version_id="1040270" version_string="1.4.2"><![CDATA[Yapay zekâ yardımcısı. Cevapsız kalan sorulara forumun kendi konularına dayanarak cevap yazar, ekran görüntüsünü okur, adıyla çağrılınca devam eder ve yeni üyelerin reklam ya da hakaret içeren mesajlarını yetkililere bildirir.]]></phrase>
+  <phrase title="option.tbAsAcik" version_id="1040270" version_string="1.4.2"><![CDATA[Asistan açık olsun]]></phrase>
+  <phrase title="option_explain.tbAsAcik" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="option.tbAsAnahtar" version_id="1040270" version_string="1.4.2"><![CDATA[Asistanın kendi Gemini anahtarı]]></phrase>
+  <phrase title="option_explain.tbAsAnahtar" version_id="1040270" version_string="1.4.2"><![CDATA[Girilirse Asistan yalnız bunu kullanır, Konu Botu’nun günlük hakkından yemez. Boşsa ortak anahtar kullanılır.]]></phrase>
+  <phrase title="option.tbAsKonu" version_id="1040270" version_string="1.4.2"><![CDATA[Cevapsız sorulara cevap yazsın]]></phrase>
+  <phrase title="option_explain.tbAsKonu" version_id="1040270" version_string="1.4.2"><![CDATA[Yetkili üyelerin açtığı konulara yazmaz.]]></phrase>
+  <phrase title="option.tbAsBot" version_id="1040270" version_string="1.4.2"><![CDATA[Bot konularına hemen yorum yazsın]]></phrase>
+  <phrase title="option_explain.tbAsBot" version_id="1040270" version_string="1.4.2"><![CDATA[Konu Botu ve Tarihte Bugün konu açınca altına ek bilgi ve ilgili forum konularını yazar.]]></phrase>
+  <phrase title="option.tbAsBekle" version_id="1040270" version_string="1.4.2"><![CDATA[Kaç dakika beklesin]]></phrase>
+  <phrase title="option_explain.tbAsBekle" version_id="1040270" version_string="1.4.2"><![CDATA[Bu sürede bir üye cevap verirse asistan yazmaz.]]></phrase>
+  <phrase title="option.tbAsCagri" version_id="1040270" version_string="1.4.2"><![CDATA[Çağrılınca cevap versin]]></phrase>
+  <phrase title="option_explain.tbAsCagri" version_id="1040270" version_string="1.4.2"><![CDATA[Mesajda @ ile adı yazılırsa ya da cevabı alıntılanırsa.]]></phrase>
+  <phrase title="option.tbAsYayin" version_id="1040270" version_string="1.4.2"><![CDATA[Cevaplar]]></phrase>
+  <phrase title="option_explain.tbAsYayin" version_id="1040270" version_string="1.4.2"><![CDATA[Onay bekleyenler Yapay Asistan sayfasında durur.]]></phrase>
+  <phrase title="option.tbAsEmin" version_id="1040270" version_string="1.4.2"><![CDATA[En az ne kadar emin olsun]]></phrase>
+  <phrase title="option_explain.tbAsEmin" version_id="1040270" version_string="1.4.2"><![CDATA[Altında kalırsa cevap yazmaz.]]></phrase>
+  <phrase title="option.tbAsResim" version_id="1040270" version_string="1.4.2"><![CDATA[Ekran görüntülerini okusun]]></phrase>
+  <phrase title="option_explain.tbAsResim" version_id="1040270" version_string="1.4.2"><![CDATA[Mesaja eklenen en çok iki resim.]]></phrase>
+  <phrase title="option.tbAsAra" version_id="1040270" version_string="1.4.2"><![CDATA[İnternette araştırsın]]></phrase>
+  <phrase title="option_explain.tbAsAra" version_id="1040270" version_string="1.4.2"><![CDATA[Kendi arama motoruyla bütün internette arar, en uygun sayfaları okur. Gerekirse Vikipedi, GitHub ve Stack Exchange’e de bakar.]]></phrase>
+  <phrase title="option.tbAsGoogle" version_id="1040270" version_string="1.4.2"><![CDATA[Google araması anahtarı (isteğe bağlı)]]></phrase>
+  <phrase title="option_explain.tbAsGoogle" version_id="1040270" version_string="1.4.2"><![CDATA[serper.dev anahtarı girilirse Google sonuçlarına da bakar. Boşsa anahtarsız arama kullanılır.]]></phrase>
+  <phrase title="option.tbAsAd" version_id="1040270" version_string="1.4.2"><![CDATA[Asistanın adı]]></phrase>
+  <phrase title="option_explain.tbAsAd" version_id="1040270" version_string="1.4.2"><![CDATA[Üyelik gerekmez, cevaplarda bu ad yazar.]]></phrase>
+  <phrase title="option.tbAsHesap" version_id="1040270" version_string="1.4.2"><![CDATA[Üye hesabıyla yazsın (isteğe bağlı)]]></phrase>
+  <phrase title="option_explain.tbAsHesap" version_id="1040270" version_string="1.4.2"><![CDATA[Boş kalırsa yukarıdaki adla yazar.]]></phrase>
+  <phrase title="option.tbAsBolum" version_id="1040270" version_string="1.4.2"><![CDATA[Yalnız bu bölümler]]></phrase>
+  <phrase title="option_explain.tbAsBolum" version_id="1040270" version_string="1.4.2"><![CDATA[Bölüm numaraları, virgülle. Boşsa bütün bölümler.]]></phrase>
+  <phrase title="option.tbAsHaric" version_id="1040270" version_string="1.4.2"><![CDATA[Karışmayacağı bölümler]]></phrase>
+  <phrase title="option_explain.tbAsHaric" version_id="1040270" version_string="1.4.2"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
+  <phrase title="option.tbAsGunluk" version_id="1040270" version_string="1.4.2"><![CDATA[Günde en çok kaç cevap]]></phrase>
+  <phrase title="option_explain.tbAsGunluk" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="option.tbAsKonuSinir" version_id="1040270" version_string="1.4.2"><![CDATA[Bir konuda günde en çok kaç cevap]]></phrase>
+  <phrase title="option_explain.tbAsKonuSinir" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="option.tbAsKisiSinir" version_id="1040270" version_string="1.4.2"><![CDATA[Bir üyeye günde en çok kaç cevap]]></phrase>
+  <phrase title="option_explain.tbAsKisiSinir" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="option.tbAsDenet" version_id="1040270" version_string="1.4.2"><![CDATA[Yeni üyelerin mesajlarını denetlesin]]></phrase>
+  <phrase title="option_explain.tbAsDenet" version_id="1040270" version_string="1.4.2"><![CDATA[Reklam, hakaret ve zararlı paylaşımı yetkililere rapor eder. Mesajı silmez.]]></phrase>
+  <phrase title="option.tbAsDenetSinir" version_id="1040270" version_string="1.4.2"><![CDATA[Kaç mesaja kadar yeni üye sayılsın]]></phrase>
+  <phrase title="option_explain.tbAsDenetSinir" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="option.tbAsDenetEsik" version_id="1040270" version_string="1.4.2"><![CDATA[Rapor için en az puan]]></phrase>
+  <phrase title="option_explain.tbAsDenetEsik" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="option.tbAsModel" version_id="1040270" version_string="1.4.2"><![CDATA[Cevap modelleri]]></phrase>
+  <phrase title="option_explain.tbAsModel" version_id="1040270" version_string="1.4.2"><![CDATA[Sırayla denenir.]]></phrase>
+  <phrase title="option.tbAsDenetModel" version_id="1040270" version_string="1.4.2"><![CDATA[Denetim modelleri]]></phrase>
+  <phrase title="option_explain.tbAsDenetModel" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
 </phrases>

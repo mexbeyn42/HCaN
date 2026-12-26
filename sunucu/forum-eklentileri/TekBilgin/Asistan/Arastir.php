@@ -6,7 +6,7 @@ use GuzzleHttp\Promise\Utils;
 use TekBilgin\Bot\Gemini;
 
 /**
- * Cevaptan önce internette araştırma: Vikipedi (Türkçe, İngilizce), GitHub sürümleri ve hata kayıtları, Stack Exchange, endoflife.date.
+ * Cevaptan önce internette araştırma. Önce asistanın kendi araması (Ara); o yetmezse Vikipedi (Türkçe, İngilizce), GitHub sürümleri ve hata kayıtları, Stack Exchange, endoflife.date.
  * Hepsi herkese açık resmî arayüzlerdir, anahtar istemez. Dışarıya yalnız kısa arama sözcükleri gider,
  * üyenin yazısı ve adı gitmez. Bir kaynak açılmazsa onsuz devam edilir.
  */
@@ -16,6 +16,42 @@ class Arastir
 
 	/** @return array<int, array{ad:string,adres:string,metin:string}> */
 	public static function bul(string $baslik, string $mesaj, string $model = ''): array
+	{
+		// Selam ve teşekkür için aranmaz
+		if (mb_strlen($mesaj) < 60 && !Sira::soruMu($mesaj) && !Sira::soruMu($baslik))
+		{
+			return [];
+		}
+		$net = Ara::bul($baslik, $mesaj);
+		$depo = [];
+		foreach ($net AS $x)
+		{
+			if (preg_match('~^https://github\.com/([\w.-]+/[\w.-]+)~', $x['adres'], $m))
+			{
+				$depo = self::surumler($m[1]);
+				break;
+			}
+		}
+		// Kendi araması yettiyse yapay zekâya arama sözcüğü sorulmaz; sürüm sorusunda resmî kayıtlara da bakılır
+		if (count($net) >= 2 && ($depo || !preg_match('~sürüm|surum|güncel|guncel|version|kaç çıktı|destek sonu~iu', $baslik . ' ' . $mesaj)))
+		{
+			return array_merge($depo, $net);
+		}
+		return array_merge($depo, self::resmi($baslik, $mesaj, $model), $net);
+	}
+
+	protected static function surumler(string $depo): array
+	{
+		$m = '';
+		foreach (self::cek(['s' => "https://api.github.com/repos/$depo/releases?per_page=4"])['s'] AS $n => $x)
+		{
+			$m .= !empty($x['tag_name']) ? "\n- {$x['tag_name']}, " . substr((string) $x['published_at'], 0, 10) . (empty($x['prerelease']) ? '' : ', ön sürüm') . ($n < 2 ? ': ' . self::kirp((string) ($x['body'] ?? ''), 900) : '') : '';
+		}
+		return $m !== '' ? [['ad' => "GitHub: $depo", 'adres' => "https://github.com/$depo/releases", 'metin' => "Sürümler (en yeni üstte):$m"]] : [];
+	}
+
+	/** Vikipedi, GitHub, Stack Exchange ve endoflife.date: hangisine ne sorulacağını model seçer */
+	protected static function resmi(string $baslik, string $mesaj, string $model): array
 	{
 		$plan = self::plan($baslik, $mesaj, $model);
 		if (!$plan || empty($plan['gerek']))

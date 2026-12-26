@@ -461,7 +461,8 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
     ('tbAsYayin', 'radio', 'string', 'oto', 'oto=Hemen yayınlansın\nonay=Önce ben onaylayayım', 'Cevaplar', 'Onay bekleyenler Yapay Asistan sayfasında durur.'),
     ('tbAsEmin', 'spinbox', 'positive_integer', '65', 'min=0\nmax=100', 'En az ne kadar emin olsun', 'Altında kalırsa cevap yazmaz.'),
     ('tbAsResim', 'onoff', 'boolean', '1', '', 'Ekran görüntülerini okusun', 'Mesaja eklenen en çok iki resim.'),
-    ('tbAsAra', 'onoff', 'boolean', '1', '', 'İnternette araştırsın', 'Vikipedi, GitHub sürümleri, Stack Exchange ve endoflife.date. Kullandığı kaynakları cevabın altına yazar.'),
+    ('tbAsAra', 'onoff', 'boolean', '1', '', 'İnternette araştırsın', 'Kendi arama motoruyla bütün internette arar, en uygun sayfaları okur. Gerekirse Vikipedi, GitHub ve Stack Exchange’e de bakar.'),
+    ('tbAsGoogle', 'textbox', 'string', '', '', 'Google araması anahtarı (isteğe bağlı)', 'serper.dev anahtarı girilirse Google sonuçlarına da bakar. Boşsa anahtarsız arama kullanılır.'),
     ('tbAsAd', 'textbox', 'string', 'Tek Asistan', '', 'Asistanın adı', 'Üyelik gerekmez, cevaplarda bu ad yazar.'),
     ('tbAsHesap', 'username', 'string', '', '', 'Üye hesabıyla yazsın (isteğe bağlı)', 'Boş kalırsa yukarıdaki adla yazar.'),
     ('tbAsBolum', 'textbox', 'string', '', '', 'Yalnız bu bölümler', 'Bölüm numaraları, virgülle. Boşsa bütün bölümler.'),
@@ -475,7 +476,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
     ('tbAsModel', 'textbox', 'string', 'gemini-3.5-flash, gemini-3.5-flash-lite', '', 'Cevap modelleri', 'Sırayla denenir.'),
     ('tbAsDenetModel', 'textbox', 'string', 'gemini-3.5-flash-lite, gemini-3.5-flash', '', 'Denetim modelleri', '')])
 E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, Yardım ve Çözüldü ön ekleri. Konu sahibi tek düğmeyle ya da sorununun bittiğini yazarak konuyu çözüldü yapar. Açık, çözülen ve toplam konular Destek Merkezi kutusunda görünür. Tek Asistan bu bölümlerdeki her soruya bakar.', simge='fa-life-ring', renk=('life-buoy', '#1b7a2b'),
-  dinle='sablon', dinle2=[('entity_post_save', 'konu', 'XF\\Entity\\Thread'), ('entity_post_delete', 'konuSil', 'XF\\Entity\\Thread')], sab=['tb_destek.html', 'tb_destek.less'],
+  dinle='sablon', dinle2=[('entity_post_save', 'konu', 'XF\\Entity\\Thread'), ('entity_post_delete', 'konuSil', 'XF\\Entity\\Thread')], sab=['tb_destek.html', 'tb_destek.less', 'alert_thread_tb_destek_cozuldu.html', 'alert_thread_tb_destek_bak.html', 'push_thread_tb_destek_cozuldu.html', 'push_thread_tb_destek_bak.html'], cron=('tbDestek', 'TekBilgin\\Destek\\Cron', 'saat', 27),
   rota=[('public', 'tb-destek', ':int<thread_id,title>/', 'TekBilgin\\Destek:Destek', 'forums')],
   deg=[deg('tb_destek_ana', 'forum_overview_wrapper', '<xf:ad position="forum_overview_bottom" />', '<xf:if is="$xf.options.tbDsAna"><xf:macro id="tb_destek::kutu" /></xf:if>\n<xf:ad position="forum_overview_bottom" />', 'str_replace', 1000),
        deg('tb_destek_bolum', 'forum_view', '<xf:ad position="forum_view_below_thread_list" arg-forum="{$forum}" />', '<xf:if is="tb_destek_mi($forum.node_id)"><xf:macro id="tb_destek::kutu" /></xf:if>\n<xf:ad position="forum_view_below_thread_list" arg-forum="{$forum}" />', 'str_replace', 1000),
@@ -485,11 +486,12 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
     ('tbDsAsistan', 'onoff', 'boolean', '1', '', 'Tek Asistan bu bölümlere baksın', 'Her soruya cevap yazar, konu sahibi yazdıkça devam eder, sorun bitince konuyu çözüldü yapar.'),
     ('tbDsBekle', 'spinbox', 'positive_integer', '2', 'min=0\nmax=1440', 'Asistan kaç dakika beklesin', 'Bu sürede bir üye cevap verirse asistan yazmaz.'),
     ('tbDsAna', 'onoff', 'boolean', '1', '', 'Destek Merkezi forum ana sayfasında da çıksın', 'Destek bölümlerinin altında her zaman çıkar.'),
+    ('tbDsBildir', 'textbox', 'string', '1', '', 'Bildirim gidecek üyeler', 'Asistan konuyu çözüldü yapınca ya da çözülmüş görünce haber verilir. Üye numaraları, virgülle; boşsa bildirim gitmez.'),
     ('tbDsOnek', 'textbox', 'string', '', '', 'Ön ek numaraları', 'Kurulumda kendiliğinden yazılır, değiştirmeyin.')])
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1000170, '1.0.1'), 'Tema': (1092070, '1.9.20'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1030170, '1.3.1'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1010170, '1.1.1'), 'Tema': (1092070, '1.9.20'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1040270, '1.4.2'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
@@ -528,7 +530,7 @@ for a, e in E.items():
         g = 'tb' + a; veri('option_groups', [f'  <group group_id="{g}" icon="{e["simge"]}" display_order="5010" debug_only="0"/>']); soz['option_group.' + g] = e['ad']; soz['option_group_description.' + g] = e['ac']
         veri('options', [f'  <option option_id="{i}" edit_format="{b}" data_type="{t}"{DENET.get(i, "")} advanced="0">\n    <default_value>{d}</default_value>' + (f'\n    <edit_format_params>{p}</edit_format_params>' if p else '') + f'\n    <relation group_id="{g}" display_order="{(n + 1) * 10}"/>\n  </option>' for n, (i, b, t, d, p, _, _) in enumerate(e['ayar'])])
         for i, _, _, _, _, ad, ac in e['ayar']: soz['option.' + i] = ad; soz['option_explain.' + i] = ac
-    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': önden çeviri' if a == 'Dil' else ': saat denetimi' if a in ('Bot', 'Backlink', 'Tarih') else ': saatlik sayım')
+    if 'cron' in e: soz['cron_entry.' + e['cron'][0]] = e['ad'] + (': önden çeviri' if a == 'Dil' else ': saat denetimi' if a in ('Bot', 'Backlink', 'Tarih') else ': konu takibi' if a == 'Destek' else ': saatlik sayım')
     veri('phrases', [f'  <phrase title="{k}" {surum}>{cd(v)}</phrase>' for k, v in soz.items()])
     if ZIP:
         os.makedirs(ZIP, exist_ok=True)
