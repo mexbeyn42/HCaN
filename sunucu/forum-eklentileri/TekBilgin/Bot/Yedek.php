@@ -10,7 +10,7 @@ class Yedek
 {
 	/** ad => [ayar, adres, varsayılan modeller, tek istekte en çok jeton] */
 	protected const SERVIS = [
-		'openrouter' => ['tbKbOpenRouter', 'https://openrouter.ai/api/v1/chat/completions', 'z-ai/glm-5.3:free, prime-intellect/intellect-4:free, google/gemma-4-31b-it:free', 200000],
+		'openrouter' => ['tbKbOpenRouter', 'https://openrouter.ai/api/v1/chat/completions', 'z-ai/glm-5.3:free, prime-intellect/intellect-4:free, particle-ai/particle-1:free, google/gemma-4-31b-it:free', 200000],
 		'zai' => ['tbKbZai', 'https://api.z.ai/api/paas/v4/chat/completions', 'glm-4.7-flash', 120000],
 		'cloudflare' => ['tbKbCloudflare', 'https://api.cloudflare.com/client/v4/accounts/{hesap}/ai/v1/chat/completions', '@cf/google/gemma-4-26b-a4b-it, @cf/openai/gpt-oss-120b', 60000],
 		'groq' => ['tbKbGroq', 'https://api.groq.com/openai/v1/chat/completions', 'openai/gpt-oss-120b, qwen/qwen3.8-27b', 7500],
@@ -93,7 +93,9 @@ class Yedek
 		}
 		if ($kod !== 200)
 		{
-			return [null, "$kod $h"];
+			// Ortak havuzun anlık yoğunluğu günlük hakkın bitmesi değildir, kısa sürede açılır
+			$yogun = $kod >= 500 || ($j['error']['metadata']['limit_source'] ?? '') === 'upstream_provider_shared_pool';
+			return [null, $yogun ? "$kod yoğun" : "$kod $h"];
 		}
 		$t = (string) ($j['choices'][0]['message']['content'] ?? '');
 		$t = preg_replace('~<think>.*?</think>~s', '', $t);

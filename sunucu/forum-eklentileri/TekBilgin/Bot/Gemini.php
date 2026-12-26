@@ -22,14 +22,14 @@ class Gemini
 	/** @return array{0:?array,1:string} çözülmüş JSON ve hata yazısı */
 	public static function yazi(string $talimat, string $istek, array $sema, array $ek = [], string $model = ''): array
 	{
-		$hata = 'Model yok';
+		$hata = [];
 		$bas = microtime(true);
 		foreach (self::sira(self::modeller($model), !$ek) AS $m)
 		{
 			$bekle = self::kota($m);
 			if ($bekle > time())
 			{
-				$hata = "$m: kota dolu";
+				$hata[] = "$m: " . ($bekle - time() < 200 ? 'yoğun' : 'kota dolu');
 				continue;
 			}
 			if (Yedek::mi($m))
@@ -40,10 +40,10 @@ class Gemini
 					$v['_model'] = substr($m, strpos($m, ':') + 1);
 					return [$v, ''];
 				}
-				$hata = "$m: $h";
+				$hata[] = "$m: $h";
 				if (strpos($h, '429') === 0 || strpos($h, '402') === 0)
 				{
-					self::kota($m, time() + 900);
+					self::kota($m, time() + (strpos($h, 'yoğun') !== false ? 150 : 900));
 				}
 				if (microtime(true) - $bas > 60)
 				{
@@ -77,7 +77,7 @@ class Gemini
 				}
 				$h = 'yanıt yarım kaldı (' . ($j['candidates'][0]['finishReason'] ?? $j['promptFeedback']['blockReason'] ?? '?') . ')';
 			}
-			$hata = "$m: $kod $h";
+			$hata[] = "$m: $kod $h";
 			if ($kod === 429)
 			{
 				self::kota($m, time() + 600);
@@ -87,7 +87,7 @@ class Gemini
 				break;
 			}
 		}
-		return [null, $hata];
+		return [null, mb_substr(implode(' · ', $hata) ?: 'Model yok', 0, 420)];
 	}
 
 	/** @return ?string resim dosyasının içeriği; kota yoksa null */

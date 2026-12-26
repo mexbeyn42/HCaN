@@ -276,7 +276,9 @@ class Islem
 		{
 			return ['asama' => 'atlandi', 'bilgi' => 'Bir buçuk gün boyunca yapay zekâ hakkı açılmadı'];
 		}
-		return ['bekle' => $kota ? 2400 : $sn, 'bilgi' => ($kota ? 'Güçlü modellerin günlük hakkı bekleniyor' : 'Yapay zekâ yanıt vermedi, yeniden denenecek') . " ($h)"] + ($kota ? ['deneme' => (int) $is['deneme']] : []);
+		// Biri yalnız yoğunsa birazdan açılabilir; hepsinin hakkı bittiyse daha seyrek sorulur
+		$sure = !$kota ? $sn : (preg_match('~yoğun|503~u', $h) ? 600 : 2400);
+		return ['bekle' => $sure, 'bilgi' => ($kota ? 'Güçlü modeller bekleniyor' : 'Yapay zekâ yanıt vermedi, yeniden denenecek') . " ($h)"] + ($kota ? ['deneme' => (int) $is['deneme']] : []);
 	}
 
 	protected static function enAz(): int
