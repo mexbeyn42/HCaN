@@ -366,11 +366,22 @@ function rozetler(string $kosul, mixed ...$p): array {
         (select count(*) from {sonuc} s where s.uye = t.id) as test, (select count(*) from {bag} b where b.takipci = t.id or b.ogrenci = t.id) as bag
         from {uye} t left join (select uye, sum(sn) as sn, sum(dinle) as dinle, sum(soru) as soru, count(*) as gun from {gun} group by uye) g on g.uye = t.id where $kosul", ...$p), 'sahip', 'konu oyun galip cesit sn dinle cevap gun test bag');
 }
+function rozetTop(array $s): int { return intdiv($s['sn'], 60) + intdiv($s['dinle'], 60) + $s['cevap'] + $s['test'] * 20 + $s['konu'] * 10 + $s['gun'] * 15 + $s['oyun'] * 2 + $s['galip'] * 5; }
+/** On rozetin düzeyi (0-4), rozet.js FAAL sırasıyla. Eşikler orada da aynı olmalı (yama.js). */
+function rozetDuzey(array $s): string {
+    $e = [[$s['test'], 1, 10, 50, 150], [$s['cevap'], 50, 500, 2000, 6000], [intdiv($s['dinle'], 60), 10, 60, 300, 900], [$s['konu'], 5, 25, 100, 250], [intdiv($s['sn'], 60), 30, 300, 1500, 6000], [$s['gun'], 3, 15, 60, 180], [$s['bag'], 1, 3, 10, 25], [$s['oyun'], 5, 50, 200, 600], [$s['galip'], 1, 20, 100, 300], [$s['cesit'], 3, 10, 20, 24]];
+    return implode('', array_map(fn($x) => count(array_filter(array_slice($x, 1), fn($y) => $x[0] >= $y)), $e));
+}
+/** Herkese aynı giden, ağır sorgulu cevaplar için kısa süreli saklama (sunucunun geçici klasörü; dışarıdan açılmaz). */
+function saklaAl(string $ad, int $sn, callable $f): array {
+    $d = sys_get_temp_dir() . '/bilgin-' . $ad . '-' . substr(hash('sha256', __DIR__), 0, 16) . '.json';
+    if (is_file($d) && @filemtime($d) > time() - $sn && is_array($j = json_decode((string) @file_get_contents($d), true))) return $j;
+    $j = $f(); $g = @tempnam(dirname($d), 'blg'); if ($g !== false) { @file_put_contents($g, json_encode($j)); @chmod($g, 0600); @rename($g, $d); } return $j;
+}
 function emir_rozet(string $i, array $v): mixed {
     $u = etkin();
-    // Herkes yalnızca puanı görür; çalışma ayrıntıları gönderilmez.
-    if ($i === 'hepsi') return ['l' => array_map(fn($s) => ['id' => $s['id'], 'rol' => $s['rol'], 'sahip' => $s['sahip'],
-        'puan' => intdiv($s['sn'], 60) + intdiv($s['dinle'], 60) + $s['cevap'] + $s['test'] * 20 + $s['konu'] * 10 + $s['gun'] * 15 + $s['oyun'] * 2 + $s['galip'] * 5], rozetler("t.durum = 'etkin'"))];
+    // Herkes yalnızca puanı ve rozet düzeylerini görür; çalışma ayrıntıları gönderilmez. Liste herkese aynıdır, iki dakika saklanır.
+    if ($i === 'hepsi') return ['l' => saklaAl('rozet', 120, fn() => array_map(fn($s) => ['id' => $s['id'], 'rol' => $s['rol'], 'sahip' => $s['sahip'], 'puan' => rozetTop($s), 'd' => rozetDuzey($s)], rozetler("t.durum = 'etkin'")))];
     $kim = no($v) ?? $u['id'];
     if (!($kim === $u['id'] || $u['rol'] === 'yonetici' || bagliMi($u['id'], $kim))) yetkisiz('Bu bilgileri görme yetkin yok.');
     $r = rozetler('t.id = ?', $kim)[0] ?? null; if (!$r) return nesne(); unset($r['id']); return $r;

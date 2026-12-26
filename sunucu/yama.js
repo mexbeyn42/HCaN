@@ -180,7 +180,14 @@ async function ayrintiS(e) {
 ]);
 
 // ---- Cihazda saklanan sayfa kopyaları: düzen değişti, eski kopya yeni stille gösterilmesin
-for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana3", 1], ["bilgin-sayfa", "bilgin-sayfa3", 1]]);
+for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana4", 1], ["bilgin-sayfa", "bilgin-sayfa4", 1]]);
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'"; let h = oku("index.html"), n = 0;
-  for (const [, e] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)]) if (/bilgin-(ana|sayfa)\b/.test(e)) { const y = e.replace(/bilgin-(ana|sayfa)\b/g, (x, a) => `bilgin-${a}3`); if (!h.includes(oz(e))) throw new Error("index.html: saklanan sayfa betiği"); h = h.replace(e, () => y).replace(oz(e), () => oz(y)); n++; }
+  for (const [, e] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)]) if (/bilgin-(ana|sayfa)\b/.test(e)) { const y = e.replace(/bilgin-(ana|sayfa)\b/g, (x, a) => `bilgin-${a}4`); if (!h.includes(oz(e))) throw new Error("index.html: saklanan sayfa betiği"); h = h.replace(e, () => y).replace(oz(e), () => oz(y)); n++; }
   if (!n) throw new Error("index.html: saklanan sayfa betiği yok"); yaz("index.html", h); }
+
+// ---- Rütbe ve rozetler forumdaki gibi (rutbe.js)
+yama("rozet.js", [["m => m.test, [1, 10, 50]", "m => m.test, [1, 10, 50, 150]"], ["m => m.cevap, [50, 500, 2000]", "m => m.cevap, [50, 500, 2000, 6000]"], ["[10, 60, 300]]", "[10, 60, 300, 900]]"], ["m => m.konu, [5, 25, 100]", "m => m.konu, [5, 25, 100, 250]"], ["[30, 300, 1500]]", "[30, 300, 1500, 6000]]"], ["m => m.gun, [3, 15, 60]", "m => m.gun, [3, 15, 60, 180]"], ["m => m.bag, [1, 3, 10]", "m => m.bag, [1, 3, 10, 25]"], ["m => m.oyun, [5, 50, 200]", "m => m.oyun, [5, 50, 200, 600]"], ["m => m.galip, [1, 20, 100]", "m => m.galip, [1, 20, 100, 300]"], ["m => m.cesit, [3, 10, 20]", "m => m.cesit, [3, 10, 20, 24]"],
+  ["herkes = {}; for (const x of j.l)", "const bn = herkes[App.uye?.id]; herkes = {}; for (const x of j.l)"], ["App.uye) return; herkesZaman = Date.now();", "App.uye) return; herkesZaman = Date.now(); const uy = App.uye.id;"], ["herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol];", "herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol, x.d, +x.puan]; if (bn?.[4] > herkes[uy]?.[4]) herkes[uy] = bn;"], ["avatarlar(); } catch {}\n}", "avatarlar(); App.rozetTaze(); } catch {}\n}"]]);
+ara("rozet.js", "async function profilRozet(el, id) {", "// ---- Giriş cihazı", fs.readFileSync(path.join(__dirname, "rutbe.js"), "utf8"));
+yama("profil.js", [["let p; try { p = await rpc(\"emir_profil\", \"al\", { id });", "App.profilOn?.(id || App.uye.id); let p; try { p = await rpc(\"emir_profil\", \"al\", { id });"]]);
+yama("profil.js", [[".filter(o => o[0] === k).slice(0, 1).map(", ".filter(o => o[0] === k).slice(0, 2).map("]]);

@@ -50,7 +50,7 @@ function yorumDuz(array $l, array $u): array {
     }
     return $c;
 }
-function rozetPuan(string $kim): int { $s = rozetler('t.id = ?', $kim)[0] ?? null; return $s ? intdiv($s['sn'], 60) + intdiv($s['dinle'], 60) + $s['cevap'] + $s['test'] * 20 + $s['konu'] * 10 + $s['gun'] * 15 + $s['oyun'] * 2 + $s['galip'] * 5 : 0; }
+function rozetPuan(string $kim): int { $s = rozetler('t.id = ?', $kim)[0] ?? null; return $s ? rozetTop($s) : 0; }
 function yorumBir(int $n): array { $r = satir('select id, uye, konu, metin, zaman, durum, ust from {yorum} where id = ?', $n); if (!$r) throw new Hata('Yorum bulunamadı. Silinmiş olabilir.'); return $r; }
 
 function emir_yorum(string $i, array $v): mixed {
