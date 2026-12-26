@@ -55,8 +55,8 @@ class Ara
 		$sor = fn(string $u, string $arac, array $g) => $c->postAsync($u, $ayar + ['headers' => ['Accept' => 'application/json, text/event-stream', 'User-Agent' => 'forum-assistant/1.0'],
 			'json' => ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call', 'params' => ['name' => $arac, 'arguments' => $g]]]);
 		$is = [
-			'exa' => $sor('https://mcp.exa.ai/mcp', 'web_search_exa', ['query' => $q, 'objective' => 'Pages that explain how to solve this device or software problem; official pages and technical forums first.', 'numResults' => 5]),
-			'you' => $sor('https://api.you.com/mcp/free', 'you-search', ['query' => $q, 'count' => 8]),
+			'exa' => $sor('https://mcp.exa.ai/mcp', 'web_search_exa', ['query' => $q, 'objective' => 'Pages that explain how to solve this device or software problem; official pages and technical forums first.', 'numResults' => $boy > 3000 ? 10 : 5]),
+			'you' => $sor('https://api.you.com/mcp/free', 'you-search', ['query' => $q, 'count' => $boy > 3000 ? 15 : 8]),
 		];
 		$a = trim((string) (\XF::options()->tbAsGoogle ?? ''));
 		if ($a !== '')
@@ -97,13 +97,27 @@ class Ara
 			$ekle((string) ($x['title'] ?? ''), (string) ($x['url'] ?? ''), implode("\n", array_unique(array_merge([(string) ($x['description'] ?? '')], array_map('strval', $x['snippets'] ?? [])))), substr((string) ($x['page_age'] ?? ''), 0, 10), $n);
 		}
 		uasort($l, fn($x, $z) => $z['puan'] <=> $x['puan']);
-		$l = array_slice(array_values($l), 0, $en);
+		if ($boy > 3000)
+		{
+			// Uzun yazı tek siteye dayanmasın: her siteden en çok iki sayfa, açılmayanlara karşı birkaç yedek
+			$ev = [];
+			$l = array_filter($l, function ($x) use (&$ev)
+			{
+				$h = preg_replace('~^www\.~', '', strtolower((string) parse_url($x['adres'], PHP_URL_HOST)));
+				return ($ev[$h] = ($ev[$h] ?? 0) + 1) <= 2;
+			});
+		}
+		$l = array_slice(array_values($l), 0, $boy > 3000 ? $en + 3 : $en);
 		// İçeriği az gelen ilk iki sayfa açılıp okunur; uzun yazı için üç sayfa
-		$ac = array_slice(array_filter($l, fn($x) => mb_strlen($x['metin']) < ($boy > 3000 ? 2500 : 700)), 0, $boy > 3000 ? 3 : 2, true);
+		$ac = array_slice(array_filter($l, fn($x) => mb_strlen($x['metin']) < ($boy > 3000 ? 2500 : 700)), 0, $boy > 3000 ? 6 : 2, true);
 		foreach (self::oku(array_map(fn($x) => $x['adres'], $ac)) AS $n => $html)
 		{
 			$m = self::bolumler($html, $soz, $boy);
 			$l[$n]['metin'] = mb_strlen($m) > mb_strlen($l[$n]['metin']) || ($m !== '' && $boy <= 3000) ? $m : $l[$n]['metin'];
+		}
+		if ($boy > 3000)
+		{
+			$l = array_slice(array_values(array_filter($l, fn($x) => mb_strlen($x['metin']) > 200)), 0, $en);
 		}
 		return array_map(fn($x) => ['ad' => html_entity_decode($x['ad'], ENT_QUOTES) . ' (' . parse_url($x['adres'], PHP_URL_HOST) . ($x['gun'] !== '' ? ', ' . $x['gun'] : '') . ')', 'adres' => $x['adres'], 'metin' => mb_substr(html_entity_decode(strip_tags($x['metin']), ENT_QUOTES), 0, $boy)], $l);
 	}
