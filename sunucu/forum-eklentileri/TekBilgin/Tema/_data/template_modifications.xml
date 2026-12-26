@@ -267,6 +267,11 @@ $1]]></replace>
     <find><![CDATA[#<div class="blockMessage blockMessage--none">\s*<xf:macro id="share_page_macros::buttons"[^>]*/>\s*</div>#]]></find>
     <replace><![CDATA[]]></replace>
   </modification>
+  <modification type="public" template="member_view" modification_key="tb_foto" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:include template="tb_foto" />
+]]></replace>
+  </modification>
   <modification type="public" template="thread_view" modification_key="tb_etiket_yeri" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<xf:if is="\$xf\.options\.enableTagging AND \(\$thread\.canEditTags\(\) OR \$thread\.tags\)">\s*)<li>(\s*<xf:macro id="tag_macros::list".*?/>\s*)</li>#s]]></find>
     <replace><![CDATA[$1<details class="tbt"><summary><h2><xf:macro id="tb_tema_ek::ikon" arg-ad="etiket" />Anahtar kelimeler</h2><span class="tbt-k" aria-hidden="true"></span></summary>$2</details>]]></replace>

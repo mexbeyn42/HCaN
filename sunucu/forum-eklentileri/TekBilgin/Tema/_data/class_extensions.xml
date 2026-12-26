@@ -2,4 +2,7 @@
 <class_extensions>
   <extension from_class="XF\Entity\Forum" to_class="TekBilgin\Tema\XF\Entity\Forum" execute_order="10" active="1"/>
   <extension from_class="XF\ControllerPlugin\LoginPlugin" to_class="TekBilgin\Tema\XF\ControllerPlugin\LoginPlugin" execute_order="10" active="1"/>
+  <extension from_class="XF\ConnectedAccount\ProviderData\GoogleProviderData" to_class="TekBilgin\Tema\XF\ConnectedAccount\ProviderData\GoogleProviderData" execute_order="10" active="1"/>
+  <extension from_class="XF\ConnectedAccount\ProviderData\FacebookProviderData" to_class="TekBilgin\Tema\XF\ConnectedAccount\ProviderData\FacebookProviderData" execute_order="10" active="1"/>
+  <extension from_class="XF\Repository\ConnectedAccountRepository" to_class="TekBilgin\Tema\XF\Repository\ConnectedAccountRepository" execute_order="10" active="1"/>
 </class_extensions>

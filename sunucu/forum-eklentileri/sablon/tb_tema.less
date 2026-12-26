@@ -367,3 +367,7 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 }
 @keyframes tb-cevrimici { 0% { transform: scale(1); opacity: .65; } 60%, 100% { transform: scale(2.3); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .message .message-avatar-online:after { animation: none !important; } }
+// Profil resmi büyük açılır; küçük kalmış resim de ekrana göre büyür
+.tbfo { max-width: none; padding: 0; border: 0; background: none; outline: 0; &::backdrop { background: rgba(8,12,20,.86); } button { display: block; padding: 0; border: 0; outline: 0; background: none; color: #fff; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; } img { display: block; width: ~"min(92vw, 80vh, 480px)"; height: auto; border-radius: 8px; background: #fff; } span { display: block; padding: 10px 4px 0; text-align: center; overflow-wrap: anywhere; } }
+// Alıntı 28 satırı geçerse daralır. Bağlantı 28. satırın hizasındadır; kısa alıntıda kutunun dışında kaldığı için hiç görünmez
+.bbCodeBlock--expandable { .bbCodeBlock-expandContent { max-height: 42em; max-height: 28lh; } &.is-expanded .bbCodeBlock-expandContent { max-height: none; } .bbCodeBlock-expandLink { top: ~"calc(42em - 60px)"; top: ~"calc(28lh - 60px)"; bottom: auto; height: 76px; } }

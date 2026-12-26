@@ -21,12 +21,12 @@ echo tkb_iz();
 <footer class="ty-s">
 <div class="ty-d"><button type="button" class="ty-beg" aria-pressed="false"><?php echo tkb_simge( 'kalp' ); ?><span>Beğen</span> <b><?php echo tkb_sayi( (int) get_post_meta( $p->ID, 'tkb_begeni', true ) ); ?></b></button><button type="button" class="ty-pay" aria-expanded="false" aria-controls="ty-pay"><?php echo tkb_simge( 'paylas' ); ?>Paylaş</button></div>
 <div id="ty-pay" class="ty-pl" hidden><?php echo tkb_paylas( $url, $ad ); ?><button type="button" data-kopya="<?php echo esc_url( $url ); ?>">Bağlantıyı kopyala</button></div>
-<?php $e = get_the_tags(); if ( $e ) : ?><div class="ty-e" aria-label="Etiketler"><?php foreach ( array_slice( $e, 0, 12 ) as $t ) : ?><a href="<?php echo esc_url( get_tag_link( $t ) ); ?>"><?php echo esc_html( $t->name ); ?></a><?php endforeach; ?></div><?php endif; ?>
 </footer>
 </div>
 </article>
 <?php echo tkb_reklam( 'coklu', 'yazialt' ); ?>
 <?php $say = (int) tkb_ayar( 'benzer' ); if ( $ben && $say ) : ?><section class="tbk"><div class="tbk-b"><h2>Benzer yazılar</h2></div><?php echo tkb_liste( array_slice( array_slice( $ben, 1 ) ?: $ben, 0, $say ), true, false ); ?></section><?php endif; ?>
+<?php $e = get_the_tags(); if ( $e ) : ?><details class="tbt"><summary><h2><?php echo tkb_simge( 'etiket' ); ?>Anahtar kelimeler</h2><span class="tbt-k" aria-hidden="true"></span></summary><div class="tbt-l"><?php foreach ( array_slice( $e, 0, 12 ) as $t ) : ?><a href="<?php echo esc_url( get_tag_link( $t ) ); ?>"><?php echo esc_html( $t->name ); ?></a><?php endforeach; ?></div></details><?php endif; ?>
 <?php if ( comments_open() || get_comments_number() ) { comments_template(); } ?>
 </div>
 <?php tkb_yan(); ?>
