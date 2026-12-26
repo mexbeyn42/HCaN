@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_vitrin" version_id="1070570" version_string="1.7.5"><![CDATA[<xf:macro id="kutu" arg-yer="">
+  <template type="public" title="tb_vitrin" version_id="1070670" version_string="1.7.6"><![CDATA[<xf:macro id="kutu" arg-yer="">
 <xf:if is="$xf.options.tbVitrinSayfa == 'hepsi' || $xf.reply.template == 'forum_list'"><xf:set var="$tbV" value="{{ tb_vitrin($yer) }}" /></xf:if>
 <xf:if is="$tbV.sekme">
 <xf:css src="tb_vitrin.less" />
@@ -36,7 +36,7 @@
 </xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_vitrin_liste" version_id="1070570" version_string="1.7.5"><![CDATA[<xf:macro id="satirlar" arg-s="!" arg-l="!">
+  <template type="public" title="tb_vitrin_liste" version_id="1070670" version_string="1.7.6"><![CDATA[<xf:macro id="satirlar" arg-s="!" arg-l="!">
 <xf:set var="$uye" value="{{ in_array($s.tur, ['uye_mesaj', 'uye_tepki', 'uye_ay', 'uye_yeni']) }}" />
 <xf:if is="$l is empty">
 	<div class="tbv-bos">Burada henüz bir şey yok.</div>
@@ -83,9 +83,9 @@
 </xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_vitrin_yanit" version_id="1070570" version_string="1.7.5"><![CDATA[<xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$l}" />
+  <template type="public" title="tb_vitrin_yanit" version_id="1070670" version_string="1.7.6"><![CDATA[<xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$l}" />
 ]]></template>
-  <template type="public" title="tb_vitrin.less" version_id="1070570" version_string="1.7.5"><![CDATA[// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
+  <template type="public" title="tb_vitrin.less" version_id="1070670" version_string="1.7.6"><![CDATA[// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
 // Sekmeler gerçek düğme; tarayıcının düğme görünümü sıfırlanır
 .tbv-s button.tabs-tab { appearance: none; margin: 0; border-top: 0; border-left: 0; border-radius: 0; background: none; font-family: inherit; font-weight: inherit; line-height: inherit; text-rendering: inherit; }
 .tbv {
@@ -152,7 +152,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 .tbv-l > li.tbv-bar--normal { --b: #2b86c8; }
 .tbv-l > li.is-sabit { box-shadow: inset 4px 0 0 @xf-tbTuruncu; }
 ]]></template>
-  <template type="admin" title="tb_vitrin_yonet" version_id="1070570" version_string="1.7.5"><![CDATA[<xf:title>Vitrin</xf:title>
+  <template type="admin" title="tb_vitrin_yonet" version_id="1070670" version_string="1.7.6"><![CDATA[<xf:title>Vitrin</xf:title>
 <xf:pageaction>
 	<div class="buttonGroup">
 		<xf:button href="{{ link('tb-vitrin/add') }}" icon="add" overlay="true">Sekme ekle</xf:button>
@@ -191,7 +191,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 	<div class="blockMessage">Sekme yok. "Sekme ekle" ile başla.</div>
 </xf:if>
 ]]></template>
-  <template type="admin" title="tb_vitrin_tur" version_id="1070570" version_string="1.7.5"><![CDATA[<xf:title>Sekme ekle</xf:title>
+  <template type="admin" title="tb_vitrin_tur" version_id="1070670" version_string="1.7.6"><![CDATA[<xf:title>Sekme ekle</xf:title>
 <div class="block">
 	<div class="block-container">
 		<ul class="block-body">
@@ -202,7 +202,7 @@ html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4;
 	</div>
 </div>
 ]]></template>
-  <template type="admin" title="tb_vitrin_duzenle" version_id="1070570" version_string="1.7.5"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Sekme ekle' : 'Sekmeyi düzenle: ' . $s.baslik }}</xf:title>
+  <template type="admin" title="tb_vitrin_duzenle" version_id="1070670" version_string="1.7.6"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Sekme ekle' : 'Sekmeyi düzenle: ' . $s.baslik }}</xf:title>
 <xf:pageaction if="$s.isUpdate()"><xf:button href="{{ link('tb-vitrin/delete', $s) }}" icon="delete" overlay="true" /></xf:pageaction>
 <xf:form action="{{ link('tb-vitrin/save', $s) }}" class="block" ajax="true">
 	<div class="block-container">
