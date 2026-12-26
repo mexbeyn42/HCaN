@@ -188,6 +188,11 @@ $1]]></replace>
 </xf:foreach></xf:head>
 <xf:page option="ldJsonHtml">]]></replace>
   </modification>
+  <modification type="public" template="tag_view" modification_key="tb_etiket_dizin" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:if is="$tag.use_count < 2"><xf:head option="metaNoindex"><meta name="robots" content="noindex, follow" /></xf:head></xf:if>
+]]></replace>
+  </modification>
   <modification type="public" template="tag_view" modification_key="tb_seo_etiket" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#\A#]]></find>
     <replace><![CDATA[<xf:macro id="metadata_macros::metadata" arg-description="{$tag.tag} hakkında {$totalResults|number} konu: anlatımlar, çözümler ve indirme bilgileri Tek Bilgin Forum’da.{{ $page > 1 ? ' Sayfa ' . $page . '.' : '' }}" arg-shareUrl="{{ link('canonical:tags', $tag) }}" />
