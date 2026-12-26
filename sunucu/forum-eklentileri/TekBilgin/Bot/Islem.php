@@ -320,7 +320,7 @@ class Islem
 		}
 		$v['konu'] = $c;
 		$v['uzat'] = $bas + $say;
-		$bitti = $v['uzat'] >= $n;
+		$bitti = $v['uzat'] >= $n || $kelime($c) >= self::enAz() + 300;
 		if ($bitti && Yazar::ortak(Yazar::duzMetin($c), $v['kaynak']['metin']) > 12)
 		{
 			return self::tekrar($is, $v, 'Metnin bir kısmı kaynakla kelime kelime aynı; bütün cümleleri kendin kur.', 'Genişletilen yazı kaynağa benzedi');
