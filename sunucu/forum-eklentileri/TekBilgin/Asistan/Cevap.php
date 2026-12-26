@@ -135,10 +135,9 @@ class Cevap
 				'kanit' => ['type' => 'STRING', 'description' => 'İnternetten bulunanlarda ve ilk mesajın TAMAMINDA (özellikle sonunda) soruyu yanıtlayan cümleler, aynen. Sürüm sorusunda geçen bütün sürüm numaraları ve hangisinin en güncel olduğunu söyleyen cümle. Yoksa boş.'],
 				'cevapla' => ['type' => 'BOOLEAN'], 'neden' => ['type' => 'STRING'], 'eminlik' => ['type' => 'INTEGER'],
 				'cevap' => ['type' => 'STRING'], 'konular' => ['type' => 'ARRAY', 'items' => ['type' => 'INTEGER']],
-				'kaynaklar' => ['type' => 'ARRAY', 'items' => ['type' => 'INTEGER'], 'description' => 'Cevapta gerçekten kullanılan [K] numaraları'],
 			],
-			'required' => ['kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular', 'kaynaklar'],
-			'propertyOrdering' => ['kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular', 'kaynaklar'],
+			'required' => ['kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
+			'propertyOrdering' => ['kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
 		], self::resimler($p), (string) ($o->tbAsModel ?? ''));
 		if (!$v)
 		{
@@ -162,18 +161,6 @@ class Cevap
 		if ($ic)
 		{
 			$bb .= "\n\n[B]Forumdaki ilgili konular[/B]\n[LIST]\n" . implode("\n", $ic) . "\n[/LIST]";
-		}
-		$ic = [];
-		foreach (array_unique(array_map('intval', $v['kaynaklar'] ?? [])) AS $n)
-		{
-			if (isset($net[$n - 1]) && count($ic) < 4)
-			{
-				$ic[$net[$n - 1]['adres']] = "[*][URL='" . str_replace(["'", '[', ']'], ['%27', '%5B', '%5D'], $net[$n - 1]['adres']) . "']" . strtr($net[$n - 1]['ad'], '[]', '()') . '[/URL]';
-			}
-		}
-		if ($ic)
-		{
-			$bb .= "\n\n[B]Kaynaklar[/B]\n[LIST]\n" . implode("\n", $ic) . "\n[/LIST]";
 		}
 		$bb .= "\n\n[SIZE=2][I]Bu cevabı yapay zekâ yazdı, yanılabilir. Devam sorusu için mesajınıza @{$ben} yazın.[/I][/SIZE]";
 		if ($tur !== 'konu' && $p->user_id && !$p->isFirstPost())
@@ -216,7 +203,7 @@ class Cevap
 			. "- Yalnız sırayla yapılacak işleri '1. ' biçiminde ayrı satıra yaz; açıklamaları kısa paragraflarla anlat, numaralama. Önemli yerleri **kalın**, komut ve dosya adlarını `böyle` yaz. Başka biçim, başlık, tablo kullanma.\n"
 			. "- Yalnız bildiğini yaz. Sürüm, tarih, model ya da menü adı uydurma. Cihaz modeli ya da sürüm bilinmeden cevap verilemiyorsa iki kısa soru sor.\n"
 			. "- Önce 'kanit' alanına konudan ve internetten bulunanlardan soruyu yanıtlayan cümleleri yaz, sonra cevabı ona göre kur; ikisi çelişmesin. Yeni sürüm sorulursa konuda adı geçen en güncel sürümü söyle, konu başlığındaki eski kalmış olabilir.\n"
-			. "- 'İNTERNETTEN BULUNANLAR' varsa önce onlara bak, birkaç kaynağı karşılaştır, ayrıntılı ve doğru cevap ver. Sürüm ve tarihte en yeni tarihli kaynağa güven. Soruyla ilgisiz kaynağı yok say. Kullandıklarının numarasını 'kaynaklar' listesine yaz, metnin içine [K1] gibi işaret koyma. Kaynaktan cümle kopyalama, kendi sözünle Türkçe anlat.\n"
+			. "- 'İNTERNETTEN BULUNANLAR' varsa önce onlara bak, birkaç kaynağı karşılaştır, ayrıntılı ve doğru cevap ver. Sürüm ve tarihte en yeni tarihli kaynağa güven. Soruyla ilgisiz kaynağı yok say. Kaynak adı, kaynak listesi ya da 'Vikipedi'ye göre' gibi söz yazma; metnin içine [K1] gibi işaret koyma. Kaynaktan cümle kopyalama, kendi sözünle Türkçe anlat.\n"
 			. "- Root, ROM yükleme, bootloader kilidi, fabrika ayarı gibi veri silen ya da garantiyi etkileyen işlerde önce yedek alınmasını söyle.\n"
 			. "- Bağlantı ve site adresi yazma. İşe yarayan forum konularının numarasını 'konular' listesine koy, ilgisizse boş bırak.\n"
 			. "- Çalıntı cihaz açma, hesap ele geçirme, korsan yazılım, kimlik ya da kart bilgisi, IMEI değiştirme isteklerine yardım etme: cevapla=false. Sağlık, hukuk, para ve siyaset sorularında da cevapla=false.\n"

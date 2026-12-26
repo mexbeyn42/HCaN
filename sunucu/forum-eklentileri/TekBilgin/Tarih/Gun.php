@@ -159,7 +159,11 @@ class Gun
 			$olay[$n] = mb_strlen($t) < 15 || Yazar::adEksikMi($t, $x['metin']) || Yazar::uydurmaMi($t, $x['yil'] . ' ' . $x['metin'] . ' ' . $arka) ? $x['metin'] : $t;
 		}
 		$hepsi = $arka . ' ' . implode(' ', array_map(fn($x) => $x['yil'] . ' ' . $x['metin'], $v['satir']));
-		$temiz = fn($t) => trim(strtr((string) $t, ['*' => '', '#' => '', '`' => '']));
+		$temiz = fn($t) => trim(strtr((string) $t, ['#' => '', '`' => '']));
+		foreach (['baslik', 'kapak', 'soru'] AS $a)
+		{
+			$c[$a] = str_replace('*', '', (string) $c[$a]);
+		}
 		$c['hikaye'] = array_values(array_filter(array_map($temiz, $c['hikaye']), fn($p) => $p !== '' && !Yazar::uydurmaMi($p, $hepsi)));
 		$m = $v['satir'][$v['secim']['manset']];
 		$kapak = $temiz($c['kapak']);
@@ -215,7 +219,8 @@ class Gun
 
 	protected static function bb(string $t): string
 	{
-		return strtr($t, ['[' => '(', ']' => ')']);
+		$t = preg_replace('~\*\*\s*([^*\n]+?)\s*\*\*~u', '[B]$1[/B]', strtr($t, ['[' => '(', ']' => ')']));
+		return str_replace('*', '', $t);
 	}
 
 	public static function mesaj(\DateTime $g, array $v, int $resim): string
@@ -274,7 +279,7 @@ class Gun
 		$mesaj = self::mesaj($g, $v, $resim);
 		/** @var ?Thread $eski */
 		$eski = $s['thread_id'] ? \XF::em()->find('XF:Thread', $s['thread_id'], 'FirstPost') : null;
-		$k = \XF::asVisitor($u, function () use ($eski, $f, $ad, $mesaj, $hash)
+		$k = \XF::asVisitor($u, function () use ($eski, $f, $ad, $mesaj, $hash, $resim, $slug)
 		{
 			if ($eski && $eski->discussion_state === 'visible' && $eski->FirstPost)
 			{
@@ -288,6 +293,14 @@ class Gun
 					throw new \RuntimeException(implode(' ', array_map('strval', $hata)));
 				}
 				$d->save();
+				// Eski kapak kalmasın: bu eklentinin aynı adla koyduğu önceki dosya
+				foreach (\XF::finder('XF:Attachment')->where(['content_type' => 'post', 'content_id' => $eski->first_post_id])->where('attachment_id', '<>', $resim)->with('Data')->fetch() AS $e)
+				{
+					if ($e->Data && $e->Data->filename === "$slug.webp")
+					{
+						$e->delete();
+					}
+				}
 				return $eski;
 			}
 			/** @var CreatorService $d */
@@ -311,7 +324,7 @@ class Gun
 		$l = [['yil' => $m['yil'], 'metin' => $v['yazi']['kapak']]];
 		foreach (array_merge(array_slice(array_reverse(array_diff($v['secim']['turkiye'], [$v['secim']['manset']])), 0, 2), array_slice(array_reverse(array_diff($v['secim']['dunya'], [$v['secim']['manset']])), 0, 2)) AS $n)
 		{
-			$t = preg_split('~(?<=[a-zçğıöşü)]{3}[.!?])\s+(?=[A-ZÇĞİÖŞÜ])~u', $v['yazi']['olay'][$n])[0];
+			$t = preg_split('~(?<=[a-zçğıöşü)]{3}[.!?])\s+(?=[A-ZÇĞİÖŞÜ])~u', str_replace('*', '', $v['yazi']['olay'][$n]))[0];
 			if (mb_strlen($t) <= 150)
 			{
 				$l[] = ['yil' => $v['satir'][$n]['yil'], 'metin' => rtrim($t, '.')];

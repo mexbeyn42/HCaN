@@ -71,6 +71,7 @@ T_OZ = [
     ('tbKare', 'boolean', True, 'Resimler kare olsun', 'Kapatılırsa üye resimleri temanın kendi köşe ayarını kullanır.', 'Genel'),
     ('tbKose', 'unit', '3px', 'Resim köşe yuvarlaklığı', '0 tam köşeli yapar.', 'Genel'),
     ('tbTuruncu', 'color', '#e8890c', 'Vurgu rengi (turuncu)', '', 'Genel'),
+    ('tbMesajBaslik', 'color', {'default': '#c81e2b', 'alternate': '#ff7a7a'}, 'Konu içindeki başlıkların rengi', '', 'Genel'),
     ('tbAcikMavi', 'color', '#2b86c8', 'Etiket kenarının rengi', 'Etiketin üstüne gelince.', 'Genel'),
     ('tbIkon', 'color', {'default': '#1b5e96', 'alternate': '#5aa0d6'}, 'Sayı kartı simgesi (koyu ton)', '', 'Genel'),
     ('tbIkon2', 'color', '#94b4cc', 'Sayı kartı simgesi (açık ton)', '', 'Genel'),
@@ -388,13 +389,13 @@ TK = lambda y: '<xf:macro id="tb_tarih::kutu" arg-yer="%s" />' % y
 E['Tarih'] = dict(ad='Tek Tarihte Bugün', ac='Her gün o günün tarihini anlatan konu açar: önce Türkiye, sonra dünya. Kapağını çizer, ana sayfada barını gösterir. Bilgiyi Vikipedi’den alır, Gemini anahtarını Konu Botu ayarlarından kullanır.', simge='fa-calendar-star', renk=('calendar-days', '#c4122f'), dinle='sablon',
   sab=['tb_tarih.html', 'tb_tarih.less'], asab=['tb_tarih_yonet.html'], cron=('tbTarih', 'TekBilgin\\Tarih\\Cron', 'bak', list(range(1, 60, 5))),
   rota=[('admin', 'tb-tarih', '', 'TekBilgin\\Tarih:Tarih', 'tbTarih')], nav=[('tbTarih', 'content', 15, 'tb-tarih', 'fa-calendar-star', 'option', 'Tarihte Bugün')],
-  deg=[deg('tb_tarih_ekmek_ust', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_above" />', TK('ekmek_ust') + '\n$0', 'str_replace', 490), deg('tb_tarih_ekmek_alt', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_below" />', TK('ekmek_alt') + '\n$0', 'str_replace', 490),
-    deg('tb_tarih_icerik_ust', 'PAGE_CONTAINER', '<xf:ad position="container_content_above" />', TK('icerik_ust') + '\n$0', 'str_replace', 490), deg('tb_tarih_icerik_alt', 'PAGE_CONTAINER', '<xf:ad position="container_content_below" />', '$0\n' + TK('icerik_alt'), 'str_replace', 510)],
+  deg=[deg('tb_tarih_ekmek_ust', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_above" />', TK('ekmek_ust') + '\n$0', 'str_replace', 510), deg('tb_tarih_ekmek_alt', 'PAGE_CONTAINER', '<xf:ad position="container_breadcrumb_top_below" />', TK('ekmek_alt') + '\n$0', 'str_replace', 510),
+    deg('tb_tarih_icerik_ust', 'PAGE_CONTAINER', '<xf:ad position="container_content_above" />', TK('icerik_ust') + '\n$0', 'str_replace', 510), deg('tb_tarih_icerik_alt', 'PAGE_CONTAINER', '<xf:ad position="container_content_below" />', '$0\n' + TK('icerik_alt'), 'str_replace', 510)],
   ayar=[('tbTrAcik', 'onoff', 'boolean', '1', '', 'Her gün konu açsın', 'Öğlene doğru yarının konusunu hazırlar, gece yarısından sonra yayınlar.'),
     ('tbTrBolum', 'spinbox', 'positive_integer', '56', 'min=1', 'Bölüm numarası', 'Konular bu bölümde açılır.'),
     ('tbTrYazar', 'username', 'string', 'CaN', '', 'Konuyu açan üye', ''),
     ('tbTrBar', 'onoff', 'boolean', '1', '', 'Ana sayfada bar göstersin', 'Tıklayınca günün konusu açılır.'),
-    ('tbTrYer', 'radio', 'string', 'ekmek_ust', 'ekmek_ust=Sayfanın en üstünde\nekmek_alt=Başlığın üstünde\nicerik_ust=İçeriğin üstünde\nicerik_alt=İçeriğin altında', 'Bar nerede çıksın', 'Vitrin ile aynı yer seçilirse bar vitrinin üstünde durur.')])
+    ('tbTrYer', 'radio', 'string', 'ekmek_ust', 'ekmek_ust=Sayfanın üstünde, konu listesinin altında\nekmek_alt=Başlığın üstünde\nicerik_ust=İçeriğin üstünde\nicerik_alt=İçeriğin altında', 'Bar nerede çıksın', 'Vitrin ile aynı yer seçilirse bar vitrinin altında durur.')])
 E['Dil'] = dict(ad='Tek Dil', ac='Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi ilk istendiğinde Gemini ile bir kez çevrilir, kaydedilir ve sonra hazır gelir. Konu Botu ile aynı anahtarı kullanır.', simge='fa-language', renk=('languages', '#1d4ed8'),
   sab=['tb_dil.html', 'tb_dil.less'], cron=('tbDil', 'TekBilgin\\Dil\\Cron', 'saat', 41), rota=[('public', 'tb-dil', '', 'TekBilgin\\Dil:Dil', '')],
   deg=[deg('tb_dil_sekme', 'post_macros', '#<xf:macro id="post_user_content" arg-post="\\{\\$post\\}" arg-thread="\\{\\$thread\\}" />#', '<xf:if is="$post.isFirstPost()"><xf:macro id="tb_dil::sekme" arg-post="{$post}" /></xf:if>\n$0', 'preg_replace', 1000)],
@@ -429,7 +430,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1000070, '1.0.0'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1070470, '1.7.4'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1070170, '1.7.1'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1010270, '1.1.2'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010170, '1.1.1'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Tema': (1070570, '1.7.5'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080070, '1.8.0'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1010370, '1.1.3'), 'Baglanti': (1030170, '1.3.1')}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='https://www.tkbilgin.com/', faq_url='', support_url='https://www.tkbilgin.com/forum/', extra_urls=[['Tek Bilgin', 'https://www.tkbilgin.com/']], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
@@ -443,6 +444,9 @@ for a, e in E.items():
     veri('bb_codes', [f'  <bb_code bb_code_id="{i}" bb_code_mode="replace" has_option="no" trim_lines_after="1" plain_children="0" disable_smilies="0" disable_nl2br="0" disable_autolink="0" allow_empty="0" allow_signature="0" active="1">\n    <replace_html>{cd(h)}</replace_html>\n    <replace_html_email>{cd(m)}</replace_html_email>\n    <replace_text>{cd(t)}</replace_text>\n  </bb_code>' for i, h, m, t in e.get('bb', [])])
     soz = dict(e.get('soz', {}))
     if LUC: open(f'{K}/ikon/{a}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="7" fill="{e["renk"][1]}"/><path d="M0 40h48v1a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z" fill="#f39a16"/><g transform="translate(11.500 8) scale(1.040)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{simge(e["renk"][0])}</g></svg>')
+    # Kural: logosuz eklenti paketlenmez
+    if LUC and not os.path.exists(y + 'simge.png'): __import__('subprocess').run(['node', K + '/logo.js'], check=True)
+    if not os.path.exists(y + 'simge.png'): raise SystemExit(f'LOGO YOK: {a} (node logo.js)')
     if 'oz' in e:
         x = lambda v: escape(str(v), {'"': '&quot;'})
         gad = 'Tek Bilgin: ' + OZ_AD[a][1]

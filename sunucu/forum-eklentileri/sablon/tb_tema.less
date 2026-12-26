@@ -73,6 +73,8 @@ html[data-variation="alternate"] { background: #14181e; .username--style2 { colo
 html:not([data-variation="alternate"]) .username--style3 { color: #d40000; }
 html:not([data-variation="alternate"]) .username--style4 { color: #006b6b; }
 .bbWrapper a:not(.button):not(.username):not(.tekdl) { color: #1766a6; }
+// Konu başlıkları tek renk; botun eski konularındaki mavi de buna döner
+.bbWrapper h2, .bbWrapper h3, .bbWrapper h4, .bbWrapper h3 span[style*="2186c9"] { color: @xf-tbMesajBaslik !important; }
 html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.tekdl) { color: #6db7f0; }
 <xf:if is="property('tbKare')">
 .avatar, .avatar img, .avatar > span, .avatar:before, .avatarWrapper-update { border-radius: @xf-tbKose !important; }

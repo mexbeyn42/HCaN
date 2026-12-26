@@ -4,12 +4,15 @@ namespace TekBilgin\Tema;
 
 /**
  * Misafire giden sayfada ilk çizimi bekleten istekleri kaldırır: sayfada karşılığı olan stil kuralları
- * sayfanın içine yazılır, tam stil dosyaları beklemeden arkadan yüklenir. Kurallar canlı stil dosyasından
+ * sayfanın içine yazılır; tam stil dosyaları ilk dokunma, kaydırma ya da tuşta (en geç 7 saniyede) iner. Kurallar canlı stil dosyasından
  * her stil değişiminde kendiliğinden yeniden çıkarılır; elle bakım istemez. Bir aksilikte sayfa eski hâliyle gider.
  */
 class Stil
 {
 	protected const SURUM = 3;
+
+	/** Sayfaya bakıp çıkan ziyaretçi tam stili hiç indirmez */
+	protected const BEKLET = "<script>(function(d,w){var o=['pointerdown','pointermove','touchstart','wheel','scroll','keydown','focusin'],y=function(){if(!o)return;o.forEach(function(x){w.removeEventListener(x,y,true)});o=0;d.querySelectorAll('link[rel=tb-stil]').forEach(function(l){l.href=l.dataset.href;l.rel='stylesheet'})};o.forEach(function(x){w.addEventListener(x,y,{capture:true,passive:true})});w.addEventListener('load',function(){setTimeout(y,7000)})})(document,window)</script>";
 
 	/** app_pub_complete: sayfa önbelleğinden sonra çalışır, kişiye göre karar verilebilir */
 	public static function tamamla(\XF\App $app, \XF\Http\Response &$response): void
@@ -52,7 +55,7 @@ class Stil
 		{
 			$is = $n ? '' : ";document.cookie='tb_stil=" . $iz . ";path=/;max-age=2592000;SameSite=Lax;Secure'";
 			$is .= $n === $son ? ";dispatchEvent(new Event('resize'))" : '';
-			$yeni = '<link rel="stylesheet" href="' . $m[1][$n] . '" media="print" onload="this.onload=null;this.media=\'all\'' . $is . '" /><noscript>' . $link . '</noscript>';
+			$yeni = '<link rel="tb-stil" data-href="' . $m[1][$n] . '" onload="this.onload=null' . $is . '" /><noscript>' . $link . '</noscript>' . ($n === $son ? self::BEKLET : '');
 			$h = self::degis($h, $link, ($n ? '' : '<style>' . $ek . '</style>') . $yeni);
 		}
 		return self::onbetik($h);

@@ -41,7 +41,9 @@ Kurallar:
 - Çeviri yapma. Cümleleri, bölüm sırasını ve başlıkları kaynaktan alma; konuyu Türk okurun ihtiyacına göre yeniden kur. Neden gerekli, kimler için, riskler, sık yapılan hatalar ve sorun giderme gibi kısımlarla zenginleştir.
 - Komutlar, menü adları, sürüm ve dosya adları kaynakla birebir aynı kalsın. Kaynakta olmayan sürüm, tarih, sayı, fiyat, adres ya da dosya uydurma. Emin olmadığını yazma.
 - Kişisel deneyim uydurma: "denedim", "test ettik", "kendi cihazımda" gibi ifadeler yok.
-- Kaynak siteden, yazarından, yorumlarından ya da "bu makale"den söz etme. Klişe giriş ve kapanış yok ("günümüzde", "sonuç olarak", "umarım faydalı olmuştur" gibi). Cümle boyları değişsin, gereksiz tekrar olmasın.
+- Kaynak siteden, yazarından, yorumlarından ya da "bu makale"den söz etme. Klişe giriş ve kapanış yok ("günümüzde", "sonuç olarak", "umarım faydalı olmuştur" gibi). Gereksiz tekrar olmasın.
+- Cümleler dolu olsun: çoğu 15-25 sözcük, nedeni ve sonucu aynı cümlede bağlanmış. Kısa kısa cümleleri art arda dizme. "metin" parçalarında her paragraf 3-5 cümle olsun; konuyu açıkla, yalnız söyleyip geçme.
+- Önemli yerleri **kalın** yaz: her bölümde 2-4 kısa ifade (ayar ya da menü adı, kritik uyarı, elde edilecek sonuç, sayı ve sürüm). Bütün cümleyi ya da paragrafı kalın yapma. Kalın yazı başlıklarda ve kartlarda kullanılmaz.
 - Okura "siz" diye hitap et. Toplam $uzun kelime yaz.
 - Metin içinde yalnız **kalın** ve `kod` işaretleri kullanılabilir. HTML, başka işaret ve düz adres yazma.
 - Dış bağlantı gerekiyorsa kaynaktaki {B1} işaretini cümlenin içine şöyle koy: {B1|bağlantı yazısı}. Forum içi ilgili konu için {K1|bağlantı yazısı}. Yalnız sana verilen numaraları kullan; forum içi bağlantı yalnız gerçekten ilgiliyse, en çok 3.
@@ -187,7 +189,8 @@ T;
 
 	protected function baslik(string $t, int $d = 2): string
 	{
-		return "[HEADING=$d]" . ($d === 2 ? '[COLOR=#2186c9]' : '') . trim(str_replace(['[B]', '[/B]'], '', $this->m($t))) . ($d === 2 ? '[/COLOR]' : '') . '[/HEADING]';
+		// Rengi Tek Tema verir (tbMesajBaslik)
+		return "[HEADING=$d]" . trim(str_replace(['[B]', '[/B]'], '', $this->m($t))) . '[/HEADING]';
 	}
 
 	/** @param array $ek kapak, kartlar [bölüm sırası => [ek kodu]], dosyalar [ek kodu ve açıklama] */
