@@ -4,9 +4,10 @@ namespace TekBilgin\Asistan;
 
 use GuzzleHttp\Promise\Utils;
 use TekBilgin\Bot\Gemini;
+use TekBilgin\Bot\Hafiza;
 
 /**
- * Cevaptan önce internette araştırma. Önce asistanın kendi araması (Ara); o yetmezse Vikipedi (Türkçe, İngilizce), GitHub sürümleri ve hata kayıtları, Stack Exchange, endoflife.date.
+ * Cevaptan önce internette araştırma. Önce Konu Botu ile ortak arama ve hafıza (Bot\Ara, Bot\Hafiza); o yetmezse Vikipedi (Türkçe, İngilizce), GitHub sürümleri ve hata kayıtları, Stack Exchange, endoflife.date.
  * Hepsi herkese açık resmî arayüzlerdir, anahtar istemez. Dışarıya yalnız kısa arama sözcükleri gider,
  * üyenin yazısı ve adı gitmez. Bir kaynak açılmazsa onsuz devam edilir.
  */
@@ -15,14 +16,14 @@ class Arastir
 	const SITE = ['android' => 'android.stackexchange.com', 'superuser' => 'superuser.com', 'askubuntu' => 'askubuntu.com', 'apple' => 'apple.stackexchange.com'];
 
 	/** @return array<int, array{ad:string,adres:string,metin:string}> */
-	public static function bul(string $baslik, string $mesaj, string $model = ''): array
+	public static function bul(string $baslik, string $mesaj, string $model = '', int $konu = 0): array
 	{
 		// Selam ve teşekkür için aranmaz
 		if (mb_strlen($mesaj) < 60 && !Sira::soruMu($mesaj) && !Sira::soruMu($baslik))
 		{
 			return [];
 		}
-		$net = Ara::bul($baslik, $mesaj);
+		$net = Hafiza::ara($baslik, $mesaj, 'asistan', $konu);
 		$depo = [];
 		foreach ($net AS $x)
 		{

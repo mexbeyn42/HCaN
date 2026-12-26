@@ -3,6 +3,7 @@
 namespace TekBilgin\Asistan;
 
 use TekBilgin\Bot\Gemini;
+use TekBilgin\Bot\Hafiza;
 use TekBilgin\Bot\Islem;
 use TekBilgin\Destek\Destek;
 use XF\Entity\Post;
@@ -140,7 +141,7 @@ class Cevap
 				$istek .= "\n[" . ($n + 1) . "] {$x['baslik']}\n{$x['metin']}\n";
 			}
 		}
-		$net = empty($o->tbAsAra) || ($tur === 'bot' && self::tarih($k)) ? [] : Arastir::bul($k->title, self::duz(($arsiv ? $k->FirstPost : $p)->message, 1500), (string) ($o->tbAsDenetModel ?? ''));
+		$net = empty($o->tbAsAra) || ($tur === 'bot' && self::tarih($k)) ? [] : Arastir::bul($k->title, self::duz(($arsiv ? $k->FirstPost : $p)->message, 1500), (string) ($o->tbAsDenetModel ?? ''), $k->thread_id);
 		if ($net)
 		{
 			$istek .= "\n\nİNTERNETTEN BULUNANLAR:";
@@ -246,6 +247,11 @@ class Cevap
 		$son = \XF::db()->fetchRow("SELECT user_id, username FROM xf_post WHERE thread_id = ? AND post_id < ? AND user_id <> ? AND message_state = 'visible' ORDER BY post_id DESC LIMIT 1", [$k->thread_id, $p->post_id, $k->user_id]);
 		if ($cagri || !$son || Sira::kendisi((int) $son['user_id'], $son['username']))
 		{
+			// Önerdiği yol tutmadıysa o araştırma bir daha kullanılmaz
+			if ($son && preg_match('~olmadı|olmuyor|düzelmedi|duzelmedi|çözülmedi|cozulmedi|işe yaramadı|ise yaramadi~iu', $metin))
+			{
+				Hafiza::puan($k->thread_id, -1);
+			}
 			return null;
 		}
 		// Bir üye yardım ediyor: araya girilmez, yalnız sorun çözüldü mü diye bakılır
@@ -276,6 +282,7 @@ class Cevap
 		{
 			return ['gecildi', 'Konu zaten çözülmüş'];
 		}
+		Hafiza::puan($k->thread_id, 2);
 		$y = self::yaz($k, "Sorununuzun çözülmesine sevindim. Konuyu [B]Çözüldü[/B] olarak işaretledim. Aynı sorun yeniden olursa buraya yazmanız yeterli, konu tekrar açılır.");
 		Takip::bildir($k, 'tb_destek_cozuldu', 'Konu sahibi sorunun çözüldüğünü yazdı.');
 		return ['yazildi', 'Konu çözüldü olarak işaretlendi', ['yanit' => $y->post_id]];
@@ -323,6 +330,7 @@ class Cevap
 				throw new \RuntimeException(implode(' ', array_map('strval', (array) $e)));
 			}
 			$p = $r->save();
+			$u->user_id && $u->fastUpdate('last_activity', \XF::$time);
 			if ($haber)
 			{
 				$r->sendNotifications();

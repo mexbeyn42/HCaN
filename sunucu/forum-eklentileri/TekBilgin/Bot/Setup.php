@@ -69,6 +69,18 @@ class Setup extends AbstractSetup
 		}
 	}
 
+	public function installStep4()
+	{
+		Hafiza::kur();
+		Motor::kur();
+	}
+
+	/** 1.9.0: ortak hafıza ve kendi araştırması */
+	public function upgrade1090070Step1()
+	{
+		$this->installStep4();
+	}
+
 	public function installStep3()
 	{
 		$this->schemaManager()->createTable('xf_tb_bot_hedef', function (\XF\Db\Schema\Create $t)
@@ -105,5 +117,6 @@ class Setup extends AbstractSetup
 		$this->schemaManager()->dropTable('xf_tb_bot_kaynak');
 		$this->schemaManager()->dropTable('xf_tb_bot_is');
 		$this->schemaManager()->dropTable('xf_tb_bot_hedef');
+		$this->schemaManager()->dropTable('xf_tb_bilgi');
 	}
 }

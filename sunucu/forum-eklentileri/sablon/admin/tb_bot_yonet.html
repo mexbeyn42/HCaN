@@ -15,7 +15,7 @@
 		<div><b>{$say.okunma|number_short}</b><span>Toplam okunma</span></div>
 	</div>
 	<div class="tbb-d">
-		<p><span class="tbb-r tbb-r--{{ $acik ? 'yayinda' : 'hata' }}">{{ $acik ? 'Bot açık' : 'Bot kapalı' }}</span> {{ $onay ? 'Konular onayınızı bekler.' : 'Konular kendiliğinden yayınlanır.' }}<xf:if is="$acik && $sonraki"> Sıradaki saat {$sonraki}.</xf:if></p>
+		<p><span class="tbb-r tbb-r--{{ $acik ? 'yayinda' : 'hata' }}">{{ $acik ? 'Bot açık' : 'Bot kapalı' }}</span> {{ $onay ? 'Konular onayınızı bekler.' : 'Konular kendiliğinden yayınlanır.' }}<xf:if is="$acik && $sonraki"> Sıradaki saat {$sonraki}.</xf:if> Asistanla ortak hafızada {$bilgi|number} araştırma var.</p>
 		<div class="tbb-s"><xf:foreach loop="$saatler" value="$s"><span class="tbb-s--{$s.h}" title="{{ $s.h == 'tamam' ? 'Hazırlandı' : ($s.h == 'gecti' ? 'Boş geçti' : 'Bekliyor') }}">{$s.ad}{{ $s.h == 'tamam' ? ' ✓' : '' }}</span></xf:foreach></div>
 		<xf:form action="{{ link('tb-bot/simdi') }}" ajax="true"><xf:button type="submit" class="button--primary" icon="add">Şimdi bir konu hazırla</xf:button> <xf:button href="{{ link('tb-bot/ver') }}" icon="link" class="button--link">Bağlantıdan hazırla</xf:button></xf:form>
 	</div>
@@ -52,11 +52,11 @@
 			<div class="tbb-b"><a href="{{ link('tb-bot/edit', $k) }}" data-xf-click="overlay">{$k.baslik}</a></div>
 			<div class="tbb-m">{$k.adres}</div>
 			<div class="tbb-m"><xf:if is="$k.durum"><span class="tbb-r tbb-r--{{ $k.durum == 'Çalışıyor' ? 'yayinda' : 'atlandi' }}">{$k.durum}</span></xf:if><span>{{ $k.Forum ? $k.Forum.Node.title : 'Bölümü bot seçer' }}</span><span>{{ $kaynakSay.{$k.kaynak_id} ? number($kaynakSay.{$k.kaynak_id}) : 0 }} konu</span><xf:if is="$k.gunluk"><span>günde en çok {$k.gunluk}</span></xf:if></div>
-			<xf:if is="$k.altlink"><div class="tbb-m"><span>{{ count($k.getAltlar()) }} alt bağlantı, sırayla gezilir</span></div></xf:if>
+			<xf:if is="$k.altlink"><div class="tbb-m"><span>{{ count($k.getAltlar()) }} {{ $k.isMotor() ? 'arama sözü, konusunu Google önerilerinden kendi bulur' : 'alt bağlantı, sırayla gezilir' }}</span></div></xf:if>
 			<xf:if is="$k.kategori && !$k.altlink"><div class="tbb-m"><span>Kategoriler:</span><xf:foreach loop="$k.kategori" value="$ad"><span class="tbb-k">{$ad}</span></xf:foreach></div></xf:if>
 			<div class="tbb-a">
 				<xf:form action="{{ link('tb-bot/simdi', $k) }}" ajax="true"><xf:button type="submit" class="button--link" icon="add">Hazırla</xf:button></xf:form>
-				<xf:if is="$k.altlink"><xf:button href="{{ link('tb-bot/edit', $k) }}" class="button--link" overlay="true">Bağlantılar</xf:button><xf:else /><xf:button href="{{ link('tb-bot/bolum', $k) }}" class="button--link">Kategoriler</xf:button></xf:if>
+				<xf:if is="$k.altlink"><xf:button href="{{ link('tb-bot/edit', $k) }}" class="button--link" overlay="true">{{ $k.isMotor() ? 'Arama sözleri' : 'Bağlantılar' }}</xf:button><xf:else /><xf:button href="{{ link('tb-bot/bolum', $k) }}" class="button--link">Kategoriler</xf:button></xf:if>
 				<xf:form action="{{ link('tb-bot/ac-kapat', $k) }}"><xf:button type="submit" class="button--link">{{ $k.aktif ? 'Kapat' : 'Aç' }}</xf:button></xf:form>
 				<xf:button href="{{ link('tb-bot/delete', $k) }}" class="button--link tbb-sil" icon="delete" overlay="true">Sil</xf:button>
 			</div>

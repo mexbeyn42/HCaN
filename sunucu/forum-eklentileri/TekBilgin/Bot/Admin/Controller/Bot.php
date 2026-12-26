@@ -77,6 +77,7 @@ class Bot extends AbstractController
 			'toplam' => $toplam,
 			'say' => $db->fetchRow("SELECT SUM(i.thread_id > 0 AND t.discussion_state = 'visible' AND t.post_date >= $bugun) AS bugun, SUM(i.thread_id > 0 AND t.discussion_state = 'visible') AS yayinda, SUM(IF(i.thread_id > 0 AND t.discussion_state = 'visible', t.view_count, 0)) AS okunma $from"),
 			'saatler' => $saatler,
+			'bilgi' => \TekBilgin\Bot\Hafiza::say(),
 			'sonraki' => $sonraki,
 			'acik' => !empty($this->options()->tbKbAcik),
 			'onay' => ($this->options()->tbKbYayin ?? 'onay') !== 'otomatik',
@@ -149,6 +150,10 @@ class Bot extends AbstractController
 			$k->son_bakis = 0;
 			$k->save();
 			return $this->redirect($this->buildLink('tb-bot'), $sec ? count($sec) . ' kategori seçildi.' : 'Kaynağın bütün yazıları okunacak.');
+		}
+		if ($k->isMotor())
+		{
+			return $this->redirect($this->buildLink('tb-bot/edit', $k));
 		}
 		$l = Oku::kategoriler($k->adres);
 		foreach ($l AS &$x)

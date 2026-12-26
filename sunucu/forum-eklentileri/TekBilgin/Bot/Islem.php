@@ -31,6 +31,18 @@ class Islem
 			{
 				continue;
 			}
+			if (Motor::mi($k['adres']))
+			{
+				[$x, $durum, $sira] = Motor::sec($k);
+				$x && $db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => md5($x['adres']), 'kaynak_baslik' => $x['baslik'], 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => '[]']);
+				$id = $x ? (int) $db->lastInsertId() : 0;
+				$db->update('xf_tb_bot_kaynak', ['alt_sira' => $sira % 10000, 'son_bakis' => \XF::$time, 'durum' => $durum], 'kaynak_id = ?', $k['kaynak_id']);
+				if ($id)
+				{
+					return $id;
+				}
+				continue;
+			}
 			$durum = 'Yeni yazı bulunamadı';
 			$id = 0;
 			$yas = (int) (\XF::options()->tbKbYas ?? 365);
@@ -204,7 +216,12 @@ class Islem
 	{
 		if (empty($v['kaynak']))
 		{
-			$v['kaynak'] = Oku::yazi($is['adres'], (int) ($v['wp'] ?? 0));
+			$v['kaynak'] = Motor::mi($is['adres']) ? Motor::derle($is['kaynak_baslik']) : Oku::yazi($is['adres'], (int) ($v['wp'] ?? 0));
+			// Arama motoru o an yoğunsa konu harcanmaz, iki kez daha denenir
+			if (!$v['kaynak'] && Motor::mi($is['adres']) && $is['deneme'] < 2)
+			{
+				return ['bekle' => 900, 'bilgi' => 'Arama yanıt vermedi, yeniden denenecek'];
+			}
 			if (!$v['kaynak'] || mb_strlen($v['kaynak']['metin']) < 900)
 			{
 				return ['asama' => 'atlandi', 'bilgi' => 'Kaynak yazı okunamadı ya da çok kısa'];
@@ -344,7 +361,7 @@ class Islem
 				}
 			}
 		}
-		if (!empty($o->tbKbKaynak) && $is['adres'] !== '')
+		if (!empty($o->tbKbKaynak) && $is['adres'] !== '' && !Motor::mi($is['adres']))
 		{
 			$ek['kaynak'] = "[SIZE=2]Yararlanılan kaynak: [URL='" . str_replace(["'", '[', ']'], ['%27', '%5B', '%5D'], $is['adres']) . "']" . preg_replace('~^www\.~', '', parse_url($is['adres'], PHP_URL_HOST)) . '[/URL][/SIZE]';
 		}
@@ -456,7 +473,7 @@ class Islem
 	}
 
 	/** Aynı işi anlatan konu varsa başlığı */
-	protected static function ayni(string $baslik): ?string
+	public static function ayni(string $baslik): ?string
 	{
 		$a = self::sozler($baslik);
 		foreach (self::basliklar() AS $t)

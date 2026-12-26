@@ -147,6 +147,15 @@ class Rozetler
 			'SELECT user_id, COUNT(*) AS d FROM xf_attachment_data WHERE attach_count > 0 AND user_id > 0' . $ne('user_id') . ' GROUP BY user_id',
 			'SELECT user_id, COUNT(*) AS u FROM xf_user_trophy WHERE user_id > 0' . $ne('user_id') . ' GROUP BY user_id',
 		];
+		// Tek Destek'te çözüm seçilen cevaplar; asistanın toplu kapattığı eski konular sayılmaz
+		$sm = $db->getSchemaManager();
+		if ($sm->tableExists('xf_tb_destek') && $sm->tableExists('xf_tb_asistan'))
+		{
+			foreach ($db->fetchPairs("SELECT p.user_id, COUNT(*) FROM xf_tb_destek d INNER JOIN xf_post p ON p.post_id = d.post_id LEFT JOIN xf_tb_asistan a ON a.thread_id = d.thread_id AND a.tur = 'arsiv' AND a.yanit_id = d.post_id WHERE d.durum = 1 AND d.post_id > 0 AND a.is_id IS NULL AND p.user_id > 0" . $ne('p.user_id') . ' GROUP BY p.user_id') AS $u => $n)
+			{
+				isset($v[$u]) && $v[$u]['c'] += (int) $n;
+			}
+		}
 		foreach ($ek AS $s)
 		{
 			foreach ($db->fetchAll($s) AS $r)

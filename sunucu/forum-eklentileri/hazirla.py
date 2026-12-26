@@ -449,8 +449,10 @@ E['Dil'] = dict(ad='Tek Dil', ac='Her konunun üstünde Türkçe ve English sekm
     ('tbDlGunluk', 'spinbox', 'positive_integer', '200', 'min=1\nmax=5000', 'Günde en çok kaç konu çevrilsin', 'Hazır çeviriler bu sınıra girmez.'),
     ('tbDlOnce', 'spinbox', 'positive_integer', '1', 'min=0\nmax=5', 'Saatte kaç konu önceden hazırlansın', 'En çok okunan konulardan başlanır. 0 yazılırsa yalnız istenen konular çevrilir.')])
 E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız kalan sorulara forumun kendi konularına dayanarak cevap yazar, ekran görüntüsünü okur, adıyla çağrılınca devam eder ve yeni üyelerin reklam ya da hakaret içeren mesajlarını yetkililere bildirir.', simge='fa-robot', renk=('bot', '#5b3fd1'),
-  dinle='sablon', dinle2=[('entity_post_save', 'mesaj', 'XF\\Entity\\Post')], sab=['tb_asistan_rozet.html', 'tb_asistan.less'], asab=['tb_asistan.html'],
-  deg=[deg('tb_asistan_rozet', 'message_macros', r'#<xf:userbanners user="\$user" tag="div" class="message-userBanner"[^\n]*/>#', '$0\n\t\t\t<xf:include template="tb_asistan_rozet" />', 'preg_replace', 1100)],
+  dinle='sablon', dinle2=[('entity_post_save', 'mesaj', 'XF\\Entity\\Post')], sab=['tb_asistan_rozet.html', 'tb_asistan_profil.html', 'tb_asistan.less'], asab=['tb_asistan.html'],
+  deg=[deg('tb_asistan_rozet', 'message_macros', r'#<xf:userbanners user="\$user" tag="div" class="message-userBanner"[^\n]*/>#', '$0\n\t\t\t<xf:include template="tb_asistan_rozet" />', 'preg_replace', 1100)]
+    + [deg('tb_asistan_' + a, a, '<xf:contentcheck><xf:userbanners user="$user" /></xf:contentcheck>', '<xf:contentcheck><xf:userbanners user="$user" /><xf:include template="tb_asistan_rozet" /></xf:contentcheck>', 'str_replace') for a in ('member_view', 'member_tooltip')]
+    + [deg('tb_asistan_profil', 'member_view', r'#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#', '<xf:include template="tb_asistan_profil" />\n\t\t$1', 'preg_replace', 5)],
   rota=[('admin', 'tb-asistan', ':int<is_id,title>/', 'TekBilgin\\Asistan:Asistan', 'tbAsistan')], nav=[('tbAsistan', 'content', 14, 'tb-asistan', 'fa-robot', 'option', 'Yapay Asistan')],
   ayar=[('tbAsAcik', 'onoff', 'boolean', '1', '', 'Asistan açık olsun', ''),
     ('tbAsAnahtar', 'textbox', 'string', '', '', 'Asistanın kendi Gemini anahtarı', 'Girilirse Asistan yalnız bunu kullanır, Konu Botu’nun günlük hakkından yemez. Boşsa ortak anahtar kullanılır.'),
@@ -463,6 +465,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
     ('tbAsResim', 'onoff', 'boolean', '1', '', 'Ekran görüntülerini okusun', 'Mesaja eklenen en çok iki resim.'),
     ('tbAsAra', 'onoff', 'boolean', '1', '', 'İnternette araştırsın', 'Kendi arama motoruyla bütün internette arar, en uygun sayfaları okur. Gerekirse Vikipedi, GitHub ve Stack Exchange’e de bakar.'),
     ('tbAsGoogle', 'textbox', 'string', '', '', 'Google araması anahtarı (isteğe bağlı)', 'serper.dev anahtarı girilirse Google sonuçlarına da bakar. Boşsa anahtarsız arama kullanılır.'),
+    ('tbAsSeviye', 'textbox', 'string', 'Çırak | 0\nYardımcı | 25\nUzman | 100\nUsta | 300\nÜstat | 750\nBilge | 2000', 'rows=6', 'Seviyeler', 'Her satır: ad | gereken puan. Her cevap 1, çözüm seçilen her cevap 5 puandır. Madalyası adının yanında ve profilinde görünür.'),
     ('tbAsAd', 'textbox', 'string', 'Tek Asistan', '', 'Asistanın adı', 'Üyelik gerekmez, cevaplarda bu ad yazar.'),
     ('tbAsHesap', 'username', 'string', '', '', 'Üye hesabıyla yazsın (isteğe bağlı)', 'Boş kalırsa yukarıdaki adla yazar.'),
     ('tbAsBolum', 'textbox', 'string', '', '', 'Yalnız bu bölümler', 'Bölüm numaraları, virgülle. Boşsa bütün bölümler.'),
@@ -491,7 +494,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020170, '1.2.1'), 'Tema': (1092170, '1.9.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1040270, '1.4.2'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020270, '1.2.2'), 'Tema': (1092170, '1.9.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1090070, '1.9.0'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1050070, '1.5.0'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

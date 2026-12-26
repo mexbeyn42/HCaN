@@ -1,17 +1,19 @@
 <?php
 
-namespace TekBilgin\Asistan;
+namespace TekBilgin\Bot;
 
 use GuzzleHttp\Promise\Utils;
 
 /**
- * Asistanın kendi internet araması; yapay zekâ kullanmaz. Arama sözcüklerini konudan kendisi çıkarır,
+ * Tek Asistan ile Konu Botu'nun ortak internet araması; yapay zekâ kullanmaz. Arama sözcüklerini konudan kendisi çıkarır,
  * iki anahtarsız arama motoruna (Exa, You.com) ve anahtar girildiyse Google sonuçlarına (Serper) sorar,
- * en uygun iki sayfayı açıp soruyla ilgili bölümlerini okur. Forum ve blog ayrıca Cevap::kaynaklar ile okunur.
+ * en uygun iki sayfayı açıp soruyla ilgili bölümlerini okur. Çağıranlar buraya Hafiza üzerinden gelir.
  */
 class Ara
 {
 	const BOS = ['için', 'nasıl', 'neden', 'bana', 'merhaba', 'merhabalar', 'selam', 'arkadaşlar', 'arkadaslar', 'hocam', 'hocalarım', 'yardım', 'yardımcı', 'lütfen', 'teşekkür', 'teşekkürler', 'ederim', 'edermisiniz', 'eder', 'misiniz', 'olur', 'olun', 'olurmusunuz', 'bir', 'ama', 'çok', 'var', 'yok', 've', 'veya', 'ile', 'daha', 'gibi', 'sonra', 'olarak', 'şimdi', 'benim', 'beni', 'bu', 'şu', 'hakkında', 'hk', 'konusunda', 'acaba', 'biri', 'bilen', 'mi', 'mı', 'mu', 'mü', 'da', 'de', 'ne', 'ya'];
+
+	const SORU = '~\?|nas[ıi]l|yard[ıi]m|sorun|problem|hata|neden|niye|olmuyor|çalışmıyor|calismiyor|açılmıyor|acilmiyor|yapam|yapılamıyor|çözüm|cozum|takıldı|bootloop|brick~iu';
 
 	/** Üyenin yazısı olduğu gibi gitmez: e-posta, adres, telefon, IMEI ve hitaplar çıkar, en çok 14 sözcük kalır */
 	public static function sorgu(string $baslik, string $mesaj): string
@@ -26,7 +28,7 @@ class Ara
 		// Sorunun kendisi: soru ya da sorun sözü geçen ilk cümle
 		foreach (preg_split('~(?<=[.?!])\s+|\n+~u', $mesaj) AS $c)
 		{
-			if (count($l) < 14 && Sira::soruMu($c))
+			if (count($l) < 14 && preg_match(self::SORU, $c))
 			{
 				$l = array_merge($l, $al($c));
 				break;
@@ -41,7 +43,7 @@ class Ara
 	}
 
 	/** @return array<int, array{ad:string,adres:string,metin:string}> */
-	public static function bul(string $baslik, string $mesaj, int $en = 5): array
+	public static function bul(string $baslik, string $mesaj, int $en = 5, int $boy = 2200): array
 	{
 		$q = self::sorgu($baslik, $mesaj);
 		if (mb_strlen($q) < 4)
@@ -86,7 +88,7 @@ class Ara
 		{
 			if (preg_match('~^\s*Title: (.*)\nURL: (\S+)~u', $x, $m))
 			{
-				$ekle($m[1], $m[2], self::bolumler(nl2br(preg_replace('~^.*?\nHighlights:\s*~s', '', $x)), $soz), preg_match('~\nPublished: (\d{4}-\d\d-\d\d)~', $x, $g) ? $g[1] : '', $n);
+				$ekle($m[1], $m[2], self::bolumler(nl2br(preg_replace('~^.*?\nHighlights:\s*~s', '', $x)), $soz, $boy), preg_match('~\nPublished: (\d{4}-\d\d-\d\d)~', $x, $g) ? $g[1] : '', $n);
 			}
 		}
 		$y = $r['you']['result']['structuredContent'] ?? json_decode((string) ($r['you']['result']['content'][0]['text'] ?? ''), true) ?: [];
@@ -96,14 +98,14 @@ class Ara
 		}
 		uasort($l, fn($x, $z) => $z['puan'] <=> $x['puan']);
 		$l = array_slice(array_values($l), 0, $en);
-		// İçeriği gelmeyen ilk iki sayfa açılıp okunur
-		$ac = array_slice(array_filter($l, fn($x) => mb_strlen($x['metin']) < 700), 0, 2, true);
+		// İçeriği az gelen ilk iki sayfa açılıp okunur; uzun yazı için üç sayfa
+		$ac = array_slice(array_filter($l, fn($x) => mb_strlen($x['metin']) < ($boy > 3000 ? 2500 : 700)), 0, $boy > 3000 ? 3 : 2, true);
 		foreach (self::oku(array_map(fn($x) => $x['adres'], $ac)) AS $n => $html)
 		{
-			$m = self::bolumler($html, $soz);
-			$l[$n]['metin'] = $m !== '' ? $m : $l[$n]['metin'];
+			$m = self::bolumler($html, $soz, $boy);
+			$l[$n]['metin'] = mb_strlen($m) > mb_strlen($l[$n]['metin']) || ($m !== '' && $boy <= 3000) ? $m : $l[$n]['metin'];
 		}
-		return array_map(fn($x) => ['ad' => html_entity_decode($x['ad'], ENT_QUOTES) . ' (' . parse_url($x['adres'], PHP_URL_HOST) . ($x['gun'] !== '' ? ', ' . $x['gun'] : '') . ')', 'adres' => $x['adres'], 'metin' => mb_substr(html_entity_decode(strip_tags($x['metin']), ENT_QUOTES), 0, 2200)], $l);
+		return array_map(fn($x) => ['ad' => html_entity_decode($x['ad'], ENT_QUOTES) . ' (' . parse_url($x['adres'], PHP_URL_HOST) . ($x['gun'] !== '' ? ', ' . $x['gun'] : '') . ')', 'adres' => $x['adres'], 'metin' => mb_substr(html_entity_decode(strip_tags($x['metin']), ENT_QUOTES), 0, $boy)], $l);
 	}
 
 	/** Sayfaları açar; iç ağ adresleri XenForo'nun güvenli istemcisiyle engellenir */

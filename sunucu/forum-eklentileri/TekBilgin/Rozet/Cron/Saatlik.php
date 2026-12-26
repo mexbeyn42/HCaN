@@ -15,6 +15,8 @@ class Saatlik
 			return;
 		}
 		$id = \XF::db()->fetchAllColumn('SELECT user_id FROM xf_user WHERE last_activity > ? ORDER BY last_activity DESC LIMIT 500', \XF::$time - 7200);
+		// Siteyi gezmeden yazanlar (Tek Asistan, botlar) da sayılır
+		$id = array_unique(array_merge($id, \XF::db()->fetchAllColumn('SELECT DISTINCT user_id FROM xf_post WHERE post_date > ? AND user_id > 0 LIMIT 200', \XF::$time - 7200)));
 		$id && Rozetler::hesapla($id);
 	}
 }

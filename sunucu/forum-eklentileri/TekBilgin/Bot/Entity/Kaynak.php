@@ -38,6 +38,13 @@ class Kaynak extends Entity
 	/** En çok 30 alt bağlantı, her satırda bir tane */
 	protected function verifyAltlink(string &$a): bool
 	{
+		if ($this->isMotor())
+		{
+			// Kendi araştırmasında her satır bir arama sözüdür
+			$l = array_unique(array_filter(array_map(fn($x) => mb_substr(trim(preg_replace('~[^\p{L}\p{N} .+-]+~u', ' ', $x)), 0, 50), preg_split('~\R~', $a)), fn($x) => mb_strlen($x) > 2));
+			$a = mb_substr(implode("\n", array_slice($l, 0, 60)), 0, 3900);
+			return true;
+		}
 		$l = [];
 		foreach (preg_split('~\s+~', trim($a), -1, PREG_SPLIT_NO_EMPTY) AS $u)
 		{
@@ -56,6 +63,11 @@ class Kaynak extends Entity
 		}
 		$a = implode("\n", $l);
 		return true;
+	}
+
+	public function isMotor(): bool
+	{
+		return \TekBilgin\Bot\Motor::mi($this->adres);
 	}
 
 	public function getAltlar(): array

@@ -56,7 +56,18 @@ class Destek
 	public static function coz(Thread $k, string $kim, int $uye, int $mesaj = 0): bool
 	{
 		$c = self::onekler()['cozuldu'] ?? 0;
-		return $c && self::icinde($k->node_id) && $k->prefix_id !== $c && self::degistir($k, $c, [$kim, $uye, $mesaj]);
+		if (!$c || !self::icinde($k->node_id) || $k->prefix_id === $c)
+		{
+			return false;
+		}
+		self::degistir($k, $c, [$kim, $uye, $mesaj]);
+		// İnsan, asistanın cevabını çözüm seçtiyse asistanın o konudaki araştırması değer kazanır
+		if ($kim !== 'asistan' && $mesaj && class_exists(\TekBilgin\Asistan\Sira::class) && class_exists(\TekBilgin\Bot\Hafiza::class)
+			&& ($p = \XF::em()->find('XF:Post', $mesaj)) && \TekBilgin\Asistan\Sira::kendisi($p->user_id, $p->username))
+		{
+			\TekBilgin\Bot\Hafiza::puan($k->thread_id, 2);
+		}
+		return true;
 	}
 
 	public static function ac(Thread $k, string $kim, int $uye): bool
