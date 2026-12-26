@@ -145,7 +145,7 @@ class Cevap
 			return ['hata', $hata];
 		}
 		$esik = (int) ($o->tbAsEmin ?? 60);
-		$metin = trim((string) ($v['cevap'] ?? ''));
+		$metin = trim(preg_replace('~\s*[\[(]K\d+(?:\s*,\s*K?\d+)*[\])]~u', '', (string) ($v['cevap'] ?? '')));
 		if (empty($v['cevapla']) || $metin === '' || ($tur === 'konu' && (int) $v['eminlik'] < $esik))
 		{
 			return ['gecildi', 'Eminlik ' . (int) ($v['eminlik'] ?? 0) . ': ' . (string) ($v['neden'] ?? '')];
