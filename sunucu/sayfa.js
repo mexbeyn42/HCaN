@@ -1,0 +1,33 @@
+// Ana sayfa ve ders sayfası: forumun bölüm düzeni (üstte sekmeli liste, gri kategori şeritleri, simgeli satırlar). yama.js, uygulama.js içindeki ana ve dersS yerine koyar.
+const FK = { ac: (ad, sg, ic, alt = "", ek = "") => `<details class="kat fk" open ${ek}><summary><i aria-hidden="true">${simge(sg)}</i><span><b>${ad}</b></span></summary>${ic}${alt ? `<p class="fk-t">${simge("ilerleme")}${alt}</p>` : ""}</details>`,
+  say: l => l.map(([a, n, z]) => `<i>${a}: <b${z ? ` data-gz="${z}"` : ""}>${typeof n === "number" ? n.toLocaleString("tr-TR") : n}</b></i>`).join(""),
+  sat: (h, ik, ad, s, renk, sag = "") => `<div class="nod" style="--c:${renk}"><a class="nod-i" href="#${h}" tabindex="-1" aria-hidden="true">${ik}</a><div class="nod-g"><a class="bas" href="#${h}">${ad}</a><small>${s}</small></div>${sag}</div>` };
+const siradaki = (s, n) => { const l = s.u.flatMap(u => u.k), k = l.filter(t => !S.t[t.id]?.o); return (k.length ? k : l).slice(0, n); };
+/** Üstteki sekmeli liste: her satırda ders etiketi ve konu adı */
+const VITRIN = [["sira", "Konular", "sozluk", () => { const a = DERS.map(s => siradaki(s, 2)); return [0, 1].flatMap(i => a.map(l => l[i])).filter(Boolean).slice(0, 12); }],
+  ["okunan", "Çok okunan", "ilerleme", () => Object.values(KONU).filter(t => App.goruntuSay?.(t.id)).sort((a, b) => App.goruntuSay(b.id) - App.goruntuSay(a.id)).slice(0, 12)],
+  ["bitmeyen", "Tekrar et", "yanlislar", () => Object.values(KONU).filter(t => S.t[t.id]?.o && !(S.t[t.id].b >= 60)).slice(0, 12)]];
+function vitrin(k = "sira") {
+  const l = VITRIN.find(x => x[0] === k)[3](), g = App.goruntuSay || (() => 0);
+  return `<div class="vt-s" role="tablist">${VITRIN.map(([x, a, sg]) => `<button type="button" role="tab" data-v="${x}" aria-selected="${x === k}">${simge(sg)}${a}</button>`).join("")}</div><div class="vt-l">${l.map(t => `<a href="#${t.id}" style="--c:${t.ders.renk}"><i>${KSIM[t.id] || "📘"}</i><em>${t.ders.ad}</em><b>${esc(t.ad)}</b><span>${t.s.length} soru</span><span>${g(t.id) || ""}</span></a>`).join("") || `<p>${k === "bitmeyen" ? "Okuyup testini henüz geçmediğin konu yok." : "Henüz okunan konu yok."}</p>`}</div>`;
+}
+function ana() {
+  const y = [74, 88, 80, 94, 72, 84, 97, 76, 90], son = KONU[S.son[0]], ilk = son || DERS[0].u[0].k[0], T = Object.values(KONU), R = ["#2f7fc4", "#0c7a5b", "#b4541a", "#6b3fa0", "#a8286e", "#0f7f8c", "#3c4fa8", "#b07a00"];
+  const bol = l => l.filter(x => !x[4] || App.uye).map(([h, a, s, i]) => FK.sat(h, simge(h), a, s, R[i])).join("");
+  app.innerHTML = `<div class="hero"><div><div class="shelf">${DERS.map((s, i) => `<a class="spine" href="#${s.id}" style="--c:${s.renk};--h:${y[i]}%;--i:${i}">${simge(s.id)}<span>${s.ad}</span></a>`).join("")}</div></div></div>
+  <div class="w"><section class="vt" id="vt">${vitrin()}</section><div id="ap"><label for="ara">${simge("ara")}</label><input id="ara" type="search" placeholder="Konu ara: kesir, mıknatıs…" aria-label="Konu ara" autocomplete="off"><div id="bul"></div></div><div class="hizli"><a class="hk ana" href="#${ilk.id}"><i>${simge(ilk.ders.id)}</i><span><small>${son ? "Kaldığın yer" : "İlk konuyla başla"}</small><b>${esc(ilk.ad)}</b><em>${ilk.ders.ad}</em></span></a>
+  <a class="hk" href="#deneme"><i>${simge("deneme")}</i><span><small>Kendini sına</small><b>Deneme çöz</b><em>Karışık sorular</em></span></a></div>
+  ${App.kurKutu?.() ? `<a class="btn yukle" href="#yukle">⬇ Uygulamayı telefona yükle</a>` : ""}
+  ${FK.ac("Ders kitapları", "sozluk", DERS.map(s => { const t = s.u.flatMap(u => u.k), p = yuzde(s); return FK.sat(s.id, simge(s.id), s.ad + (p ? ` <u>%${p}</u>` : ""), FK.say([["Konular", t.length], ["Sorular", t.reduce((n, x) => n + x.s.length, 0)], ["Görüntüleme", 0, s.id]]), s.renk, `<div class="nod-r">${siradaki(s, 2).map(x => `<a href="#${x.id}"><i>${KSIM[x.id] || "📘"}</i><span>${esc(x.ad)}<small>${x.s.length} soru</small></span></a>`).join("")}</div>`); }).join(""), FK.say([["Konular", T.length], ["Sorular", T.reduce((n, t) => n + t.s.length, 0)], ["Görüntüleme", 0, "*"]]))}
+  ${FK.ac("Oyun, kitap ve harita", "oyunlar", bol([["oyunlar", "Oyunlar", "Tek başına ya da arkadaşınla oyna", 0], ["kitaplar", "Kitaplarım", "Hikâye kitapları ve okuma köşesi", 1], ["harita", "Haritalar", "İller, bölgeler ve yer şekilleri", 2], ["sozluk", "Sözlük", "Sözcük, atasözü ve deyimler", 3]]))}
+  ${FK.ac("Çalışma masam", "ilerleme", bol([["sor", "Sor Bilgin", "Merak ettiğini yaz, birlikte bulalım", 4, 1], ["yanlislar", "Yanlışlarım", "Yanlış yaptığın soruları yeniden çöz", 5], ["ilerleme", "İlerlemem", "Ders ders ne kadar yol aldın", 6], ["istek", "İstek", "Yeni konu ya da özellik iste", 7, 1]]))}</div>`;
+  $("#vt").onclick = e => { const b = e.target.closest("[data-v]"); if (b) $("#vt").innerHTML = vitrin(b.dataset.v); };
+  araBagla(); App.sayYaz?.();
+}
+function dersS(s) {
+  app.innerHTML = band(s.renk, `<a href="#ana">‹ Geri: Tüm dersler</a>`, `${rozet(s)}<span>${s.ad}</span>`, "") + `<div class="w" style="--c:${s.renk}"><div class="kisayol"><button id="dt">${simge("deneme")}<span>Ders testi</span></button><a href="#deneme">${simge("ara")}<span>Deneme</span></a><a href="#yanlislar">${simge("yanlislar")}<span>Yanlışlarım</span></a><a href="#sozluk">${simge("sozluk")}<span>Sözlük</span></a></div>${s.u.map((u, i) => FK.ac(`${i + 1}. ${esc(u.ad)}`, s.id, u.k.map(t => { const x = S.t[t.id]; return `<div class="nod satir" data-id="${t.id}"><a class="nod-i" href="#${t.id}" tabindex="-1" aria-hidden="true"><span class="ks">${KSIM[t.id] || "📘"}</span></a><div class="nod-g"><a class="bas" href="#${t.id}">${esc(t.ad)}${x?.b >= 0 ? ` <u class="${x.b >= 60 ? "" : "az"}">Test %${x.b}</u>` : x?.o ? " <u>Okundu</u>" : ""}</a><small>${FK.say([["Soru", t.s.length], ["Yorum", 0, "y:" + t.id], ["Görüntüleme", 0, t.id]])}</small></div><button type="button" class="kalp" data-begen="${t.id}"></button><button type="button" class="pay" data-paylas="${t.id}" aria-label="${esc(t.ad)} konusunu paylaş" title="Paylaş">${PAY}</button></div>`; }).join("") + (u.k.length > 1 ? `<div class="kat-alt"><button data-u="${i}">${simge("deneme")}Ünite testi</button></div>` : ""), FK.say([["Konu", u.k.length], ["Soru", u.k.reduce((n, t) => n + t.s.length, 0)]]))).join("")}<div class="bilgi-bar"><span>${s.saat.replace(/\.$/, "")}</span><span>${s.u.length} ünite</span><span>${s.u.flatMap(u => u.k).length} konu</span></div></div>`;
+  const h = u => u.flatMap(v => v.k.flatMap(t => t.s));
+  $("#dt").onclick = () => basla(h(s.u), { ad: s.ad + " testi", don: s.id, den: 1, n: 20, havuz: [s.id] });
+  app.querySelectorAll("[data-u]").forEach(b => b.onclick = () => basla(h([s.u[b.dataset.u]]), { ad: s.u[b.dataset.u].ad, don: s.id, den: 1, n: 15 }));
+  App.sayYaz?.();
+}

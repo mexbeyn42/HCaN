@@ -34,7 +34,8 @@ for (const f of fs.readdirSync(path.join(K, "yazi"))) if (/^(nunito|baloo)/.test
 for (const a of [400, 600, 700]) fs.copyFileSync(path.join(__dirname, "yazi", `poppins-${a}-tr.woff2`), path.join(K, "yazi", `poppins-${a}-tr.woff2`));
 yama("uygulama.js", [['font-family="Nunito,sans-serif"', 'font-family="Poppins,sans-serif"', 1]]);
 // Forum görünümü ve konu altındaki yorumlar (forum.css, yorum.js)
-yaz("yorum.js", fs.readFileSync(path.join(__dirname, "yorum.js"), "utf8")); yaz("stil.css", oku("stil.css").replace(/^@font-face[^\n]*\n/gm, "").replaceAll('"Baloo 2"', "Poppins").replaceAll("Nunito", "Poppins") + "\n" + fs.readFileSync(path.join(__dirname, "forum.css"), "utf8"));
+ara("uygulama.js", "function ana() {", "function konuS(", fs.readFileSync(path.join(__dirname, "sayfa.js"), "utf8"));
+yaz("editor.js", fs.readFileSync(path.join(__dirname, "editor.js"), "utf8")); yaz("yorum.js", fs.readFileSync(path.join(__dirname, "yorum.js"), "utf8")); yaz("stil.css", oku("stil.css").replace(/^@font-face[^\n]*\n/gm, "").replaceAll('"Baloo 2"', "Poppins").replaceAll("Nunito", "Poppins") + "\n" + fs.readFileSync(path.join(__dirname, "forum.css"), "utf8"));
 yama("yonetim.js", [[`  ["rehber", "Üyeler listesi",`, `  ["yorum", "Yorumlar", "Konuların altındaki yorumları görme ve yazma", "sohbet", () => false, () => [".yrm"]],\n  ["rehber", "Üyeler listesi",`],
   [`"Şikâyet edilen mesajlar.", "ara"]`, `"Şikâyet edilen mesajlar.", "ara"], ["yorum", "Konu yorumları", "Bütün yorumlar; rapor edilenleri incele, düzenle, sil.", "istek"]`],
   [/const SEKME = \{/, `const SEKME = {\n  yorum: yp => App.yorum.panel(yp),`]]);
@@ -44,7 +45,7 @@ yama("index.html", [
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bilgin","url":"https://bilgin.tkbilgin.com/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows","inLanguage":"tr","description":"İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler ve denemeler.","audience":{"@type":"EducationalAudience","educationalRole":"student"},"educationalLevel":"4. sınıf"}</script>`],
   [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
   [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
-  [`<script src="konum.js"></script>`, `<script src="konum.js"></script>\n<script src="yorum.js"></script>`],
+  [`<script src="konum.js"></script>`, `<script src="konum.js"></script>\n<script src="editor.js"></script>\n<script src="yorum.js"></script>`],
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
@@ -177,3 +178,9 @@ async function ayrintiS(e) {
 // ---- Sayfalar
 `],
 ]);
+
+// ---- Cihazda saklanan sayfa kopyaları: düzen değişti, eski kopya yeni stille gösterilmesin
+for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana3", 1], ["bilgin-sayfa", "bilgin-sayfa3", 1]]);
+{ const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'"; let h = oku("index.html"), n = 0;
+  for (const [, e] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)]) if (/bilgin-(ana|sayfa)\b/.test(e)) { const y = e.replace(/bilgin-(ana|sayfa)\b/g, (x, a) => `bilgin-${a}3`); if (!h.includes(oz(e))) throw new Error("index.html: saklanan sayfa betiği"); h = h.replace(e, () => y).replace(oz(e), () => oz(y)); n++; }
+  if (!n) throw new Error("index.html: saklanan sayfa betiği yok"); yaz("index.html", h); }
