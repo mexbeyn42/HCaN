@@ -7,6 +7,9 @@ class Gemini
 	/** Kaçıncı deneme: her denemede sıradaki modelden başlanır, takılan model işi kilitlemez */
 	public static int $deneme = 0;
 
+	/** Bir modelin yanıtı için en çok beklenecek saniye; kısa iş yapan çağıran düşürür */
+	public static $sure = 110;
+
 	/** @return array{0:?array,1:string} çözülmüş JSON ve hata yazısı */
 	public static function yazi(string $talimat, string $istek, array $sema, array $ek = [], string $model = ''): array
 	{
@@ -19,11 +22,11 @@ class Gemini
 				'contents' => [['role' => 'user', 'parts' => array_merge($ek, [['text' => $istek]])]],
 				'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 48000, 'thinkingConfig' => ['thinkingLevel' => 'low']],
 			];
-			[$kod, $j, $h] = self::cagir($m, $g, 110);
+			[$kod, $j, $h] = self::cagir($m, $g, self::$sure);
 			if ($kod === 400 && stripos($h, 'think') !== false)
 			{
 				unset($g['generationConfig']['thinkingConfig']);
-				[$kod, $j, $h] = self::cagir($m, $g, 110);
+				[$kod, $j, $h] = self::cagir($m, $g, self::$sure);
 			}
 			if ($kod === 200)
 			{

@@ -10,6 +10,7 @@ use XF\Entity\Thread;
 /** Sıradaki işi yapar: soruya cevap yazar ya da mesajı kurallara göre yoklar */
 class Cevap
 {
+	const ISLENIYOR = 'Hazırlanıyor';
 	const DURUM = ['sirada' => 'Sırada', 'yazildi' => 'Cevaplandı', 'onay' => 'Onay bekliyor', 'gecildi' => 'Geçildi', 'temiz' => 'Temiz', 'rapor' => 'Raporlandı', 'hata' => 'Hata'];
 
 	/** Dönen değer: yeniden denemeye kalan saniye (0 = iş bitti) */
@@ -27,6 +28,16 @@ class Cevap
 			self::bitir($id, 'gecildi', 'Mesaj artık görünmüyor');
 			return 0;
 		}
+		// İş yarıda kesilirse (sunucu süreci kapatırsa) XenForo onu ancak 15 dakika sonra yeniden alır; burada 2,5 dakikaya iner
+		if ($is['bilgi'] === self::ISLENIYOR && ++$is['deneme'] > 5)
+		{
+			self::bitir($id, 'hata', 'İş birkaç kez yarıda kesildi');
+			return 0;
+		}
+		$db->update('xf_tb_asistan', ['bilgi' => self::ISLENIYOR, 'deneme' => $is['deneme']], 'is_id = ?', $id);
+		$db->update('xf_job', ['trigger_date' => time() + 150], 'unique_key = ?', "tbAsistan$id");
+		$sure = Gemini::$sure;
+		Gemini::$sure = 30;
 		try
 		{
 			[$durum, $bilgi, $ek] = ($is['tur'] === 'denet' ? self::denetle($p) : self::cevapla($p, $is['tur'])) + [2 => []];
@@ -36,6 +47,7 @@ class Cevap
 			\XF::logException($e, false, 'Tek Asistan: ');
 			[$durum, $bilgi, $ek] = ['hata', mb_substr($e->getMessage(), 0, 300), ['son' => 1]];
 		}
+		Gemini::$sure = $sure;
 		if ($durum === 'hata' && empty($ek['son']) && $is['deneme'] < 5)
 		{
 			// Yoğunluk, kota ya da bağlantı sorunu: 1, 3, 10, 30, 90 dakika sonra yeniden denenir.
@@ -93,7 +105,7 @@ class Cevap
 		}
 		$ben = Sira::ad();
 		$kaynak = self::kaynaklar($k);
-		$istek = "BÖLÜM: {$k->Forum->title}\nKONU BAŞLIĞI: {$k->title}\n\nİLK MESAJ:\n" . self::duz((string) ($k->FirstPost->message ?? ''), 5000);
+		$istek = "BUGÜN: " . date('d.m.Y') . "\nKONUNUN AÇILDIĞI GÜN: " . date('d.m.Y', $k->post_date) . "\nBÖLÜM: {$k->Forum->title}\nKONU BAŞLIĞI: {$k->title}\n\nİLK MESAJ:\n" . self::duz((string) ($k->FirstPost->message ?? ''), 20000);
 		$once = \XF::db()->fetchAll("SELECT post_id, user_id, username, message FROM xf_post WHERE thread_id = ? AND post_id <> ? AND post_id <= ? AND message_state = 'visible' ORDER BY position DESC LIMIT 6", [$k->thread_id, $k->first_post_id, $p->post_id]);
 		foreach (array_reverse($once) AS $m)
 		{
@@ -107,14 +119,16 @@ class Cevap
 				$istek .= "\n[" . ($n + 1) . "] {$x['baslik']}\n{$x['metin']}\n";
 			}
 		}
-		$istek .= $tur === 'konu' ? "\n\nKonu sahibinin sorusuna cevap ver." : "\n\nSon mesajda sana seslenildi. O mesaja cevap ver.";
+		$istek .= $tur === 'konu' ? "\n\nKonu sahibinin sorusuna cevap ver." : "\n\nSon mesajda sana seslenildi. O mesaja cevap ver.\nCEVAPLANACAK MESAJ: " . self::duz($p->message, 1500);
 		[$v, $hata] = Gemini::yazi(self::talimat($ben, $tur), $istek, [
 			'type' => 'OBJECT',
 			'properties' => [
+				'kanit' => ['type' => 'STRING', 'description' => 'İlk mesajın TAMAMINDA (özellikle sonunda) soruyu yanıtlayan cümleler, aynen. Sürüm sorusunda geçen bütün sürüm numaraları ve hangisinin en güncel olduğunu söyleyen cümle. Yoksa boş.'],
 				'cevapla' => ['type' => 'BOOLEAN'], 'neden' => ['type' => 'STRING'], 'eminlik' => ['type' => 'INTEGER'],
 				'cevap' => ['type' => 'STRING'], 'konular' => ['type' => 'ARRAY', 'items' => ['type' => 'INTEGER']],
 			],
-			'required' => ['cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
+			'required' => ['kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
+			'propertyOrdering' => ['kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
 		], self::resimler($p), (string) ($o->tbAsModel ?? ''));
 		if (!$v)
 		{
@@ -179,6 +193,7 @@ class Cevap
 			. "- Forumdaki deneyimli bir üye gibi sade, sıcak ve kısa yaz. Doğrudan çözümle başla; selamlaşma, kendini tanıtma ve soruyu tekrar etme yok. En çok 220 kelime.\n"
 			. "- Adım gerekiyorsa her adımı '1. ' biçiminde ayrı satıra yaz. Önemli yerleri **kalın**, komut ve dosya adlarını `böyle` yaz. Başka biçim, başlık, tablo kullanma.\n"
 			. "- Yalnız bildiğini yaz. Sürüm, tarih, model ya da menü adı uydurma. Cihaz modeli ya da sürüm bilinmeden cevap verilemiyorsa iki kısa soru sor.\n"
+			. "- Önce 'kanit' alanına konudan soruyu yanıtlayan cümleleri yaz, sonra cevabı ona göre kur; ikisi çelişmesin. Yeni sürüm sorulursa konuda adı geçen en güncel sürümü söyle, konu başlığındaki eski kalmış olabilir.\n"
 			. "- Root, ROM yükleme, bootloader kilidi, fabrika ayarı gibi veri silen ya da garantiyi etkileyen işlerde önce yedek alınmasını söyle.\n"
 			. "- Bağlantı ve site adresi yazma. İşe yarayan forum konularının numarasını 'konular' listesine koy, ilgisizse boş bırak.\n"
 			. "- Çalıntı cihaz açma, hesap ele geçirme, korsan yazılım, kimlik ya da kart bilgisi, IMEI değiştirme isteklerine yardım etme: cevapla=false. Sağlık, hukuk, para ve siyaset sorularında da cevapla=false.\n"
