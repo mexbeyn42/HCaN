@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<code_event_listeners>
+  <listener event_id="templater_setup" execute_order="10" callback_class="TekBilgin\Asistan\Listener" callback_method="sablon" active="1"/>
+  <listener event_id="entity_post_save" execute_order="10" callback_class="TekBilgin\Asistan\Listener" callback_method="mesaj" hint="XF\Entity\Post" active="1"/>
+</code_event_listeners>

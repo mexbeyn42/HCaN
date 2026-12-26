@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<code_event_listeners>
+  <listener event_id="app_complete" execute_order="5" callback_class="TekBilgin\Kalkan\Sikistir" callback_method="tamamla" active="1" description="Sayfa kodunu sıkıştırır"/>
+</code_event_listeners>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="style_prop_group.tbSimge" version_id="1030170" version_string="1.3.1"><![CDATA[Tek Bilgin: Bölüm Simgeleri]]></phrase>
+  <phrase title="style_prop_group_desc.tbSimge" version_id="1030170" version_string="1.3.1"><![CDATA[Her bölüme kendi simgesi: resim, Font Awesome, emoji ya da harf. Yeni mesaj varken başka simge, renk ve zemin. Hepsi tek sayfadan değişir.]]></phrase>
+  <phrase title="style_prop.tbSmBoy" version_id="1030170" version_string="1.3.1"><![CDATA[Simge boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbSmBoy" version_id="1030170" version_string="1.3.1"><![CDATA[20 ile 64 arası.]]></phrase>
+  <phrase title="style_prop.tbSmMobil" version_id="1030170" version_string="1.3.1"><![CDATA[Telefonda simge boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbSmMobil" version_id="1030170" version_string="1.3.1"><![CDATA[0 yazılırsa yukarıdaki boy kullanılır.]]></phrase>
+  <phrase title="style_prop.tbSmRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Resimlerin rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSmRenk" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSmUst" version_id="1030170" version_string="1.3.1"><![CDATA[Üstüne gelince simge büyüsün]]></phrase>
+  <phrase title="style_prop_desc.tbSmUst" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSmAlt" version_id="1030170" version_string="1.3.1"><![CDATA[Alt bölüm bağlantılarında da küçük simge çıksın]]></phrase>
+  <phrase title="style_prop_desc.tbSmAlt" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSmZemin" version_id="1030170" version_string="1.3.1"><![CDATA[Simgenin arkasında zemin]]></phrase>
+  <phrase title="style_prop_desc.tbSmZemin" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSmZeminRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Zemin rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSmZeminRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Bölümün kendi zemini varsa o kullanılır.]]></phrase>
+  <phrase title="style_prop.tbSmFa" version_id="1030170" version_string="1.3.1"><![CDATA[Font Awesome ve yazı simgelerin rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSmFa" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSmFaYeni" version_id="1030170" version_string="1.3.1"><![CDATA[Yeni mesaj varken rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSmFaYeni" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="style_prop_vgroup.SimgeGenel" version_id="1030170" version_string="1.3.1"><![CDATA[Genel]]></phrase>
+  <phrase title="style_prop_vgroup.SimgeRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Zemin ve renkler]]></phrase>
+  <phrase title="admin_navigation.tbSimge" version_id="1030170" version_string="1.3.1"><![CDATA[Bölüm Simgeleri]]></phrase>
+</phrases>

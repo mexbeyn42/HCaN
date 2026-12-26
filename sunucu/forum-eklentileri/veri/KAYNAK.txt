@@ -1,0 +1,2 @@
+ulke4.bin   IPv4 başlangıç adresi (4 bayt) + ülke kodu (2 bayt), sıralı. Kaynak: npm @ip-location-db/geo-whois-asn-country (CC0).
+js/cihaz/   Bayraklar flag-icons (MIT), işletim sistemleri devicon (MIT), tarayıcılar @browser-logos. Logolar sahiplerinin markasıdır, yalnız tanıtmak için kullanılır.

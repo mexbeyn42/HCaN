@@ -1,0 +1,67 @@
+Bir önceki duyurudan sonra yapılanların hepsi, önceki ve sonraki hâlleriyle aşağıda.
+
+[HEADING=2]1. Forum bölüm listesi[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Renkli ve farklı boylarda simgeler, her satırda uzun açıklama ve etiketler vardı.[/TD][TD]Simgeler aynı şekilde kaldı, gri ve siyah oldu. Her kategori kendi simgesi ve açıklamasıyla başlıyor. Satırlarda açıklama, konu ve mesaj sayısı ile son mesaj aynı hizada.[/TD][/TR]
+[TR][TD]Alt bölümler listede görünmüyordu.[/TD][TD]Alt bölümler bağlı olduğu bölümün altında yazıyor.[/TD][/TR]
+[/TABLE]
+@1@
+
+[HEADING=2]2. Sayfanın alt kısmı[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Beş küçük bağlantı vardı.[/TD][TD]Rehberler, dosyalar ve ROM, Tek Bilgin siteleri, kurallar ve takip düğmeleri düzenli sütunlarda. Blogun alt kısmı da aynı.[/TD][/TR]
+[/TABLE]
+@2@
+
+[HEADING=2]3. Dosya kartları[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Dosyalar düz bir ek satırı olarak görünüyordu.[/TD][TD]Her dosya kendi kartında: boyut, tarih, tür, indirme sayısı ve tarama durumu.[/TD][/TR]
+[TR][TD]Bütün dosyalar aynı görünüyordu.[/TD][TD]APK, ZIP, RAR, 7Z, EXE, PDF ve diğer türlerin ayrı renkte simgesi var.[/TD][/TR]
+[TR][TD]Bazı dosyalar .bin adıyla iniyordu.[/TD][TD]Dosyalar kendi adıyla ve uzantısıyla iniyor.[/TD][/TR]
+[/TABLE]
+@3@
+
+[HEADING=2]4. Bağımsız uygulamalar 1.8[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Bildirim gelmiyordu.[/TD][TD]Forum'da sana gelen bildirimler, Blog'da yeni yazılar, Bilgin'de mesaj ve hatırlatmalar yaklaşık 15 dakika içinde geliyor.[/TD][/TR]
+[TR][TD]Bilgin'de "Tarayıcı seslendirme yapamaz" uyarısı çıkıyordu.[/TD][TD]Sesli okuma telefonun kendi sesiyle çalışıyor.[/TD][/TR]
+[TR][TD]Forum ve Blog'da reklam alanı yoktu.[/TD][TD]Sitedeki reklamlar uygulamada da görünebiliyor. Bilgin'de reklam yok.[/TD][/TR]
+[/TABLE]
+Yeni sürümü eskisinin üstüne kur, ilk açılışta bildirim izni ver ve Forum'da giriş yap: [URL='https://www.tkbilgin.com/indir/']Tek Bilgin uygulamaları[/URL]
+
+[HEADING=2]5. Aşağı çekince yenileme[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Sayfayı yenilemek için tarayıcı menüsü gerekiyordu.[/TD][TD]Forum, Blog ve Bilgin'de sayfanın en üstünde aşağı çekip bırakmak yetiyor. Küçük, ince mavi bir halka dönüyor.[/TD][/TR]
+[/TABLE]
+
+[HEADING=2]6. Blog ve forum bağlantısı[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Blog yazılarının sonunda yalnız düz bir kaynak satırı vardı.[/TD][TD]Yazının sonundaki kutu, forumdaki konuyu, dosyaları ve yorumları tek dokunuşla açıyor.[/TD][/TR]
+[TR][TD]Eski forum konuları blogda yer almıyordu.[/TD][TD]Eski rehberler, yapay zekâ yardımıyla yeniden yazılıp her gün birkaç tane blogda yayımlanacak.[/TD][/TR]
+[/TABLE]
+@4@
+
+[HEADING=2]7. Hız[/HEADING]
+Google'ın Lighthouse testinde, telefon ayarıyla ölçülen puanlar (100 üzerinden):
+[TABLE]
+[TR][TH]Sayfa[/TH][TH]Hız, önce[/TH][TH]Hız, sonra[/TH][TH]Erişilebilirlik, önce[/TH][TH]Erişilebilirlik, sonra[/TH][/TR]
+[TR][TD]Forum[/TD][TD]94[/TD][TD]97[/TD][TD]80[/TD][TD]100[/TD][/TR]
+[TR][TD]Blog[/TD][TD]94[/TD][TD]98[/TD][TD]95[/TD][TD]100[/TD][/TR]
+[TR][TD]Bilgin[/TD][TD]76[/TD][TD]97[/TD][TD]100[/TD][TD]100[/TD][/TR]
+[/TABLE]
+Bu puanlar bizim ölçümümüz, bağlantına ve cihazına göre birkaç puan değişebilir.
+
+[HEADING=2]8. Google'da bulunma[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Bölümler Google'da yalnız kısa adıyla çıkıyordu, örneğin "Samsung Rom".[/TD][TD]48 bölümün başlığı ve açıklaması içeriğini anlatıyor, örneğin "Samsung Özel ROM: Galaxy S9, Note 9, Note 20 Ultra".[/TD][/TR]
+[TR][TD]Blog yazılarında ve kategorilerinde arama açıklaması yoktu.[/TD][TD]Her yazının ve kategorinin açıklaması ve sayfa yolu var.[/TD][/TR]
+[/TABLE]
+
+Gözünüze takılan bir hata olursa bu konuya yazın.

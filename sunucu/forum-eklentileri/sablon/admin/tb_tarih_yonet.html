@@ -1,0 +1,31 @@
+<xf:title>Tarihte Bugün</xf:title>
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('options/groups', {'group_id': 'tbTarih'}) }}" icon="cog">Ayarlar</xf:button>
+	</div>
+</xf:pageaction>
+
+<xf:form action="{{ link('tb-tarih/yenile') }}" class="block">
+	<div class="block-container">
+		<div class="block-body">
+			<div class="block-row">Her gün gece yarısından sonra o günün konusu açılır. Yılın her günü için tek konu vardır; ertesi yıl aynı konu yenilenir. Açılan konu sayısı: <strong>{$toplam|number}</strong> / 366</div>
+		</div>
+		<xf:submitrow submit="{$bugun} konusunu yeniden hazırla" icon="refresh" rowtype="simple" />
+	</div>
+</xf:form>
+
+<div class="block"><div class="block-container">
+	<div class="block-body">
+		<xf:datalist data-xf-init="responsive-data-list">
+			<xf:datarow rowtype="header"><xf:cell>Gün</xf:cell><xf:cell>Günün olayı</xf:cell><xf:cell>Durum</xf:cell><xf:cell>Okunma</xf:cell></xf:datarow>
+			<xf:foreach loop="$gunler" value="$g">
+				<xf:datarow>
+					<xf:cell><xf:if is="$g.title"><a href="{{ link_type('public', 'threads', $g) }}" target="_blank">{$g.ad}</a><xf:else />{$g.ad}</xf:if></xf:cell>
+					<xf:cell>{$g.manset}</xf:cell>
+					<xf:cell>{$g.durumAd}<xf:if is="$g.bilgi"><div class="u-muted">{$g.bilgi}. Yeniden deneme: <xf:date time="$g.sonraki" /></div></xf:if></xf:cell>
+					<xf:cell>{$g.view_count|number}</xf:cell>
+				</xf:datarow>
+			</xf:foreach>
+		</xf:datalist>
+	</div>
+</div></div>

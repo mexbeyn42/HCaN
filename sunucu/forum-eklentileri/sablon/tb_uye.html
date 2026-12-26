@@ -1,0 +1,9 @@
+<xf:macro id="yildiz" arg-uye="!"><xf:if is="tb_yildiz($uye)"><span class="tbys" role="img" title="Tek Bilgin yıldızı" aria-label="Tek Bilgin yıldızı"></span></xf:if></xf:macro>
+<xf:macro id="ust" arg-uye="!"><xf:set var="$l" value="{{ is_addon_active('TekBilgin/Rozet') ? tb_rozet($uye) : [] }}" />
+<div class="tbup"><xf:if is="$l is not empty"><xf:css src="tb_rozet.less" /><xf:foreach loop="$l.rozet" value="$x" if="$x.d"><i class="tbr-i tbrr-{$x.k} tbr-d{$x.d}" role="img" title="{$x.ad}: {$x.duzey}" aria-label="{$x.ad}: {$x.duzey}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/rozet.svg?v=2') }}#{$x.k}"></use></svg></i></xf:foreach></xf:if>
+<xf:if is="tb_yildiz_veren()"><xf:set var="$n" value="{{ tb_yildiz($uye.user_id) }}" /><form action="{{ link('tb-yildiz', $uye) }}" method="post"><button type="submit" name="ver" value="{{ $n ? 0 : 1 }}" class="tbyv{{ $n ? ' is-dolu' : '' }}">{{ $n ? 'Yıldızı kaldır' : 'Yıldız ver' }}</button><xf:csrf /></form>
+<xf:else /><xf:macro id="yildiz" arg-uye="{$uye.user_id}" /></xf:if></div></xf:macro>
+<xf:macro id="kart" arg-uye="!"><xf:set var="$l" value="{{ tb_uye_bilgi($uye) }}" /><xf:set var="$ben" value="{{ $xf.visitor.user_id && $xf.visitor.user_id == $uye.user_id }}" />
+<xf:if is="$l is not empty OR $ben"><xf:css src="tb_rozet.less" /><div class="tbr tbub"><h3>Kullandıkları <xf:if is="$ben"><a href="{{ link('account/account-details') }}#tb-uye">Düzenle</a></xf:if></h3>
+<xf:if is="$l is not empty"><ul class="tbr-g"><xf:foreach loop="$l" value="$x"><li><i class="tbr-i" style="--a:{$x.renk}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/uye.svg?v=3') }}#{$x.simge}"></use></svg></i><div class="tbr-y"><span>{$x.ad}</span><b title="{$x.deger}">{$x.deger}</b></div></li></xf:foreach></ul>
+<xf:else /><p class="tbub-b">Telefonunu, hattını, bilgisayarını ve tuttuğun takımı ekle; profilinde görünsün.</p></xf:if></div></xf:if></xf:macro>

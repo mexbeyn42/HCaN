@@ -1,0 +1,80 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls",
+            "delegate_permission/common.get_login_creds"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tkbilgin.okul",
+            "sha256_cert_fingerprints": [
+                "30:61:AD:32:14:48:AA:94:44:21:5E:AD:DC:EF:82:CB:98:FB:D3:B6:E0:35:47:9C:C4:31:8F:BB:D3:15:D7:F2"
+            ]
+        }
+    },
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls",
+            "delegate_permission/common.get_login_creds"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tkbilgin.site",
+            "sha256_cert_fingerprints": [
+                "30:61:AD:32:14:48:AA:94:44:21:5E:AD:DC:EF:82:CB:98:FB:D3:B6:E0:35:47:9C:C4:31:8F:BB:D3:15:D7:F2"
+            ]
+        }
+    },
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls",
+            "delegate_permission/common.get_login_creds"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tkbilgin.forum",
+            "sha256_cert_fingerprints": [
+                "30:61:AD:32:14:48:AA:94:44:21:5E:AD:DC:EF:82:CB:98:FB:D3:B6:E0:35:47:9C:C4:31:8F:BB:D3:15:D7:F2"
+            ]
+        }
+    },
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls",
+            "delegate_permission/common.get_login_creds"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tkbilgin.uygulama",
+            "sha256_cert_fingerprints": [
+                "30:61:AD:32:14:48:AA:94:44:21:5E:AD:DC:EF:82:CB:98:FB:D3:B6:E0:35:47:9C:C4:31:8F:BB:D3:15:D7:F2"
+            ]
+        }
+    },
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls",
+            "delegate_permission/common.get_login_creds"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tkbilgin.forumuygulama",
+            "sha256_cert_fingerprints": [
+                "30:61:AD:32:14:48:AA:94:44:21:5E:AD:DC:EF:82:CB:98:FB:D3:B6:E0:35:47:9C:C4:31:8F:BB:D3:15:D7:F2"
+            ]
+        }
+    },
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls",
+            "delegate_permission/common.get_login_creds"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tkbilgin.bilginuygulama",
+            "sha256_cert_fingerprints": [
+                "30:61:AD:32:14:48:AA:94:44:21:5E:AD:DC:EF:82:CB:98:FB:D3:B6:E0:35:47:9C:C4:31:8F:BB:D3:15:D7:F2"
+            ]
+        }
+    }
+]

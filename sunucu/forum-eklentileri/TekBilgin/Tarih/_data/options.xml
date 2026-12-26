@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbTrAcik" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbTarih" display_order="10"/>
+  </option>
+  <option option_id="tbTrBolum" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>56</default_value>
+    <edit_format_params>min=1</edit_format_params>
+    <relation group_id="tbTarih" display_order="20"/>
+  </option>
+  <option option_id="tbTrYazar" edit_format="username" data_type="string" advanced="0">
+    <default_value>CaN</default_value>
+    <relation group_id="tbTarih" display_order="30"/>
+  </option>
+  <option option_id="tbTrBar" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbTarih" display_order="40"/>
+  </option>
+  <option option_id="tbTrYer" edit_format="radio" data_type="string" advanced="0">
+    <default_value>ekmek_ust</default_value>
+    <edit_format_params>ekmek_ust=Sayfanın üstünde, konu listesinin altında
+ekmek_alt=Başlığın üstünde
+icerik_ust=İçeriğin üstünde
+icerik_alt=İçeriğin altında</edit_format_params>
+    <relation group_id="tbTarih" display_order="50"/>
+  </option>
+</options>

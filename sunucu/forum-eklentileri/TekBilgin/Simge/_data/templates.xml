@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="tb_simge" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:macro id="kutu" arg-node="!" arg-yeni="{{ false }}" arg-alt="{{ false }}">
+<xf:set var="$s" value="{{ tb_simge($node, $yeni, property('tbSmRenk')) }}" />
+<xf:if is="$s"><xf:css src="tb_simge.less" /><span class="tbsm{{ $alt ? ' tbsm--alt' : '' }}{{ $s.gri ? ' tbsm--gri' : '' }}{{ $s.cizim ? ' tbsm--cizim' : '' }}{{ $yeni ? ' is-yeni' : '' }}" style="{{ $s.zemin ? 'background:' . $s.zemin . ';' : '' }}{{ $s.renk ? 'color:' . $s.renk : '' }}"><xf:if is="$s.tur == 'resim'"><img src="{$s.d}" alt="{$node.title}" width="{{ $alt ? 16 : property('tbSmBoy') }}" height="{{ $alt ? 16 : property('tbSmBoy') }}" loading="lazy" decoding="async" /><xf:elseif is="$s.tur == 'fa'" /><xf:fa icon="{$s.d}" /><xf:else /><b>{$s.d}</b></xf:if></span></xf:if>
+</xf:macro>
+]]></template>
+  <template type="public" title="tb_simge.less" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:set var="$boy" value="{{ property('tbSmBoy') > 13 ? property('tbSmBoy') : 26 }}" />
+<xf:set var="$en" value="{{ $boy + (property('tbSmZemin') != 'yok' ? 10 : 0) }}" />
+<xf:if is="$en > 36">.node .node-body { grid-template-columns: {{ $en + 20 }}px minmax(0, 1fr) 46%; @media (max-width: 800px) { grid-template-columns: {{ $en + 20 }}px minmax(0, 1fr); } }</xf:if>
+.node-icon { width: {{ $boy + 10 + (property('tbSmZemin') != 'yok' ? 10 : 0) }}px; }
+.tbsm {
+	display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: {{ $boy + (property('tbSmZemin') != 'yok' ? 10 : 0) }}px; height: {{ $boy + (property('tbSmZemin') != 'yok' ? 10 : 0) }}px; vertical-align: middle; color: @xf-tbSmFa; line-height: 1;
+	<xf:if is="property('tbSmZemin') != 'yok'">background: @xf-tbSmZeminRenk; border-radius: {{ property('tbSmZemin') }};</xf:if>
+	img { display: block; width: {{ $boy }}px; height: {{ $boy }}px; object-fit: contain; }
+	i { color: inherit !important; font-size: {{ $boy }}px !important; line-height: 1 !important; }
+	b { font-size: {{ $boy - 6 }}px; }
+	&.is-yeni { color: @xf-tbSmFaYeni; }
+}
+.tbsm--gri img { filter: grayscale(1) opacity(.8); }
+.tbsm--alt { width: 18px; height: 18px; margin-right: .3em; background: none; vertical-align: -4px; img { width: 16px; height: 16px; } i { font-size: 14px !important; } b { font-size: 12px; } }
+<xf:if is="property('tbSmUst')">.tbsm img, .tbsm i { transition: transform .18s; } .node:hover .tbsm:not(.tbsm--alt) > * { transform: scale(1.14); }</xf:if>
+<xf:if is="property('tbSmMobil')">@media (max-width: 650px) { .node-icon { width: {{ property('tbSmMobil') + 12 }}px; } .tbsm:not(.tbsm--alt) { width: {{ property('tbSmMobil') }}px; height: {{ property('tbSmMobil') }}px; img { width: 100%; height: 100%; } i { font-size: {{ property('tbSmMobil') - 6 }}px !important; } } }</xf:if>
+.subNodeLink:has(.tbsm):before { display: none; }
+]]></template>
+  <template type="admin" title="tb_simge_form" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:macro id="satir" arg-node="!">
+	<hr class="formRowSep" />
+	<xf:hiddenval name="tb_simge_form">1</xf:hiddenval>
+	<xf:assetuploadrow name="tb_simge" value="{$node.tb_simge}" asset="tb_bolum" maxlength="200" dir="ltr"
+		label="Bölüm simgesi"
+		explain="Resim yükle, adresini yaz ya da fa-star gibi bir simge adı yaz. En çok 4 harf ya da emoji de olur. Boşsa temanın simgesi çıkar." />
+	<xf:assetuploadrow name="tb_simge_yeni" value="{$node.tb_simge_yeni}" asset="tb_bolum" maxlength="200" dir="ltr"
+		label="Yeni mesaj varken" hint="İsteğe bağlı" explain="Yukarıdaki simge doluyken geçerlidir. Boşsa hep aynı simge çıkar." />
+	<xf:macro id="public:color_picker_macros::color_picker" arg-name="tb_simge_renk" arg-value="{$node.tb_simge_renk}" arg-label="Simge rengi" arg-hint="İsteğe bağlı" arg-explain="Resimlerde etkisi yoktur." />
+	<xf:macro id="public:color_picker_macros::color_picker" arg-name="tb_simge_zemin" arg-value="{$node.tb_simge_zemin}" arg-label="Simge zemini" arg-hint="İsteğe bağlı" arg-explain="" />
+	<hr class="formRowSep" />
+</xf:macro>
+
+<xf:macro id="kucuk" arg-node="!">
+	<xf:set var="$s" value="{{ tb_simge($node) }}" />
+	<xf:if is="$s.tur == 'resim'"><img src="{$s.d}" alt="" width="22" height="22" loading="lazy" style="vertical-align: middle; object-fit: contain" /><xf:elseif is="$s.tur == 'fa'" /><xf:fa icon="{$s.d}" /><xf:elseif is="$s" /><b>{$s.d}</b></xf:if>
+</xf:macro>
+]]></template>
+  <template type="admin" title="tb_simge_yonet" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:title>Bölüm Simgeleri</xf:title>
+<xf:pageaction>
+	<xf:button href="{{ link('styles/style-properties/group', $tema, {'group': 'tbSimge'}) }}" icon="cog">Görünüm ayarları</xf:button>
+</xf:pageaction>
+<div class="block tbsy">
+	<div class="block-container">
+		<h2 class="block-header">Galeri</h2>
+		<div class="block-body block-row">
+			<p>Aşağıdan bir bölümün kutusuna tıkla, sonra buradan simgesini seç. Kutuya fa-star gibi bir ad ya da emoji de yazılabilir.</p>
+			<div class="tbsy-g"><xf:foreach loop="$galeri" value="$g"><button type="button" data-d="{$g}" title="{$g|split('/')|last}"><img src="{{ base_url($g) }}" alt="{$g|split('/')|last}" width="32" height="32" loading="lazy" /></button></xf:foreach></div>
+			<xf:if is="$galeri is empty">Klasörde simge yok.</xf:if>
+		</div>
+	</div>
+</div>
+<xf:form action="{{ link('tb-simge/kaydet') }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:datalist>
+				<xf:foreach loop="$agac.getFlattened(0)" value="$d">
+					<xf:set var="$node" value="{$d.record}" />
+					<xf:datarow>
+						<xf:cell class="dataList-cell--min tbsy-o"><xf:macro id="tb_simge_form::kucuk" arg-node="{$node}" /></xf:cell>
+						<xf:cell class="dataList-cell--main"><div class="u-depth{$d.depth}">{$node.title}</div></xf:cell>
+						<xf:cell><input type="text" class="input tbsy-k" dir="ltr" maxlength="200" name="simge[{$node.node_id}]" value="{$node.tb_simge}" aria-label="{$node.title}" /></xf:cell>
+						<xf:action href="{{ link('nodes/edit', $node) }}">Ayrıntı</xf:action>
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+		</div>
+		<div class="block-footer block-footer--split"><span class="block-footer-controls"><xf:button type="submit" icon="save" class="button--primary">Kaydet</xf:button></span></div>
+	</div>
+</xf:form>
+<style>.tbsy{position:sticky;top:0;z-index:5}.tbsy-g{display:flex;flex-wrap:wrap;gap:4px;max-height:124px;overflow:auto}.tbsy-g button{padding:3px;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer}.tbsy-g button:hover{border-color:#2f8ad0}.tbsy-k.is-secili{outline:2px solid #e8890c}</style>
+<script>
+(function () {
+	var s = null;
+	document.addEventListener('focusin', function (e) {
+		if (!e.target.classList.contains('tbsy-k')) return;
+		if (s) s.classList.remove('is-secili');
+		s = e.target; s.classList.add('is-secili');
+	});
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('.tbsy-g button'); if (!b || !s) return;
+		s.value = b.dataset.d;
+		var o = s.closest('tr').querySelector('.tbsy-o'), i = b.querySelector('img').cloneNode(); i.width = i.height = 22; o.replaceChildren(i);
+	});
+})();
+</script>
+]]></template>
+</templates>

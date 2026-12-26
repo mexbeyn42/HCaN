@@ -1,0 +1,15 @@
+// Bilgin Android uygulaması: web uygulamasını tam ekran açar (Trusted Web Activity).
+plugins { id "com.android.application" }
+android {
+    namespace "com.tkbilgin.bilgin"
+    compileSdk 36
+    defaultConfig {
+        applicationId "com.tkbilgin.okul" // eski uygulamayla yan yana kurulabilsin
+        minSdk 23
+        targetSdk 36
+        versionCode 12
+        versionName "2.1"
+    }
+    buildTypes { release { minifyEnabled false } }
+}
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0" }

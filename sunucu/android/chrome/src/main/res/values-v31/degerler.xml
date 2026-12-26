@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ açılış ekranı simgeyi daireye keser; kare resim dairenin içine sığdırıldı. -->
+    <style name="Acilis" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/acilis_kare</item>
+        <item name="android:windowSplashScreenBackground">@color/zemin</item>
+    </style>
+</resources>

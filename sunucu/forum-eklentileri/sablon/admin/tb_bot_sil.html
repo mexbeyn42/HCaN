@@ -1,0 +1,7 @@
+<xf:title>Sil</xf:title>
+<xf:form action="{{ $is ? link('tb-bot/reddet', {'kaynak_id': $is.is_id}) : link('tb-bot/temizle') }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body"><xf:inforow rowtype="confirm"><xf:if is="$is">Bu kayıt silinsin mi?<br /><strong>{{ $is.baslik ?: $is.kaynak_baslik }}</strong><xf:if is="$is.asama == 'onayda'"><br />Yedi gün içinde "Silinen" listesinden geri alabilirsiniz.</xf:if><xf:else />Atlanan {$hepsi|number} kaydın hepsi silinsin mi?</xf:if><br />Bot aynı yazıyı yeniden almaz.</xf:inforow></div>
+		<xf:submitrow rowtype="simple" icon="delete" submit="Sil" />
+	</div>
+</xf:form>

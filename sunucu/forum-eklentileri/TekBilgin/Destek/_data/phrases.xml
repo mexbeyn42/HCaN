@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="option_group.tbDestek" version_id="1020270" version_string="1.2.2"><![CDATA[Tek Destek]]></phrase>
+  <phrase title="option_group_description.tbDestek" version_id="1020270" version_string="1.2.2"><![CDATA[Destek bölümleri için Sorun, Destek, Yardım, Soru ve Çözüldü ön ekleri. Konu sahibi tek düğmeyle ya da sorununun bittiğini yazarak konuyu çözüldü yapar. Açık, çözülen ve toplam konular Destek Merkezi kutusunda görünür. Tek Asistan bu bölümlerdeki her soruya bakar.]]></phrase>
+  <phrase title="option.tbDsBolum" version_id="1020270" version_string="1.2.2"><![CDATA[Destek bölümleri]]></phrase>
+  <phrase title="option_explain.tbDsBolum" version_id="1020270" version_string="1.2.2"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
+  <phrase title="option.tbDsAsistan" version_id="1020270" version_string="1.2.2"><![CDATA[Tek Asistan bu bölümlere baksın]]></phrase>
+  <phrase title="option_explain.tbDsAsistan" version_id="1020270" version_string="1.2.2"><![CDATA[Her soruya cevap yazar, konu sahibi yazdıkça devam eder, sorun bitince konuyu çözüldü yapar.]]></phrase>
+  <phrase title="option.tbDsBekle" version_id="1020270" version_string="1.2.2"><![CDATA[Asistan kaç dakika beklesin]]></phrase>
+  <phrase title="option_explain.tbDsBekle" version_id="1020270" version_string="1.2.2"><![CDATA[Bu sürede bir üye cevap verirse asistan yazmaz.]]></phrase>
+  <phrase title="option.tbDsAna" version_id="1020270" version_string="1.2.2"><![CDATA[Destek Merkezi forum ana sayfasında da çıksın]]></phrase>
+  <phrase title="option_explain.tbDsAna" version_id="1020270" version_string="1.2.2"><![CDATA[Destek bölümlerinin altında her zaman çıkar.]]></phrase>
+  <phrase title="option.tbDsBildir" version_id="1020270" version_string="1.2.2"><![CDATA[Bildirim gidecek üyeler]]></phrase>
+  <phrase title="option_explain.tbDsBildir" version_id="1020270" version_string="1.2.2"><![CDATA[Asistan konuyu çözüldü yapınca ya da çözülmüş görünce haber verilir. Üye numaraları, virgülle; boşsa bildirim gitmez.]]></phrase>
+  <phrase title="option.tbDsOnek" version_id="1020270" version_string="1.2.2"><![CDATA[Ön ek numaraları]]></phrase>
+  <phrase title="option_explain.tbDsOnek" version_id="1020270" version_string="1.2.2"><![CDATA[Kurulumda kendiliğinden yazılır, değiştirmeyin.]]></phrase>
+  <phrase title="cron_entry.tbDestek" version_id="1020270" version_string="1.2.2"><![CDATA[Tek Destek: konu takibi]]></phrase>
+</phrases>

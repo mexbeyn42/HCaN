@@ -1,0 +1,35 @@
+[
+ {
+  "type": "admin",
+  "template": "index",
+  "modification_key": "tb_yonetim_kapali",
+  "description": "Yönetim ana sayfası: etkinlik, dosya sağlığı ve eklenti bölümleri her açılışta kapalı",
+  "execution_order": 20,
+  "enabled": true,
+  "action": "preg_replace",
+  "find": "#\\{\\{ !is_toggled\\('collapse_(?:logged_activity|health_check|add_ons)'\\) \\? 'is-active' : '' \\}\\}#",
+  "replace": ""
+ },
+ {
+  "type": "admin",
+  "template": "index",
+  "modification_key": "tb_yonetim_kapali_hafiza",
+  "description": "Yönetim ana sayfası: aynı bölümlerin açık/kapalı durumu saklanmaz",
+  "execution_order": 20,
+  "enabled": true,
+  "action": "preg_replace",
+  "find": "# data-xf-init=\"toggle-storage\" data-storage-key=\"collapse_(?:logged_activity|health_check|add_ons)\" data-storage-type=\"cookie\"#",
+  "replace": ""
+ },
+ {
+  "type": "admin",
+  "template": "index",
+  "modification_key": "tb_yonetim_grafik",
+  "description": "Yönetim ana sayfası: İstatistikler ok ile açılır; grafikler açılınca çizilir",
+  "execution_order": 20,
+  "enabled": true,
+  "action": "preg_replace",
+  "find": "#<h2 class=\"block-header\"><a href=\"\\{\\{ link\\('stats'\\) \\}\\}\">\\{\\{ phrase\\('statistics'\\) \\}\\}</a></h2>\\s*<div class=\"block-body block-row\">(\\s*<ul class=\"graphList\">.*?<li) data-xf-init=\"stats\"(.*?</xf:foreach>\\s*</ul>)(\\s*</div>)#s",
+  "replace": "<h2 class=\"block-header\"><span class=\"collapseTrigger collapseTrigger--block\" data-xf-click=\"toggle\" data-target=\"#tb-istatistik\">{{ phrase('statistics') }}</span></h2>\n\t\t\t<div class=\"block-body block-body--collapsible block-row\" id=\"tb-istatistik\">$1 data-tb-grafik=\"1\"$2\n\t\t\t\t<div style=\"text-align:center;padding-top:10px\"><a href=\"{{ link('stats') }}\">Ayrıntılı istatistikler</a></div>$3\n\t\t\t<script>\n(function(){var k=document.getElementById(\"tb-istatistik\");k.addEventListener(\"toggle:shown\",function(){if(k.dataset.acildi)return;k.dataset.acildi=1;k.querySelectorAll(\"[data-tb-grafik]\").forEach(function(l){l.setAttribute(\"data-xf-init\",\"stats\");XF.activate(l)})})})();\n</script>"
+ }
+]

@@ -1,0 +1,4 @@
+Poppins yazı tipi (SIL Open Font License, OFL.txt). Canlıda public_html/indir/yazi/ içinde durur; blog ve forum Google yerine buradan yükler.
+Blog: blog-tema/ek/tb-mod.php (tb_yazi_tipi). Dosyalar yoksa kendiliğinden Google'a döner.
+Forum: forum.html içeriği, 15 numaralı stilin hbl_ozel_fontlar şablonunda Poppins satırının yerine yazıldı.
+25 Aralık 2026: forum 400 ve 700 için iki dosya yerine Türkçe harfleri de içeren poppins-400-tr / 700-tr.woff2 dosyalarını önden indirir (üretimi: birlestir.py). Şablon değişiklikleri Tek Tema eklentisinde: tb_yazi_onden, tb_yazi_tek. Eski dosyalar durur; değişiklikler kapatılınca eskisine döner.

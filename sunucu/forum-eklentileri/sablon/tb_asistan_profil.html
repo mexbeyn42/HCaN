@@ -1,0 +1,13 @@
+<xf:if is="tb_asistan_mi($user, '')">
+<xf:css src="tb_asistan.less" />
+<xf:set var="$tbG" value="{{ tb_asistan_gelisim() }}" />
+<div class="tbas">
+	<div class="tbas-b tbo--s{$tbG.renk}"><i></i><div><b>Seviye {$tbG.seviye}: {$tbG.ad}</b><span>{{ $tbG.sonraki ? $tbG.sonraki . ' için ' . number($tbG.kalan) . ' puan kaldı' : 'En üst seviye' }}</span></div></div>
+	<div class="tbas-c"><i style="width:{$tbG.yuzde}%"></i></div>
+	<ul>
+		<li><b>{$tbG.cevap|number}</b><span>Cevap</span></li>
+		<li><b>{$tbG.cozum|number}</b><span>Çözdüğü sorun</span></li>
+		<li><b>{$tbG.bilgi|number}</b><span>Öğrendiği bilgi</span></li>
+	</ul>
+</div>
+</xf:if>

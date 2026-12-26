@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="tb_destek" version_id="1020270" version_string="1.2.2"><![CDATA[<xf:macro id="kutu"><xf:set var="$d" value="{{ tb_destek_ozet() }}" />
+<xf:if is="$d"><xf:css src="tb_destek.less" /><xf:set var="$s" value="{{ base_url('js/tekbilgin/onek.svg?v=6') }}" />
+<div class="block tbd"><div class="block-container">
+	<h3 class="block-header"><span class="tbd-h"><svg aria-hidden="true"><use href="{$s}#headphones"></use></svg>Destek Merkezi</span></h3>
+	<div class="tbd-s">
+		<div style="--z:#c2450a"><b>{$d.acik|number}</b><span>Açık</span></div>
+		<div style="--z:#1b7a2b"><b>{$d.kapali|number}</b><span>Çözülen</span></div>
+		<div style="--z:#15508f"><b>{$d.toplam|number}</b><span>Toplam</span></div>
+		<div style="--z:#5b3fd1"><b>%{$d.oran}</b><span>Oran</span></div>
+	</div>
+	<div class="tbd-i">
+		<ul class="tbd-t"><xf:foreach loop="$d.tur" value="$t"><li style="--z:{$t.renk}"><i><svg aria-hidden="true"><use href="{$s}#{$t.simge}"></use></svg></i><b>{$t.ad}</b><span>{$t.acik} açık · {$t.kapali} çözülen</span><em role="img" aria-label="Çözülen %{$t.oran}"><u style="width:{$t.oran}%"></u></em></li></xf:foreach></ul>
+		<div class="tbd-l"><h4>Son açık konular</h4>
+			<xf:if is="$d.son is not empty"><ul><xf:foreach loop="$d.son" value="$k"><li>{{ prefix('thread', $k) }}<a href="{{ link('threads', $k) }}">{$k.title}</a><small>{$k.reply_count|number} cevap · <xf:date time="{$k.last_post_date}" /></small></li></xf:foreach></ul>
+			<xf:else /><p>Şu anda açık konu yok.</p></xf:if>
+		</div>
+	</div>
+	<div class="tbd-a"><p>Telefonunuzda sorun mu var? Yazın, Tek Asistan birkaç dakikada yanıtlasın.</p><div><xf:foreach loop="$d.bolum" value="$f"><xf:if is="$f.canCreateThread() || !$xf.visitor.user_id"><a href="{{ $xf.visitor.user_id ? link('forums/post-thread', $f, {'prefix_id': $f.default_prefix_id}) : link('forums', $f) }}"><svg aria-hidden="true"><use href="{$s}#{{ $f.default_prefix_id == $d.soru ? 'circle-help' : 'life-buoy' }}"></use></svg>{{ $f.default_prefix_id == $d.soru ? 'Soru sor' : 'Yardım iste' }}</a></xf:if></xf:foreach></div></div>
+</div></div></xf:if></xf:macro>
+
+<xf:macro id="cubuk" arg-konu="!"><xf:set var="$d" value="{{ tb_destek_durum($konu) }}" />
+<xf:if is="$d && ($d.cozuk || $d.yetki)"><xf:css src="tb_destek.less" /><xf:set var="$s" value="{{ base_url('js/tekbilgin/onek.svg?v=6') }}" />
+<div class="tbd-c{{ $d.cozuk ? ' is-cozuk' : '' }}"><svg aria-hidden="true"><use href="{$s}#{{ $d.cozuk ? 'circle-check' : 'circle-help' }}"></use></svg>
+	<p><xf:if is="$d.cozuk"><b>Bu konu çözüldü.</b> <span><xf:if is="$d.kim">{$d.kim}</xf:if><xf:if is="$d.tarih">, <xf:date time="{$d.tarih}" /></xf:if></span><xf:if is="$d.mesaj"> <a href="{{ link('posts', {'post_id': $d.mesaj}) }}">Çözüme git</a></xf:if>
+	<xf:else /><b>{{ $d.sahip ? 'Sorununuz çözüldü mü?' : 'Bu konu açık.' }}</b> <span>{{ $d.sahip ? 'Çözüldüyse işaretleyin, aynı sorunu yaşayanlar cevabı bulsun.' : 'Çözüldüyse işaretleyebilirsiniz.' }}</span></xf:if></p>
+	<xf:if is="$d.yetki"><form action="{{ link($d.cozuk ? 'tb-destek/ac' : 'tb-destek/coz', $konu) }}" method="post"><button type="submit">{{ $d.cozuk ? 'Yeniden aç' : 'Çözüldü' }}</button><xf:csrf /></form></xf:if>
+</div></xf:if></xf:macro>
+
+<xf:macro id="mesaj" arg-konu="!" arg-mesaj="!"><xf:set var="$d" value="{{ tb_destek_mesaj($konu, $mesaj) }}" />
+<xf:if is="$d"><xf:css src="tb_destek.less" /><xf:set var="$s" value="{{ base_url('js/tekbilgin/onek.svg?v=6') }}#circle-check" />
+<xf:if is="$d == 'sec'"><form class="tbd-m" action="{{ link('tb-destek/coz', $konu) }}" method="post"><button type="submit" name="mesaj" value="{$mesaj.post_id}" title="Bu cevabı konunun çözümü yap"><svg aria-hidden="true"><use href="{$s}"></use></svg>Çözüm</button><xf:csrf /></form>
+<xf:else /><span class="tbd-m is-cozum"><svg aria-hidden="true"><use href="{$s}"></use></svg>Konunun çözümü</span></xf:if></xf:if></xf:macro>
+]]></template>
+  <template type="public" title="tb_destek.less" version_id="1020270" version_string="1.2.2"><![CDATA[// Tek Destek: altta Destek Merkezi kutusu, konuda çözüldü çubuğu
+.tbd-s { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 10px 0; div { padding: 9px 4px 7px; border: 1px solid rgba(120,130,150,.3); border-bottom: 3px solid var(--z); border-radius: 4px; text-align: center; } b { display: block; font-size: 21px; line-height: 1.2; } span { font-size: 12px; color: @xf-textColorDimmed; } }
+.tbd-i { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; padding: 12px 10px; ul { list-style: none; margin: 0; padding: 0; } }
+.tbd-t { display: grid; gap: 8px; align-content: start; li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 3px 9px; } i { grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--z); color: #fff; } svg { width: 19px; height: 19px; } span { font-size: 12px; color: @xf-textColorDimmed; } em { grid-column: 2 / 4; height: 5px; border-radius: 3px; background: rgba(120,130,150,.25); overflow: hidden; } u { display: block; height: 100%; background: #1b7a2b; } }
+.tbd-l { min-width: 0; h4 { margin: 0 0 4px; font-size: 14px; } p { margin: 0; } li { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid rgba(120,130,150,.2); } .label-append { display: none; } a:not(.labelLink) { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } small { flex: none; color: @xf-textColorDimmed; } }
+@media (max-width: 650px) { .tbd-i { grid-template-columns: minmax(0, 1fr); } .tbd-s { gap: 6px; b { font-size: 18px; } } .tbd-l li { flex-wrap: wrap; } .tbd-l small { flex: 1 0 100%; } }
+.tbd-c { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 9px 12px; border: 1px solid rgba(120,130,150,.3); border-left: 4px solid #c2450a; border-radius: 4px; background: @xf-contentBg; svg { flex: none; width: 22px; height: 22px; color: #c2450a; } p { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px; } span { color: @xf-textColorDimmed; } button { flex: none; padding: 7px 13px; border: 0; border-radius: 4px; background: #1b7a2b; color: #fff; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; } }
+.tbd-c.is-cozuk { border-left-color: #1b7a2b; svg { color: #1b7a2b; } button { background: rgba(120,130,150,.2); color: inherit; font-weight: 400; } }
+.tbd-h { display: inline-flex; align-items: center; gap: 8px; svg { width: 20px; height: 20px; } }
+.tbd-a { margin: 0 10px 12px; padding: 11px 12px 12px; border-radius: 4px; background: rgba(31,115,183,.1); p { margin: 0 0 9px; font-size: 14px; line-height: 1.4; text-align: center; } div { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; } a, a:hover { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 6px 8px; border-radius: 4px; background: #15508f; color: #fff; font-size: ~"clamp(12.5px, 3.3vw, 14px)"; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; } svg { flex: none; width: 18px; height: 18px; } }
+.tbd-m, .tbd-m button { display: inline-flex; align-items: center; gap: 5px; color: #1b7a2b; font: inherit; font-weight: 700; } .tbd-m { margin-right: 10px; vertical-align: middle; button { margin: 0; padding: 3px 0; border: 0; background: none; cursor: pointer; } button:hover { text-decoration: underline; } svg { flex: none; width: 17px; height: 17px; } }
+.tbd-m.is-cozum { padding: 3px 9px; border-radius: 4px; background: rgba(27,122,43,.13); }
+html[data-variation="alternate"] { .tbd-m, .tbd-m button { color: #7fd18d; } }
+.tbd .block-container { display: flow-root; }
+]]></template>
+  <template type="public" title="alert_thread_tb_destek_cozuldu" version_id="1020270" version_string="1.2.2"><![CDATA[Tek Asistan konuyu Çözüldü yaptı: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a><xf:if is="$extra.neden"> <span class="u-muted">{$extra.neden}</span></xf:if>
+]]></template>
+  <template type="public" title="alert_thread_tb_destek_bak" version_id="1020270" version_string="1.2.2"><![CDATA[Çözülmüş görünüyor, siz de bakın: <a href="{{ link('threads', $content) }}" class="fauxBlockLink-blockLink">{$content.title}</a><xf:if is="$extra.neden"> <span class="u-muted">{$extra.neden}</span></xf:if>
+]]></template>
+  <template type="public" title="push_thread_tb_destek_cozuldu" version_id="1020270" version_string="1.2.2"><![CDATA[Tek Asistan konuyu Çözüldü yaptı: {$content.title}
+<push:url>{{ link('canonical:threads', $content) }}</push:url>
+]]></template>
+  <template type="public" title="push_thread_tb_destek_bak" version_id="1020270" version_string="1.2.2"><![CDATA[Çözülmüş görünüyor, siz de bakın: {$content.title}
+<push:url>{{ link('canonical:threads', $content) }}</push:url>
+]]></template>
+</templates>

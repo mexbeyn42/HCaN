@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="option_group.tbBenzer" version_id="1040070" version_string="1.4.0"><![CDATA[Tek Benzer Konular]]></phrase>
+  <phrase title="option_group_description.tbBenzer" version_id="1040070" version_string="1.4.0"><![CDATA[Konu altında sekmeli liste: benzer konular, bölümün en yenileri, bölümün en çok okunanları. İlk mesajın altında önceki ve sonraki konu. Hepsi ayarlanabilir.]]></phrase>
+  <phrase title="option.tbBenzerAdet" version_id="1040070" version_string="1.4.0"><![CDATA[Sekme başına konu]]></phrase>
+  <phrase title="option_explain.tbBenzerAdet" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzer1" version_id="1040070" version_string="1.4.0"><![CDATA[Birinci sekme: benzer konular]]></phrase>
+  <phrase title="option_explain.tbBenzer1" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerIlk" version_id="1040070" version_string="1.4.0"><![CDATA[Başta açık gelen sekme]]></phrase>
+  <phrase title="option_explain.tbBenzerIlk" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerKim" version_id="1040070" version_string="1.4.0"><![CDATA[Kim görsün]]></phrase>
+  <phrase title="option_explain.tbBenzerKim" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerMobil" version_id="1040070" version_string="1.4.0"><![CDATA[Telefonda sekme başına konu]]></phrase>
+  <phrase title="option_explain.tbBenzerMobil" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerAd1" version_id="1040070" version_string="1.4.0"><![CDATA[Birinci sekmenin adı]]></phrase>
+  <phrase title="option_explain.tbBenzerAd1" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzer2" version_id="1040070" version_string="1.4.0"><![CDATA[İkinci sekme: bölümün en yenileri]]></phrase>
+  <phrase title="option_explain.tbBenzer2" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerAd2" version_id="1040070" version_string="1.4.0"><![CDATA[İkinci sekmenin adı]]></phrase>
+  <phrase title="option_explain.tbBenzerAd2" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzer3" version_id="1040070" version_string="1.4.0"><![CDATA[Üçüncü sekme: bölümün çok okunanları]]></phrase>
+  <phrase title="option_explain.tbBenzer3" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerAd3" version_id="1040070" version_string="1.4.0"><![CDATA[Üçüncü sekmenin adı]]></phrase>
+  <phrase title="option_explain.tbBenzerAd3" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerGun" version_id="1040070" version_string="1.4.0"><![CDATA[Çok okunanlar kaç günden seçilsin]]></phrase>
+  <phrase title="option_explain.tbBenzerGun" version_id="1040070" version_string="1.4.0"><![CDATA[Yeterli konu yoksa bütün zamanlara bakılır.]]></phrase>
+  <phrase title="option.tbBenzerBolum" version_id="1040070" version_string="1.4.0"><![CDATA[Benzerler yalnız aynı bölümden gelsin]]></phrase>
+  <phrase title="option_explain.tbBenzerBolum" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerSutun" version_id="1040070" version_string="1.4.0"><![CDATA[Bilgisayarda görünüm]]></phrase>
+  <phrase title="option_explain.tbBenzerSutun" version_id="1040070" version_string="1.4.0"><![CDATA[Telefonda hep tek sütundur.]]></phrase>
+  <phrase title="option.tbBenzerResim" version_id="1040070" version_string="1.4.0"><![CDATA[Kapak resmi]]></phrase>
+  <phrase title="option_explain.tbBenzerResim" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerYazar" version_id="1040070" version_string="1.4.0"><![CDATA[Yazar adı]]></phrase>
+  <phrase title="option_explain.tbBenzerYazar" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerBilgi" version_id="1040070" version_string="1.4.0"><![CDATA[Cevap, okunma ve tarih]]></phrase>
+  <phrase title="option_explain.tbBenzerBilgi" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbBenzerHaric" version_id="1040070" version_string="1.4.0"><![CDATA[Sekmelerin çıkmayacağı bölümler]]></phrase>
+  <phrase title="option_explain.tbBenzerHaric" version_id="1040070" version_string="1.4.0"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
+  <phrase title="option.tbOs" version_id="1040070" version_string="1.4.0"><![CDATA[Önceki ve sonraki konu]]></phrase>
+  <phrase title="option_explain.tbOs" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsYer" version_id="1040070" version_string="1.4.0"><![CDATA[Önceki ve sonraki konunun yeri]]></phrase>
+  <phrase title="option_explain.tbOsYer" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsSira" version_id="1040070" version_string="1.4.0"><![CDATA[Sıralama]]></phrase>
+  <phrase title="option_explain.tbOsSira" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsKapsam" version_id="1040070" version_string="1.4.0"><![CDATA[Hangi konular]]></phrase>
+  <phrase title="option_explain.tbOsKapsam" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsOnceki" version_id="1040070" version_string="1.4.0"><![CDATA[Önceki yazısı]]></phrase>
+  <phrase title="option_explain.tbOsOnceki" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsSonraki" version_id="1040070" version_string="1.4.0"><![CDATA[Sonraki yazısı]]></phrase>
+  <phrase title="option_explain.tbOsSonraki" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsResim" version_id="1040070" version_string="1.4.0"><![CDATA[Önceki ve sonraki konuda resim]]></phrase>
+  <phrase title="option_explain.tbOsResim" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsBilgi" version_id="1040070" version_string="1.4.0"><![CDATA[Önceki ve sonraki konuda yazar ve tarih]]></phrase>
+  <phrase title="option_explain.tbOsBilgi" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsMobil" version_id="1040070" version_string="1.4.0"><![CDATA[Önceki ve sonraki konu telefonda da çıksın]]></phrase>
+  <phrase title="option_explain.tbOsMobil" version_id="1040070" version_string="1.4.0"><![CDATA[]]></phrase>
+  <phrase title="option.tbOsHaric" version_id="1040070" version_string="1.4.0"><![CDATA[Önceki ve sonraki konunun çıkmayacağı bölümler]]></phrase>
+  <phrase title="option_explain.tbOsHaric" version_id="1040070" version_string="1.4.0"><![CDATA[Bölüm numaraları, virgülle.]]></phrase>
+</phrases>

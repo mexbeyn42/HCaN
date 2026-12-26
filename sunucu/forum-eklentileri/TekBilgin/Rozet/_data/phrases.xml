@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="option_group.tbRozet" version_id="1040170" version_string="1.4.1"><![CDATA[Tek Rozet]]></phrase>
+  <phrase title="option_group_description.tbRozet" version_id="1040170" version_string="1.4.1"><![CDATA[On başarı rozeti ve zengin profil. Sayılar forumun mevcut verisinden gelir.]]></phrase>
+  <phrase title="option.tbRozetMini" version_id="1040170" version_string="1.4.1"><![CDATA[Mesajda kaç rozet görünsün]]></phrase>
+  <phrase title="option_explain.tbRozetMini" version_id="1040170" version_string="1.4.1"><![CDATA[0 yazılırsa mesajlarda rozet çıkmaz.]]></phrase>
+  <phrase title="option.tbRozetDuzey" version_id="1040170" version_string="1.4.1"><![CDATA[Mesajda hangi düzeyler görünsün]]></phrase>
+  <phrase title="option_explain.tbRozetDuzey" version_id="1040170" version_string="1.4.1"><![CDATA[]]></phrase>
+  <phrase title="option.tbRozetPuan" version_id="1040170" version_string="1.4.1"><![CDATA[Profilde puan yazsın]]></phrase>
+  <phrase title="option_explain.tbRozetPuan" version_id="1040170" version_string="1.4.1"><![CDATA[]]></phrase>
+  <phrase title="option.tbRozetKonu" version_id="1040170" version_string="1.4.1"><![CDATA[Profilde çok okunan konu sayısı]]></phrase>
+  <phrase title="option_explain.tbRozetKonu" version_id="1040170" version_string="1.4.1"><![CDATA[0 yazılırsa liste çıkmaz.]]></phrase>
+  <phrase title="option.tbRozetListe" version_id="1040170" version_string="1.4.1"><![CDATA[Rozetler]]></phrase>
+  <phrase title="option_explain.tbRozetListe" version_id="1040170" version_string="1.4.1"><![CDATA[Her satır: harf | ad | birim | bronz, gümüş, altın, elmas için gereken sayı. Satırı silersen o rozet kalkar, yerini değiştirirsen sırası değişir. Baştaki harf değişmez.]]></phrase>
+  <phrase title="option.tbRozetAdlar" version_id="1040170" version_string="1.4.1"><![CDATA[Düzeylerin adı]]></phrase>
+  <phrase title="option_explain.tbRozetAdlar" version_id="1040170" version_string="1.4.1"><![CDATA[Dört ad, virgülle.]]></phrase>
+  <phrase title="option.tbRozetPuanlar" version_id="1040170" version_string="1.4.1"><![CDATA[Düzeylerin puanı]]></phrase>
+  <phrase title="option_explain.tbRozetPuanlar" version_id="1040170" version_string="1.4.1"><![CDATA[Dört sayı, virgülle. Sıralama bir saat içinde yenilenir.]]></phrase>
+  <phrase title="cron_entry.tbRozetSaatlik" version_id="1040170" version_string="1.4.1"><![CDATA[Tek Rozet: saatlik sayım]]></phrase>
+</phrases>

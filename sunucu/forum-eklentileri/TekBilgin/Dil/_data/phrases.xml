@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="option_group.tbDil" version_id="1000170" version_string="1.0.1"><![CDATA[Tek Dil]]></phrase>
+  <phrase title="option_group_description.tbDil" version_id="1000170" version_string="1.0.1"><![CDATA[Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi ilk istendiğinde Gemini ile bir kez çevrilir, kaydedilir ve sonra hazır gelir. Konu Botu ile aynı anahtarı kullanır.]]></phrase>
+  <phrase title="option.tbDlModel" version_id="1000170" version_string="1.0.1"><![CDATA[Çeviri modelleri]]></phrase>
+  <phrase title="option_explain.tbDlModel" version_id="1000170" version_string="1.0.1"><![CDATA[Virgülle ayrılır. Biri yanıt vermezse sıradaki denenir.]]></phrase>
+  <phrase title="option.tbDlOto" version_id="1000170" version_string="1.0.1"><![CDATA[Yurt dışından gelene İngilizce açılsın]]></phrase>
+  <phrase title="option_explain.tbDlOto" version_id="1000170" version_string="1.0.1"><![CDATA[Türkiye, Kıbrıs, Azerbaycan, Kazakistan, Kırgızistan, Özbekistan ve Türkmenistan ile cihaz dili Türkçe olanlarda Türkçe açılır. Botlara her zaman Türkçe gösterilir. Ziyaretçinin seçtiği dil hatırlanır.]]></phrase>
+  <phrase title="option.tbDlGunluk" version_id="1000170" version_string="1.0.1"><![CDATA[Günde en çok kaç konu çevrilsin]]></phrase>
+  <phrase title="option_explain.tbDlGunluk" version_id="1000170" version_string="1.0.1"><![CDATA[Hazır çeviriler bu sınıra girmez.]]></phrase>
+  <phrase title="option.tbDlOnce" version_id="1000170" version_string="1.0.1"><![CDATA[Saatte kaç konu önceden hazırlansın]]></phrase>
+  <phrase title="option_explain.tbDlOnce" version_id="1000170" version_string="1.0.1"><![CDATA[En çok okunan konulardan başlanır. 0 yazılırsa yalnız istenen konular çevrilir.]]></phrase>
+  <phrase title="cron_entry.tbDil" version_id="1000170" version_string="1.0.1"><![CDATA[Tek Dil: önden çeviri]]></phrase>
+</phrases>

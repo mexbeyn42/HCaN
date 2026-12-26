@@ -1,0 +1,15 @@
+NOT: 25.12.2026'dan beri Blog bölümü kapalı; işi blog-tema/ yapıyor. Forum kısmı geçerli.
+Arama motoru düzeltmeleri ve AdSense yerleşimi.
+Blog:   tekbilgin-seo-reklam eklentisi. Kapatınca tema ayarlarındaki eski reklamlar geri gelir.
+        Yazı: 2. paragraftan sonra, 10+ paragrafta 7., 18+ paragrafta 13. paragraftan sonra; yazı sonunda bir çoklu reklam.
+        Ana sayfa: bir yatay, bir çoklu. Yazı listesi: 10. yazıdan sonra bir yatay, sonda bir çoklu. Hata, arama ve sabit sayfalarda reklam yok.
+Forum:  forum.json (şablon değişiklikleri tb_seo_*, xf_advertising kayıtları, extra.less REKLAM bölümü).
+        Konu: ilk mesajdan sonra, sonra her sayfanın 8. ve 15. mesajında; konu sonunda bir çoklu.
+Bilgin: ../konular/uret.js herkese açık konu sayfalarını üretir; reklam yalnız bu sayfalarda, konunun ortasında ve sonunda birer tanedir,
+        çocuklara yönelik olarak işaretlidir. Uygulamanın içinde reklam yoktur.
+Kime:   Forum paneli > Üyeler > Reklam görünürlüğü (admin.php?tb-reklam). Varsayılan herkes. Kod: ../kalkan/forum-eklentisi/.../Reklam.php.
+        Forum tbReklamGizli ayarını, blog bilgin-kalkan/reklam.json dosyasını, Bilgin /reklam.json dosyasını okur; forum üyesi öteki sitelerde tb_rk çereziyle tanınır.
+Reklam yoksa (engelleyici, boş yanıt) kutu ve boşluğu kapanır: önce yükseklik 0, 5 sn sonra .tb-yok (kisisel/on.js).
+Eski ayarların yedeği sunucuda, web dışındaki bilgin-tasima/kisisel-oncesi/ klasöründedir.
+Reklam ölçüsü: .tb-rk flex ile ortalar; boşluk forumda ve blogda 8 px, Bilgin sayfalarında 20/4 px. Forumda yazı büyütme (zoom) reklamda geri alınır. Boş ins genişliği 0 olursa Google reklam vermez; kapsayıcılar width:100% kalmalı.
+Tam ekran (vinyet) reklam istenmiyor: bütün bağlantılara data-google-vignette="false" konur (kisisel/on.js, konular/uret.js). Asıl anahtar AdSense hesabında: Otomatik reklamlar > Yer paylaşımlı biçimler.

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://www.tkbilgin.com\"}},{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://bilgin.tkbilgin.com\"}}]</string>
+    <string-array name="ek_adresler" translatable="false"><item>https://www.tkbilgin.com</item><item>https://bilgin.tkbilgin.com</item></string-array>
+    <color name="zemin">#212121</color>
+    <color name="simge_zemin">#212121</color>
+    <style name="Acilis" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

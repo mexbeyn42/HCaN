@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="tb_baglanti" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:title>{{ $xf.options.tbBgBaslik ?: 'Siteden ayrılıyorsun' }}</xf:title>
+<xf:css src="tb_baglanti.less" />
+<div class="tb-rk tb-rk-cik" aria-hidden="true"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7173821337229444" data-ad-slot="2029781390" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+<div class="block tbcik">
+	<div class="block-container">
+		<div class="block-body tbcik-g">
+			<p>{{ $imzali ? $xf.options.tbBgAciklama : 'Bu bağlantı forumdaki bir mesajdan gelmiyor. Adresi tanımıyorsan açma.' }}</p>
+			<div class="tbcik-h">
+				<b class="tbcik-s" aria-hidden="true">{{ $sunucu|substr(0, 1)|to_upper }}</b>
+				<div><strong>{$sunucu}</strong><small dir="ltr">{$url}</small><xf:if is="!$sifreli"><em>Bu site şifreli bağlantı (https) kullanmıyor. Şifreni yazma.</em></xf:if></div>
+			</div>
+			<xf:if is="$sure"><p class="tbcik-t"><span id="tbcik-n">{$sure}</span> saniye içinde açılacak.</p><div class="tbcik-c"><i id="tbcik-c" style="animation-duration: {$sure}s"></i></div></xf:if>
+		</div>
+		<div class="block-footer tbcik-d">
+			<a href="{{ link('forums') }}" id="tbcik-g" class="button button--link">Geri dön</a>
+			<a href="{$url}" id="tbcik-a" rel="nofollow noopener ugc" class="button button--primary">{{ $xf.options.tbBgGit ?: 'Siteye git' }}</a>
+		</div>
+	</div>
+</div>
+<div class="tb-rk tb-rk-cik" aria-hidden="true"><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="ca-pub-7173821337229444" data-ad-slot="2029781390" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+<script>
+(function () {
+	var a = document.getElementById('tbcik-a'), n = document.getElementById('tbcik-n'), g = document.getElementById('tbcik-g'), k = {$sure}, z;
+	g.addEventListener('click', function (e) { clearInterval(z); if (window.opener || history.length < 2) { e.preventDefault(); window.close(); setTimeout(function () { location.href = g.href; }, 150); } else { e.preventDefault(); history.back(); } });
+	if (!n) return;
+	function dur() { clearInterval(z); var c = document.getElementById('tbcik-c'); if (c) c.style.animationPlayState = 'paused'; }
+	a.addEventListener('click', dur);
+	z = setInterval(function () { if (document.hidden) return; if (--k <= 0) { dur(); location.replace(a.href); } else n.textContent = k; }, 1000);
+})();
+</script>
+]]></template>
+  <template type="public" title="tb_baglanti_gizli" version_id="1030170" version_string="1.3.1"><![CDATA[<xf:css src="tb_baglanti.less" />
+<xf:set var="$b" value="{{ property('tbBgBicim') }}" />
+<span class="tbbg tbbg--{$b}"><xf:if is="property('tbBgSimge')"><i class="tbbg-i"><xf:fa icon="fa-lock" /></i></xf:if><span class="tbbg-y">{{ $xf.options.tbBgYazi ?: 'Bağlantıyı görmek için' }} <a href="{{ link('login') }}" data-xf-click="overlay">{{ $xf.options.tbBgDugme ?: 'giriş yap ya da üye ol' }}</a></span></span>
+]]></template>
+  <template type="public" title="tb_baglanti.less" version_id="1030170" version_string="1.3.1"><![CDATA[.tbbg { display: inline-flex; align-items: stretch; max-width: 100%; margin: 4px 0; border-radius: {{ property('tbBgKose') }}px; overflow: hidden; background: @xf-tbBgZemin; color: @xf-tbBgYaziRenk; font-weight: 500; font-size: {{ property('tbBgPunto') ?: 14 }}px; line-height: 1.4; vertical-align: middle; }
+.tbbg-i { display: flex; align-items: center; padding: 0 9px; background: @xf-tbBgSimgeZemin; color: @xf-tbBgSimgeRenk; font-style: normal; }
+.tbbg-y { padding: 5px 10px; a { font-weight: 700; text-decoration: underline; } }
+.tbbg--ince { background: none; border: 1px dashed @xf-tbBgSimgeZemin; .tbbg-i { background: none; color: @xf-tbBgSimgeZemin; padding-right: 0; } .tbbg-y { padding: 2px 8px; } }
+.tbbg--yazi { display: inline; background: none; margin: 0; .tbbg-i { display: inline; padding: 0 3px 0 0; background: none; color: @xf-tbBgSimgeZemin; } .tbbg-y { padding: 0; } }
+.tbcik { max-width: 640px; margin-left: auto; margin-right: auto; p { margin: 0 0 12px; } }
+.tbcik-g { padding: 14px; }
+.tbcik-h { display: flex; gap: 12px; align-items: center; padding: 12px; background: @xf-contentAltBg; border: 1px solid @xf-borderColorLight; border-radius: @xf-borderRadiusMedium; div { min-width: 0; } strong { display: block; font-size: @xf-fontSizeLarge; } small { display: block; color: @xf-textColorMuted; overflow-wrap: anywhere; } em { display: block; margin-top: 4px; color: #b3261e; font-style: normal; font-size: @xf-fontSizeSmall; } }
+html[data-variation="alternate"] .tbcik-h em { color: #ff9a8f; }
+.tbcik-s { flex: 0 0 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: @xf-tbBgSimgeZemin; color: @xf-tbBgSimgeRenk; font-size: 20px; }
+.tbcik .tbcik-t { margin: 14px 0 6px; font-weight: 600; }
+.tbcik-c { height: 4px; border-radius: 4px; background: @xf-borderColorLight; overflow: hidden; i { display: block; height: 100%; background: var(--tb-v, #2f8ad0); transform-origin: left; animation: tbcik linear forwards; } }
+.tbcik-d { display: flex; justify-content: flex-end; gap: 8px; }
+@keyframes tbcik { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+]]></template>
+</templates>

@@ -1,0 +1,158 @@
+// uygulama/ kopyasını kendi sunucumuza uyarlar. Aranan yazı bulunamazsa durur: uygulama değişince yama sessizce bozulmasın.
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const YENI = "https://bilgin.tkbilgin.com/", ESKI = "https://mexbeyn42.github.io/HCaN/";
+const gez = (k, d = "") => fs.readdirSync(path.join(k, d), { withFileTypes: true }).flatMap(x => x.isDirectory() ? gez(k, path.join(d, x.name)) : [path.join(d, x.name)]);
+if (process.argv[2] === "denetle") {
+  const k = process.argv[3], kotu = [];
+  for (const f of gez(k)) if (/\.(js|html|css|webmanifest)$/.test(f)) for (const m of fs.readFileSync(path.join(k, f), "utf8").matchAll(/.{0,60}(supabase|github|HCaN|PostgreSQL|SQL Editor|kurulum\.sql).{0,60}/gi)) if (!/window\.supabase|npm paketi|hcan kim/.test(m[0])) kotu.push(f + ": " + m[0]);
+  const h = fs.readFileSync(path.join(k, "index.html"), "utf8"), izin = h.match(/script-src [^;]*/)[0];
+  for (const m of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) if (!izin.includes(crypto.createHash("sha256").update(m[1]).digest("base64"))) kotu.push("satır içi betik izinli değil");
+  if (kotu.length) { console.error("KALANLAR:\n" + kotu.join("\n")); process.exit(1); } console.log("denetim tamam"); process.exit(0);
+}
+const K = process.argv[2], oku = f => fs.readFileSync(path.join(K, f), "utf8"), yaz = (f, s) => fs.writeFileSync(path.join(K, f), s);
+/** l: [aranan, yeni, birden çok olabilir mi] */
+function yama(f, l) {
+  let s = oku(f);
+  for (const [a, b, cok] of l) {
+    const n = typeof a === "string" ? s.split(a).length - 1 : [...s.matchAll(new RegExp(a.source, "g" + a.flags.replace("g", "")))].length;
+    if (!n || n > 1 && !cok) throw new Error(`${f}: ${n} kez bulundu: ${a}`);
+    s = typeof a === "string" ? s.split(a).join(b) : s.replace(a, () => b);
+  }
+  yaz(f, s);
+}
+/** bas'tan son'a kadar olan yeri (son hariç) değiştirir. */
+function ara(f, bas, son, yeni) { const s = oku(f), i = s.indexOf(bas), j = s.indexOf(son, i + 1); if (i < 0 || j < 0 || s.indexOf(bas, i + 1) >= 0) throw new Error(`${f}: aralık bulunamadı: ${bas}`); yaz(f, s.slice(0, i) + yeni + s.slice(j)); }
+
+const acik = oku("ayar.js").match(/yonetici: \{ x: "[^"]+", y: "[^"]+" \}/)[0];
+yaz("ayar.js", `// Sunucu bağlantısı: uygulamanın yanındaki api klasörü.
+// yonetici: mesajla onayda kullanılan açık anahtar. Gizli yarısı yalnızca yöneticidedir, buraya yazılmaz.
+const AYAR = { url: new URL("api/", document.baseURI).href, anahtar: "yerel", ${acik} };
+`);
+fs.unlinkSync(path.join(K, "supabase.js"));
+yama("index.html", [
+  ["<title>Bilgin</title>", `<title>Bilgin: 4. Sınıf Testleri, Konu Anlatımı ve Denemeler</title>
+<link rel="canonical" href="https://bilgin.tkbilgin.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bilgin","url":"https://bilgin.tkbilgin.com/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows","inLanguage":"tr","description":"İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler ve denemeler.","audience":{"@type":"EducationalAudience","educationalRole":"student"},"educationalLevel":"4. sınıf"}</script>`],
+  [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
+  [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
+  [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
+]);
+for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
+// Telefona kurulunca çıkan simge ve koyu açılış ekranı (uygulamanın içindeki logolar değişmez)
+for (const b of ["180", "192", "512", "maske-512"]) fs.copyFileSync(path.join(__dirname, `uygulamalar/ikon/bilgin-${b}.png`), path.join(K, `ikon/bilgin-${b}.png`));
+// Üst logo: yazı ve dönen halka ayrı çizim (logo/yap.py); resmi ikiye bölünce K'nın köşesi halkayla dönüyordu.
+{ const L = JSON.parse(fs.readFileSync(path.join(__dirname, "logo/css.json"), "utf8")), svg = u => decodeURIComponent(u.slice(u.indexOf(",") + 1, -2));
+  yaz("ikon/logo-yazi.svg", svg(L.yazi)); yaz("ikon/logo-halka.svg", svg(L.halka)); fs.unlinkSync(path.join(K, "ikon/logo-ust2.webp"));
+  yama("index.html", [['<img src="ikon/logo-ust2.webp" alt="Tek Bilgin" width="77" height="28"><img class="gc" src="ikon/logo-ust2.webp" alt="" width="77" height="28">', '<img src="ikon/logo-yazi.svg" alt="Tek Bilgin" width="82" height="28"><img class="gc" src="ikon/logo-halka.svg" alt="" width="82" height="28">']]);
+  yama("stil.css", [["header .lo{display:grid;flex:0 1 77px}header .lo img{grid-area:1/1;clip-path:inset(0 33% 0 0)}header .lo .gc{clip-path:inset(0 0 0 67%);transform-origin:83.3% 50.4%}", `header .lo{display:grid;flex:0 1 82px}header .lo img{grid-area:1/1;width:100%;max-width:82px}header .lo .gc{transform-origin:${L.kok}}`]]); }
+yama("sw.js", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=4", 1]]);
+yama("index.html", [["ikon/okul3-apple-180.png", "ikon/bilgin-180.png?v=4"], [`<link rel="icon" type="image/png" href="ikon/okul3-192.png">`, `<link rel="icon" type="image/png" href="ikon/bilgin-192.png?v=4">`]]);
+// Karşılama resmi betikler beklenmeden inmeye başlar (yalnız giriş yapmamış ziyaretçide).
+const ONYUKLE = `if(document.documentElement.classList.contains("kapida")){const l=document.createElement("link");l.rel="preload";l.as="image";l.href="karsilama.svg";document.head.append(l)}\n`;
+// Varsayılan boyut "Küçük"; uygulama olarak açılınca bütün telefonlarda aynı ölçü. Satır içi betiğin izin özeti yenilenir.
+{ const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = h.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const y = e.replace(`{ k: .8, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")]`, `{ n: .9, b: 1, c: 1.12 }[localStorage.getItem("sinif4-yazi")] || .8`) + ["olcu", "gecis"].map(x => fs.readFileSync(path.join(__dirname, `kisisel/${x}.js`), "utf8")).concat(ONYUKLE).join("");
+  if (!h.includes(oz(e)) || !y.includes("n: .9")) throw new Error("index.html: satır içi betik bulunamadı"); yaz("index.html", h.replace(e, () => y).replace(oz(e), () => oz(y))); }
+// Giriş ekranı, betikler inmeden hazır durur (giris.html: canlıdaki #app içeriğinin kopyası; uygulama açılınca aynısını kendisi çizer).
+{ const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).filter(x => x.includes("Üyenin sayfası"));
+  if (e.length !== 1 || !h.includes(oz(e[0]))) throw new Error("index.html: üye sayfası betiği bulunamadı");
+  const y = e[0] + `if (document.documentElement.classList.contains("kapida") && /^#?(ana)?$/.test(location.hash)) document.getElementById("app").innerHTML = document.getElementById("krsT").innerHTML;\n`;
+  yaz("index.html", h.replace("<script>" + e[0], () => `<template id="krsT">${fs.readFileSync(path.join(__dirname, "giris.html"), "utf8").trim()}</template>\n<script>` + y).replace(oz(e[0]), () => oz(y))); }
+yama("uygulama.js", [[`{ k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9`, `{ n: .9, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .8`]]);
+yama("kisisel.js", [[`["k", "Küçük"], ["", "Normal"]`, `["k", "Küçük"], ["n", "Normal"]`], [`v === "light" ? "" : v; };`, `v === "light" ? "" : k === "sinif4-yazi" && !v ? "k" : v; };`]]);
+yama("manifest.webmanifest", [["ikon/okul3-192.png", "ikon/bilgin-192.png?v=4"], ["ikon/okul3-512.png", "ikon/bilgin-512.png?v=4"], ["ikon/okul4-maske-512.png", "ikon/bilgin-maske-512.png?v=4"], [`"background_color": "#eaf0f7"`, `"background_color": "#212121"`]]);
+for (const x of ["acilis-bilgin.webp", "guc.webp", "imza.svg"]) fs.copyFileSync(path.join(__dirname, "uygulamalar/ikon", x), path.join(K, "ikon", x)); // dönen işaretli açılış ekranı (kisisel/gecis.js)
+for (const x of ["okul3-apple-180.png", "okul3-512.png", "okul4-maske-512.png"]) fs.unlinkSync(path.join(K, "ikon", x));
+fs.appendFileSync(path.join(K, "stil.css"), `
+#app:has(>.acilis)~#alt{display:none}
+#hf{padding:10px 12px}
+#app .kut>h3:not(:first-child){margin:14px 0 4px!important;padding:6px 12px!important}
+#ust #zp>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 6px 5px 14px}
+`);
+// Mesaj ekleri "Tek Download" kartıyla görünür (tek-download/bilgin).
+{ const tdl = u => fs.readFileSync(path.join(__dirname, "tek-download/bilgin/ek-kart." + u), "utf8");
+  yama("sohbet.js", [["{ u: data.signedUrl, t: Date.now() }", "{ u: data.signedUrl, t: Date.now(), b: data.boyut, z: data.zaman }"], [/x\.innerHTML = \/\\\.pdf\$\/\.test\(yol\)[^\n]*/, "x.innerHTML = ekKart(yol, a, x.dataset.ad);"], ["const adresler = new Map();", tdl("js") + "const adresler = new Map();"]]);
+  fs.appendFileSync(path.join(K, "stil.css"), tdl("css")); }
+// Bağımsız Android uygulamasında sesli okuma telefonun motoruyla yapılır; köprüsü olmayan eski uygulama güncellemeye yönlendirilir.
+yama("ses.js", [["const Ses = {", fs.readFileSync(path.join(__dirname, "kisisel/ses-kopru.js"), "utf8") + "const Ses = {"],
+  ["<p>Bu tarayıcı sesli okumayı desteklemiyor.</p>\"", "<p>\" + (/TekBilgin\\//.test(navigator.userAgent) ? 'Sesli dinlemek için <a href=\"https://www.tkbilgin.com/indir/\">uygulamayı güncelle</a>.' : \"Bu tarayıcı sesli okumayı desteklemiyor.\") + \"</p>\""]]);
+// Bağımsız Android uygulamasında bildirim: giriş yapınca kendiliğinden açılır (düğmeyle kapatan hariç), vakit haberlerini telefon kendisi gösterir.
+yama("sohbet.js", [['const olur = () => "serviceWorker"', fs.readFileSync(path.join(__dirname, "kisisel/bildirim-kopru.js"), "utf8") + 'const olur = () => "serviceWorker"'],
+  ["await a.unsubscribe(); } return bildirimKutu(el);", 'await a.unsubscribe(); } if (window.TekBildirim) { TekBildirim.plan("[]"); ayar.set("bilgin-app-bildirim", "0"); } return bildirimKutu(el);'],
+  ["{ await ac(); return bildirimKutu(el); }", '{ await ac(); if (window.TekBildirim) ayar.set("bilgin-app-bildirim", "1"); return bildirimKutu(el); }'],
+  ['const r = await cagir({ is: "deneme" });', 'const r = await cagir({ is: "deneme" }); window.TekBildirim?.yokla();'],
+  ["Gönderildi. Birkaç saniye içinde gelmeli; uygulamayı arka plana alıp da deneyebilirsin.", '" + (window.TekBildirim ? "Gönderildi. Uygulamadan çık; bir iki dakika içinde gelir." : "Gönderildi. Birkaç saniye içinde gelmeli; uygulamayı arka plana alıp da deneyebilirsin.") + "'],
+  ["const a = await abonelik().catch(() => null); if (!a) return;", 'const a = await abonelik().catch(() => null); if (!a) { if (id && window.TekBildirim && ayar.get("bilgin-app-bildirim") !== "0" && Notification.permission !== "denied") ac().catch(() => {}); return; }']]);
+yama("takvim.js", [["im = JSON.stringify(L.map(x => [x.t, x.b]));", 'im = JSON.stringify(L.map(x => [x.t, x.b])); if (window.TekBildirim) return ayar.get("bilgin-app-bildirim") === "0" || Notification.permission !== "granted" ? undefined : TekBildirim.plan(JSON.stringify(L.map(({ t, b, m }) => ({ t, b, m }))));'],
+  ["if (!x.ic && typeof Notification", "if (!window.TekBildirim && !x.ic && typeof Notification"]]);
+yama("sw.js", [
+  ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
+  [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],
+]);
+
+const EKSIK = "Sunucudaki dosyalar eksik; uygulamayı FTP ile yeniden yükle.";
+for (const f of fs.readdirSync(K).filter(f => f.endsWith(".js"))) {
+  const s = oku(f), y = s.replace(/(Ayrıntılı bölümler için|Süre sayacı için|Bağlı kişiler için|Resim, bilgi ve e-posta değiştirmek için)? ?(SQL Editor'de )?supabase\/kurulum\.sql dosyasını( SQL Editor'de)?( bir kez)? çalıştır\./g, m => (/^ /.test(m) ? " " : "") + EKSIK)
+    .replace(/<b>Bir kez kurulum gerekiyor:<\/b> Supabase'de SQL Editor'ü aç,.*?Sonra buradan yayınlayabilirsin\./, EKSIK)
+    // Yalnız açıklama satırları
+    .replace(/^ *\/\/ .*(supabase|github).*$/gim, m => m.replace(/ \(supabase\/kurulum\.sql\)| \(metni Supabase'deki "Magic Link" şablonunda\)|;? ?bağlantı ayar\.js içindedir/g, "").replace(/ Sunucu tarafı: supabase\/kurulum\.sql\./, "").replace(/^\/\/ Sunucu tarafı: supabase\/kurulum\.sql\./, "// Sunucu tarafı: api klasörü.").replace(/Supabase Realtime/, "kısa aralıklı yoklama").replace(/Supabase'de/, "sunucuda").replace(/Supabase/g, "Sunucu"));
+  if (y !== s) yaz(f, y);
+}
+ara("uyelik.js", "function kurAdim() {", "const kurIc = ", "");
+yaz("uyelik.js", fs.readFileSync(path.join(__dirname, "uygulamalar/kur.js"), "utf8") + oku("uyelik.js"));
+yama("uyelik.js", [
+  ["Bilgiler uygulamanın Supabase veritabanında durur", "Bilgiler bu sitenin kendi sunucusundaki veritabanında durur"],
+  // Yeni sürüm arkada inince eski kopya ekranda kalmasın: panelde ya da uygulama arkadayken kendisi yenilenir, yoksa düğme çıkar (yarım kalan test ya da mesaj silinmesin).
+  [`navigator.serviceWorker?.register("sw.js").catch(() => {}), 2500);`, `navigator.serviceWorker?.register("sw.js").then(r => { const bak = () => { if (!document.hidden && navigator.onLine) r.update().catch(() => {}); }; document.addEventListener("visibilitychange", bak); setInterval(bak, 18e5); }).catch(() => {}), 2500);
+  if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if ($("#yenisur")) return; const yaziyor = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "") || [...document.querySelectorAll("textarea")].some(x => x.value);
+    if ((document.hidden || /^#panel/.test(location.hash)) && !yaziyor() && !app.querySelector("#soru,#tek,.oy-saha")) return location.reload();
+    const d = document.createElement("button"); d.type = "button"; d.id = "yenisur"; d.className = "pri"; d.textContent = "Yeni sürüm hazır. Yenile"; d.style.cssText = "position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;box-shadow:0 4px 16px #0006"; d.onclick = () => location.reload(); document.body.append(d);
+  });`],
+  // Kurma yardımı /indir/ sayfasıyla aynı metinden gelir (uygulamalar/kur.js); uygulamanın içinde gösterilmez.
+  ["const kurulu = () => ", `const kurulu = () => /TekBilgin\\//.test(navigator.userAgent) || (() => { try { return sessionStorage.getItem("tbUyg"); } catch { return null; } })() || `],
+  ["</button>${kurAdim()}`;", "</button>${tbKurHtml(\"bilgin\")}<p><a href=\"https://www.tkbilgin.com/indir/#bilgin\">Bütün uygulamalar ve cihazlar</a></p>`;"],
+  // E-postadaki bağlantı önce oturuma çevrilir; olmazsa nedeni yazılır.
+  [`  const tur = GELEN.get("type"); let mesaj = "", hata = 0;`, `  const tur = GELEN.get("type"); let mesaj = "", hata = 0;\n  if (SB && GELEN.get("access_token")) { await SB.auth.getSession(); const h = SB.auth.baglantiSorunu(); if (h) { GELEN.delete("access_token"); GELEN.set("error", h); } }`],
+  [`"Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`, `GELEN.get("error") === "ag" ? "İnternet bağlantısı yok. Bağlanınca e-postadaki bağlantıya yeniden dokun." : "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`],
+]);
+
+// ---- Yönetim paneli: Supabase ve GitHub yerine bu sunucunun ölçümleri
+const P = "yonetim.js";
+yama(P, [
+  [/, YOL = "https:\/\/github\.com[^"]*", EDITOR = "[^"]*"/, ""], [/const kur = `[^`]*`;/, `const kur = \`<div class="tip"><b>${EKSIK}</b></div>\`;`], [/const kur2 = `[^`]*`;/, `const kur2 = \`<div class="blk-i"><b>${EKSIK}</b></div>\`;`],
+  [`const GH = "https://api.github.com/repos/mexbeyn42/HCaN", SQL2 = YOL, MB = 1048576;`, "const MB = 1048576;"],
+  [`["supabase", "Supabase alanı"`, `["veritabani", "Veritabanı alanı"`], [`#panel-supabase">Supabase ayrıntıları`, `#panel-veritabani">Veritabanı ayrıntıları`, 1], ["|github|", "|"],
+  ["const olcek = (ad, b, sinir, not, bag) => {", `const olcek = (ad, b, sinir, not) => { if (!sinir) return ds(ad + ":", boy(b) + (not ? " · " + not : ""));`], [` · <a href="\${bag}" target="_blank" rel="noopener">Aç</a></small>`, "</small>"],
+  ["github().then(x => { g = x; }, () => { g = null; }).then(c)", "null"], ["sunucuAl().then(x => { j = x; }, x => { j = null; eksik", "sunucuAl().then(x => { j = x; g = x.site; }, x => { j = null; g = null; eksik"], ["/** İki kaynağı ayrı ayrı bekler: biri gecikse de öteki hemen görünür. */\n", ""],
+  ["vt = j.vt / (500 * MB) * 100, bag", "vt = j.sinir.vt ? j.vt / j.sinir.vt * 100 : null, yer_ = j.site.b + j.dosya.b, bag"], [`[d(vt, 70, 90), "Veritabanı doluluğu"`, `vt == null ? ["iyi", "Veritabanı", boy(j.vt)] : [d(vt, 70, 90), "Veritabanı doluluğu"`],
+  [`if (g !== undefined) L.push(g ? [d(g.site / (1024 * MB) * 100, 70, 90), "Yayındaki site", boy(g.site)] : ["orta", "GitHub", "şu an ulaşılamadı"]);`, `L.push([j.sinir.alan ? d(yer_ / j.sinir.alan * 100, 70, 90) : "iyi", "Site ve ekler", boy(yer_)]);`],
+  [`<p class="blk-i">Sınırlar Supabase ve GitHub Pages\\'in ücretsiz planına göredir. GitHub depo sınırı bir öneridir.</p>`, ``],
+  [`"PostgreSQL " + esc(j.surum.split(" ")[0]))`, `(/maria/i.test(j.surum) ? "MariaDB " : "MySQL ") + esc(j.surum.split("-")[0])) + ds("PHP sürümü:", esc(j.php))`], [`ds("Son yayın:", saat(Date.parse(g.son) / 1e3))`, `ds("Uygulama dosyaları:", saat(g.son))`],
+  ["/** Supabase: doluluk,", "/** Veritabanı: doluluk,"], ["async supabase(yp) {", "async veritabani(yp) {"], [`const PRJ = "https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy", n_ =`, "const n_ ="], [/ \+ blok\("Supabase'de aç", `[^`]*`\)/, ""],
+  [`olcek("Veritabanı", +j.vt, 500 * MB, "", PRJ + "/database/tables") + olcek("Dosya deposu", +j.dosya.b, 1024 * MB, n_(j.dosya.n) + " dosya", PRJ + "/storage/buckets")`, `olcek("Veritabanı", +j.vt, j.sinir.vt, "") + olcek("Mesaj ekleri", +j.dosya.b, 0, n_(j.dosya.n) + " dosya")`],
+  [` + ds("Supabase'in kendi dosyaları:", boy(Math.max(0, j.vt - top)))`, ""], [` + '<p class="blk-i">Sınırlar ücretsiz plana göredir. Supabase\\'in kendi dosyaları silinemez; boş bir projede de yer kaplar.</p>'`, ""],
+  [`blok("Supabase'deki artık kayıtlar"`, `blok("Veritabanındaki artık kayıtlar"`], [` + blok("GitHub", '<div id="tmg"><p class="blk-i">Bakılıyor…</p></div>')`, ""],
+  ["/** Sunucudaki artık kayıtlar, bu cihazdaki önbellek ve GitHub'daki eski yayınlar. */", "/** Sunucudaki artık kayıtlar ve bu cihazdaki önbellek. */"],
+]);
+ara(P, "/** GitHub saatte 60 sorguya izin verir", "const sunucuAl = ", "");
+ara(P, "const olcekler = (j, g) =>", "const OLAY = ", `const olcekler = (j, g) => j === undefined ? '<p class="blk-i">Sunucu ölçülüyor…</p>' : !j ? "" : olcek("Veritabanı", +j.vt, j.sinir.vt, "") + olcek("Site ve mesaj ekleri", j.site.b + j.dosya.b, j.sinir.alan, (j.site.n + j.dosya.n).toLocaleString("tr-TR") + " dosya");\n`);
+ara(P, "    let n = null; try { const r = await fetch(GH", "  },\n  async ayarlar(yp)", "");
+// Ayrıntılı sunucu raporu (api/ic/sunucu.php): özetin altında ayrı yüklenir, özet yenilenince silinmez.
+yama(P, [
+  [`await olcum(yp, (j, g, ek) => { yp.innerHTML = blok("Alan kullanımı", (ek || "")`, `yp.innerHTML = "<div></div><div></div>"; const [oz_, ay_] = yp.children; ayrintiS(ay_);\n    await olcum(yp, (j, g, ek) => { oz_.innerHTML = blok("Alan kullanımı", (ek || "")`],
+  ["const TABLO = { ", `const TABLO = { "public.olay": "Oyun odası haberleri", "public.oda_kisi": "Oyun odasındakiler", "public.nick_deneme": "Giriş denemeleri", "public.bag": "Veli ve öğretmen bağları", "public.is": "Görev kayıtları", "auth.flow_state": "E-posta bağlantıları", "auth.sessions": "Açık oturumlar", "storage.objects": "Mesaj ekleri", `],
+  ["// ---- Sayfalar\n", `/** PHP, önbellek, veritabanı, güvenlik ve görev ayrıntıları; ana yönetici son hataları da görür ve e-postayı dener. */
+async function ayrintiS(e) {
+  e.innerHTML = blok("PHP ve sunucu ayrıntıları", '<p class="blk-i">Okunuyor…</p>'); let j; try { j = await rpc("ayrinti", {}, "emir_sunucu"); } catch (x) { if (e.isConnected) e.innerHTML = blok("PHP ve sunucu ayrıntıları", \`<p class="blk-i">\${esc(x.message)}</p>\`); return; } if (!e.isConnected) return;
+  const im = { iyi: ["✓", "İyi"], orta: ["!", "Dikkat"], kotu: ["✕", "Kötü"] }, sat = ([a, b, h]) => ds(esc(a), (im[h] ? \`<span data-h="\${h}" style="color:var(--h);font-weight:700" role="img" aria-label="\${im[h][1]}">\${im[h][0]}</span> \` : "") + esc(b)), D = j.b.flatMap(b => b.l).filter(x => x[2] === "orta" || x[2] === "kotu");
+  e.innerHTML = (D.length ? blok("Ayar denetimi", D.map(sat).join("")) : "") + j.b.map(b => blok(esc(b.ad), (b.ust ? \`<p class="blk-ok">\${esc(b.ust)}</p>\` : "") + b.l.map(sat).join("") + (b.not ? \`<details class="sbm"><summary>Bütün eklentiler\${ok}</summary><p class="blk-i">\${esc(b.not)}</p></details>\` : ""))).join("")
+    + (j.sahip ? blok("E-posta denemesi", '<p class="blk-i">Kendi adresine bir deneme e-postası gider. Kayıt ve şifre yenileme bu yolla çalışır.</p><p class="blk-i"><button type="button" class="pri" data-pd>Deneme e-postası yolla</button></p><p class="blk-i" aria-live="polite" hidden></p>') + blok("Son hatalar", (j.hata.length ? j.hata.map(x => \`<p class="blk-i" style="overflow-wrap:anywhere;font-size:14px">\${esc(x)}</p>\`).join("") + '<p class="blk-i"><button type="button" data-hs>Listeyi temizle</button></p>' : '<p class="blk-ok">Kayıtlı hata yok.</p>')) : "");
+  const p = e.querySelector("[data-pd]"), h = e.querySelector("[data-hs]");
+  if (p) p.onclick = async () => { const m = p.parentNode.nextElementSibling; p.disabled = true; m.hidden = false; m.textContent = "Gönderiliyor…"; try { m.textContent = (await rpc("posta", {}, "emir_sunucu")).kime + " adresine yollandı. Birkaç dakikada gelmezse Gereksiz (Spam) kutusuna bak."; } catch (x) { m.textContent = x.message; } p.disabled = false; };
+  if (h) h.onclick = async () => { h.disabled = true; try { await rpc("hata-sil", {}, "emir_sunucu"); ayrintiS(e); } catch (x) { h.disabled = false; h.textContent = x.message; } };
+}
+
+// ---- Sayfalar
+`],
+]);

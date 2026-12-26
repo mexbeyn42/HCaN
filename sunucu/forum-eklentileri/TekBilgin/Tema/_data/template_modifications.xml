@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_kisisel" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[/<head>/]]></find>
+    <replace><![CDATA[<head>
+<xf:include template="tb_kisisel" />]]></replace>
+  </modification>
+  <modification type="public" template="google_analytics" modification_key="tb_olcum_tek" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A.*\z#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_bas" description="[Tek Tema]" execution_order="5" enabled="1" action="preg_replace">
+    <find><![CDATA[#<meta charset="utf-8" />(?=\s*<title><xf:title )#]]></find>
+    <replace><![CDATA[$0
+	<xf:include template="tb_bas" />]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_uygulama" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<link rel="manifest" href="{{ base_url('webmanifest.php') }}">]]></find>
+    <replace><![CDATA[<link rel="manifest" href="/indir/forum.webmanifest?v=4"><link rel="icon" type="image/png" sizes="192x192" href="/indir/ikon/forum-192.png?v=3"><link rel="icon" href="/forum/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" type="image/png" href="/indir/ikon/forum-180.png?v=3">]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_serit_kaldir" description="[Tek Tema]" execution_order="20" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if contentcheck="true">\s*<div class="p-staffBar">.*?</xf:if>(?=\s*<header class="p-header")#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_baslik_kaldir" description="[Tek Tema]" execution_order="21" enabled="1" action="preg_replace">
+    <find><![CDATA[#<header class="p-header" id="header">.*?</header>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_logo" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<div class="p-nav-smallLogo">\s*<a href="[^"]*")>\s*<xf:macro id="style_variation_macros::picture".*?/>\s*</a>#s]]></find>
+    <replace><![CDATA[$1>Tek Bilgin</a>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_alt_menu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:set var="\$subNavHtml">).*?(</xf:set>)#s]]></find>
+    <replace><![CDATA[$1$2]]></replace>
+  </modification>
+  <modification type="public" template="extra.less" modification_key="tb_stil" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A(?!.*tb_tema\.less)#s]]></find>
+    <replace><![CDATA[<xf:if is="$xf.style.getId()">
+{{ include('tb_govde.less') }}
+{{ include('tb_tema.less') }}
+</xf:if>
+]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_konu_ac_konu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if is="\$canInlineMod">\s*<xf:macro id="inline_mod_macros::button" />\s*</xf:if>(?=\s*<xf:if is="\$thread\.discussion_state == \'deleted\')#]]></find>
+    <replace><![CDATA[$0<xf:if is="!$xf.visitor.user_id OR $forum.canCreateThread() OR $forum.canCreateThreadPreReg()"><xf:button href="{{ link('forums/post-thread', $forum) }}" class="button--cta" icon="write" rel="nofollow"><b>{{ phrase('post_thread') }}</b></xf:button></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_konu_etiket" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(</xf:macro>\s*)(<xf:widgetpos id="thread_view_sidebar")#]]></find>
+    <replace><![CDATA[$1<xf:if is="$xf.options.enableTagging AND ($thread.canEditTags() OR $thread.tags)">
+<li>
+<xf:macro id="tag_macros::list" arg-tags="{$thread.tags}" arg-tagList="tagList--thread-{$thread.thread_id}" arg-editLink="{{ $thread.canEditTags() ? link('threads/tags', $thread) : '' }}" />
+</li>
+</xf:if>
+$2]]></replace>
+  </modification>
+  <modification type="public" template="post_macros" modification_key="tb_ilk_alinti" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:if is="\$xf\.options\.multiQuote AND \$xf\.visitor\.user_id">\s*<a href="\{\$quoteLink\}".*?data-quote-href="\{\{ link\(\'posts/quote\', \$post\) \}\}">\{\{ phrase\(\'reply\'\) \}\}</a>)(?!\s*</xf:if>\s*</xf:if>\s*</xf:contentcheck>)#s]]></find>
+    <replace><![CDATA[<xf:if is="!$post.isFirstPost()">$1</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tekbilgin_ust_kisim" description="[Tek Tema]" execution_order="50" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="p-navgroup p-account {{ $xf.visitor.user_id ? 'p-navgroup--member' : 'p-navgroup--guest' }}">]]></find>
+    <replace><![CDATA[<div class="p-navgroup p-account {{ $xf.visitor.user_id ? 'p-navgroup--member' : 'p-navgroup--guest' }}{{ ($xf.visitor.is_staff OR $xf.visitor.is_admin) ? ' tb-tac' : '' }}">
+						<a href="{{ link('whats-new') }}" rel="nofollow" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--whatsnew" title="{{ phrase('whats_new')|for_attr }}" aria-label="{{ phrase('whats_new')|for_attr }}"><i aria-hidden="true"></i></a>
+						<button type="button" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--kis" data-kis aria-expanded="false" title="Kişiselleştirme" aria-label="Kişiselleştirme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2 0-1.2-.8-1.5-.8-2.5 0-.9.7-1.5 1.8-1.5h2a4 4 0 0 0 4-4C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.2" cy="12" r="1.7" fill="#e5484d"/><circle cx="9.3" cy="7.9" r="1.7" fill="#f5a524"/><circle cx="14" cy="7.3" r="1.7" fill="#30a46c"/><circle cx="17.3" cy="10.8" r="1.7" fill="#3b82f6"/></svg></button>
+						<xf:if is="$xf.visitor.is_admin">
+							<a href="{{ base_url('admin.php') }}" target="_blank" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--yonetim" title="{{ phrase('admin_control_panel')|for_attr }}"><i aria-hidden="true"></i><span class="p-navgroup-linkText">Admin</span></a>
+						</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_ana_sayfa_gezinti" description="[Tek Tema]" execution_order="20" enabled="1" action="preg_replace">
+    <find><![CDATA[/<xf:if is="\$(rootBreadcrumb|selectedNavEntry) AND /]]></find>
+    <replace><![CDATA[<xf:if is="$xf.reply.template != 'forum_list' AND $$1 AND ]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_seo_gorsel" description="[Tek Tema]" execution_order="20" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:if is="!$head.meta_image_url && property('publicMetadataLogoUrl')">]]></find>
+    <replace><![CDATA[<xf:if is="!$head.meta_image_url && !$head.metaOgImage && property('publicMetadataLogoUrl')">]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_seo_aciklama" description="[Tek Tema]" execution_order="20" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if is="!\$head\.meta_description && \$description is not empty && \$pageDescriptionMeta">.*?</xf:if>#s]]></find>
+    <replace><![CDATA[<xf:if is="!$head.meta_description && $pageDescriptionMeta">
+		<xf:set var="$tbAciklama" value="{{ snippet($description|strip_tags, 300) }}" />
+		<xf:macro id="metadata_macros::description" arg-description="{{ $tbAciklama is not empty ? $tbAciklama : (page_title() ?: $siteName) . ' - ' . $xf.options.boardDescription }}" arg-output="{{ true }}" />
+	</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_seo_baslik" description="[Tek Tema]" execution_order="20" enabled="1" action="preg_replace">
+    <find><![CDATA[#<title>\s*<xf:title\s+formatter="%s \| %s"\s+fallback="\{\$xf\.options\.boardTitle\}"\s+page="\{\$pageNumber\}"\s*/>\s*</title>#s]]></find>
+    <replace><![CDATA[<xf:set var="$tbSeo" value="{{ {'forum-26': 'Nasıl Yapılır? Android, iPhone ve Windows Rehberleri', 'category-26': 'Nasıl Yapılır? Android, iPhone ve Windows Rehberleri', 'forum-65': 'Nasıl Yapılır? Adım Adım Teknoloji Rehberleri', 'category-65': 'Nasıl Yapılır? Adım Adım Teknoloji Rehberleri', 'forum-92': 'Root, TWRP, ADB ve Fastboot Nasıl Yapılır?', 'category-92': 'Root, TWRP, ADB ve Fastboot Nasıl Yapılır?', 'forum-28': 'Android Nasıl Yapılır? Hata Çözümleri ve Ayarlar', 'category-28': 'Android Nasıl Yapılır? Hata Çözümleri ve Ayarlar', 'forum-78': 'iPhone ve iOS Nasıl Yapılır?', 'category-78': 'iPhone ve iOS Nasıl Yapılır?', 'forum-27': 'Windows ve PC Nasıl Yapılır? Hata Çözümleri', 'category-27': 'Windows ve PC Nasıl Yapılır? Hata Çözümleri', 'forum-53': 'Nedir? Teknoloji Terimleri Sözlüğü', 'category-53': 'Nedir? Teknoloji Terimleri Sözlüğü', 'forum-67': 'Teknoloji Karşılaştırmaları: Arasındaki Farklar', 'category-67': 'Teknoloji Karşılaştırmaları: Arasındaki Farklar', 'forum-29': 'Duvar Kağıtları, Zil Sesleri ve Uygulamalar', 'category-29': 'Duvar Kağıtları, Zil Sesleri ve Uygulamalar', 'forum-30': 'Telefon Duvar Kağıtları: Android ve iPhone', 'category-30': 'Telefon Duvar Kağıtları: Android ve iPhone', 'forum-31': 'HD Bilgisayar Duvar Kağıtları', 'category-31': 'HD Bilgisayar Duvar Kağıtları', 'forum-32': 'Telefon Zil Sesleri', 'category-32': 'Telefon Zil Sesleri', 'forum-77': 'Android Uygulamaları ve APK İndir', 'category-77': 'Android Uygulamaları ve APK İndir', 'forum-86': 'Kaynaklar: Android ve Windows Dosyaları', 'category-86': 'Kaynaklar: Android ve Windows Dosyaları', 'forum-87': 'Android Araçları: Magisk, KernelSU, ADB İndir', 'category-87': 'Android Araçları: Magisk, KernelSU, ADB İndir', 'forum-88': 'Windows Araçları: Odin, SamFw, USB Sürücü İndir', 'category-88': 'Windows Araçları: Odin, SamFw, USB Sürücü İndir', 'forum-33': 'Samsung Root, ROM, TWRP ve Yazılım', 'category-33': 'Samsung Root, ROM, TWRP ve Yazılım', 'forum-34': 'Samsung Sistem Rehberleri: Odin, Firmware, One UI', 'category-34': 'Samsung Sistem Rehberleri: Odin, Firmware, One UI', 'forum-35': 'Samsung Root Atma: Magisk ve KernelSU', 'category-35': 'Samsung Root Atma: Magisk ve KernelSU', 'forum-36': 'Samsung Özel ROM: Galaxy S9, Note 9, Note 20 Ultra', 'category-36': 'Samsung Özel ROM: Galaxy S9, Note 9, Note 20 Ultra', 'forum-66': 'Samsung TWRP Kurulumu ve Dosyaları', 'category-66': 'Samsung TWRP Kurulumu ve Dosyaları', 'forum-37': 'Samsung Modları: Kernel, Kamera ve Sistem Dosyaları', 'category-37': 'Samsung Modları: Kernel, Kamera ve Sistem Dosyaları', 'forum-68': 'Xiaomi ve Redmi Root, ROM, TWRP', 'category-68': 'Xiaomi ve Redmi Root, ROM, TWRP', 'forum-69': 'Xiaomi HyperOS ve MIUI Rehberleri', 'category-69': 'Xiaomi HyperOS ve MIUI Rehberleri', 'forum-70': 'Xiaomi ve Redmi Root Atma', 'category-70': 'Xiaomi ve Redmi Root Atma', 'forum-71': 'Xiaomi ve Redmi ROM İndir', 'category-71': 'Xiaomi ve Redmi ROM İndir', 'forum-72': 'Xiaomi ve Redmi TWRP İndir', 'category-72': 'Xiaomi ve Redmi TWRP İndir', 'forum-73': 'Xiaomi Modları ve Sistem Dosyaları', 'category-73': 'Xiaomi Modları ve Sistem Dosyaları', 'forum-14': 'Teknoloji Haberleri: Android, iPhone, PC', 'category-14': 'Teknoloji Haberleri: Android, iPhone, PC', 'forum-22': 'Android Güncelleme Haberleri: One UI, HyperOS', 'category-22': 'Android Güncelleme Haberleri: One UI, HyperOS', 'forum-15': 'Android Donanım Haberleri', 'category-15': 'Android Donanım Haberleri', 'forum-38': 'Yeni Android Telefon Haberleri', 'category-38': 'Yeni Android Telefon Haberleri', 'forum-39': 'iPhone Haberleri', 'category-39': 'iPhone Haberleri', 'forum-16': 'Windows ve PC Yazılım Haberleri', 'category-16': 'Windows ve PC Yazılım Haberleri', 'forum-17': 'PC Donanım Haberleri', 'category-17': 'PC Donanım Haberleri', 'forum-18': 'Telefon Özellikleri: Samsung, Xiaomi, Oppo, Honor', 'category-18': 'Telefon Özellikleri: Samsung, Xiaomi, Oppo, Honor', 'forum-19': 'Samsung Telefon Haberleri ve Özellikleri', 'category-19': 'Samsung Telefon Haberleri ve Özellikleri', 'forum-20': 'Xiaomi Telefon Özellikleri ve Gizli Kodları', 'category-20': 'Xiaomi Telefon Özellikleri ve Gizli Kodları', 'forum-48': 'Oppo Telefon Özellikleri ve Kodları', 'category-48': 'Oppo Telefon Özellikleri ve Kodları', 'forum-49': 'Honor Telefon Özellikleri', 'category-49': 'Honor Telefon Özellikleri', 'forum-50': 'OnePlus Gizli Kodları ve Özellikleri', 'category-50': 'OnePlus Gizli Kodları ve Özellikleri', 'forum-51': 'Realme ve Diğer Telefonların Gizli Kodları', 'category-51': 'Realme ve Diğer Telefonların Gizli Kodları', 'forum-10': 'Telefon Sorunları ve Yardım', 'category-10': 'Telefon Sorunları ve Yardım', 'forum-11': 'Telefonlar Hakkında Genel Konular', 'category-11': 'Telefonlar Hakkında Genel Konular', 'forum-13': 'Telefon İçin Yararlı Bilgiler', 'category-13': 'Telefon İçin Yararlı Bilgiler', 'forum-54': 'Telefon Soruları: Sor, Cevap Al', 'category-54': 'Telefon Soruları: Sor, Cevap Al', 'forum-12': 'Telefon ve ROM Yardım Bölümü', 'category-12': 'Telefon ve ROM Yardım Bölümü', 'forum-80': 'Yapay Zekâ Araçları ve Rehberleri', 'category-80': 'Yapay Zekâ Araçları ve Rehberleri'} }}" />
+	<xf:set var="$tbBaslik" value="{{ $contentKey ? $tbSeo.{$contentKey} : '' }}" />
+	<title><xf:if is="$tbBaslik">{$tbBaslik}<xf:if is="$pageNumber > 1"> - Sayfa {$pageNumber}</xf:if> | Tek Bilgin<xf:else /><xf:title formatter="%s | Tek Bilgin" fallback="Tek Bilgin Forum: Android, Samsung Root, ROM ve TWRP" page="{$pageNumber}" /></xf:if></title>]]></replace>
+  </modification>
+  <modification type="public" template="login" modification_key="tb_giris_bas" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ tb_sira($providers, property('tbHizliSira')) }}" /><div class="tbu"><p class="tbu-u"><b>{{ property('tbGirisYazi') }}</b>Kaldığınız yerden devam edin.</p>]]></replace>
+  </modification>
+  <modification type="public" template="login" modification_key="tb_giris_gecis" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<li>\s*<xf:form action="\{\{ link\(\'login/login\'\) \}\}" data-xf-init="webauthn".*?</xf:form>\s*</li>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="login" modification_key="tb_giris_veya" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="blocks-textJoiner">]]></find>
+    <replace><![CDATA[<div class="tbu-v">veya</div><div class="blocks-textJoiner">]]></replace>
+  </modification>
+  <modification type="public" template="login" modification_key="tb_giris_son" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\z#]]></find>
+    <replace><![CDATA[<xf:if is="$xf.options.registrationSetup.enabled"><p class="tbu-a">Hesabınız yok mu? <a href="{{ link('register') }}">Üye olun</a></p></xf:if></div>]]></replace>
+  </modification>
+  <modification type="public" template="register_form" modification_key="tb_uye_bas" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:css src="tb_giris.less" /><xf:set var="$providers" value="{{ property('tbHizliUst') ? tb_sira($providers, property('tbHizliSira')) : [] }}" /><div class="tbu tbu--k"><p class="tbu-u"><b>{{ property('tbUyeYazi') }}</b>Üyelik ücretsizdir, hesabınız hemen açılır.</p>]]></replace>
+  </modification>
+  <modification type="public" template="register_form" modification_key="tb_uye_veya" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:form action="{{ link('register/register') }}"]]></find>
+    <replace><![CDATA[<xf:if is="$providers is not empty"><div class="tbu-v">veya bilgilerinizi yazın</div></xf:if><xf:form action="{{ link('register/register') }}"]]></replace>
+  </modification>
+  <modification type="public" template="helper_user_dob_edit" modification_key="tb_dogum_sira" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:select name="dob_month".*?</xf:select>)\s*(<span class="inputGroup-splitter"></span>)\s*(<xf:textbox name="dob_day".*?/>)#s]]></find>
+    <replace><![CDATA[$3
+$2
+$1]]></replace>
+  </modification>
+  <modification type="public" template="helper_user_dob_edit" modification_key="tb_dogum_ay" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:option value="0"></xf:option>]]></find>
+    <replace><![CDATA[<xf:option value="0">{{ phrase('month') }}</xf:option>]]></replace>
+  </modification>
+  <modification type="public" template="register_form" modification_key="tb_uye_son" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\z#]]></find>
+    <replace><![CDATA[<p class="tbu-a">Zaten üye misiniz? <a href="{{ link('login') }}">Giriş yapın</a></p></div>]]></replace>
+  </modification>
+  <modification type="public" template="account_visitor_menu" modification_key="tb_menu_simge" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<a href="\{\{ link\(\'(?:account/|whats-new/|search/)([a-z-]+)\'[^>]*?class="menu-linkRow)"#]]></find>
+    <replace><![CDATA[$1 tbh tbh--$2"]]></replace>
+  </modification>
+  <modification type="public" template="account_visitor_menu" modification_key="tb_menu_stil" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:css src="tb_hesap.less" />]]></replace>
+  </modification>
+  <modification type="public" template="account_visitor_menu" modification_key="tb_menu_cikis" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<a href="\{\{ link\(\'logout\'[^>]*?class="menu-linkRow)"#]]></find>
+    <replace><![CDATA[$1 tbh tbh--cikis"]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_hizli_konu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro id="\{\{ \$templateOverrides\.quick_thread_macro.*?/>#s]]></find>
+    <replace><![CDATA[<xf:if is="property('tbHizliKonu')">$0</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="forum_post_thread" modification_key="tb_konu_aciklama" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:description meta="false">{$forum.title} bölümünde yeni konu</xf:description>
+]]></replace>
+  </modification>
+  <modification type="public" template="forum_post_thread" modification_key="tb_editor_boy" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:editorrow name="message"]]></find>
+    <replace><![CDATA[<xf:editorrow name="message" data-min-height="{{ property('tbEditorBoy') }}"]]></replace>
+  </modification>
+  <modification type="public" template="forum_post_thread" modification_key="tb_konu_secenek" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<hr class="formRowSep" />(\s*<xf:if is="!\$xf\.visitor\.user_id AND[^>]*>.*?<xf:elseif is="\$xf\.visitor\.user_id" />\s*)(.*?)(\s*</xf:if>\s*<xf:captcharow)#s]]></find>
+    <replace><![CDATA[$1<details class="tbo"><summary>Diğer seçenekler <span>takip, konu durumu, arama motoru</span></summary>$2</details>$3]]></replace>
+  </modification>
+  <modification type="public" template="thread_list_macros" modification_key="tb_liste_nick" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<div class="structItem-cell structItem-cell--icon">\s*<div class="structItem-iconContainer">\s*<xf:avatar user="\$thread\.User" size="s"[^>]*/>.*?</div>)#s]]></find>
+    <replace><![CDATA[$1<xf:username user="$thread.User" defaultname="{$thread.username}" rich="true" class="tbl-n" />]]></replace>
+  </modification>
+  <modification type="public" template="thread_list_macros" modification_key="tb_liste_sayi" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<li>(<xf:username user="\$thread\.User" defaultname="\{\$thread\.username\}" />)</li>#]]></find>
+    <replace><![CDATA[<li class="tbl-u">$1</li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="cevap" />{$thread.reply_count|number_short}</li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="okuma" />{$thread.view_count|number_short}</li><li class="tbl-d">{{ date($thread.last_post_date, 'd.m.Y') }} · {{ time($thread.last_post_date, 'H:i') }}</li>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_baslik" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:h1>{{ prefix('thread', $thread) }}{$thread.title}</xf:h1>]]></find>
+    <replace><![CDATA[<xf:h1>{{ prefix('thread', $thread) }}<span class="tb-bs" tabindex="0">{$thread.title}</span></xf:h1>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_seo_konu" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:set var="\$ldJson"\s+value=.*?/>)#s]]></find>
+    <replace><![CDATA[$1<xf:if is="$ldJson"><xf:set var="$ldJson" value="{{ tb_seo_konu($ldJson, $thread, $tbPy.url) }}" /></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_paylas" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:set var="$fpSnippet"]]></find>
+    <replace><![CDATA[<xf:set var="$tbPy" value="{{ tb_paylas($thread, $firstPost) }}" /><xf:if is="$tbPy.url"><xf:head option="metaOgImage"><meta property="og:image" content="{$tbPy.url}" /><xf:if is="$tbPy.en"><meta property="og:image:width" content="{$tbPy.en}" /><meta property="og:image:height" content="{$tbPy.boy}" /></xf:if><meta property="og:image:alt" content="{$thread.title}" /><meta name="twitter:image" content="{$tbPy.url}" /></xf:head></xf:if>
+<xf:set var="$fpSnippet"]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_seo_makale" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:page option="ldJsonHtml">]]></find>
+    <replace><![CDATA[<xf:macro id="metadata_macros::metadata" arg-type="article" arg-shareUrl="{{ link('canonical:threads', $thread) }}" arg-canonicalUrl="{{ link('canonical:threads', $thread, {'page': $page}) }}" arg-description="{{ snippet($firstPost.message, 0, {'stripBbCode': true}) }}" />
+<xf:head option="tbKart"><meta name="twitter:card" content="{{ $xf.options.tbPaylasKart ?: 'summary_large_image' }}" /></xf:head>
+<xf:head option="tbMakale"><meta property="article:published_time" content="{{ date($thread.post_date, 'c') }}" />
+<meta property="article:modified_time" content="{{ date($thread.last_post_date, 'c') }}" />
+<meta property="article:section" content="{$forum.title}" />
+<xf:foreach loop="$thread.tags" value="$tbE"><meta property="article:tag" content="{$tbE.tag}" />
+</xf:foreach></xf:head>
+<xf:page option="ldJsonHtml">]]></replace>
+  </modification>
+  <modification type="public" template="tag_view" modification_key="tb_seo_etiket" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:macro id="metadata_macros::metadata" arg-description="{$tag.tag} hakkında {$totalResults|number} konu: anlatımlar, çözümler ve indirme bilgileri Tek Bilgin Forum’da.{{ $page > 1 ? ' Sayfa ' . $page . '.' : '' }}" arg-shareUrl="{{ link('canonical:tags', $tag) }}" />
+]]></replace>
+  </modification>
+  <modification type="public" template="forum_list" modification_key="tb_seo_ana" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:page option="ldJsonHtml"><script type="application/ld+json">{{ tb_seo_ana(['https://x.com/tekbilgin','https://www.instagram.com/tekbilgin','https://www.facebook.com/share/g/195j8oAZ2L/','https://www.pinterest.com/tekbilgin','https://www.youtube.com/tekbilgin'])|json(true)|raw }}</script></xf:page>
+]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_seo_bolum" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:page option="ldJsonHtml"><script type="application/ld+json">{{ tb_seo_bolum($forum, $threads)|json(true)|raw }}</script></xf:page>
+]]></replace>
+  </modification>
+  <modification type="public" template="thread_list_macros" modification_key="tb_liste_dogrudan" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
+    <find><![CDATA[link('threads' . (($thread.isUnread() AND !$forceRead) ?]]></find>
+    <replace><![CDATA[link('threads' . (($thread.isUnread() AND !$forceRead AND $thread.reply_count) ?]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_yan" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
+    <find><![CDATA[{$sidebarHtml}]]></find>
+    <replace><![CDATA[<xf:if is="$template == 'forum_list' && property('tbYanKapali')">{{ tb_yan($sidebarHtml) }}<xf:else />{$sidebarHtml}</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_alt" description="[Tek Tema]" execution_order="900" enabled="1" action="preg_replace">
+    <find><![CDATA[#<footer class="p-footer" id="footer">.*?</footer>#s]]></find>
+    <replace><![CDATA[<xf:include template="tb_alt" />]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_okundu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[</head>]]></find>
+    <replace><![CDATA[<xf:macro id="tb_tema_ek::okundu" /></head>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_konu_okundu" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_tema_ek::konuokundu" arg-t="{$thread}" arg-son="{$lastPost}" />]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_main" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="p-body-content">]]></find>
+    <replace><![CDATA[<div class="p-body-content" role="main">]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_dugme_ok" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<a (data-xf-key="[^"]*"\s+data-xf-click="menu"\s+data-menu-pos-ref="< \.p-navEl"\s+class="p-navEl-splitTrigger")\s+role="button"\s+tabindex="0"([^<>]*)></a>#]]></find>
+    <replace><![CDATA[<button type="button" $1$2></button>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_dugme_kapat" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<a (class="offCanvasMenu-closer" data-menu-close="true") role="button" tabindex="0"([^<>]*)></a>#]]></find>
+    <replace><![CDATA[<button type="button" $1$2></button>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_dugme_geri" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:button href="javascript:" class="button--scroll">]]></find>
+    <replace><![CDATA[<xf:button class="button--scroll">]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_giris_ad" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(p-navgroup-link--logIn")#]]></find>
+    <replace><![CDATA[$1 aria-label="{{ phrase('log_in')|for_attr }}"]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_kayit_ad" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(p-navgroup-link--register")#]]></find>
+    <replace><![CDATA[$1 aria-label="{{ phrase('register')|for_attr }}"]]></replace>
+  </modification>
+  <modification type="public" template="bb_code_tag_attach" modification_key="tb_ilk_resim_0" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[loading="lazy"]]></find>
+    <replace><![CDATA[<xf:callback class="TekBilgin\Kalkan\Bolum" method="getYukleme"></xf:callback>]]></replace>
+  </modification>
+  <modification type="public" template="bb_code_tag_img" modification_key="tb_ilk_resim_1" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[loading="lazy"]]></find>
+    <replace><![CDATA[<xf:callback class="TekBilgin\Kalkan\Bolum" method="getYukleme"></xf:callback>]]></replace>
+  </modification>
+  <modification type="public" template="lightbox_macros" modification_key="tb_ilk_resim_2" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[loading="lazy"]]></find>
+    <replace><![CDATA[<xf:callback class="TekBilgin\Kalkan\Bolum" method="getYukleme"></xf:callback>]]></replace>
+  </modification>
+  <modification type="public" template="post_macros" modification_key="tb_reklam_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[{{ bb_code($post.message, 'post', $post) }}]]></find>
+    <replace><![CDATA[{{ $displayAds ? tb_reklam(bb_code($post.message, 'post', $post), $post) : bb_code($post.message, 'post', $post) }}]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_paylas_alt" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<div class="blockMessage blockMessage--none">\s*<xf:macro id="share_page_macros::buttons"[^>]*/>\s*</div>#]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_foto" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:include template="tb_foto" />
+]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_etiket_yeri" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:if is="\$xf\.options\.enableTagging AND \(\$thread\.canEditTags\(\) OR \$thread\.tags\)">\s*)<li>(\s*<xf:macro id="tag_macros::list".*?/>\s*)</li>#s]]></find>
+    <replace><![CDATA[$1<details class="tbt"><summary><h2><xf:macro id="tb_tema_ek::ikon" arg-ad="etiket" />Anahtar kelimeler</h2><span class="tbt-k" aria-hidden="true"></span></summary>$2</details>]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_konu_bilgi" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:description meta="false">.*?</xf:description>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="post_macros" modification_key="tb_konu_satir" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<li class="u-concealed">\s*(<a href="[^"]*" rel="nofollow"[^\n]*>\s*<xf:date time="\{\$post\.post_date\}"[^\n]*/>\s*</a>)\s*</li>#s]]></find>
+    <replace><![CDATA[<xf:if is="$post.isFirstPost() && !$showUser"><xf:macro id="tb_tema_ek::konubilgi" arg-t="{$thread}" /><xf:else /><li class="u-concealed">$1</li></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="node_list_forum" modification_key="tb_bolum_aciklama" description="[Tek Tema]" execution_order="990" enabled="1" action="preg_replace">
+    <find><![CDATA[#<a href="\{\{ link\(\'forums\', \$node\) \}\}" data-xf-init=.*?</h3>.*?(?=\s*<div class="node-meta">)#s]]></find>
+    <replace><![CDATA[<a href="{{ link('forums', $node) }}">{$node.title}</a>
+				</h3>
+				<xf:if is="property('tbAciklama') && $node.description"><div class="node-description">{$node.description|raw}</div></xf:if>
+]]></replace>
+  </modification>
+  <modification type="public" template="message_macros" modification_key="tb_erisim_cevrim" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<span class="message-avatar-online" tabindex="0"]]></find>
+    <replace><![CDATA[<span class="message-avatar-online" role="img" tabindex="0"]]></replace>
+  </modification>
+  <modification type="public" template="message_macros" modification_key="tb_erisim_ad" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<h4 class="message-name">]]></find>
+    <replace><![CDATA[<h4 class="message-name" role="none">]]></replace>
+  </modification>
+  <modification type="public" template="widget_featured_content" modification_key="tb_erisim_one" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<(ul class="carousel-body[^"]*"|li class="carousel-container")#]]></find>
+    <replace><![CDATA[<$1 role="none"]]></replace>
+  </modification>
+  <modification type="public" template="widget_trending_content" modification_key="tb_erisim_gundem" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<(ul class="carousel-body[^"]*"|li class="carousel-container")#]]></find>
+    <replace><![CDATA[<$1 role="none"]]></replace>
+  </modification>
+  <modification type="public" template="node_list_forum" modification_key="tb_bolum" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<div class="node-meta">.*?<xf:if is="\$bonusInfo is not empty">(.*?)</xf:if>\s*</div>\s*<xf:if is="!\{\$extras\.privateInfo\}">\s*<div class="node-stats">.*?</xf:if>\s*</div>\s*</div>\s*</div>\s*(?=<xf:if is="\{\$depth\} == 1">)#s]]></find>
+    <replace><![CDATA[
+				<xf:if is="!{$extras.privateInfo}"><xf:macro id="tb_tema_ek::sayilar" arg-x="{$extras}" arg-id="{$node.node_id}" /></xf:if>
+				<xf:if is="$depth == 2 && $children is not empty"><ul class="tbb-a"><xf:foreach loop="$children" value="$tbC"><li><xf:if is="is_addon_active('TekBilgin/Simge') && $tbC.record.tb_simge && property('tbSmAlt')"><xf:macro id="tb_simge::kutu" arg-node="{$tbC.record}" arg-alt="{{ true }}" /></xf:if><a href="{{ link($tbC.record.node_type_id == 'Forum' ? 'forums' : ($tbC.record.node_type_id == 'Category' ? 'categories' : ($tbC.record.node_type_id == 'Page' ? 'pages' : ($tbC.record.node_type_id == 'LinkForum' ? 'link-forums' : 'search-forums'))), $tbC.record) }}">{$tbC.record.title}</a></li></xf:foreach></ul></xf:if>
+				<xf:if is="$bonusInfo is not empty">$1</xf:if>
+			</div>
+			<xf:if is="!{$extras.privateInfo}"><div class="tbb-r"><xf:foreach loop="{{ tb_son_konu($node.node_id, property('tbKonuSayisi')) }}" value="$tbT">{{ tb_satir($tbT) }}</xf:foreach></div></xf:if>
+		</div>
+	</div>
+	]]></replace>
+  </modification>
+  <modification type="public" template="node_list_category" modification_key="tb_bolum_baslik" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<h2 class="block-header">\s*(<a href="[^\n]*</a>)\s*(?:<xf:if is="\{\$node\.description\}">[^\n]*</xf:if>\s*)?</h2>\s*<div class="block-body">(.*?)</div>\s*</div>\s*</div>\s*</xf:macro>#s]]></find>
+    <replace><![CDATA[<xf:set var="$tbK" value="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />
+			<xf:set var="$tbA" value="{{ !property('tbDaralt') || tb_kat_acik($node.node_id) }}" />
+			<h2 class="block-header tbc"><xf:if is="property('tbKatSimge')"><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg></xf:if>
+				<div class="block-header--left">$1<xf:if is="property('tbAciklama') && $node.description"><span class="block-desc">{$node.description|raw}</span></xf:if></div>
+				<xf:if is="property('tbDaralt')"><button type="button" class="collapseTrigger collapseTrigger--block{{ $tbA ? ' is-active' : '' }}" aria-label="Aç veya kapat" data-xf-click="toggle" data-target=".block--category{$node.node_id} .block-body" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_node-{$node.node_id}"></button></xf:if>
+			</h2>
+			<div class="block-body block-body--collapsible{{ $tbA ? ' is-active' : '' }}">$2</div>
+			<xf:if is="property('tbToplam')"><xf:macro id="tb_tema_ek::toplam" arg-x="{$extras}" arg-id="{$node.node_id}" /></xf:if>
+		</div>
+	</div>
+</xf:macro>]]></replace>
+  </modification>
+  <modification type="public" template="widget_forum_statistics" modification_key="tb_istatistik" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#^.*$#s]]></find>
+    <replace><![CDATA[<xf:macro id="tb_tema_ek::cevrim" arg-w="{$widget}" arg-s="{$forumStatistics}" />]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_rozet" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(p-nav-menuTrigger"[^>]*>\s*<i aria-hidden="true"></i>)#s]]></find>
+    <replace><![CDATA[$1<xf:macro id="tb_tema_mod::rozet" />]]></replace>
+  </modification>
+  <modification type="public" template="widget_members_online" modification_key="tb_cihaz_kutu" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<li>(<xf:username user="\$user" rich="true" class="\{\{ !\$user\.visible)#]]></find>
+    <replace><![CDATA[<li><xf:macro id="tb_cihaz::uye" arg-uye="{$user.user_id}" />$1]]></replace>
+  </modification>
+  <modification type="public" template="widget_members_online" modification_key="tb_cihaz_toplam" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<div class="block-footer">\s*<span class="block-footer-counter">\{\{ phrase\('online_now#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_cihaz::toplam" />$0]]></replace>
+  </modification>
+  <modification type="public" template="online_list" modification_key="tb_cihaz_son_liste" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<li><xf:date time="\{\$activity\.view_date\}" /></li>.*?</ul>\s*</div>)#s]]></find>
+    <replace><![CDATA[$1
+<xf:if is="$activity.User"><xf:macro id="tb_cihaz::son" arg-uye="{$activity.User}" /></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="message_macros" modification_key="tb_cihaz_son_mesaj" description="[Tek Tema]" execution_order="2000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(</div>\s*<xf:if is="\$user\.user_id">\s*<xf:set var="\$extras")#]]></find>
+    <replace><![CDATA[<xf:if is="$user.user_id"><xf:macro id="tb_uye::yildiz" arg-uye="{$user.user_id}" /><xf:macro id="tb_cihaz::son" arg-uye="{$user}" /></xf:if>
+$1]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_uye_kart" description="[Tek Tema]" execution_order="5" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_uye::kart" arg-uye="{$user}" />
+		$1]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_uye_yildiz" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="memberHeader-blurbContainer">]]></find>
+    <replace><![CDATA[<div class="memberHeader-blurbContainer"><xf:macro id="tb_uye::ust" arg-uye="{$user}" />]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_uye_giris" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(</div>\s*</div>\s*</div>\s*</xf:profilebanner>)#]]></find>
+    <replace><![CDATA[<xf:macro id="tb_cihaz::son" arg-uye="{$user}" />
+$1]]></replace>
+  </modification>
+  <modification type="public" template="account_details" modification_key="tb_uye_alan" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:macro id="custom_fields_macros::custom_fields_edit"[^>]*?arg-group="personal")#s]]></find>
+    <replace><![CDATA[<span class="u-anchorTarget" id="tb-uye"></span>
+$1]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_takip_kaldir" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if is=\"\$thread\.canWatch\(\)\">\s*<xf:button href=\"\{\{ link\('threads/watch'.*?</xf:button>\s*</xf:if>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="thread_view" modification_key="tb_takip_menu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<!--[XF:thread_tools_menu:top]-->]]></find>
+    <replace><![CDATA[<!--[XF:thread_tools_menu:top]-->
+<xf:if is="$thread.canWatch()"><a href="{{ link('threads/watch', $thread) }}" class="menu-linkRow" data-xf-click="switch-overlay" data-menu-closer="true" data-sk-watch="{{ phrase('watch') }}" data-sk-unwatch="{{ phrase('unwatch') }}"><xf:if is="{$thread.Watch.{$xf.visitor.user_id}}">{{ phrase('unwatch') }}<xf:else />{{ phrase('watch') }}</xf:if></a></xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_menu" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<div class="js-offCanvasNavTarget"></div>]]></find>
+    <replace><![CDATA[<xf:macro id="tb_tema_mod::menu" /><div class="js-offCanvasNavTarget"></div><xf:macro id="tb_tema_mod::kapali" />]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_mod_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<ul class="p-nav-list js-offCanvasNavSource">.*?)(</ul>)#s]]></find>
+    <replace><![CDATA[$1<xf:macro id="tb_tema_mod::ust" />$2]]></replace>
+  </modification>
+  <modification type="public" template="message_macros" modification_key="tb_cerceve" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:avatar user="\$user" size="(m|s)" defaultname="\{\$fallbackName\}"#]]></find>
+    <replace><![CDATA[$0 class="{{ tb_cerceve($user) }}"]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_konu_ac_ust" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:pageaction if="\$forum\.canCreateThread\(\).*?</xf:pageaction>#s]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_konu_ac" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:if is="\$canInlineMod">\s*<xf:macro id="inline_mod_macros::button" />\s*</xf:if>)#]]></find>
+    <replace><![CDATA[$1
+					<xf:if is="$forum.canCreateThread() OR $forum.canCreateThreadPreReg()">
+						<xf:button href="{{ link('forums/post-thread', $forum) }}" class="button--cta" icon="write" rel="nofollow"><b>{{ $forum.TypeHandler.getTypeActionPhrase('cta') ?: phrase('post_thread') }}</b></xf:button>
+					</xf:if>]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_sabit_bar" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<div class="structItemContainer-group structItemContainer-group--sticky">)#]]></find>
+    <replace><![CDATA[$1<xf:macro id="tb_tema_ek::bar" arg-tur="sabit" arg-n="{$stickyThreads|count}" />]]></replace>
+  </modification>
+  <modification type="public" template="forum_view" modification_key="tb_normal_bar" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<div class="structItemContainer-group js-threadList">)(\s*<xf:if is="\$threads is not empty">)#]]></find>
+    <replace><![CDATA[<xf:if is="$stickyThreads is not empty"><xf:macro id="tb_tema_ek::bar" arg-tur="normal" arg-n="{$total}" /></xf:if>$1$2]]></replace>
+  </modification>
+</template_modifications>

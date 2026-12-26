@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cron>
+  <entry entry_id="tbRozetSaatlik" cron_class="TekBilgin\Rozet\Cron\Saatlik" cron_method="calis" active="1"><![CDATA[{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":[17]}]]></entry>
+</cron>

@@ -1,0 +1,13 @@
+ESKİ ÜYELERİ TAŞIMA (isteğe bağlı)
+
+DİKKAT: İndireceğin dosyada bütün üyelerin kişisel bilgileri ve mesajları vardır.
+Kimseyle paylaşma, siteye yükleyip bırakma, işin bitince bilgisayarından sil.
+Taşıma, yeni sitedeki bütün üyelerin yerine geçer.
+
+1. https://supabase.com/dashboard/project/xuibvrqkqtcyhtlltbdy/sql/new adresini aç.
+2. supabase-disa-aktar.sql içeriğini yapıştır, Run'a bas. Yalnız okur, canlıda hiçbir şeyi değiştirmez.
+3. Çıkan sonucu CSV ya da JSON olarak indir.
+4. https://bilgin.tkbilgin.com/kur.php sayfasında "Üyeleri taşı" bölümünden bu dosyayı seç.
+
+Herkes eski e-postası (ya da nick'i) ve şifresiyle girer.
+Mesajlardaki resim ve PDF'ler ile Google doğrulama anahtarı taşınmaz.

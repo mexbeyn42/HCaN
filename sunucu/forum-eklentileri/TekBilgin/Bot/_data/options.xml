@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbKbAcik" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbBot" display_order="10"/>
+  </option>
+  <option option_id="tbKbYayin" edit_format="radio" data_type="string" advanced="0">
+    <default_value>onay</default_value>
+    <edit_format_params>onay=Önce ben onaylayayım (bildirim gelir)
+otomatik=Kendiliğinden yayınlansın</edit_format_params>
+    <relation group_id="tbBot" display_order="20"/>
+  </option>
+  <option option_id="tbKbGunluk" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>5</default_value>
+    <edit_format_params>min=1
+max=24</edit_format_params>
+    <relation group_id="tbBot" display_order="30"/>
+  </option>
+  <option option_id="tbKbSaatIlk" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>9</default_value>
+    <edit_format_params>min=0
+max=23</edit_format_params>
+    <relation group_id="tbBot" display_order="40"/>
+  </option>
+  <option option_id="tbKbSaatSon" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>21</default_value>
+    <edit_format_params>min=1
+max=24</edit_format_params>
+    <relation group_id="tbBot" display_order="50"/>
+  </option>
+  <option option_id="tbKbSaatler" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="60"/>
+  </option>
+  <option option_id="tbKbYazar" edit_format="username" data_type="string" advanced="0">
+    <default_value>CaN</default_value>
+    <relation group_id="tbBot" display_order="70"/>
+  </option>
+  <option option_id="tbKbUzun" edit_format="radio" data_type="string" advanced="0">
+    <default_value>uzun</default_value>
+    <edit_format_params>orta=Orta (700-900 kelime)
+uzun=Uzun (1300-1700 kelime)
+cok=Çok uzun (1900-2500 kelime)</edit_format_params>
+    <relation group_id="tbBot" display_order="80"/>
+  </option>
+  <option option_id="tbKbGorsel" edit_format="radio" data_type="string" advanced="0">
+    <default_value>cizim</default_value>
+    <edit_format_params>cizim=Bot çizsin (ücretsiz)
+gemini=Kapağı Gemini üretsin (ücretli kota ister, olmazsa bot çizer)
+yok=Resim olmasın</edit_format_params>
+    <relation group_id="tbBot" display_order="90"/>
+  </option>
+  <option option_id="tbKbDosya" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBot" display_order="100"/>
+  </option>
+  <option option_id="tbKbDosyaBoy" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>60</default_value>
+    <edit_format_params>min=1
+max=300</edit_format_params>
+    <relation group_id="tbBot" display_order="110"/>
+  </option>
+  <option option_id="tbKbKaynak" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbBot" display_order="120"/>
+  </option>
+  <option option_id="tbKbOzgun" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>70</default_value>
+    <edit_format_params>min=40
+max=95</edit_format_params>
+    <relation group_id="tbBot" display_order="130"/>
+  </option>
+  <option option_id="tbKbYas" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>365</default_value>
+    <edit_format_params>min=7
+max=3650</edit_format_params>
+    <relation group_id="tbBot" display_order="140"/>
+  </option>
+  <option option_id="tbKbHaric" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>2,3,4,45,54,12,42,52,56,89,90,91</default_value>
+    <relation group_id="tbBot" display_order="150"/>
+  </option>
+  <option option_id="tbKbAnahtar" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="160"/>
+  </option>
+  <option option_id="tbKbModel" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.7-flash</default_value>
+    <relation group_id="tbBot" display_order="170"/>
+  </option>
+  <option option_id="tbKbOpenRouter" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="180"/>
+  </option>
+  <option option_id="tbKbOpenRouterModel" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="190"/>
+  </option>
+  <option option_id="tbKbZai" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="200"/>
+  </option>
+  <option option_id="tbKbCloudflare" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="210"/>
+  </option>
+  <option option_id="tbKbGroq" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="220"/>
+  </option>
+  <option option_id="tbKbResimModel" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>gemini-3.1-flash-image</default_value>
+    <relation group_id="tbBot" display_order="230"/>
+  </option>
+  <option option_id="tbPayAcik" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbBot" display_order="240"/>
+  </option>
+</options>

@@ -1,0 +1,30 @@
+<xf:title>{{ $s.isInsert() ? 'Sekme ekle' : 'Sekmeyi düzenle: ' . $s.baslik }}</xf:title>
+<xf:pageaction if="$s.isUpdate()"><xf:button href="{{ link('tb-vitrin/delete', $s) }}" icon="delete" overlay="true" /></xf:pageaction>
+<xf:form action="{{ link('tb-vitrin/save', $s) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:selectrow name="tur" value="{$s.tur}" label="İçerik"><xf:options source="$turler" /></xf:selectrow>
+			<xf:textboxrow name="baslik" value="{$s.baslik}" maxlength="60" label="Sekme adı" required="true" />
+			<xf:textboxrow name="simge" value="{$s.simge}" maxlength="60" dir="ltr" label="Simge" explain="fa-star ya da fad fa-star gibi. Boşsa simge çıkmaz." />
+			<xf:numberboxrow name="sira" value="{$s.sira}" min="0" step="5" label="Sıra" explain="Küçük sayı öne gelir. En öndeki sekme sayfayla birlikte açılır." />
+			<xf:checkboxrow><xf:option name="aktif" selected="$s.aktif" label="Sekme açık" /></xf:checkboxrow>
+			<hr class="formRowSep" />
+			<xf:numberboxrow name="ayar[adet]" value="{$a.adet}" min="0" max="100" label="Satır sayısı" explain="0 yazılırsa genel ayardaki sayı kullanılır." />
+			<xf:hiddenval name="var[]">adet</xf:hiddenval>
+			<xf:if is="!$kisisel">
+				<xf:hiddenval name="var[]">kim</xf:hiddenval>
+				<xf:radiorow name="ayar[kim]" value="{$a.kim}" label="Kim görsün"><xf:option value="hepsi">Herkes</xf:option><xf:option value="uye">Yalnız üyeler</xf:option><xf:option value="misafir">Yalnız ziyaretçiler</xf:option></xf:radiorow>
+			</xf:if>
+			<xf:if is="!$uyeSekmesi">
+				<xf:foreach loop="{{ ['gun', 'kapali', 'kapsam', 'bolum', 'onek'] }}" value="$v"><xf:hiddenval name="var[]">{$v}</xf:hiddenval></xf:foreach>
+				<xf:numberboxrow name="ayar[gun]" value="{$a.gun}" min="0" max="3650" label="Son kaç günün konuları" explain="Çok okunan, çok mesaj, çok tepki ve gündem sekmelerinde geçerlidir. 0 yazılırsa bütün zamanlar (gündemde 7 gün)." />
+				<xf:checkboxrow><xf:option name="ayar[kapali]" selected="$a.kapali" label="Kilitli konular çıkmasın" /></xf:checkboxrow>
+				<hr class="formRowSep" />
+				<xf:radiorow name="ayar[kapsam]" value="{$a.kapsam}" label="Seçili bölümler"><xf:option value="haric">Listeye girmesin</xf:option><xf:option value="yalniz">Yalnız bunlar listelensin</xf:option></xf:radiorow>
+				<xf:selectrow name="ayar[bolum][]" value="{$a.bolum}" multiple="true" size="14" label="Bölümler" explain="Birden çok seçmek için Ctrl tuşu ya da uzun dokunma. Hiçbiri seçilmezse bütün bölümler listelenir."><xf:options source="$bolumler" /></xf:selectrow>
+				<xf:selectrow name="ayar[onek][]" value="{$a.onek}" multiple="true" size="8" label="Yalnız bu ön ekler" explain="Hiçbiri seçilmezse hepsi."><xf:options source="$onekler" /></xf:selectrow>
+			</xf:if>
+		</div>
+		<xf:submitrow icon="save" sticky="true" />
+	</div>
+</xf:form>

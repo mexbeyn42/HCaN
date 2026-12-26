@@ -1,0 +1,103 @@
+<xf:title>Backlink Takibi</xf:title>
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('tb-backlink/add') }}" icon="add" overlay="true">Site ekle</xf:button>
+		<xf:button href="{{ link('options/groups', {'group_id': 'tbBacklink'}) }}" icon="cog">Ayarlar</xf:button>
+	</div>
+</xf:pageaction>
+
+<div class="block"><div class="block-container">
+	<div class="tbl-o">
+		<div><b>{$say.alinan|number}</b><span>Alınan bağlantı</span></div>
+		<div><b>{$say.dofollow|number}</b><span>Dofollow</span></div>
+		<div><b>{$say.sirada|number}</b><span>Sırada</span></div>
+		<div><b>{$ziyaret|number}</b><span>Bu sitelerden ziyaret</span></div>
+	</div>
+	<div class="tbl-n">Siteyi açın, hazır metni kendi cümlenizle yazıp ekleyin, sonra bağlantının göründüğü sayfanın adresini kaydedin. Her bağlantı {$gun} günde bir kendiliğinden denetlenir. Haftada iki üç taneden fazla eklemeyin.</div>
+</div></div>
+
+<div class="block" id="siteler"><div class="block-container">
+	<nav class="tbl-t" aria-label="Durum"><xf:foreach loop="$sekme" key="$k" value="$ad"><a href="{{ link('tb-backlink', null, {'durum': $k, 'dil': $dil}) }}#siteler"{{ $k == $durum ? ' aria-current="true"' : '' }}>{$ad}</a></xf:foreach></nav>
+	<nav class="tbl-t tbl-t--k" aria-label="Dil"><xf:foreach loop="{{ {'': 'Hepsi', 'tr': 'Türkçe', 'en': 'Yabancı'} }}" key="$k" value="$ad"><a href="{{ link('tb-backlink', null, {'durum': $durum, 'dil': $k}) }}#siteler"{{ $k == $dil ? ' aria-current="true"' : '' }}>{$ad}</a></xf:foreach></nav>
+	<xf:foreach loop="$siteler" value="$s">
+		<div class="tbl-i">
+			<div class="tbl-b"><a href="{$s.adres}" target="_blank" rel="noopener noreferrer">{$s.ad}</a></div>
+			<div class="tbl-m">
+				<span class="tbl-r tbl-r--{$s.durum}">{$s.durum_ad}</span>
+				<xf:if is="$s.rel"><span class="tbl-r tbl-r--{$s.rel}">{$s.rel_ad}</span></xf:if>
+				<span>{{ $s.dil == 'tr' ? 'Türkçe' : 'Yabancı' }}</span><span>{$s.tur_ad}</span>
+				<xf:if is="$s.oncelik == 1 && $s.durum == 'sirada'"><span><strong>Önce bunu yapın</strong></span></xf:if>
+				<xf:if is="$s.sira"><span title="Tranco listesine göre">Dünya sırası {$s.sira|number}</span></xf:if>
+			</div>
+			<xf:if is="$s.nasil && $s.durum != 'alindi'"><div class="tbl-y">{$s.nasil}</div></xf:if>
+			<xf:if is="$s.baglanti"><div class="tbl-m"><a href="{$s.baglanti}" target="_blank" rel="noopener noreferrer">{$s.baglanti}</a></div></xf:if>
+			<xf:if is="$s.sonuc"><div class="tbl-m"><span>{$s.sonuc}</span><xf:if is="$s.son_bakis"><span>Son denetim <xf:date time="{$s.son_bakis}" /></span></xf:if></div></xf:if>
+			<xf:if is="$s.metin && ($s.durum == 'sirada' || $s.durum == 'basvuru')">
+				<details class="tbl-d"><summary>Hazır metin</summary>
+					<div class="tbl-h">{$s.metin}</div>
+					<div class="tbl-m"><xf:if is="$s.hedef"><span>Verilecek sayfa: <a href="{$s.hedef}" target="_blank">{$s.hedef}</a></span></xf:if></div>
+					<div class="tbl-a"><button type="button" class="button button--link tbl-kopya">Kopyala</button></div>
+				</details>
+			</xf:if>
+			<xf:if is="$s.tur != 'arama' && ($s.durum == 'sirada' || $s.durum == 'basvuru' || $s.durum == 'kayip')">
+				<xf:form action="{{ link('tb-backlink/bagla', $s) }}" ajax="true" class="tbl-f">
+					<input type="text" class="input" name="baglanti" value="{$s.baglanti}" inputmode="url" dir="ltr" placeholder="Bağlantının göründüğü sayfa" aria-label="{$s.ad}: bağlantının göründüğü sayfa" />
+					<xf:button type="submit" class="button--primary">Kaydet ve denetle</xf:button>
+				</xf:form>
+			</xf:if>
+			<div class="tbl-a">
+				<xf:if is="$s.durum == 'alindi' && $s.baglanti"><xf:form action="{{ link('tb-backlink/denetle', $s) }}" ajax="true"><xf:button type="submit" class="button--link">Şimdi denetle</xf:button></xf:form></xf:if>
+				<xf:if is="$s.durum != 'alindi' && ($s.tur == 'arama' || $s.baglanti)"><xf:form action="{{ link('tb-backlink/durum', $s, {'durum': 'alindi'}) }}"><xf:button type="submit" class="button--link">{{ $s.tur == 'arama' ? 'Yapıldı' : 'Elle onayla' }}</xf:button></xf:form></xf:if>
+				<xf:if is="$s.durum == 'sirada'"><xf:form action="{{ link('tb-backlink/durum', $s, {'durum': 'gec'}) }}"><xf:button type="submit" class="button--link">Geç</xf:button></xf:form></xf:if>
+				<xf:if is="$s.durum == 'gec' || $s.durum == 'kayip'"><xf:form action="{{ link('tb-backlink/durum', $s, {'durum': 'sirada'}) }}"><xf:button type="submit" class="button--link">Yeniden sıraya al</xf:button></xf:form></xf:if>
+				<xf:button href="{{ link('tb-backlink/edit', $s) }}" class="button--link" overlay="true">Düzenle</xf:button>
+			</div>
+		</div>
+	</xf:foreach>
+	<xf:if is="$siteler is empty"><div class="block-row">{{ $durum == 'alindi' ? 'Henüz doğrulanmış bağlantı yok.' : 'Bu listede site yok.' }}</div></xf:if>
+	</div>
+	<xf:pagenav page="{$sayfa}" perpage="{$boy}" total="{$toplam}" link="tb-backlink" params="{$ek}" wrapperclass="block-outer block-outer--after" />
+</div>
+
+<div class="block" id="gelen"><div class="block-container">
+	<h2 class="block-header">Size ziyaretçi yollayan siteler</h2>
+	<xf:foreach loop="$gelen" value="$g">
+		<div class="tbl-i">
+			<div class="tbl-b"><a href="{$g.adres}" target="_blank" rel="noopener noreferrer">{$g.alan}</a></div>
+			<div class="tbl-m"><span>{$g.sayi|number} ziyaret</span><span>Son <xf:date time="{$g.son}" /></span><span>Açılan sayfa: {$g.hedef}</span></div>
+			<div class="tbl-a">
+				<xf:form action="{{ link('tb-backlink/gelen', null, {'alan': $g.alan}) }}" ajax="true"><xf:button type="submit" class="button--link">Listeye al ve denetle</xf:button></xf:form>
+				<xf:form action="{{ link('tb-backlink/gelen', null, {'alan': $g.alan, 'gizle': 1}) }}"><xf:button type="submit" class="button--link">Gizle</xf:button></xf:form>
+			</div>
+		</div>
+	</xf:foreach>
+	<xf:if is="$gelen is empty"><div class="block-row">Henüz kayıt yok. Saatte bir güncellenir.</div></xf:if>
+</div></div>
+
+<xf:if is="$olaylar is not empty">
+	<div class="block"><div class="block-container">
+		<h2 class="block-header">Son değişiklikler</h2>
+		<xf:foreach loop="$olaylar" value="$o"><div class="tbl-i"><div class="tbl-m"><span class="tbl-r tbl-r--{$o.tur}">{{ $o.tur == 'alindi' ? 'Alındı' : 'Kayboldu' }}</span><span>{$o.yazi}</span><xf:date time="{$o.tarih}" /></div></div></xf:foreach>
+	</div></div>
+</xf:if>
+
+<style>
+.tbl-o{display:grid;grid-template-columns:repeat(4,1fr)}.tbl-o div{padding:12px 6px;text-align:center;border-right:1px solid rgba(128,128,128,.22);border-bottom:1px solid rgba(128,128,128,.22)}.tbl-o div:last-child{border-right:0}.tbl-o b{display:block;font-size:22px;line-height:1.25}.tbl-o span{font-size:13px;opacity:.75}
+.tbl-n{padding:12px 15px;line-height:1.5}
+.tbl-t{display:flex;overflow-x:auto;border-bottom:1px solid rgba(128,128,128,.22)}.tbl-t a{padding:10px 13px;white-space:nowrap;border-bottom:3px solid transparent}.tbl-t a[aria-current]{border-color:#e8890c;font-weight:700}.tbl-t--k a{padding:7px 13px;font-size:13px}
+.tbl-i{padding:13px 15px;border-top:1px solid rgba(128,128,128,.22)}.block-header+.tbl-i,.tbl-t+.tbl-i{border-top:0}
+.tbl-b{font-size:16px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.tbl-m{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:4px;font-size:13px;overflow-wrap:anywhere}.tbl-m>span:not(.tbl-r),.tbl-m time{opacity:.85}.tbl-y{margin-top:7px;line-height:1.5}
+.tbl-r{padding:1px 8px;border-radius:3px;background:#5d6673;color:#fff;font-size:12px;font-weight:600}.tbl-r--alindi,.tbl-r--dofollow{background:#1b7a2b}.tbl-r--basvuru{background:#1f73b7}.tbl-r--kayip{background:#b71c1c}
+.tbl-d{margin-top:9px}.tbl-d summary{padding:4px 0;cursor:pointer;font-weight:600}.tbl-h{margin-top:4px;padding:10px 12px;border:1px solid rgba(128,128,128,.3);border-radius:4px;white-space:pre-line;line-height:1.5;overflow-wrap:anywhere}
+.tbl-f{display:flex;gap:8px;margin-top:10px}.tbl-f .input{flex:1;min-width:0}.tbl-f .button{white-space:nowrap}
+.tbl-a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px}.tbl-a form{margin:0}.tbl-a .button{min-height:38px}
+@media (max-width:480px){.tbl-o{grid-template-columns:repeat(2,1fr)}.tbl-o div:nth-child(2){border-right:0}.tbl-f{flex-direction:column}}
+</style>
+<xf:js>
+document.addEventListener('click', function (e) {
+	var d = e.target.closest('.tbl-kopya'), y;
+	if (!d) { return; }
+	y = d.closest('details').querySelector('.tbl-h').textContent;
+	navigator.clipboard.writeText(y).then(function () { d.textContent = 'Kopyalandı'; setTimeout(function () { d.textContent = 'Kopyala'; }, 2000); });
+});
+</xf:js>

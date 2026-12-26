@@ -1,0 +1,30 @@
+.xgt_onek_tasarim, .userBanner.tbo { --z: #4a5a70; --y: #fff; display: inline-flex; align-items: center; gap: 4px; height: {{ property('tbOnBoy') ?: 19 }}px; padding: 0 7px 0 5px; box-sizing: border-box; border: 0; border-radius: {{ property('tbOnBicim') }}; background: var(--z); color: var(--y); font-size: {{ property('tbOnPunto') ?: 11 }}px; font-weight: 600; line-height: 1; letter-spacing: 0; white-space: nowrap; vertical-align: text-bottom; }
+<xf:if is="property('tbOnParlak') && property('tbOnDolgu') == 'dolu'">.xgt_onek_tasarim, .userBanner.tbo { background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0)) var(--z); box-shadow: inset 0 -1px 0 rgba(0,0,0,.18); }</xf:if>
+.xgt_onek_tasarim:before, .userBanner.tbo:before { content: ""; display: block; flex: 0 0 12px; width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--s) center / contain no-repeat; mask: var(--s) center / contain no-repeat; }
+.xgt_onek_tasarim:not([class*=":"]):before { display: none; }
+.userBanner.tbo { height: {{ property('tbOnBoy') + 2 }}px; margin: 0; }
+.userBanner.tbo.userBanner--hidden { background: none; box-shadow: none; }
+.userBanner.tbo:before { flex-basis: 14px; width: 14px; height: 14px; }
+.userBanner.tbo strong { font-weight: 600; }
+.userBanner.tbo .userBanner-before, .userBanner.tbo .userBanner-after { display: none; }
+.message-userDetails .userBanner.tbo { display: inline-flex !important; width: auto; margin: 3px 0 0; }
+<xf:if is="property('tbOnBuyuk')">.xgt_onek_tasarim, .userBanner.tbo { text-transform: uppercase; }</xf:if>
+<xf:if is="!property('tbOnSimge')">.xgt_onek_tasarim:before, .userBanner.tbo:before { display: none !important; } .xgt_onek_tasarim, .userBanner.tbo { padding: 0 7px; }</xf:if>
+<xf:if is="property('tbOnTek') && property('tbOnSimge')">@media (max-width: 650px) { .structItem .xgt_onek_tasarim[class*=":"] { gap: 0; padding: 0 5px; font-size: 0; } }</xf:if>
+<xf:if is="property('tbOynat')">
+@media (prefers-reduced-motion: no-preference) {
+	.xgt_onek_tasarim:before, .userBanner.tbo:before { animation: var(--h, tbo-{{ property('tbOnHareket') ?: 'salla' }}) {{ property('tbOnSure') / 10 }}s ease-in-out {{ property('tbOnSurekli') ? 'infinite' : '2' }}; }
+	.p-title-value .xgt_onek_tasarim:before, .message-userDetails .tbo:before, .memberHeader-banners .tbo:before { animation-duration: {{ property('tbOnSure') / 6 }}s; animation-iteration-count: infinite; }
+	a:hover > .xgt_onek_tasarim:before, .structItem:hover .xgt_onek_tasarim:before { animation: var(--h, tbo-{{ property('tbOnHareket') ?: 'salla' }}) 1s ease-in-out infinite; }
+}
+@keyframes tbo-nabiz { 0%, 60%, 100% { transform: none; } 80% { transform: scale(1.35); } }
+@keyframes tbo-zipla { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(-3px); } 80% { transform: translateY(1px); } 90% { transform: translateY(-2px); } }
+@keyframes tbo-don { 0%, 50% { transform: none; } 100% { transform: rotate(360deg); } }
+@keyframes tbo-salla { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-14deg) scale(1.18); } 80% { transform: rotate(12deg) scale(1.18); } 90% { transform: rotate(-6deg); } }
+</xf:if>
+{{ include('tb_onek_simge.less') }}
+<xf:foreach loop="tb_onekler()" value="$o">{$o.sec} { .tbsim({$o.s}); --z: {$o.z}; --y: {$o.y};<xf:if is="$o.h"> --h: {$o.h};</xf:if><xf:if is="$o.k && property('tbOnDolgu') == 'dolu'"> background: linear-gradient(100deg, {$o.z}, {$o.k});</xf:if> }
+</xf:foreach>
+
+<xf:if is="property('tbOnDolgu') == 'acik'">.xgt_onek_tasarim, .userBanner.tbo { background: color-mix(in srgb, var(--z) 17%, transparent); color: color-mix(in srgb, var(--z) 48%, currentColor); }
+<xf:elseif is="property('tbOnDolgu') == 'cerceve'" />.xgt_onek_tasarim, .userBanner.tbo { background: none; border: 1px solid var(--z); color: color-mix(in srgb, var(--z) 48%, currentColor); }</xf:if>

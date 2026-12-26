@@ -1,0 +1,38 @@
+<xf:title>Yapay Asistan</xf:title>
+<xf:pageaction><xf:button href="{{ link('options/groups', {'group_id': 'tbAsistan'}) }}" icon="cog">Ayarlar</xf:button></xf:pageaction>
+
+<xf:if is="!$acik"><div class="blockMessage blockMessage--warning">Asistan kapalı. Ayarlardan "Asistan açık olsun" seçeneğini işaretleyin.</div></xf:if>
+<xf:if is="!$anahtar"><div class="blockMessage blockMessage--error">Gemini anahtarı yok. Asistan ayarlarından ekleyin.</div></xf:if>
+
+<xf:form action="{{ link('tb-asistan/sor') }}" class="block" ajax="true">
+	<div class="block-container"><div class="block-body">
+		<xf:textboxrow name="adres" label="Bu konuya cevap yazsın" explain="Konunun ya da mesajın adresini yapıştırın." dir="ltr" />
+	</div><xf:submitrow submit="Cevap yazdır" /></div>
+</xf:form>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-tabHeader tabs hScroller" data-xf-init="h-scroller"><span class="hScroller-scroll">
+		<a href="{{ link('tb-asistan') }}" class="tabs-tab {{ !$durum ? 'is-active' : '' }}">Hepsi</a>
+		<xf:foreach loop="$durumlar" key="$k" value="$ad"><a href="{{ link('tb-asistan', null, {'durum': $k}) }}" class="tabs-tab {{ $durum == $k ? 'is-active' : '' }}" title="Son 30 gün">{$ad}</a></xf:foreach>
+	</span></h2>
+	<div class="block-body">
+		<xf:foreach loop="$liste" value="$r">
+			<div class="block-row block-row--separated">
+				<div><a href="{$r.adres}" target="_blank"><strong>{{ $r.title ?: 'Silinmiş konu' }}</strong></a></div>
+				<div class="u-muted">{$r.durum_ad} · {$r.tur_ad}<xf:if is="$r.username"> · {$r.username}</xf:if> · <xf:date time="{$r.tarih}" /></div>
+				<xf:if is="$r.bilgi"><div>{$r.bilgi}</div></xf:if>
+				<xf:if is="$r.durum == 'onay'"><pre style="white-space:pre-wrap;margin:8px 0">{$r.metin}</pre></xf:if>
+				<xf:if is="$r.durum == 'onay' || $r.durum == 'yazildi'">
+					<div style="display:flex;gap:8px;margin-top:6px">
+						<xf:if is="$r.durum == 'onay'"><xf:form action="{{ link('tb-asistan/yayinla', $r) }}" ajax="true"><xf:button type="submit" class="button--small">Yayınla</xf:button></xf:form></xf:if>
+						<xf:form action="{{ link('tb-asistan/kaldir', $r) }}" ajax="true"><xf:button type="submit" class="button--link button--small">Kaldır</xf:button></xf:form>
+					</div>
+				</xf:if>
+			</div>
+		<xf:else />
+			<div class="block-row">Henüz kayıt yok. Üyeler soru sordukça burada görünür.</div>
+		</xf:foreach>
+	</div>
+</div>
+<xf:pagenav page="{$sayfa}" perpage="20" total="{$toplam}" link="tb-asistan" params="{{ {'durum': $durum} }}" wrapperclass="block-outer block-outer--after" />
+</div>

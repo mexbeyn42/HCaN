@@ -1,0 +1,32 @@
+<xf:macro id="kutu"><xf:set var="$d" value="{{ tb_destek_ozet() }}" />
+<xf:if is="$d"><xf:css src="tb_destek.less" /><xf:set var="$s" value="{{ base_url('js/tekbilgin/onek.svg?v=6') }}" />
+<div class="block tbd"><div class="block-container">
+	<h3 class="block-header"><span class="tbd-h"><svg aria-hidden="true"><use href="{$s}#headphones"></use></svg>Destek Merkezi</span></h3>
+	<div class="tbd-s">
+		<div style="--z:#c2450a"><b>{$d.acik|number}</b><span>Açık</span></div>
+		<div style="--z:#1b7a2b"><b>{$d.kapali|number}</b><span>Çözülen</span></div>
+		<div style="--z:#15508f"><b>{$d.toplam|number}</b><span>Toplam</span></div>
+		<div style="--z:#5b3fd1"><b>%{$d.oran}</b><span>Oran</span></div>
+	</div>
+	<div class="tbd-i">
+		<ul class="tbd-t"><xf:foreach loop="$d.tur" value="$t"><li style="--z:{$t.renk}"><i><svg aria-hidden="true"><use href="{$s}#{$t.simge}"></use></svg></i><b>{$t.ad}</b><span>{$t.acik} açık · {$t.kapali} çözülen</span><em role="img" aria-label="Çözülen %{$t.oran}"><u style="width:{$t.oran}%"></u></em></li></xf:foreach></ul>
+		<div class="tbd-l"><h4>Son açık konular</h4>
+			<xf:if is="$d.son is not empty"><ul><xf:foreach loop="$d.son" value="$k"><li>{{ prefix('thread', $k) }}<a href="{{ link('threads', $k) }}">{$k.title}</a><small>{$k.reply_count|number} cevap · <xf:date time="{$k.last_post_date}" /></small></li></xf:foreach></ul>
+			<xf:else /><p>Şu anda açık konu yok.</p></xf:if>
+		</div>
+	</div>
+	<div class="tbd-a"><p>Telefonunuzda sorun mu var? Yazın, Tek Asistan birkaç dakikada yanıtlasın.</p><div><xf:foreach loop="$d.bolum" value="$f"><xf:if is="$f.canCreateThread() || !$xf.visitor.user_id"><a href="{{ $xf.visitor.user_id ? link('forums/post-thread', $f, {'prefix_id': $f.default_prefix_id}) : link('forums', $f) }}"><svg aria-hidden="true"><use href="{$s}#{{ $f.default_prefix_id == $d.soru ? 'circle-help' : 'life-buoy' }}"></use></svg>{{ $f.default_prefix_id == $d.soru ? 'Soru sor' : 'Yardım iste' }}</a></xf:if></xf:foreach></div></div>
+</div></div></xf:if></xf:macro>
+
+<xf:macro id="cubuk" arg-konu="!"><xf:set var="$d" value="{{ tb_destek_durum($konu) }}" />
+<xf:if is="$d && ($d.cozuk || $d.yetki)"><xf:css src="tb_destek.less" /><xf:set var="$s" value="{{ base_url('js/tekbilgin/onek.svg?v=6') }}" />
+<div class="tbd-c{{ $d.cozuk ? ' is-cozuk' : '' }}"><svg aria-hidden="true"><use href="{$s}#{{ $d.cozuk ? 'circle-check' : 'circle-help' }}"></use></svg>
+	<p><xf:if is="$d.cozuk"><b>Bu konu çözüldü.</b> <span><xf:if is="$d.kim">{$d.kim}</xf:if><xf:if is="$d.tarih">, <xf:date time="{$d.tarih}" /></xf:if></span><xf:if is="$d.mesaj"> <a href="{{ link('posts', {'post_id': $d.mesaj}) }}">Çözüme git</a></xf:if>
+	<xf:else /><b>{{ $d.sahip ? 'Sorununuz çözüldü mü?' : 'Bu konu açık.' }}</b> <span>{{ $d.sahip ? 'Çözüldüyse işaretleyin, aynı sorunu yaşayanlar cevabı bulsun.' : 'Çözüldüyse işaretleyebilirsiniz.' }}</span></xf:if></p>
+	<xf:if is="$d.yetki"><form action="{{ link($d.cozuk ? 'tb-destek/ac' : 'tb-destek/coz', $konu) }}" method="post"><button type="submit">{{ $d.cozuk ? 'Yeniden aç' : 'Çözüldü' }}</button><xf:csrf /></form></xf:if>
+</div></xf:if></xf:macro>
+
+<xf:macro id="mesaj" arg-konu="!" arg-mesaj="!"><xf:set var="$d" value="{{ tb_destek_mesaj($konu, $mesaj) }}" />
+<xf:if is="$d"><xf:css src="tb_destek.less" /><xf:set var="$s" value="{{ base_url('js/tekbilgin/onek.svg?v=6') }}#circle-check" />
+<xf:if is="$d == 'sec'"><form class="tbd-m" action="{{ link('tb-destek/coz', $konu) }}" method="post"><button type="submit" name="mesaj" value="{$mesaj.post_id}" title="Bu cevabı konunun çözümü yap"><svg aria-hidden="true"><use href="{$s}"></use></svg>Çözüm</button><xf:csrf /></form>
+<xf:else /><span class="tbd-m is-cozum"><svg aria-hidden="true"><use href="{$s}"></use></svg>Konunun çözümü</span></xf:if></xf:if></xf:macro>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<admin_navigation>
+  <admin_navigation_entry navigation_id="tbTema" parent_navigation_id="appearance" display_order="10" link="tb-tema" icon="fa-palette" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>
+  <admin_navigation_entry navigation_id="tbTemaOnek" parent_navigation_id="appearance" display_order="11" link="tb-onek" icon="fa-bookmark" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>
+  <admin_navigation_entry navigation_id="tbTemaKutu" parent_navigation_id="appearance" display_order="12" link="tb-tema/kutu" icon="fa-caret-square-down" admin_permission_id="style" debug_only="0" development_only="0" hide_no_children="0"/>
+</admin_navigation>

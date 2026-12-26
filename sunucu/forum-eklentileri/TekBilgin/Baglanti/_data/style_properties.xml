@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="tbBgBicim" group_name="tbBaglanti" title="Uyarının biçimi" description="" property_type="value" value_type="radio" has_variations="0" value_group="BgGizli" display_order="10">
+    <value><![CDATA["kutu"]]></value>
+    <value_parameters><![CDATA[kutu=Renkli kutu
+ince=Kesik çizgili ince kutu
+yazi=Yazının içinde, kutusuz]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbBgSimge" group_name="tbBaglanti" title="Kilit simgesi görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="BgGizli" display_order="20">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbBgZemin" group_name="tbBaglanti" title="Kutunun zemini" description="" property_type="value" value_type="color" has_variations="1" value_group="BgGizli" display_order="30">
+    <value><![CDATA[{"default": "hsl(136, 66%, 94%)", "alternate": "hsl(213, 46%, 14%)"}]]></value>
+  </style_property>
+  <style_property property_name="tbBgYaziRenk" group_name="tbBaglanti" title="Kutunun yazısı" description="" property_type="value" value_type="color" has_variations="1" value_group="BgGizli" display_order="40">
+    <value><![CDATA[{"default": "hsl(120, 75%, 17%)", "alternate": "hsl(213, 22%, 70%)"}]]></value>
+  </style_property>
+  <style_property property_name="tbBgSimgeZemin" group_name="tbBaglanti" title="Simgenin zemini" description="Çıkış sayfasındaki harf kutusu da bu renktedir." property_type="value" value_type="color" has_variations="1" value_group="BgGizli" display_order="50">
+    <value><![CDATA[{"default": "#1d8239", "alternate": "hsl(211, 41%, 44%)"}]]></value>
+  </style_property>
+  <style_property property_name="tbBgSimgeRenk" group_name="tbBaglanti" title="Simgenin rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="BgGizli" display_order="60">
+    <value><![CDATA[{"default": "#ffffff"}]]></value>
+  </style_property>
+  <style_property property_name="tbBgKose" group_name="tbBaglanti" title="Köşe yuvarlaklığı (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="BgGizli" display_order="70">
+    <value><![CDATA[8]]></value>
+  </style_property>
+  <style_property property_name="tbBgPunto" group_name="tbBaglanti" title="Yazı boyu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="BgGizli" display_order="80">
+    <value><![CDATA[14]]></value>
+  </style_property>
+</style_properties>

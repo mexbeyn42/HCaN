@@ -1,0 +1,14 @@
+.tbbg { display: inline-flex; align-items: stretch; max-width: 100%; margin: 4px 0; border-radius: {{ property('tbBgKose') }}px; overflow: hidden; background: @xf-tbBgZemin; color: @xf-tbBgYaziRenk; font-weight: 500; font-size: {{ property('tbBgPunto') ?: 14 }}px; line-height: 1.4; vertical-align: middle; }
+.tbbg-i { display: flex; align-items: center; padding: 0 9px; background: @xf-tbBgSimgeZemin; color: @xf-tbBgSimgeRenk; font-style: normal; }
+.tbbg-y { padding: 5px 10px; a { font-weight: 700; text-decoration: underline; } }
+.tbbg--ince { background: none; border: 1px dashed @xf-tbBgSimgeZemin; .tbbg-i { background: none; color: @xf-tbBgSimgeZemin; padding-right: 0; } .tbbg-y { padding: 2px 8px; } }
+.tbbg--yazi { display: inline; background: none; margin: 0; .tbbg-i { display: inline; padding: 0 3px 0 0; background: none; color: @xf-tbBgSimgeZemin; } .tbbg-y { padding: 0; } }
+.tbcik { max-width: 640px; margin-left: auto; margin-right: auto; p { margin: 0 0 12px; } }
+.tbcik-g { padding: 14px; }
+.tbcik-h { display: flex; gap: 12px; align-items: center; padding: 12px; background: @xf-contentAltBg; border: 1px solid @xf-borderColorLight; border-radius: @xf-borderRadiusMedium; div { min-width: 0; } strong { display: block; font-size: @xf-fontSizeLarge; } small { display: block; color: @xf-textColorMuted; overflow-wrap: anywhere; } em { display: block; margin-top: 4px; color: #b3261e; font-style: normal; font-size: @xf-fontSizeSmall; } }
+html[data-variation="alternate"] .tbcik-h em { color: #ff9a8f; }
+.tbcik-s { flex: 0 0 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: @xf-tbBgSimgeZemin; color: @xf-tbBgSimgeRenk; font-size: 20px; }
+.tbcik .tbcik-t { margin: 14px 0 6px; font-weight: 600; }
+.tbcik-c { height: 4px; border-radius: 4px; background: @xf-borderColorLight; overflow: hidden; i { display: block; height: 100%; background: var(--tb-v, #2f8ad0); transform-origin: left; animation: tbcik linear forwards; } }
+.tbcik-d { display: flex; justify-content: flex-end; gap: 8px; }
+@keyframes tbcik { from { transform: scaleX(1); } to { transform: scaleX(0); } }

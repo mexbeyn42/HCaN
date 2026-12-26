@@ -1,0 +1,66 @@
+// Vitrin: sekmeler ve satırlar. Renk ve ölçüler Görünüm > Vitrin Ayarları'ndan gelir.
+// Sekmeler gerçek düğme; tarayıcının düğme görünümü sıfırlanır
+.tbv-s button.tabs-tab { appearance: none; margin: 0; border-top: 0; border-left: 0; border-radius: 0; background: none; font-family: inherit; font-weight: inherit; line-height: inherit; text-rendering: inherit; }
+.tbv {
+	--tbv-c: {{ property('tbVResim') ? (property('tbVResimBoy') + 12) . 'px ' : '' }}minmax(0, 1fr){{ property('tbVSonYazan') ? ' 120px' : '' }}{{ property('tbVBolum') ? ' ' . property('tbVBolumEn') . 'px' : '' }}{{ property('tbVTarih') ? ' 120px' : '' }}{{ property('tbVCevap') ? ' 70px' : '' }}{{ property('tbVOkunma') ? ' 70px' : '' }};
+	.tbv-s.block-tabHeader {
+		position: relative; background: none; border: 1px solid @xf-tbVCizgi; border-top: 3px solid @xf-tbVUst; color: @xf-tbVYazi; font-size: {{ property('tbVSekmePunto') ?: 15 }}px; font-weight: 600;
+		.tabs-tab {
+			padding: 6px 10px; font-size: inherit; color: inherit; border-right: 1px solid @xf-tbVAra;
+			&.is-active { background: @xf-tbVSecili; color: @xf-tbVSeciliYazi; border-bottom-color: @xf-tbVAlt; }
+			&:hover { background: @xf-tbVUzeri; color: @xf-tbVUzeriYazi; }
+			svg { vertical-align: -.125em; }
+		}
+	}
+	<xf:if is="property('tbVUyeRenk') == 'hep'">.tbv-s.block-tabHeader .tabs-tab.is-active { background: linear-gradient(180deg, var(--tb-g1, @xf-tbVSecili), var(--tb-g2, @xf-tbVSecili)); color: #fff; }</xf:if>
+	<xf:if is="property('tbVSimge') == 'mobil'">@media (max-width: {{ property('tbVDar') }}px) { .tbv-s .tabs-tab:not(.is-active) i + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }</xf:if>
+}
+// Satır boyu sabittir ve liste tam satırda biter: en alttaki konu yarım görünmez
+<xf:set var="$satir" value="{{ max((property('tbVResim') ? property('tbVResimBoy') : 0) + 3, property('tbVSatir') * 2 + 22) }}" />
+<xf:set var="$adet" value="{{ max(1, floor(property('tbVBoy') / $satir)) }}" />
+.tbv { --tbv-r: {$satir}px; --tbv-n: {$adet}; }
+.tbv-p { <xf:if is="property('tbVBoy')">max-height: calc(var(--tbv-r) * var(--tbv-n)); overflow-y: auto; overscroll-behavior: auto; scroll-snap-type: y proximity;</xf:if> {{ property('tbVKaydir') ? 'scrollbar-width: thin;' : 'scrollbar-width: none;' }} font-size: {{ property('tbVPunto') ?: 13 }}px; line-height: 1.2; }
+.tbv-p { margin: 0; padding: 0; list-style: none; }
+.tbv-l { margin: 0; padding: 0; list-style: none; counter-reset: tbv; }
+.tbv-l > li, .tbv-u {
+	display: grid; grid-template-columns: var(--tbv-c); align-items: stretch; border-bottom: 1px solid @xf-tbVSatirCizgi;
+	> * { padding: {{ property('tbVSatir') }}px 1px; min-width: 0; }
+}
+.tbv-l > li, .tbv-u { box-sizing: border-box; height: var(--tbv-r); }
+.tbv-l > li { background: @xf-contentBg; scroll-snap-align: start; content-visibility: auto; contain-intrinsic-size: auto {$satir}px; }
+.tbv-b > a { max-height: calc(var(--tbv-r) - 1px); }
+.tbv-l > li:last-child { border-bottom-color: transparent; }
+<xf:if is="property('tbVSerit')">.tbv-l > li:nth-child(even) { background: @xf-tbVSeritRenk; }</xf:if>
+.tbv-l--uye > li { grid-template-columns: {{ property('tbVResimBoy') + 12 }}px minmax(0, 1fr) 70px 70px; }
+.tbv-l .tbv-a { position: relative; display: flex; align-items: center; justify-content: center; padding-top: 1px; padding-bottom: 1px; .avatar { width: {{ property('tbVResimBoy') }}px; height: {{ property('tbVResimBoy') }}px; font-size: max(8px, {{ property('tbVResimBoy') - 9 }}px); line-height: 1; }}
+.tbv-o { position: absolute; left: 4px; bottom: 1px; width: 8px; height: 8px; border-radius: 50%; background: #3f9b2f; box-shadow: 0 0 0 1px @xf-contentBg; }
+.tbv-b { align-self: center; > a, > .username { .m-overflowEllipsis(); display: block; line-height: 17px; } }
+.tbv-m { display: none; color: @xf-textColorMuted; font-size: 11px; .m-overflowEllipsis(); }
+.tbv-f, .tbv-n, .tbv-y, .tbv-t { display: flex; align-items: center; justify-content: center; text-align: center; border-left: 1px solid @xf-tbVSatirCizgi; }
+.tbv-f, .tbv-y, .tbv-y .username { .m-overflowEllipsis(); display: block; line-height: 17px; }
+.tbv-f, .tbv-y { padding-left: 4px !important; padding-right: 4px !important; }
+.tbv-n, .tbv-t { color: @xf-textColorDimmed; }
+.tbv-u { font-weight: 600; font-size: 12px; color: @xf-textColorMuted; background: @xf-contentAltBg; position: sticky; top: 0; z-index: 2; }
+.tbv-bos { padding: 14px; text-align: center; color: @xf-textColorMuted; }
+<xf:if is="property('tbVKalin')">.tbv-l > li.is-yeni .tbv-b > a { font-weight: 700; }</xf:if>
+<xf:if is="property('tbVSira')">.tbv-l > li { counter-increment: tbv; } .tbv-l .tbv-b > a:before { content: counter(tbv) "."; display: inline-block; min-width: 20px; color: @xf-textColorMuted; font-weight: 400; }</xf:if>
+@media (max-width: {{ property('tbVDar') }}px) {
+	.tbv { --tbv-c: {{ property('tbVResim') ? (property('tbVResimBoy') + 12) . 'px ' : '' }}minmax(0, 1fr){{ (property('tbVMobil') == 'cevap' && property('tbVCevap')) ? ' 44px' : '' }}; }
+	.tbv-f, .tbv-y, .tbv-t, .tbv-l:not(.tbv-l--uye) .tbv-n, .tbv-u .tbv-n { display: none; }
+	<xf:if is="property('tbVMobil') == 'cevap' && property('tbVCevap')">.tbv-l .tbv-n[title="Cevap"], .tbv-u .tbv-n:not(.tbv-n + .tbv-n) { display: flex; }</xf:if>
+	<xf:if is="property('tbVMobil') == 'iki'">.tbv { --tbv-r: {{ $satir + 16 }}px; --tbv-n: {{ max(1, floor(property('tbVBoy') / ($satir + 16))) }}; } .tbv-m { display: block; line-height: 15px; }</xf:if>
+}
+html[data-variation="alternate"] .tbv .tbv-l a:not(.labelLink) { color: #f4f4f4; }
+<xf:if is="property('tbVUyeRenk') != 'yok'">html[data-variation="alternate"] .tbv .tbv-s.block-tabHeader .tabs-tab.is-active { background: linear-gradient(180deg, var(--tb-g1, @xf-tbVSecili), var(--tb-g2, @xf-tbVSecili)); color: #fff; }</xf:if>
+@media print { .tbv { display: none; } }
+
+/* Sabit konular / Normal konular başlık barları: satırlarla aynı boyda, listenin hizası bozulmaz */
+.tbv-l > li.tbv-bar {
+	--b: @xf-tbTuruncu; display: flex; align-items: center; gap: 8px; padding: 0 12px; counter-increment: none; font-size: 13px;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--b) 24%, @xf-contentBg), color-mix(in srgb, var(--b) 7%, @xf-contentBg));
+	border-bottom: 1px solid color-mix(in srgb, var(--b) 38%, @xf-contentBg); box-shadow: inset 4px 0 0 var(--b); color: @xf-textColor;
+	svg { flex: 0 0 17px; width: 17px; height: 17px; padding: 0; fill: none; color: var(--b); }
+	strong { padding: 0; font-weight: 700; }
+}
+.tbv-l > li.tbv-bar--normal { --b: #2b86c8; }
+.tbv-l > li.is-sabit { box-shadow: inset 4px 0 0 @xf-tbTuruncu; }

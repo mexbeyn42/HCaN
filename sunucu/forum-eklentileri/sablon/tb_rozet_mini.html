@@ -1,0 +1,7 @@
+<xf:if is="$user.user_id">
+	<xf:set var="$tbR" value="{{ tb_rozet($user, true) }}" />
+	<xf:if is="$tbR">
+		<xf:css src="tb_rozet.less" />
+		<a href="{{ link('members', $user) }}" class="tbr-m" title="Başarı rozetleri"><xf:foreach loop="$tbR" value="$x"><i class="tbr-i tbrr-{$x.k} tbr-d{$x.d}" title="{$x.ad}: {$x.duzey}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/rozet.svg?v=2') }}#{$x.k}"></use></svg></i></xf:foreach></a>
+	</xf:if>
+</xf:if>

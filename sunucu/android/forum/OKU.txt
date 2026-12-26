@@ -1,0 +1,1 @@
+Tek Bilgin Forum uygulaması (com.tkbilgin.forum): doğrudan https://www.tkbilgin.com/forum/ açar. Kurulumu ../site/OKU.txt ile aynı, yalnız UYGULAMA=forum. Simgeleri ../site/ikon.py üretir.

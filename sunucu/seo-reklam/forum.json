@@ -1,0 +1,109 @@
+{
+ "reklam": [
+  {
+   "ad_id": 9,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"2029781390\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 19,
+   "active": 0
+  },
+  {
+   "ad_id": 23,
+   "active": 0
+  },
+  {
+   "ad_id": 26,
+   "active": 0
+  },
+  {
+   "ad_id": 25,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"6437945449\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 33,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"7979302997\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 37,
+   "active": 1,
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"3907530349\" data-ad-format=\"autorelaxed\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  },
+  {
+   "ad_id": 11,
+   "active": 1,
+   "title": "Konu içi: ilk mesajdan sonra, sonra 7 mesajda bir",
+   "ad_html": "<xf:if is=\"$post.position % 20 == 0\"><div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"2029781390\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><xf:elseif is=\"$post.position % 20 == 7 OR $post.position % 20 == 14\" /><div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"7979302997\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></xf:if>"
+  },
+  {
+   "title": "Konu sonu",
+   "position_id": "thread_view_below_messages",
+   "ad_html": "<xf:if is=\"$thread.reply_count > 1\"><div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"3907530349\" data-ad-format=\"autorelaxed\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></xf:if>"
+  },
+  {
+   "title": "Konu listesi sonu",
+   "position_id": "forum_view_below_thread_list",
+   "ad_html": "<div class=\"tb-rk\" role=\"complementary\" aria-label=\"Reklam\"><ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-7173821337229444\" data-ad-slot=\"3907530349\" data-ad-format=\"autorelaxed\"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>"
+  }
+ ],
+ "mod": [
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_robots",
+   "description": "SEO: tek robots etiketi, büyük görsel izni; dizine girmeyecek sayfalarda çelişki olmaz",
+   "execution_order": 20,
+   "action": "str_replace",
+   "find": "<meta name=\"robots\" content=\"index, follow\">",
+   "replace": "<xf:if is=\"!$head.metaNoindex\"><meta name=\"robots\" content=\"index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1\" /></xf:if>"
+  },
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_adres",
+   "description": "SEO: asıl adres etiketi bir kez ve ek parametresiz yazılır",
+   "execution_order": 20,
+   "action": "str_replace",
+   "find": "<link rel=\"canonical\" href=\"{$xf.fullUri}\" />",
+   "replace": "<xf:if is=\"!$head.meta_canonical_url\"><link rel=\"canonical\" href=\"{{ $xf.fullUri|split('?')|first }}\" /></xf:if>"
+  },
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_gorsel",
+   "description": "SEO: paylaşım görseli iki kez yazılmaz",
+   "execution_order": 20,
+   "action": "str_replace",
+   "find": "<xf:if is=\"!$head.meta_image_url && property('publicMetadataLogoUrl')\">",
+   "replace": "<xf:if is=\"!$head.meta_image_url && !$head.metaOgImage && property('publicMetadataLogoUrl')\">"
+  },
+  {
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_aciklama",
+   "description": "SEO: açıklaması boş bölümlere de açıklama yazılır",
+   "execution_order": 20,
+   "action": "preg_replace",
+   "find": "#<xf:if is=\"!\\$head\\.meta_description && \\$description is not empty && \\$pageDescriptionMeta\">.*?</xf:if>#s",
+   "replace": "<xf:if is=\"!$head.meta_description && $pageDescriptionMeta\">\n\t\t<xf:set var=\"$tbAciklama\" value=\"{{ snippet($description|strip_tags, 300) }}\" />\n\t\t<xf:macro id=\"metadata_macros::description\" arg-description=\"{{ $tbAciklama is not empty ? $tbAciklama : (page_title() ?: $siteName) . ' - ' . $xf.options.boardDescription }}\" arg-output=\"{{ true }}\" />\n\t</xf:if>"
+  },
+  {
+   "template": "thread_view",
+   "modification_key": "tb_seo_konu",
+   "description": "SEO: konu açıklaması ve asıl adres (OpenGraphImage eklentisi bu satırları siliyordu)",
+   "execution_order": 500,
+   "action": "preg_replace",
+   "find": "#<xf:macro id=\"metadata_macros::oembed\"#",
+   "replace": "<xf:macro id=\"metadata_macros::metadata\" arg-type=\"article\" arg-shareUrl=\"{{ link('canonical:threads', $thread) }}\" arg-canonicalUrl=\"{{ link('canonical:threads', $thread, {'page': $page}) }}\" arg-description=\"{$fpSnippet}\" />\n<xf:head option=\"tbKart\"><meta name=\"twitter:card\" content=\"summary_large_image\" /></xf:head>\n$0"
+  },
+  {
+   "type": "public",
+   "template": "PAGE_CONTAINER",
+   "modification_key": "tb_seo_baslik",
+   "action": "preg_replace",
+   "find": "#<title>\\s*<xf:title\\s+formatter=\"%s \\| %s\"\\s+fallback=\"\\{\\$xf\\.options\\.boardTitle\\}\"\\s+page=\"\\{\\$pageNumber\\}\"\\s*/>\\s*</title>#s",
+   "replace": "<xf:set var=\"$tbSeo\" value=\"{{ {'forum-26': 'Nasıl Yapılır? Android, iPhone ve Windows Rehberleri', 'category-26': 'Nasıl Yapılır? Android, iPhone ve Windows Rehberleri', 'forum-65': 'Nasıl Yapılır? Adım Adım Teknoloji Rehberleri', 'category-65': 'Nasıl Yapılır? Adım Adım Teknoloji Rehberleri', 'forum-92': 'Root, TWRP, ADB ve Fastboot Nasıl Yapılır?', 'category-92': 'Root, TWRP, ADB ve Fastboot Nasıl Yapılır?', 'forum-28': 'Android Nasıl Yapılır? Hata Çözümleri ve Ayarlar', 'category-28': 'Android Nasıl Yapılır? Hata Çözümleri ve Ayarlar', 'forum-78': 'iPhone ve iOS Nasıl Yapılır?', 'category-78': 'iPhone ve iOS Nasıl Yapılır?', 'forum-27': 'Windows ve PC Nasıl Yapılır? Hata Çözümleri', 'category-27': 'Windows ve PC Nasıl Yapılır? Hata Çözümleri', 'forum-53': 'Nedir? Teknoloji Terimleri Sözlüğü', 'category-53': 'Nedir? Teknoloji Terimleri Sözlüğü', 'forum-67': 'Teknoloji Karşılaştırmaları: Arasındaki Farklar', 'category-67': 'Teknoloji Karşılaştırmaları: Arasındaki Farklar', 'forum-29': 'Duvar Kağıtları, Zil Sesleri ve Uygulamalar', 'category-29': 'Duvar Kağıtları, Zil Sesleri ve Uygulamalar', 'forum-30': 'Telefon Duvar Kağıtları: Android ve iPhone', 'category-30': 'Telefon Duvar Kağıtları: Android ve iPhone', 'forum-31': 'HD Bilgisayar Duvar Kağıtları', 'category-31': 'HD Bilgisayar Duvar Kağıtları', 'forum-32': 'Telefon Zil Sesleri', 'category-32': 'Telefon Zil Sesleri', 'forum-77': 'Android Uygulamaları ve APK İndir', 'category-77': 'Android Uygulamaları ve APK İndir', 'forum-86': 'Kaynaklar: Android ve Windows Dosyaları', 'category-86': 'Kaynaklar: Android ve Windows Dosyaları', 'forum-87': 'Android Araçları: Magisk, KernelSU, ADB İndir', 'category-87': 'Android Araçları: Magisk, KernelSU, ADB İndir', 'forum-88': 'Windows Araçları: Odin, SamFw, USB Sürücü İndir', 'category-88': 'Windows Araçları: Odin, SamFw, USB Sürücü İndir', 'forum-33': 'Samsung Root, ROM, TWRP ve Yazılım', 'category-33': 'Samsung Root, ROM, TWRP ve Yazılım', 'forum-34': 'Samsung Sistem Rehberleri: Odin, Firmware, One UI', 'category-34': 'Samsung Sistem Rehberleri: Odin, Firmware, One UI', 'forum-35': 'Samsung Root Atma: Magisk ve KernelSU', 'category-35': 'Samsung Root Atma: Magisk ve KernelSU', 'forum-36': 'Samsung Özel ROM: Galaxy S9, Note 9, Note 20 Ultra', 'category-36': 'Samsung Özel ROM: Galaxy S9, Note 9, Note 20 Ultra', 'forum-66': 'Samsung TWRP Kurulumu ve Dosyaları', 'category-66': 'Samsung TWRP Kurulumu ve Dosyaları', 'forum-37': 'Samsung Modları: Kernel, Kamera ve Sistem Dosyaları', 'category-37': 'Samsung Modları: Kernel, Kamera ve Sistem Dosyaları', 'forum-68': 'Xiaomi ve Redmi Root, ROM, TWRP', 'category-68': 'Xiaomi ve Redmi Root, ROM, TWRP', 'forum-69': 'Xiaomi HyperOS ve MIUI Rehberleri', 'category-69': 'Xiaomi HyperOS ve MIUI Rehberleri', 'forum-70': 'Xiaomi ve Redmi Root Atma', 'category-70': 'Xiaomi ve Redmi Root Atma', 'forum-71': 'Xiaomi ve Redmi ROM İndir', 'category-71': 'Xiaomi ve Redmi ROM İndir', 'forum-72': 'Xiaomi ve Redmi TWRP İndir', 'category-72': 'Xiaomi ve Redmi TWRP İndir', 'forum-73': 'Xiaomi Modları ve Sistem Dosyaları', 'category-73': 'Xiaomi Modları ve Sistem Dosyaları', 'forum-14': 'Teknoloji Haberleri: Android, iPhone, PC', 'category-14': 'Teknoloji Haberleri: Android, iPhone, PC', 'forum-22': 'Android Güncelleme Haberleri: One UI, HyperOS', 'category-22': 'Android Güncelleme Haberleri: One UI, HyperOS', 'forum-15': 'Android Donanım Haberleri', 'category-15': 'Android Donanım Haberleri', 'forum-38': 'Yeni Android Telefon Haberleri', 'category-38': 'Yeni Android Telefon Haberleri', 'forum-39': 'iPhone Haberleri', 'category-39': 'iPhone Haberleri', 'forum-16': 'Windows ve PC Yazılım Haberleri', 'category-16': 'Windows ve PC Yazılım Haberleri', 'forum-17': 'PC Donanım Haberleri', 'category-17': 'PC Donanım Haberleri', 'forum-18': 'Telefon Özellikleri: Samsung, Xiaomi, Oppo, Honor', 'category-18': 'Telefon Özellikleri: Samsung, Xiaomi, Oppo, Honor', 'forum-19': 'Samsung Telefon Haberleri ve Özellikleri', 'category-19': 'Samsung Telefon Haberleri ve Özellikleri', 'forum-20': 'Xiaomi Telefon Özellikleri ve Gizli Kodları', 'category-20': 'Xiaomi Telefon Özellikleri ve Gizli Kodları', 'forum-48': 'Oppo Telefon Özellikleri ve Kodları', 'category-48': 'Oppo Telefon Özellikleri ve Kodları', 'forum-49': 'Honor Telefon Özellikleri', 'category-49': 'Honor Telefon Özellikleri', 'forum-50': 'OnePlus Gizli Kodları ve Özellikleri', 'category-50': 'OnePlus Gizli Kodları ve Özellikleri', 'forum-51': 'Realme ve Diğer Telefonların Gizli Kodları', 'category-51': 'Realme ve Diğer Telefonların Gizli Kodları', 'forum-10': 'Telefon Sorunları ve Yardım', 'category-10': 'Telefon Sorunları ve Yardım', 'forum-11': 'Telefonlar Hakkında Genel Konular', 'category-11': 'Telefonlar Hakkında Genel Konular', 'forum-13': 'Telefon İçin Yararlı Bilgiler', 'category-13': 'Telefon İçin Yararlı Bilgiler', 'forum-54': 'Telefon Soruları: Sor, Cevap Al', 'category-54': 'Telefon Soruları: Sor, Cevap Al', 'forum-12': 'Telefon ve ROM Yardım Bölümü', 'category-12': 'Telefon ve ROM Yardım Bölümü', 'forum-80': 'Yapay Zekâ Araçları ve Rehberleri', 'category-80': 'Yapay Zekâ Araçları ve Rehberleri'} }}\" />\n\t<xf:set var=\"$tbBaslik\" value=\"{{ $contentKey ? $tbSeo.{$contentKey} : '' }}\" />\n\t<title><xf:if is=\"$tbBaslik\">{$tbBaslik}<xf:if is=\"$pageNumber > 1\"> - Sayfa {$pageNumber}</xf:if> | Tek Bilgin<xf:else /><xf:title formatter=\"%s | Tek Bilgin\" fallback=\"Tek Bilgin Forum: Android, Samsung Root, ROM ve TWRP\" page=\"{$pageNumber}\" /></xf:if></title>",
+   "execution_order": 20
+  }
+ ],
+ "less": "\n// ---- REKLAM BAŞI ----\n.tb-rk{display:flex;justify-content:center;width:100%;clear:both;margin:0;text-align:center}\n.tb-rk>ins.adsbygoogle{flex:0 0 auto;width:100%;margin:0 !important;text-align:center}\n.tb-rk>ins.adsbygoogle iframe{margin-left:auto !important;margin-right:auto !important}\n.tb-rk:has(ins[data-ad-status=filled]){margin:8px 0}\n.xgtForumIstatistik+.tb-rk:has(ins[data-ad-status=filled]){margin-top:-2px}\n.message-body .tb-rk:has(ins[data-ad-status=filled]){margin:0}\n// Yazı büyütme ayarı reklamı büyütmez\n.p-body .tb-rk{zoom:~\"calc(1/(var(--tb-b,1)*var(--tb-o,1)))\"}\n.tb-rk:has(ins[data-ad-status=unfilled]),.tb-rk.tb-yok:not(:has(ins[data-ad-status=filled])){display:none !important}\n// ---- REKLAM SONU ----\n"
+}

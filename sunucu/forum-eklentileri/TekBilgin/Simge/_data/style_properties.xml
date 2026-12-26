@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="tbSmBoy" group_name="tbSimge" title="Simge boyu (piksel)" description="20 ile 64 arası." property_type="value" value_type="number" has_variations="0" value_group="SimgeGenel" display_order="10">
+    <value><![CDATA[36]]></value>
+  </style_property>
+  <style_property property_name="tbSmMobil" group_name="tbSimge" title="Telefonda simge boyu (piksel)" description="0 yazılırsa yukarıdaki boy kullanılır." property_type="value" value_type="number" has_variations="0" value_group="SimgeGenel" display_order="20">
+    <value><![CDATA[0]]></value>
+  </style_property>
+  <style_property property_name="tbSmRenk" group_name="tbSimge" title="Resimlerin rengi" description="" property_type="value" value_type="radio" has_variations="0" value_group="SimgeGenel" display_order="30">
+    <value><![CDATA["gri"]]></value>
+    <value_parameters><![CDATA[gri=Hep gri
+okunan=Yeni mesaj varsa renkli, yoksa gri
+renkli=Hep renkli]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbSmUst" group_name="tbSimge" title="Üstüne gelince simge büyüsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="SimgeGenel" display_order="40">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbSmAlt" group_name="tbSimge" title="Alt bölüm bağlantılarında da küçük simge çıksın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="SimgeGenel" display_order="50">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbSmZemin" group_name="tbSimge" title="Simgenin arkasında zemin" description="" property_type="value" value_type="radio" has_variations="0" value_group="SimgeRenk" display_order="60">
+    <value><![CDATA["yok"]]></value>
+    <value_parameters><![CDATA[yok=Zemin yok
+0=Köşeli
+8px=Yuvarlatılmış
+50%=Daire]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbSmZeminRenk" group_name="tbSimge" title="Zemin rengi" description="Bölümün kendi zemini varsa o kullanılır." property_type="value" value_type="color" has_variations="1" value_group="SimgeRenk" display_order="70">
+    <value><![CDATA[{"default": "#eef3f8", "alternate": "#262e38"}]]></value>
+  </style_property>
+  <style_property property_name="tbSmFa" group_name="tbSimge" title="Font Awesome ve yazı simgelerin rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="SimgeRenk" display_order="80">
+    <value><![CDATA[{"default": "#5d6673", "alternate": "#94b4cc"}]]></value>
+  </style_property>
+  <style_property property_name="tbSmFaYeni" group_name="tbSimge" title="Yeni mesaj varken rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="SimgeRenk" display_order="90">
+    <value><![CDATA[{"default": "#1f73b7", "alternate": "#8cc6f0"}]]></value>
+  </style_property>
+</style_properties>

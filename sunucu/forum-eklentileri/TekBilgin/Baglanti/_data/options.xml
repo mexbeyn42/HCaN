@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbBgCikis" edit_format="radio" data_type="string" advanced="0">
+    <default_value>hepsi</default_value>
+    <edit_format_params>hepsi=Herkese
+misafir=Yalnız ziyaretçilere
+kapali=Kapalı</edit_format_params>
+    <relation group_id="tbBaglanti" display_order="10"/>
+  </option>
+  <option option_id="tbBgSure" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>6</default_value>
+    <edit_format_params>min=0
+max=60</edit_format_params>
+    <relation group_id="tbBaglanti" display_order="20"/>
+  </option>
+  <option option_id="tbBgCikisHaric" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <edit_format_params>rows=4</edit_format_params>
+    <relation group_id="tbBaglanti" display_order="30"/>
+  </option>
+  <option option_id="tbBgBaslik" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Siteden ayrılıyorsun</default_value>
+    <relation group_id="tbBaglanti" display_order="40"/>
+  </option>
+  <option option_id="tbBgAciklama" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Bu bağlantı başka bir siteye gidiyor. Adresi kontrol et, güveniyorsan devam et.</default_value>
+    <edit_format_params>rows=2</edit_format_params>
+    <relation group_id="tbBaglanti" display_order="50"/>
+  </option>
+  <option option_id="tbBgGit" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Siteye git</default_value>
+    <relation group_id="tbBaglanti" display_order="60"/>
+  </option>
+  <option option_id="tbBgGizle" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbBaglanti" display_order="70"/>
+  </option>
+  <option option_id="tbBgGizleIc" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>0</default_value>
+    <relation group_id="tbBaglanti" display_order="80"/>
+  </option>
+  <option option_id="tbBgGizleHaric" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <edit_format_params>rows=4</edit_format_params>
+    <relation group_id="tbBaglanti" display_order="90"/>
+  </option>
+  <option option_id="tbBgGizleBolum" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBaglanti" display_order="100"/>
+  </option>
+  <option option_id="tbBgYazi" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>Ziyaretçiler göremez, görmek için</default_value>
+    <relation group_id="tbBaglanti" display_order="110"/>
+  </option>
+  <option option_id="tbBgDugme" edit_format="textbox" data_type="string" advanced="0">
+    <default_value>giriş yap ya da üye ol</default_value>
+    <relation group_id="tbBaglanti" display_order="120"/>
+  </option>
+</options>

@@ -1,0 +1,180 @@
+<?php
+
+namespace TekBilgin\Bot;
+
+class Gemini
+{
+	/** Kaçıncı deneme: her denemede sıradaki modelden başlanır, takılan model işi kilitlemez */
+	public static int $deneme = 0;
+
+	/** Bir modelin yanıtı için en çok beklenecek saniye; kısa iş yapan çağıran düşürür */
+	public static $sure = 110;
+
+	/** Uzun yazıda 'medium', gerisinde 'low' */
+	public static string $dusun = 'low';
+
+	/** Konu yazarken açılır: hafif modeller uzun yazıda boş söz ve yanlış bilgi üretiyor, o işe karışmaz */
+	public static bool $guclu = false;
+
+	/** Çağıran eklentinin kendi anahtarı; boşsa Konu Botu'nun anahtarı kullanılır */
+	public static string $anahtar = '';
+
+	/** @return array{0:?array,1:string} çözülmüş JSON ve hata yazısı */
+	public static function yazi(string $talimat, string $istek, array $sema, array $ek = [], string $model = ''): array
+	{
+		$hata = [];
+		$bas = microtime(true);
+		foreach (self::sira(self::modeller($model), !$ek) AS $m)
+		{
+			$bekle = self::kota($m);
+			if ($bekle > time())
+			{
+				$hata[] = "$m: " . 'dinleniyor';
+				continue;
+			}
+			if (Yedek::mi($m))
+			{
+				[$v, $h] = Yedek::yazi($m, $talimat, $istek, $sema, self::$sure);
+				if ($v !== null)
+				{
+					$v['_model'] = substr($m, strpos($m, ':') + 1);
+					return [$v, ''];
+				}
+				$hata[] = "$m: $h";
+				if (strpos($h, '429') === 0 || strpos($h, '402') === 0)
+				{
+					self::kota($m, time() + (strpos($h, 'yoğun') !== false ? 150 : 900));
+				}
+				if ($h === 'zaman aşımı')
+				{
+					self::kota($m, time() + 1200);
+				}
+				if (microtime(true) - $bas > 60)
+				{
+					break;
+				}
+				continue;
+			}
+			$g = [
+				'systemInstruction' => ['parts' => [['text' => $talimat]]],
+				'contents' => [['role' => 'user', 'parts' => array_merge($ek, [['text' => $istek]])]],
+				'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 48000, 'thinkingConfig' => ['thinkingLevel' => self::$dusun]],
+			];
+			[$kod, $j, $h] = self::cagir($m, $g, self::$sure);
+			if ($kod === 400 && stripos($h, 'think') !== false)
+			{
+				unset($g['generationConfig']['thinkingConfig']);
+				[$kod, $j, $h] = self::cagir($m, $g, self::$sure);
+			}
+			if ($kod === 200)
+			{
+				$t = '';
+				foreach ($j['candidates'][0]['content']['parts'] ?? [] AS $p)
+				{
+					$t .= empty($p['thought']) ? ($p['text'] ?? '') : '';
+				}
+				$v = json_decode($t, true);
+				if (is_array($v))
+				{
+					$v['_model'] = $m;
+					return [$v, ''];
+				}
+				$h = 'yanıt yarım kaldı (' . ($j['candidates'][0]['finishReason'] ?? $j['promptFeedback']['blockReason'] ?? '?') . ')';
+			}
+			$hata[] = "$m: $kod $h";
+			if ($kod === 429)
+			{
+				self::kota($m, time() + 600);
+			}
+			else if ($h === 'zaman aşımı' && self::$sure >= 60)
+			{
+				// Yoğun model bütün süreyi yer; bir süre atlanır ki sıradaki servise vakit kalsın
+				self::kota($m, time() + 1200);
+			}
+			if (microtime(true) - $bas > 60)
+			{
+				break;
+			}
+		}
+		return [null, mb_substr(implode(' · ', $hata) ?: 'Model yok', 0, 420)];
+	}
+
+	/** @return ?string resim dosyasının içeriği; kota yoksa null */
+	public static function resim(string $istek): ?string
+	{
+		$m = trim((string) (\XF::options()->tbKbResimModel ?? ''));
+		if ($m === '')
+		{
+			return null;
+		}
+		[$kod, $j] = self::cagir($m, ['contents' => [['parts' => [['text' => $istek]]]], 'generationConfig' => ['responseModalities' => ['TEXT', 'IMAGE'], 'imageConfig' => ['aspectRatio' => '16:9']]], 80);
+		foreach ($kod === 200 ? ($j['candidates'][0]['content']['parts'] ?? []) : [] AS $p)
+		{
+			if (!empty($p['inlineData']['data']))
+			{
+				return base64_decode($p['inlineData']['data']) ?: null;
+			}
+		}
+		return null;
+	}
+
+	/** Güçlü Gemini modelleri, sonra öbür ücretsiz servisler, en sonda hafif (lite) modeller. Resimli istek yalnız Gemini'ye gider. */
+	protected static function sira(array $l, bool $yedek): array
+	{
+		$y = $yedek ? Yedek::modeller() : [];
+		if (self::$guclu)
+		{
+			$l = array_filter($l, fn($m) => strpos($m, 'lite') === false);
+			$y = array_values(array_filter($y, fn($m) => preg_match('~^(openrouter|zai):~', $m)));
+		}
+		if (!$y || !$l)
+		{
+			return array_merge($l, $y);
+		}
+		$n = self::$deneme % count($y);
+		$hafif = array_filter($l, fn($m) => strpos($m, 'lite') !== false);
+		// Hafif model isteyen kısa işler (denetim, arama sözcüğü) yine onunla başlar, güçlülerin hakkını yemez
+		return $hafif && strpos($l[0], 'lite') !== false && !self::$deneme ? array_merge($l, $y) : array_merge(array_diff($l, $hafif), array_slice($y, $n), array_slice($y, 0, $n), $hafif);
+	}
+
+	/** Kotası dolan modele bir süre hiç sorulmaz; hak ve zaman boşa gitmez */
+	protected static function kota(string $m, int $son = 0): int
+	{
+		$c = \XF::app()->simpleCache();
+		$k = 'k' . md5($m . (Yedek::mi($m) ? '' : self::$anahtar));
+		if ($son)
+		{
+			$c->setValue('TekBilgin/Bot', $k, $son);
+			return $son;
+		}
+		return (int) $c->getValue('TekBilgin/Bot', $k);
+	}
+
+	protected static function modeller(string $model = ''): array
+	{
+		$l = array_values(array_filter(array_map('trim', preg_split('~[\s,]+~', trim($model) !== '' ? $model : (string) (\XF::options()->tbKbModel ?? '')))));
+		$n = $l ? self::$deneme % count($l) : 0;
+		return array_merge(array_slice($l, $n), array_slice($l, 0, $n));
+	}
+
+	protected static function cagir(string $model, array $g, int $sure): array
+	{
+		$a = self::$anahtar !== '' ? self::$anahtar : trim((string) (\XF::options()->tbKbAnahtar ?? ''));
+		if ($a === '')
+		{
+			return [0, null, 'Gemini anahtarı girilmemiş'];
+		}
+		try
+		{
+			$r = \XF::app()->http()->client()->post('https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($model) . ':generateContent', [
+				'headers' => ['x-goog-api-key' => $a], 'json' => $g, 'timeout' => $sure, 'connect_timeout' => 8, 'http_errors' => false,
+			]);
+			$j = json_decode((string) $r->getBody(), true);
+			return [$r->getStatusCode(), $j, str_replace($a, '***', mb_substr(preg_replace('~\s+~', ' ', (string) ($j['error']['message'] ?? '')), 0, 160))];
+		}
+		catch (\Throwable $e)
+		{
+			return [0, null, stripos($e->getMessage(), 'timed out') !== false ? 'zaman aşımı' : str_replace($a, '***', mb_substr($e->getMessage(), 0, 120))];
+		}
+	}
+}

@@ -1,0 +1,27 @@
+<xf:set var="$tbB" value="{{ tb_benzer($thread) }}" />
+<xf:if is="$tbB">
+<xf:css src="tb_benzer.less" />
+<xf:set var="$o" value="{$xf.options}" />
+<div class="block tbz{{ $o.tbBenzerSutun == 1 ? ' tbz--1' : '' }}{{ $o.tbBenzerMobil ? ' tbz--m' . $o.tbBenzerMobil : '' }}">
+	<div class="block-container">
+		<xf:foreach loop="$tbB" key="$k" value="$l" i="$i"><input type="radio" name="tbz" id="tbz-{$k}" class="tbz-r" autocomplete="off"{{ $i == 1 ? ' checked' : '' }} /></xf:foreach>
+		<div class="tbz-s"><xf:foreach loop="$tbB" key="$k" value="$l"><label for="tbz-{$k}"><xf:fa icon="{{ $k == 'benzer' ? 'fa-layer-group' : ($k == 'yeni' ? 'fa-clock' : 'fa-fire') }}" /> {{ $k == 'benzer' ? $o.tbBenzerAd1 : ($k == 'yeni' ? $o.tbBenzerAd2 : $o.tbBenzerAd3) }}</label></xf:foreach></div>
+		<div class="tbz-p">
+			<xf:foreach loop="$tbB" key="$k" value="$l" i="$i">
+				<div>
+					<xf:foreach loop="$l" value="$x">
+						<xf:set var="$t" value="{$x.t}" />
+						<article class="tbz-o{{ ($o.tbBenzerResim || $o.tbBenzerYazar) ? '' : ' tbz-o--y' }}">
+							<xf:if is="$o.tbBenzerResim || $o.tbBenzerYazar"><div class="tbz-a"><xf:if is="$o.tbBenzerResim"><a href="{{ link('threads', $t) }}" class="tbz-k" tabindex="-1" aria-hidden="true"><span>{$x.h}</span><xf:if is="$x.k"><img src="{$x.k}" alt="{$t.title}" width="72" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()" /></xf:if></a></xf:if><xf:if is="$o.tbBenzerYazar"><xf:username user="{$t.User}" defaultname="{$t.username}" rich="true" notooltip="true" /></xf:if></div></xf:if>
+							<div class="tbz-m">
+								<h3>{{ $t.prefix_id ? prefix('thread', $t) : '' }}<a href="{{ link('threads', $t) }}">{$t.title}</a></h3>
+								<xf:if is="$o.tbBenzerBilgi"><ul><li><xf:fa icon="fa-comment" /> {$t.reply_count|number_short}</li><li><xf:fa icon="fa-eye" /> {$t.view_count|number_short}</li><li class="tbz-d">{{ date($t.post_date, 'd.m.Y') }}</li></ul></xf:if>
+							</div>
+						</article>
+					</xf:foreach>
+				</div>
+			</xf:foreach>
+		</div>
+	</div>
+</div>
+</xf:if>

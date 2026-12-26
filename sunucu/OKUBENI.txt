@@ -1,0 +1,27 @@
+BİLGİN 1.5 - TEST SÜRÜMÜ (kendi sunucun: PHP 8.4 + MySQL/MariaDB)
+Canlıdaki eski Bilgin'den tamamen ayrıdır, ona dokunmaz.
+
+KLASÖRLER
+1-ftp-bilgin-klasorune     İçindekiler alt alan adının klasörüne yüklenir.
+2-veritabani               bilgin-kurulum.sql (kur.php tabloları kendisi de açar).
+3-istege-bagli-uye-tasima  Eski üyeleri taşımak istersen.
+
+SIFIRDAN KURULUM
+1. cPanel'de alt alan adını aç (bilgin.tkbilgin.com), SSL sertifikası olsun, PHP 8.4 seç.
+2. cPanel > MySQL Veritabanları: veritabanı ve kullanıcı aç, kullanıcıya bütün yetkileri ver.
+3. 1-ftp-bilgin-klasorune içindeki HER ŞEYİ (gizli .htaccess dahil) alt alan adının klasörüne yükle.
+   Klasörde cPanel'in yazdığı bir .htaccess varsa silme; bizimkini onun altına ekle.
+4. api/ayar.php içine veritabanı adını, kullanıcısını, şifresini ve kendi seçtiğin kurulum_sifresi'ni yaz.
+5. https://bilgin.tkbilgin.com/kur.php adresini aç, kurulum şifreni yaz, ana yönetici hesabını oluştur.
+   İstersen tabloları önceden phpMyAdmin > İçe Aktar ile 2-veritabani/bilgin-kurulum.sql'den kurabilirsin.
+6. Bitince sunucudan kur.php dosyasını sil ve ayar.php'deki kurulum_sifresi'ni boş bırak.
+7. cPanel > Zamanlanmış Görevler (her dakika):
+   /opt/alt/php84/usr/bin/php -q /home/KULLANICI/public_html/bilgin.tkbilgin.com/api/cron.php >/dev/null 2>&1
+
+GÜNCELLERKEN: api/ayar.php ve api/veri klasörünün üzerine yazma; ayarların ve yüklenen dosyalar oradadır.
+BİR SORUN OLURSA: api/veri/hata.php dosyasına cPanel Dosya Yöneticisi'nden bak.
+
+BİLİNEN SINIRLAR
+- Bilgin.apk bu siteyi açar; eski uygulamadan ayrıdır.
+  İmza anahtarını sakla: anahtar kaybolursa yeni sürüm eskisinin üstüne kurulamaz.
+- Canlı oyun ve çağrılar sunucuya kısa aralıklarla sorarak çalışır; hamle yaklaşık 1 saniyede ulaşır.

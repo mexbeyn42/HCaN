@@ -1,0 +1,61 @@
+Son duyurudan bu yana yapılanların hepsi, önceki ve sonraki hâlleriyle aşağıda.
+
+[HEADING=2]1. Ana sayfadaki sekmeli liste[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Konular, Nedir?, Haber ve diğer sekmeler hazır alınmış bir eklentiyle çalışıyordu.[/TD][TD]Aynı sekmeler, aynı görünüm. Eklentiyi forum için baştan kendimiz yazdık.[/TD][/TR]
+[TR][TD]Listenin sayfaya eklediği yük 56 KB'tı.[/TD][TD]38 KB'a indi. Diğer sekmelerin listesi dokununca geliyor.[/TD][/TR]
+[TR][TD]6 liste türü kullanılabiliyordu.[/TD][TD]13 tür var. Gündem, cevapsız konular, rastgele konular, takip ettiklerin ve kendi konuların gibi listeler sekme olarak eklenebiliyor.[/TD][/TR]
+[/TABLE]
+@1@
+
+[HEADING=2]2. Bölüm simgeleri[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Simgeler başka bir eklentiye bağlıydı.[/TD][TD]Kendi eklentimize taşındı. 75 simgenin hepsi yerinde, görünüm aynı.[/TD][/TR]
+[TR][TD]Yalnız resim ya da hazır simge kullanılabiliyordu.[/TD][TD]Resim, hazır simge, emoji ya da kısa yazı kullanılabiliyor. Boyut, renk ve zemin seçilebiliyor.[/TD][/TR]
+[/TABLE]
+
+[HEADING=2]3. Başka siteye giden bağlantılar[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Çıkış sayfasında uzun bir uyarı ve düz adres vardı.[/TD][TD]Gideceğin sitenin adı büyük yazıyor, "Geri dön" ve "Siteye git" düğmeleri yan yana.[/TD][/TR]
+[TR][TD]Her adres süre dolunca kendiliğinden açılıyordu.[/TD][TD]Forumdaki bir mesajdan gelmeyen adreste uyarı çıkıyor ve sayfa kendiliğinden açılmıyor.[/TD][/TR]
+[/TABLE]
+@2@
+Ziyaretçiler mesajlardaki dış bağlantıları yine göremiyor, giriş yapan üyeler görüyor:
+@3@
+
+[HEADING=2]4. Düzeltilen küçük hatalar[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Telefonda üç noktayla kısalan konu başlığının tamamı okunamıyordu.[/TD][TD]Başlığa dokununca tamamı açılıyor.[/TD][/TR]
+[TR][TD]Açılır kutuda açık renkli düğme seçilince yazı okunmuyordu.[/TD][TD]Yazı rengi düğmenin rengine göre koyu ya da açık oluyor.[/TD][/TR]
+[TR][TD]Kutu ekleme penceresindeki ön izleme varsayılan simgeyi ve yazıyı göstermiyordu.[/TD][TD]Eklenecek hâli gösteriyor.[/TD][/TR]
+[TR][TD]Konu etiketi alanındaki açıklama gereksiz yerlerde de çıkıyordu.[/TD][TD]Yalnız yeni konu açarken çıkıyor.[/TD][/TR]
+[/TABLE]
+
+[HEADING=2]5. Eklentiler[/HEADING]
+[TABLE]
+[TR][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Forumda dışarıdan alınmış 4 eklenti kalmıştı.[/TD][TD]Yedekleri alınıp kaldırıldı. Forumdaki bütün eklentiler artık bizim.[/TD][/TR]
+[TR][TD]Ayarların uç değerleri denenmemişti.[/TD][TD]Ayarlar yüzlerce farklı değerle denendi, bulunan hatalar düzeltildi.[/TD][/TR]
+[/TABLE]
+
+[HEADING=2]6. Hız ve erişilebilirlik[/HEADING]
+Google'ın Lighthouse testinde, telefon ayarıyla ölçülen puanlar (100 üzerinden):
+[TABLE]
+[TR][TH]Sayfa[/TH][TH]Hız, önce[/TH][TH]Hız, sonra[/TH][TH]Erişilebilirlik, önce[/TH][TH]Erişilebilirlik, sonra[/TH][/TR]
+[TR][TD]Forum ana sayfası[/TD][TD]96[/TD][TD]97[/TD][TD]100[/TD][TD]99[/TD][/TR]
+[TR][TD]Konu sayfası[/TD][TD]98[/TD][TD]97[/TD][TD]82[/TD][TD]97[/TD][/TR]
+[TR][TD]Blog[/TD][TD]97[/TD][TD]99[/TD][TD]100[/TD][TD]100[/TD][/TR]
+[/TABLE]
+Bu puanlar bizim ölçümümüz, bağlantına ve cihazına göre birkaç puan değişebilir.
+
+[HEADING=2]Önceki duyurular[/HEADING]
+[LIST]
+[*][URL='https://www.tkbilgin.com/forum/threads/196598/']Açılır Kutu, Yeni Konu Sayfası ve Eklenti Temizliği[/URL]
+[*][URL='https://www.tkbilgin.com/forum/threads/196596/']Sade Forum, Hızlı Sayfalar ve Uygulama 1.8[/URL]
+[/LIST]
+
+Gözünüze takılan bir hata olursa bu konuya yazın.
