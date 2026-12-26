@@ -9,7 +9,7 @@ def css(m):
     m = re.sub(r'\s*([{};,>])\s*', r'\1', m); m = re.sub(r':\s+(?=[^{}]*[;}])', ':', m)
     return m.replace(';}', '}').strip()
 for f in K.glob('*.css'): (V/f.name).write_text(css(f.read_text()))
-s = (KS/'on.js').read_text().replace('__S__', hashlib.sha256((KS/'kisisel.js').read_bytes()).hexdigest()[:8]).replace('.alven-mobile-menu', '.tb-menu')
+s = (KS/'on.js').read_text().replace('__S__', hashlib.sha256((KS/'kisisel.js').read_bytes()).hexdigest()[:8]).replace('__G__', hashlib.sha256((KS/'gun.js').read_bytes()).hexdigest()[:8]).replace('.alven-mobile-menu', '.tb-menu')
 l = s.split('\n')
 def yer(b): return next(i for i, x in enumerate(l) if x.startswith(b))
 olcu = l[:yer('(function(){var h=document.documentElement,A=h')]

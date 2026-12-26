@@ -1,14 +1,23 @@
 // Forum ve blogdaki Kişiselleştirme paneli (Bilgin uygulamasındakiyle aynı düzen). İlk dokunuşta yüklenir; seçimler bu tarayıcıda "tbKisi" adıyla durur.
 (() => {
 const K = window.tbKisi;
-const RENK = [["mavi", "Mavi", "#215c8c", "#2f8ad0"], ["amber", "Turuncu", "#a85d00", "#f2930d"], ["yesil", "Yeşil", "#176b4a", "#3aa976"], ["mor", "Mor", "#5b3fa0", "#8d6fd6"], ["turkuaz", "Turkuaz", "#0d5f69", "#1fa3b2"], ["kirmizi", "Kırmızı", "#8f2323", "#d9534f"], ["pembe", "Pembe", "#97245c", "#d9558f"], ["gri", "Gri", "#2b2b2b", "#6b6b6b"]];
+const RENK = [["mavi", "Mavi", "#215c8c", "#2f8ad0"], ["amber", "Turuncu", "#a85d00", "#f2930d"], ["yesil", "Yeşil", "#176b4a", "#3aa976"], ["mor", "Mor", "#5b3fa0", "#8d6fd6"], ["turkuaz", "Turkuaz", "#0d5f69", "#1fa3b2"], ["kirmizi", "Kırmızı", "#8f2323", "#d9534f"], ["pembe", "Pembe", "#97245c", "#d9558f"], ["gri", "Gri", "#2b2b2b", "#6b6b6b"], ["lacivert", "Lacivert", "#1f3a7a", "#5577cc"], ["zeytin", "Zeytin", "#55601a", "#93a33a"], ["kahve", "Kahve", "#6b4226", "#b07a50"], ["celik", "Çelik", "#3b5266", "#6f8ea8"]];
 const TEMA = [["auto", "Cihazla aynı", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 7h4M12 12h9M12 17h5"/>'], ["light", "Açık", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'], ["dark", "Koyu", '<path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14z"/>'], ["saat", "Gece koyu", '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
 const AYARLAR = [
   ["Yazı ve simge boyutu", "boy", [["k", "Küçük"], ["n", "Normal"], ["b", "Büyük"], ["c", "Çok büyük"]]],
   ["Yazı tipi", "font", [["", "Yuvarlak"], ["sade", "Sade"], ["rahat", "Rahat okuma"]]],
-  ["Zemin", "zemin", [["", "Renkli desen"], ["duz", "Düz renk"], ["beyaz", "Beyaz / siyah"]]],
+  ["Yazı kalınlığı", "kalin", [["", "Normal"], ["var", "Kalın"]]],
+  ["Satır aralığı", "satir", [["sik", "Sık"], ["", "Normal"], ["ferah", "Geniş"]]],
+  ["Arka plan", "zemin", [["", "Renkli desen"], ["duz", "Açık mavi", "#eaf0f7"], ["gri", "Gri", "#d9dce0"], ["krem", "Krem", "#f5ecd9"], ["yesil", "Açık yeşil", "#e0ece1"], ["kareli", "Kareli"], ["cizgili", "Çizgili"], ["beyaz", "Beyaz / siyah", "linear-gradient(135deg,#fff 50%,#000 50%)"]]],
   ["Köşeler", "kose", [["keskin", "Keskin"], ["", "Az yuvarlak"], ["yuvarlak", "Yuvarlak"]]],
-  ["Hareketler", "hareket", [["", "Açık"], ["az", "Kapalı"]]]
+  ["Üst çubuk", "cubuk", [["", "Hep üstte"], ["kay", "Sayfayla kayar"]]],
+  ["Bağlantılar", "bag", [["", "Sade"], ["cizgi", "Altı çizili"]]],
+  ["Sayfa genişliği (bilgisayar)", "en", [["", "Normal"], ["genis", "Tam ekran"]]],
+  ["Özel gün süsleri", "sus", [["", "Açık"], ["yok", "Kapalı"]]],
+  ["Hareketler", "hareket", [["", "Açık"], ["az", "Kapalı"]]],
+  ["Avatarlar", "avatar", [["", "Kare"], ["daire", "Yuvarlak"]], 1],
+  ["Rozet ve giriş simgeleri", "simge", [["", "Göster"], ["yok", "Gizle"]], 1],
+  ["İmzalar", "imza", [["", "Göster"], ["yok", "Gizle"]], 1]
 ];
 const CSS = `#tbg{position:fixed;inset:0;z-index:100000;background:#0008}
 #tbk{--card:light-dark(#fff,#1d2127);--ink:light-dark(#161616,#f4f4f4);--soft:light-dark(#575757,#b4b4b4);--line:light-dark(#cbd7e4,#343c46);--bas:light-dark(#dbe7f3,#262e38);--kact:light-dark(var(--tb-act,#215c8c),var(--tb-act-g,#2a6da5));--vur:var(--tb-v,#2f8ad0);color-scheme:light;position:fixed;inset:0 0 0 auto;z-index:100001;display:grid;grid-template-columns:52px minmax(0,1fr);width:min(372px,94%);background:var(--card);color:var(--ink);font-size:14px;line-height:1.45;transform:translateX(102%);transition:transform .22s;text-align:left}
@@ -22,6 +31,7 @@ const CSS = `#tbg{position:fixed;inset:0;z-index:100000;background:#0008}
 .tbk-n{margin:0;padding:9px 15px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bas);color:var(--soft);font-size:12.5px;line-height:1.4}
 .tbk-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}#tbk .tbk-r button{display:block;padding:0;border:0;background:none;color:var(--ink);font-size:12px;font-weight:700;text-align:center;white-space:nowrap}.tbk-r span{position:relative;display:flex;height:47px;margin-bottom:4px;border:2px solid var(--line);border-radius:10px;overflow:hidden}#tbk .tbk-r i{flex:1;display:block}#tbk .tbk-r [aria-pressed=true] span{border-color:var(--ink)}#tbk .tbk-r [aria-pressed=true] span::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:900;text-shadow:0 1px 3px #000c}
 .tbk-d{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#tbk .tbk-d button,#tbk .tbk-z{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:4px 6px;border:1px solid var(--line);border-radius:9px;background:var(--bas);color:var(--ink);font-size:14px;font-weight:700;line-height:1.2}#tbk .tbk-d [aria-pressed=true]{background:var(--kact);border-color:var(--kact);color:#fff}#tbk .tbk-z{width:100%;margin-top:18px}
+.tbk-o{flex:none;width:16px;height:16px;border:1px solid #8893a0;border-radius:50%}
 html[data-hareket=az] #tbk{transition:none}`;
 const sv = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 let sekme = "renk", donus = null, dug = null;
@@ -35,7 +45,7 @@ function ciz() {
   p.querySelectorAll("[data-skm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.skm === sekme));
   p.querySelector(".tbk-g").innerHTML = sekme === "renk"
     ? `<h3>Rengini seç</h3><p>Düğmeler, başlıklar ve zemin bu renge uyar. Seçmezsen sitenin kendi renkleri kalır.</p><div class="tbk-r">${RENK.map(([v, a, x, y]) => dg("renk", v, `<span><i style="background:${x}"></i><i style="background:${y}"></i></span>${a}`)).join("")}</div><h3>Tema</h3><div class="tbk-d">${TEMA.map(([v, a, i]) => dg("tema", v, sv(i) + a)).join("")}</div>`
-    : AYARLAR.map(([a, k, l]) => `<h3>${a}</h3><div class="tbk-d">${l.map(([v, x]) => dg(k, v, x)).join("")}</div>`).join("") + '<button type="button" class="tbk-z" data-sifir>Hepsini ilk hâline getir</button>';
+    : AYARLAR.filter(a => K.xf || !a[3]).map(([a, k, l]) => `<h3>${a}</h3><div class="tbk-d">${l.map(([v, x, r]) => dg(k, v, (r ? `<b class="tbk-o" style="background:${r}"></b>` : "") + x)).join("")}</div>`).join("") + '<button type="button" class="tbk-z" data-sifir>Hepsini ilk hâline getir</button>';
 }
 function kapat() { const p = p_(); if (!p) return; p.remove(); document.getElementById("tbg").remove(); dug?.setAttribute("aria-expanded", "false"); donus?.isConnected && donus.focus({ preventScroll: true }); }
 K.ac = b => {

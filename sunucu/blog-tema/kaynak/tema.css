@@ -220,6 +220,10 @@ html[data-renk=turkuaz]{--tb-act:#0d5f69;--tb-a:#17707b;--tb-v:#1fa3b2;--tb-g1:#
 html[data-renk=kirmizi]{--tb-act:#8f2323;--tb-a:#a63a3a;--tb-v:#d9534f;--tb-g1:#a63a3a;--tb-g2:#8f2323;--mav:#8f2323}html[data-renk=kirmizi][data-theme=dark]{--mav:color-mix(in srgb,#d9534f 75%,#fff)}
 html[data-renk=pembe]{--tb-act:#97245c;--tb-a:#a83a6e;--tb-v:#d9558f;--tb-g1:#a83a6e;--tb-g2:#97245c;--mav:#97245c}html[data-renk=pembe][data-theme=dark]{--mav:color-mix(in srgb,#d9558f 75%,#fff)}
 html[data-renk=gri]{--tb-act:#2b2b2b;--tb-a:#5c5c5c;--tb-v:#6b6b6b;--tb-g1:#5c5c5c;--tb-g2:#2b2b2b;--mav:#2b2b2b}html[data-renk=gri][data-theme=dark]{--mav:color-mix(in srgb,#6b6b6b 75%,#fff)}
+html[data-renk=lacivert]{--tb-act:#1f3a7a;--tb-a:#2f4f9a;--tb-v:#5577cc;--tb-g1:#2f4f9a;--tb-g2:#1f3a7a;--mav:#1f3a7a}html[data-renk=lacivert][data-theme=dark]{--mav:color-mix(in srgb,#5577cc 75%,#fff)}
+html[data-renk=zeytin]{--tb-act:#55601a;--tb-a:#677326;--tb-v:#93a33a;--tb-g1:#677326;--tb-g2:#55601a;--mav:#55601a}html[data-renk=zeytin][data-theme=dark]{--mav:color-mix(in srgb,#93a33a 75%,#fff)}
+html[data-renk=kahve]{--tb-act:#6b4226;--tb-a:#855637;--tb-v:#b07a50;--tb-g1:#855637;--tb-g2:#6b4226;--mav:#6b4226}html[data-renk=kahve][data-theme=dark]{--mav:color-mix(in srgb,#b07a50 75%,#fff)}
+html[data-renk=celik]{--tb-act:#3b5266;--tb-a:#4c667d;--tb-v:#6f8ea8;--tb-g1:#4c667d;--tb-g2:#3b5266;--mav:#3b5266}html[data-renk=celik][data-theme=dark]{--mav:color-mix(in srgb,#6f8ea8 75%,#fff)}
 html[data-boy] :is(main,.tb-serit){zoom:var(--o)}html[data-boy=k]{--o:.89}html[data-boy=b]{--o:1.11}html[data-boy=c]{--o:1.24}
 html[data-hareket=az] :is(*,::before,::after){animation:none!important;transition:none!important}
 html[data-kose=keskin] body :not(:is(i,svg,svg *,input[type=radio],.tbk-r *)){border-radius:0!important}
@@ -227,4 +231,17 @@ html[data-kose=yuvarlak] :is(.tbk,.tb-hik,.tbm,.tbo a,.tb-serit a,input:not([typ
 html[data-renk] body{background:radial-gradient(circle at 12px 12px,rgba(0,0,0,.05) 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,color-mix(in srgb,var(--tb-v) 16%,#f6f8fb),color-mix(in srgb,var(--tb-v) 9%,#f3f1f8) 55%,color-mix(in srgb,var(--tb-v) 18%,#f6f8fb)) fixed}
 html[data-renk][data-theme=dark] body{background:radial-gradient(circle at 12px 12px,rgba(255,255,255,.05) 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,color-mix(in srgb,var(--tb-v) 10%,#12161f),color-mix(in srgb,var(--tb-v) 12%,#10151b)) fixed}
 html[data-zemin=duz] body{background:#eaf0f7}html[data-zemin=duz][data-theme=dark] body{background:#10141a}html[data-zemin=beyaz] body{background:#fff}html[data-zemin=beyaz][data-theme=dark] body{background:#000}
+html[data-zemin=gri] body{background:#d9dce0}
+html[data-zemin=gri][data-theme=dark] body{background:#24272b}
+html[data-zemin=krem] body{background:#f5ecd9}
+html[data-zemin=krem][data-theme=dark] body{background:#1e1a14}
+html[data-zemin=yesil] body{background:#e0ece1}
+html[data-zemin=yesil][data-theme=dark] body{background:#121b15}
+html[data-zemin=kareli] body{background:linear-gradient(rgba(40,70,110,.09) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(40,70,110,.09) 1px,transparent 1px) 0 0/22px 22px,#f3f6fa}
+html[data-zemin=kareli][data-theme=dark] body{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/22px 22px,#12161c}
+html[data-zemin=cizgili] body{background:repeating-linear-gradient(135deg,rgba(40,70,110,.06) 0 2px,transparent 2px 14px),#eef2f7}
+html[data-zemin=cizgili][data-theme=dark] body{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px),#12161c}
+html[data-satir=ferah] .ty-m{line-height:2.05}html[data-satir=sik] .ty-m{line-height:1.45}html[data-kalin=var] :is(.ty-m,main a){font-weight:600}
+html[data-bag=cizgi] main a:not(:has(img)){text-decoration:underline;text-underline-offset:2px}html[data-cubuk=kay] .tb-ust{position:static}
+@media(min-width:1240px){html[data-en=genis] :is(.tb-kap,.tb-icer,.tb-serit>ul){max-width:none}}
 html[data-font=sade]{--yazi:Roboto,"Segoe UI",system-ui,Arial,sans-serif}html[data-font=rahat]{--yazi:Verdana,"DejaVu Sans",Tahoma,sans-serif}
