@@ -90,6 +90,14 @@ class Liste
 				}
 			}
 		}
+		if ($r)
+		{
+			$pin = array_fill_keys(\XF::db()->fetchAllColumn('SELECT thread_id FROM xf_tb_vitrin_sabit WHERE thread_id IN (' . implode(',', array_keys($r)) . ')'), true);
+			foreach ($r AS $tid => $t)
+			{
+				$t->tbVitrinSabitYaz(isset($pin[$tid]));
+			}
+		}
 		return $r;
 	}
 
@@ -122,17 +130,16 @@ class Liste
 			$t = \XF::$time;
 			$once = $gun ? ' AND t.post_date > ' . ($t - $gun * 86400) : '';
 			$bas = 'SELECT t.thread_id FROM xf_thread t WHERE 1 = 1';
-			$ss = $sabitUst ? 't.sticky DESC, ' : '';
 			switch ($tur)
 			{
-				case 'yeni_konu': $q = "$bas$k ORDER BY {$ss}t.post_date DESC"; break;
-				case 'yeni_mesaj': $q = "$bas$k ORDER BY {$ss}t.last_post_date DESC"; break;
+				case 'yeni_konu': $q = "$bas$k ORDER BY t.post_date DESC"; break;
+				case 'yeni_mesaj': $q = "$bas$k ORDER BY t.last_post_date DESC"; break;
 				case 'cevapsiz': $q = "$bas AND t.reply_count = 0 AND t.discussion_open = 1$k ORDER BY t.post_date DESC"; break;
 				case 'cok_mesaj': $q = "$bas AND t.reply_count > 0$once$k ORDER BY t.reply_count DESC, t.thread_id DESC"; break;
 				case 'cok_tepki': $q = "$bas AND t.first_post_reaction_score > 0$once$k ORDER BY t.first_post_reaction_score DESC, t.thread_id DESC"; break;
 				case 'cok_okunan': $q = "$bas AND t.view_count > 1$once$k ORDER BY t.view_count DESC, t.thread_id DESC"; break;
 				case 'one_cikan': $q = "SELECT t.thread_id FROM xf_featured_content f INNER JOIN xf_thread t ON t.thread_id = f.content_id WHERE f.content_type = 'thread' AND f.content_visible = 1$k ORDER BY f.feature_date DESC"; break;
-				case 'sabit': $q = "$bas AND t.sticky = 1$k ORDER BY t.last_post_date DESC"; break;
+				case 'sabit': $q = "SELECT t.thread_id FROM xf_tb_vitrin_sabit vs INNER JOIN xf_thread t ON t.thread_id = vs.thread_id WHERE 1 = 1$k ORDER BY vs.pin_date DESC"; break;
 				case 'cok_indirilen':
 					$q = "SELECT t.thread_id FROM xf_attachment a INNER JOIN xf_attachment_data d ON d.data_id = a.data_id AND d.width = 0 INNER JOIN xf_post p ON p.post_id = a.content_id AND p.message_state = 'visible' INNER JOIN xf_thread t ON t.thread_id = p.thread_id WHERE a.content_type = 'post' AND a.view_count > 0$once$k GROUP BY t.thread_id ORDER BY SUM(a.view_count) DESC, t.thread_id DESC"; break;
 				case 'gundem':
@@ -150,7 +157,9 @@ class Liste
 					return array_slice($l, 0, $kac);
 				default: return [];
 			}
-			return self::sayilar("$q LIMIT $kac");
+			$l = self::sayilar("$q LIMIT $kac");
+			// Yetkilinin seçtiği konular, sekmenin bölüm ve ön ek ayarına bakılmadan en üste gelir
+			return $sabitUst ? array_values(array_unique(array_merge(self::sayilar("SELECT t.thread_id FROM xf_tb_vitrin_sabit vs INNER JOIN xf_thread t ON t.thread_id = vs.thread_id WHERE t.discussion_state = 'visible' AND t.discussion_type <> 'redirect' ORDER BY vs.pin_date DESC LIMIT 50"), $l))) : $l;
 		});
 	}
 

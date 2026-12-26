@@ -87,6 +87,29 @@ class Setup extends AbstractSetup
 		\XF::repository('XF:Icon')->enqueueUsageAnalyzer('tb_vitrin');
 	}
 
+	public function installStep3()
+	{
+		$this->sabitTablo();
+	}
+
+	/** Ana sayfada sabitlenen konuların listesi (XenForo sticky'den bağımsız) */
+	public function sabitTablo(): void
+	{
+		$this->schemaManager()->createTable('xf_tb_vitrin_sabit', function (Create $t)
+		{
+			$t->checkExists(true);
+			$t->addColumn('thread_id', 'int');
+			$t->addColumn('pin_date', 'int')->setDefault(0);
+			$t->addPrimaryKey('thread_id');
+			$t->addKey('pin_date');
+		});
+	}
+
+	public function upgrade1070070Step1()
+	{
+		$this->sabitTablo();
+	}
+
 	public function postInstall(array &$stateChanges)
 	{
 		\XF::repository('XF:Icon')->enqueueUsageAnalyzer('tb_vitrin');
@@ -95,5 +118,6 @@ class Setup extends AbstractSetup
 	public function uninstallStep1()
 	{
 		$this->schemaManager()->dropTable('xf_tb_vitrin');
+		$this->schemaManager()->dropTable('xf_tb_vitrin_sabit');
 	}
 }

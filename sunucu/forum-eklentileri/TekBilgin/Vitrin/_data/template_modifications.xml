@@ -20,4 +20,14 @@ $0]]></replace>
     <replace><![CDATA[$0
 <xf:macro id="tb_vitrin::kutu" arg-yer="icerik_alt" />]]></replace>
   </modification>
+  <modification type="public" template="thread_view" modification_key="tb_vitrin_sabitle" description="[Tek Vitrin]" execution_order="1000" enabled="1" action="str_replace">
+    <find><![CDATA[<!--[XF:thread_tools_menu:before_footer]-->]]></find>
+    <replace><![CDATA[<xf:if is="$thread.canStickUnstick() OR $xf.visitor.is_admin">
+				<form action="{{ link('tb-vitrin-sabit', $thread) }}" method="post" class="tbv-pinform">
+					<xf:csrf />
+					<button type="submit" class="menu-linkRow tbv-pin"><xf:if is="$thread.tb_vitrin_sabit">{{ phrase('tb_vitrin_sabit_kaldir') }}<xf:else />{{ phrase('tb_vitrin_sabitle') }}</xf:if></button>
+				</form>
+			</xf:if>
+			$0]]></replace>
+  </modification>
 </template_modifications>

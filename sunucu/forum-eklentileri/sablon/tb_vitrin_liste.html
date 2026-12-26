@@ -19,14 +19,15 @@
 	<xf:if is="property('tbVBaslik')">
 		<div class="tbv-u" aria-hidden="true"><xf:if is="property('tbVResim')"><span class="tbv-a"></span></xf:if><span class="tbv-b">Konu</span><xf:if is="property('tbVSonYazan')"><span class="tbv-y">Son yazan</span></xf:if><xf:if is="property('tbVBolum')"><span class="tbv-f">Bölüm</span></xf:if><xf:if is="property('tbVTarih')"><span class="tbv-t">Tarih</span></xf:if><xf:if is="property('tbVCevap')"><span class="tbv-n">Cevap</span></xf:if><xf:if is="property('tbVOkunma')"><span class="tbv-n">Okunma</span></xf:if></div>
 	</xf:if>
-	<xf:set var="$sabitAyrac" value="{{ $s.tur == 'yeni_konu' || $s.tur == 'yeni_mesaj' }}" />
+	<xf:set var="$sabitAyrac" value="{{ ($s.tur == 'yeni_konu' || $s.tur == 'yeni_mesaj') && $xf.options.tbVitrinSabitUst }}" />
 	<xf:set var="$oncekiSabit" value="{{ false }}" />
 	<ol class="tbv-l">
 		<xf:foreach loop="$l" value="$t">
-			<xf:if is="$sabitAyrac && $oncekiSabit && !$t.sticky"><li class="tbv-ayrac" aria-hidden="true"></li></xf:if>
+			<xf:if is="$sabitAyrac && !$oncekiSabit && $t.tb_vitrin_sabit"><li class="tbv-bar tbv-bar--sabit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></svg><strong>Sabit konular</strong></li></xf:if>
+			<xf:if is="$sabitAyrac && $oncekiSabit && !$t.tb_vitrin_sabit"><li class="tbv-bar tbv-bar--normal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg><strong>Normal konular</strong></li></xf:if>
 			<xf:set var="$yeni" value="{{ $xf.visitor.user_id && $t.isUnread() }}" />
 			<xf:set var="$on" value="{{ $xf.options.tbVitrinOnizle && $t.canPreview() }}" />
-			<li class="{{ $yeni ? 'is-yeni' : '' }}{{ ($sabitAyrac && $t.sticky) ? ' is-sabit' : '' }}" data-konu="{$t.thread_id}">
+			<li class="{{ $yeni ? 'is-yeni' : '' }}{{ ($sabitAyrac && $t.tb_vitrin_sabit) ? ' is-sabit' : '' }}" data-konu="{$t.thread_id}">
 				<xf:if is="property('tbVResim')"><span class="tbv-a"><xf:avatar user="$t.User" size="s" defaultname="{$t.username}" /><xf:if is="property('tbVOnline') && $t.User && $t.User.isOnline()"><i class="tbv-o" title="Çevrim içi"></i></xf:if></span></xf:if>
 				<div class="tbv-b">
 					<a href="{{ ($hedef == 'son' && $xf.visitor.user_id) ? link('threads/post', $t, {'post_id': $t.last_post_id}) : (($hedef == 'yeni' && $yeni) ? link('threads/unread', $t) : link('threads', $t)) }}"{{ $t.isSearchEngineIndexable() ? '' : ' rel="nofollow"' }} data-xf-init="{{ $on ? 'preview-tooltip' : '' }}" data-preview-url="{{ $on ? link('threads/preview', $t) : '' }}"><xf:if is="property('tbVOnek')">{{ prefix('thread', $t) }}</xf:if>{$t.title}</a>
@@ -38,7 +39,7 @@
 				<xf:if is="property('tbVCevap')"><span class="tbv-n" title="Cevap">{$t.reply_count|number_short}</span></xf:if>
 				<xf:if is="property('tbVOkunma')"><span class="tbv-n" title="Okunma">{$t.view_count|number_short}</span></xf:if>
 			</li>
-			<xf:set var="$oncekiSabit" value="{{ $sabitAyrac && $t.sticky }}" />
+			<xf:set var="$oncekiSabit" value="{{ $sabitAyrac && $t.tb_vitrin_sabit }}" />
 		</xf:foreach>
 	</ol>
 </xf:if>
