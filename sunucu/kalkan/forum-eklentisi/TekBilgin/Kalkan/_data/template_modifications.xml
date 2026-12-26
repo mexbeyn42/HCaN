@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template_modifications>
-  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_reklam_gorunurluk" description="Reklam görünürlüğü: kapalı gruplarda AdSense yüklenmez; blog ve Bilgin için çerez yazılır" execution_order="60" enabled="1" action="preg_replace">
-    <find><![CDATA[#<script async\s+src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^>]*></script>#]]></find>
-    <replace><![CDATA[<xf:if is="!$xf.visitor.isMemberOf($xf.options.tbReklamGizli.forum)">$0</xf:if><script>(function(d,k){var m=/(?:^|; )tb_rk=(\w*)/.exec(d.cookie);if((m?m[1]:"")!==k)d.cookie="tb_rk="+k+";domain=.tkbilgin.com;path=/;max-age="+(k?2592000:0)+";secure;samesite=lax"})(document,"{{ $xf.visitor.isMemberOf($xf.options.tbReklamGizli.bilgin) ? 'g' : '' }}{{ $xf.visitor.isMemberOf($xf.options.tbReklamGizli.blog) ? 'b' : '' }}")</script>]]></replace>
-  </modification>
   <modification type="admin" template="index" modification_key="tb_kalkan_sunucu" description="Grafikleri en alta alır, yerine sunucu durumunu koyar" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[#(<xf:if is="\$stats is not empty">.*?</xf:if>)(.*)$#s]]></find>
     <replace><![CDATA[<xf:callback class="TekBilgin\Kalkan\Sunucu" method="renderBolum"></xf:callback>$2
