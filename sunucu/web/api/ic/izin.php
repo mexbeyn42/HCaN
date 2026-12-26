@@ -35,7 +35,7 @@ function sinir(?string $p, string $b): ?int {
     return $n;
 }
 function izinSec(mixed $j): object {
-    $o = []; $bilinen = ['masa', 'oyun', 'oda', 'kitaplar', 'harita', 'sozluk', 'sor', 'deneme', 'sohbet', 'rehber', 'istek', 'tarih', 'canli', ...YETKI];
+    $o = []; $bilinen = ['masa', 'oyun', 'oda', 'kitaplar', 'harita', 'sozluk', 'sor', 'deneme', 'sohbet', 'rehber', 'istek', 'tarih', 'canli', 'yorum', ...YETKI];
     foreach (is_array($j) ? $j : [] as $k => $d) {
         $k = (string) $k;
         if ((in_array($k, $bilinen, true) || preg_match('/^oyun-[a-z0-9]{2,20}$/D', $k)) && in_array($d, ['evet', 'hayir', 'asla'], true)) $o[$k] = $d;

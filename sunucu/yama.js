@@ -29,12 +29,22 @@ yaz("ayar.js", `// Sunucu bağlantısı: uygulamanın yanındaki api klasörü.
 const AYAR = { url: new URL("api/", document.baseURI).href, anahtar: "yerel", ${acik} };
 `);
 fs.unlinkSync(path.join(K, "supabase.js"));
+// Yazı tipi forumla aynı (Poppins, Türkçe harf kümesi): altı dosya yerine üç küçük dosya iner.
+for (const f of fs.readdirSync(path.join(K, "yazi"))) if (/^(nunito|baloo)/.test(f)) fs.unlinkSync(path.join(K, "yazi", f));
+for (const a of [400, 600, 700]) fs.copyFileSync(path.join(__dirname, "yazi", `poppins-${a}-tr.woff2`), path.join(K, "yazi", `poppins-${a}-tr.woff2`));
+yama("uygulama.js", [['font-family="Nunito,sans-serif"', 'font-family="Poppins,sans-serif"', 1]]);
+// Forum görünümü ve konu altındaki yorumlar (forum.css, yorum.js)
+yaz("yorum.js", fs.readFileSync(path.join(__dirname, "yorum.js"), "utf8")); yaz("stil.css", oku("stil.css").replace(/^@font-face[^\n]*\n/gm, "").replaceAll('"Baloo 2"', "Poppins").replaceAll("Nunito", "Poppins") + "\n" + fs.readFileSync(path.join(__dirname, "forum.css"), "utf8"));
+yama("yonetim.js", [[`  ["rehber", "Üyeler listesi",`, `  ["yorum", "Yorumlar", "Konuların altındaki yorumları görme ve yazma", "sohbet", () => false, () => [".yrm"]],\n  ["rehber", "Üyeler listesi",`],
+  [`"Şikâyet edilen mesajlar.", "ara"]`, `"Şikâyet edilen mesajlar.", "ara"], ["yorum", "Konu yorumları", "Bütün yorumlar; rapor edilenleri incele, düzenle, sil.", "istek"]`],
+  [/const SEKME = \{/, `const SEKME = {\n  yorum: yp => App.yorum.panel(yp),`]]);
 yama("index.html", [
   ["<title>Bilgin</title>", `<title>Bilgin: 4. Sınıf Testleri, Konu Anlatımı ve Denemeler</title>
 <link rel="canonical" href="https://bilgin.tkbilgin.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bilgin","url":"https://bilgin.tkbilgin.com/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows","inLanguage":"tr","description":"İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler ve denemeler.","audience":{"@type":"EducationalAudience","educationalRole":"student"},"educationalLevel":"4. sınıf"}</script>`],
   [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
   [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
+  [`<script src="konum.js"></script>`, `<script src="konum.js"></script>\n<script src="yorum.js"></script>`],
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);

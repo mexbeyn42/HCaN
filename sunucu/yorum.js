@@ -1,0 +1,131 @@
+// Konuların altındaki yorumlar (forumdaki mesaj düzeni). Liste, yorum yeri ekrana yaklaşınca istenir; konu açılışını yavaşlatmaz.
+{
+const app_ = document.getElementById("app"), esc = App.esc, ROL_AD = { ogrenci: "Öğrenci", ogretmen: "Öğretmen", ebeveyn: "Veli", yonetici: "Yönetici", asistan: "Asistan" };
+const cagir = async (i, v = {}) => { const { data, error } = await App.parca.SB.rpc("emir_yorum", { i, v }); if (error) throw new Error(/^(P0001|PT4)/.test(error.code) ? error.message : "Bağlanılamadı. Biraz sonra yeniden dene."); return data; };
+const ik = d => `<svg class="sg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IK = { yorum: ik('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'), bot: ik('<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M10 16h4M2 13v2M22 13v2"/>'), begen: ik('<path d="M7 11v9H3v-9zM7 11l4-8a2.500 2.500 0 0 1 2.500 3L13 9h6a2 2 0 0 1 2 2.300l-1.200 7a2 2 0 0 1-2 1.700H7"/>'), yanit: ik('<path d="m9 5-6 6 6 6M3 11h11a7 7 0 0 1 7 7v1"/>'), uyari: ik('<path d="M12 3 2 20h20zM12 10v4M12 17h.01"/>'), kalem: ik('<path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3"/>'), sil: ik('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), saat: ik('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), yuz: ik('<circle cx="12" cy="12" r="9"/><path d="M8.500 14.500a4.500 4.500 0 0 0 7 0M9 9.500h.01M15 9.500h.01"/>'), tamam: ik('<path d="m5 12 5 5 9-10"/>') };
+const YUZ = "😀 😄 😊 😍 🤔 😮 😢 👍 👏 🙏 🎉 ⭐ 📚 ✏️ 💡 ❓".split(" ");
+const once = z => { const f = Math.max(0, Date.now() / 1e3 - z); return f < 60 ? "Az önce" : f < 3600 ? Math.floor(f / 60) + " dakika önce" : f < 86400 ? Math.floor(f / 3600) + " saat önce" : f < 6048e2 ? Math.floor(f / 86400) + " gün önce" : new Date(z * 1e3).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); };
+const bag = m => m.uye ? `#${App.uye.rol === "yonetici" ? "uye" : "profil"}-${esc(m.uye)}` : "";
+const serit = (k, a, i = "") => `<i class="srt srt-${k}">${i}${a}</i>`;
+App.serit = (rol, sahip) => (sahip ? serit("kurucu", "Kurucu") : "") + serit(rol, ROL_AD[rol] || rol);
+const kart = (m, no) => {
+  const bot = !m.uye, ben = m.uye === App.uye.id, yon = App.uye.rol === "yonetici", taze = Date.now() / 1e3 - m.zaman < 900;
+  return `<article class="ym${bot ? " ybot" : ""}${m.gizli ? " ygiz" : ""}" id="y-${m.id}" data-i="${m.id}"><header>${bot ? `<span class="av yav">${IK.bot}</span>` : `<a href="${bag(m)}" tabindex="-1" aria-hidden="true">${App.kisi.avatar(m.uye, m.ad)}</a>`}
+<div><b>${bot ? `<span class="nk yb-ad">${esc(m.ad)}</span>` : `<a href="${bag(m)}">${App.kisi.yalin(m.uye, m.ad, m.rol, m.ad)}</a>`}</b><p>${bot ? serit("asistan", "Asistan", IK.bot) + serit("zeka", "Yapay zekâ") : App.serit(m.rol, m.sahip)}</p>${bot ? "" : `<small>${m.n} yorum · ${m.b} beğeni</small>`}</div></header>
+<div class="yz"><span>${IK.saat}<time datetime="${new Date(m.zaman * 1e3).toISOString()}">${once(m.zaman)}</time>${m.duzen ? " · düzenlendi" : ""}</span>${m.gizli ? serit("kurucu", "Gizlendi") : ""}${m.sikayet ? serit("uyari", m.sikayet + " şikâyet") : ""}<b>${no ? "#" + no : ""}</b></div>
+<div class="yg">${panelde() ? `<p class="yko">Konu: <a href="#${esc(m.konu)}">${esc(KONU[m.konu]?.ad || m.konu)}</a></p>` : ""}${m.ust ? `<blockquote><b>${esc(m.ust.ad)}</b> ${esc(m.ust.metin)}</blockquote>` : ""}<div class="yt">${esc(m.metin).replace(/@tek asistan\b/gi, x => `<b class="yb-ad">${x}</b>`).replace(/\n/g, "<br>")}</div></div>
+<footer>${ben ? `<span class="ysy">${IK.begen}<b>${m.begeni || 0}</b></span>` : `<button type="button" data-y="begen" aria-pressed="${!!m.ben}" aria-label="Beğen">${IK.begen}<span>Beğen</span><b>${m.begeni || ""}</b></button>`}${ben || yon ? (ben && (taze || yon) || yon && !bot ? `<button type="button" data-y="duzenle">${IK.kalem}Düzenle</button>` : "") + `<button type="button" data-y="sil">${IK.sil}Sil</button>` : `<button type="button" data-y="sikayet">${IK.uyari}Rapor</button>`}${m.sikayet || m.gizli && yon ? `<button type="button" data-y="uygun">${IK.tamam}Uygun</button>` : ""}<button type="button" data-y="yanit" class="yyn">${IK.yanit}Yanıtla</button></footer>
+${m.bekle ? `<p class="ybk">${IK.bot}<span>Tek Asistan cevap yazıyor<i>.</i><i>.</i><i>.</i></span></p>` : ""}</article>`;
+};
+const D = {}; let gozcu;
+function kur(k, kok) {
+  const b = document.createElement("section"); b.className = "yrm"; b.id = "yorumlar"; b.dataset.k = k; b.innerHTML = `<h2>${IK.yorum}Yorumlar <span class="ysa"></span></h2><div class="yl"></div>`; kok.append(b);
+  if (D[k]) ciz(b, k); gozcu?.disconnect();
+  gozcu = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { gozcu.disconnect(); al(b, k); } }, { rootMargin: "500px" }); gozcu.observe(b);
+}
+async function al(b, k) {
+  if (!D[k]) b.querySelector(".yl").innerHTML = `<p class="ybos">Yorumlar yükleniyor…</p>`;
+  try { D[k] = await cagir("liste", { konu: k }); } catch (x) { if (b.isConnected && !D[k]) { b.querySelector(".yl").innerHTML = `<p class="ybos">${esc(navigator.onLine ? x.message : "Yorumlar için internet gerekir.")}</p><p class="row"><button type="button" data-y="tekrar">Yeniden dene</button></p>`; } return; }
+  if (b.isConnected) ciz(b, k); if (D[k].l.some(x => x.bekle)) bekle(b, k);
+}
+function ciz(b, k) {
+  if (k === "*") return panelCiz(b); const d = D[k], ilk = d.top - d.l.length; b.querySelector(".ysa").textContent = d.top ? `(${d.top})` : "";
+  if (d.kapali) { b.querySelector(".yl").innerHTML = `<p class="ybos">Yorumlar sana kapalı. Yöneticiye sorabilirsin.</p>`; return; }
+  b.querySelector(".yl").innerHTML = (d.eski ? `<button type="button" class="yes" data-y="eski">Önceki yorumları göster</button>` : "") + (d.l.map((m, i) => kart(m, ilk + i + 1)).join("") || `<p class="ybos">Henüz yorum yok. İlk yorumu sen yaz!</p>`);
+  if (!b.querySelector("form")) form(b, k);
+}
+function form(b, k) {
+  const f = document.createElement("form"); f.className = "yf"; f.innerHTML = `<div class="yc" hidden></div><div class="yk"><button type="button" data-y="yuz" aria-expanded="false" aria-label="Yüz ifadesi ekle">${IK.yuz}</button>${D[k].asistan ? `<button type="button" data-y="asistan">${IK.bot}Tek Asistan'a sor</button>` : ""}<small></small></div><div class="yy" hidden>${YUZ.map(x => `<button type="button" data-e="${x}">${x}</button>`).join("")}</div>
+<textarea name="metin" maxlength="1000" rows="4" aria-label="Yorumun" placeholder="Bu alana yorumunu yaz…"></textarea><div class="ya"><small>Adını, telefonunu, adresini yazma. Kibar ol.</small><button class="pri">${IK.yanit}Yorum yaz</button></div><div class="fb" aria-live="polite"></div>`;
+  b.append(f); const t = f.metin, n = f.querySelector(".yk small"); try { t.value = sessionStorage.getItem("yorum-" + k) || ""; } catch {}
+  t.oninput = () => { n.textContent = t.value.length > 700 ? `${t.value.length} / 1000` : ""; try { sessionStorage.setItem("yorum-" + k, t.value); } catch {} };
+  f.onsubmit = async e => {
+    e.preventDefault(); const p = f.querySelector(".fb"), d = f.querySelector(".pri"); if (d.disabled) return; if (t.value.trim().length < 2) { t.focus(); return; } d.disabled = true; p.textContent = "";
+    try {
+      const m = await cagir("yaz", { konu: k, metin: t.value, ust: f.dataset.ust ? +f.dataset.ust : null }); D[k].l.push(m); D[k].top++; t.value = ""; t.oninput(); yanit(f); ciz(b, k); p.className = "fb g"; p.textContent = m.uyari || "Yorumun yayınlandı.";
+      b.querySelector("#y-" + m.id)?.scrollIntoView({ block: "center", behavior: "smooth" }); if (m.bekle) bekle(b, k);
+    } catch (x) { p.className = "fb b"; p.textContent = x.message; } d.disabled = false;
+  };
+}
+function yanit(f, m) { const c = f.querySelector(".yc"); if (m) f.dataset.ust = m.id; else delete f.dataset.ust; c.hidden = !m; c.innerHTML = m ? `<span><b>${esc(m.ad)}</b> yorumuna yanıt: ${esc(m.metin.slice(0, 90))}</span><button type="button" data-y="vazgec" aria-label="Yanıtlamaktan vazgeç">×</button>` : ""; }
+// Asistanın cevabı arkada hazırlanır; seyrek seyrek sorulur, sayfa değişince durur.
+async function bekle(b, k) {
+  if (b.bek) return; b.bek = 1;
+  for (const s of [5, 5, 7, 10, 15, 25, 40]) {
+    await new Promise(r => setTimeout(r, s * 1e3)); if (!b.isConnected || document.hidden) { if (!b.isConnected) return; continue; }
+    try { const y = (await cagir("bir", { konu: k, son: Math.max(0, ...D[k].l.map(x => x.id)) })).l; if (!y.length) continue; for (const m of y) if (!D[k].l.some(x => x.id === m.id)) { D[k].l.push(m); D[k].top++; if (m.rol === "asistan" && m.ust) { const s = D[k].l.find(x => x.id === m.ust.id); if (s) delete s.bekle; } } ciz(b, k); if (!D[k].l.some(x => x.bekle)) break; } catch {}
+  }
+  b.bek = 0; if (D[k].l.some(x => x.bekle)) { D[k].l.forEach(x => delete x.bekle); if (b.isConnected) ciz(b, k); }
+}
+app_.addEventListener("click", async e => {
+  const d = e.target.closest(".yrm [data-y], .yrm [data-e]"); if (!d) return; const b = d.closest(".yrm"), k = b.dataset.k, f = b.querySelector("form"), a = d.closest(".ym"), m = a && D[k]?.l.find(x => x.id === +a.dataset.i), is = d.dataset.y;
+  const yaz = s => { const t = f.metin; t.setRangeText(s, t.selectionStart, t.selectionEnd, "end"); t.oninput(); t.focus(); };
+  if (d.dataset.e) return yaz(d.dataset.e);
+  if (is === "yuz") { const y = f.querySelector(".yy"); y.hidden = !y.hidden; d.setAttribute("aria-expanded", !y.hidden); return; }
+  if (is === "asistan") { if (!/@\s*tek asistan/i.test(f.metin.value)) { f.metin.setSelectionRange(0, 0); yaz("@Tek Asistan "); } f.metin.setSelectionRange(1e4, 1e4); f.metin.focus(); return; }
+  if (is === "yanit" && k === "*") return void (location.hash = m.konu);
+  if (is === "yanit") { yanit(f, m); f.scrollIntoView({ block: "center", behavior: "smooth" }); f.metin.focus({ preventScroll: true }); return; }
+  if (is === "vazgec") return yanit(f);
+  if (is === "tekrar") return al(b, k);
+  if (is === "duz-vaz") return ciz(b, k);
+  if (is === "duzenle") { a.querySelector(".yt").innerHTML = `<textarea maxlength="1000" rows="4" aria-label="Yorumu düzenle">${esc(m.metin)}</textarea><p class="row"><button type="button" class="pri" data-y="duz-tamam">Kaydet</button><button type="button" data-y="duz-vaz">Vazgeç</button></p>`; a.querySelector("textarea").focus(); return; }
+  if ((is === "sil" || is === "sikayet") && !d.dataset.emin) { d.dataset.emin = 1; const y = d.innerHTML; d.textContent = is === "sil" ? "Silinsin mi?" : "Rapor edilsin mi?"; setTimeout(() => { if (d.isConnected && d.dataset.emin) { delete d.dataset.emin; d.innerHTML = y; } }, 4000); return; }
+  if (d.disabled) return; d.disabled = true;
+  try {
+    if (is === "eski" && k === "*") { const j = await cagir("panel", { tur: D[k].tur, son: D[k].l.at(-1).id }); D[k].l.push(...j.l); D[k].eski = j.eski; panelCiz(b); }
+    else if (is === "eski") { const j = await cagir("liste", { konu: k, son: D[k].l[0].id }), y = document.documentElement.scrollHeight; D[k].l.unshift(...j.l); D[k].eski = j.eski; ciz(b, k); scrollBy(0, document.documentElement.scrollHeight - y); }
+    else if (is === "begen") { const j = await cagir("begen", { id: m.id }); m.begeni = j.begeni; m.ben = j.ben; d.setAttribute("aria-pressed", j.ben); d.querySelector("b").textContent = j.begeni || ""; }
+    else if (is === "duz-tamam") { m.metin = (await cagir("duzenle", { id: m.id, metin: a.querySelector("textarea").value })).metin; m.duzen = 1; ciz(b, k); }
+    else if (is === "sil") { await cagir("sil", { id: m.id }); D[k].l = D[k].l.filter(x => x !== m); D[k].top--; ciz(b, k); }
+    else if (is === "sikayet") { await cagir("sikayet", { id: m.id }); delete d.dataset.emin; d.textContent = "Rapor edildi"; return; }
+    else if (is === "uygun") { await cagir("uygun", { id: m.id }); delete m.sikayet; delete m.gizli; ciz(b, k); }
+  } catch (x) { const p = a?.querySelector(".yhata") || document.createElement("p"); p.className = "yhata"; p.textContent = x.message; (a || b).append(p); setTimeout(() => p.remove(), 5000); }
+  if (d.isConnected) d.disabled = false;
+});
+// ---- Admin: bütün yorumlar tek yerde; rapor edilenler ayrı süzülür
+const panelde = () => location.hash.startsWith("#panel-yorum");
+function panelCiz(b) {
+  const d = D["*"]; b.querySelector(".yl").innerHTML = (d.l.map(m => kart(m, 0)).join("") || `<p class="ybos">${d.tur ? "Rapor edilen yorum yok." : "Henüz yorum yok."}</p>`) + (d.eski ? `<button type="button" class="yes" data-y="eski">Daha eski yorumlar</button>` : "");
+}
+async function panel(yp) {
+  const ac = async tur => {
+    const j = await cagir("panel", { tur }); if (!yp.isConnected) return; D["*"] = { ...j, tur }; await App.kisi.yukle(); if (!yp.isConnected) return;
+    yp.innerHTML = `<div class="say">${[["Toplam yorum", j.top], ["Bugün", j.bugun], ["Rapor edilen", j.sikayet]].map(([a, n]) => `<div><b>${(+n).toLocaleString("tr-TR")}</b>${a}</div>`).join("")}</div><div class="row yps"><button type="button" data-t="" aria-pressed="${!tur}">Bütün yorumlar</button><button type="button" data-t="sikayet" aria-pressed="${!!tur}">Rapor edilenler</button></div><section class="yrm" data-k="*"><div class="yl"></div></section><p class="not">Üç farklı üyenin rapor ettiği yorum kendiliğinden gizlenir. "Uygun" dersen raporlar silinir ve yorum yeniden görünür.</p>`;
+    yp.querySelector(".yps").onclick = e => { const x = e.target.closest("[data-t]"); if (x) ac(x.dataset.t).catch(y => alert(y.message)); }; panelCiz(yp.querySelector(".yrm"));
+  };
+  await ac("");
+}
+// ---- Ana sayfa: forumdaki gibi son yorumlar; yalnız ekrana yaklaşınca istenir
+let sonG;
+function sonKur() {
+  const o = app_.querySelector("#syc"); if (!o || app_.querySelector("#sny") || !App.uye) return; const b = document.createElement("section"); b.className = "blok"; b.id = "sny"; b.hidden = !sonV; o.before(b); if (sonV) sonCiz(b); sonG?.disconnect();
+  sonG = new IntersectionObserver(async e => { if (!e.some(x => x.isIntersecting)) return; sonG.disconnect(); try { sonV = (await cagir("son")).l; if (b.isConnected) sonCiz(b); } catch {} }, { rootMargin: "300px" }); sonG.observe(o);
+}
+let sonV = null;
+function sonCiz(b) { b.hidden = !sonV.length; b.innerHTML = `<h2>${IK.yorum}Son yorumlar</h2><ul class="pyo">${sonV.map(m => `<li><a href="#${esc(m.konu)}">${m.uye ? App.kisi.avatar(m.uye, m.ad) : `<span class="av yav">${IK.bot}</span>`}<span><b>${esc(KONU[m.konu]?.ad || "Konu")}</b><span>${esc(m.metin)}</span><small>${m.uye ? App.kisi.yalin(m.uye, m.ad, m.rol, m.ad) : `<span class="yb-ad">${esc(m.ad)}</span>`} · ${once(m.zaman)}</small></span></a></li>`).join("")}</ul>`; }
+const bak = () => { sonKur(); const k = location.hash.slice(1), w = app_.querySelector(".w.konu"); if (w && App.uye && Object.hasOwn(KONU, k) && !app_.querySelector(".yrm")) kur(k, w); };
+new MutationObserver(bak).observe(app_, { childList: true }); bak();
+App.yorum = { panel, cagir, once, kart, IK, serit, unut: () => { for (const k in D) delete D[k]; } };
+}
+// Profil: forumdaki üye kartı. Kurdeleler, kazanılan rozetler, yorum / beğeni / puan kutuları ve son yorumlar.
+{
+const app_ = document.getElementById("app"), esc = App.esc, { cagir, once, serit } = App.yorum; let z;
+const kimin = () => { const h = location.hash.slice(1); return h === "profil" || h === "hesap" ? App.uye?.id : /^profil-[0-9a-f-]{36}$/.test(h) ? h.slice(7) : null; };
+function ek() {
+  const id = kimin(), pk = id && app_.querySelector("#pr .pk"); if (!pk) return;
+  if (!pk.classList.contains("pf")) {
+    pk.classList.add("pf"); const g = pk.lastElementChild, y = document.createElement("div"); y.className = "srtler"; g.querySelector("p")?.replaceWith(y);
+    y.insertAdjacentHTML("afterend", '<div class="pr-r"></div><p class="pr-t"></p>'); pk.insertAdjacentHTML("afterend", '<div class="pf-s"><div><b>·</b>Yorum</div><div><b>·</b>Beğeni</div><div><b>·</b>Puan</div></div>');
+    cagir("benim", { id }).then(j => {
+      if (!pk.isConnected) return; y.innerHTML = App.serit(j.rol, j.sahip); g.querySelector(".pr-t").textContent = "Katılım: " + new Date(j.kayit * 1e3).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+      const s = pk.nextElementSibling.querySelectorAll("b"); [j.n, j.b, j.puan].forEach((x, i) => s[i].textContent = (+x).toLocaleString("tr-TR"));
+      if (j.l.length) { const b = document.createElement("section"); b.className = "blok"; b.innerHTML = `<h2>Son yorumları</h2><ul class="pyo">${j.l.map(m => `<li><a href="#${esc(m.konu)}"><b>${esc(KONU[m.konu]?.ad || "Konu")}</b><br>${esc(m.metin)}<small>${once(m.zaman)}${m.begeni ? ` · ${m.begeni} beğeni` : ""}</small></a></li>`).join("")}</ul>`; (app_.querySelector("#t-ozet") || app_.querySelector("#pr")).append(b); }
+    }).catch(() => { y.innerHTML = ""; });
+  }
+  const kaz = [...app_.querySelectorAll("#pr .faal>div")]; for (const d of kaz) { const m = d.querySelector("small")?.textContent.match(/([\d.]+)\/([\d.]+)/), p = m ? Math.min(100, 100 * m[1].replace(/\./g, "") / m[2].replace(/\./g, "")) : 100; d.style.setProperty("--p", p + "%"); }
+  const r = pk.querySelector(".pr-r"), iyi = kaz.filter(d => !d.classList.contains("yok")); if (r && r.childElementCount !== iyi.length) r.replaceChildren(...iyi.map(d => { const n = d.querySelector(".nsn").cloneNode(true); n.title = d.querySelector("b").textContent; return n; }));
+  for (const l of app_.querySelectorAll("#pr ul.les:not(.pbil)")) if (l.children.length && [...l.children].every(x => /^<b>[^<]+:<\/b>/.test(x.innerHTML))) { l.className = "pbil"; for (const x of l.children) { const b = x.firstElementChild; b.textContent = b.textContent.replace(/:$/, ""); if (x.textContent.endsWith(" -")) x.lastChild.data = " Yazılmamış"; } }
+}
+new MutationObserver(() => { clearTimeout(z); z = setTimeout(ek, 0); }).observe(app_, { childList: true, subtree: true });
+}

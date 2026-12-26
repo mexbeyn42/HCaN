@@ -7,7 +7,7 @@ const KAPANMIS = 'Oturumun kapanmış. Yeniden giriş yap.', BILINMEYEN = 'Bilin
 const KANLAR = ['', 'A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 /** Girişsiz de çağrılabilenler; kalanlar oturum ister. */
 const HERKESE = ['emir', 'emir_ayar', 'emir_bot', 'emir_koruma', 'emir_nick', 'emir_sayac', 'emir_ziyaret'];
-const UYEYE = ['emir_aile', 'emir_alan', 'emir_bag', 'emir_begeni', 'emir_bildirim', 'emir_canli', 'emir_ek', 'emir_foto', 'emir_giris', 'emir_goruntu', 'emir_haber', 'emir_istek', 'emir_panel', 'emir_profil', 'emir_rehber', 'emir_rozet', 'emir_sohbet', 'emir_sosyal', 'emir_sunucu', 'emir_temizlik', 'emir_uye', 'emir_yonet'];
+const UYEYE = ['emir_aile', 'emir_alan', 'emir_bag', 'emir_begeni', 'emir_bildirim', 'emir_canli', 'emir_ek', 'emir_foto', 'emir_giris', 'emir_goruntu', 'emir_haber', 'emir_istek', 'emir_panel', 'emir_profil', 'emir_rehber', 'emir_rozet', 'emir_sohbet', 'emir_sosyal', 'emir_sunucu', 'emir_temizlik', 'emir_uye', 'emir_yonet', 'emir_yorum'];
 
 function ayarSatir(): array { return tur(satir('select * from {ayar} where tek = 1') ?? throw new RuntimeException('ayar satiri yok'), 'kayit ozel koruma dosya'); }
 function kayitAcik(): bool { return (bool) deger('select kayit from {ayar} where tek = 1'); }

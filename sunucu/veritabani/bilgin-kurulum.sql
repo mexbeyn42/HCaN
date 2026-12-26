@@ -118,6 +118,21 @@ CREATE TABLE IF NOT EXISTS bilgin_tekil (
   gun DATE NOT NULL, kimlik VARCHAR(40) NOT NULL, uye CHAR(36) NULL, aygit VARCHAR(32) NOT NULL DEFAULT '', ilk BIGINT NOT NULL, son BIGINT NOT NULL, hit INT NOT NULL DEFAULT 1, sayfa VARCHAR(80) NOT NULL DEFAULT '', cihaz VARCHAR(10) NOT NULL DEFAULT 'web', bot VARCHAR(20) NOT NULL DEFAULT '', ip VARCHAR(45) NOT NULL DEFAULT '', say TINYINT NOT NULL DEFAULT 1,
   PRIMARY KEY (gun, kimlik), KEY aygit (gun, aygit), KEY son (son), KEY uye (uye),
   FOREIGN KEY (uye) REFERENCES bilgin_uye (id) ON DELETE CASCADE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+-- Konu altındaki yorumlar. uye boşsa Tek Asistan yazmıştır. durum 1: şikâyet yüzünden gizli. bekle: asistan cevabı hazırlanıyor.
+CREATE TABLE IF NOT EXISTS bilgin_yorum (
+  id BIGINT NOT NULL AUTO_INCREMENT, konu VARCHAR(60) NOT NULL, uye CHAR(36) NULL, ust BIGINT NULL, metin TEXT NOT NULL, zaman BIGINT NOT NULL, duzen BIGINT NOT NULL DEFAULT 0, begeni INT NOT NULL DEFAULT 0, durum TINYINT NOT NULL DEFAULT 0, bekle TINYINT NOT NULL DEFAULT 0, cagri TINYINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id), KEY konu (konu, id), KEY uye (uye, zaman), KEY ust (ust),
+  FOREIGN KEY (uye) REFERENCES bilgin_uye (id) ON DELETE CASCADE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+CREATE TABLE IF NOT EXISTS bilgin_yorum_begeni (
+  yorum BIGINT NOT NULL, uye CHAR(36) NOT NULL,
+  PRIMARY KEY (yorum, uye), KEY uye (uye),
+  FOREIGN KEY (yorum) REFERENCES bilgin_yorum (id) ON DELETE CASCADE,
+  FOREIGN KEY (uye) REFERENCES bilgin_uye (id) ON DELETE CASCADE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+CREATE TABLE IF NOT EXISTS bilgin_yorum_sikayet (
+  yorum BIGINT NOT NULL, uye CHAR(36) NOT NULL, zaman BIGINT NOT NULL,
+  PRIMARY KEY (yorum, uye), KEY uye (uye, zaman),
+  FOREIGN KEY (yorum) REFERENCES bilgin_yorum (id) ON DELETE CASCADE,
+  FOREIGN KEY (uye) REFERENCES bilgin_uye (id) ON DELETE CASCADE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 CREATE TABLE IF NOT EXISTS bilgin_ziyaret (
   kimlik VARCHAR(32) NOT NULL, son BIGINT NOT NULL,
   PRIMARY KEY (kimlik), KEY son (son)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;

@@ -52,3 +52,6 @@ fs.writeFileSync(path.join(dz, "index.html"), sayfa({ baslik: bas, aciklama: kir
 fs.writeFileSync(path.join(cikis, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "konular/", ...hepsi.filter(x => Y[x.t.id]).map(x => `konular/${x.t.id}.html`)].map(u => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(cikis, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /p/\n\nSitemap: ${SITE}sitemap.xml\n`);
 console.log(n, "konu");
+
+// Yorumların sunucu tarafı için konu listesi: { kimlik: [ders, ad, anlatımın başı] }. Klasör dışarıya kapalıdır (api/.htaccess).
+fs.writeFileSync(path.join(cikis, "api/ic/konular.json"), JSON.stringify(Object.fromEntries(c.D.flatMap(d => d.u.flatMap(u => u.k.map(t => [t.id, [d.ad, t.ad, (Y[t.id] || (t.a || []).join("\n")).slice(0, 1500)]]))))));
