@@ -3,7 +3,7 @@ tekbilgin/   Sunucuda wp-content/themes/tekbilgin. Pars temaları silinmedi, pas
 kaynak/      tema.css, yazi.css, tema.js burada düzenlenir; sonra: python3 derle.py (varlik/ dosyalarını üretir, elle değiştirme).
              varlik/son.js ve bas.js, kisisel/on.js'ten gelir: forumla ortak üst kısım orada değişir.
 Reklam       inc/reklam.php (yeri baştan ayrılır, "Reklam" yazısı yok). Ölçüm: inc/olcum.php. Arama: inc/seo.php, inc/harita.php.
-Sayaç        varlik ile gelen istek say.php'ye gider; WordPress açılmaz, bellekte birikir, saatte bir yazılır (tkb_okunma, tkb_begeni).
+Sayaç        varlik ile gelen istek say.php'ye gider; okunma bellekte birikir (WordPress açılmaz), saatte bir yazılır (tkb_okunma). Beğeni hemen yazılır (tkb_begeni), yazının sayfa önbelleği yenilenir, yeni sayı düğmeye döner.
 Önbellek     Liste ve bölümler APCu'da 30 dk; yazı değişince tkb_yenile() hepsini tazeler.
 Artık temada: eski tekbilgin-ust-kisim ve tekbilgin-seo-reklam eklentilerinin işi (ikisi kapalı, açılmamalı: çift çalışır).
 Geri dönüş   Görünüm > Temalar > Pars, ardından iki eklentiyi aç. Yedek: ~/bilgin-tasima/25aralik-blog-*, 25aralik-gecis.json

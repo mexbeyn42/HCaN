@@ -33,7 +33,9 @@ if(Date.now()/1000-du.dataset.z>600)addEventListener("load",function(){fetch("/w
 var y=q("article[data-y]"),say=function(t){var f=new URLSearchParams({t:t,i:y.dataset.y});return navigator.sendBeacon&&navigator.sendBeacon("/wp-content/themes/tekbilgin/say.php",f)};
 if(y){var ok=function(){if(d.visibilityState==="visible"&&!d.prerendering){d.removeEventListener("visibilitychange",ok);setTimeout(function(){say("g")},3000)}};d.addEventListener("visibilitychange",ok);ok();
 var bg=q(".ty-beg"),BK="tbBegeni",bl=[];try{bl=JSON.parse(localStorage.getItem(BK))||[]}catch(e){}
-if(bg){if(bl.indexOf(y.dataset.y)>-1)bg.setAttribute("aria-pressed","true");bg.addEventListener("click",function(){if(bg.getAttribute("aria-pressed")==="true")return;bg.setAttribute("aria-pressed","true");var b=q("b",bg);if(/^\d+$/.test(b.textContent))b.textContent=+b.textContent+1;say("b");bl.push(y.dataset.y);try{localStorage.setItem(BK,JSON.stringify(bl.slice(-300)))}catch(e){}})}
+if(bg){var bs=q("b",bg);if(bl.indexOf(y.dataset.y)>-1){bg.setAttribute("aria-pressed","true");if(bs.textContent==="0")bs.textContent="1"}
+bg.addEventListener("click",function(){if(bg.getAttribute("aria-pressed")==="true")return;var e=bs.textContent;bg.setAttribute("aria-pressed","true");if(/^\d+$/.test(e))bs.textContent=+e+1;
+fetch("/wp-content/themes/tekbilgin/say.php",{method:"POST",body:new URLSearchParams({t:"b",i:y.dataset.y}),keepalive:true}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){bs.textContent=r.n;bl.push(y.dataset.y);try{localStorage.setItem(BK,JSON.stringify(bl.slice(-300)))}catch(x){}}).catch(function(){bg.setAttribute("aria-pressed","false");bs.textContent=e})})}
 var pb=q(".ty-pay"),pl=d.getElementById("ty-pay");
 if(pb)pb.addEventListener("click",function(){if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:d.title,url:location.href}).catch(function(){});return}pl.hidden=!pl.hidden;pb.setAttribute("aria-expanded",!pl.hidden)});
 var kp=q("[data-kopya]");if(kp)kp.addEventListener("click",function(){navigator.clipboard.writeText(kp.dataset.kopya).then(function(){kp.textContent="Kopyalandı"})})}

@@ -1,5 +1,5 @@
 <?php
-/** Okunma ve beğeni. Tıklamalar say.php ile sunucunun belleğinde birikir (WordPress açılmaz), saatte bir toplu yazılır. */
+/** Okunma ve beğeni. Okunma say.php ile sunucunun belleğinde birikir (WordPress açılmaz), saatte bir toplu yazılır; beğeni hemen yazılır. */
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'init', function () {
@@ -21,3 +21,16 @@ add_action( 'tkb_sayac', function () {
 		clean_post_cache( (int) $id );
 	}
 } );
+
+/** Beğeniyi yazar, yazının önbellekteki sayfasını yeniler. @return ?int yeni toplam; yazı yoksa null */
+function tkb_begen( $id, $ekle ) {
+	global $wpdb;
+	if ( 'post' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) { return null; }
+	if ( $ekle ) {
+		add_post_meta( $id, 'tkb_begeni', 0, true );
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_value = CAST(meta_value AS UNSIGNED) + 1 WHERE post_id = %d AND meta_key = 'tkb_begeni' LIMIT 1", $id ) );
+		wp_cache_delete( $id, 'post_meta' );
+		do_action( 'litespeed_purge_post', $id );
+	}
+	return (int) get_post_meta( $id, 'tkb_begeni', true );
+}
