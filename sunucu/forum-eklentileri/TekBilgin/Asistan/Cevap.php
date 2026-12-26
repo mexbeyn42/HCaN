@@ -12,19 +12,20 @@ class Cevap
 {
 	const DURUM = ['sirada' => 'Sırada', 'yazildi' => 'Cevaplandı', 'onay' => 'Onay bekliyor', 'gecildi' => 'Geçildi', 'temiz' => 'Temiz', 'rapor' => 'Raporlandı', 'hata' => 'Hata'];
 
-	public static function isle(int $id): void
+	/** Dönen değer: yeniden denemeye kalan saniye (0 = iş bitti) */
+	public static function isle(int $id): int
 	{
 		$db = \XF::db();
 		$is = $db->fetchRow("SELECT * FROM xf_tb_asistan WHERE is_id = ? AND durum = 'sirada'", $id);
 		if (!$is)
 		{
-			return;
+			return 0;
 		}
 		$p = \XF::em()->find('XF:Post', $is['post_id'], ['Thread', 'Thread.Forum', 'Thread.Forum.Node', 'User']);
 		if (!$p || !$p->Thread || $p->message_state !== 'visible' || $p->Thread->discussion_state !== 'visible')
 		{
 			self::bitir($id, 'gecildi', 'Mesaj artık görünmüyor');
-			return;
+			return 0;
 		}
 		try
 		{
@@ -35,14 +36,15 @@ class Cevap
 			\XF::logException($e, false, 'Tek Asistan: ');
 			[$durum, $bilgi, $ek] = ['hata', mb_substr($e->getMessage(), 0, 300), ['son' => 1]];
 		}
-		if ($durum === 'hata' && empty($ek['son']) && $is['deneme'] < 2)
+		if ($durum === 'hata' && empty($ek['son']) && $is['deneme'] < 5)
 		{
-			// Kota ya da bağlantı sorunu: 5, sonra 20 dakika bekleyip yeniden denenir
+			// Yoğunluk, kota ya da bağlantı sorunu: 1, 3, 10, 30, 90 dakika sonra yeniden denenir.
+			// Süreyi işin kendisi bekler; buradan aynı anahtarla iş kurulursa iş bitince silinir.
 			$db->update('xf_tb_asistan', ['deneme' => $is['deneme'] + 1, 'bilgi' => mb_substr($bilgi, 0, 400)], 'is_id = ?', $id);
-			Sira::kur($id, $is['deneme'] ? 1200 : 300);
-			return;
+			return [60, 180, 600, 1800, 5400][$is['deneme']] ?? 5400;
 		}
 		self::bitir($id, $durum, $bilgi, $ek);
+		return 0;
 	}
 
 	public static function bitir(int $id, string $durum, string $bilgi, array $ek = []): void

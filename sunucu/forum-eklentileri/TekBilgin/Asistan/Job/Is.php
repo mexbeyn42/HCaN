@@ -11,7 +11,13 @@ class Is extends AbstractJob
 
 	public function run($maxRunTime)
 	{
-		Cevap::isle((int) $this->data['id']);
+		$bekle = Cevap::isle((int) $this->data['id']);
+		if ($bekle)
+		{
+			$sonuc = $this->resume();
+			$sonuc->continueDate = time() + $bekle;
+			return $sonuc;
+		}
 		return $this->complete();
 	}
 
