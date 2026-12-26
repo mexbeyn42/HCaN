@@ -492,7 +492,7 @@ for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_in
 SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1000170, '1.0.1'), 'Tema': (1092070, '1.9.20'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040070, '1.4.0'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1080270, '1.8.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1030170, '1.3.1'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
-    y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030170, '1.3.1')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
+    y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='https://www.tkbilgin.com/', faq_url='', support_url='https://www.tkbilgin.com/forum/', extra_urls=[['Tek Bilgin', 'https://www.tkbilgin.com/']], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {'TekBilgin/Onek': [1040070, 'Tek Ön Ek 1.4.0+']} if a == 'Destek' else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
     def veri(ad, l):
         if l: open(f'{y}_data/{ad}.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?>\n<{ad}>\n' + '\n'.join(l) + f'\n</{ad}>\n')

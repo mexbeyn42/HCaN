@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="custom_bb_code_title.satir" version_id="1030170" version_string="1.3.1"><![CDATA[Açılır kutu satırı]]></phrase>
-  <phrase title="custom_bb_code_desc.satir" version_id="1030170" version_string="1.3.1"><![CDATA[Açılır kutunun içindeki tek satır.]]></phrase>
-  <phrase title="custom_bb_code_example.satir" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="custom_bb_code_output.satir" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop_group.tbKutu" version_id="1030170" version_string="1.3.1"><![CDATA[Tek Bilgin: Açılır Kutu]]></phrase>
-  <phrase title="style_prop_group_desc.tbKutu" version_id="1030170" version_string="1.3.1"><![CDATA[Mesajlardaki açılır (gizli) kutu: kalın başlık, simge, düğme ve kutu renkleri, alt alta satırlar. Editördeki gizli metin düğmesinden eklenir.]]></phrase>
-  <phrase title="style_prop.tbSpKalin" version_id="1030170" version_string="1.3.1"><![CDATA[Düğme yazısı kalın olsun]]></phrase>
-  <phrase title="style_prop_desc.tbSpKalin" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpSimge" version_id="1030170" version_string="1.3.1"><![CDATA[Varsayılan simge]]></phrase>
-  <phrase title="style_prop_desc.tbSpSimge" version_id="1030170" version_string="1.3.1"><![CDATA[Kutu eklerken başka simge seçilmediyse bu kullanılır.]]></phrase>
-  <phrase title="style_prop.tbSpoilerBicim" version_id="1030170" version_string="1.3.1"><![CDATA[Varsayılan düğme]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerBicim" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpoilerRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Düğme rengi]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerRenk" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpYazi" version_id="1030170" version_string="1.3.1"><![CDATA[Düğme yazısının rengi]]></phrase>
-  <phrase title="style_prop_desc.tbSpYazi" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpPunto" version_id="1030170" version_string="1.3.1"><![CDATA[Yazı boyu (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbSpPunto" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpKose" version_id="1030170" version_string="1.3.1"><![CDATA[Köşe yuvarlaklığı (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbSpKose" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpOk" version_id="1030170" version_string="1.3.1"><![CDATA[Açılır oku görünsün]]></phrase>
-  <phrase title="style_prop_desc.tbSpOk" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpoilerTam" version_id="1030170" version_string="1.3.1"><![CDATA[Düğme satır boyunca uzasın]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerTam" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpoiler" version_id="1030170" version_string="1.3.1"><![CDATA[Yalnız başlık yazsın]]></phrase>
-  <phrase title="style_prop_desc.tbSpoiler" version_id="1030170" version_string="1.3.1"><![CDATA[Kapatılırsa başına "Spoiler:" gelir.]]></phrase>
-  <phrase title="style_prop.tbSpoilerYazi" version_id="1030170" version_string="1.3.1"><![CDATA[Başlıksız kutunun düğme yazısı]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerYazi" version_id="1030170" version_string="1.3.1"><![CDATA[Boşsa "Daha fazla gör" yazar.]]></phrase>
-  <phrase title="style_prop.tbSpoilerAcik" version_id="1030170" version_string="1.3.1"><![CDATA[Kutular açık gelsin]]></phrase>
-  <phrase title="style_prop_desc.tbSpoilerAcik" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpZemin" version_id="1030170" version_string="1.3.1"><![CDATA[Alttaki kutunun rengi]]></phrase>
-  <phrase title="style_prop_desc.tbSpZemin" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpCizgiRenk" version_id="1030170" version_string="1.3.1"><![CDATA[Yan çizginin rengi]]></phrase>
-  <phrase title="style_prop_desc.tbSpCizgiRenk" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpCizgi" version_id="1030170" version_string="1.3.1"><![CDATA[Yan çizginin kalınlığı (piksel)]]></phrase>
-  <phrase title="style_prop_desc.tbSpCizgi" version_id="1030170" version_string="1.3.1"><![CDATA[0 yazılırsa çizgi kalkar.]]></phrase>
-  <phrase title="style_prop.tbSpSatirKalin" version_id="1030170" version_string="1.3.1"><![CDATA[Alt satırlar kalın olsun]]></phrase>
-  <phrase title="style_prop_desc.tbSpSatirKalin" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpIm" version_id="1030170" version_string="1.3.1"><![CDATA[Satır başı işareti]]></phrase>
-  <phrase title="style_prop_desc.tbSpIm" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop.tbSpAyrac" version_id="1030170" version_string="1.3.1"><![CDATA[Satırların arasında çizgi olsun]]></phrase>
-  <phrase title="style_prop_desc.tbSpAyrac" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
-  <phrase title="style_prop_vgroup.KutuDugme" version_id="1030170" version_string="1.3.1"><![CDATA[Düğme (üstteki yer)]]></phrase>
-  <phrase title="style_prop_vgroup.KutuAlt" version_id="1030170" version_string="1.3.1"><![CDATA[Açılan kutu ve satırlar]]></phrase>
-  <phrase title="option_group.tbKutu" version_id="1030170" version_string="1.3.1"><![CDATA[Tek Açılır Kutu]]></phrase>
-  <phrase title="option_group_description.tbKutu" version_id="1030170" version_string="1.3.1"><![CDATA[Mesajlardaki açılır (gizli) kutu: kalın başlık, simge, düğme ve kutu renkleri, alt alta satırlar. Editördeki gizli metin düğmesinden eklenir.]]></phrase>
-  <phrase title="option.tbKutuSatir" version_id="1030170" version_string="1.3.1"><![CDATA[En çok kaç alt satır eklenebilsin]]></phrase>
-  <phrase title="option_explain.tbKutuSatir" version_id="1030170" version_string="1.3.1"><![CDATA[]]></phrase>
+  <phrase title="custom_bb_code_title.satir" version_id="1030070" version_string="1.3.0"><![CDATA[Açılır kutu satırı]]></phrase>
+  <phrase title="custom_bb_code_desc.satir" version_id="1030070" version_string="1.3.0"><![CDATA[Açılır kutunun içindeki tek satır.]]></phrase>
+  <phrase title="custom_bb_code_example.satir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="custom_bb_code_output.satir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop_group.tbKutu" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Bilgin: Açılır Kutu]]></phrase>
+  <phrase title="style_prop_group_desc.tbKutu" version_id="1030070" version_string="1.3.0"><![CDATA[Mesajlardaki açılır (gizli) kutu: kalın başlık, simge, düğme ve kutu renkleri, alt alta satırlar. Editördeki gizli metin düğmesinden eklenir.]]></phrase>
+  <phrase title="style_prop.tbSpKalin" version_id="1030070" version_string="1.3.0"><![CDATA[Düğme yazısı kalın olsun]]></phrase>
+  <phrase title="style_prop_desc.tbSpKalin" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpSimge" version_id="1030070" version_string="1.3.0"><![CDATA[Varsayılan simge]]></phrase>
+  <phrase title="style_prop_desc.tbSpSimge" version_id="1030070" version_string="1.3.0"><![CDATA[Kutu eklerken başka simge seçilmediyse bu kullanılır.]]></phrase>
+  <phrase title="style_prop.tbSpoilerBicim" version_id="1030070" version_string="1.3.0"><![CDATA[Varsayılan düğme]]></phrase>
+  <phrase title="style_prop_desc.tbSpoilerBicim" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpoilerRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Düğme rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSpoilerRenk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Düğme yazısının rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSpYazi" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpPunto" version_id="1030070" version_string="1.3.0"><![CDATA[Yazı boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbSpPunto" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpKose" version_id="1030070" version_string="1.3.0"><![CDATA[Köşe yuvarlaklığı (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbSpKose" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpOk" version_id="1030070" version_string="1.3.0"><![CDATA[Açılır oku görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbSpOk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpoilerTam" version_id="1030070" version_string="1.3.0"><![CDATA[Düğme satır boyunca uzasın]]></phrase>
+  <phrase title="style_prop_desc.tbSpoilerTam" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpoiler" version_id="1030070" version_string="1.3.0"><![CDATA[Yalnız başlık yazsın]]></phrase>
+  <phrase title="style_prop_desc.tbSpoiler" version_id="1030070" version_string="1.3.0"><![CDATA[Kapatılırsa başına "Spoiler:" gelir.]]></phrase>
+  <phrase title="style_prop.tbSpoilerYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Başlıksız kutunun düğme yazısı]]></phrase>
+  <phrase title="style_prop_desc.tbSpoilerYazi" version_id="1030070" version_string="1.3.0"><![CDATA[Boşsa "Daha fazla gör" yazar.]]></phrase>
+  <phrase title="style_prop.tbSpoilerAcik" version_id="1030070" version_string="1.3.0"><![CDATA[Kutular açık gelsin]]></phrase>
+  <phrase title="style_prop_desc.tbSpoilerAcik" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpZemin" version_id="1030070" version_string="1.3.0"><![CDATA[Alttaki kutunun rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSpZemin" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpCizgiRenk" version_id="1030070" version_string="1.3.0"><![CDATA[Yan çizginin rengi]]></phrase>
+  <phrase title="style_prop_desc.tbSpCizgiRenk" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpCizgi" version_id="1030070" version_string="1.3.0"><![CDATA[Yan çizginin kalınlığı (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbSpCizgi" version_id="1030070" version_string="1.3.0"><![CDATA[0 yazılırsa çizgi kalkar.]]></phrase>
+  <phrase title="style_prop.tbSpSatirKalin" version_id="1030070" version_string="1.3.0"><![CDATA[Alt satırlar kalın olsun]]></phrase>
+  <phrase title="style_prop_desc.tbSpSatirKalin" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpIm" version_id="1030070" version_string="1.3.0"><![CDATA[Satır başı işareti]]></phrase>
+  <phrase title="style_prop_desc.tbSpIm" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbSpAyrac" version_id="1030070" version_string="1.3.0"><![CDATA[Satırların arasında çizgi olsun]]></phrase>
+  <phrase title="style_prop_desc.tbSpAyrac" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
+  <phrase title="style_prop_vgroup.KutuDugme" version_id="1030070" version_string="1.3.0"><![CDATA[Düğme (üstteki yer)]]></phrase>
+  <phrase title="style_prop_vgroup.KutuAlt" version_id="1030070" version_string="1.3.0"><![CDATA[Açılan kutu ve satırlar]]></phrase>
+  <phrase title="option_group.tbKutu" version_id="1030070" version_string="1.3.0"><![CDATA[Tek Açılır Kutu]]></phrase>
+  <phrase title="option_group_description.tbKutu" version_id="1030070" version_string="1.3.0"><![CDATA[Mesajlardaki açılır (gizli) kutu: kalın başlık, simge, düğme ve kutu renkleri, alt alta satırlar. Editördeki gizli metin düğmesinden eklenir.]]></phrase>
+  <phrase title="option.tbKutuSatir" version_id="1030070" version_string="1.3.0"><![CDATA[En çok kaç alt satır eklenebilsin]]></phrase>
+  <phrase title="option_explain.tbKutuSatir" version_id="1030070" version_string="1.3.0"><![CDATA[]]></phrase>
 </phrases>
