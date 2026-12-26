@@ -258,7 +258,7 @@ class Gun
 		{
 			$b .= "Önceki gün: [URL='" . \XF::app()->router('public')->buildLink('canonical:threads', $t) . "']" . self::ad($dun) . " Tarihte Bugün[/URL]\n\n";
 		}
-		return $b . "[SIZE=2]Kaynak: [URL='" . str_replace("'", '%27', $v['adres']) . "']Vikipedi, {$ad}[/URL] (CC BY-SA 4.0). Metin yapay zekâ yardımıyla yeniden yazılmıştır.[/SIZE]";
+		return trim($b);
 	}
 
 	protected static function yayinla(\DateTime $g, array $s, array $v): array

@@ -16,7 +16,7 @@
 - Canlıda değişiklikten önce yedek alınır. XenForo çekirdeğine, lisansına ve eklenti telif yazılarına dokunulmaz.
 - Şifre, anahtar ve kişisel bilgi depoya yazılmaz.
 - **LOGO KURALI (kullanıcının kalıcı isteği, 26.12.2026):** yapılan her eklentiye logo eklenir, kullanıcıya hatırlattırılmaz. XenForo: `hazirla.py` içinde `renk=('lucide-adı', '#renk')` yazılır, `simge.png` kendiliğinden üretilir (`logo.js`); logo yoksa paketleme durur. WordPress eklentilerinde de simge konur. Kurulumdan sonra eklenti listesinde logonun göründüğü denetlenir.
-- **YAZI BİÇİMİ (kullanıcının isteği):** botların konularında başlıklar kırmızı (`tbMesajBaslik`), önemli ifadeler kalın, cümleler uzun ve dolu olur.
+- **YAZI BİÇİMİ (kullanıcının isteği):** bot yazılarının altına kaynak ya da "yapay zekâ ile yazıldı" satırı konmaz (Tarihte Bugün); botların konularında başlıklar kırmızı (`tbMesajBaslik`), önemli ifadeler kalın, cümleler uzun ve dolu olur.
 
 ## Bilgin (26.12.2026'da bu çalışmayla birleştirildi; ana çalışma `hcan/tkbilgin-test`)
 - Bütün işler (forum, blog, Bilgin, APK) bu dalda yürür. `main` ve `hcan/eager-allen-ccsyvx` bu dalın içindedir, ayrı iş yoktur.
