@@ -194,7 +194,7 @@ class Islem
 			$g = ['yaz' => [self::class, 'yaz'], 'denetle' => [self::class, 'denetle'], 'yayinla' => [self::class, 'yayinla']][$is['asama']]($is, $v);
 			if (isset($g['bekle']))
 			{
-				$yaz(['sonraki' => time() + $g['bekle'], 'bilgi' => mb_substr($g['bilgi'], 0, 500)]);
+				$yaz(['sonraki' => time() + $g['bekle'], 'bilgi' => mb_substr($g['bilgi'], 0, 500)] + (isset($g['deneme']) ? ['deneme' => $g['deneme']] : []));
 				return false;
 			}
 			$son = !in_array($g['asama'], ['yaz', 'denetle', 'yayinla'], true);
@@ -239,7 +239,7 @@ class Islem
 		[$c, $h] = Yazar::yaz($is['kaynak_baslik'], $v['kaynak'], $bol, $onek, $ic, $sabit, self::yakin($is['kaynak_baslik'], 50), $v['not'] ?? '', (int) $is['is_id']);
 		if (!$c)
 		{
-			return ['bekle' => 1200, 'bilgi' => "Gemini yanıt vermedi, yeniden denenecek ($h)"];
+			return self::bekle($is, $h, 1200);
 		}
 		if (empty($c['uygun']))
 		{
@@ -268,6 +268,17 @@ class Islem
 		return ['asama' => $kelime < self::enAz() ? 'yaz' : 'denetle', 'baslik' => mb_substr($c['baslik'], 0, 150), 'bilgi' => "$kelime kelime, " . $c['_model'], 'veri' => json_encode(['konu' => $c, 'ic' => $ic, 'uzat' => 0] + $v)];
 	}
 
+	/** Güçlü modellerin günlük hakkı bittiyse konu hafif modele yazdırılmaz, hak yenilenene kadar bekler */
+	protected static function bekle(array $is, string $h, int $sn): array
+	{
+		$kota = (bool) preg_match('~kota|429|quota~i', $h);
+		if ($kota && $is['tarih'] < time() - 129600)
+		{
+			return ['asama' => 'atlandi', 'bilgi' => 'Bir buçuk gün boyunca yapay zekâ hakkı açılmadı'];
+		}
+		return ['bekle' => $kota ? 2400 : $sn, 'bilgi' => ($kota ? 'Güçlü modellerin günlük hakkı bekleniyor' : 'Yapay zekâ yanıt vermedi, yeniden denenecek') . " ($h)"] + ($kota ? ['deneme' => (int) $is['deneme']] : []);
+	}
+
 	protected static function enAz(): int
 	{
 		return Yazar::ENAZ[\XF::options()->tbKbUzun ?? 'uzun'] ?? Yazar::ENAZ['uzun'];
@@ -280,21 +291,29 @@ class Islem
 		$n = count($c['bolumler']);
 		$bas = (int) ($v['uzat'] ?? 0);
 		$say = (int) max(2, ceil($n / 3));
-		$kelime = fn() => count(preg_split('~\s+~u', Yazar::duzMetin($c)));
-		$once = $kelime();
+		$kelime = fn(array $x) => count(preg_split('~\s+~u', Yazar::duzMetin($x)));
+		$once = $kelime($c);
 		[$y, $h] = Yazar::uzat($c, $v['kaynak'], $bas, $say, (int) round(min($say, $n - $bas) * (self::enAz() + 250) / $n));
-		if (!$y && $is['deneme'] < 2)
+		if (!$y && $is['deneme'] < 3)
 		{
-			return ['bekle' => 600, 'bilgi' => "Genişletmek için Gemini bekleniyor ($h)"];
+			return self::bekle($is, $h, 600);
 		}
-		foreach (array_values($y['bolumler'] ?? []) AS $q => $b)
+		$var = Yazar::duzMetin($c);
+		foreach ($y['ekler'] ?? [] AS $e)
 		{
-			$i = $bas + $q;
-			$boy = fn(array $x) => mb_strlen(Yazar::duzMetin(['bolumler' => [$x]]));
-			// Kısalan ya da boş gelen bölüm alınmaz
-			if ($q < $say && isset($c['bolumler'][$i]) && !empty($b['parcalar']) && $boy($b) > $boy($c['bolumler'][$i]))
+			$i = (int) $e['sira'] - 1;
+			if ($i < $bas || $i >= $bas + $say || !isset($c['bolumler'][$i]))
 			{
-				$c['bolumler'][$i] = ['baslik' => $c['bolumler'][$i]['baslik'], 'parcalar' => $b['parcalar']];
+				continue;
+			}
+			foreach (array_slice($e['parcalar'] ?? [], 0, 6) AS $p)
+			{
+				$m = Yazar::duzMetin(['bolumler' => [['parcalar' => [$p]]]]);
+				// Var olan cümleyi yineleyen ya da boş parça eklenmez
+				if (mb_strlen($m) > 60 && Yazar::ortak($m, $var) < 20)
+				{
+					$c['bolumler'][$i]['parcalar'][] = $p;
+				}
 			}
 		}
 		$v['konu'] = $c;
@@ -304,7 +323,7 @@ class Islem
 		{
 			return self::tekrar($is, $v, 'Metnin bir kısmı kaynakla kelime kelime aynı; bütün cümleleri kendin kur.', 'Genişletilen yazı kaynağa benzedi');
 		}
-		return ['asama' => $bitti ? 'denetle' : 'yaz', 'bilgi' => $once . ' → ' . $kelime() . ' kelime, ' . ($c['_model'] ?? ''), 'veri' => json_encode($v)];
+		return ['asama' => $bitti ? 'denetle' : 'yaz', 'bilgi' => $once . ' → ' . $kelime($c) . ' kelime, ' . ($c['_model'] ?? ''), 'veri' => json_encode($v)];
 	}
 
 	protected static function tekrar(array $is, array $v, string $not, string $bilgi): array

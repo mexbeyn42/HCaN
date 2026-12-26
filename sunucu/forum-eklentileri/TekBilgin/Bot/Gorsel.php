@@ -215,6 +215,20 @@ class Gorsel
 			}
 			return $i;
 		}
+		if ($tur === 'tus')
+		{
+			// Yan tuşlar anlatim() içinde telefonun kenarına çizilir; ekranda yalnız simge ve tuşun adı durur
+			$c = (int) (200 * $o);
+			$cy = (int) ($h * 0.36);
+			imagefilledellipse($i, intdiv($w, 2), $cy, $c + 44, $c + 44, self::renk($i, $a, 95));
+			imagefilledellipse($i, intdiv($w, 2), $cy, $c, $c, self::renk($i, $a));
+			self::ikon($i, !empty($e['simge']) ? $e['simge'] : 'smartphone', intdiv($w, 2) - (int) (50 * $o), $cy - (int) (50 * $o), (int) (100 * $o), [255, 255, 255]);
+			foreach (array_slice(self::sar($hedef, self::f(true), $p * 1.3, $w - 2 * $k), 0, 3) AS $q => $s)
+			{
+				self::yaz($i, $s, $p * 1.3, intdiv($w, 2), (int) ($h * 0.58 + $q * 50 * $o), $y, true, 'orta');
+			}
+			return $i;
+		}
 		// Üst çubuk: geri oku ve ekranın adı
 		$yy = $bas + (int) (52 * $o);
 		imagesetthickness($i, max(3, (int) (4 * $o)));
@@ -647,11 +661,32 @@ class Gorsel
 		foreach ($adim AS $q => $x)
 		{
 			$m = 50 + $q * $g + intdiv($g, 2);
+			if (!$pc && $x['tur'] === 'tus')
+			{
+				// Sağ kenarda ses açma, ses kısma ve güç tuşu; basılacak olanlar renkli ve oklu
+				$t = mb_strtolower(strtr($x['hedef'], ['I' => 'ı', 'İ' => 'i']));
+				$ac = preg_match('~ses.{0,12}(aç|yük|art|\+)|volume up~u', $t);
+				$kis = preg_match('~ses.{0,12}(kıs|azalt|düş|−)|volume down~u', $t);
+				$bas = [$ac, $kis, preg_match('~güç|power|yan tuş|kapatma tuş~u', $t)];
+				$sag = $m + intdiv($gen, 2);
+				foreach ([[0.2, 0.29], [0.3, 0.39], [0.45, 0.55]] AS $s => $yer)
+				{
+					$y1 = $ust + (int) ($ch * $yer[0]);
+					$y2 = $ust + (int) ($ch * $yer[1]);
+					self::yuvarlak($i, $sag - 8, $y1, $sag + ($bas[$s] ? 20 : 12), $y2, 8, self::renk($i, $bas[$s] ? $b : [120, 128, 144]));
+					if ($bas[$s])
+					{
+						$o = intdiv($y1 + $y2, 2);
+						imagefilledpolygon($i, [$sag + 28, $o, $sag + 58, $o - 24, $sag + 58, $o + 24], self::renk($i, $b));
+						imagefilledrectangle($i, $sag + 56, $o - 9, $sag + 84, $o + 9, self::renk($i, $b));
+					}
+				}
+			}
 			self::koy($i, $ekran[$q], $m - intdiv($gen, 2), $ust, $gen);
 			if ($q)
 			{
 				$o = 50 + $q * $g;
-				$y = $ust + intdiv($ch, 2);
+				$y = $ust + (int) ($ch * 0.7);
 				imagefilledellipse($i, $o, $y, 84, 84, self::renk($i, $b));
 				imagefilledpolygon($i, [$o - 14, $y - 22, $o + 20, $y, $o - 14, $y + 22], self::renk($i, [255, 255, 255]));
 			}

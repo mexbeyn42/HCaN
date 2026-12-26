@@ -88,12 +88,32 @@ max=3650</edit_format_params>
     <default_value>gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.7-flash</default_value>
     <relation group_id="tbBot" display_order="170"/>
   </option>
+  <option option_id="tbKbOpenRouter" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="180"/>
+  </option>
+  <option option_id="tbKbOpenRouterModel" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="190"/>
+  </option>
+  <option option_id="tbKbZai" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="200"/>
+  </option>
+  <option option_id="tbKbCloudflare" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="210"/>
+  </option>
+  <option option_id="tbKbGroq" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="220"/>
+  </option>
   <option option_id="tbKbResimModel" edit_format="textbox" data_type="string" advanced="0">
     <default_value>gemini-3.1-flash-image</default_value>
-    <relation group_id="tbBot" display_order="180"/>
+    <relation group_id="tbBot" display_order="230"/>
   </option>
   <option option_id="tbPayAcik" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>0</default_value>
-    <relation group_id="tbBot" display_order="190"/>
+    <relation group_id="tbBot" display_order="240"/>
   </option>
 </options>

@@ -10,6 +10,12 @@ class Gemini
 	/** Bir modelin yanıtı için en çok beklenecek saniye; kısa iş yapan çağıran düşürür */
 	public static $sure = 110;
 
+	/** Uzun yazıda 'medium', gerisinde 'low' */
+	public static string $dusun = 'low';
+
+	/** Konu yazarken açılır: hafif modeller uzun yazıda boş söz ve yanlış bilgi üretiyor, o işe karışmaz */
+	public static bool $guclu = false;
+
 	/** Çağıran eklentinin kendi anahtarı; boşsa Konu Botu'nun anahtarı kullanılır */
 	public static string $anahtar = '';
 
@@ -18,12 +24,37 @@ class Gemini
 	{
 		$hata = 'Model yok';
 		$bas = microtime(true);
-		foreach (self::modeller($model) AS $m)
+		foreach (self::sira(self::modeller($model), !$ek) AS $m)
 		{
+			$bekle = self::kota($m);
+			if ($bekle > time())
+			{
+				$hata = "$m: kota dolu";
+				continue;
+			}
+			if (Yedek::mi($m))
+			{
+				[$v, $h] = Yedek::yazi($m, $talimat, $istek, $sema, self::$sure);
+				if ($v !== null)
+				{
+					$v['_model'] = substr($m, strpos($m, ':') + 1);
+					return [$v, ''];
+				}
+				$hata = "$m: $h";
+				if (strpos($h, '429') === 0 || strpos($h, '402') === 0)
+				{
+					self::kota($m, time() + 900);
+				}
+				if (microtime(true) - $bas > 60)
+				{
+					break;
+				}
+				continue;
+			}
 			$g = [
 				'systemInstruction' => ['parts' => [['text' => $talimat]]],
 				'contents' => [['role' => 'user', 'parts' => array_merge($ek, [['text' => $istek]])]],
-				'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 48000, 'thinkingConfig' => ['thinkingLevel' => 'low']],
+				'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 48000, 'thinkingConfig' => ['thinkingLevel' => self::$dusun]],
 			];
 			[$kod, $j, $h] = self::cagir($m, $g, self::$sure);
 			if ($kod === 400 && stripos($h, 'think') !== false)
@@ -47,6 +78,10 @@ class Gemini
 				$h = 'yanıt yarım kaldı (' . ($j['candidates'][0]['finishReason'] ?? $j['promptFeedback']['blockReason'] ?? '?') . ')';
 			}
 			$hata = "$m: $kod $h";
+			if ($kod === 429)
+			{
+				self::kota($m, time() + 600);
+			}
 			if (microtime(true) - $bas > 60)
 			{
 				break;
@@ -72,6 +107,38 @@ class Gemini
 			}
 		}
 		return null;
+	}
+
+	/** Güçlü Gemini modelleri, sonra öbür ücretsiz servisler, en sonda hafif (lite) modeller. Resimli istek yalnız Gemini'ye gider. */
+	protected static function sira(array $l, bool $yedek): array
+	{
+		$y = $yedek ? Yedek::modeller() : [];
+		if (self::$guclu)
+		{
+			$l = array_filter($l, fn($m) => strpos($m, 'lite') === false);
+			$y = array_values(array_filter($y, fn($m) => preg_match('~^(openrouter|zai):~', $m)));
+		}
+		if (!$y || !$l)
+		{
+			return array_merge($l, $y);
+		}
+		$n = self::$deneme % count($y);
+		$hafif = array_filter($l, fn($m) => strpos($m, 'lite') !== false);
+		// Hafif model isteyen kısa işler (denetim, arama sözcüğü) yine onunla başlar, güçlülerin hakkını yemez
+		return $hafif && strpos($l[0], 'lite') !== false && !self::$deneme ? array_merge($l, $y) : array_merge(array_diff($l, $hafif), array_slice($y, $n), array_slice($y, 0, $n), $hafif);
+	}
+
+	/** Kotası dolan modele bir süre hiç sorulmaz; hak ve zaman boşa gitmez */
+	protected static function kota(string $m, int $son = 0): int
+	{
+		$c = \XF::app()->simpleCache();
+		$k = 'k' . md5($m . (Yedek::mi($m) ? '' : self::$anahtar));
+		if ($son)
+		{
+			$c->setValue('TekBilgin/Bot', $k, $son);
+			return $son;
+		}
+		return (int) $c->getValue('TekBilgin/Bot', $k);
 	}
 
 	protected static function modeller(string $model = ''): array
