@@ -227,12 +227,16 @@ class Islem
 				return ['asama' => 'atlandi', 'bilgi' => 'Kaynak yazı okunamadı ya da çok kısa'];
 			}
 		}
+		if (!empty($v['konu']))
+		{
+			return self::uzat($is, $v);
+		}
 		$db = \XF::db();
 		$sabit = $is['kaynak_id'] ? (int) $db->fetchOne('SELECT node_id FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $is['kaynak_id']) : (int) ($v['bolum'] ?? 0);
 		$bol = self::bolumler($sabit);
 		$onek = $db->fetchPairs("SELECT p.prefix_id, (SELECT phrase_text FROM xf_phrase WHERE title = CONCAT('thread_prefix.', p.prefix_id) AND language_id = 0) FROM xf_thread_prefix p WHERE p.prefix_id NOT IN (2, 3, 9, 10)");
 		$ic = self::ilgili($is['kaynak_baslik']);
-		[$c, $h] = Yazar::yaz($is['kaynak_baslik'], $v['kaynak'], $bol, $onek, $ic, $sabit, self::yakin($is['kaynak_baslik'], 50), $v['not'] ?? '');
+		[$c, $h] = Yazar::yaz($is['kaynak_baslik'], $v['kaynak'], $bol, $onek, $ic, $sabit, self::yakin($is['kaynak_baslik'], 50), $v['not'] ?? '', (int) $is['is_id']);
 		if (!$c)
 		{
 			return ['bekle' => 1200, 'bilgi' => "Gemini yanıt vermedi, yeniden denenecek ($h)"];
@@ -243,7 +247,7 @@ class Islem
 		}
 		$c['baslik'] = trim(strtr((string) $c['baslik'], ['**' => '', '`' => '']));
 		$kelime = count(preg_split('~\s+~u', Yazar::duzMetin($c)));
-		if (mb_strlen($c['baslik']) < 12 || $kelime < 450 || empty($c['bolumler']))
+		if (mb_strlen($c['baslik']) < 12 || $kelime < 350 || empty($c['bolumler']))
 		{
 			return self::tekrar($is, $v, 'Konu çok kısa kaldı; istenen uzunlukta ve bütün alanları dolu yaz.', "Yazı kısa çıktı ($kelime kelime)");
 		}
@@ -260,7 +264,47 @@ class Islem
 		{
 			$c['bolum'] = $b;
 		}
-		return ['asama' => 'denetle', 'baslik' => mb_substr($c['baslik'], 0, 150), 'bilgi' => "$kelime kelime, " . $c['_model'], 'veri' => json_encode(['konu' => $c, 'ic' => $ic] + $v)];
+		// Kısa kaldıysa aynı aşamada bölüm bölüm genişletilir
+		return ['asama' => $kelime < self::enAz() ? 'yaz' : 'denetle', 'baslik' => mb_substr($c['baslik'], 0, 150), 'bilgi' => "$kelime kelime, " . $c['_model'], 'veri' => json_encode(['konu' => $c, 'ic' => $ic, 'uzat' => 0] + $v)];
+	}
+
+	protected static function enAz(): int
+	{
+		return Yazar::ENAZ[\XF::options()->tbKbUzun ?? 'uzun'] ?? Yazar::ENAZ['uzun'];
+	}
+
+	/** Her turda iki ya da üç bölüm genişler; cevap gelmezse eldeki yazıyla devam edilir */
+	protected static function uzat(array $is, array $v): array
+	{
+		$c = $v['konu'];
+		$n = count($c['bolumler']);
+		$bas = (int) ($v['uzat'] ?? 0);
+		$say = (int) max(2, ceil($n / 3));
+		$kelime = fn() => count(preg_split('~\s+~u', Yazar::duzMetin($c)));
+		$once = $kelime();
+		[$y, $h] = Yazar::uzat($c, $v['kaynak'], $bas, $say, (int) round(min($say, $n - $bas) * (self::enAz() + 250) / $n));
+		if (!$y && $is['deneme'] < 2)
+		{
+			return ['bekle' => 600, 'bilgi' => "Genişletmek için Gemini bekleniyor ($h)"];
+		}
+		foreach (array_values($y['bolumler'] ?? []) AS $q => $b)
+		{
+			$i = $bas + $q;
+			$boy = fn(array $x) => mb_strlen(Yazar::duzMetin(['bolumler' => [$x]]));
+			// Kısalan ya da boş gelen bölüm alınmaz
+			if ($q < $say && isset($c['bolumler'][$i]) && !empty($b['parcalar']) && $boy($b) > $boy($c['bolumler'][$i]))
+			{
+				$c['bolumler'][$i] = ['baslik' => $c['bolumler'][$i]['baslik'], 'parcalar' => $b['parcalar']];
+			}
+		}
+		$v['konu'] = $c;
+		$v['uzat'] = $bas + $say;
+		$bitti = $v['uzat'] >= $n;
+		if ($bitti && Yazar::ortak(Yazar::duzMetin($c), $v['kaynak']['metin']) > 12)
+		{
+			return self::tekrar($is, $v, 'Metnin bir kısmı kaynakla kelime kelime aynı; bütün cümleleri kendin kur.', 'Genişletilen yazı kaynağa benzedi');
+		}
+		return ['asama' => $bitti ? 'denetle' : 'yaz', 'bilgi' => $once . ' → ' . $kelime() . ' kelime, ' . ($c['_model'] ?? ''), 'veri' => json_encode($v)];
 	}
 
 	protected static function tekrar(array $is, array $v, string $not, string $bilgi): array
@@ -270,7 +314,7 @@ class Islem
 			return ['asama' => 'atlandi', 'bilgi' => $bilgi . ', üç denemede düzelmedi'];
 		}
 		$v['not'] = $not;
-		unset($v['konu']);
+		unset($v['konu'], $v['uzat']);
 		return ['asama' => 'yaz', 'tur' => $is['tur'] + 1, 'bilgi' => $bilgi . ', yeniden yazılıyor', 'veri' => json_encode($v)];
 	}
 
@@ -319,7 +363,8 @@ class Islem
 		$onek = $c['onek'] && \XF::db()->fetchOne('SELECT 1 FROM xf_forum_prefix WHERE node_id = ? AND prefix_id = ?', [$f->node_id, $c['onek']]) ? (int) $c['onek'] : 0;
 		$hash = md5(\XF::generateRandomString(32));
 		$slug = substr(\XF::app()->router('public')->prepareStringForUrl($c['baslik'], true), 0, 60) ?: 'konu';
-		$r = crc32($c['baslik']);
+		// Numara sırayla arttığı için art arda konularda renk ve yerleşim hep değişir
+		$r = (int) $is['is_id'];
 		$ek = ['kartlar' => [], 'dosyalar' => []];
 		$islem = \XF::repository('XF:Attachment')->getAttachmentHandler('post');
 		$koy = function (string $yol, string $ad) use ($islem, $u, $hash): int
@@ -334,8 +379,19 @@ class Islem
 			{
 				$y = Gorsel::uydur($b);
 			}
-			$ek['kapak'] = $resim($koy($y ?? Gorsel::kapak($c['kapak'] ?: $c['baslik'], mb_substr($f->title, 0, 34), $c['simge'], $r), "$slug.webp"), $c['baslik']);
-			foreach (array_slice($c['kartlar'], 0, 3) AS $n => $k)
+			$ek['kapak'] = $resim($koy($y ?? Gorsel::kapak(['yazi' => $c['kapak'] ?: $c['baslik'], 'vurgu' => (string) ($c['kapak_vurgu'] ?? ''), 'alt' => (string) ($c['kapak_alt'] ?? '') ?: mb_substr($f->title, 0, 34), 'simge' => $c['simge'], 'cihaz' => (string) ($c['cihaz'] ?? 'telefon'), 'ozellik' => $c['ozellikler'] ?? []], $r), "$slug.webp"), $c['baslik']);
+			$sade = fn($x) => trim(preg_replace(['~\{[BK]\d+\|?([^{}]*)\}~u', '~[*`]~'], ['$1', ''], (string) $x));
+			foreach (array_slice($c['anlatimlar'] ?? [], 0, 3) AS $n => $k)
+			{
+				$m = array_values(array_filter(array_map(fn($x) => array_map($sade, array_map('strval', $x)), $k['adimlar'] ?? []), fn($x) => $x['hedef'] !== '' && $x['aciklama'] !== ''));
+				if (count($m) < 2)
+				{
+					continue;
+				}
+				$s = max(1, min(count($c['bolumler']), (int) $k['bolum_sirasi']));
+				$ek['kartlar'][$s][] = $resim($koy(Gorsel::anlatim($sade($k['baslik']), $sade($k['vurgu'] ?? ''), $m, ($c['cihaz'] ?? '') === 'bilgisayar', $r + 3 * ($n + 1)), $slug . '-anlatim-' . ($n + 1) . '.webp'), $sade($k['baslik']));
+			}
+			foreach (array_slice($c['kartlar'], 0, 1) AS $n => $k)
 			{
 				$m = array_values(array_filter(array_map(fn($x) => trim(preg_replace(['~\{[BK]\d+\|?([^{}]*)\}~u', '~[*`]~', '~^\d+[.)]\s*~'], ['$1', '', ''], (string) $x)), $k['maddeler'])));
 				if (count($m) < 2)
@@ -343,7 +399,7 @@ class Islem
 					continue;
 				}
 				$s = max(1, min(count($c['bolumler']), (int) $k['bolum_sirasi']));
-				$ek['kartlar'][$s][] = $resim($koy(Gorsel::kart($k['baslik'], $m, $k['simge'], $r), $slug . '-' . ($n + 1) . '.webp'), $k['baslik']);
+				$ek['kartlar'][$s][] = $resim($koy(Gorsel::kart($k['baslik'], $m, $k['simge'], $r + 2), $slug . '-' . ($n + 1) . '.webp'), $k['baslik']);
 			}
 		}
 		if (!empty($o->tbKbDosya))

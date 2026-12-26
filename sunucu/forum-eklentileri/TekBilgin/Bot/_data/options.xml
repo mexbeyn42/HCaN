@@ -38,9 +38,9 @@ max=24</edit_format_params>
   </option>
   <option option_id="tbKbUzun" edit_format="radio" data_type="string" advanced="0">
     <default_value>uzun</default_value>
-    <edit_format_params>orta=Orta (600-800 kelime)
-uzun=Uzun (1000-1400 kelime)
-cok=Çok uzun (1500-2000 kelime)</edit_format_params>
+    <edit_format_params>orta=Orta (700-900 kelime)
+uzun=Uzun (1300-1700 kelime)
+cok=Çok uzun (1900-2500 kelime)</edit_format_params>
     <relation group_id="tbBot" display_order="80"/>
   </option>
   <option option_id="tbKbGorsel" edit_format="radio" data_type="string" advanced="0">

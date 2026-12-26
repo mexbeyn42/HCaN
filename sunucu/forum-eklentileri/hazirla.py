@@ -413,7 +413,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbSaatSon', 'spinbox', 'positive_integer', '21', 'min=1\nmax=24', 'Son konu en geç saat', ''),
     ('tbKbSaatler', 'textbox', 'string', '', '', 'Kesin saatler', 'Doluysa yukarıdaki üç ayar yerine bunlar geçerlidir. Örnek: 10:00, 13:30, 19:15'),
     ('tbKbYazar', 'username', 'string', 'CaN', '', 'Konuları açan kullanıcı', 'Bildirim de bu kullanıcıya gelir.'),
-    ('tbKbUzun', 'radio', 'string', 'uzun', 'orta=Orta (600-800 kelime)\nuzun=Uzun (1000-1400 kelime)\ncok=Çok uzun (1500-2000 kelime)', 'Konu uzunluğu', ''),
+    ('tbKbUzun', 'radio', 'string', 'uzun', 'orta=Orta (700-900 kelime)\nuzun=Uzun (1300-1700 kelime)\ncok=Çok uzun (1900-2500 kelime)', 'Konu uzunluğu', ''),
     ('tbKbGorsel', 'radio', 'string', 'cizim', 'cizim=Bot çizsin (ücretsiz)\ngemini=Kapağı Gemini üretsin (ücretli kota ister, olmazsa bot çizer)\nyok=Resim olmasın', 'Görseller', ''),
     ('tbKbDosya', 'onoff', 'boolean', '1', '', 'Gerekli dosyalar konuya yüklensin', "Yalnız GitHub'da açık kaynak lisansıyla yayınlanan araçların resmî son sürümü alınır. Diğerleri resmî bağlantı olarak yazılır."),
     ('tbKbDosyaBoy', 'spinbox', 'positive_integer', '60', 'min=1\nmax=300', 'En büyük dosya (MB)', ''),
@@ -494,7 +494,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020270, '1.2.2'), 'Tema': (1092170, '1.9.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1090070, '1.9.0'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1050070, '1.5.0'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020270, '1.2.2'), 'Tema': (1092170, '1.9.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1100070, '1.10.0'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1050070, '1.5.0'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
