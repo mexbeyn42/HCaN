@@ -126,6 +126,15 @@ class Cihaz
 		}
 	}
 
+	public static function sil(int $uye): void
+	{
+		\XF::db()->delete('xf_tb_cihaz', 'user_id = ?', $uye);
+		if (self::acik())
+		{
+			apcu_delete(["tbch-son:$uye", "tbch:u:$uye"]);
+		}
+	}
+
 	/** [işletim, tarayıcı, ülke] ya da boş; bir gün sunucu belleğinde durur */
 	protected static function sonOku(int $uye): array
 	{

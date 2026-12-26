@@ -47,6 +47,19 @@ class Listener
 		}
 	}
 
+	/** Üyelik silinince son giriş kaydı da silinir */
+	public static function uyeSilindi(\XF\Mvc\Entity\Entity $entity)
+	{
+		try
+		{
+			Cihaz::sil((int) $entity->user_id);
+		}
+		catch (\Throwable $e)
+		{
+			\XF::logException($e, false, 'Tek Tema: ');
+		}
+	}
+
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
 		$dene = function (\Closure $f, $bos)
