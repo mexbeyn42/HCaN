@@ -38,6 +38,8 @@ class Cevap
 		$db->update('xf_job', ['trigger_date' => time() + 150], 'unique_key = ?', "tbAsistan$id");
 		$sure = Gemini::$sure;
 		Gemini::$sure = 30;
+		// Kendi anahtarı varsa Konu Botu'nun günlük hakkından yemez
+		Gemini::$anahtar = trim((string) (\XF::options()->tbAsAnahtar ?? ''));
 		try
 		{
 			[$durum, $bilgi, $ek] = ($is['tur'] === 'denet' ? self::denetle($p) : self::cevapla($p, $is['tur'])) + [2 => []];
@@ -48,6 +50,7 @@ class Cevap
 			[$durum, $bilgi, $ek] = ['hata', mb_substr($e->getMessage(), 0, 300), ['son' => 1]];
 		}
 		Gemini::$sure = $sure;
+		Gemini::$anahtar = '';
 		if ($durum === 'hata' && empty($ek['son']) && $is['deneme'] < 5)
 		{
 			// Yoğunluk, kota ya da bağlantı sorunu: 1, 3, 10, 30, 90 dakika sonra yeniden denenir.

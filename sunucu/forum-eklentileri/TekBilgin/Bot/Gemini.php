@@ -10,6 +10,9 @@ class Gemini
 	/** Bir modelin yanıtı için en çok beklenecek saniye; kısa iş yapan çağıran düşürür */
 	public static $sure = 110;
 
+	/** Çağıran eklentinin kendi anahtarı; boşsa Konu Botu'nun anahtarı kullanılır */
+	public static string $anahtar = '';
+
 	/** @return array{0:?array,1:string} çözülmüş JSON ve hata yazısı */
 	public static function yazi(string $talimat, string $istek, array $sema, array $ek = [], string $model = ''): array
 	{
@@ -80,7 +83,7 @@ class Gemini
 
 	protected static function cagir(string $model, array $g, int $sure): array
 	{
-		$a = trim((string) (\XF::options()->tbKbAnahtar ?? ''));
+		$a = self::$anahtar !== '' ? self::$anahtar : trim((string) (\XF::options()->tbKbAnahtar ?? ''));
 		if ($a === '')
 		{
 			return [0, null, 'Gemini anahtarı girilmemiş'];

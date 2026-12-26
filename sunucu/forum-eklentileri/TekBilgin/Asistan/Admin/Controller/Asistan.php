@@ -37,7 +37,7 @@ class Asistan extends AbstractController
 		return $this->view('TekBilgin\Asistan:Liste', 'tb_asistan', [
 			'liste' => $l, 'durum' => $durum, 'durumlar' => $sekme, 'sayfa' => $sayfa,
 			'toplam' => (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan a $k"),
-			'acik' => !empty($this->options()->tbAsAcik), 'anahtar' => trim((string) ($this->options()->tbKbAnahtar ?? '')) !== '',
+			'acik' => !empty($this->options()->tbAsAcik), 'anahtar' => trim(($this->options()->tbAsAnahtar ?? '') . ($this->options()->tbKbAnahtar ?? '')) !== '',
 		]);
 	}
 

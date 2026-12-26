@@ -2,7 +2,7 @@
 <xf:pageaction><xf:button href="{{ link('options/groups', {'group_id': 'tbAsistan'}) }}" icon="cog">Ayarlar</xf:button></xf:pageaction>
 
 <xf:if is="!$acik"><div class="blockMessage blockMessage--warning">Asistan kapalı. Ayarlardan "Asistan açık olsun" seçeneğini işaretleyin.</div></xf:if>
-<xf:if is="!$anahtar"><div class="blockMessage blockMessage--error">Gemini anahtarı yok. Konu Botu ayarlarındaki anahtar kullanılır.</div></xf:if>
+<xf:if is="!$anahtar"><div class="blockMessage blockMessage--error">Gemini anahtarı yok. Asistan ayarlarından ekleyin.</div></xf:if>
 
 <xf:form action="{{ link('tb-asistan/sor') }}" class="block" ajax="true">
 	<div class="block-container"><div class="block-body">
