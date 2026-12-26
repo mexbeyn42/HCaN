@@ -246,6 +246,17 @@ class Islem
 			return ['asama' => 'atlandi', 'bilgi' => 'Uygun bulunmadı: ' . mb_substr((string) $c['neden'], 0, 300)];
 		}
 		$c['baslik'] = trim(strtr((string) $c['baslik'], ['**' => '', '`' => '']));
+		foreach ($c['bolumler'] AS $n => $b)
+		{
+			// Tablosu ya da listesi boş gelen kısa bölüm yarım kalmış görünür, hiç konmaz
+			$dolu = array_filter($b['parcalar'] ?? [], fn($p) => $p['tur'] === 'tablo' ? !empty($p['satirlar']) : (in_array($p['tur'], ['liste', 'adimlar'], true) ? !empty($p['maddeler']) : trim($p['metin'] ?? '') !== ''));
+			$c['bolumler'][$n]['parcalar'] = array_values($dolu);
+			if (!$dolu || (count($dolu) < count($b['parcalar']) && mb_strlen(Yazar::duzMetin(['bolumler' => [['parcalar' => $dolu]]])) < 700))
+			{
+				unset($c['bolumler'][$n]);
+			}
+		}
+		$c['bolumler'] = array_values($c['bolumler']);
 		$kelime = count(preg_split('~\s+~u', Yazar::duzMetin($c)));
 		if (mb_strlen($c['baslik']) < 12 || $kelime < 350 || empty($c['bolumler']))
 		{
@@ -271,13 +282,13 @@ class Islem
 	/** Güçlü modellerin günlük hakkı bittiyse konu hafif modele yazdırılmaz, hak yenilenene kadar bekler */
 	protected static function bekle(array $is, string $h, int $sn): array
 	{
-		$kota = (bool) preg_match('~kota|429|quota~i', $h);
+		$kota = (bool) preg_match('~429|quota|yoğun|dinleniyor~u', $h);
 		if ($kota && $is['tarih'] < time() - 129600)
 		{
 			return ['asama' => 'atlandi', 'bilgi' => 'Bir buçuk gün boyunca yapay zekâ hakkı açılmadı'];
 		}
 		// Biri yalnız yoğunsa birazdan açılabilir; hepsinin hakkı bittiyse daha seyrek sorulur
-		$sure = !$kota ? $sn : (preg_match('~yoğun|503~u', $h) ? 600 : 2400);
+		$sure = !$kota ? $sn : (preg_match('~yoğun|503|dinleniyor~u', $h) ? 600 : 2400);
 		return ['bekle' => $sure, 'bilgi' => ($kota ? 'Güçlü modeller bekleniyor' : 'Yapay zekâ yanıt vermedi, yeniden denenecek') . " ($h)"] + ($kota ? ['deneme' => (int) $is['deneme']] : []);
 	}
 
@@ -295,6 +306,10 @@ class Islem
 		$say = (int) max(2, ceil($n / 3));
 		$kelime = fn(array $x) => count(preg_split('~\s+~u', Yazar::duzMetin($x)));
 		$once = $kelime($c);
+		if ($once >= self::enAz() + 100)
+		{
+			return ['asama' => 'denetle', 'bilgi' => $once . ' kelime, ' . ($c['_model'] ?? ''), 'veri' => json_encode($v)];
+		}
 		[$y, $h] = Yazar::uzat($c, $v['kaynak'], $bas, $say, (int) round(min($say, $n - $bas) * (self::enAz() + 250) / $n));
 		if (!$y && $is['deneme'] < 3)
 		{
@@ -320,7 +335,7 @@ class Islem
 		}
 		$v['konu'] = $c;
 		$v['uzat'] = $bas + $say;
-		$bitti = $v['uzat'] >= $n || $kelime($c) >= self::enAz() + 300;
+		$bitti = $v['uzat'] >= $n || $kelime($c) >= self::enAz() + 100;
 		if ($bitti && Yazar::ortak(Yazar::duzMetin($c), $v['kaynak']['metin']) > 12)
 		{
 			return self::tekrar($is, $v, 'Metnin bir kısmı kaynakla kelime kelime aynı; bütün cümleleri kendin kur.', 'Genişletilen yazı kaynağa benzedi');
@@ -344,7 +359,7 @@ class Islem
 		[$d, $h] = Yazar::denetle($v['konu'], $v['kaynak'], self::yakin($v['konu']['baslik'], 30));
 		if (!$d)
 		{
-			return ['bekle' => 1200, 'bilgi' => "Denetim için Gemini bekleniyor ($h)"];
+			return ['bekle' => 420, 'bilgi' => "Denetim için yapay zekâ bekleniyor ($h)"];
 		}
 		if (trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']))
 		{

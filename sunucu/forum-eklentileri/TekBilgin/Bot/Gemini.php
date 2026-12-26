@@ -29,7 +29,7 @@ class Gemini
 			$bekle = self::kota($m);
 			if ($bekle > time())
 			{
-				$hata[] = "$m: " . ($bekle - time() < 200 ? 'yoğun' : 'kota dolu');
+				$hata[] = "$m: " . 'dinleniyor';
 				continue;
 			}
 			if (Yedek::mi($m))
@@ -44,6 +44,10 @@ class Gemini
 				if (strpos($h, '429') === 0 || strpos($h, '402') === 0)
 				{
 					self::kota($m, time() + (strpos($h, 'yoğun') !== false ? 150 : 900));
+				}
+				if ($h === 'zaman aşımı')
+				{
+					self::kota($m, time() + 1200);
 				}
 				if (microtime(true) - $bas > 60)
 				{
@@ -81,6 +85,11 @@ class Gemini
 			if ($kod === 429)
 			{
 				self::kota($m, time() + 600);
+			}
+			else if ($h === 'zaman aşımı' && self::$sure >= 60)
+			{
+				// Yoğun model bütün süreyi yer; bir süre atlanır ki sıradaki servise vakit kalsın
+				self::kota($m, time() + 1200);
 			}
 			if (microtime(true) - $bas > 60)
 			{

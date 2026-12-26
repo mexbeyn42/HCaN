@@ -66,6 +66,7 @@ Kurallar:
 - Önemli yerleri **kalın** yaz: her bölümde 2-4 kısa ifade (ayar ya da menü adı, kritik uyarı, elde edilecek sonuç, sayı ve sürüm). Bütün cümleyi ya da paragrafı kalın yapma. Kalın yazı başlıklarda ve kartlarda kullanılmaz.
 - Okura "siz" diye hitap et. Toplam $uzun kelime yaz; bu en önemli kuraldır, kısa yazı yayınlanmaz. Uzunluğu boş sözle değil ayrıntıyla sağla: neden böyle olduğu, farklı marka ve sürümde yerinin nasıl değiştiği, adım tutmazsa ne yapılacağı, somut örnek.
 - Bu konunun kurgusu: {$kur}
+- Tablo koyarsan sutunlar ve satirlar dolu olsun. Emir kipinde '-ınız, -unuz' yerine '-ın, -un' kullan (basınız değil basın). Yazı yarım bitmiş gibi durmasın, son paragraf konuyu toparlasın.
 - {$dil} Gerekirse son paragrafta okura konuyla ilgili tek, içten bir soru sor.
 - Metin içinde yalnız **kalın** ve `kod` işaretleri kullanılabilir. HTML, başka işaret ve düz adres yazma.
 - Dış bağlantı gerekiyorsa kaynaktaki {B1} işaretini cümlenin içine şöyle koy: {B1|bağlantı yazısı}. Forum içi ilgili konu için {K1|bağlantı yazısı}. Yalnız sana verilen numaraları kullan; forum içi bağlantı yalnız gerçekten ilgiliyse, en çok 3.
