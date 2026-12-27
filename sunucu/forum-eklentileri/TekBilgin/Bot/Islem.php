@@ -20,7 +20,13 @@ class Islem
 		$gun = Zaman::dilimler()[0] ?? \XF::$time;
 		$gun = min($gun, \XF::$time) - 3 * 3600;
 		$gecti = $db->fetchPairs("SELECT kaynak_id, COUNT(*) FROM xf_tb_bot_is WHERE tarih > ? AND asama NOT IN ('atlandi', 'hata') GROUP BY kaynak_id", $gun);
-		foreach ($db->fetchAll('SELECT * FROM xf_tb_bot_kaynak WHERE ' . ($kaynakId ? 'kaynak_id = ' . $kaynakId : 'aktif = 1') . ' ORDER BY son_bakis, kaynak_id') AS $k)
+		$kay = $db->fetchAll('SELECT * FROM xf_tb_bot_kaynak WHERE ' . ($kaynakId ? 'kaynak_id = ' . $kaynakId : 'aktif = 1') . ' ORDER BY son_bakis, kaynak_id');
+		// Kaynaklar sırayla gezilince ROM günlük sayısına ulaşamaz: günün geçen kısmına göre geride kaldıysa öne alınır
+		$dl = Zaman::dilimler();
+		$pay = count(array_filter($dl, fn($t) => $t <= \XF::$time)) / max(1, count($dl));
+		$geri = fn($k) => Rom::mi($k['adres']) && $k['gunluk'] && ($gecti[$k['kaynak_id']] ?? 0) < ceil($k['gunluk'] * $pay) ? 0 : 1;
+		usort($kay, fn($a, $b) => $geri($a) <=> $geri($b));
+		foreach ($kay AS $k)
 		{
 			if (!$kaynakId && $k['gunluk'] && ($gecti[$k['kaynak_id']] ?? 0) >= $k['gunluk'])
 			{

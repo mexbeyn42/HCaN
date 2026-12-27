@@ -151,9 +151,10 @@
 Forumda konu başlıkları her listede TEK SATIR, taşan "…" ile biter (`tb_tema.less`); YENi işareti artık başlık bağlantısının değil `.structItem-title`'ın `:after`'ı.
 Blogda da liste, manşet, "Bunu da oku" ve forum kartı başlıkları tek satır (`tema.css`, `yazi.css`); telefonda bölüm etiketi başlıkla aynı satırda.
 
-(49) **Konu Botu: cihaza göre ROM kaynağı (27.12.2026, Bot 1.13.6).** `Bot/Rom.php`, `https://thecustomrom.com/roms` ve altındaki sayfaları okur (kaynak 10). Liste site haritasından: seçili markalar, son 90 günde yenilenen, aynı cihaz 14 günde bir.
+(49) **Konu Botu: cihaza göre ROM kaynağı (27.12.2026, Bot 1.13.7).** `Bot/Rom.php`, `https://thecustomrom.com/roms` ve altındaki sayfaları okur (kaynak 10). Liste site haritasından: seçili markalar, son 90 günde yenilenen, aynı cihaz 14 günde bir.
 - Başlık, bölüm (marka → bölüm), "Rom" ön eki, bilgi tablosu, bölgeye göre yazılım sürümü tablosu ve İndirme bölümü KODLA yazılır; modele bırakılmaz.
 - Yalnız cihaza özel resmî kurulum belgesi olan ROM'a (LineageOS wiki) konu açılır. Ortak rehberli ROM'lar (Evolution X vb.) açılmaz: denemede yanlış komut riski çıktı.
 - `Rom::yanlis`: kaynakta olmayan model/sürüm/komut ya da belgedeki bir yükleme komutunun eksikliği konuyu geri çevirir. `/path/to/…` yer tutucudur, adı fark etmez.
 - Dış bağlantılar cümle içine konmaz (ziyaretçide "giriş yap" kutusu cümleyi böler); hepsi İndirme bölümünde.
 - Android Infotech (kaynak 11) RSS ile okunur, `?paged=N` ile eski yazılara gidilir, başlıktaki "(December 2026)" ve yazının sonundaki yazar kutusu bağlantıları atılır.
+- ROM günde 3 (kullanıcı kararı); `Islem::sec` geride kalan ROM kaynağını öne alır.
