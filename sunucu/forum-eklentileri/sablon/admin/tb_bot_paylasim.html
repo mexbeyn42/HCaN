@@ -1,0 +1,73 @@
+<xf:title>Sosyal Medya</xf:title>
+<xf:pageaction><xf:button href="{{ link('tb-bot') }}" icon="list">Konu Botu</xf:button></xf:pageaction>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Bağlı hesaplar</h2>
+	<xf:foreach loop="$hedefler" value="$h">
+		<div class="tbp-i{{ $h.aktif ? '' : ' tbp-kapali' }}">
+			<div class="tbp-b">{$h.baslik}</div>
+			<div class="tbp-m"><span>{{ $h.aktif ? 'Açık' : 'Kapalı' }}</span><xf:if is="$h.son_gonderim"><xf:date time="{$h.son_gonderim}" /></xf:if><xf:if is="$h.durum"><span>{$h.durum}</span></xf:if></div>
+			<div class="tbp-a">
+				<xf:form action="{{ link('tb-bot/hedef-dene', {'kaynak_id': $h.hedef_id}) }}"><xf:button type="submit" class="button--link">Dene</xf:button></xf:form>
+				<xf:button href="{{ link('tb-bot/hedef-duzenle', {'kaynak_id': $h.hedef_id}) }}" class="button--link" overlay="true">Düzenle</xf:button>
+				<xf:button href="{{ link('tb-bot/hedef-sil', {'kaynak_id': $h.hedef_id}) }}" class="button--link" icon="delete" overlay="true">Sil</xf:button>
+			</div>
+		</div>
+	</xf:foreach>
+	<xf:if is="$hedefler is empty"><div class="block-row">Henüz bağlı hesap yok. Aşağıdan bağladığınızda Konu Botu’nun açtığı her konu kendiliğinden paylaşılır.</div></xf:if>
+</div></div>
+
+<xf:form action="{{ link('tb-bot/buffer') }}" class="block" ajax="true">
+	<div class="block-container">
+		<h2 class="block-header">Pinterest, LinkedIn, Threads, X, Facebook sayfası, Instagram, Bluesky</h2>
+		<div class="block-row">
+			<ol class="tbp-ol">
+				<li><a href="https://login.buffer.com/signup?product=buffer&amp;plan=free" target="_blank" rel="noopener">Buffer</a>’da ücretsiz hesap açın. Kart bilgisi vermeyin, deneme başlatmayın; ücretsiz plan 3 hesap bağlar.</li>
+				<li>Orada sosyal hesaplarınıza “Connect” deyip giriş yapın.</li>
+				<li><a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer ayarlarındaki API sayfasından</a> “New Key” ile bir anahtar alın (izinler seçili gelir, değiştirmeyin) ve bir kez buraya yapıştırın.</li>
+			</ol>
+			<div class="tbp-g"><input type="text" class="input" name="anahtar" dir="ltr" autocomplete="off" aria-label="Buffer anahtarı" placeholder="{{ $buffer ? 'Kayıtlı. Yeni hesap eklediyseniz boş bırakıp yenileyin' : 'Buffer anahtarı' }}" /><xf:button type="submit" class="button--primary" icon="refresh">{{ $buffer ? 'Hesapları yenile' : 'Bağla' }}</xf:button></div>
+		</div>
+	</div>
+</xf:form>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Doğrudan bağlananlar</h2>
+	<div class="block-row tbp-d"><xf:foreach loop="$turler" key="$k" value="$ad"><xf:button href="{{ link('tb-bot/hedef-ekle', null, {'tur': $k}) }}" class="button--link" icon="add" overlay="true">{$ad}</xf:button></xf:foreach></div>
+</div></div>
+
+<div class="block"><div class="block-container" id="tbp">
+	<h2 class="block-header">Tek dokunuşla paylaş</h2>
+	<div class="block-row tbp-m">WhatsApp Durum ve grupları, Facebook grupları, MeWe, Mix ve Tumblr dışarıdan kendiliğinden paylaşıma izin vermiyor. Düğmeye dokunun, uygulama metin hazır açılır; nerede paylaşılacağını orada seçersiniz. WhatsApp’ta Durum ve gruplar aynı listededir.</div>
+	<xf:foreach loop="$konular" value="$k">
+		<div class="tbp-i" data-id="{$k.t.thread_id}">
+			<div class="tbp-b"><a href="{$k.url}" target="_blank">{$k.t.title}</a></div>
+			<div class="tbp-d"><xf:foreach loop="$k.l" key="$ad" value="$u"><a class="tbp-s" href="{$u}" target="_blank" rel="noopener" data-ag="{$ad}">{$ad}</a></xf:foreach><button type="button" class="tbp-s" data-ag="Diğer" data-paylas="{$k.url}" data-baslik="{$k.t.title}" hidden>Telefon menüsü</button></div>
+			<xf:if is="$hedefler is not empty"><div class="tbp-a"><xf:form action="{{ link('tb-bot/hemen', null, {'konu': $k.t.thread_id}) }}"><xf:button type="submit" class="button--link" icon="share">Bağlı hesapların hepsinde paylaş</xf:button></xf:form></div></xf:if>
+		</div>
+	</xf:foreach>
+</div></div>
+
+<style>
+.tbp-i{padding:12px 15px;border-top:1px solid rgba(128,128,128,.22)}.block-header+.tbp-i{border-top:0}.tbp-kapali .tbp-b{opacity:.55}
+.tbp-b{font-size:16px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.tbp-m{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:13px;overflow-wrap:anywhere}
+.tbp-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tbp-a form{margin:0}.tbp-a .button,.tbp-d .button{min-height:38px}
+.tbp-d{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.tbp-s{padding:7px 11px;border:1px solid rgba(128,128,128,.45);border-radius:4px;background:none;color:inherit;font:600 13px/1.2 inherit;cursor:pointer}.tbp-s:hover{text-decoration:none;border-color:#1f73b7}.tbp-s.is-ok{border-color:#1b7a2b;background:rgba(27,122,43,.13)}.tbp-s.is-ok:after{content:' ✓'}
+.tbp-ol{margin:0 0 12px;padding-left:20px;line-height:1.6}.tbp-g{display:flex;gap:8px;flex-wrap:wrap}.tbp-g .input{flex:1 1 220px}
+</style>
+<xf:js>
+(function(){
+	var k = document.getElementById('tbp'), s = {}
+	try { s = JSON.parse(localStorage.getItem('tbPaylas')) || {} } catch (e) {}
+	k.querySelectorAll('.tbp-s').forEach(function(b){
+		var a = b.closest('[data-id]').dataset.id + b.dataset.ag
+		if (s[a]) b.classList.add('is-ok')
+		if (b.dataset.paylas) { b.hidden = !navigator.share }
+		b.addEventListener('click', function(){
+			if (b.dataset.paylas) navigator.share({ title: b.dataset.baslik, text: b.dataset.baslik, url: b.dataset.paylas }).catch(function(){})
+			b.classList.add('is-ok'); s[a] = 1
+			try { localStorage.setItem('tbPaylas', JSON.stringify(Object.fromEntries(Object.entries(s).slice(-400)))) } catch (e) {}
+		})
+	})
+})()
+</xf:js>

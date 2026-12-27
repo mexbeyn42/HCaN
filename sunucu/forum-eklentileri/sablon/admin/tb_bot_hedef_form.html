@@ -1,12 +1,16 @@
-<xf:title>{{ $h.isInsert() ? 'Hedef ekle: ' . $turAd : 'Hedefi düzenle: ' . $h.baslik }}</xf:title>
-<xf:form action="{{ link('tb-bot/hedef-kaydet', $h) }}" class="block" ajax="true">
+<xf:title>{{ $h.isInsert() ? 'Hesap ekle: ' . $turAd : $h.baslik }}</xf:title>
+<xf:form action="{{ link('tb-bot/hedef-kaydet', {'kaynak_id': $h.hedef_id}) }}" class="block" ajax="true">
 	<div class="block-container"><div class="block-body">
 		<xf:hiddenval name="tur" value="{$h.tur}" />
-		<xf:textboxrow name="baslik" value="{$h.baslik}" maxlength="80" label="Ad" explain="Listede görünür. Boşsa tür adı kullanılır." />
+		<xf:if is="$nasil"><xf:inforow>{$nasil}</xf:inforow></xf:if>
 		<xf:foreach loop="$alanlar" value="$alan">
-			<xf:textboxrow name="ayar[{$alan.ad}]" value="{$alan.deger}" dir="ltr" label="{$alan.etiket}" autocomplete="off" />
+			<xf:textboxrow name="ayar[{$alan.ad}]" value="{$alan.deger}" dir="ltr" label="{$alan.etiket}" placeholder="{$alan.yer}" autocomplete="off" />
 		</xf:foreach>
-		<xf:checkboxrow><xf:option name="aktif" selected="{$h.aktif}" label="Hedef açık" /></xf:checkboxrow>
+		<xf:if is="$panolar is not empty">
+			<xf:selectrow name="ayar[pano]" value="{$pano}" label="Pinterest panosu" explain="Konular bu panoya eklenir."><xf:options source="$panolar" /></xf:selectrow>
+		</xf:if>
+		<xf:textboxrow name="baslik" value="{$h.baslik}" maxlength="80" label="Ad" explain="Listede görünür, boş kalabilir." />
+		<xf:checkboxrow><xf:option name="aktif" value="1" selected="{$h.aktif}" label="Yeni konular burada paylaşılsın" /></xf:checkboxrow>
 	</div>
 	<xf:submitrow icon="save" />
 	</div>

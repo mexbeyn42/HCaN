@@ -10,14 +10,18 @@ class Gonderici
 	/** @return array{0:bool,1:string} başarı ve kısa açıklama */
 	public static function gonder(string $tur, array $a, Thread $t): array
 	{
-		$m = Paylasim::metin($t, $tur === 'x' ? 270 : ($tur === 'bluesky' ? 290 : 2000));
 		try
 		{
+			if ($tur === 'buffer')
+			{
+				return Buffer::gonder($a, $t);
+			}
+			$m = Paylasim::metin($t, $tur === 'bluesky' ? 290 : ($tur === 'mastodon' ? 480 : 2000), $tur !== 'bluesky');
 			return self::$tur($a, $t, $m);
 		}
 		catch (\Throwable $e)
 		{
-			return [false, mb_substr($e->getMessage(), 0, 160)];
+			return [false, mb_substr(str_replace(array_filter([$a['jeton'] ?? '', $a['sifre'] ?? '', $a['webhook'] ?? '']), '***', $e->getMessage()), 0, 160)];
 		}
 	}
 
@@ -37,7 +41,7 @@ class Gonderici
 			[$k, $b] = self::istek('POST', "https://api.telegram.org/bot$jeton/sendPhoto", ['multipart' => [
 				['name' => 'chat_id', 'contents' => $kanal],
 				['name' => 'caption', 'contents' => mb_substr($m['baslik'] . "\n\n" . $m['ozet'], 0, 1000) . "\n" . $m['url']],
-				['name' => 'photo', 'contents' => fopen($kapak, 'r'), 'filename' => 'kapak.webp'],
+				['name' => 'photo', 'contents' => fopen($kapak, 'r'), 'filename' => 'kapak.jpg'],
 			]]);
 		}
 		else
@@ -52,15 +56,6 @@ class Gonderici
 	{
 		[$k, $b] = self::istek('POST', trim($a['webhook'] ?? ''), ['json' => ['content' => $m['baslik'] . "\n" . $m['url'], 'embeds' => [['title' => $m['baslik'], 'description' => $m['ozet'], 'url' => $m['url']]]]]);
 		return $k >= 200 && $k < 300 ? [true, 'gönderildi'] : [false, "HTTP $k"];
-	}
-
-	protected static function webhook(array $a, Thread $t, array $m): array
-	{
-		[$k, $b] = self::istek('POST', trim($a['webhook'] ?? ''), ['json' => [
-			'baslik' => $m['baslik'], 'ozet' => $m['ozet'], 'url' => $m['url'], 'metin' => $m['metin'],
-			'etiketler' => $m['etiket'], 'bolum' => $t->Forum ? $t->Forum->title : '', 'gorsel' => self::kapakUrl($t),
-		]]);
-		return $k >= 200 && $k < 300 ? [true, "HTTP $k"] : [false, "HTTP $k"];
 	}
 
 	protected static function mastodon(array $a, Thread $t, array $m): array
@@ -85,7 +80,7 @@ class Gonderici
 		$thumb = null;
 		if ($kapak && filesize($kapak) < 976560)
 		{
-			[$ck, $cb] = self::istek('POST', "$pds/xrpc/com.atproto.repo.uploadBlob", ['headers' => ['Authorization' => 'Bearer ' . $o['accessJwt'], 'Content-Type' => 'image/webp'], 'body' => file_get_contents($kapak)]);
+			[$ck, $cb] = self::istek('POST', "$pds/xrpc/com.atproto.repo.uploadBlob", ['headers' => ['Authorization' => 'Bearer ' . $o['accessJwt'], 'Content-Type' => 'image/jpeg'], 'body' => file_get_contents($kapak)]);
 			$cj = json_decode($cb, true);
 			$thumb = $cj['blob'] ?? null;
 		}
@@ -94,35 +89,23 @@ class Gonderici
 		return $k2 >= 200 && $k2 < 300 ? [true, 'gönderildi'] : [false, mb_substr(json_decode($b2, true)['message'] ?? "HTTP $k2", 0, 150)];
 	}
 
-	protected static function facebook(array $a, Thread $t, array $m): array
+	/** Botun eklendiği son grup ya da kanal. @return array{0:string,1:string} kimlik ve ad */
+	public static function telegramBul(string $jeton): array
 	{
-		$sayfa = trim($a['sayfa'] ?? '');
-		$jeton = trim($a['jeton'] ?? '');
-		[$k, $b] = self::istek('POST', "https://graph.facebook.com/v21.0/$sayfa/feed", ['form_params' => ['message' => $m['baslik'] . "\n\n" . $m['ozet'], 'link' => $m['url'], 'access_token' => $jeton]]);
+		[$k, $b] = self::istek('GET', "https://api.telegram.org/bot$jeton/getUpdates", []);
 		$j = json_decode($b, true);
-		return !empty($j['id']) ? [true, 'gönderildi'] : [false, mb_substr($j['error']['message'] ?? "HTTP $k", 0, 150)];
-	}
-
-	protected static function x(array $a, Thread $t, array $m): array
-	{
-		$url = 'https://api.twitter.com/2/tweets';
-		$oauth = [
-			'oauth_consumer_key' => trim($a['anahtar'] ?? ''), 'oauth_nonce' => bin2hex(random_bytes(16)),
-			'oauth_signature_method' => 'HMAC-SHA1', 'oauth_timestamp' => (string) time(),
-			'oauth_token' => trim($a['jeton'] ?? ''), 'oauth_version' => '1.0',
-		];
-		ksort($oauth);
-		$taban = 'POST&' . rawurlencode($url) . '&' . rawurlencode(http_build_query($oauth, '', '&', PHP_QUERY_RFC3986));
-		$anahtar = rawurlencode(trim($a['gizli'] ?? '')) . '&' . rawurlencode(trim($a['jeton_gizli'] ?? ''));
-		$oauth['oauth_signature'] = base64_encode(hash_hmac('sha1', $taban, $anahtar, true));
-		$bas = 'OAuth ' . implode(', ', array_map(fn($k, $v) => $k . '="' . rawurlencode($v) . '"', array_keys($oauth), $oauth));
-		[$k, $b] = self::istek('POST', $url, ['headers' => ['Authorization' => $bas, 'Content-Type' => 'application/json'], 'body' => json_encode(['text' => $m['metin']])]);
-		return $k >= 200 && $k < 300 ? [true, 'gönderildi'] : [false, mb_substr(json_decode($b, true)['detail'] ?? json_decode($b, true)['title'] ?? "HTTP $k", 0, 150)];
-	}
-
-	protected static function kapakUrl(Thread $t): string
-	{
-		$a = $t->FirstPost ? $t->FirstPost->Attachments->first() : null;
-		return $a ? \XF::app()->router('public')->buildLink('canonical:attachments', $a) : '';
+		if (empty($j['ok']))
+		{
+			throw new \RuntimeException('Telegram bu bot anahtarını kabul etmedi.');
+		}
+		foreach (array_reverse($j['result'] ?? []) AS $x)
+		{
+			$c = ($x['message'] ?? $x['my_chat_member'] ?? $x['channel_post'] ?? [])['chat'] ?? [];
+			if (in_array($c['type'] ?? '', ['group', 'supergroup', 'channel'], true))
+			{
+				return [(string) $c['id'], (string) ($c['title'] ?? '')];
+			}
+		}
+		throw new \RuntimeException('Bot henüz bir grupta görünmüyor. Botu gruba ekleyin, yönetici yapın, gruba bir mesaj yazın ve yeniden kaydedin.');
 	}
 }

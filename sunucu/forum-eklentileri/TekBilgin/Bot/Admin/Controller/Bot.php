@@ -82,8 +82,6 @@ class Bot extends AbstractController
 			'acik' => !empty($this->options()->tbKbAcik),
 			'onay' => ($this->options()->tbKbYayin ?? 'onay') !== 'otomatik',
 			'anahtar' => trim((string) $this->options()->tbKbAnahtar) !== '',
-			'hedefler' => $this->finder('TekBilgin\\Bot:Hedef')->order(['sira', 'hedef_id'])->fetch(),
-			'payAcik' => !empty($this->options()->tbPayAcik),
 		]);
 	}
 
@@ -278,6 +276,18 @@ class Bot extends AbstractController
 		return $this->redirect($this->buildLink('tb-bot'), "$n kayıt silindi.");
 	}
 
+	/** Silinen listesini tamamen boşaltır */
+	public function actionBosalt()
+	{
+		$k = self::SUZ['silinen'][1] . " AND i.asama NOT IN ('onayda', 'yaz', 'denetle', 'yayinla')";
+		if (!$this->isPost())
+		{
+			return $this->view('TekBilgin\Bot:Bosalt', 'tb_bot_sil', ['bosalt' => 1, 'hepsi' => (int) $this->app->db()->fetchOne("SELECT COUNT(*) FROM xf_tb_bot_is i LEFT JOIN xf_thread t ON t.thread_id = i.thread_id AND i.thread_id > 0 WHERE $k")]);
+		}
+		$n = Islem::bosalt($k);
+		return $this->redirect($this->buildLink('tb-bot'), "$n kayıt tamamen silindi.");
+	}
+
 	public function actionGeriAl(ParameterBag $params)
 	{
 		$this->assertPostOnly();
@@ -338,9 +348,56 @@ class Bot extends AbstractController
 
 	// ---- Paylaşım hedefleri ----
 
-	public function actionHedefler()
+	public function actionPaylasim()
 	{
-		return $this->redirect($this->buildLink('tb-bot') . '#paylasim');
+		$misafir = $this->repository('XF:User')->getGuestUser();
+		$konular = [];
+		foreach ($this->finder('XF:Thread')->with(['Forum', 'Forum.Node', 'FirstPost'])->where('discussion_state', 'visible')->where('discussion_type', '<>', 'redirect')->order('post_date', 'desc')->limit(25)->fetch() AS $t)
+		{
+			if (count($konular) < 12 && \XF::asVisitor($misafir, fn() => $t->canView()))
+			{
+				$konular[] = ['t' => $t] + \TekBilgin\Bot\Paylasim::dokun($t);
+			}
+		}
+		$h = $this->finder('TekBilgin\Bot:Hedef')->order(['sira', 'hedef_id'])->fetch();
+		return $this->view('TekBilgin\Bot:Paylasim', 'tb_bot_paylasim', ['hedefler' => $h, 'buffer' => $h->filter(fn($x) => $x->tur === 'buffer')->count(), 'konular' => $konular, 'turler' => array_map(fn($t) => $t[0], \TekBilgin\Bot\Paylasim::TUR)]);
+	}
+
+	/** Buffer anahtarı girilir ya da bağlı hesaplar yenilenir */
+	public function actionBuffer()
+	{
+		$this->assertPostOnly();
+		$a = trim($this->filter('anahtar', 'str'));
+		if ($a === '' && ($e = $this->finder('TekBilgin\Bot:Hedef')->where('tur', 'buffer')->fetchOne()))
+		{
+			$a = $e->ayar['jeton'] ?? '';
+		}
+		if ($a === '')
+		{
+			return $this->error('Buffer anahtarını yapıştırın.');
+		}
+		try
+		{
+			$n = \TekBilgin\Bot\Buffer::esitle($a);
+		}
+		catch (\Throwable $e)
+		{
+			return $this->error(str_replace($a, '***', $e->getMessage()));
+		}
+		return $n ? $this->redirect($this->buildLink('tb-bot/paylasim'), "$n hesap bağlandı.") : $this->error('Anahtar doğru, ama Buffer’da bağlı hesap yok. Önce Buffer’da hesaplarınızı bağlayın.');
+	}
+
+	/** Seçilen konuyu bağlı bütün hesaplarda paylaşır */
+	public function actionHemen()
+	{
+		$this->assertPostOnly();
+		$t = $this->assertRecordExists('XF:Thread', $this->filter('konu', 'uint'));
+		if (!\TekBilgin\Bot\Paylasim::hedefler())
+		{
+			return $this->error('Önce bir hesap bağlayın.');
+		}
+		\TekBilgin\Bot\Paylasim::enqueue($t->thread_id);
+		return $this->redirect($this->buildLink('tb-bot/paylasim'), 'Paylaşılıyor. Sonuç hesapların altında görünür.');
 	}
 
 	public function actionHedefEkle()
@@ -362,12 +419,15 @@ class Bot extends AbstractController
 
 	protected function hedefForm(\TekBilgin\Bot\Entity\Hedef $h)
 	{
+		$tur = \TekBilgin\Bot\Paylasim::TUR[$h->tur] ?? ['Buffer hesabı', [], ''];
 		$alanlar = [];
-		foreach (\TekBilgin\Bot\Paylasim::TUR[$h->tur][1] AS $ad => $etiket)
+		foreach ($tur[1] AS $ad => $etiket)
 		{
-			$alanlar[] = ['ad' => $ad, 'etiket' => $etiket, 'deger' => (string) ($h->ayar[$ad] ?? '')];
+			// Kayıtlı anahtar sayfaya geri yazılmaz; boş bırakılırsa değişmez
+			$gizli = in_array($ad, ['jeton', 'sifre', 'webhook'], true);
+			$alanlar[] = ['ad' => $ad, 'etiket' => $etiket, 'deger' => $gizli ? '' : (string) ($h->ayar[$ad] ?? ''), 'yer' => $gizli && !empty($h->ayar[$ad]) ? 'Kayıtlı, değiştirmeyecekseniz boş bırakın' : ''];
 		}
-		return $this->view('TekBilgin\Bot:HedefForm', 'tb_bot_hedef_form', ['h' => $h, 'alanlar' => $alanlar, 'turAd' => \TekBilgin\Bot\Paylasim::TUR[$h->tur][0]]);
+		return $this->view('TekBilgin\Bot:HedefForm', 'tb_bot_hedef_form', ['h' => $h, 'alanlar' => $alanlar, 'turAd' => $tur[0], 'nasil' => $tur[2], 'panolar' => $h->ayar['panolar'] ?? [], 'pano' => $h->ayar['pano'] ?? '']);
 	}
 
 	public function actionHedefKaydet(ParameterBag $params)
@@ -378,27 +438,46 @@ class Bot extends AbstractController
 		{
 			$h->tur = $this->filter('tur', 'str');
 		}
-		if (!isset(\TekBilgin\Bot\Paylasim::TUR[$h->tur]))
+		$tur = \TekBilgin\Bot\Paylasim::TUR[$h->tur] ?? null;
+		if (!$tur && ($h->tur !== 'buffer' || $h->isInsert()))
 		{
-			return $this->error('Bilinmeyen hedef türü.');
+			return $this->error('Bilinmeyen hesap türü.');
 		}
 		$g = $this->filter(['baslik' => 'str', 'aktif' => 'bool', 'ayar' => 'array-str']);
-		$ayar = [];
-		foreach (array_keys(\TekBilgin\Bot\Paylasim::TUR[$h->tur][1]) AS $k)
+		$ayar = $h->ayar;
+		foreach ($tur ? array_keys($tur[1]) : ['pano'] AS $k)
 		{
-			$ayar[$k] = trim((string) ($g['ayar'][$k] ?? ''));
+			$y = trim((string) ($g['ayar'][$k] ?? ''));
+			$ayar[$k] = $y === '' && $k !== 'kanal' ? ($ayar[$k] ?? '') : $y;
+			if ($ayar[$k] === '' && !in_array($k, ['kanal', 'pano'], true))
+			{
+				return $this->error($tur[1][$k] . ' boş bırakılamaz.');
+			}
 		}
-		$h->baslik = $g['baslik'] ?: \TekBilgin\Bot\Paylasim::TUR[$h->tur][0];
+		$ad = $tur[0] ?? 'Buffer';
+		if ($h->tur === 'telegram' && $ayar['kanal'] === '')
+		{
+			try
+			{
+				[$ayar['kanal'], $grup] = \TekBilgin\Bot\Gonderici::telegramBul($ayar['jeton']);
+				$ad = 'Telegram: ' . $grup;
+			}
+			catch (\Throwable $e)
+			{
+				return $this->error(str_replace($ayar['jeton'], '***', $e->getMessage()));
+			}
+		}
+		$h->baslik = mb_substr($g['baslik'] ?: $ad, 0, 80);
 		$h->aktif = $g['aktif'];
 		$h->ayar = $ayar;
 		$h->save();
-		return $this->redirect($this->buildLink('tb-bot') . '#paylasim');
+		return $this->redirect($this->buildLink('tb-bot/paylasim'));
 	}
 
 	public function actionHedefSil(ParameterBag $params)
 	{
 		$h = $this->hedef($params);
-		return $this->plugin('XF:Delete')->actionDelete($h, $this->buildLink('tb-bot/hedef-sil', $h), $this->buildLink('tb-bot/hedef-duzenle', $h), $this->buildLink('tb-bot') . '#paylasim', $h->baslik ?: $h->ad);
+		return $this->plugin('XF:Delete')->actionDelete($h, $this->buildLink('tb-bot/hedef-sil', $h), $this->buildLink('tb-bot/hedef-duzenle', $h), $this->buildLink('tb-bot/paylasim'), $h->baslik ?: $h->ad);
 	}
 
 	public function actionHedefToggle()
@@ -417,7 +496,7 @@ class Bot extends AbstractController
 		}
 		[$ok, $not] = \TekBilgin\Bot\Gonderici::gonder($h->tur, $h->ayar, $t);
 		$h->fastUpdate('durum', ($ok ? 'Deneme tamam' : 'Deneme hatası') . ($not ? ": $not" : ''));
-		return $this->redirect($this->buildLink('tb-bot') . '#paylasim', $ok ? 'Deneme gönderimi yapıldı: ' . $t->title : 'Hata: ' . $not);
+		return $this->redirect($this->buildLink('tb-bot/paylasim'), $ok ? 'Deneme gönderimi yapıldı: ' . $t->title : 'Hata: ' . $not);
 	}
 
 	protected function hedef(ParameterBag $params): \TekBilgin\Bot\Entity\Hedef

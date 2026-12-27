@@ -405,9 +405,9 @@ E.update({
    rota=[('public', 'yonlendirme', '', 'TekBilgin\\Baglanti:Git', 'forums')], nav=[]),
 })
 E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Gemini ile sıfırdan Türkçe konu yazar, kapak ve özet görsellerini çizer, konuyu doğru bölüme açar. Onaylı ya da kendiliğinden yayın.', simge='fa-robot', renk=('pen-line', '#0f766e'),
-  sab=['alert_user_tb_bot_onay.html', 'alert_thread_tb_bot_yayin.html', 'push_user_tb_bot_onay.html', 'push_thread_tb_bot_yayin.html'], asab=['tb_bot_yonet.html', 'tb_bot_kaynak.html', 'tb_bot_onizle.html', 'tb_bot_sil.html', 'tb_bot_bolum.html', 'tb_bot_ver.html', 'tb_bot_hedef_tur.html', 'tb_bot_hedef_form.html'],
+  sab=['alert_user_tb_bot_onay.html', 'alert_thread_tb_bot_yayin.html', 'push_user_tb_bot_onay.html', 'push_thread_tb_bot_yayin.html'], asab=['tb_bot_yonet.html', 'tb_bot_kaynak.html', 'tb_bot_onizle.html', 'tb_bot_sil.html', 'tb_bot_bolum.html', 'tb_bot_ver.html', 'tb_bot_hedef_tur.html', 'tb_bot_hedef_form.html', 'tb_bot_paylasim.html'],
   uz=[('XF\\Service\\Thread\\ApproverService', 'TekBilgin\\Bot\\XF\\Service\\Thread\\ApproverService')], cron=('tbBot', 'TekBilgin\\Bot\\Cron', 'bak', list(range(3, 60, 5))),
-  rota=[('admin', 'tb-bot', ':int<kaynak_id,baslik>/', 'TekBilgin\\Bot:Bot', 'tbBot')], nav=[('tbBot', 'content', 15, 'tb-bot', 'fa-robot', 'option', 'Konu Botu')],
+  rota=[('admin', 'tb-bot', ':int<kaynak_id,baslik>/', 'TekBilgin\\Bot:Bot', 'tbBot')], nav=[('tbBot', 'content', 15, 'tb-bot', 'fa-robot', 'option', 'Konu Botu'), ('tbPaylas', 'content', 16, 'tb-bot/paylasim', 'fa-share-alt', 'option', 'Sosyal Medya')],
   ayar=[('tbKbAcik', 'onoff', 'boolean', '0', '', 'Bot açık olsun', 'Kapalıyken yalnız "Şimdi bir konu hazırla" düğmesi çalışır.'),
     ('tbKbYayin', 'radio', 'string', 'onay', 'onay=Önce ben onaylayayım (bildirim gelir)\notomatik=Kendiliğinden yayınlansın', 'Yayın', 'Onayda bekleyen konuyu yalnız yöneticiler görür. Konuyu açıp "Onayla" düğmesine basınca yayınlanır.'),
     ('tbKbGunluk', 'spinbox', 'positive_integer', '5', 'min=1\nmax=24', 'Günde kaç konu', ''),
@@ -430,8 +430,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbZai', 'textbox', 'string', '', '', 'Z.ai anahtarı', 'Ücretsiz: z.ai/manage-apikey/apikey-list. Yalnız ücretsiz GLM-4.7-Flash modeli çağrılır.'),
     ('tbKbCloudflare', 'textbox', 'string', '', '', 'Cloudflare hesap kimliği ve anahtarı', 'Araya virgül koyun: hesap kimliği, anahtar. Hakkı yalnız Bilgin kullanır. Ücretsiz planda günlük hak dolunca istek reddedilir, ücret yazmaz.'),
     ('tbKbGroq', 'textbox', 'string', '', '', 'Groq anahtarı', 'Ücretsiz: console.groq.com/keys. Kısa işlerde kullanılır; uzun konu yazmaya hakkı yetmez.'),
-    ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', ''),
-    ('tbPayAcik', 'onoff', 'boolean', '0', '', 'Yayınlanan konuları sosyal medyada paylaş', 'Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.')])
+    ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', '')])
 E['Backlink'] = dict(ad='Tek Backlink', ac='Siteye bağlantı alınabilecek kaynaklar, hazır metinler ve alınan bağlantıların takibi. Bağlantının durup durmadığını ve dofollow olup olmadığını haftada bir kendisi denetler, ziyaretçi yollayan siteleri bulur.', simge='fa-link', renk=('milestone', '#7c3aed'),
   asab=['tb_backlink_yonet.html', 'tb_backlink_form.html'], cron=('tbBacklink', 'TekBilgin\\Backlink\\Cron', 'saat', 17),
   rota=[('admin', 'tb-backlink', ':int<site_id,ad>/', 'TekBilgin\\Backlink:Backlink', 'tbBacklink')], nav=[('tbBacklink', 'content', 16, 'tb-backlink', 'fa-link', 'option', 'Backlink Takibi')],
@@ -501,7 +500,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1100670, '1.10.6'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1130870, '1.13.8'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1060570, '1.6.5'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1100670, '1.10.6'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150170, '1.15.1'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1060570, '1.6.5'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

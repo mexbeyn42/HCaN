@@ -112,8 +112,4 @@ max=3650</edit_format_params>
     <default_value>gemini-3.1-flash-image</default_value>
     <relation group_id="tbBot" display_order="230"/>
   </option>
-  <option option_id="tbPayAcik" edit_format="onoff" data_type="boolean" advanced="0">
-    <default_value>0</default_value>
-    <relation group_id="tbBot" display_order="240"/>
-  </option>
 </options>

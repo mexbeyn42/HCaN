@@ -17,6 +17,8 @@ class Islem
 		$db = \XF::db();
 		// Silinen taslak yedi gün geri alınabilir, sonra metni atılır
 		$db->update('xf_tb_bot_is', ['veri' => null], "(asama = 'reddedildi' OR (kaynak_id = 0 AND asama IN ('atlandi', 'hata'))) AND veri IS NOT NULL AND tarih < ?", \XF::$time - 7 * 86400);
+		// Yazıldıktan sonra benzeri çıkan konu listede birikmez, ertesi gün kendiliğinden silinir
+		self::bosalt("i.asama = 'atlandi' AND i.thread_id = 0 AND i.bilgi LIKE 'Forumda %' AND i.tarih < ". (\XF::$time - 86400));
 		$gun = Zaman::dilimler()[0] ?? \XF::$time;
 		$gun = min($gun, \XF::$time) - 3 * 3600;
 		$gecti = $db->fetchPairs("SELECT kaynak_id, COUNT(*) FROM xf_tb_bot_is WHERE tarih > ? AND asama NOT IN ('atlandi', 'hata') GROUP BY kaynak_id", $gun);
@@ -40,7 +42,7 @@ class Islem
 			if (Motor::mi($k['adres']))
 			{
 				[$x, $durum, $sira] = Motor::sec($k);
-				$x && $db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => md5($x['adres']), 'kaynak_baslik' => $x['baslik'], 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => '[]']);
+				$x && $db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => md5($x['adres']), 'kaynak_baslik' => $x['baslik'], 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => '{"bak":1}']);
 				$id = $x ? (int) $db->lastInsertId() : 0;
 				$db->update('xf_tb_bot_kaynak', ['alt_sira' => $sira % 10000, 'son_bakis' => \XF::$time, 'durum' => $durum], 'kaynak_id = ?', $k['kaynak_id']);
 				if ($id)
@@ -116,14 +118,26 @@ class Islem
 					}
 				}
 				$oz = array_map(fn($x) => md5($x['adres']), $l);
-				$var = $db->fetchAllColumn('SELECT adres_ozet FROM xf_tb_bot_is WHERE adres_ozet IN (' . $db->quote($oz) . ')');
+				$var = self::gorulen($oz);
+				$aday = [];
 				foreach ($l AS $n => $x)
 				{
-					if (in_array($oz[$n], $var, true) || preg_match(Oku::YASAK, $x['baslik']))
+					if (!in_array($oz[$n], $var, true) && !preg_match(Oku::YASAK, $x['baslik']) && count($aday) < 10)
 					{
-						continue;
+						$aday[$oz[$n]] = $x;
 					}
-					$db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => $oz[$n], 'kaynak_baslik' => mb_substr($x['baslik'], 0, 250), 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => json_encode(['wp' => $x['wp']])]);
+				}
+				// Yapay zekâya konu yazdırmadan önce forumda var mı diye bakılır (ROM'larda cihaz ve sürüm ayrıca karşılaştırılır)
+				if ($aday && !Rom::mi($k['adres']))
+				{
+					$ayni = self::forumda(array_map(fn($x) => $x['baslik'], $aday));
+					self::gor(array_keys($ayni));
+					$aday = array_diff_key($aday, $ayni);
+					$durum = $aday ? $durum : 'Yeni yazıların konusu forumda zaten var';
+				}
+				foreach ($aday AS $h => $x)
+				{
+					$db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => $h, 'kaynak_baslik' => mb_substr($x['baslik'], 0, 250), 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => json_encode(['wp' => $x['wp'], 'bak' => 1])]);
 					$id = (int) $db->lastInsertId();
 					$durum = 'Çalışıyor';
 					break;
@@ -176,7 +190,11 @@ class Islem
 		{
 			return 'Bu konu botun almadığı konulardan (hesap kilidi aşma, kırık yazılım, kampanya gibi).';
 		}
-		$db->insert('xf_tb_bot_is', ['kaynak_id' => 0, 'adres' => mb_substr($adres, 0, 500), 'adres_ozet' => $oz, 'kaynak_baslik' => mb_substr($baslik ?: 'Elle verilen yazı', 0, 250), 'tarih' => \XF::$time, 'veri' => json_encode(['kaynak' => $k, 'bolum' => $bolum])]);
+		if ($a = self::forumda([$baslik]))
+		{
+			return 'Forumda bu konu zaten var: ' . $a[0];
+		}
+		$db->insert('xf_tb_bot_is', ['kaynak_id' => 0, 'adres' => mb_substr($adres, 0, 500), 'adres_ozet' => $oz, 'kaynak_baslik' => mb_substr($baslik ?: 'Elle verilen yazı', 0, 250), 'tarih' => \XF::$time, 'veri' => json_encode(['kaynak' => $k, 'bolum' => $bolum, 'bak' => 1])]);
 		return (int) $db->lastInsertId();
 	}
 
@@ -220,6 +238,15 @@ class Islem
 
 	protected static function yaz(array $is, array $v): array
 	{
+		if (empty($v['bak']) && empty($v['konu']) && !Rom::mi($is['adres']))
+		{
+			if ($a = self::forumda([$is['kaynak_baslik']]))
+			{
+				return ['asama' => 'atlandi', 'bilgi' => 'Forumda aynı konu var: ' . mb_substr($a[0], 0, 200)];
+			}
+			$v['bak'] = 1;
+			\XF::db()->update('xf_tb_bot_is', ['veri' => json_encode($v)], 'is_id = ?', $is['is_id']);
+		}
 		if (empty($v['kaynak']))
 		{
 			$v['kaynak'] = Motor::mi($is['adres']) ? Motor::derle($is['kaynak_baslik']) : Oku::yazi($is['adres'], (int) ($v['wp'] ?? 0));
@@ -619,6 +646,78 @@ class Islem
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * Konu yazılmadan önce adaylar forumla karşılaştırılır. Önce söz karşılaştırması yapılır (hiç hak harcamaz),
+	 * kalanlar için hafif modele tek kısa soru gider; güçlü modellerin konu yazma hakkına dokunulmaz.
+	 * @param string[] $aday anahtar => başlık  @return string[] forumda olanlar: anahtar => forumdaki başlık
+	 */
+	public static function forumda(array $aday): array
+	{
+		$var = [];
+		foreach ($aday AS $n => $b)
+		{
+			if ($a = self::ayni($b))
+			{
+				$var[$n] = $a;
+			}
+		}
+		$kalan = array_diff_key($aday, $var);
+		$l = array_column(array_slice(self::basliklar(), 0, 2500), 'title');
+		if (!$kalan || !$l)
+		{
+			return $var;
+		}
+		$no = array_keys($kalan);
+		foreach (Yazar::ayni(array_values($kalan), $l) AS $i => $f)
+		{
+			if (isset($no[$i], $l[$f]))
+			{
+				$var[$no[$i]] = $l[$f];
+			}
+		}
+		return $var;
+	}
+
+	/** Daha önce alınmış ya da silinmiş yazıların özetleri */
+	public static function gorulen(array $oz): array
+	{
+		$db = \XF::db();
+		$q = $db->quote($oz);
+		return $oz ? $db->fetchAllColumn("SELECT adres_ozet FROM xf_tb_bot_is WHERE adres_ozet IN ($q) UNION SELECT ozet FROM xf_tb_bot_gor WHERE ozet IN ($q)") : [];
+	}
+
+	/** Yazının yalnız 32 harflik özeti saklanır; bot aynı yazıyı bir daha almaz */
+	public static function gor(array $oz): void
+	{
+		foreach ($oz AS $o)
+		{
+			\XF::db()->query('INSERT IGNORE INTO xf_tb_bot_gor (ozet, tarih) VALUES (?, ?)', [$o, \XF::$time]);
+		}
+	}
+
+	/** Koşula uyan kayıtları tamamen siler. @return int silinen sayısı */
+	public static function bosalt(string $kosul): int
+	{
+		$db = \XF::db();
+		$l = $db->fetchPairs("SELECT i.is_id, i.adres_ozet FROM xf_tb_bot_is i LEFT JOIN xf_thread t ON t.thread_id = i.thread_id AND i.thread_id > 0 WHERE $kosul");
+		if (!$l)
+		{
+			return 0;
+		}
+		self::gor(array_values($l));
+		return $db->delete('xf_tb_bot_is', 'is_id IN (' . $db->quote(array_keys($l)) . ')');
+	}
+
+	public static function kur(): void
+	{
+		\XF::db()->getSchemaManager()->createTable('xf_tb_bot_gor', function (\XF\Db\Schema\Create $t)
+		{
+			$t->checkExists(true);
+			$t->addColumn('ozet', 'char', 32)->primaryKey();
+			$t->addColumn('tarih', 'int');
+		});
 	}
 
 	/** Başlığa en yakın forum konuları; az geçen söz (model, program adı) daha ağır sayılır */

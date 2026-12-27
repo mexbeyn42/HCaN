@@ -47,13 +47,14 @@ class Motor
 			$gelen = $gelen || $o;
 			$o = array_values(array_filter($o, fn($q) => mb_strlen($q) >= mb_strlen($s) + 4 && mb_strlen($q) <= 80 && preg_match(self::SORU, $q) && !preg_match(self::YASAK, $q) && !preg_match(Oku::YASAK, $q)));
 			$adres = array_map(fn($q) => self::ADRES . 'search?q=' . rawurlencode($q), $o);
-			$var = $o ? $db->fetchAllColumn('SELECT adres_ozet FROM xf_tb_bot_is WHERE adres_ozet IN (' . $db->quote(array_map('md5', $adres)) . ')') : [];
-			foreach ($o AS $n => $q)
+			$oz = array_map('md5', $adres);
+			$var = Islem::gorulen($oz);
+			$aday = array_slice(array_diff_key($o, array_intersect($oz, $var)), 0, 10, true);
+			$ayni = $aday ? Islem::forumda($aday) : [];
+			Islem::gor(array_values(array_intersect_key($oz, $ayni)));
+			foreach (array_diff_key($aday, $ayni) AS $n => $q)
 			{
-				if (!in_array(md5($adres[$n]), $var, true) && !Islem::ayni($q))
-				{
-					return [['adres' => $adres[$n], 'baslik' => mb_strtoupper(mb_substr($q, 0, 1)) . mb_substr($q, 1), 'wp' => 0], 'Çalışıyor', $sira + 1];
-				}
+				return [['adres' => $adres[$n], 'baslik' => mb_strtoupper(mb_substr($q, 0, 1)) . mb_substr($q, 1), 'wp' => 0], 'Çalışıyor', $sira + 1];
 			}
 		}
 		return [null, $gelen ? 'Bu sözlerde yeni konu bulunamadı' : 'Okunamıyor: Google önerileri açılmadı', $sira + 4];

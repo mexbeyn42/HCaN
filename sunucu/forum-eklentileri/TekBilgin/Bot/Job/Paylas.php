@@ -9,36 +9,22 @@ use XF\Job\AbstractJob;
 /** Yayınlanan konuyu etkin hedeflere tek tek gönderir; her çalışmada bir hedef. */
 class Paylas extends AbstractJob
 {
-	protected $defaultData = ['thread_id' => 0, 'sira' => 0, 'sonuc' => []];
+	protected $defaultData = ['thread_id' => 0, 'sira' => 0];
 
 	public function run($maxRunTime)
 	{
 		$t = $this->app->em()->find('XF:Thread', $this->data['thread_id'], ['Forum', 'FirstPost']);
-		$h = Paylasim::hedefler();
+		$h = Paylasim::hedefler()[$this->data['sira']] ?? null;
 		if (!$t || $t->discussion_state !== 'visible' || !$h)
 		{
 			return $this->complete();
 		}
-		if (isset($h[$this->data['sira']]))
-		{
-			$hedef = $h[$this->data['sira']];
-			[$ok, $not] = Gonderici::gonder($hedef['tur'], $hedef['ayar'], $t);
-			$this->data['sonuc'][$hedef['tur']] = ($ok ? 'tamam' : 'hata') . ($not ? " ($not)" : '');
-			if (!$ok)
-			{
-				\XF::logError('Konu Botu paylaşım (' . $hedef['tur'] . '): ' . $not);
-			}
-			$this->data['sira']++;
-			return $this->resume();
-		}
-		\XF::db()->query('UPDATE xf_tb_bot_is SET bilgi = ? WHERE thread_id = ?', [mb_substr('Paylaşım: ' . json_encode($this->data['sonuc'], JSON_UNESCAPED_UNICODE), 0, 500), $this->data['thread_id']]);
-		return $this->complete();
-	}
-
-	protected function resume()
-	{
-		$r = $this->resumeJob();
-		$r->continueDate = \XF::$time + 2;
+		// Yarıda kesilirse aynı ağa ikinci kez gitmesin diye sıra önce ilerletilir
+		$this->data['sira']++;
+		[$ok, $not] = Gonderici::gonder($h['tur'], $h['ayar'], $t);
+		\XF::db()->update('xf_tb_bot_hedef', ['son_gonderim' => time(), 'durum' => mb_substr($ok ? 'Paylaşıldı: ' . $t->title : 'Hata: ' . $not, 0, 250)], 'hedef_id = ?', $h['id']);
+		$r = $this->resume();
+		$r->continueDate = time() + 2;
 		return $r;
 	}
 

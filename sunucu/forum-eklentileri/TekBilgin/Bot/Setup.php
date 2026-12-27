@@ -73,12 +73,19 @@ class Setup extends AbstractSetup
 	{
 		Hafiza::kur();
 		Motor::kur();
+		Islem::kur();
 	}
 
 	/** 1.9.0: ortak hafıza ve kendi araştırması */
 	public function upgrade1090070Step1()
 	{
 		$this->installStep4();
+	}
+
+	/** 1.14.0: konu yazılmadan önce forumda var mı bakılır; silinenlerin yalnız özeti kalır */
+	public function upgrade1140070Step1()
+	{
+		Islem::kur();
 	}
 
 	public function installStep3()
@@ -117,6 +124,7 @@ class Setup extends AbstractSetup
 		$this->schemaManager()->dropTable('xf_tb_bot_kaynak');
 		$this->schemaManager()->dropTable('xf_tb_bot_is');
 		$this->schemaManager()->dropTable('xf_tb_bot_hedef');
+		$this->schemaManager()->dropTable('xf_tb_bot_gor');
 		$this->schemaManager()->dropTable('xf_tb_bilgi');
 	}
 }

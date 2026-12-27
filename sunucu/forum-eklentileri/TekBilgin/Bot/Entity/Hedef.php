@@ -20,7 +20,7 @@ class Hedef extends Entity
 {
 	public function getAd(): string
 	{
-		return Paylasim::TUR[$this->tur][0] ?? $this->tur;
+		return $this->tur === 'buffer' ? 'Buffer ile' : Paylasim::TUR[$this->tur][0] ?? $this->tur;
 	}
 
 	public static function getStructure(Structure $structure)
