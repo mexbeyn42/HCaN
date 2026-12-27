@@ -115,8 +115,8 @@ let sonZ = 0;
 async function sonAl() { if (Date.now() - sonZ < 12e4) return; sonZ = Date.now(); try { const j = await cagir("son"); sonV = j.l; ySay = j.say; try { localStorage.setItem("bilgin-ysay", JSON.stringify(ySay)); } catch {} App.sayYaz(); } catch { sonZ = 0; } }
 // Tarihte Bugün: forumdaki bar (takvim yaprağı, sırayla dönen olaylar, ok düğmesi)
 function gunBar(t) {
-  const o = [...t.querySelectorAll(".tarih p")].map(p => p.querySelector("b") ? [p.querySelector("b").textContent.replace(/^.*?,\s*|:$/g, ""), p.lastChild.textContent.trim()] : ["", p.textContent]), b = new Date();
-  t.innerHTML = `<a class="tbgun tbgun--${o.length}" href="#tarih"><span class="tbgun-t" aria-hidden="true"><i>${b.toLocaleDateString("tr-TR", { month: "long" })}</i><b>${b.getDate()}</b></span><span class="tbgun-g"><strong>Tarihte Bugün Ne Oldu?</strong><span class="tbgun-l">${o.map(([y, m], i) => `<span class="tbgun-o"${i ? ' aria-hidden="true"' : ""}><em>${esc(y)}</em> ${esc(m)}</span>`).join("")}</span></span><span class="tbgun-d">${ik('<path d="m9 5 7 7-7 7"/>')}</span></a>`;
+  const o = [...t.querySelectorAll(".tarih p")].map(p => p.querySelector("b") ? [p.querySelector("b").textContent.replace(/^.*?,\s*|:$/g, ""), p.lastChild.textContent.trim()] : ["", p.textContent]), b = new Date(), ciz = o => t.innerHTML = `<a class="tbgun tbgun--${o.length}" href="#tarih"><span class="tbgun-t" aria-hidden="true"><i>${b.toLocaleDateString("tr-TR", { month: "long" })}</i><b>${b.getDate()}</b></span><span class="tbgun-g"><strong>Tarihte Bugün Ne Oldu?</strong><span class="tbgun-l">${o.map(([y, m], i) => `<span class="tbgun-o"${i ? ' aria-hidden="true"' : ""}><em>${esc(y)}</em> ${esc(m)}</span>`).join("")}</span></span></a>`;
+  ciz(o); App.gunVeri?.().then(j => { if (j?.o?.length && t.isConnected) ciz(j.o); }).catch(() => {}); // forumdaki barla aynı olaylar
 }
 // Üst çubuktaki büyüteç ve sağ alttaki yukarı / aşağı düğmeleri: forumdaki yerlerinde
 const araAc = () => { const a = app_.querySelector("#ap"); if (!a) return; a.hidden = !a.hidden; if (!a.hidden) { scrollTo(0, 0); a.querySelector("input").focus(); } };
@@ -139,7 +139,7 @@ App.profilTaze = () => { const id = kimin(), pk = id && app_.querySelector("#pr 
 function doldur(pk, id, j) {
   const r = App.rutbe(id), g = pk.lastElementChild, yaz = (e, h) => { if (e.son !== h) { e.son = h; e.innerHTML = h; } };
   pk.style.setProperty("--cv", r?.renk || "#5d6779"); yaz(g.querySelector(".srtler"), App.serit(j.rol, j.sahip, id));
-  yaz(g.querySelector(".pr-t"), (r ? `<b>${esc(r.ad)}</b><br>` : "") + "Katılım: <b>" + new Date(j.kayit * 1e3).toLocaleDateString("tr-TR") + "</b>");
+  yaz(g.querySelector(".pr-t"), "Katılım: <b>" + new Date(j.kayit * 1e3).toLocaleDateString("tr-TR") + "</b>");
   const s = pk.nextElementSibling.querySelectorAll("b"); [j.n, j.b, j.puan].forEach((x, i) => s[i].textContent = (+x).toLocaleString("tr-TR"));
   let b = app_.querySelector("#pr .pson"); if (!j.l.length) return b?.remove(); if (!b) { b = document.createElement("section"); b.className = "blok pson"; const u = app_.querySelector("#nsn-yuva,#pr .rzb:last-of-type"); u ? u.after(b) : (app_.querySelector("#t-ozet") || app_.querySelector("#pr")).append(b); }
   yaz(b, `<h2>Son yorumları</h2><ul class="pyo">${j.l.map(m => `<li><a href="#${esc(m.konu)}"><b>${esc(KONU[m.konu]?.ad || "Konu")}</b><br>${esc(m.metin)}<small>${once(m.zaman)}${m.begeni ? ` · ${m.begeni} beğeni` : ""}</small></a></li>`).join("")}</ul>`);
@@ -153,8 +153,6 @@ function ek() {
     else if (!app_.querySelector("#nsn-yuva")) { const h = App.rozetBlok(id); if (h) pr.insertAdjacentHTML("beforeend", h); } // yalnız kartı görülebilen üye
     const e = eskisi(id); if (e) doldur(pk, id, e); sor(id).then(j => { if (pk.isConnected) doldur(pk, id, j); }).catch(() => {});
   }
-  // Kendi özetinde bilgi kutuları: Bilgilerim sekmesindekilerle aynı değerler
-  const oz = app_.querySelectorAll("#t-bilgi>.ozet>div"), yv = app_.querySelector("#t-ozet"); if (oz.length && yv) { let k = yv.querySelector(".pbk"); if (!k) { k = document.createElement("section"); k.className = "blok pbk"; yv.prepend(k); } const h = `<h2>Bilgileri</h2><ul class="pbil">${[...oz].map(d => `<li><b>${esc(d.lastChild.data)}</b> ${esc(d.firstChild.textContent)}</li>`).join("")}</ul>`; if (k.son !== h) { k.son = h; k.innerHTML = h; } }
   for (const l of app_.querySelectorAll("#pr ul.les:not(.pbil)")) if (l.children.length && [...l.children].every(x => /^<b>[^<]+:<\/b>/.test(x.innerHTML))) { l.className = "pbil"; for (const x of l.children) { const b = x.firstElementChild; b.textContent = b.textContent.replace(/:$/, ""); if (x.textContent.endsWith(" -")) x.lastChild.data = " Yazılmamış"; } }
 }
 new MutationObserver(() => { clearTimeout(z); z = setTimeout(ek, 0); }).observe(app_, { childList: true, subtree: true });

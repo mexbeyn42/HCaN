@@ -40,12 +40,13 @@ yama("yonetim.js", [[`  ["rehber", "Üyeler listesi",`, `  ["yorum", "Yorumlar",
   [`"Şikâyet edilen mesajlar.", "ara"]`, `"Şikâyet edilen mesajlar.", "ara"], ["yorum", "Konu yorumları", "Bütün yorumlar; rapor edilenleri incele, düzenle, sil.", "istek"]`],
   [/const SEKME = \{/, `const SEKME = {\n  yorum: yp => App.yorum.panel(yp),`]]);
 yama("index.html", [
-  ["<title>Bilgin</title>", `<title>Bilgin: 4. Sınıf Testleri, Konu Anlatımı ve Denemeler</title>
+  ["<title>Bilgin</title>", `<title>Bilgin: 1-12. Sınıf Konu Anlatımı, Testler ve Denemeler</title>
 <link rel="canonical" href="https://bilgin.tkbilgin.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bilgin","url":"https://bilgin.tkbilgin.com/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows","inLanguage":"tr","description":"İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler ve denemeler.","audience":{"@type":"EducationalAudience","educationalRole":"student"},"educationalLevel":"4. sınıf"}</script>`],
-  [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul 4. sınıf öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bilgin","url":"https://bilgin.tkbilgin.com/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows","inLanguage":"tr","description":"İlkokul, ortaokul ve lise öğrencileri için sesli konu anlatımı, testler ve denemeler.","audience":{"@type":"EducationalAudience","educationalRole":"student"},"educationalLevel":"1-12. sınıf"}</script>`],
+  [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul, ortaokul ve lise öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
   [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
-  [`<script src="konum.js"></script>`, `<script src="konum.js"></script>\n<script src="editor.js"></script>\n<script src="yorum.js"></script>`],
+  [`<script src="konum.js"></script>`, `<script src="konum.js"></script>\n<script src="editor.js"></script>\n<script src="yorum.js"></script>\n<script src="ozellik.js"></script>`],
+  [`<script src="uygulama.js"></script>`, `<script src="uygulama.js"></script>\n<script src="sinif.js"></script>`],
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
@@ -109,7 +110,7 @@ yama("takvim.js", [["im = JSON.stringify(L.map(x => [x.t, x.b]));", 'im = JSON.s
   ["if (!x.ic && typeof Notification", "if (!window.TekBildirim && !x.ic && typeof Notification"]]);
 yama("sw.js", [
   ["// Statik yayın (GitHub Pages) için önbellek:", "// Önbellek:"],
-  [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],
+  [`!e.request.url.startsWith(self.registration.scope)) return;`, `!e.request.url.startsWith(self.registration.scope) || /^(api\\/|sinif\\/|kur\\.php|robots\\.txt)/.test(e.request.url.slice(self.registration.scope.length))) return;`],
 ]);
 
 const EKSIK = "Sunucudaki dosyalar eksik; uygulamayı FTP ile yeniden yükle.";
@@ -139,6 +140,17 @@ yama("uyelik.js", [
   [`"Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`, `GELEN.get("error") === "ag" ? "İnternet bağlantısı yok. Bağlanınca e-postadaki bağlantıya yeniden dokun." : "Bu bağlantı kullanılmış veya süresi dolmuş. Giriş yapmayı dene."; hata = 1;`],
 ]);
 
+// Sınıflar ve profil kartları (sinif.js, ozellik.js, alan.json)
+yaz("sinif.js", fs.readFileSync(path.join(__dirname, "sinif.js"), "utf8")); yaz("ozellik.js", fs.readFileSync(path.join(__dirname, "ozellik.js"), "utf8").replace("/*ALAN*/{}", () => fs.readFileSync(path.join(__dirname, "alan.json"), "utf8")));
+yama("uygulama.js", [["function git(kaydir = true) {", "function git(kaydir = true) {\n  if (App.sinifHazir) return void App.sinifHazir.then(() => { if (App.uye) App.menuCiz?.(); git(kaydir); });"], ["Her denemede 6 temel dersten 30 soru vardır.", "Her denemede ${ANA.length} dersten ${ANA.length * 5} soru vardır."], ["window.App = { ", "window.App = { denemeDers: a => { ANA.length = 0; ANA.push(...a); sec = new Set(a); }, "]]);
+yama("makale.js", [["const yaziYukle = d => yaziSoz[d] ||= new Promise(tamam => {", `const yaziYukle = d => yaziSoz[d] ||= App.sinif !== 4 ? App.sinifDosya(App.sinif + "-" + d + ".txt").then(t => { makale(d, t); return true; }).catch(() => { delete yaziSoz[d]; return false; }) : new Promise(tamam => {`]]);
+yama("profil.js", [[`profiller = Object.fromEntries(j.l.map(p => [p.id, p]));`, `profiller = Object.fromEntries(j.l.map(p => [p.id, p])); if (j.sinif) App.sinifYaz(j.sinif);`],
+  [/      <label class="al" for="sube">Sınıf \/ şube<input id="sube"[^\n]*\n/, ""], [`\${simge("kalkan")}<span>Admin</span>`, `\${simge("kalkan")}`]]);
+yama("uyelik.js", [[`</select><small id="rn"></small></label>`, `</select><small id="rn"></small></label><label class="al" for="sinif">Sınıf<select id="sinif" name="sinif"><option value="">Sınıfını seç</option>\${App.sinifler(0)}</select><small>Dersler bu sınıfa göre açılır. Sonra profilinden değiştirebilirsin.</small></label>`],
+  ["rol: v.rol, ...bulmaca", "rol: v.rol, sinif: v.sinif, ...bulmaca"], [`if (v.website) throw new Hata("Kayıt yapılamadı.");`, `if (v.website) throw new Hata("Kayıt yapılamadı."); if (!v.sinif) { $("#sinif").focus(); throw new Hata("Sınıfını seç."); } try { localStorage.setItem("bilgin-sinif", v.sinif); } catch {}`],
+  ["4. sınıfın bütün dersleri tek yerde", "1-12. sınıf, bütün dersler tek yerde"], [`METIN = "4. sınıf öğrencilerine`, `METIN = "İlkokul, ortaokul ve lise öğrencilerine`]]);
+yama("manifest.webmanifest", [["İlkokul 4. sınıf ders uygulaması", "1-12. sınıf ders uygulaması"]]);
+yama("index.html", [["ilkokul 4. sınıf ders çalışma", "1-12. sınıf ders çalışma"], ["Turkish primary school grade 4 study app", "Turkish school study app for grades 1-12"], ["Bilgin · 4. sınıf ders", "Bilgin · 1-12. sınıf ders"]]);
 // ---- Yönetim paneli: Supabase ve GitHub yerine bu sunucunun ölçümleri
 const P = "yonetim.js";
 yama(P, [
@@ -187,7 +199,7 @@ for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana4
 
 // ---- Rütbe ve rozetler forumdaki gibi (rutbe.js)
 yama("rozet.js", [["m => m.test, [1, 10, 50]", "m => m.test, [1, 10, 50, 150]"], ["m => m.cevap, [50, 500, 2000]", "m => m.cevap, [50, 500, 2000, 6000]"], ["[10, 60, 300]]", "[10, 60, 300, 900]]"], ["m => m.konu, [5, 25, 100]", "m => m.konu, [5, 25, 100, 250]"], ["[30, 300, 1500]]", "[30, 300, 1500, 6000]]"], ["m => m.gun, [3, 15, 60]", "m => m.gun, [3, 15, 60, 180]"], ["m => m.bag, [1, 3, 10]", "m => m.bag, [1, 3, 10, 25]"], ["m => m.oyun, [5, 50, 200]", "m => m.oyun, [5, 50, 200, 600]"], ["m => m.galip, [1, 20, 100]", "m => m.galip, [1, 20, 100, 300]"], ["m => m.cesit, [3, 10, 20]", "m => m.cesit, [3, 10, 20, 24]"],
-  ["herkes = {}; for (const x of j.l)", "const bn = herkes[App.uye?.id]; herkes = {}; for (const x of j.l)"], ["App.uye) return; herkesZaman = Date.now();", "App.uye) return; herkesZaman = Date.now(); const uy = App.uye.id;"], ["herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol];", "herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol, x.d, +x.puan]; if (bn?.[4] > herkes[uy]?.[4]) herkes[uy] = bn;"], ["avatarlar(); } catch {}\n}", "avatarlar(); App.rozetTaze(); } catch {}\n}"]]);
+  ["herkes = {}; for (const x of j.l)", "const bn = herkes[App.uye?.id]; herkes = {}; for (const x of j.l)"], ["App.uye) return; herkesZaman = Date.now();", "App.uye) return; herkesZaman = Date.now(); const uy = App.uye.id;"], ["herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol];", "herkes[x.id] = [seviye(+x.puan), x.sahip || x.yildiz ? 1 : 0, x.rol, x.d, +x.puan]; if (bn?.[4] > herkes[uy]?.[4]) herkes[uy] = bn;"], ["avatarlar(); } catch {}\n}", "avatarlar(); App.rozetTaze(); } catch {}\n}"]]);
 ara("rozet.js", "async function profilRozet(el, id) {", "// ---- Giriş cihazı", fs.readFileSync(path.join(__dirname, "rutbe.js"), "utf8"));
 yama("profil.js", [["let p; try { p = await rpc(\"emir_profil\", \"al\", { id });", "App.profilOn?.(id || App.uye.id); let p; try { p = await rpc(\"emir_profil\", \"al\", { id });"]]);
 yama("profil.js", [[".filter(o => o[0] === k).slice(0, 1).map(", ".filter(o => o[0] === k).slice(0, 2).map("]]);

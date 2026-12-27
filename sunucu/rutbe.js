@@ -23,10 +23,11 @@ async function profilRozet(el, id) {
     // Kendi oyunların cihazdan da okunur: sunucudaki sayım geriden gelebilir.
     if (m) { const oy = id === App.uye.id && App.oku().oy; if (oy) { m.oyun = Math.max(+m.oyun || 0, oy.n); m.galip = Math.max(+m.galip || 0, oy.g); m.cesit = Math.max(+m.cesit || 0, oy.l.length); }
       for (const k of ["sn", "dinle", "cevap", "test", "konu", "gun", "bag", "oyun", "galip", "cesit"]) m[k] = +m[k] || 0;
-      const p = puan(m); herkes[id] = [seviye(p), m.sahip ? 1 : 0, m.rol, FAAL.map(([, , , f, e]) => e.filter(x => f(m) >= x).length).join(""), p]; App.rozetTaze(); }
+      const p = puan(m); herkes[id] = [seviye(p), m.sahip || m.yildiz ? 1 : 0, m.rol, FAAL.map(([, , , f, e]) => e.filter(x => f(m) >= x).length).join(""), p]; App.rozetTaze(); }
     const h = App.rozetBlok(id, m); if (el.rz !== h) { el.rz = h; el.innerHTML = h; }
   };
   const benim = id === App.uye.id; let e = null; if (benim) try { e = JSON.parse(sessionStorage.getItem(bk(id))); } catch {} if (e || !benim) cizR(e);
   const m = await App.rozetOn(id); if (!el.isConnected || el.dataset.u !== id) return; if (m && benim) try { sessionStorage.setItem(bk(id), JSON.stringify(m)); } catch {} cizR(m);
 }
 
+App.yildizYaz = (id, v) => { if (herkes[id]) { herkes[id][1] = v ? 1 : 0; App.rozetTaze(); } };

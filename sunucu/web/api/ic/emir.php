@@ -7,7 +7,7 @@ const KAPANMIS = 'Oturumun kapanmış. Yeniden giriş yap.', BILINMEYEN = 'Bilin
 const KANLAR = ['', 'A Rh+', 'A Rh-', 'B Rh+', 'B Rh-', 'AB Rh+', 'AB Rh-', '0 Rh+', '0 Rh-'];
 /** Girişsiz de çağrılabilenler; kalanlar oturum ister. */
 const HERKESE = ['emir', 'emir_ayar', 'emir_bot', 'emir_koruma', 'emir_nick', 'emir_sayac', 'emir_ziyaret'];
-const UYEYE = ['emir_aile', 'emir_alan', 'emir_bag', 'emir_begeni', 'emir_bildirim', 'emir_canli', 'emir_ek', 'emir_foto', 'emir_giris', 'emir_goruntu', 'emir_haber', 'emir_istek', 'emir_panel', 'emir_profil', 'emir_rehber', 'emir_rozet', 'emir_sohbet', 'emir_sosyal', 'emir_sunucu', 'emir_temizlik', 'emir_uye', 'emir_yonet', 'emir_yorum'];
+const UYEYE = ['emir_aile', 'emir_alan', 'emir_bag', 'emir_begeni', 'emir_bildirim', 'emir_canli', 'emir_ek', 'emir_foto', 'emir_giris', 'emir_goruntu', 'emir_haber', 'emir_istek', 'emir_mufredat', 'emir_ozellik', 'emir_panel', 'emir_profil', 'emir_rehber', 'emir_rozet', 'emir_sohbet', 'emir_sosyal', 'emir_sunucu', 'emir_temizlik', 'emir_uye', 'emir_yonet', 'emir_yorum'];
 
 function ayarSatir(): array { return tur(satir('select * from {ayar} where tek = 1') ?? throw new RuntimeException('ayar satiri yok'), 'kayit ozel koruma dosya'); }
 function kayitAcik(): bool { return (bool) deger('select kayit from {ayar} where tek = 1'); }
@@ -234,7 +234,7 @@ function emir_giris(string $i, array $v): mixed {
 
 function emir_goruntu(string $i, array $v): mixed {
     $u = etkin(); $k = ms($v, 'konu'); $simdi = time();
-    if ($i === 'say' && preg_match('/^[a-z0-9_-]{1,60}$/D', $k) && (varMi('select 1 from {goruntu} where konu = ?', $k) || sayi('select count(*) from {goruntu}') < 2000)) {
+    if ($i === 'say' && preg_match('/^[a-z0-9_-]{1,60}$/D', $k) && (varMi('select 1 from {goruntu} where konu = ?', $k) || sayi('select count(*) from {goruntu}') < 6000)) {
         $yeni = q('insert into {goruntu_son} (uye, konu, zaman) values (?, ?, ?) on duplicate key update zaman = if(zaman <= ?, ?, zaman)', $u['id'], $k, $simdi, $simdi - 60, $simdi)->rowCount();
         if ($yeni > 0) q('insert into {goruntu} (konu, n) values (?, 1) on duplicate key update n = n + 1', $k);
     }
@@ -326,7 +326,7 @@ function emir_profil(string $i, array $v): mixed {
     case 'al': // Bir profili yalnızca sahibi, yönetici ve sahibini takip eden öğretmen/veli görür.
         if (!($kim === $u['id'] || $yon || bagliMi($u['id'], $kim))) yetkisiz('Bu profili görme yetkin yok.');
         return satir("select t.id, t.ad, t.rol, coalesce(p.nick, '') as nick, coalesce(p.sube, '') as sube, coalesce(p.ders, '') as ders, coalesce(p.hedef, '') as hedef, coalesce(p.hakkinda, '') as hakkinda, coalesce(p.foto, '') as foto from {uye} t left join {profil} p on p.uye = t.id where t.id = ?", $kim) ?? nesne();
-    case 'hepsi': return ['l' => satirlar('select t.id, t.rol, p.nick, p.foto from {profil} p join {uye} t on t.id = p.uye where ? or t.id = ? or exists (select 1 from {bag} b where b.takipci = ? and b.ogrenci = t.id)', $yon, $u['id'], $u['id'])];
+    case 'hepsi': return ['l' => satirlar('select t.id, t.rol, p.nick, p.foto from {profil} p join {uye} t on t.id = p.uye where ? or t.id = ? or exists (select 1 from {bag} b where b.takipci = ? and b.ogrenci = t.id)', $yon, $u['id'], $u['id']), 'sinif' => sinifim($u['id'])];
     case 'kaydet': profilYaz($u['id'], $v); return nesne();
     case 'temizle': // Yönetici uygunsuz takma ad, yazı ya da resmi kaldırır.
         if (!$yon) yetkisiz();
@@ -362,9 +362,9 @@ function rozetSay(?string $x): array {
     return [$k, $oyun, $galip, is_array($o['l'] ?? null) ? min(count($o['l']), 60) : 0];
 }
 function rozetler(string $kosul, mixed ...$p): array {
-    return turler(satirlar("select t.id, t.rol, t.sahip, t.oz_konu as konu, t.oz_oyun as oyun, t.oz_galip as galip, t.oz_cesit as cesit, coalesce(g.sn, 0) as sn, coalesce(g.dinle, 0) as dinle, coalesce(g.soru, 0) as cevap, coalesce(g.gun, 0) as gun,
+    return turler(satirlar("select t.id, t.rol, t.sahip, coalesce(o.yildiz, 0) as yildiz, t.oz_konu as konu, t.oz_oyun as oyun, t.oz_galip as galip, t.oz_cesit as cesit, coalesce(g.sn, 0) as sn, coalesce(g.dinle, 0) as dinle, coalesce(g.soru, 0) as cevap, coalesce(g.gun, 0) as gun,
         (select count(*) from {sonuc} s where s.uye = t.id) as test, (select count(*) from {bag} b where b.takipci = t.id or b.ogrenci = t.id) as bag
-        from {uye} t left join (select uye, sum(sn) as sn, sum(dinle) as dinle, sum(soru) as soru, count(*) as gun from {gun} group by uye) g on g.uye = t.id where $kosul", ...$p), 'sahip', 'konu oyun galip cesit sn dinle cevap gun test bag');
+        from {uye} t left join (select uye, sum(sn) as sn, sum(dinle) as dinle, sum(soru) as soru, count(*) as gun from {gun} group by uye) g on g.uye = t.id left join {ozellik} o on o.uye = t.id where $kosul", ...$p), 'sahip yildiz', 'konu oyun galip cesit sn dinle cevap gun test bag');
 }
 function rozetTop(array $s): int { return intdiv($s['sn'], 60) + intdiv($s['dinle'], 60) + $s['cevap'] + $s['test'] * 20 + $s['konu'] * 10 + $s['gun'] * 15 + $s['oyun'] * 2 + $s['galip'] * 5; }
 /** On rozetin düzeyi (0-4), rozet.js FAAL sırasıyla. Eşikler orada da aynı olmalı (yama.js). */
@@ -373,6 +373,7 @@ function rozetDuzey(array $s): string {
     return implode('', array_map(fn($x) => count(array_filter(array_slice($x, 1), fn($y) => $x[0] >= $y)), $e));
 }
 /** Herkese aynı giden, ağır sorgulu cevaplar için kısa süreli saklama (sunucunun geçici klasörü; dışarıdan açılmaz). */
+function saklaSil(string $ad): void { @unlink(sys_get_temp_dir() . '/bilgin-' . $ad . '-' . substr(hash('sha256', __DIR__), 0, 16) . '.json'); }
 function saklaAl(string $ad, int $sn, callable $f): array {
     $d = sys_get_temp_dir() . '/bilgin-' . $ad . '-' . substr(hash('sha256', __DIR__), 0, 16) . '.json';
     if (is_file($d) && @filemtime($d) > time() - $sn && is_array($j = json_decode((string) @file_get_contents($d), true))) return $j;
@@ -381,7 +382,7 @@ function saklaAl(string $ad, int $sn, callable $f): array {
 function emir_rozet(string $i, array $v): mixed {
     $u = etkin();
     // Herkes yalnızca puanı ve rozet düzeylerini görür; çalışma ayrıntıları gönderilmez. Liste herkese aynıdır, iki dakika saklanır.
-    if ($i === 'hepsi') return ['l' => saklaAl('rozet', 120, fn() => array_map(fn($s) => ['id' => $s['id'], 'rol' => $s['rol'], 'sahip' => $s['sahip'], 'puan' => rozetTop($s), 'd' => rozetDuzey($s)], rozetler("t.durum = 'etkin'")))];
+    if ($i === 'hepsi') return ['l' => saklaAl('rozet', 120, fn() => array_map(fn($s) => ['id' => $s['id'], 'rol' => $s['rol'], 'sahip' => $s['sahip'], 'yildiz' => $s['yildiz'], 'puan' => rozetTop($s), 'd' => rozetDuzey($s)], rozetler("t.durum = 'etkin'")))];
     $kim = no($v) ?? $u['id'];
     if (!($kim === $u['id'] || $u['rol'] === 'yonetici' || bagliMi($u['id'], $kim))) yetkisiz('Bu bilgileri görme yetkin yok.');
     $r = rozetler('t.id = ?', $kim)[0] ?? null; if (!$r) return nesne(); unset($r['id']); return $r;

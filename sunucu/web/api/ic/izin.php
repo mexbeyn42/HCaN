@@ -85,7 +85,7 @@ function profilYaz(string $uye, array $v): void {
     $f = ms($v, 'foto');
     if ($f !== '' && (strlen($f) > 90000 || !preg_match('#^data:image/jpeg;base64,[A-Za-z0-9+/=]+$#D', $f))) throw new Hata('Resim uygun değil. Başka bir resim seç.');
     $al = fn(string $k, int $n) => sol(kirp(ms($v, $k)), $n); $n = nickDenetle($uye, $al('nick', 20));
-    $d = [$n, sade($n), $al('sube', 10), $al('ders', 40), $al('hedef', 120), $al('hakkinda', 300), $f];
+    $d = [$n, sade($n), array_key_exists('sube', $v) ? $al('sube', 10) : (string) deger('select sube from {profil} where uye = ?', $uye), $al('ders', 40), $al('hedef', 120), $al('hakkinda', 300), $f];
     try {
         q('insert into {profil} (nick, nick_sade, sube, ders, hedef, hakkinda, foto, uye) values (?, ?, ?, ?, ?, ?, ?, ?)
             on duplicate key update uye = uye', ...[...$d, $uye]);

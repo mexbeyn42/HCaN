@@ -64,6 +64,7 @@ function hesapKayit(array $v): array {
             do { $k = ''; for ($n = 0; $n < 6; $n++) $k .= 'ABCDEFGHJKLMNPRSTUVYZ23456789'[random_int(0, 28)]; } while (varMi('select 1 from {uye} where kod = ?', $k));
             q('insert into {uye} (id, eposta, ad, rol, kod, sifre, dogrulandi, kayit) values (?, ?, ?, ?, ?, ?, ?, ?)', $id, $e, sol(kirp(ms($m, 'ad')), 90), $r, $k, $oz, $dogrula ? null : time(), time());
             profilAc($id, kirp(ms($m, 'nick')));
+            if ($sn = sinifNo(ms($m, 'sinif'))) q('update {profil} set sube = ? where uye = ?', "$sn. sınıf", $id);
         });
     } catch (PDOException $x) { if (($x->errorInfo[1] ?? 0) === 1062) throw new Hata('User already registered', 'user_already_exists', 422); throw $x; }
     if ($dogrula) {

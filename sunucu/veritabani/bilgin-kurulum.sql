@@ -166,3 +166,12 @@ CREATE TABLE IF NOT EXISTS bilgin_is (
 
 INSERT IGNORE INTO bilgin_ayar (tek, duyuru, site, gizli) VALUES (1, '', '{}', '{}');
 INSERT IGNORE INTO bilgin_is (ad, son) VALUES ('dakika', 0);
+-- Profildeki seçmeli kartlar (JSON) ve kurucunun verdiği yıldız
+CREATE TABLE IF NOT EXISTS bilgin_ozellik (
+  uye CHAR(36) NOT NULL, alan TEXT NOT NULL, yildiz TINYINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (uye), FOREIGN KEY (uye) REFERENCES bilgin_uye (id) ON DELETE CASCADE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+-- 4. sınıf dışındaki sınıfların konuları: başlıkları mufredat.json, içeriği yapay zekâ yazar (ic/mufredat.php). durum 0 bekliyor, 1 hazır, 2 olmadı
+CREATE TABLE IF NOT EXISTS bilgin_konu (
+  id VARCHAR(40) NOT NULL, sinif TINYINT NOT NULL, ders VARCHAR(20) NOT NULL, sira INT NOT NULL, unite VARCHAR(160) NOT NULL, ad VARCHAR(160) NOT NULL,
+  metin MEDIUMTEXT NOT NULL, yazi MEDIUMTEXT NOT NULL, durum TINYINT NOT NULL DEFAULT 0, deneme INT NOT NULL DEFAULT 0, istek INT NOT NULL DEFAULT 0, zaman BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (id), KEY sinif (sinif, ders, sira), KEY durum (durum, sira)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;

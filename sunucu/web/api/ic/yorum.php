@@ -25,7 +25,7 @@ function yorumMetin(string $h): string {
 }
 function yorumKonu(array $v): string { $k = ms($v, 'konu'); if (!preg_match('/^[a-z0-9_-]{2,60}$/iD', $k) || !in_array($k, yorumKonular(), true)) throw new Hata('Konu bulunamadı.'); return $k; }
 /** Var olan konu adları: derleme sırasında yazılır (konular.json). Dosya yoksa yazım kuralı yeter. */
-function yorumKonular(): array { static $l = null; return $l ??= array_map('strval', array_keys(yorumAdlar())); }
+function yorumKonular(): array { static $l = null; return $l ??= [...array_map('strval', array_keys(yorumAdlar())), ...sutun('select id from {konu} where durum = 1')]; }
 function yorumAdlar(): array { static $l = null; return $l ??= coz((string) @file_get_contents(__DIR__ . '/konular.json')); }
 
 const YORUM_SEC = "select y.id, y.konu, y.uye, y.ust, y.metin, y.zaman, y.duzen, y.begeni, y.durum, y.bekle, t.ad, t.rol, t.sahip, t.kayit, nullif(p.nick, '') as nick,
@@ -139,16 +139,17 @@ function asistanCevapla(int $n): void {
         q('insert into {yorum} (konu, uye, ust, metin, zaman) values (?, null, ?, ?, ?)', $y['konu'], $n, $c !== '' ? $c : 'Bu soruya şu an cevap hazırlayamadım. Konu anlatımına bir daha bakabilir ya da öğretmenine sorabilirsin.', time());
     });
 }
+function konuBilgi(string $id): array { $k = satir('select ders, ad, yazi from {konu} where id = ?', $id); return $k ? [DERSLER[$k['ders']][0] ?? '', $k['ad'], $k['yazi']] : []; }
 /** Yazanın adı ya da başka bir bilgisi gönderilmez; yalnız konu ve yorumun kendisi gider. */
 function asistanSor(array $y): string {
-    [$ders, $ad, $yazi] = (yorumAdlar()[$y['konu']] ?? []) + ['', $y['konu'], '']; $yer = asistanYer(); if ($yer === '') return '';
+    [$ders, $ad, $yazi] = (yorumAdlar()[$y['konu']] ?? konuBilgi($y['konu'])) + ['', $y['konu'], '']; $sn = preg_match('/^s(\d+)-/', $y['konu'], $e) ? (int) $e[1] : 4; $yer = asistanYer(); if ($yer === '') return '';
     restore_error_handler(); $eski = error_reporting();
     try {
         require_once "$yer/src/XF.php"; XF::start($yer); XF::setupApp('XF\Pub\App');
         $s = 'TekBilgin\Bot\Gemini'; $s::$sure = 25; $s::$anahtar = trim((string) (XF::options()->tbAsAnahtar ?? ''));
-        $tal = "Adın Tek Asistan. İlkokul 4. sınıf öğrencileri (9-10 yaş) için ders uygulaması Bilgin'de konu altındaki yorumlara cevap veriyorsun.\n"
+        $tal = "Adın Tek Asistan. Ders uygulaması Bilgin'de, " . DUZEY[$sn] . " öğrencileri için, konu altındaki yorumlara cevap veriyorsun.\n"
             . "- Çok sade, sıcak ve cesaret veren Türkçe yaz: 2-6 kısa cümle, en çok 90 kelime. Gerekirse günlük hayattan bir örnek ver.\n"
-            . "- Ders sorusunda sonucu verirken nasıl bulunduğunu da adım adım göster. Hesabı iki kez denetle. 4. sınıf düzeyini aşma.\n"
+            . "- Ders sorusunda sonucu verirken nasıl bulunduğunu da adım adım göster. Hesabı iki kez denetle. $sn. sınıf düzeyini aşma.\n"
             . "- Emin olmadığın bilgiyi uydurma; öğretmenine sormasını söyle.\n"
             . "- Bağlantı, site adı, kaynak, başlık ve tablo kullanma; önemli sözcükleri **kalın** yazabilirsin. Kişisel bilgi (ad, okul, adres, telefon) sorma.\n"
             . "- Derslerle ilgisiz, korkutucu, tehlikeli ya da yetişkinlere ait konularda bilgi verme; kibarca derse dön. Üzgün ya da tehlikede olduğunu yazan çocuğa hemen güvendiği bir büyüğüne anlatmasını söyle.\n"

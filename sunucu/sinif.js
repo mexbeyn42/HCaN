@@ -1,0 +1,32 @@
+// Sınıf seçimi. 4. sınıf uygulamanın içindedir; öbür sınıfların konuları sinif/<n>.json dosyasından gelir, cihazda saklanır ve arkada tazelenir.
+{
+const SN = Math.min(12, Math.max(1, +localStorage.getItem("bilgin-sinif") || 4)), DEPO = "bilgin-sinif", IKON = { hayat: "🌱", edebiyat: "📜", fizik: "🧲", kimya: "⚗️", biyoloji: "🧬", tarihd: "🏛️", cografya: "🌍", inkilap: "🇹🇷", felsefe: "🤔", bilisim: "💻", turkce: "📖", matematik: "🔢", fen: "🔬", sosyal: "🗺️", ingilizce: "🔤", din: "🌙" };
+Object.assign(SIMGE, { hayat: '<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 3-5 7-5 0 3-3 5-7 5z"/>', edebiyat: '<path d="M20 4C12 4 7 9 6 20M6 20c5 0 12-3 14-16M9 14h6"/>', fizik: '<circle cx="12" cy="12" r="1.500"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+  kimya: '<path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7 15h10"/>', biyoloji: '<path d="M7 3c0 9 10 9 10 18M17 3c0 9-10 9-10 18M8 6h8M8 18h8M10 10h4M10 14h4"/>', inkilap: '<path d="M5 21V4M5 4h13l-3 4.500L18 13H5"/>', tarihd: '<path d="M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18"/>',
+  cografya: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.500 6 3.500 9s-.5 6-3.500 9c-3-3-3.500-6-3.500-9s.5-6 3.500-9z"/>', felsefe: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c.8.700 1 1.500 1 2.500h6c0-1 .2-1.800 1-2.500A6 6 0 0 0 12 3z"/>', bilisim: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4M9 8l-2 2 2 2M15 8l2 2-2 2"/>' });
+const yer = f => new URL("sinif/" + f, document.baseURI).href, dort = SN === 4;
+/** Önce cihazdaki kopya; yoksa ağ. Kopya varsa sunucudaki yenisi arkada iner, sonraki açılışta görünür. */
+async function dosya(f, taze) {
+  const u = yer(f), c = await caches.open(DEPO).catch(() => null), v = await c?.match(u).catch(() => null);
+  const ag = async () => { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(f + " " + r.status); c?.put(u, r.clone()).catch(() => {}); return r.text(); };
+  if (v) { if (taze) setTimeout(() => ag().catch(() => {}), 4000); return v.text(); } return ag();
+}
+App.bekleyen = {}; App.sinif = SN; App.sinifDosya = f => dosya(f, 1); App.sinifHazir = null;
+if (!dort) App.sinifHazir = dosya(SN + ".json", 1).then(t => {
+  const j = JSON.parse(t); if (!j.d.length) throw new Error("boş");
+  DERS.length = YENI.length = 0; for (const o of [KONU, App.SORU, URET]) for (const k in o) delete o[k];
+  for (const [id, ad, renk, m] of j.d) ders(id, ad, renk, "", m);
+  for (const k in KONU) { KSIM[k] = IKON[KONU[k].ders.id] || "📘"; for (const q of KONU[k].s) App.SORU[q.k] = q; }
+  App.denemeDers(DERS.map(d => d.id)); // denemeler bu sınıfın derslerinden
+  App.bekleyen = j.b || {};
+}).catch(x => { console.warn("Sınıf açılamadı", x); App.sinif = 4; }).finally(() => { App.sinifHazir = null; });
+/** Sınıfı değiştirir: üyenin hesabına yazılır, uygulama o sınıfla yeniden açılır. */
+App.sinifSec = async n => { n = +n; if (App.uye) { const { error } = await App.parca.SB.rpc("emir_ozellik", { i: "sinif", v: { n } }); if (error) throw new Error("Bağlanılamadı. Biraz sonra yeniden dene."); } App.sinifYaz(n); };
+App.sinifYaz = n => { if (!(n >= 1 && n <= 12) || n === SN) return; localStorage.setItem("bilgin-sinif", n); for (const k of ["bilgin-ana4", "bilgin-sayfa4", "bilgin-ana", "bilgin-sayfa"]) localStorage.removeItem(k); if (!/^(#ana)?$/.test(location.hash) && location.hash !== "#profil") history.replaceState(null, "", "#ana"); location.reload(); };
+App.sinifler = s => [["İlkokul", 1], ["Ortaokul", 5], ["Lise", 9]].map(([a, b]) => `<optgroup label="${a}">${[0, 1, 2, 3].map(i => `<option value="${b + i}"${b + i === +s ? " selected" : ""}>${b + i}. sınıf</option>`).join("")}</optgroup>`).join("");
+App.sinifKutu = () => `<label class="snf"><span>${simge("kitaplar") || simge("sozluk")}Dersler ve konular</span><select id="snf" aria-label="Sınıf seç">${App.sinifler(App.sinif)}</select></label>`;
+/** Yapay zekânın henüz hazırlamadığı konular; dokunulan konu sırada öne geçer. */
+App.bekKutu = d => { const l = d ? App.bekleyen[d] || [] : Object.values(App.bekleyen).flat(); return l.length ? `<details class="kat fk bkl"${d ? " open" : ""}><summary><i aria-hidden="true">${simge("takvim") || simge("sozluk")}</i><span><b>Hazırlanan konular</b></span></summary><p class="not">Bu ${l.length} konu sırayla ekleniyor. İstediğine dokun, önce o hazırlansın.</p><div class="bkl-l">${l.slice(0, d ? 200 : 24).map(([id, a]) => `<button type="button" data-bk="${id}">${App.esc(a)}</button>`).join("")}</div></details>` : ""; };
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-bk]"); if (!b || b.disabled) return; b.disabled = true; App.parca.SB.rpc("emir_mufredat", { i: "istek", v: { k: b.dataset.bk } }).then(({ error }) => { if (error) b.disabled = false; else b.append(" ✓ öne alındı"); }); });
+document.addEventListener("change", e => { if (e.target.id !== "snf") return; const s = e.target; s.disabled = true; App.sinifSec(s.value).catch(x => { s.disabled = false; s.value = App.sinif; alert(x.message); }); });
+}
