@@ -27,9 +27,8 @@ const TKB_AYAR = array(
 		'tanit_u2' => array( 'yazi', '/indir/', 'İkinci düğmenin adresi', '' ),
 	),
 	'Google reklamları' => array(
-		'rk_ana' => array( 'tik', 1, 'Ana sayfa: yazı listesinin altında', '' ),
-		'rk_anaalt' => array( 'tik', 1, 'Ana sayfa: en altta', '' ),
-		'rk_liste' => array( 'tik', 1, 'Kategori ve etiket sayfalarında', '' ),
+		'rk_ana' => array( 'tik', 1, 'Ana sayfa: kategorilerin altında', '' ),
+		'rk_liste' => array( 'tik', 1, 'Kategori ve etiket: sayfa numaralarının altında', '' ),
 		'rk_yazi' => array( 'tik', 1, 'Yazının içinde', '' ),
 		'rk_yazialt' => array( 'tik', 1, 'Yazının altında', '' ),
 	),

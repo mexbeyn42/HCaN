@@ -43,8 +43,11 @@ html[data-template="forum_post_thread"] .block-body > .formRow:first-of-type > d
 .tbo { border-top: 1px solid @xf-borderColor; }
 .tbo > summary { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-weight: 600; cursor: pointer; list-style: none; user-select: none; &::-webkit-details-marker { display: none; } &:after { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid @xf-tbTuruncu; border-width: 0 2px 2px 0; transform: rotate(45deg); } span { color: @xf-textColorMuted; font-size: 12px; font-weight: 400; } }
 .tbo[open] > summary { border-bottom: 1px solid @xf-borderColor; &:after { margin-top: 4px; transform: rotate(225deg); } }
+// ---- Konu başlıkları her listede tek satır, sığmayanın sonunda "…" (YENi işareti kesilmez, sağında durur)
+.structItem-title { display: flex; align-items: center; gap: 5px; min-width: 0; > a { flex: none; } > a:not(.labelLink) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+html :is(.tbz-m h3, .tby-m b, .tbk-m > a), html[data-template^="search"] .contentRow-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; word-break: break-all; }
 // ---- Konu listesi satırı: ana sayfadaki dizilişin aynısı
-.structItem-title .xgt_onek_tasarim { margin-right: 1px; }
+.structItem-title .xgt_onek_tasarim { margin-right: 0; }
 .structItem-cell--icon:not(.structItem-cell--iconEnd) { width: 60px; padding: 6px 6px 5px 4px; text-align: center; }
 .structItem-cell--icon .structItem-iconContainer { width: 40px; margin: 0 auto; }
 .structItem-startDate:before { display: none !important; }
@@ -94,7 +97,7 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .tbk-k .avatar { display: block; width: 34px; height: 34px; margin: 0 auto 2px; }
 .tbk-k .username { display: block; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
 .tbk-m { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-.tbk-m > a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.tbk-m > a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; font-size: 14px; font-weight: 500; line-height: 1.45; }
 .tbk-m > time { align-self: flex-end; font-size: 12px; line-height: 16px; color: @xf-textColorMuted; }
 .label-append { font-size: 0; }
 .xgt_onek_tasarim { margin-right: 5px; }
@@ -105,7 +108,8 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 // ---- Okunmamış konunun başlığı her listede kalın
 .structItem.is-unread .structItem-title { font-weight: 700; }
 // ---- YENİ etiketi: bölüm listesinde ve konu listesinde aynı, yazının tam ortasında
-.node--unread .node-title a:after, .structItem.is-unread .structItem-title a:not(.labelLink):after { content: "YENi"; display: inline-block; position: relative; top: -1px; height: 15px; margin-left: 5px; padding: 0 4px; border-radius: 2px; background: #d3222a; color: #fff; font-size: 10px; font-weight: 600; line-height: 15px; vertical-align: middle; }
+.node--unread .node-title a:after, .structItem.is-unread .structItem-title:after { flex: none; }
+.node--unread .node-title a:after, .structItem.is-unread .structItem-title:after { content: "YENi"; display: inline-block; position: relative; top: -1px; height: 15px; margin-left: 5px; padding: 0 4px; border-radius: 2px; background: #d3222a; color: #fff; font-size: 10px; font-weight: 600; line-height: 15px; vertical-align: middle; }
 // ---- Kategori başlığı ve bölüm satırları
 .block-header.tbc { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 10px 6px 16px; border: 0 !important; border-top: {{ property('tbKatCizgi') }}px solid @xf-tbTuruncu !important; background: linear-gradient(90deg, {{ property('tbKatZemin1') ? '@xf-tbKatZemin1' : 'transparent' }}, {{ property('tbKatZemin2') ? '@xf-tbKatZemin2' : 'transparent' }}) !important; color: @xf-tbKatYazi !important; text-shadow: none !important; }
 <xf:if is="property('tbKatGuc')">/* Güç düğmesi: bölümlerden birinde okunmamış konu varsa tema renginde, yoksa silik. Sorgu ve betik yok; forumun kendi "okunmadı" işaretini okur. */

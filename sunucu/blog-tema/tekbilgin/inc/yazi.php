@@ -66,12 +66,13 @@ add_filter( 'the_content', function ( $h ) {
 	$h = str_replace( array( 'src="http://www.tkbilgin.com/', 'src="http://tkbilgin.com/' ), 'src="https://www.tkbilgin.com/', $h );
 	$h = preg_replace( '~<p>(?:\s|&nbsp;)*</p>~i', '', $h );
 
-	// Forumdan yazılan yazının sonundaki "Kaynak" satırı, forumdaki konuya götüren kutuya döner. Yazının kendisi değişmez.
+	// Forumdan yazılan yazının sonundaki "Kaynak" ya da "Forumda konuşun" satırı, forumdaki konuya götüren kutuya döner. Yazının kendisi değişmez.
+	$h = preg_replace_callback( '~<p>\s*(Sorunuz mu var\? Forumda konuşun):\s*<a\s[^>]*href="([^"]*/forum/konu/[^"]+)"[^>]*>(.*?)</a>\s*</p>~is', fn( $m ) => tkb_forum_kutu( $m[2], $m[3], $m[1] ), $h ) ?? $h;
 	return preg_replace_callback( '~(?:<p>\s*)?<em>\s*Kaynak:\s*<a\s[^>]*href="([^"]*/forum/konu/[^"]+)"[^>]*>(.*?)</a>\s*</em>(?:\s*</p>)?~is', fn( $m ) => tkb_forum_kutu( $m[1], $m[2] ), $h );
 }, 20 );
 
-function tkb_forum_kutu( $adres, $ad ) {
-	return '<div class="tb-forumda"><strong>Devamı forumda</strong><span>' . esc_html( tkb_duz( $ad ) ) . '</span><a class="tb-dug1" href="' . esc_url( $adres ) . '">' . tkb_simge( 'forum' ) . 'Konuyu, dosyaları ve yorumları aç</a></div>';
+function tkb_forum_kutu( $adres, $ad, $ust = 'Devamı forumda' ) {
+	return '<a class="tb-forumda" href="' . esc_url( $adres ) . '"><i>' . tkb_simge( 'forum' ) . '</i><span><small>' . esc_html( $ust ) . '</small><b>' . esc_html( tkb_duz( $ad ) ) . '</b></span><em>Konuya git' . tkb_simge( 'ok' ) . '</em></a>';
 }
 
 // Dış bağlantılar yeni sekmede, güvenli açılır; adı olmayan bağlantı kalmaz.

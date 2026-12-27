@@ -72,13 +72,22 @@ add_filter( 'the_content', function ( $h ) {
 	if ( count( $yer ) < 4 && mb_strlen( wp_strip_all_tags( $h ) ) > 1200 ) { $yer = tkb_reklam_yer( $parca, '' ); } // Yazının tamamı kutu içindeyse kutu sınırına bakılmaz.
 	$n = count( $yer );
 	if ( $n < 4 ) { return $h; }
-	$plan = array( 2 => 'yazi' );
-	if ( $n >= 10 ) { $plan[7] = 'esnek'; }
-	if ( $n >= 18 ) { $plan[13] = 'kare'; }
-	foreach ( $plan as $sira => $tur ) {
-		for ( $k = $sira; $k < min( $sira + 4, $n - 1 ); $k++ ) {
-			if ( ! empty( $yer[ $k ] ) ) { $parca[ $yer[ $k ] ] .= tkb_reklam( $tur, 'yazi' ); break; }
-		}
+	// İlk reklam en az 700 harf okunduktan sonra gelir (forumla aynı); sonrakiler hem birbirinden hem yazı sonundaki reklamdan en az 700 harf uzakta durur.
+	$harf = array();
+	$top  = 0;
+	foreach ( $parca as $i => $x ) { $harf[ $i ] = $top += mb_strlen( wp_strip_all_tags( $x ) ); }
+	$uygun = array_filter( array_slice( $yer, 1, $n - 2, true ) );
+	$sec   = array_filter( $uygun, fn( $p ) => $harf[ $p ] >= 700 );
+	if ( ! $sec && $uygun && $top > 2000 ) { $sec = array( array_key_last( $uygun ) => end( $uygun ) ); }
+	$tur  = array_slice( array( 'yazi', 'esnek', 'kare' ), 0, $n >= 18 ? 3 : ( $n >= 10 ? 2 : 1 ) );
+	$once = 0;
+	$son  = 0;
+	foreach ( $sec as $sira => $p ) {
+		if ( ! $tur ) { break; }
+		if ( $once && ( $sira < $once + 5 || $harf[ $p ] - $son < 700 || $top - $harf[ $p ] < 700 ) ) { continue; }
+		$parca[ $p ] .= tkb_reklam( array_shift( $tur ), 'yazi' );
+		$once = $sira;
+		$son  = $harf[ $p ];
 	}
 	return implode( '', $parca );
 }, 98 );

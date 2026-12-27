@@ -44,7 +44,6 @@ if ( is_home() && ! is_paged() ) :
 <?php if ( $wp_query->max_num_pages > 1 ) { echo tkb_hep( get_pagenum_link( 2 ), 'Bütün yazılar', $wp_query->found_posts ); } ?>
 </section><?php endif; ?>
 
-<?php echo tkb_reklam( 'esnek', 'ana' ); ?>
 <div class="tb-kler"><?php
 	if ( tkb_ayar( 'kategori' ) ) :
 	echo tkb_bellek( 'ana-bolum:' . tkb_surum(), 1800, function () {
@@ -58,14 +57,13 @@ if ( is_home() && ! is_paged() ) :
 	} );
 	endif;
 	?></div>
+<?php echo tkb_reklam( 'esnek', 'ana' ); ?>
 </div>
 <?php tkb_yan(); ?>
 </div>
-<?php echo tkb_reklam( 'coklu', 'anaalt' ); ?>
 <?php
 else :
 	$baslik = is_search() ? 'Arama: ' . get_search_query( false ) : ( is_home() ? 'Bütün yazılar' : wp_strip_all_tags( is_category() || is_tag() ? single_term_title( '', false ) : ( is_author() ? get_the_author_meta( 'display_name', (int) get_query_var( 'author' ) ) : get_the_archive_title() ) ) );
-	$uzun   = count( $yazilar ) > 12;
 	echo tkb_iz( $baslik );
 	?>
 <div class="tb-iki"><div class="tb-ana">
@@ -76,8 +74,7 @@ else :
 <?php if ( $yazilar ) : ?>
 <div class="tbl-u" aria-hidden="true"><span>Yazı</span><span>Tarih</span><span>Okunma</span><span>Beğeni</span></div>
 <?php
-	echo tkb_liste( $uzun ? array_slice( $yazilar, 0, 10 ) : $yazilar, ! is_category() );
-	if ( $uzun ) { echo tkb_reklam( 'esnek', 'liste' ), tkb_liste( array_slice( $yazilar, 10 ), ! is_category() ); }
+	echo tkb_liste( $yazilar, ! is_category() );
 	?>
 <?php else : ?><p class="tb-bos">Yazı bulunamadı. Başka bir kelimeyle ara ya da <a href="<?php echo esc_url( home_url( '/forum/search/' ) ); ?>">forumda ara</a>.</p><?php endif; ?>
 </section>
