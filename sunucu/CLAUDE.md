@@ -166,3 +166,5 @@ Blogda da liste, manşet, "Bunu da oku" ve forum kartı başlıkları tek satır
 (52) 27 Aralık: Cloudflare Workers AI hakkı yalnız Bilgin'in: `Yedek::modeller(true)`; forum botları `modeller()` ile Cloudflare'i görmez (Bot 1.13.8). Anahtar Konu Botu ayarında "hesap kimliği, anahtar". Hesap ücretsiz planda kalmalı (günlük 10.000 neuron).
 
 (53) 27 Aralık: Bilgin konu altında "Yorumlar" başlığı ve "Henüz yorum yok" yazısı OLMAZ (kullanıcı kararı). Forumda cevap kutusunda "Asistana Sor" düğmesi: `tb_asistan_sor` (Asistan 1.6.1, `quick_reply_macros` değişikliği); yalnız girişli üyeye, konu sayfasında ve asistanın cevap yazdığı bölümlerde (`Sira::sorulur`) çıkar, editöre `@Tek Asistan` ekler.
+
+(54) 27 Aralık: Form düğmeleri (Dosya Ekle, Asistana Sor, Cevap yaz, Konu aç, Kaydet) her sayfada tek tarz; kural temada, `tb_tema.less` "Form düğmeleri" (`tema_yaz.py tb_tema.less` ile yazılır, eklenti kurulumu yazmaz). Boy 26px, yazı 13px kalın: BÜYÜTME, kullanıcı 40px'i kaba buldu. Sıra: solda Dosya Ekle, Asistana Sor; sağda Cevap yaz.

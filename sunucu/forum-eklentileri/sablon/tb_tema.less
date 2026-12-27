@@ -400,3 +400,31 @@ html[data-simge=yok] .message-userDetails .tbys { display: none; }
 .tbub h3 { display: flex; align-items: center; justify-content: space-between; margin-top: 0; a { font-size: 13px; font-weight: 400; } }
 .tbub .tbr-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tbub .tbr-y b { font-size: 13px; } .tbub-b { margin: 0; font-size: 13px; }
 @media (max-width: 650px) { .tbub .tbr-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+// (ölçü XenForo'nun özgün boyu: 26px, 13px yazı; büyütme, kullanıcı kaba buldu)
+// Form düğmeleri: Dosya Ekle, Asistana Sor, Cevap yaz, Konu aç, Kaydet... her sayfada tek tarz
+.js-attachmentUpload.button, .formButtonGroup .button, .formSubmitRow-controls .button, .tbas-sor.button
+{
+	display: inline-flex; align-items: center; justify-content: center; gap: 5px; box-sizing: border-box; height: 26px; min-height: 0; margin: 0; padding: 0 10px; border-width: 1px; border-style: solid; border-radius: 4px !important; font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; box-shadow: none;
+	&.is-hidden { display: none; }
+	&:before, &:after { content: none; }
+	> .button-text { margin: 0; padding: 0; }
+	.button-text { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; line-height: 1; }
+	> .fa--xf, > i { flex: none; display: inline-flex; width: 15px !important; min-width: 0; margin: 0 !important; padding: 0 !important; &:before, &:after { content: none; } svg { flex: none; margin: 0 !important; } }
+	.fa--xf svg { width: 15px; height: 15px; }
+}
+.js-attachmentUpload .button-text { text-transform: capitalize; }
+.formSubmitRow-controls .button { padding: 0 14px; }
+// Cevap kutusu: solda Dosya Ekle, Asistana Sor; sağda gönder düğmesi
+.formButtonGroup
+{
+	display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 8px;
+	&:before, &:after { content: none; }
+	> .formButtonGroup-extra { order: 1; display: flex; gap: 8px; margin: 0; padding: 0; float: none; }
+	> .tbas-sor { order: 2; }
+	> .formButtonGroup-primary { order: 3; margin: 0 0 0 auto; padding: 0; float: none; }
+}
+@media (max-width: 400px)
+{
+	.formButtonGroup { gap: 5px; > .formButtonGroup-extra { gap: 5px; } .button { padding: 0 7px; font-size: 12px; } }
+}
