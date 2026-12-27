@@ -40,6 +40,14 @@ class Sira
 		return $yalniz ? in_array($n, $yalniz, true) : !in_array($n, self::sayilar((string) ($o->tbAsHaric ?? '')), true);
 	}
 
+	/** Cevap kutusunda "Asistana Sor" görünsün mü: yalnız asistanın gerçekten cevap yazdığı bölümlerde */
+	public static function sorulur(string $yer): bool
+	{
+		$o = \XF::options();
+		$n = preg_match('~^node-(\d+)$~', $yer, $m) ? (int) $m[1] : 0;
+		return $n && \XF::visitor()->user_id && !empty($o->tbAsAcik) && !empty($o->tbAsCagri) && (self::bolumUygun($n) || (!empty($o->tbDsAsistan) && class_exists(Destek::class) && Destek::icinde($n)));
+	}
+
 	/** Tek Destek'in bölümleri: asistan burada her soruya bakar, konu sahibinin her yazdığını izler */
 	public static function destek(Thread $k): bool
 	{

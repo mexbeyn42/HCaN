@@ -1,0 +1,17 @@
+<xf:if is="$xf.reply.template == 'thread_view' && tb_asistan_sor($xf.reply.containerKey)">
+<xf:css src="tb_asistan.less" />
+<xf:button class="tbas-sor" data-tbas-sor="@{$xf.options.tbAsAd}" title="Asistana soru sor">Asistana Sor</xf:button>
+<xf:js>
+document.addEventListener('click', (e) =>
+{
+	const b = e.target.closest && e.target.closest('[data-tbas-sor]')
+	if (!b) return
+	e.preventDefault()
+	const f = b.closest('form'), ad = b.dataset.tbasSor
+	const k = f.querySelector('.fr-element'), t = f.querySelector('textarea[name="message"], textarea[name="message_html"]')
+	const yazi = ((k && k.offsetParent ? k.innerText : (t ? t.value : '')) || '').replace(/\u00a0/g, ' ').toLocaleLowerCase('tr')
+	if (!yazi.includes(ad.toLocaleLowerCase('tr'))) XF.insertIntoEditor(f, XF.htmlspecialchars(ad) + '\u00a0', ad + ' ')
+	XF.focusEditor(f)
+})
+</xf:js>
+</xf:if>

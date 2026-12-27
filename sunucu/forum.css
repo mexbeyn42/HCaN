@@ -156,3 +156,6 @@ header>nav>#ada,#menu>#md{zoom:calc(1/var(--z))!important}header>nav>.logo{zoom:
 @container(max-width:70px){.kt>span{aspect-ratio:auto;height:200px;padding:8px 4% 8px 16%;justify-content:flex-start;gap:8px}.kt b{writing-mode:vertical-rl;rotate:180deg;flex:1;width:auto;min-height:0;margin:0;border:0;font-size:14px;white-space:nowrap;letter-spacing:0;justify-content:center}.kt svg{width:100%;flex:none}.kt::before{right:-3px}}
 /* Yönetim düğmesinde yazı YOK, yalnız kalkan (kullanıcı kararı) */
 #ust #ada #adm::after{content:none!important}
+/* Konu altı: başlıksız yorum alanı, hafif renkli asistan düğmesi */
+.yl:empty{display:none}.yrm{margin-top:14px}.yl:empty+.yf{margin-top:0}
+#app .ya button.yas{color:light-dark(#4b32b8,#cbbcff);background:light-dark(#efebfe,#2a2446);border-color:light-dark(#c9bcf5,#5a4b96)}#app .ya button.yas:hover{background:light-dark(#e4dcfd,#352d59)}

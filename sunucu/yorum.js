@@ -25,24 +25,22 @@ ${m.bekle ? `<p class="ybk">${IK.bot}<span>Tek Asistan cevap yazıyor<i>.</i><i>
 };
 const D = {}; let gozcu, duzEd = null;
 function kur(k, kok) {
-  const b = document.createElement("section"); b.className = "yrm"; b.id = "yorumlar"; b.dataset.k = k; b.innerHTML = `<h2>${IK.yorum}Yorumlar <span class="ysa"></span></h2><div class="yl"></div>`; kok.append(b);
+  const b = document.createElement("section"); b.className = "yrm"; b.id = "yorumlar"; b.dataset.k = k; b.setAttribute("aria-label", "Yorumlar"); b.innerHTML = `<div class="yl"></div>`; kok.append(b);
   if (D[k]) ciz(b, k); gozcu?.disconnect();
   gozcu = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { gozcu.disconnect(); al(b, k); } }, { rootMargin: "500px" }); gozcu.observe(b);
 }
 async function al(b, k) {
-  if (!D[k]) b.querySelector(".yl").innerHTML = `<p class="ybos">Yorumlar yükleniyor…</p>`;
   try { D[k] = await cagir("liste", { konu: k }); } catch (x) { if (b.isConnected && !D[k]) { b.querySelector(".yl").innerHTML = `<p class="ybos">${esc(navigator.onLine ? x.message : "Yorumlar için internet gerekir.")}</p><p class="row"><button type="button" data-y="tekrar">Yeniden dene</button></p>`; } return; }
   if (b.isConnected) ciz(b, k); if (D[k].l.some(x => x.bekle)) bekle(b, k);
 }
 function ciz(b, k) {
-  if (k === "*") return panelCiz(b); const d = D[k], ilk = d.top - d.l.length; b.querySelector(".ysa").textContent = d.top ? `(${d.top})` : "";
-  if (d.kapali) { b.querySelector(".yl").innerHTML = `<p class="ybos">Yorumlar sana kapalı. Yöneticiye sorabilirsin.</p>`; return; }
-  b.querySelector(".yl").innerHTML = (d.eski ? `<button type="button" class="yes" data-y="eski">Önceki yorumları göster</button>` : "") + (d.l.map((m, i) => kart(m, ilk + i + 1)).join("") || `<p class="ybos">Henüz yorum yok. İlk yorumu sen yaz!</p>`);
+  if (k === "*") return panelCiz(b); const d = D[k], ilk = d.top - d.l.length; if (d.kapali) { b.querySelector(".yl").innerHTML = `<p class="ybos">Yorumlar sana kapalı. Yöneticiye sorabilirsin.</p>`; return; }
+  b.querySelector(".yl").innerHTML = (d.eski ? `<button type="button" class="yes" data-y="eski">Önceki yorumları göster</button>` : "") + (d.l.map((m, i) => kart(m, ilk + i + 1)).join(""));
   if (!b.querySelector("form")) form(b, k);
 }
 const ED = new WeakMap();
 function form(b, k) {
-  const f = document.createElement("form"); f.className = "yf"; f.innerHTML = `<div class="yc" hidden></div><div class="yed"></div><div class="ya">${D[k].asistan ? `<button type="button" data-y="asistan">${IK.bot}Tek Asistan'a sor</button>` : ""}<button class="pri">${IK.yanit}Yorum yaz</button></div><p class="yn">Adını, telefonunu, adresini yazma. Kibar ol.<span></span></p><div class="fb" aria-live="polite"></div>`;
+  const f = document.createElement("form"); f.className = "yf"; f.innerHTML = `<div class="yc" hidden></div><div class="yed"></div><div class="ya">${D[k].asistan ? `<button type="button" class="yas" data-y="asistan">${IK.bot}Tek Asistan'a sor</button>` : ""}<button class="pri">${IK.yanit}Yorum yaz</button></div><p class="yn">Adını, telefonunu, adresini yazma. Kibar ol.<span></span></p><div class="fb" aria-live="polite"></div>`;
   b.append(f); const n = f.querySelector(".yn span"); let eski = ""; try { eski = sessionStorage.getItem("yorum-" + k) || ""; } catch {}
   let ed = null; ed = App.editor(f.querySelector(".yed"), { metin: eski, yer: "Bu alana bir yorum yazın…", degis: () => { if (!ed) return; const m = ed.al(); n.textContent = m.length > 700 ? ` ${m.length} / 1000` : ""; try { sessionStorage.setItem("yorum-" + k, m); } catch {} } }); ED.set(f, ed);
   f.onsubmit = async e => {

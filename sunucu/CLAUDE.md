@@ -164,3 +164,5 @@ Blogda da liste, manşet, "Bunu da oku" ve forum kartı başlıkları tek satır
 (51) 27 Aralık: Ana sayfadaki raf kitap kapağı oldu: `sayfa.js` `KAPAK` (ders kimliği → arka plan işaretleri + SVG çizim) ve `kitapRaf`; stil `forum.css` `.kr/.kt`. Yeni ders eklenirse `KAPAK`'a çizim ekle (yoksa dersin simgesi çıkar). Raf her sınıfta TEK SIRA. Üst paneldeki yönetim düğmesinde "Admin" yazısı OLMAZ, yalnız kalkan simgesi (kullanıcı birkaç kez istedi, geri getirme).
 
 (52) 27 Aralık: Cloudflare Workers AI hakkı yalnız Bilgin'in: `Yedek::modeller(true)`; forum botları `modeller()` ile Cloudflare'i görmez (Bot 1.13.8). Anahtar Konu Botu ayarında "hesap kimliği, anahtar". Hesap ücretsiz planda kalmalı (günlük 10.000 neuron).
+
+(53) 27 Aralık: Bilgin konu altında "Yorumlar" başlığı ve "Henüz yorum yok" yazısı OLMAZ (kullanıcı kararı). Forumda cevap kutusunda "Asistana Sor" düğmesi: `tb_asistan_sor` (Asistan 1.6.1, `quick_reply_macros` değişikliği); yalnız girişli üyeye, konu sayfasında ve asistanın cevap yazdığı bölümlerde (`Sira::sorulur`) çıkar, editöre `@Tek Asistan` ekler.
