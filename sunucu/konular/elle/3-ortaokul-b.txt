@@ -1,0 +1,218 @@
+## s7-fen-1b5ccbm
+Uzayı incelemek, hava tahmininden haberleşmeye kadar günlük hayatı etkileyen teknolojiler doğurur. Türkiye de bu alanda çalışmalar yürütür.
+**Türkiye Uzay Ajansı (TUA)** 2018'de kuruldu. Ülkenin uzay politikasını planlar ve Millî Uzay Programı'nı yürütür. **TÜBİTAK UZAY** uydu ve uydu sistemleri geliştirir. **TÜRKSAT** haberleşme uydularını işletir. **TÜBİTAK Ulusal Gözlemevi** Antalya'da, Bakırlıtepe'dedir.
+**Yapay uydular** görevlerine göre ayrılır:
+- **Haberleşme uyduları** televizyon, telefon ve internet verisi taşır. Türksat uyduları bu gruptadır.
+- **Gözlem uyduları** yeryüzünün görüntüsünü çeker. RASAT (2011), GÖKTÜRK-2 (2012) ve İMECE (2023) bunlardandır.
+**Türksat 6A** Türkiye'de geliştirilen ilk yerli haberleşme uydusudur ve 2024'te fırlatıldı.
+Ocak 2024'te **Alper Gezeravcı**, Uluslararası Uzay İstasyonu'na giden ilk Türk astronot oldu ve orada bilimsel deneyler yaptı.
+Örnek: Orman yangınından sonra zarar gören alanı ölçmek için gözlem uydusu görüntüleri kullanılır.
+Örnek: Uzak bir köyde televizyon yayınının çanak antenle izlenebilmesi haberleşme uyduları sayesindedir.
+Sık yapılan yanlış: Uyduların hepsini aynı işi yapıyor sanmak. Haberleşme uydusu veri aktarır, gözlem uydusu görüntü alır.
+Uzay teknolojileri için geliştirilen ürünler dünyada da işe yarar. Kurtarma çalışmalarında kullanılan ısı yalıtımlı ince battaniyeler buna örnektir.
+- TUA 2018'de kuruldu.
+- Türksat uyduları haberleşme, İMECE gözlem amaçlıdır.
+- İlk Türk astronot Alper Gezeravcı'dır.
+! Uydunun ne yaptığını düşün: görüntü alıyorsa gözlem, yayın taşıyorsa haberleşme uydusudur.
+* Hava durumu, harita ve televizyondan birini seç. Uydular olmasa neyin değişeceğini yaz.
+e TÜRKSAT=Haberleşme uydularını işletir; İMECE=Gözlem uydusu; TUA=Türkiye Uzay Ajansı; Alper Gezeravcı=İlk Türk astronot
+b Türkiye Uzay Ajansının kısa adı ___ olarak yazılır. | TUA
+d Türksat 6A bir haberleşme uydusudur. | D
+d Gözlem uydularının görevi televizyon yayını taşımaktır. | Y
+? Bir bölgedeki sel alanını haritalamak için en uygun uydu hangisidir? | Gözlem uydusu | Haberleşme uydusu | Ay | Uzay istasyonu = Gözlem uyduları yeryüzünün görüntüsünü alır.
+? Uluslararası Uzay İstasyonu'na giden ilk Türk astronot kimdir? | Alper Gezeravcı | Neil Armstrong | Yuri Gagarin | Buzz Aldrin = Uçuş Ocak 2024'te gerçekleşti.
+? Hangisi haberleşme uydusudur? | Türksat 6A | İMECE | GÖKTÜRK-2 | RASAT = Ötekiler gözlem uydusudur.
+? Türkiye'nin uzay çalışmalarını planlayan kurum hangisidir? | Türkiye Uzay Ajansı | Türk Dil Kurumu | Türkiye İstatistik Kurumu | Devlet Su İşleri = Millî Uzay Programı'nı TUA yürütür.
+? Haberleşme uyduları bozulsa ilk olarak hangisi etkilenir? | Uydu televizyon yayını | Bitkilerin büyümesi | Mevsimlerin sırası | Ay'ın evreleri = Bu uydular yayın ve veri taşır.
+? TÜBİTAK Ulusal Gözlemevi hangi ildedir? | Antalya | İzmir | Trabzon | Van = Gözlemevi Bakırlıtepe'dedir.
+## s7-ingil-1kt8he4
+Ders dışı etkinliklere İngilizcede **extra-curricular activities** denir. Okul kulüpleri ve takımlar bu gruptadır.
+Sık kullanılan sözcükler: **drama club** (tiyatro kulübü), **chess club** (satranç kulübü), **school choir** (okul korosu), **science club** (bilim kulübü), **join** (katılmak), **take part in** (yer almak), **meet** (buluşmak), **practise** (alıştırma yapmak).
+Düzenli yaptığımız şeyleri **Simple Present Tense** (geniş zaman) ile anlatırız.
+Örnek: I join the chess club on Mondays. (Pazartesileri satranç kulübüne katılırım.)
+He, she ve it öznelerinde fiile -s, -es ya da -ies eklenir.
+Örnek: She plays volleyball after school. (O okuldan sonra voleybol oynar.)
+Olumsuzda **don't** ya da **doesn't** kullanılır: He doesn't sing in the choir. Doesn't gelince fiildeki -s düşer.
+Soru: Do you take part in any clubs? / Does she play chess?
+Ne sıklıkta yaptığımızı **always, usually, sometimes, never** ile söyleriz. Bu sözcükler fiilden önce gelir: We usually meet on Fridays.
+Günlerden önce **on**, saatlerden önce **at** kullanılır: on Tuesday, at four o'clock.
+Sevdiklerimizi anlatırken like, enjoy ve love fiillerinden sonra -ing alan fiil gelebilir: I enjoy acting.
+Sık yapılan yanlış: "She doesn't plays" demek. Doğrusu "She doesn't play" olur.
+- He, she, it ile fiil -s alır: She plays.
+- Doesn't varsa fiil yalın kalır.
+- Günlerde on, saatlerde at kullanılır.
+! Sıklık sözcüğü fiilden önce gelir: I always practise.
+* Haftalık programını yaz: On Mondays I ... gibi dört cümle kur.
+e Choir=Koro; Join=Katılmak; Drama club=Tiyatro kulübü; Science club=Bilim kulübü; Practise=Alıştırma yapmak
+b She ___ chess every Friday. (play) | plays
+b We meet ___ four o'clock. | at
+d "Extra-curricular" ders dışı etkinlikler için kullanılır. | D
+d "He don't like chess." cümlesi doğru kurulmuştur. | Y
+? My brother ... in the school choir. | sings | sing | singing | to sing = Özne he olduğu için fiil -s alır.
+? ... you take part in any clubs? | Do | Does | Is | Are = You ile soru Do ile kurulur.
+? The science club meets ... Wednesdays. | on | at | in | to = Günlerden önce on kullanılır.
+? Selin loves acting. Which club is the best for her? | Drama club | Chess club | Science club | Maths club = Acting oyunculuk demektir.
+? He doesn't ... basketball. | play | plays | playing | played = Doesn't varken fiil yalın kalır.
+? "Hiçbir zaman geç kalmam." hangisidir? | I am never late. | I am always late. | I am usually late. | I am sometimes late. = Never hiçbir zaman demektir.
+? What time does the club start? | At three o'clock. | On Monday. | In the library. | With my friends. = Soru saati sorar.
+## s7-matem-1vqutx5
+Sıfırın altındaki sıcaklıklar, deniz seviyesinin altı ya da borç gibi durumları anlatmak için doğal sayılar yetmez. Pozitif sayılar, sıfır ve negatif sayılar birlikte **tam sayıları** oluşturur: ..., -3, -2, -1, 0, 1, 2, 3, ...
+Bir tam sayının sıfıra olan uzaklığına **mutlak değer** denir. |-5| de |5| de 5'tir. Sayı doğrusunda sağdaki sayı her zaman daha büyüktür; bu yüzden -2, -7'den büyüktür.
+**Toplama:** İşaretler aynıysa mutlak değerler toplanır, ortak işaret yazılır: (-4) + (-3) işleminin sonucu -7'dir. İşaretler farklıysa büyük mutlak değerden küçüğü çıkarılır, mutlak değeri büyük olanın işareti yazılır: (-9) + 4 işleminin sonucu -5'tir.
+**Çıkarma:** Çıkarılanın işareti değiştirilip toplanır: 3 - (-6) işlemi 3 + 6 olur, sonuç 9'dur.
+**Çarpma ve bölme:** Aynı işaretlilerin sonucu pozitif, farklı işaretlilerin sonucu negatiftir: (-6) × (-2) işlemi 12, (-20) ÷ 4 işlemi -5 eder.
+Örnek 1: Sabah -3 °C olan hava öğlene kadar 8 °C ısındı. (-3) + 8 işlemi 5 eder; sıcaklık 5 °C olur.
+Örnek 2: Bir dalgıç her dakika 4 metre iniyor. 6 dakika sonraki konumu 6 × (-4), yani -24 metredir.
+Örnek 3: (-2) × 5 - (-3) işleminde önce çarpma yapılır: -10 - (-3), yani -10 + 3 ve sonuç -7'dir.
+Sık yapılan yanlış: "Eksi ile eksi artı eder" kuralını toplamada kullanmak. Bu kural çarpma ve bölme içindir. İki negatif sayının toplamı negatiftir.
+- Sayı doğrusunda sağdaki sayı daha büyüktür.
+- Çıkarmada, çıkanın işareti değişir ve toplanır.
+- Çarpma ve bölmede aynı işaret pozitif sonuç verir.
+! Toplamada borç-alacak düşün: 9 borç, 4 para; geriye 5 borç kalır.
+* Bir haftanın en düşük sıcaklıklarını bul, en soğuk günle en sıcak gün arasındaki farkı hesapla.
+e (-3) + (-5)=-8; (-3) × (-5)=15; (-15) ÷ 3=-5; 3 - (-5)=8
+b (-12) ÷ (-3) işleminin sonucu ___ olur. | 4
+b 5 - 9 işleminin sonucu ___ olur. | -4
+d -1, -10'dan büyüktür. | D
+d İki negatif tam sayının toplamı pozitiftir. | Y
+? (-7) + 12 işleminin sonucu kaçtır? | 5 | -5 | 19 | -19 = 12'den 7 çıkarılır, işaret pozitiftir.
+? 4 - (-9) işleminin sonucu kaçtır? | 13 | -5 | 5 | -13 = 4 + 9 işlemine dönüşür.
+? (-8) × 3 işleminin sonucu kaçtır? | -24 | 24 | -11 | -5 = Farklı işaretlilerin çarpımı negatiftir.
+? Hangi sıralama küçükten büyüğe doğrudur? | -6, -2, 0, 3 | -2, -6, 0, 3 | 0, -2, -6, 3 | 3, 0, -2, -6 = Sayı doğrusunda en solda -6 vardır.
+? Gece -5 °C olan sıcaklık 4 °C daha düşüyor. Yeni sıcaklık kaç °C olur? | -9 | -1 | 1 | 9 = (-5) + (-4) işlemi yapılır.
+? (-2) × (-3) + (-10) işleminin sonucu kaçtır? | -4 | 4 | -16 | 16 = Önce çarpma: 6, sonra 6 - 10.
+? Bir asansör 3. kattan 5 kat aşağı iniyor. Hangi kata gelir? | -2 | 2 | 8 | -8 = 3 - 5 işlemi -2 eder.
+## s7-sosya-jba6hi
+**İletişim**, duygu, düşünce ve bilgilerin karşılıklı aktarılmasıdır. Bir mesajı gönderen **kaynak**, mesajı alan **alıcı**, mesajın iletildiği yol **kanal**, alıcının verdiği karşılık da **geri bildirimdir**.
+İletişim yalnız sözle kurulmaz. Yüz ifadesi, duruş ve ses tonu da mesaj taşır; buna **sözsüz iletişim** denir. "İyiyim" derken başını öne eğen bir arkadaşının sözü ile beden dili uyuşmuyor demektir.
+İnsanlar aile, sınıf, takım gibi gruplar içinde yaşar. Grupta iş bölümü yapmak, karar almak ve sorun çözmek iletişime bağlıdır. İyi iletişim güven ve iş birliği doğurur.
+İletişimi güçlendiren davranışlar:
+- **Etkin dinleme:** Göz teması kurmak, sözünü kesmemek, anladığını kendi sözlerinle yinelemek.
+- **Empati:** Kendini karşındakinin yerine koyup onun duygusunu anlamaya çalışmak.
+- **Ben dili:** Suçlamadan kendi duygunu söylemek.
+Örnek: "Sen hep geç kalıyorsun!" bir **sen dilidir** ve karşıdakini savunmaya iter. "Beklediğimde endişeleniyorum." ise ben dilidir; duyguyu anlatır, suçlamaz.
+Örnek: Grup ödevinde bir öğrencinin önerisi dinlenmeden reddedilirse katılımı azalır. Öneriler sırayla dinlenip oylanırsa herkes sorumluluk alır.
+Emir vermek, alay etmek, yargılamak, sürekli öğüt vermek ve dinlememek iletişimi bozar.
+Sık yapılan yanlış: Empatiyi karşıdakiyle aynı düşünmek sanmak. Aynı fikirde olmasan da onun ne hissettiğini anlayabilirsin.
+- Ben dili duyguyu anlatır, sen dili suçlar.
+- Empati, karşındakini anlamaktır; aynı fikirde olmak gerekmez.
+- Beden dili de mesaj taşır.
+! Cümlen "sen hep" diye başlıyorsa dur ve "ben ... hissediyorum" diye yeniden kur.
+* Son günlerde kullandığın bir sen dili cümlesini yaz, sonra onu ben diline çevir.
+e Kaynak=Mesajı gönderen; Alıcı=Mesajı alan; Empati=Kendini başkasının yerine koyma; Geri bildirim=Alıcının verdiği karşılık
+b Suçlamadan kendi duygusunu anlatan kişi ___ dili kullanır. | ben
+d Ses tonu iletişimi etkiler. | D
+d Etkin dinleyen kişi konuşanın sözünü keser. | Y
+? Hangisi ben dili cümlesidir? | Sözüm kesilince üzülüyorum. | Sen beni hiç dinlemiyorsun. | Hep aynı hatayı yapıyorsun. | Sen çok dikkatsizsin. = Konuşan kendi duygusunu anlatmıştır.
+? Arkadaşının üzüntüsünü anlamak için kendini onun yerine koyan kişi ne yapmıştır? | Empati kurmuştur | Öğüt vermiştir | Yargılamıştır | Alay etmiştir = Empati, karşıdakinin duygusunu anlamaya çalışmaktır.
+? Telefonla konuşurken telefon hattı iletişimin hangi ögesidir? | Kanal | Kaynak | Alıcı | Geri bildirim = Mesaj hat üzerinden iletilir.
+? Hangisi iletişimi engeller? | Alay etmek | Göz teması kurmak | Soru sormak | Sırayla konuşmak = Alay güveni zedeler.
+? Öğretmenin anlattığını başını sallayarak onaylayan öğrenci ne yapmıştır? | Geri bildirim vermiştir | Kaynak olmuştur | İletişimi kesmiştir | Sen dili kullanmıştır = Alıcının karşılığı geri bildirimdir.
+? Grup çalışmasında iletişim güçlüyse hangisi beklenir? | İş birliğinin artması | Görevlerin karışması | Güvenin azalması | Tek kişinin karar vermesi = İyi iletişim güven ve iş birliği sağlar.
+## s7-turkc-ii6yf7
+Bir sözcüğün birbiriyle bağlantılı birden çok anlam taşımasına **çok anlamlılık** denir. Sözcüğün hangi anlamda kullanıldığını ise **bağlam**, yani içinde geçtiği cümle ve metin belirler.
+Sözcüğün ilk ve en yaygın anlamı **temel anlamdır**. Benzerlik ya da işlev yakınlığıyla sonradan kazandığı anlamlar **yan anlamdır**. "Kol" sözcüğü "Kolum ağrıyor." cümlesinde temel anlamlıdır. "Kapının kolu kırıldı." cümlesinde ise yan anlamlıdır, çünkü biçim ve işlev benzerliği vardır.
+**Mecaz anlamda** benzerlik somut olmaktan çıkar: "Bu işte onun da parmağı var." cümlesinde "parmak" bir işe karışmayı anlatır.
+Çok anlamlılık ile **eş seslilik (sesteşlik)** karıştırılmamalıdır. Eş sesli sözcüklerin yazılışı aynıdır ama anlamları arasında hiçbir bağ yoktur. "Yüz" sözcüğü 100 sayısı, çehre ve yüzmek eylemi olarak eş seslidir.
+Örnek 1: "Çıkmak" fiili bağlama göre değişir: "Evden çıktı." (ayrıldı), "Merdiveni çıktı." (tırmandı), "Lekesi çıktı." (kayboldu), "Yeni kitabı çıktı." (yayımlandı).
+Örnek 2: "Dişli kırıldı, tarağın dişi koptu." Tarağın dişi, insanın dişine biçimce benzediği için yan anlamlıdır.
+Sık yapılan yanlış: Yan anlamı mecaz sanmak. Yan anlamda varlığa ad verilir ve somut bir benzerlik görülür: ayakkabının burnu, dağın eteği.
+- Anlamı bağlam belirler.
+- Yan anlamda somut bir benzerlik ya da işlev yakınlığı vardır.
+- Eş sesli sözcüklerin anlamları arasında bağ yoktur.
+! İki anlam arasında bir bağ kurabiliyorsan çok anlamlılık, kuramıyorsan eş sesliliktir.
+* "Baş" sözcüğünü üç ayrı anlamda kullanarak üç cümle yaz.
+e Masanın ayağı=Yan anlam; Yüz (100) ve yüz (çehre)=Eş seslilik; Burnu kanadı=Temel anlam; Burnu büyük=Mecaz anlam
+b Sözcüğün anlamını belirleyen cümle ve metin ortamına ___ denir. | bağlam
+d "Dağın eteği" sözünde "etek" yan anlamlıdır. | D
+d Eş sesli sözcükler arasında anlam bağı vardır. | Y
+? "Ağız" sözcüğü hangisinde temel anlamlıdır? | Ağzını peçeteyle sildi. | Şişenin ağzını kapattı. | Mağaranın ağzında bekledi. | Yol ağzında durdu. = Organ anlamı temel anlamdır.
+? "Tutmak" fiili "Bu yıl tuttuğum takım kazandı." cümlesinde ne demektir? | Desteklemek | Yakalamak | Kiralamak | Saklamak = Takım tutmak, desteklemek demektir.
+? Hangi sözcük eş seslidir? | Yaz | Kalem | Masa | Pencere = Yaz hem mevsim hem yazmak eylemidir.
+? "Kapının kolu" sözündeki "kol" için hangisi doğrudur? | Yan anlamlıdır | Temel anlamlıdır | Mecaz anlamlıdır | Eş seslidir = Biçim ve işlev benzerliği vardır.
+? "Açmak" fiili "Konuyu yeniden açtı." cümlesinde ne anlama gelir? | Söz etmeye başlamak | Kilidi çözmek | Genişletmek | Çiçeklenmek = Konu açmak, ondan söz etmektir.
+? "Kuru" sözcüğü hangisinde mecaz anlamlıdır? | Kuru bir anlatımı var. | Kuru odunları topladı. | Çamaşırlar kuru. | Kuru ekmek yedi. = Kuru anlatım, duygudan yoksun anlatımdır.
+## s8-fen-2nr0qh
+Mevsimlerin oluşmasının iki nedeni vardır: Dünya'nın **eksen eğikliği** (yaklaşık 23° 27′) ve Dünya'nın Güneş çevresinde **dolanması**. Dünya'nın Güneş'e yaklaşıp uzaklaşması mevsimlerin nedeni değildir. Nitekim Dünya, Güneş'e ocak ayı başında en yakındır; o sırada Kuzey Yarım Küre'de kış yaşanır.
+Eksen eğik olduğu için Güneş ışınları yıl boyunca aynı yere farklı açılarla gelir. Işınlar **dik ya da dike yakın** gelirse aynı enerji küçük bir alana toplanır, birim yüzeye düşen ısı artar. **Eğik** gelirse enerji geniş alana yayılır, birim yüzey daha az ısınır.
+Dört önemli tarih vardır:
+- **21 Haziran:** Işınlar Yengeç Dönencesi'ne dik gelir. Kuzey Yarım Küre'de yaz başlar, en uzun gündüz yaşanır. Güney'de kış başlar.
+- **21 Aralık:** Işınlar Oğlak Dönencesi'ne dik gelir. Kuzey'de kış başlar, en uzun gece yaşanır. Güney'de yaz başlar.
+- **21 Mart ve 23 Eylül:** Işınlar Ekvator'a dik gelir. Her yerde gece ile gündüz eşittir (ekinoks).
+21 Mart'ta Kuzey'de ilkbahar, Güney'de sonbahar; 23 Eylül'de Kuzey'de sonbahar, Güney'de ilkbahar başlar.
+Örnek 1: Bir el fenerini kâğıda dik tutunca küçük ve parlak, eğik tutunca geniş ve soluk bir leke oluşur. Işık aynıdır, yayıldığı alan değişmiştir.
+Örnek 2: Türkiye'de ocak ayında kar yağarken Avustralya'da insanlar denize girer; çünkü iki yarım kürede mevsimler terstir.
+Örnek 3: Eksen eğik olmasaydı bir yere ışınlar yıl boyunca aynı açıyla gelir, mevsimler oluşmazdı.
+Sık yapılan yanlış: Ekinoks günlerinde bütün dünyada aynı mevsimin başladığını sanmak. Gece-gündüz eşittir ama mevsimler yine terstir.
+- Mevsimlerin nedeni eksen eğikliği ve dolanmadır.
+- 21 Haziran'da ışınlar Yengeç, 21 Aralık'ta Oğlak Dönencesi'ne dik gelir.
+- 21 Mart ve 23 Eylül'de gece ve gündüz eşittir.
+- İki yarım kürede mevsimler terstir.
+! Dik gelen ışın dar alanı çok ısıtır; "dik-dar-sıcak" diye aklında tut.
+* Öğle vakti gölgenin boyunu bugün ve bir ay sonra ölç, farkı ışınların geliş açısıyla açıkla.
+e 21 Haziran=Kuzeyde en uzun gündüz; 21 Aralık=Kuzeyde en uzun gece; 21 Mart=Kuzeyde ilkbahar başlangıcı; 23 Eylül=Kuzeyde sonbahar başlangıcı
+b 21 Aralık'ta ışınlar ___ Dönencesi'ne dik gelir. | Oğlak
+d Mevsimler, Dünya'nın Güneş'e uzaklığı değiştiği için oluşur. | Y
+d 21 Mart'ta bütün dünyada gece ve gündüz eşittir. | D
+? 21 Haziran'da Güney Yarım Küre'de hangi mevsim başlar? | Kış | Yaz | İlkbahar | Sonbahar = Kuzey'de yaz başlarken Güney'de kış başlar.
+? Eksen eğikliği olmasaydı ne olurdu? | Mevsimler oluşmazdı | Gece olmazdı | Dünya dönmezdi | Yıl 24 saat olurdu = Işınların geliş açısı yıl boyunca değişmezdi.
+? Aynı büyüklükteki yüzeyi daha çok ısıtan ışınlar için hangisi doğrudur? | Yüzeye dik gelirler | Yüzeye çok eğik gelirler | Geniş alana yayılırlar | Gece gelirler = Dik ışınlarda enerji dar alana toplanır.
+? 21 Aralık'ta Türkiye için hangisi doğrudur? | En uzun gece yaşanır | En uzun gündüz yaşanır | Gece ve gündüz eşittir | Yaz başlar = Kuzey Yarım Küre'de kış başlangıcıdır.
+? Türkiye'de sonbaharın başladığı gün Güney Afrika'da hangi mevsim başlar? | İlkbahar | Kış | Yaz | Sonbahar = 23 Eylül'de Güney Yarım Küre'de ilkbahar başlar.
+? Bir öğrenci fenerin kâğıda geliş açısını değiştirip aydınlanan alanı ölçüyor. Bağımsız değişken nedir? | Işığın geliş açısı | Aydınlanan alan | Kâğıdın rengi | Fenerin markası = Öğrencinin değiştirdiği şey geliş açısıdır.
+? Güneş ışınlarının Ekvator'a dik geldiği tarihler hangileridir? | 21 Mart ve 23 Eylül | 21 Haziran ve 21 Aralık | 21 Mart ve 21 Haziran | 23 Eylül ve 21 Aralık = Bunlar ekinoks tarihleridir.
+## s8-inkil-tdt7n3
+19. yüzyılda dünyayı değiştiren gelişmeler Osmanlı Devleti'ni de derinden etkiledi. Mustafa Kemal böyle bir dönemde, 1881'de Selanik'te doğdu.
+**Fransız İhtilali (1789)** ile eşitlik, özgürlük ve **milliyetçilik** düşünceleri yayıldı. Milliyetçilik, çok uluslu devletleri sarstı. Osmanlı'da önce Sırplar ayaklandı, 1829 Edirne Antlaşması'yla Yunanistan'ın bağımsızlığı tanındı.
+**Sanayi İnkılabı**, üretimin makinelerle yapılmasıdır; 18. yüzyılda İngiltere'de başladı. Fabrikalar çok ve ucuz mal üretti. Bunun için **ham madde** ve **pazar** gerekiyordu. Bu ihtiyaç Avrupa devletlerini **sömürgeciliğe** yöneltti. El tezgâhına dayanan Osmanlı üretimi bu ucuz mallarla yarışamadı.
+Osmanlı ekonomisi iki nedenle daha da zayıfladı:
+- **Kapitülasyonlar:** Yabancılara tanınan ticari ve hukuki ayrıcalıklar.
+- **Dış borçlar:** İlk dış borç 1854'te, Kırım Savaşı sırasında alındı. Borçlar ödenemeyince 1881'de alacaklılar adına vergi toplayan **Düyun-ı Umumiye** kuruldu.
+Devlet dağılmayı önlemek için yenilikler yaptı: 1839 **Tanzimat Fermanı**, 1856 **Islahat Fermanı**, 1876 **Kanun-i Esasi** ve I. Meşrutiyet. Aydınlar da Osmanlıcılık, İslamcılık, Türkçülük ve Batıcılık gibi fikirlerle çözüm aradı.
+Örnek 1: İngiliz fabrikasında dokunan kumaş, el tezgâhında dokunandan ucuza satılınca yerli dokumacı işini bırakmak zorunda kaldı. Bu, Sanayi İnkılabı'nın Osmanlı'ya etkisidir.
+Örnek 2: Selanik limanı ve demir yoluyla Avrupa'ya bağlı, farklı milletlerin bir arada yaşadığı bir kentti. Yeni fikirler buraya erken ulaştı. Bu ortam Mustafa Kemal'in düşünce dünyasını etkiledi.
+Sık yapılan yanlış: Fransız İhtilali ile Sanayi İnkılabı'nın sonuçlarını karıştırmak. Milliyetçilik ihtilalin, ham madde ve pazar arayışı sanayileşmenin sonucudur.
+- Milliyetçilik Fransız İhtilali ile yayıldı.
+- Sanayi İnkılabı ham madde ve pazar arayışını artırdı.
+- İlk dış borç 1854'te alındı.
+- Düyun-ı Umumiye 1881'de kuruldu.
+! 1881 iki olayı birlikte hatırlatır: Mustafa Kemal'in doğumu ve Düyun-ı Umumiye.
+* 1789, 1839, 1854, 1876 ve 1881 tarihlerini bir zaman şeridine yerleştir ve olayları yaz.
+e Fransız İhtilali=Milliyetçilik; Sanayi İnkılabı=Makineli üretim; Kanun-i Esasi=1876 Anayasası; Düyun-ı Umumiye=Dış borç yönetimi; Kapitülasyon=Yabancılara tanınan ayrıcalık
+b Osmanlı Devleti ilk dış borcu ___ Savaşı sırasında aldı. | Kırım
+d Sanayi İnkılabı İngiltere'de başladı. | D
+d Düyun-ı Umumiye, Osmanlı ordusunu yenilemek için kuruldu. | Y
+? Fransız İhtilali'nin çok uluslu devletleri zayıflatan sonucu hangisidir? | Milliyetçiliğin yayılması | Makineleşme | Kapitülasyonlar | Demir yolları = Uluslar kendi devletlerini kurmak istedi.
+? Avrupa devletlerinin sömürge aramasının temel nedeni hangisidir? | Ham madde ve pazar ihtiyacı | Eşitlik düşüncesi | Nüfusun azalması | Tarımın bitmesi = Fabrikalar ham madde ve satış yeri istiyordu.
+? Osmanlı el dokumacılığının gerilemesinde hangisi etkilidir? | Ucuz fabrika malları | Tanzimat Fermanı | I. Meşrutiyet | Islahat Fermanı = Fabrika malları daha ucuzdu.
+? Osmanlı'nın dış borçlarına karşılık vergi toplayan kurum hangisidir? | Düyun-ı Umumiye | Meclis-i Mebusan | Divan-ı Hümayun | Enderun = 1881'de kuruldu.
+? Kanun-i Esasi'nin ilanıyla hangi dönem başlamıştır? | I. Meşrutiyet | Tanzimat | Lale Devri | Cumhuriyet = 1876'da anayasalı yönetime geçildi.
+? Selanik'in yeni fikirlere açık olmasında hangisi etkilidir? | Liman ve demir yoluyla Avrupa'ya bağlı olması | Çöl ikliminde olması | Başkent olması | Nüfusunun tek milletten oluşması = Ulaşım ve ticaret, fikirlerin de gelmesini sağladı.
+## s8-matem-obaa54
+Bir pozitif tam sayıyı kalansız bölen pozitif tam sayılara o sayının **çarpanları (bölenleri)** denir. 1'den büyük olup yalnız 1'e ve kendisine bölünen sayılara **asal sayı** denir: 2, 3, 5, 7, 11, 13, ... En küçük asal sayı 2'dir ve tek çift asal sayıdır. 1 asal değildir, çünkü tek böleni vardır.
+Her sayı **asal çarpanlarının** çarpımı olarak yazılabilir. Bunun için çarpan ağacı ya da bölen listesi kullanılır; sayı en küçük asaldan başlanarak bölünür.
+Örnek 1: 60'ı ayıralım. 60 ÷ 2 işlemi 30, 30 ÷ 2 işlemi 15, 15 ÷ 3 işlemi 5, 5 ÷ 5 işlemi 1 eder. Üslü biçimde 60, 2² · 3 · 5'tir. Asal çarpanları 2, 3 ve 5'tir.
+Ortak bölenlerin en büyüğüne **EBOB**, ortak katların en küçüğüne **EKOK** denir. Üslü yazımda EBOB için ortak asalların küçük üslüsü, EKOK için bütün asalların büyük üslüsü alınır.
+Örnek 2: 24, 2³ · 3; 36 ise 2² · 3²'dir. EBOB 2² · 3 yani 12, EKOK 2³ · 3² yani 72 olur.
+Ortak böleni yalnız 1 olan sayılar **aralarında asaldır**. 8 ile 15 aralarında asaldır; oysa ikisi de asal sayı değildir.
+Örnek 3: Alanı 24 cm² ve kenarları santimetre cinsinden tam sayı olan dikdörtgenleri bulalım. Kenarlar 24'ün çarpanlarıdır: 1×24, 2×12, 3×8, 4×6. Çevresi en küçük olan, kenarları birbirine en yakın olan 4×6'dır; çevresi 20 cm'dir.
+Sık yapılan yanlış: "Asal çarpanların çarpımı" ile "sayının kendisini" karıştırmak. 60'ın farklı asal çarpanları 2, 3, 5'tir ve çarpımları 30 eder; 60 değil.
+- 1 asal sayı değildir, 2 tek çift asaldır.
+- EBOB'da ortak asalların küçük üssü alınır.
+- EKOK'ta bütün asalların büyük üssü alınır.
+- Aralarında asal sayıların ortak böleni yalnız 1'dir.
+! İki sayının çarpımı, EBOB'ları ile EKOK'larının çarpımına eşittir; sonucunu bununla denetle.
+* 48'in bütün çarpan ikililerini yaz, alanı 48 cm² olan dikdörtgenlerin çevrelerini karşılaştır.
+e En küçük asal sayı=2; 18'in farklı asal çarpanları=2 ve 3; EBOB(12, 18)=6
+b 9 ile 12 sayılarının EKOK'u ___ sayısıdır. | 36
+b 49 sayısının tek asal çarpanı ___ sayısıdır. | 7
+d 14 ile 25 aralarında asaldır. | D
+d 1 en küçük asal sayıdır. | Y
+? 90'ın asal çarpanlarına ayrılmış biçimi hangisidir? | 2 · 3² · 5 | 2² · 3 · 5 | 2 · 3 · 5² | 9 · 10 = 2 · 9 · 5 işlemi 90 eder.
+? EBOB(30, 45) kaçtır? | 15 | 5 | 90 | 30 = 30, 2·3·5; 45, 3²·5'tir. Ortak kısım 3·5'tir.
+? EKOK(8, 12) kaçtır? | 24 | 4 | 48 | 96 = 2³ · 3 işlemi 24 eder.
+? Hangisi aralarında asaldır? | 9 ve 16 | 6 ve 15 | 12 ve 21 | 14 ve 35 = 9 ve 16'nın ortak böleni yalnız 1'dir.
+? Alanı 36 cm², kenarları tam sayı olan bir dikdörtgensel bölgenin çevresi en çok kaç cm olur? | 74 | 24 | 40 | 72 = Kenarlar 1 ve 36 seçilir: 2 · 37.
+? 42 ve 56 kg'lık iki çuval pirinç hiç artmadan eşit büyüklükte paketlenecek. Bir paket en çok kaç kg olur? | 14 | 7 | 28 | 168 = EBOB(42, 56) bulunur.
+? İki sayının EBOB'u 6, EKOK'u 60'tır. Sayılardan biri 12 ise öteki kaçtır? | 30 | 24 | 18 | 36 = 6 · 60 işlemi 360, 360 ÷ 12 işlemi 30 eder.
+? A, 2² · 3 · 7 ise A'nın farklı asal çarpanlarının toplamı kaçtır? | 12 | 14 | 84 | 11 = 2 + 3 + 7 işlemi 12 eder.

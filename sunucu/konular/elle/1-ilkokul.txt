@@ -1,0 +1,188 @@
+## s3-matem-jlryd0
+Günlük hayatta sayıları her yerde görürüz: kitap sayfalarında, otobüslerde, fiyat etiketlerinde. **Rakam**, sayıları yazmak için kullandığımız işarettir. On tane rakam vardır: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Rakamlar yan yana gelerek sayıları oluşturur.
+Üç rakamla yazılan sayılara **üç basamaklı sayı** denir. En küçük üç basamaklı sayı 100, en büyüğü 999'dur.
+Üç basamaklı bir sayıda sağdan sola doğru **birler**, **onlar** ve **yüzler** basamağı bulunur. Bir rakamın değeri bulunduğu basamağa göre değişir.
+Örnek 1: 482 sayısında 4 yüzler, 8 onlar, 2 birler basamağındadır. Yani 482, 4 yüzlük, 8 onluk ve 2 birlikten oluşur: 400 + 80 + 2.
+Sayıları okurken **soldan** başlarız. Önce yüzler, sonra onlar, sonra birler okunur. 482 sayısını "dört yüz seksen iki" diye okuruz.
+Örnek 2: "Üç yüz beş" sayısını yazalım. Yüzler basamağında 3 vardır. Onluk söylenmediği için onlar basamağına 0 yazarız. Birler basamağında 5 vardır. Sayımız 305'tir.
+Sık yapılan yanlış: Üç yüz beş sayısını 35 ya da 3005 yazmak. Boş kalan basamağa 0 yazmayı unutma.
+- Sayılar soldan sağa doğru okunur.
+- En küçük üç basamaklı sayı 100, en büyüğü 999'dur.
+- Okunuşta söylenmeyen basamağa 0 yazılır.
+- 100 sayısı "yüz" diye okunur, "bir yüz" denmez.
+! Bir sayıyı yazarken önce yüzler, onlar, birler diye üç kutu çiz, sonra kutuları doldur.
+* Evdeki bir kitabın 100'den büyük üç sayfa numarasını defterine yaz. Yanlarına okunuşlarını ekle.
+e 3 yüzlük=300; 3 onluk=30; 3 birlik=3; Dokuz yüz dokuz=909
+b 7 yüzlük, 2 onluk ve 6 birlikten oluşan sayı ___ olur. | 726
+b En büyük üç basamaklı sayı ___ sayısıdır. | 999
+d 508 sayısının onlar basamağında 0 vardır. | D
+d "Altı yüz on iki" sayısı 6012 diye yazılır. | Y
+? "İki yüz kırk yedi" nasıl yazılır? | 247 | 274 | 2047 | 427 = 2 yüzlük, 4 onluk, 7 birlik vardır.
+? 365 sayısında yüzler basamağındaki rakam hangisidir? | 3 | 6 | 5 | 0 = En soldaki rakam yüzler basamağındadır.
+? 5 yüzlük ve 8 birlikten oluşan sayı kaçtır? | 508 | 58 | 580 | 5008 = Onluk olmadığı için onlar basamağına 0 yazılır.
+? 900 + 40 + 1 toplamı hangi sayıdır? | 941 | 914 | 9401 | 149 = 9 yüzlük, 4 onluk, 1 birlik eder.
+? 740 sayısının okunuşu hangisidir? | Yedi yüz kırk | Yetmiş dört | Yedi yüz dört | Dört yüz yetmiş = 7 yüzlük ve 4 onluk vardır.
+? Hangisi üç basamaklı bir sayıdır? | 120 | 99 | 1000 | 12 = Üç rakamla yazılan sayı 120'dir.
+? 626 sayısında soldaki 6'nın değeri kaçtır? | 600 | 6 | 60 | 66 = Soldaki 6 yüzler basamağındadır.
+## s1-hayat-lgel10
+Okulda bizi seven insanlar vardır.
+**Öğretmenimiz** bize okumayı öğretir. Sorumuz olunca yardım eder.
+**Arkadaşlarımız** ile öğrenir ve oynarız.
+Yeni biriyle tanışırken adımızı söyleriz. "Merhaba, ben Ece. Senin adın ne?" deriz.
+Söz almak için parmak kaldırırız. Konuşan kişiyi dinleriz.
+Örnek: Ali kalemini unuttu. Zeynep ona kalemini verdi. Ali "Teşekkür ederim." dedi.
+Örnek: Can koşarken Elif'e çarptı. Hemen "Özür dilerim." dedi.
+Arkadaşımızın eşyasını izin alarak kullanırız.
+Yanlış davranış: Arkadaşına lakap takmak. Bu onu üzer. Arkadaşımıza adıyla sesleniriz.
+Oyuna yeni gelen arkadaşımızı da çağırırız. Birlikte oynamak güzeldir.
+- Söz almak için parmak kaldırırız.
+- Arkadaşımıza adıyla sesleniriz.
+- Eşya almadan önce izin isteriz.
+! Yeni bir arkadaşa önce gülümse, sonra adını söyle.
+* Bugün tanıdığın bir arkadaşının adını ailene söyle. Onun en sevdiği oyunu da anlat.
+e Yardım alınca=Teşekkür ederim; Hata yapınca=Özür dilerim; Tanışınca=Merhaba
+b Söz almak için ___ kaldırırız. | parmak
+d Arkadaşımıza adıyla sesleniriz. | D
+d Arkadaşımızın eşyasını sormadan alırız. | Y
+? Bize okulda okumayı kim öğretir? | Öğretmen | Doktor | Aşçı | Şoför = Sınıfta bize öğretmenimiz yol gösterir.
+? Biri sana yardım etti. Ne dersin? | Teşekkür ederim | Hoşça kal | Günaydın | Sus = Yardım edene teşekkür ederiz.
+? Arkadaşına yanlışlıkla çarptın. Ne yaparsın? | Özür dilerim | Kaçarım | Gülerim | Kızarım = Hata yapınca özür dileriz.
+? Arkadaşının kalemi sana lazım. Ne yaparsın? | İzin isterim | Gizlice alırım | Elinden çekerim | Ona küserim = Eşyayı izin alarak kullanırız.
+? Sınıfta konuşmak istiyorsun. Ne yaparsın? | Parmak kaldırırım | Bağırırım | Sıraya çıkarım | Dışarı koşarım = Söz almak için parmak kaldırırız.
+? Oyuna yeni bir çocuk geldi. Ne yaparsın? | Oyuna çağırırım | Onu iterim | Ona lakap takarım | Oyunu saklarım = Yeni gelen arkadaşı aramıza alırız.
+## s1-turkc-1un6332
+Yazı yazmadan önce elimizi hazırlarız. Bunun için **çizgi çalışması** yaparız.
+Kalemi üç parmakla tutarız. Baş parmak ve işaret parmağı kalemi tutar. Orta parmak alttan destek olur.
+Kalemi çok sıkmayız. Çok sıkarsak elimiz yorulur.
+Dik otururuz. Ayaklarımız yere basar. Boş elimizle defteri tutarız.
+Çizgiler çeşit çeşittir:
+- Dik çizgi yukarıdan aşağı iner. Yağmur gibidir.
+- Yatay çizgi yana gider. Yol gibidir.
+- Eğik çizgi kaydırak gibidir.
+- Yuvarlak çizgi top gibidir.
+Örnek: Ev çizerken dik, yatay ve eğik çizgi kullanırız.
+Örnek: Güneş çizerken yuvarlak çizgi kullanırız.
+Yanlış: Kalemi yumruk gibi tutmak. Doğrusu üç parmakla tutmaktır.
+- Kalemi üç parmakla tutarız.
+- Dik oturur, defteri boş elimizle tutarız.
+- Kalemi çok sıkmayız.
+! Kalemi ucuna çok yakın tutma. Yazdığını göremezsin.
+* Bir kâğıda beş dik, beş yatay ve beş yuvarlak çizgi çiz.
+e Dik çizgi=Yağmur; Yatay çizgi=Yol; Yuvarlak çizgi=Top; Eğik çizgi=Kaydırak
+b Kalemi ___ parmakla tutarız. | üç
+d Yazarken dik otururuz. | D
+d Kalemi yumruk yaparak tutarız. | Y
+? Kalemi kaç parmakla tutarız? | Üç | Bir | Beş | On = Baş parmak, işaret parmağı ve orta parmak kullanılır.
+? Top çizerken hangi çizgiyi kullanırız? | Yuvarlak | Dik | Yatay | Eğik = Top yuvarlaktır.
+? Yukarıdan aşağı inen çizgi hangisidir? | Dik çizgi | Yatay çizgi | Yuvarlak çizgi | Nokta = Dik çizgi yağmur gibi iner.
+? Yazarken boş elimiz ne yapar? | Defteri tutar | Sırayı sallar | Göz kapatır | Cebe girer = Defter kaymasın diye onu tutarız.
+? Kalemi çok sıkarsak ne olur? | Elimiz yorulur | Kalem uçar | Defter büyür | Renk değişir = Elimizi rahat tutmalıyız.
+? Yazı yazarken nasıl otururuz? | Dik | Yatarak | Ayakta | Zıplayarak = Dik oturmak sırtımız için iyidir.
+## s2-ingil-10fomad
+Okulda birine rastlayınca İngilizce selam verebiliriz.
+**Hello** ve **Hi** "Merhaba" demektir. Hi arkadaşlar arasında kullanılır.
+**Good morning** "Günaydın" demektir. **Good afternoon** öğleden sonra söylenir, "Tünaydın" demektir. **Goodbye** ve **Bye** "Hoşça kal" demektir.
+Adını sormak için **What's your name?** deriz. Cevap verirken **My name is ...** ya da **I'm ...** deriz.
+Örnek konuşma:
+- Hello! What's your name?
+- Hi! My name is Ela.
+- Nice to meet you, Ela.
+**Nice to meet you** "Tanıştığımıza memnun oldum" demektir.
+Hâl hatır sormak için **How are you?** deriz. Cevap **I'm fine, thank you.** olabilir. Bu "İyiyim, teşekkür ederim" demektir.
+Sık yapılan yanlış: "How are you?" sorusuna adını söylemek. Bu soru adını değil, nasıl olduğunu sorar.
+- Hello ve Hi selam vermek içindir.
+- Goodbye ve Bye ayrılırken söylenir.
+- My name is ... diyerek adımızı söyleriz.
+! Good morning sabah, Good afternoon öğleden sonra söylenir.
+* Aynanın karşısında kendini tanıt: Hello! My name is ...
+e Hello=Merhaba; Goodbye=Hoşça kal; Good morning=Günaydın; Thank you=Teşekkür ederim
+b Hello! My ___ is Ali. | name
+d "Goodbye" ayrılırken söylenir. | D
+d "Good morning" gece söylenir. | Y
+? "Merhaba" hangisidir? | Hello | Goodbye | Thank you | Good night = Hello selam vermek için kullanılır.
+? What's your name? | My name is Can. | I'm fine. | Goodbye. | Good morning. = Soru adını sorar.
+? How are you? | I'm fine, thank you. | My name is Ada. | Bye. | Hello, Ada. = Soru nasıl olduğunu sorar.
+? Sabah okula girdin. Öğretmenine ne dersin? | Good morning | Good night | Bye | Goodbye = Good morning "Günaydın" demektir.
+? Okuldan ayrılırken arkadaşına ne dersin? | Bye | Hello | Hi | Good morning = Bye "Hoşça kal" demektir.
+? Yeni tanıştığın birine ne dersin? | Nice to meet you | Good night | Goodbye | Thank you = Nice to meet you "Tanıştığımıza memnun oldum" demektir.
+## s2-matem-jlryd0
+Etrafımızdaki varlıkları sayarken sayıları kullanırız. 10, 11, 12 gibi iki rakamla yazılan sayılar **iki basamaklı** sayılardır.
+10 tane birlik bir araya gelince **1 onluk** olur. Kalemleri onar onar gruplarsak saymak kolaylaşır.
+Örnek 1: 3 deste kalem ve 4 tek kalem var. Bir destede 10 kalem vardır. 3 deste 30 eder. 4 daha 34 eder.
+34 sayısında 3 **onlar** basamağında, 4 **birler** basamağındadır.
+Örnek 2: "Elli yedi" sayısını yazalım. 5 onluk ve 7 birlik vardır. Sayımız 57'dir.
+En küçük iki basamaklı sayı 10, en büyüğü 99'dur. 99'dan sonra 100 gelir. 100 üç basamaklıdır.
+Sık yapılan yanlış: 34 ile 43'ü karıştırmak. Rakamların yeri değişince sayı da değişir. 34'te 3 onluk, 43'te 4 onluk vardır.
+- 1 onluk 10 birliktir.
+- Soldaki rakam onlar, sağdaki rakam birler basamağındadır.
+- 99'dan sonra 100 gelir.
+! Çok nesneyi sayarken onarlı gruplar yap.
+* Evdeki fasulyelerden bir avuç al. Onarlı grupla ve say.
+e 2 onluk=20; 5 onluk=50; 9 birlik=9; 1 deste=10
+b 6 onluk ve 3 birlik ___ eder. | 63
+b 99'dan sonra ___ gelir. | 100
+d 45 sayısında 4 onluk vardır. | D
+d 25 ile 52 aynı sayıdır. | Y
+? 4 onluk ve 8 birlik kaç eder? | 48 | 84 | 12 | 40 = 40 ve 8 birlikte 48 eder.
+? "Yetmiş iki" nasıl yazılır? | 72 | 27 | 702 | 70 = 7 onluk ve 2 birlik vardır.
+? 86 sayısının birler basamağında hangi rakam vardır? | 6 | 8 | 0 | 1 = Sağdaki rakam birler basamağındadır.
+? En büyük iki basamaklı sayı hangisidir? | 99 | 90 | 10 | 100 = 99'dan sonra üç basamaklı 100 gelir.
+? 5 deste kalem kaç kalemdir? | 50 | 5 | 15 | 55 = Bir deste 10 tanedir.
+? 39'dan sonra hangi sayı gelir? | 40 | 38 | 30 | 49 = 39'a 1 eklenince 40 olur.
+## s2-turkc-r66mfj
+Yazılışı farklı, anlamı aynı olan sözcüklere **eş anlamlı sözcükler** denir.
+Örnek: "Öğrenci" ve "talebe" aynı anlama gelir.
+Cümlede bir sözcüğün yerine eş anlamlısını koyabiliriz. Cümlenin anlamı değişmez.
+Örnek 1: "Beyaz elbise giydi." yerine "Ak elbise giydi." diyebiliriz.
+Örnek 2: "Yaşlı adam oturdu." yerine "İhtiyar adam oturdu." diyebiliriz.
+Bazı eş anlamlı sözcükler:
+- siyah: kara
+- kırmızı: al
+- okul: mektep
+- doktor: hekim
+- yıl: sene
+- cevap: yanıt
+Sık yapılan yanlış: Eş anlamlı ile zıt anlamlıyı karıştırmak. "Siyah" ile "beyaz" eş anlamlı değildir. Onların anlamı birbirinin tersidir.
+- Eş anlamlı sözcüklerin yazılışı farklı, anlamı aynıdır.
+- Eş anlamlısını koyunca cümlenin anlamı değişmez.
+- Siyah ile kara eş anlamlıdır.
+! Emin olmak için sözcüğü cümlede değiştir. Anlam aynı kalıyorsa eş anlamlıdır.
+* Defterine üç eş anlamlı çift yaz. Biriyle bir cümle kur.
+e Yıl=Sene; Doktor=Hekim; Cevap=Yanıt; Okul=Mektep; Siyah=Kara
+b "Öğrenci" sözcüğünün eş anlamlısı ___ sözcüğüdür. | talebe
+d "Yaşlı" ile "ihtiyar" eş anlamlıdır. | D
+d "Uzun" ile "kısa" eş anlamlıdır. | Y
+? "Doktor" sözcüğünün eş anlamlısı hangisidir? | Hekim | Hasta | İlaç | Hastane = Doktor ve hekim aynı anlama gelir.
+? "Siyah" sözcüğünün eş anlamlısı hangisidir? | Kara | Beyaz | Mavi | Sarı = Kara, siyah demektir.
+? Hangi ikili eş anlamlıdır? | Yıl ve sene | Gece ve gündüz | Sıcak ve soğuk | Az ve çok = Ötekilerin anlamı birbirinin tersidir.
+? "Sorunun cevabı kolaydı." cümlesinde "cevabı" yerine ne gelebilir? | yanıtı | kitabı | sesi | adı = Cevap ve yanıt eş anlamlıdır.
+? "Beyaz" sözcüğünün eş anlamlısı hangisidir? | Ak | Al | Kara | Mor = Ak, beyaz demektir.
+? "Mektep" ne demektir? | Okul | Mektup | Kalem | Market = Mektep, okul sözcüğünün eş anlamlısıdır.
+## s3-ingil-1szhtu
+Vücudumuzun bölümlerine İngilizcede **parts of the body** denir.
+Temel sözcükler: **head** (baş), **hair** (saç), **eye** (göz), **ear** (kulak), **nose** (burun), **mouth** (ağız), **arm** (kol), **hand** (el), **leg** (bacak), **foot** (ayak).
+Birden çok olanlara çoğu zaman -s ekleriz: eye - eyes, arm - arms. Ama foot değişir: one foot, two **feet**.
+Kendimizi anlatırken **I have got** deriz. "Bende var" anlamına gelir.
+Örnek: I have got brown eyes. (Kahverengi gözlerim var.)
+Örnek: I have got short hair. (Kısa saçlarım var.)
+Başkasını anlatırken **He has got** ya da **She has got** deriz. He erkek, she kız içindir.
+Örnek: She has got long black hair. (Onun uzun siyah saçları var.)
+**Tall** uzun boylu, **short** kısa boylu ya da kısa demektir. "I am tall." deriz.
+Sık yapılan yanlış: "two foots" demek. Doğrusu "two feet" olur.
+- I ile have got, he ve she ile has got kullanılır.
+- Foot sözcüğünün çoğulu feet olur.
+- Renk sözcüğü isimden önce gelir: blue eyes.
+! Hair sözcüğüne saç anlatırken -s eklenmez.
+* Bir yüz çiz ve bölümlerinin İngilizcesini yaz.
+e Head=Baş; Hand=El; Nose=Burun; Ear=Kulak; Leg=Bacak
+b She has ___ blue eyes. | got
+b One foot, two ___. | feet
+d "Mouth" ağız demektir. | D
+d "Arm" ayak demektir. | Y
+? "Göz" hangisidir? | Eye | Ear | Nose | Hand = Eye göz, ear kulak demektir.
+? I ... got short hair. | have | has | is | am = I ile have got kullanılır.
+? He ... got green eyes. | has | have | are | am = He ile has got kullanılır.
+? "Foot" sözcüğünün çoğulu hangisidir? | Feet | Foots | Feets | Footes = Bu sözcük kural dışı değişir.
+? We hear with our ... . | ears | eyes | legs | hair = Hear işitmek demektir, kulaklarımızla işitiriz.
+? "Uzun saçlarım var." hangisidir? | I have got long hair. | I have got short hair. | She has got long hair. | I am tall. = Long uzun demektir, I ben demektir.
+? How many hands have you got? | Two | Five | Ten | Three = İki elimiz vardır.

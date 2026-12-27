@@ -158,3 +158,5 @@ Blogda da liste, manşet, "Bunu da oku" ve forum kartı başlıkları tek satır
 - Dış bağlantılar cümle içine konmaz (ziyaretçide "giriş yap" kutusu cümleyi böler); hepsi İndirme bölümünde.
 - Android Infotech (kaynak 11) RSS ile okunur, `?paged=N` ile eski yazılara gidilir, başlıktaki "(December 2026)" ve yazının sonundaki yazar kutusu bağlantıları atılır.
 - ROM günde 3 (kullanıcı kararı); `Islem::sec` geride kalan ROM kaynağını öne alır.
+
+(50) 27 Aralık: **Bilgin görünümü ve ilk konular.** Uygulama `html{zoom:.8}` kullandığı için forum ölçüleri küçük kalıyordu; `forum.css` sonundaki `zoom:1.25` ve `calc(1/var(--z))` bunu dengeler. Misafir üst paneli `App.misafir` (`sinif.js`; `profil.js` misafire inmez). Sınıf dosyası açılamazsa üç kez denenir, sonra arkada sürer ve kendiliğinden yenilenir. Hazır konusu olmayan her derse ilk konu elle yazıldı: `konular/elle/*.txt` (`## kimlik`, yazı, sonra `metin` satırları). Kimlikler `api/ic/elle.json`'da; haftalık denetim bunları otomatik yazıyla değiştirmez, uyuşmazlığı günlüğe yazar. Listeden önceki satır sayfada başlık olur, kısa tutulmalı.

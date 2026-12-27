@@ -79,7 +79,7 @@ const ONYUKLE = `if(document.documentElement.classList.contains("kapida")){const
 // Giriş ekranı, betikler inmeden hazır durur (giris.html: canlıdaki #app içeriğinin kopyası; uygulama açılınca aynısını kendisi çizer).
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'", h = oku("index.html"), e = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x => x[1]).filter(x => x.includes("Üyenin sayfası"));
   if (e.length !== 1 || !h.includes(oz(e[0]))) throw new Error("index.html: üye sayfası betiği bulunamadı");
-  const y = e[0] + `if (document.documentElement.classList.contains("kapida") && /^#?(ana)?$/.test(location.hash)) document.getElementById("app").innerHTML = document.getElementById("krsT").innerHTML;\n`;
+  const y = e[0] + `if (document.documentElement.classList.contains("kapida") && /^#?(ana)?$/.test(location.hash)) { document.getElementById("app").innerHTML = document.getElementById("krsT").innerHTML; document.getElementById("ust").hidden = false; }\n`;
   yaz("index.html", h.replace("<script>" + e[0], () => `<template id="krsT">${fs.readFileSync(path.join(__dirname, "giris.html"), "utf8").trim()}</template>\n<script>` + y).replace(oz(e[0]), () => oz(y))); }
 yama("uygulama.js", [[`{ k: .8, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .9`, `{ n: .9, b: 1, c: 1.12 }[ayar.get("sinif4-yazi")] || .8`]]);
 yama("kisisel.js", [[`["k", "Küçük"], ["", "Normal"]`, `["k", "Küçük"], ["n", "Normal"]`], [`v === "light" ? "" : v; };`, `v === "light" ? "" : k === "sinif4-yazi" && !v ? "k" : v; };`]]);
@@ -146,6 +146,7 @@ yama("uygulama.js", [["function git(kaydir = true) {", "function git(kaydir = tr
 yama("makale.js", [["const l = DERS.map(d => d.id), sira", "if (App.sinifHazir) await App.sinifHazir; const l = DERS.map(d => d.id), sira"], ["addEventListener(\"load\", () => { const bos", "addEventListener(\"load\", async () => { const bos"], ["const yaziYukle = d => yaziSoz[d] ||= new Promise(tamam => {", `const yaziYukle = d => yaziSoz[d] ||= App.sinif !== 4 ? App.sinifDosya(App.sinif + "-" + d + ".txt").then(t => { makale(d, t); return true; }).catch(() => { delete yaziSoz[d]; return false; }) : new Promise(tamam => {`]]);
 yama("profil.js", [[`profiller = Object.fromEntries(j.l.map(p => [p.id, p]));`, `profiller = Object.fromEntries(j.l.map(p => [p.id, p])); if (j.sinif) App.sinifYaz(j.sinif);`],
   [/      <label class="al" for="sube">Sınıf \/ şube<input id="sube"[^\n]*\n/, ""], [`\${simge("kalkan")}<span>Admin</span>`, `\${simge("kalkan")}`]]);
+yama("uyelik.js", [['$("#ust").hidden = !u && !ACIK;', '$("#ust").hidden = false; App.misafir(!u && !ACIK);']]);
 yama("uyelik.js", [[`</select><small id="rn"></small></label>`, `</select><small id="rn"></small></label><label class="al" for="sinif">Sınıf<select id="sinif" name="sinif"><option value="">Sınıfını seç</option>\${App.sinifler(0)}</select><small>Dersler bu sınıfa göre açılır. Sonra profilinden değiştirebilirsin.</small></label>`],
   ["rol: v.rol, ...bulmaca", "rol: v.rol, sinif: v.sinif, ...bulmaca"], [`if (v.website) throw new Hata("Kayıt yapılamadı.");`, `if (v.website) throw new Hata("Kayıt yapılamadı."); if (!v.sinif) { $("#sinif").focus(); throw new Hata("Sınıfını seç."); } try { localStorage.setItem("bilgin-sinif", v.sinif); } catch {}`],
   ["4. sınıfın bütün dersleri tek yerde", "1-12. sınıf, bütün dersler tek yerde"], [`METIN = "4. sınıf öğrencilerine`, `METIN = "İlkokul, ortaokul ve lise öğrencilerine`]]);
@@ -192,7 +193,7 @@ async function ayrintiS(e) {
 ]);
 
 // ---- Cihazda saklanan sayfa kopyaları: düzen değişti, eski kopya yeni stille gösterilmesin
-for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana4", 1], ["bilgin-sayfa", "bilgin-sayfa4", 1]]);
+for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana5", 1], ["bilgin-sayfa", "bilgin-sayfa5", 1]]);
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'"; let h = oku("index.html"), n = 0;
   for (const [, e] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)]) if (/bilgin-(ana|sayfa)\b/.test(e)) { const y = e.replace(/bilgin-(ana|sayfa)\b/g, (x, a) => `bilgin-${a}4`); if (!h.includes(oz(e))) throw new Error("index.html: saklanan sayfa betiği"); h = h.replace(e, () => y).replace(oz(e), () => oz(y)); n++; }
   if (!n) throw new Error("index.html: saklanan sayfa betiği yok"); yaz("index.html", h); }

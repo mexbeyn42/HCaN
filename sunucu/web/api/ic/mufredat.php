@@ -102,7 +102,9 @@ function konuDenetle(array $k): ?bool {
     q('update {konu} set metin = ?, zaman = ? where id = ?', rtrim($kalan . soruSatir($r[0], $r[1])), time(), $k['id']); return true;
 }
 function konuHazirla(array $k, bool $tara): bool {
-    if ($tara) { $r = konuDenetle($k); if ($r !== false) return (bool) $r; }
+    if ($tara) { $r = konuDenetle($k); if ($r !== false) return (bool) $r;
+        // Elle yazılıp denetlenen konu (konular/elle) otomatik yazıyla değiştirilmez; uyuşmazlık günlüğe düşer.
+        if (in_array($k['id'], (array) json_decode((string) @file_get_contents(__DIR__ . '/elle.json'), true), true)) { gunlukYaz("Müfredat denetim: elle yazılan {$k['id']} yeniden bakılmalı"); q('update {konu} set zaman = ? where id = ?', time(), $k['id']); return true; } }
     $s = (int) $k['sinif']; $da = DERSLER[$k['ders']][0]; $kel = $s < 3 ? '120-200' : ($s < 5 ? '250-400' : ($s < 9 ? '450-700' : '650-950')); $adet = $s < 3 ? 8 : ($s < 5 ? 12 : 15); $dil = $k['ders'] === 'ingilizce'; $S = ['type' => 'STRING'];
     $kaynak = trim(programMetni($k) . "\n" . vikiMetni($k)); $kim = "Türkiye'de MEB müfredatını çok iyi bilen, titiz bir ders kitabı yazarı ve öğretmensin. Okur: " . DUZEY[$s] . " öğrencisi. Yalnız istenen JSON'u ver.\n";
     $GLOBALS['mufServis'] = false; $son = ($dil ? "- Ders İngilizce: açıklamalar Türkçe, örnek cümleler ve soruların çoğu sınıf düzeyinde İngilizce olsun.\n" : '') . "- Bu sınıfın kazanımlarını aşma. Emin olmadığın bilgiyi, sayıyı, tarihi yazma. Siyasi yorum, reklam, marka, korkutucu ve yaşa uygun olmayan içerik yazma. Kaynak adı verme, başvuru metninden cümle kopyalama.";
