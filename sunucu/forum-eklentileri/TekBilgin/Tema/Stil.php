@@ -9,7 +9,7 @@ namespace TekBilgin\Tema;
  */
 class Stil
 {
-	protected const SURUM = 5;
+	protected const SURUM = 6;
 
 	/**
 	 * Tam stil ilk gerçek harekette iner; bakıp çıkan ziyaretçi hiç indirmez. Sayılmayanlar: tarayıcının açılışta
@@ -18,7 +18,7 @@ class Stil
 	protected const BEKLET = "<script>(function(d,w){var o=['pointerdown','pointermove','touchstart','wheel','scroll','keydown','focusin','beforeprint'],y=function(e){if(!o||!e.isTrusted||e.type==='pointermove'&&!e.movementX&&!e.movementY||e.type==='scroll'&&(e.target!==d||w.scrollY<2))return;o.forEach(function(x){w.removeEventListener(x,y,true)});o=0;d.querySelectorAll('link[rel=tb-stil]').forEach(function(l){l.href=l.dataset.href;l.rel='stylesheet'})};o.forEach(function(x){w.addEventListener(x,y,{capture:true,passive:true})})})(document,window)</script>";
 
 	/** Sayfa kaynağında olmayan, açılırken betiğin eklediği adlar */
-	protected const SONRADAN = ['.is-active', '.is-calculated', '.hScroller-action', '.hScroller-action--start', '.hScroller-action--end', '.tb-yok'];
+	protected const SONRADAN = ['.is-active', '.is-calculated', '.hScroller-action', '.hScroller-action--start', '.hScroller-action--end', '.tb-yok', '.tb-kapan'];
 
 	/** app_pub_complete: sayfa önbelleğinden sonra çalışır, kişiye göre karar verilebilir */
 	public static function tamamla(\XF\App $app, \XF\Http\Response &$response): void

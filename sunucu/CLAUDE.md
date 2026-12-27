@@ -140,3 +140,5 @@
 **Forum:** `Kalkan/Baglanti.php`: 30 bağlantı sınırı dolunca XF, `extension` için Db\Exception'ı yutup sayfayı eklentisiz gösterir; bu yüzden 5 sn denenir, olmazsa 503 + kendini yenileyen sayfa. Konu listesi: nick (üye rengi) · görüntüleme · yorum · tarih, tek satır.
 
 (44) Botların ortak motoru (Bot 1.12, Asistan 1.6): `Bot\Resmi` Vikipedi, GitHub sürüm/hata kayıtları, Stack Exchange ve endoflife.date'i yapay zekâ kullanmadan arar, sonuç `Bot\Hafiza`'da kalır. Asistan çözülmüş aynı konuyu bulursa modele sormaz; bütün servisler doluysa üçüncü denemede sitedeki çözümleri yazar. `Gemini::EK` ve `Yedek::SERVIS` yalnız ücretsiz modellerdir (anahtarlar ücretsiz sınıfta); ücretli model eklenmez.
+
+(45) Forum hızı (Tema 1.9.29): reklam dosyası `tb3(u,1)` ile ilk çizimin (FCP) hemen ardından iner; `<link rel=preload>` GERİ KONMAZ, LCP hesabını 2,8 → 4,4 sn yapıyordu. Ana sayfanın üst reklamı (no 9, `tb-rk-sbt`: sabit 280/90px) `tb_rk_yer` ile ilk kategorinin altına girer; boş dönerse yalnız ekranın altındayken kapanır (CLS 0). Eski reklam kodu sunucuda `bilgin-tasima/27aralik-reklam9.html`.

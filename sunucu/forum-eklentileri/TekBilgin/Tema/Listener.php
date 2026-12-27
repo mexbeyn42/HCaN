@@ -120,6 +120,15 @@ class Listener
 			$escape = false;
 			return $dene(fn() => preg_replace_callback('~<div class="block-container">(\s*<h3 class="block-minorHeader">)(.*?)(</h3>)~s', fn($m) => '<div class="block-container tby">' . $m[1] . $m[2] . '<button type="button" class="tby-d" aria-label="' . htmlspecialchars(trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8'))) . ': aç veya kapat" data-xf-click="toggle" data-target="&lt; .tby"></button>' . $m[3], (string) $html) ?? $html, $html);
 		});
+		// Ana sayfanın üst reklamı ilk kategorinin altına girer: ilk ekranda içerik görünür, reklam boş dönünce sayfa kaymaz
+		$templater->addFunction('tb_rk_yer', function ($t, &$escape, $rk, $ic)
+		{
+			$escape = false;
+			[$rk, $ic, $a] = [(string) $rk, (string) $ic, '<div class="block block--category block--category'];
+			$n = strpos($ic, $a);
+			$n = $n === false ? false : strpos($ic, $a, $n + 9);
+			return $n === false ? $rk . $ic : substr($ic, 0, $n) . $rk . substr($ic, $n);
+		});
 		$templater->addFunction('tb_cihaz', fn($t, &$escape, $uye) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::bul((int) $uye), []));
 		$templater->addFunction('tb_cihaz_son', fn($t, &$escape, $uye) => $dene(fn() => empty(\XF::options()->tbCihazSon) ? [] : Cihaz::son($uye), []));
 		$templater->addFunction('tb_cihazlar', fn($t, &$escape) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::toplam(), []));

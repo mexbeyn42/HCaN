@@ -181,6 +181,8 @@ T_DEG = [
     deg('tb_seo_ana', 'forum_list', '#\\A#', '<xf:page option="ldJsonHtml"><script type="application/ld+json">{{ tb_seo_ana([\'https://x.com/tekbilgin\',\'https://www.instagram.com/tekbilgin\',\'https://www.facebook.com/share/g/195j8oAZ2L/\',\'https://www.pinterest.com/tekbilgin\',\'https://www.youtube.com/tekbilgin\'])|json(true)|raw }}</script></xf:page>\n', 'preg_replace', 1000),
     deg('tb_seo_bolum', 'forum_view', '#\\A#', '<xf:page option="ldJsonHtml"><script type="application/ld+json">{{ tb_seo_bolum($forum, $threads)|json(true)|raw }}</script></xf:page>\n', 'preg_replace', 1000),
     deg('tb_liste_dogrudan', 'thread_list_macros', "link('threads' . (($thread.isUnread() AND !$forceRead) ?", "link('threads' . (($thread.isUnread() AND !$forceRead AND $thread.reply_count) ?", 'str_replace', 900),
+    deg('tb_rk_al', 'forum_overview_wrapper', '<xf:ad position="forum_overview_top" />', '<xf:set var="$tbRk"><xf:ad position="forum_overview_top" /></xf:set>', 'str_replace', 100),
+    deg('tb_rk_koy', 'forum_overview_wrapper', '{$innerContent|raw}', '{{ tb_rk_yer($tbRk, $innerContent) }}', 'str_replace', 100),
     deg('tb_yan', 'PAGE_CONTAINER', '{$sidebarHtml}', '<xf:if is="$template == \'forum_list\' && property(\'tbYanKapali\')">{{ tb_yan($sidebarHtml) }}<xf:else />{$sidebarHtml}</xf:if>', 'str_replace', 900),
     deg('tb_alt', 'PAGE_CONTAINER', '#<footer class="p-footer" id="footer">.*?</footer>#s', '<xf:include template="tb_alt" />', 'preg_replace', 900),
     # Yazı tipi (25 Aralık): latin + latin-ext yerine Türkçe harfleri de içeren tek dosya, ikisi önden iner; ana içerik işareti
@@ -500,7 +502,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020270, '1.2.2'), 'Tema': (1092770, '1.9.28'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1120270, '1.12.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1060070, '1.6.0'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020270, '1.2.2'), 'Tema': (1092970, '1.9.29'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1120270, '1.12.2'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1060070, '1.6.0'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

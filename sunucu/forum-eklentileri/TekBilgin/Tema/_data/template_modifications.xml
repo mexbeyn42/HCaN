@@ -208,6 +208,14 @@ $1]]></replace>
     <find><![CDATA[link('threads' . (($thread.isUnread() AND !$forceRead) ?]]></find>
     <replace><![CDATA[link('threads' . (($thread.isUnread() AND !$forceRead AND $thread.reply_count) ?]]></replace>
   </modification>
+  <modification type="public" template="forum_overview_wrapper" modification_key="tb_rk_al" description="[Tek Tema]" execution_order="100" enabled="1" action="str_replace">
+    <find><![CDATA[<xf:ad position="forum_overview_top" />]]></find>
+    <replace><![CDATA[<xf:set var="$tbRk"><xf:ad position="forum_overview_top" /></xf:set>]]></replace>
+  </modification>
+  <modification type="public" template="forum_overview_wrapper" modification_key="tb_rk_koy" description="[Tek Tema]" execution_order="100" enabled="1" action="str_replace">
+    <find><![CDATA[{$innerContent|raw}]]></find>
+    <replace><![CDATA[{{ tb_rk_yer($tbRk, $innerContent) }}]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_yan" description="[Tek Tema]" execution_order="900" enabled="1" action="str_replace">
     <find><![CDATA[{$sidebarHtml}]]></find>
     <replace><![CDATA[<xf:if is="$template == 'forum_list' && property('tbYanKapali')">{{ tb_yan($sidebarHtml) }}<xf:else />{$sidebarHtml}</xf:if>]]></replace>

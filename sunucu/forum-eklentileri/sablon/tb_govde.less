@@ -147,12 +147,17 @@ html[data-variation="alternate"] .p-description [style*="color"],html[data-varia
 .tb-rk>ins.adsbygoogle iframe{margin-left:auto !important;margin-right:auto !important}
 .tb-rk:has(ins[data-ad-status=filled]){margin:8px 0}
 .tbv+.tb-rk:has(ins[data-ad-status=filled]){margin-top:-2px}
+// İlk ekrandaki reklamın yeri baştan sabittir: dolsa da boş kalsa da altındakiler kaymaz
+.tb-rk.tb-rk-ust{margin:8px 0}
+.tb-rk.tb-rk-sbt.tb-yok:before,.tb-rk.tb-rk-sbt:has(ins[data-ad-status=unfilled]):before{display:none}
+.tb-rk-sbt>ins.adsbygoogle{height:90px;max-width:970px}
+@media (max-width:650px){.tb-rk-sbt>ins.adsbygoogle{height:280px}}
 .message-body .tb-rk:has(ins[data-ad-status=filled]){margin:0}
 // Yazı büyütme ayarı reklamı büyütmez
 .p-body .tb-rk{zoom:~"calc(1/(var(--tb-b,1)*var(--tb-o,1)))"}
-.tb-rk.tb-yok{display:none}
+.tb-rk.tb-yok:not(.tb-rk-sbt){display:none}
 .tb-rk.tb-yok:has(ins[data-ad-status=filled]){display:flex}
-.tb-rk:has(ins[data-ad-status=unfilled]){display:none !important}
+.tb-rk:not(.tb-rk-sbt):has(ins[data-ad-status=unfilled]),.tb-rk.tb-kapan:not(:has(ins[data-ad-status=filled])){display:none !important}
 // ---- REKLAM SONU ----
 // ---- KİŞİSELLEŞTİRME BAŞI ----
 html[data-boy=k]{--tb-o:.89}html[data-boy=b]{--tb-o:1.11}html[data-boy=c]{--tb-o:1.24}
