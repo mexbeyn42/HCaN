@@ -109,7 +109,7 @@ function tkb_adres( $d ) {
 	return get_template_directory_uri() . '/varlik/' . $d . '?v=' . filemtime( get_template_directory() . '/varlik/' . $d );
 }
 add_action( 'wp_head', function () {
-	echo '<script>', tkb_varlik( 'bas.js' ), '</script>', "\n"; // phpcs:ignore
+	echo '<script>', current_user_can( 'manage_options' ) ? 'window.tbYet=1;' : '', tkb_varlik( 'bas.js' ), '</script>', "\n"; // phpcs:ignore
 	echo '<link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-400-tr.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href="/indir/yazi/poppins-600-tr.woff2">', "\n";
 	echo '<style>', tkb_varlik( 'tema.css' ), is_singular() ? tkb_varlik( 'yazi.css' ) : '', '</style>', "\n"; // phpcs:ignore
 	echo '<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico?v=5"><link rel="icon" type="image/png" sizes="192x192" href="/indir/ikon/blog-192.png?v=4"><link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/indir/ikon/blog-180.png?v=4"><link rel="manifest" href="/indir/blog.webmanifest?v=4"><meta name="apple-mobile-web-app-title" content="Blog"><meta name="theme-color" content="#2f8ad0">', "\n";

@@ -1,4 +1,5 @@
 <xf:comment>Sayfanın baş kısmı: arama motoru, yazı tipi, ölçüm ve reklam. tb3() tb_kisisel içindedir, sayaçları ilk dokunuşa ya da 7. saniyeye bırakır; reklam hemen iner.</xf:comment>
+<xf:if is="$xf.visitor.is_staff || $xf.visitor.is_admin || $xf.visitor.is_moderator"><script>window.tbYet=1</script></xf:if>
 <meta name="google-adsense-account" content="ca-pub-7173821337229444" />
 <xf:comment>Çıkış, hata, giriş ve kayıt sayfalarında AdSense kuralı gereği reklam betiği hiç inmez (otomatik reklam da çıkmaz)</xf:comment>
 <xf:if is="!$xf.visitor.isMemberOf($xf.options.tbReklamGizli.forum) && !in_array($xf.reply.template, ['tb_baglanti', 'error', 'message_page', 'login', 'register_form', 'lost_password', 'login_two_step', 'contact_form'])"><link rel="preconnect" crossorigin="anonymous" href="https://pagead2.googlesyndication.com" /><script>tb3("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7173821337229444",1)</script></xf:if>

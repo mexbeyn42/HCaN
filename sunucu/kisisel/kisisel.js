@@ -15,6 +15,7 @@ const AYARLAR = [
   ["Sayfa genişliği (bilgisayar)", "en", [["", "Normal"], ["genis", "Tam ekran"]]],
   ["Özel gün süsleri", "sus", [["", "Açık"], ["yok", "Kapalı"]]],
   ["Hareketler", "hareket", [["", "Açık"], ["az", "Kapalı"]]],
+  ["Alt bar reklam", "altbar", [["", "Açık"], ["kapali", "Kapalı"]], 2, "Bu ayarı yalnız yönetim görür. Seçim yeni açılan sayfada geçerli olur."],
   ["Avatarlar", "avatar", [["", "Kare"], ["daire", "Yuvarlak"]], 1],
   ["Rozet ve giriş simgeleri", "simge", [["", "Göster"], ["yok", "Gizle"]], 1],
   ["İmzalar", "imza", [["", "Göster"], ["yok", "Gizle"]], 1]
@@ -45,7 +46,7 @@ function ciz() {
   p.querySelectorAll("[data-skm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.skm === sekme));
   p.querySelector(".tbk-g").innerHTML = sekme === "renk"
     ? `<h3>Rengini seç</h3><p>Düğmeler, başlıklar ve zemin bu renge uyar. Seçmezsen sitenin kendi renkleri kalır.</p><div class="tbk-r">${RENK.map(([v, a, x, y]) => dg("renk", v, `<span><i style="background:${x}"></i><i style="background:${y}"></i></span>${a}`)).join("")}</div><h3>Tema</h3><div class="tbk-d">${TEMA.map(([v, a, i]) => dg("tema", v, sv(i) + a)).join("")}</div>`
-    : AYARLAR.filter(a => K.xf || !a[3]).map(([a, k, l]) => `<h3>${a}</h3><div class="tbk-d">${l.map(([v, x, r]) => dg(k, v, (r ? `<b class="tbk-o" style="background:${r}"></b>` : "") + x)).join("")}</div>`).join("") + '<button type="button" class="tbk-z" data-sifir>Hepsini ilk hâline getir</button>';
+    : AYARLAR.filter(a => a[3] === 2 ? window.tbYet : K.xf || !a[3]).map(([a, k, l, , n]) => `<h3>${a}</h3>${n ? `<p>${n}</p>` : ""}<div class="tbk-d">${l.map(([v, x, r]) => dg(k, v, (r ? `<b class="tbk-o" style="background:${r}"></b>` : "") + x)).join("")}</div>`).join("") + '<button type="button" class="tbk-z" data-sifir>Hepsini ilk hâline getir</button>';
 }
 function kapat() { const p = p_(); if (!p) return; p.remove(); document.getElementById("tbg").remove(); dug?.setAttribute("aria-expanded", "false"); donus?.isConnected && donus.focus({ preventScroll: true }); }
 K.ac = b => {

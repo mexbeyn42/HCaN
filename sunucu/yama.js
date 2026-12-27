@@ -204,3 +204,9 @@ yama("rozet.js", [["m => m.test, [1, 10, 50]", "m => m.test, [1, 10, 50, 150]"],
 ara("rozet.js", "async function profilRozet(el, id) {", "// ---- Giriş cihazı", fs.readFileSync(path.join(__dirname, "rutbe.js"), "utf8"));
 yama("profil.js", [["let p; try { p = await rpc(\"emir_profil\", \"al\", { id });", "App.profilOn?.(id || App.uye.id); let p; try { p = await rpc(\"emir_profil\", \"al\", { id });"]]);
 yama("profil.js", [[".filter(o => o[0] === k).slice(0, 1).map(", ".filter(o => o[0] === k).slice(0, 2).map("]]);
+// ---- Alt bar reklam ayarı: yalnız üyeye görünür; reklam konular/ sayfalarındadır (konular/uret.js), altbar.json ile açılır.
+if (require("./altbar.json").bilgin) {
+  yama("kisisel.js", [[`  ["Hareketler", "bilgin-hareket", [["", "Açık"], ["az", "Kapalı"]]]\n`, `  ["Hareketler", "bilgin-hareket", [["", "Açık"], ["az", "Kapalı"]]],\n  ["Alt bar reklam", "bilgin-altbar", [["", "Açık"], ["kapali", "Kapalı"]], "Konu sayfalarının altındaki küçük reklam."]\n`],
+    [": AYARLAR.map(([a, k, l, n])", `: AYARLAR.filter(a => a[1] !== "bilgin-altbar" || App.uye).map(([a, k, l, n])`]]);
+  yama("uygulama.js", [[`"bilgin-ses", "emir-konum"]`, `"bilgin-ses", "bilgin-altbar", "emir-konum"]`]]);
+}
