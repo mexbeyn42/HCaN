@@ -11,6 +11,11 @@ async function dosya(f, taze) {
   const ag = async () => { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(f + " " + r.status); c?.put(u, r.clone()).catch(() => {}); return r.text(); };
   if (v) { if (taze) setTimeout(() => ag().catch(() => {}), 4000); return v.text(); } return ag();
 }
+const AD4 = {}; for (const k in KONU) AD4[k] = KONU[k].ad;
+const nere = k => +(/^s(\d+)-/.exec(k)?.[1] || (AD4[k] ? 4 : 0));
+App.konuAd = k => KONU[k]?.ad || AD4[k] || (nere(k) ? nere(k) + ". sınıf konusu" : "Konu");
+// başka sınıfın konusuna giden bağlantı: sorup o sınıfı açar
+document.addEventListener("click", e => { const k = e.target.closest?.('a[href^="#"]')?.getAttribute("href").slice(1), n = k && !KONU[k] && nere(k); if (!n || n === App.sinif) return; e.preventDefault(); if (confirm(`Bu konu ${n}. sınıfta. Sınıfın ${n}. sınıf olarak değiştirilsin mi? Profilinden geri alabilirsin.`)) { history.replaceState(null, "", "#" + k); App.sinifSec(n, k).catch(x => alert(x.message)); } }, true);
 App.bekleyen = {}; App.sinif = SN; App.sinifDosya = f => dosya(f, 1); App.sinifHazir = null;
 if (!dort) App.sinifHazir = dosya(SN + ".json", 1).then(t => {
   const j = JSON.parse(t); if (!j.d.length) throw new Error("boş");
@@ -21,8 +26,8 @@ if (!dort) App.sinifHazir = dosya(SN + ".json", 1).then(t => {
   App.bekleyen = j.b || {};
 }).catch(x => { console.warn("Sınıf açılamadı", x); App.sinif = 4; }).finally(() => { App.sinifHazir = null; });
 /** Sınıfı değiştirir: üyenin hesabına yazılır, uygulama o sınıfla yeniden açılır. */
-App.sinifSec = async n => { n = +n; if (App.uye) { const { error } = await App.parca.SB.rpc("emir_ozellik", { i: "sinif", v: { n } }); if (error) throw new Error("Bağlanılamadı. Biraz sonra yeniden dene."); } App.sinifYaz(n); };
-App.sinifYaz = n => { if (!(n >= 1 && n <= 12) || n === SN) return; localStorage.setItem("bilgin-sinif", n); for (const k of ["bilgin-ana4", "bilgin-sayfa4", "bilgin-ana", "bilgin-sayfa"]) localStorage.removeItem(k); if (!/^(#ana)?$/.test(location.hash) && location.hash !== "#profil") history.replaceState(null, "", "#ana"); location.reload(); };
+App.sinifSec = async (n, k) => { n = +n; if (App.uye) { const { error } = await App.parca.SB.rpc("emir_ozellik", { i: "sinif", v: { n } }); if (error) throw new Error("Bağlanılamadı. Biraz sonra yeniden dene."); } App.sinifYaz(n, k); };
+App.sinifYaz = (n, k) => { if (!(n >= 1 && n <= 12) || n === SN) return; localStorage.setItem("bilgin-sinif", n); for (const x of ["bilgin-ana4", "bilgin-sayfa4", "bilgin-ana", "bilgin-sayfa"]) localStorage.removeItem(x); if (!k && !/^(#ana)?$/.test(location.hash) && location.hash !== "#profil") history.replaceState(null, "", "#ana"); location.reload(); };
 App.sinifler = s => [["İlkokul", 1], ["Ortaokul", 5], ["Lise", 9]].map(([a, b]) => `<optgroup label="${a}">${[0, 1, 2, 3].map(i => `<option value="${b + i}"${b + i === +s ? " selected" : ""}>${b + i}. sınıf</option>`).join("")}</optgroup>`).join("");
 App.sinifKutu = () => `<label class="snf"><span>${simge("kitaplar") || simge("sozluk")}Dersler ve konular</span><select id="snf" aria-label="Sınıf seç">${App.sinifler(App.sinif)}</select></label>`;
 /** Yapay zekânın henüz hazırlamadığı konular; dokunulan konu sırada öne geçer. */

@@ -109,7 +109,7 @@ let sonV = null, ySay = {}; try { ySay = JSON.parse(localStorage.getItem("bilgin
 const kisaSay = n => n < 1000 ? String(n) : (n / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + "K";
 App.sayYaz = () => { const g = App.goruntuSay; app_.querySelectorAll("[data-gz]").forEach(e => { const id = e.dataset.gz, d = DERS.find(x => x.id === id), top = l => l.reduce((n, t) => n + g(t.id), 0), n = id === "*" ? top(Object.values(KONU)) : d ? top(d.u.flatMap(u => u.k)) : id.startsWith("y:") ? D[id.slice(2)]?.top ?? ySay[id.slice(2)] ?? 0 : g(id), y = kisaSay(+n); if (e.textContent !== y) e.textContent = y; }); };
 const eskiCiz = App.konumCiz; App.konumCiz = (...a) => { App.sayYaz(); return eskiCiz?.(...a); };
-function sonCiz(b) { b.hidden = !sonV.length; b.innerHTML = `<h2>${IK.yorum}Son yorumlar</h2><ul class="pyo">${sonV.map(m => `<li><a href="#${esc(m.konu)}">${m.uye ? App.kisi.avatar(m.uye, m.ad) : `<span class="av yav">${IK.bot}</span>`}<span><b>${esc(KONU[m.konu]?.ad || "Konu")}</b><span>${esc(m.metin)}</span><small>${m.uye ? App.kisi.yalin(m.uye, m.ad, m.rol, m.ad) : `<span class="yb-ad">${esc(m.ad)}</span>`} · ${once(m.zaman)}</small></span></a></li>`).join("")}</ul>`; }
+function sonCiz(b) { b.hidden = !sonV.length; b.innerHTML = `<h2>${IK.yorum}Son yorumlar</h2><ul class="pyo">${sonV.map(m => `<li><a href="#${esc(m.konu)}">${m.uye ? App.kisi.avatar(m.uye, m.ad) : `<span class="av yav">${IK.bot}</span>`}<span><b>${esc(App.konuAd(m.konu))}</b><span>${esc(m.metin)}</span><small>${m.uye ? App.kisi.yalin(m.uye, m.ad, m.rol, m.ad) : `<span class="yb-ad">${esc(m.ad)}</span>`} · ${once(m.zaman)}</small></span></a></li>`).join("")}</ul>`; }
 // Son yorumlar ve konu başına yorum sayısı; iki dakikada bir yenilenir.
 let sonZ = 0;
 async function sonAl() { if (Date.now() - sonZ < 12e4) return; sonZ = Date.now(); try { const j = await cagir("son"); sonV = j.l; ySay = j.say; try { localStorage.setItem("bilgin-ysay", JSON.stringify(ySay)); } catch {} App.sayYaz(); } catch { sonZ = 0; } }
@@ -142,7 +142,7 @@ function doldur(pk, id, j) {
   yaz(g.querySelector(".pr-t"), "Katılım: <b>" + new Date(j.kayit * 1e3).toLocaleDateString("tr-TR") + "</b>");
   const s = pk.nextElementSibling.querySelectorAll("b"); [j.n, j.b, j.puan].forEach((x, i) => s[i].textContent = (+x).toLocaleString("tr-TR"));
   let b = app_.querySelector("#pr .pson"); if (!j.l.length) return b?.remove(); if (!b) { b = document.createElement("section"); b.className = "blok pson"; const u = app_.querySelector("#nsn-yuva,#pr .rzb:last-of-type"); u ? u.after(b) : (app_.querySelector("#t-ozet") || app_.querySelector("#pr")).append(b); }
-  yaz(b, `<h2>Son yorumları</h2><ul class="pyo">${j.l.map(m => `<li><a href="#${esc(m.konu)}"><b>${esc(KONU[m.konu]?.ad || "Konu")}</b><br>${esc(m.metin)}<small>${once(m.zaman)}${m.begeni ? ` · ${m.begeni} beğeni` : ""}</small></a></li>`).join("")}</ul>`);
+  yaz(b, `<h2>Son yorumları</h2><ul class="pyo">${j.l.map(m => `<li><a href="#${esc(m.konu)}"><b>${esc(App.konuAd(m.konu))}</b><br>${esc(m.metin)}<small>${once(m.zaman)}${m.begeni ? ` · ${m.begeni} beğeni` : ""}</small></a></li>`).join("")}</ul>`);
 }
 function ek() {
   const id = kimin(), pk = id && app_.querySelector("#pr .pk"); if (!pk) return; const pr = app_.querySelector("#pr");
