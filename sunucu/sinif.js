@@ -18,19 +18,32 @@ App.konuAd = k => KONU[k]?.ad || AD4[k] || (nere(k) ? nere(k) + ". sınıf konus
 document.addEventListener("click", e => { const k = e.target.closest?.('a[href^="#"]')?.getAttribute("href").slice(1), n = k && !KONU[k] && nere(k); if (!n || n === App.sinif) return; e.preventDefault(); if (confirm(`Bu konu ${n}. sınıfta. Sınıfın ${n}. sınıf olarak değiştirilsin mi? Profilinden geri alabilirsin.`)) { history.replaceState(null, "", "#" + k); App.sinifSec(n, k).catch(x => alert(x.message)); } }, true);
 App.bekleyen = {}; App.sinif = SN; App.sinifDosya = f => dosya(f, 1); App.sinifHazir = null;
 if (!dort) App.sinifHazir = dosya(SN + ".json", 1).then(t => {
-  const j = JSON.parse(t); App.bekleyen = j.b || {}; if (!j.d.length) { App.sinif = 4; App.sinifBos = SN; return; }
+  const j = JSON.parse(t); App.bekleyen = j.b || {}; if (!j.d.length) throw new Error("boş");
   DERS.length = YENI.length = 0; for (const o of [KONU, App.SORU, URET]) for (const k in o) delete o[k];
   for (const [id, ad, renk, m] of j.d) ders(id, ad, renk, "", m);
   for (const k in KONU) { KSIM[k] = IKON[KONU[k].ders.id] || "📘"; for (const q of KONU[k].s) App.SORU[q.k] = q; }
-  App.denemeDers(DERS.map(d => d.id)); // denemeler bu sınıfın derslerinden
+  App.denemeDers(DERS.filter(d => d.u.length).map(d => d.id)); // denemeler bu sınıfın derslerinden
 }).catch(x => { console.warn("Sınıf açılamadı", x); App.sinif = 4; App.sinifBos = SN; App.bekleyen = {}; }).finally(() => { App.sinifHazir = null; });
 /** Sınıfı değiştirir: üyenin hesabına yazılır, uygulama o sınıfla yeniden açılır. */
 App.sinifSec = async (n, k) => { n = +n; if (App.uye) { const { error } = await App.parca.SB.rpc("emir_ozellik", { i: "sinif", v: { n } }); if (error) throw new Error("Bağlanılamadı. Biraz sonra yeniden dene."); } App.sinifYaz(n, k); };
 App.sinifYaz = (n, k) => { if (!(n >= 1 && n <= 12) || n === SN) return; localStorage.setItem("bilgin-sinif", n); for (const x of ["bilgin-ana4", "bilgin-sayfa4", "bilgin-ana", "bilgin-sayfa"]) localStorage.removeItem(x); if (!k && !/^(#ana)?$/.test(location.hash) && location.hash !== "#profil") history.replaceState(null, "", "#ana"); App.bellekSil?.(); location.reload(); }; // cihazdaki eski yanıtlar önceki sınıfı geri getirmesin
 App.sinifler = s => [["İlkokul", 1], ["Ortaokul", 5], ["Lise", 9]].map(([a, b]) => `<optgroup label="${a}">${[0, 1, 2, 3].map(i => `<option value="${b + i}"${b + i === +s ? " selected" : ""}>${b + i}. sınıf</option>`).join("")}</optgroup>`).join("");
-App.sinifKutu = () => `<label class="snf"><span>${simge("kitaplar") || simge("sozluk")}Dersler ve konular</span><select id="snf" aria-label="Sınıf seç">${App.sinifler(App.sinifBos || App.sinif)}</select></label>${App.sinifBos ? `<p class="not snb">${App.sinifBos}. sınıfın konuları hazırlanıyor. İlk konular eklenene kadar 4. sınıf dersleri görünür.</p>` : ""}`;
+App.sinifKutu = () => `<label class="snf"><span>${simge("kitaplar") || simge("sozluk")}Dersler ve konular</span><select id="snf" aria-label="Sınıf seç">${App.sinifler(App.sinifBos || App.sinif)}</select></label>${App.sinifBos ? `<p class="not snb">${App.sinifBos}. sınıfın dersleri şu an açılamadı, şimdilik 4. sınıf görünüyor. İnternetini denetleyip sayfayı yenile.</p>` : ""}`;
 /** Yapay zekânın henüz hazırlamadığı konular; dokunulan konu sırada öne geçer. */
+App.bekSay = d => (App.bekleyen[d] || []).length;
 App.bekKutu = d => { const l = d ? App.bekleyen[d] || [] : Object.values(App.bekleyen).flat(); return l.length ? `<details class="kat fk bkl"${d ? " open" : ""}><summary><i aria-hidden="true">${simge("takvim") || simge("sozluk")}</i><span><b>Hazırlanan konular</b></span></summary><p class="not">Bu ${l.length} konu sırayla ekleniyor. İstediğine dokun, önce o hazırlansın.</p><div class="bkl-l">${l.slice(0, d ? 200 : 24).map(([id, a]) => `<button type="button" data-bk="${id}">${App.esc(a)}</button>`).join("")}</div></details>` : ""; };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-bk]"); if (!b || b.disabled) return; b.disabled = true; App.parca.SB.rpc("emir_mufredat", { i: "istek", v: { k: b.dataset.bk } }).then(({ error }) => { if (error) b.disabled = false; else b.append(" ✓ öne alındı"); }); });
 document.addEventListener("change", e => { if (e.target.id !== "snf") return; const s = e.target; s.disabled = true; App.sinifSec(s.value).catch(x => { s.disabled = false; s.value = App.sinifBos || App.sinif; alert(x.message); }); });
+// Gerçek sınavların ders dağılımı ve süresiyle denemeler; sorular bu sınıfın hazır konularından gelir.
+const SINAV = { 5: ["bursluluk"], 6: ["bursluluk"], 7: ["bursluluk"], 8: ["lgs"], 9: ["tyt"], 10: ["tyt"], 11: ["tyt"], 12: ["tyt", "ayt"] }, DUZEN = {
+  bursluluk: ["Bursluluk (İOKBS) denemesi", 120, { turkce: 25, matematik: 25, fen: 25, sosyal: 25 }],
+  lgs: ["LGS denemesi", 155, { turkce: 20, inkilap: 10, din: 10, ingilizce: 10, matematik: 20, fen: 20 }],
+  tyt: ["TYT denemesi", 165, { edebiyat: 40, tarihd: 5, cografya: 5, felsefe: 5, din: 5, matematik: 40, fizik: 7, kimya: 7, biyoloji: 6 }],
+  ayt: ["AYT sayısal denemesi", 180, { matematik: 40, fizik: 14, kimya: 13, biyoloji: 13 }] };
+const havuz = id => DERS.find(d => d.id === id)?.u.flatMap(u => u.k.flatMap(t => t.s)) || [];
+/** Aynı sorular dönmesin diye genel deneme sayısı hazır soru kadar olur. */
+App.denemeSay = n => { const l = DERS.map(d => havuz(d.id).length / 5 | 0).filter(Boolean); return l.length ? Math.min(n, ...l) : 0; };
+App.sinavKutu = S => { const l = App.sinifBos ? [] : SINAV[App.sinif] || []; return l.length ? `<h2>Sınav denemeleri</h2><p>Ders dağılımı ve süre gerçek sınavdaki gibidir. Sorular ${App.sinif}. sınıf konularından seçilir, her seferinde değişir.</p><div class="list">${l.map(a => { const [ad, dk, d] = DUZEN[a], hep = Object.values(d).reduce((x, y) => x + y), var_ = Object.entries(d).reduce((x, [k, n]) => x + Math.min(n, havuz(k).length), 0), son = S.d.filter(x => x.ad === ad).at(-1), ac = var_ >= hep / 2;
+  return `<button class="uy" data-sd="${a}"${ac ? "" : " disabled"}><b>${ad}</b><small>${ac ? `${var_} soru, ${Math.round(dk * var_ / hep)} dakika${son ? ". Son sonuç: " + son.d + " / " + son.n : ""}` : `Hazırlanıyor: ${hep} sorunun ${var_} tanesi hazır`}</small></button>`; }).join("")}</div>` : ""; };
+App.sinavBagla = (basla, kar) => document.querySelectorAll("[data-sd]").forEach(b => b.onclick = () => { const [ad, dk, d] = DUZEN[b.dataset.sd], hep = Object.values(d).reduce((x, y) => x + y), l = Object.entries(d).flatMap(([k, n]) => kar(havuz(k)).slice(0, n)); basla(l, { ad, don: "deneme", den: 1, dk: Math.round(dk * l.length / hep) }); });
 }

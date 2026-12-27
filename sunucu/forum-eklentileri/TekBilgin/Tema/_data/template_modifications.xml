@@ -156,13 +156,9 @@ $1]]></replace>
     <find><![CDATA[#<hr class="formRowSep" />(\s*<xf:if is="!\$xf\.visitor\.user_id AND[^>]*>.*?<xf:elseif is="\$xf\.visitor\.user_id" />\s*)(.*?)(\s*</xf:if>\s*<xf:captcharow)#s]]></find>
     <replace><![CDATA[$1<details class="tbo"><summary>Diğer seçenekler <span>takip, konu durumu, arama motoru</span></summary>$2</details>$3]]></replace>
   </modification>
-  <modification type="public" template="thread_list_macros" modification_key="tb_liste_nick" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
-    <find><![CDATA[#(<div class="structItem-cell structItem-cell--icon">\s*<div class="structItem-iconContainer">\s*<xf:avatar user="\$thread\.User" size="s"[^>]*/>.*?</div>)#s]]></find>
-    <replace><![CDATA[$1<xf:username user="$thread.User" defaultname="{$thread.username}" rich="true" class="tbl-n" />]]></replace>
-  </modification>
   <modification type="public" template="thread_list_macros" modification_key="tb_liste_sayi" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<li>(<xf:username user="\$thread\.User" defaultname="\{\$thread\.username\}" />)</li>#]]></find>
-    <replace><![CDATA[<li class="tbl-u">$1</li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="cevap" />{$thread.reply_count|number_short}</li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="okuma" />{$thread.view_count|number_short}</li><li class="tbl-d">{{ date($thread.last_post_date, 'd.m.Y') }} · {{ time($thread.last_post_date, 'H:i') }}</li>]]></replace>
+    <replace><![CDATA[<li class="tbl-u"><xf:username user="$thread.User" defaultname="{$thread.username}" rich="true" /></li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="okuma" />{$thread.view_count|number_short}</li><li class="tbl-s"><xf:macro id="tb_tema_ek::ikon" arg-ad="cevap" />{$thread.reply_count|number_short}</li><li class="tbl-d">{{ date($thread.last_post_date, 'd.m.Y') }} · {{ time($thread.last_post_date, 'H:i') }}</li>]]></replace>
   </modification>
   <modification type="public" template="thread_view" modification_key="tb_baslik" description="[Tek Tema]" execution_order="1000" enabled="1" action="str_replace">
     <find><![CDATA[<xf:h1>{{ prefix('thread', $thread) }}{$thread.title}</xf:h1>]]></find>

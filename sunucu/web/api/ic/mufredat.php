@@ -31,7 +31,7 @@ function sinifYaz(int $s): void {
         $p = &$o['d'][$k['ders']]; $p ??= ''; if (($son[$k['ders']] ?? null) !== $k['unite']) { $p .= "# {$k['unite']}\n"; $son[$k['ders']] = $k['unite']; }
         $p .= "## {$k['id']} | {$k['ad']}\n{$k['metin']}\n"; unset($p); $z[$k['ders']] = ($z[$k['ders']] ?? '') . "## {$k['id']}\n{$k['yazi']}\n";
     }
-    $d = []; foreach (DERSLER as $id => [$ad, $renk]) if (isset($o['d'][$id])) $d[] = [$id, $ad, $renk, $o['d'][$id]];
+    $d = []; foreach (DERSLER as $id => [$ad, $renk]) if (isset($o['d'][$id]) || isset($o['b'][$id])) $d[] = [$id, $ad, $renk, $o['d'][$id] ?? '']; // hazır konusu olmayan ders de görünür
     $f = function (string $ad, string $ic) use ($y): void { if ((string) @file_get_contents("$y/$ad") === $ic) return; file_put_contents("$y/$ad.yeni", $ic); chmod("$y/$ad.yeni", 0644); rename("$y/$ad.yeni", "$y/$ad"); };
     foreach ($z as $id => $t) $f("$s-$id.txt", $t); $f("$s.json", (string) json_encode(['d' => $d, 'b' => nesne($o['b'])], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 }
@@ -39,13 +39,18 @@ function sinifYaz(int $s): void {
 /** Ücretsiz servisler sırayla denenir. Gemini ve OpenRouter kullanılmaz: o kotalar Tek Asistan'ın ve forum botunundur. */
 function ucretsiz(string $tal, string $ist, array $sema, string $haric = ''): array {
     $Y = 'TekBilgin\Bot\Yedek'; $l = array_filter($Y::modeller(), fn($m) => !str_starts_with($m, 'openrouter:')); $on = fn(string $m) => [strpos($m, 'zai:') === 0 ? 0 : (strpos($m, 'cloudflare:') === 0 ? 1 : (strpos($m, 'groq:') === 0 ? 2 : 3)), $m];
-    usort($l, fn($a, $b) => ($a === $haric) <=> ($b === $haric) ?: $on($a) <=> $on($b)); $h = [];
-    foreach ($l as $m) {
-        $an = 'mz-' . dechex(crc32($m)); if ((int) deger('select son from {is} where ad = ?', $an) > time()) { $h[] = "$m dinleniyor"; continue; }
-        $t0 = microtime(true); [$v, $x] = $Y::yazi($m, $tal, $ist, $sema, 100); if ($v !== null) { q('delete from {is} where ad = ?', "mk$an"); return [$v, $m]; }
-        $h[] = "$m " . sol((string) $x, 80); gunlukYaz("Müfredat servis: $m " . round(microtime(true) - $t0) . " sn " . sol((string) preg_replace('/in organization `[^`]*`/', '', (string) $x), 170)); // art arda her başarısızlıkta bekleme ikiye katlanır (75 sn … 1 saat)
-        q('insert into {is} (ad, son) values (?, 1) on duplicate key update son = son + 1', "mk$an"); $b = time() + min(3600, 75 * 2 ** min(6, (int) deger('select son from {is} where ad = ?', "mk$an") - 1)); q('insert into {is} (ad, son) values (?, ?) on duplicate key update son = ?', $an, $b, $b);
-    }
+    usort($l, fn($a, $b) => ($a === $haric) <=> ($b === $haric) ?: $on($a) <=> $on($b)); $son = time() + 200;
+    // Dakikalık sınırda kısa süre beklenir; yarım kalan işin emeği boşa gitmez.
+    do { $h = []; $ac = [];
+        foreach ($l as $m) {
+            $an = 'mz-' . dechex(crc32($m)); if (($bk = (int) deger('select son from {is} where ad = ?', $an)) > time()) { $h[] = "$m dinleniyor"; $ac[] = $bk; continue; }
+            $t0 = microtime(true); [$v, $x] = $Y::yazi($m, $tal, $ist, $sema, str_starts_with($m, 'zai:') ? 270 : 90); if ($v !== null) { q('delete from {is} where ad = ?', "mk$an"); return [$v, $m]; }
+            $x = (string) preg_replace('/ in organization `[^`]*`/', '', (string) $x); $h[] = "$m " . sol($x, 80); $dk = str_contains($x, '429') && !preg_match('/per day|TPD|RPD|too large/i', $x);
+            if (!$dk) gunlukYaz("Müfredat servis: $m " . round(microtime(true) - $t0) . ' sn ' . sol($x, 230)); q('insert into {is} (ad, son) values (?, 1) on duplicate key update son = son + 1', "mk$an");
+            $b = time() + ($dk ? 62 : min(3600, 75 * 2 ** min(6, (int) deger('select son from {is} where ad = ?', "mk$an") - 1))); q('insert into {is} (ad, son) values (?, ?) on duplicate key update son = ?', $an, $b, $b); $ac[] = $b;
+        }
+        $bek = $ac ? min($ac) - time() + 1 : 999; if (time() + $bek > $son) break; sleep(max(1, $bek));
+    } while (true);
     return [null, implode(' · ', $h)];
 }
 /** Servislerin sınıfları forumdadır; kendi veritabanı bağlantımız etkilenmez. */
@@ -57,45 +62,79 @@ const DUZEY = [1 => 'ilkokul 1. sınıf (6-7 yaş; okumayı yeni öğreniyor, c�
 /** Konu biçimini bozacak imleri temizler. */
 function konuSade(mixed $s, int $n = 400): string { return sol(kirp((string) preg_replace(['~https?://\S+~i', '/\s*\R\s*/u', '/\[\[|\]\]/', '/\$+|\\\\[()\[\]]/', '/\*\*/', '/(?<=\p{Ll})İ/u', '/\s+/u'], ['', ' ', '', '', '', 'i', ' '], str_replace('|', '/', is_string($s) ? $s : ''))), $n); }
 
-function konuHazirla(array $k, bool $tara): bool {
-    $s = (int) $k['sinif']; $da = DERSLER[$k['ders']][0]; $kel = $s < 3 ? '90-160' : ($s < 5 ? '180-300' : ($s < 9 ? '300-500' : '450-750')); $adet = $s < 3 ? 8 : 12; $dil = $k['ders'] === 'ingilizce';
-    $tal = "Türkiye'de MEB müfredatını çok iyi bilen, titiz bir ders kitabı yazarı ve öğretmensin. Okur: " . DUZEY[$s] . " öğrencisi. Yalnız istenen JSON'u ver.\n"
-        . "- yazi: konu anlatımı, $kel sözcük, düz Türkçe. Paragraflar ve \"- \" ile başlayan liste satırları kullan, satırları \\n ile ayır. Önemli kavramları **kalın** yap. Başlık, tablo, bağlantı, LaTeX kullanma; formülleri düz yaz (x², √5, 3/4, H₂O). En az bir çözümlü ya da günlük hayattan örnek ver.\n"
-        . "- notlar: akılda kalacak 3-5 kısa cümle. ipucu: 1 kısa ipucu. etkinlik: defterde ya da evde yapılacak 1 güvenli çalışma.\n"
-        . "- sorular: $adet çoktan seçmeli soru, kolaydan zora. s soru, d TEK doğru seçenek, y tam 3 yanlış ama akla yakın seçenek, a kısa açıklama. Resim ya da şekil gerektiren soru sorma; soru kendi başına anlaşılmalı. Her soru tek başına okunur, başka soruya gönderme yapma. Önce hesabı yap, sonra seçenekleri yaz; doğru sonuç seçeneklerde tam olarak bulunsun. \"Hepsi\" ve \"hiçbiri\" seçenekleri olmasın.\n"
-        . "- esler: 4-6 kısa eşleştirme (a kavram, b karşılığı). bosluk: 2-3 cümle, eksik yer ___ ile; c tek sözcük ya da sayı. dy: 3-4 ifade, d doğruysa true.\n"
-        . ($dil ? "- Ders İngilizce: açıklamalar Türkçe, örnek cümleler ve soruların çoğu sınıf düzeyinde İngilizce olsun.\n" : '')
-        . "- Bu sınıfın kazanımlarını aşma. Emin olmadığın bilgiyi, sayıyı, tarihi yazma. Siyasi yorum, reklam, marka, korkutucu ve yaşa uygun olmayan içerik yazma. Kaynak adı verme.";
-    $ist = "Sınıf: $s\nDers: $da\nÜnite: {$k['unite']}\nKonu: {$k['ad']}" . ($tara ? "\n\nBu konunun yayındaki yazısı aşağıda. Yanlışlarını düzelt, güncel müfredata göre eksiğini tamamla, soruların hepsini yeni yaz:\n" . sol($k['yazi'], 5000) : '');
-    $S = ['type' => 'STRING']; $N = fn(array $p) => ['type' => 'OBJECT', 'properties' => $p, 'required' => array_keys($p)]; $L = fn(array $i) => ['type' => 'ARRAY', 'items' => $i];
-    [$v, $m] = ucretsiz($tal, $ist, $N(['yazi' => $S, 'notlar' => $L($S), 'ipucu' => $S, 'etkinlik' => $S, 'sorular' => $L($N(['s' => $S, 'd' => $S, 'y' => $L($S), 'a' => $S])), 'esler' => $L($N(['a' => $S, 'b' => $S])), 'bosluk' => $L($N(['s' => $S, 'c' => $S])), 'dy' => $L($N(['s' => $S, 'd' => ['type' => 'BOOLEAN']]))]));
-    if (!$v) { gunlukYaz('Müfredat: ' . sol((string) $m, 300)); return false; }
-    $so = [];
-    foreach ($v['sorular'] ?? [] as $x) {
-        $o = array_map(fn($y) => str_replace(' = ', '=', konuSade($y, 160)), [$x['d'] ?? '', ...array_slice(array_values((array) ($x['y'] ?? [])), 0, 3)]); $q = konuSade($x['s'] ?? '', 500);
-        if (count($o) === 4 && !in_array('', $o, true) && count(array_unique(array_map('mb_strtolower', $o))) === 4 && mb_strlen($q) > 7 && !preg_match('/(şekil|resim|görsel|grafik|tablo)(de|deki|da|daki|te|teki|ye göre)|yukarıda|önceki soru|biri yanlıştır\?$|^[^?]*\bhepsi\b/iu', $q) && !preg_match('/düzelt|yanlış;|gözden geçir|en yakın (seçenek|değer|cevap)|verilen seçenek|seçeneklerde|tekrar hesap|hatalı soru|aslında/iu', (string) ($x['a'] ?? ''))) $so[] = [$q, $o, konuSade($x['a'] ?? '')];
-    }
-    $yazi = trim((string) preg_replace(['~https?://\S+~i', '/^#+ */m', '/\$+|\\\\[()\[\]]/', '/\[\[|\]\]/', '/^\s*[*•]\s+/m', "/\n{2,}/", '/(?<=\p{Ll})İ/u'], ['', '', '', '', '- ', "\n", 'i'], str_replace("\r", '', (string) ($v['yazi'] ?? ''))));
-    if (count($so) < 5 || mb_strlen($yazi) < 350) { gunlukYaz("Müfredat: {$k['id']} kısa geldi ($m)"); return false; }
-    // İkinci çözüm: doğru seçenek söylenmez, seçenekler karıştırılır; elden geldiğince başka bir model çözer.
-    $c = []; $met = "Bilgi ifadeleri (c alanına doğruysa D, yanlışsa Y yaz):\n"; $dy = array_values(array_filter(array_map(fn($x) => [konuSade($x['s'] ?? '', 250), !empty($x['d'])], array_slice((array) ($v['dy'] ?? []), 0, 4)), fn($x) => mb_strlen($x[0]) > 7));
-    foreach ($dy as $i => $x) $met .= "Y$i. $x[0]\n"; $met .= "\nSorular:\n";
+/** Resmî program metni (tymm.meb.gov.tr): konunun ünitesine en çok uyan parça. */
+function programMetni(array $k): string {
+    static $j = null; $j ??= coz((string) @file_get_contents(__DIR__ . '/mufredat-kaynak.json')); $en = ''; $p = 0; $kok = fn(string $x) => array_filter(array_map(fn($y) => mb_substr($y, 0, 6), preg_split('/[^\p{L}]+/u', mb_strtolower($x))), fn($y) => mb_strlen($y) > 3);
+    foreach ($j[$k['sinif'] . '|' . $k['ders']] ?? [] as [$u, $m]) { $n = $u === $k['unite'] ? 100 : 0; $mk = mb_strtolower($m); foreach ($kok($k['ad']) as $x) $n += str_contains($mk, $x) ? 1 : 0; if ($n > $p) { $p = $n; $en = $m; } }
+    return $p > 1 ? $en : '';
+}
+/** Vikipedi özeti, yalnız bilgi denetimi için; başlığı konuyla ilgisizse kullanılmaz. */
+function vikiMetni(array $k): string {
+    if ((int) $k['sinif'] < 5 || in_array($k['ders'], ['turkce', 'matematik', 'ingilizce'], true)) return '';
+    $c = curl_init('https://tr.wikipedia.org/w/api.php?' . http_build_query(['action' => 'query', 'format' => 'json', 'generator' => 'search', 'gsrsearch' => $k['ad'], 'gsrlimit' => 3, 'prop' => 'extracts', 'exintro' => 1, 'explaintext' => 1, 'exlimit' => 3]));
+    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_USERAGENT => 'EgitimUygulamasi/1.0']); $j = coz((string) curl_exec($c)); $t = ''; $ad = mb_strtolower($k['ad']);
+    foreach ($j['query']['pages'] ?? [] as $x) foreach (preg_split('/[^\p{L}]+/u', mb_strtolower((string) $x['title'])) as $y) if (mb_strlen($y) > 4 && str_contains($ad, mb_substr($y, 0, 6))) { $t .= $x['title'] . ': ' . sol((string) ($x['extract'] ?? ''), 700) . "\n"; break; }
+    return sol($t, 1500);
+}
+function semaN(array $p): array { return ['type' => 'OBJECT', 'properties' => $p, 'required' => array_keys($p)]; }
+function semaL(array $i): array { return ['type' => 'ARRAY', 'items' => $i]; }
+/** Soruları ve ifadeleri cevap anahtarını görmeyen bir modele çözdürür; uyuşmayanlar atılır. [sorular, ifadeler, yanlış cümleler, model] ya da null. */
+function konuCozdur(array $k, string $yazi, array $so, array $dy, string $kaynak, string $m): ?array {
+    $S = ['type' => 'STRING']; $s = (int) $k['sinif']; $c = []; $met = "Bilgi ifadeleri (c alanına doğruysa D, yanlışsa Y yaz):\n"; foreach ($dy as $i => $x) $met .= "Y$i. $x[0]\n"; $met .= "\nSorular:\n";
     foreach ($so as $i => [$q, $o]) { $r = [0, 1, 2, 3]; shuffle($r); $c[$i] = 'ABCD'[array_search(0, $r, true)]; $met .= "S$i. $q\n"; foreach ($r as $n => $x) $met .= '   ' . 'ABCD'[$n] . ") $o[$x]\n"; }
-    [$w, $m2] = ucretsiz("Titiz bir öğretmensin. $da, " . DUZEY[$s] . " düzeyindeki soruları tek tek dikkatle çöz. Doğru cevap yoksa, birden çoksa ya da soru bilgi yanlışı içeriyorsa cevap olarak X yaz. Konu yazısını da oku; yanlış bilgi içeren cümleleri yanlislar listesine aynen kopyala (yoksa boş bırak). cevaplar içinde no alanına satır başındaki kodu aynen yaz (S0, S1, Y0 gibi); hem Y hem S satırlarının hepsi cevaplar listesinde olsun, sonuc alanına önce kendi çözümünü ve bulduğun değeri kısaca yaz, sonra c alanına yalnız tek harf yaz. Bulduğun değer seçeneklerde tam olarak yoksa X yaz, yakın olanı seçme.", "Konu yazısı:\n$yazi\n\n$met",
-        $N(['cevaplar' => $L($N(['no' => $S, 'sonuc' => $S, 'c' => $S])), 'yanlislar' => $L($S)]), (string) $m);
-    if (!$w) { gunlukYaz('Müfredat denetim: ' . sol((string) $m2, 300)); return false; }
+    [$w, $m2] = ucretsiz('Titiz bir öğretmensin. ' . DERSLER[$k['ders']][0] . ', ' . DUZEY[$s] . ' düzeyindeki soruları tek tek dikkatle çöz. Doğru cevap yoksa, birden çoksa ya da soru bilgi yanlışı içeriyorsa cevap olarak X yaz. Konu yazısını da oku; kesin olarak yanlış bilgi içeren cümleleri yanlislar listesine aynen kopyala (yoksa boş bırak). cevaplar içinde no alanına satır başındaki kodu aynen yaz (S0, S1, Y0 gibi); hem Y hem S satırlarının hepsi cevaplar listesinde olsun. sonuc alanına önce kendi çözümünü ve bulduğun değeri kısaca yaz, sonra c alanına yalnız tek harf yaz. Bulduğun değer seçeneklerde tam olarak yoksa X yaz, yakın olanı seçme.',
+        ($kaynak !== '' ? "Başvuru metni (konuyla ilgisizse yok say):\n$kaynak\n\n" : '') . "Konu yazısı:\n$yazi\n\n$met", semaN(['cevaplar' => semaL(semaN(['no' => $S, 'sonuc' => $S, 'c' => $S])), 'yanlislar' => semaL($S)]), $m);
+    if (!$w) return null;
     $cv = []; foreach ($w['cevaplar'] ?? [] as $x) if (preg_match('/([SY])\W*(\d+)/i', (string) ($x['no'] ?? ''), $e1) && preg_match('/\b([ABCDXY])\b/', strtoupper((string) ($x['c'] ?? '')), $e2)) $cv[strtoupper($e1[1]) . $e1[2]] = $e2[1];
-    $so = array_values(array_filter($so, fn($i) => ($cv["S$i"] ?? '') === $c[$i], ARRAY_FILTER_USE_KEY)); $dy = array_values(array_filter($dy, fn($x, $i) => ($cv["Y$i"] ?? '') === ($x[1] ? 'D' : 'Y'), ARRAY_FILTER_USE_BOTH));
+    if (count($cv) < (count($so) + count($dy)) * .7) { gunlukYaz("Müfredat denetim: {$k['id']} eksik yanıt ($m2)"); return null; }
+    return [array_values(array_filter($so, fn($i) => ($cv["S$i"] ?? '') === $c[$i], ARRAY_FILTER_USE_KEY)), array_values(array_filter($dy, fn($x, $i) => ($cv["Y$i"] ?? '') === ($x[1] ? 'D' : 'Y'), ARRAY_FILTER_USE_BOTH)),
+        array_values(array_filter((array) ($w['yanlislar'] ?? []), fn($x) => is_string($x) && mb_strlen($x) > 12 && str_contains($yazi, trim($x)))), (string) $m2];
+}
+function soruSatir(array $so, array $dy): string { $t = ''; foreach ($dy as [$a, $b]) $t .= "d $a | " . ($b ? 'D' : 'Y') . "\n"; foreach ($so as [$q, $o, $a]) $t .= "? $q | " . implode(' | ', $o) . ($a !== '' ? " = $a" : '') . "\n"; return $t; }
+/** Haftalık denetim: yayındaki sorular yeniden çözdürülür, uyuşmayan soru kalkar. Yazıda yanlış bulunursa ya da soru azalırsa false: konu baştan hazırlanır. */
+function konuDenetle(array $k): ?bool {
+    $so = $dy = []; $kalan = ''; foreach (explode("\n", $k['metin']) as $l) {
+        if (str_starts_with($l, '? ')) { $p = array_map('trim', explode('|', substr($l, 2), 5)); if (count($p) < 5) continue; $x = explode(' = ', $p[4], 2); $so[] = [$p[0], [$p[1], $p[2], $p[3], $x[0]], $x[1] ?? '']; }
+        elseif (preg_match('/^d (.+) \| ([DY])$/u', $l, $x)) $dy[] = [$x[1], $x[2] === 'D']; else $kalan .= "$l\n"; }
+    $r = konuCozdur($k, $k['yazi'], $so, $dy, vikiMetni($k), ''); if (!$r) return null; if ($r[2] || count($r[0]) < max(5, count($so) * .7)) return false;
+    q('update {konu} set metin = ?, zaman = ? where id = ?', rtrim($kalan . soruSatir($r[0], $r[1])), time(), $k['id']); return true;
+}
+function konuHazirla(array $k, bool $tara): bool {
+    if ($tara) { $r = konuDenetle($k); if ($r !== false) return (bool) $r; }
+    $s = (int) $k['sinif']; $da = DERSLER[$k['ders']][0]; $kel = $s < 3 ? '120-200' : ($s < 5 ? '250-400' : ($s < 9 ? '450-700' : '650-950')); $adet = $s < 3 ? 8 : ($s < 5 ? 12 : 15); $dil = $k['ders'] === 'ingilizce'; $S = ['type' => 'STRING'];
+    $kaynak = trim(programMetni($k) . "\n" . vikiMetni($k)); $kim = "Türkiye'de MEB müfredatını çok iyi bilen, titiz bir ders kitabı yazarı ve öğretmensin. Okur: " . DUZEY[$s] . " öğrencisi. Yalnız istenen JSON'u ver.\n";
+    $GLOBALS['mufServis'] = false; $son = ($dil ? "- Ders İngilizce: açıklamalar Türkçe, örnek cümleler ve soruların çoğu sınıf düzeyinde İngilizce olsun.\n" : '') . "- Bu sınıfın kazanımlarını aşma. Emin olmadığın bilgiyi, sayıyı, tarihi yazma. Siyasi yorum, reklam, marka, korkutucu ve yaşa uygun olmayan içerik yazma. Kaynak adı verme, başvuru metninden cümle kopyalama.";
+    $bas = "Sınıf: $s\nDers: $da\nÜnite: {$k['unite']}\nKonu: {$k['ad']}" . ($kaynak !== '' ? "\n\nBaşvuru metni (kapsam, terim ve bilgi doğruluğu için; konuyla ilgisiz yerleri yok say):\n$kaynak" : '');
+    // Yarım kalan taslak saklanır; servis dolunca iş kaldığı yerden sürer.
+    $tf = dirname(__DIR__) . "/veri/taslak-{$k['id']}.php"; $ts = !$tara && is_file($tf) && filemtime($tf) > time() - 3 * 86400 ? (coz(substr((string) file_get_contents($tf), 15)) ?? []) : []; $sakla = fn(array $x) => file_put_contents($tf, '<?php exit; ?>' . "\n" . json_encode($x, JSON_UNESCAPED_UNICODE)); $GLOBALS['mufServis'] = true;
+    if (isset($ts['v'])) [$v, $m] = $ts['v']; else [$v, $m] = ucretsiz($kim . "- yazi: konu anlatımı, $kel sözcük, düz Türkçe. Tanım, neden-nasıl açıklaması, en az iki çözümlü ya da günlük hayattan örnek ve sık yapılan yanlışlar bulunsun. Paragraflar ve \"- \" ile başlayan liste satırları kullan, satırları \\n ile ayır. Önemli kavramları **kalın** yap. Başlık, tablo, bağlantı, LaTeX kullanma; formülleri düz yaz (x², √5, 3/4, H₂O).\n"
+        . "- notlar: akılda kalacak 3-5 kısa cümle. ipucu: 1 kısa ipucu. etkinlik: defterde ya da evde yapılacak 1 güvenli çalışma.\n- esler: 4-6 kısa eşleştirme (a kavram, b karşılığı). bosluk: 2-3 cümle, eksik yer ___ ile; c tek sözcük ya da sayı. dy: 3-4 ifade, d doğruysa true.\n$son",
+        $bas . ($tara ? "\n\nBu konunun yayındaki yazısı aşağıda. Yanlışlarını düzelt, güncel müfredata göre eksiğini tamamla:\n" . sol($k['yazi'], 5000) : ''),
+        semaN(['yazi' => $S, 'notlar' => semaL($S), 'ipucu' => $S, 'etkinlik' => $S, 'esler' => semaL(semaN(['a' => $S, 'b' => $S])), 'bosluk' => semaL(semaN(['s' => $S, 'c' => $S])), 'dy' => semaL(semaN(['s' => $S, 'd' => ['type' => 'BOOLEAN']]))]));
+    if (!$v) return false; $GLOBALS['mufServis'] = false; if (!$tara) $sakla($ts = ['v' => [$v, $m]]);
+    $yazi = trim((string) preg_replace(['~https?://\S+~i', '/^#+ */m', '/\$+|\\\\[()\[\]]/', '/\[\[|\]\]/', '/^\s*[*•]\s+/m', "/\n{2,}/", '/(?<=\p{Ll})İ/u'], ['', '', '', '', '- ', "\n", 'i'], str_replace(["\r", '\\n'], ['', "\n"], (string) ($v['yazi'] ?? ''))));
+    if (mb_strlen($yazi) < ($s < 5 ? 350 : 900)) { gunlukYaz("Müfredat: {$k['id']} yazı kısa geldi ($m)"); @unlink($tf); return false; }
+    $GLOBALS['mufServis'] = true;
+    if (isset($ts['s'])) [$v2, $m1] = $ts['s']; else [$v2, $m1] = ucretsiz($kim . "- sorular: $adet çoktan seçmeli soru, kolaydan zora" . ($s > 7 ? '; son üçte biri LGS/TYT sorularının tarzında, yorum ve muhakeme isteyen özgün sorular olsun (gerçek sınav sorusunu kopyalama)' : '') . ". s soru, d TEK doğru seçenek, y tam 3 yanlış ama akla yakın seçenek, a kısa açıklama. Seçeneklerin başına harf koyma. Her soru tek başına okunur, başka soruya, resme ya da şekle gönderme yapma. Önce hesabı yap, sonra seçenekleri yaz; doğru sonuç seçeneklerde tam olarak bulunsun. \"Hepsi\" ve \"hiçbiri\" seçenekleri olmasın.\n$son",
+        "Sınıf: $s\nDers: $da\nÜnite: {$k['unite']}\nKonu: {$k['ad']}\n\nKonu yazısı:\n$yazi", semaN(['sorular' => semaL(semaN(['s' => $S, 'd' => $S, 'y' => semaL($S), 'a' => $S]))]));
+    if (!$v2) return false; $GLOBALS['mufServis'] = false; if (!$tara) $sakla($ts + ['s' => [$v2, $m1]]);
+    $so = [];
+    foreach ($v2['sorular'] ?? [] as $x) {
+        $o = array_map(fn($y) => (string) preg_replace('/^\(?[A-Ea-e]\s*[).:]\s+/u', '', str_replace(' = ', '=', konuSade($y, 160))), [$x['d'] ?? '', ...array_slice(array_values((array) ($x['y'] ?? [])), 0, 3)]); $q = konuSade($x['s'] ?? '', 500);
+        if (count($o) === 4 && !in_array('', $o, true) && count(array_unique(array_map('mb_strtolower', $o))) === 4 && mb_strlen($q) > 7 && !preg_match('/(şekil|resim|görsel|grafik|tablo)(de|deki|da|daki|te|teki|ye göre)|yukarıda|önceki soru|biri yanlıştır\?$/iu', $q) && !preg_match('/^(hepsi|hiçbiri)/iu', implode("\n", $o))
+            && !preg_match('/düzelt|yanlış;|gözden geçir|en yakın (seçenek|değer|cevap)|verilen seçenek|seçeneklerde|tekrar hesap|hatalı soru|aslında/iu', (string) ($x['a'] ?? ''))) $so[] = [$q, $o, konuSade($x['a'] ?? '')];
+    }
+    if (count($so) < 5) { gunlukYaz("Müfredat: {$k['id']} soru kısa geldi ($m1)"); unset($ts['s']); $sakla($ts); return false; }
+    $dy = array_values(array_filter(array_map(fn($x) => [konuSade($x['s'] ?? '', 250), !empty($x['d'])], array_slice((array) ($v['dy'] ?? []), 0, 4)), fn($x) => mb_strlen($x[0]) > 7));
+    $r = konuCozdur($k, $yazi, $so, $dy, vikiMetni($k), $m1); if (!$r) { $GLOBALS['mufServis'] = true; return false; } @unlink($tf); $ilk = count($so); [$so, $dy, $yan, $m2] = $r;
     // Yazıda çok yanlış bulunduysa baştan yazılır; az sayıdaki yanlış cümle çıkarılır.
-    $yan = array_filter((array) ($w['yanlislar'] ?? []), fn($x) => is_string($x) && mb_strlen($x) > 12); if (count($yan) > 3 || count($so) < min(5, $adet - 3)) { gunlukYaz("Müfredat: {$k['id']} denetimden geçmedi (" . count($so) . ' soru, ' . count($yan) . " yanlış; $m, $m2) " . sol((string) json_encode($w['cevaplar'] ?? $w, JSON_UNESCAPED_UNICODE), 260)); return false; }
+    if (count($yan) > 3 || count($so) < min(5, $adet - 3)) { gunlukYaz("Müfredat: {$k['id']} denetimden geçmedi (" . count($so) . "/$ilk soru, " . count($yan) . " yanlış; $m, $m1, $m2)"); return false; }
     foreach ($yan as $x) $yazi = str_replace(trim($x), '', $yazi); $yazi = trim((string) preg_replace(["/^- *$/m", "/\n{2,}/", '/^[^\n]*: *(?:\n(?!- |\d)|\z)/m'], ['', "\n", ''], $yazi)); if (mb_strlen($yazi) < 300) return false;
     $t = ''; foreach (array_slice((array) ($v['notlar'] ?? []), 0, 5) as $x) if (($x = konuSade($x, 250)) !== '') $t .= "- $x\n";
     if (($x = konuSade($v['ipucu'] ?? '', 250)) !== '') $t .= "! $x\n"; if (($x = konuSade($v['etkinlik'] ?? '', 300)) !== '') $t .= "* $x\n";
     $e = []; foreach (array_slice((array) ($v['esler'] ?? []), 0, 6) as $x) { $a = konuSade($x['a'] ?? '', 60); $b = konuSade($x['b'] ?? '', 90); if ($a !== '' && $b !== '' && !preg_match('/[=;]/', $a . $b) && !isset($e[$a]) && !in_array("$a=$b", $e, true)) $e[$a] = "$a=$b"; } if (count($e) > 2 && count(array_unique(array_map(fn($x) => explode('=', $x)[1], $e))) === count($e)) $t .= 'e ' . implode('; ', $e) . "\n";
     foreach (array_slice((array) ($v['bosluk'] ?? []), 0, 3) as $x) { $a = konuSade((string) preg_replace('/_{2,}|\.{4,}|…/u', '___', (string) ($x['s'] ?? '')), 250); $b = konuSade($x['c'] ?? '', 40); if (substr_count($a, '___') === 1 && $b !== '' && !str_contains($b, '/')) $t .= "b $a | $b\n"; }
-    foreach ($dy as [$a, $b]) $t .= "d $a | " . ($b ? 'D' : 'Y') . "\n";
-    foreach ($so as [$q, $o, $a]) $t .= "? $q | " . implode(' | ', $o) . ($a !== '' ? " = $a" : '') . "\n";
-    q('update {konu} set metin = ?, yazi = ?, durum = 1, deneme = 0, istek = 0, zaman = ? where id = ?', rtrim($t), $yazi, time(), $k['id']); return true;
+    q('update {konu} set metin = ?, yazi = ?, durum = 1, deneme = 0, istek = 0, zaman = ? where id = ?', rtrim($t . soruSatir($so, $dy)), $yazi, time(), $k['id']); return true;
 }
 /** Tarihte Bugün sayfasının ve ana sayfa barının günlük dosyası: forumun hazırladığı seçim, çocuklara uygun olmayan olaylar çıkarılarak. */
 function gunDosya(): void {
@@ -110,14 +149,16 @@ function gunDosya(): void {
 /** Yalnız Cron'dan çağrılır; aynı anda bir tane çalışır. Bekleyen konu bitince en eski konular yeniden taranır. */
 function mufredatIs(int $sure = 50): int {
     $s = time(); $h = (int) date('G'); if (($h >= 22 || $h < 2) && $sure === 50) return 0; // gece forumun "Tarihte Bugün" hazırlığı sürer
-    q("insert ignore into {is} (ad, son) values ('mufredat', 0)"); if (!q("update {is} set son = ? where ad = 'mufredat' and son < ?", $s + 420, $s)->rowCount()) return 0;
+    q("insert ignore into {is} (ad, son) values ('mufredat', 0)"); if (!q("update {is} set son = ? where ad = 'mufredat' and son < ?", $s + 900, $s)->rowCount()) return 0;
     $oz = crc32((string) @file_get_contents(__DIR__ . '/mufredat.json')); if ((int) deger("select son from {is} where ad = 'mufredat-oz'") !== $oz) { mufredatKur(); q("insert into {is} (ad, son) values ('mufredat-oz', ?) on duplicate key update son = ?", $oz, $oz); for ($i = 1; $i < 13; $i++) sinifYaz($i); }
     set_time_limit(900); $n = 0;
+    $uyeli = implode(',', array_unique(array_filter(array_map(fn($x) => (int) $x['sube'], satirlar('select distinct sube from {profil}')), fn($x) => $x > 0 && $x < 13))) ?: '0'; // üyesi olan sınıflar sekiz konu önden gider
     try { do {
         // Üyelerin istediği konu önce, sonra her dersten sırayla: böylece bütün sınıflar birlikte dolar.
-        $k = satir('select * from {konu} where durum = 0 and sira > 0 and deneme < 6 and zaman < ? order by istek desc, sira, deneme, crc32(id) limit 1', time() - 3600); $tara = !$k;
-        $k ??= satir('select * from {konu} where durum = 1 and sira > 0 and zaman < ? order by zaman limit 1', time() - 7 * 86400); if (!$k) break;
-        $r = forumAc(fn() => konuHazirla($k, $tara)); if ($r) { $n++; sinifYaz((int) $k['sinif']); } else q('update {konu} set deneme = deneme + 1, zaman = ? where id = ?', $tara ? time() - 6 * 86400 : time(), $k['id']);
+        // Haftası dolan hazır konu yeniden denetlenir; yeni konu yazmayla sırayla gider.
+        $eski = satir('select * from {konu} where durum = 1 and sira > 0 and zaman < ? order by zaman limit 1', time() - 7 * 86400); $k = $eski && $n % 2 === (int) date('i') % 2 ? null : satir("select * from {konu} where durum = 0 and sira > 0 and deneme < 12 and zaman < ? order by istek desc, cast(sira as signed) - if(sinif in ($uyeli), 8, 0), deneme, crc32(id) limit 1", time() - 3600);
+        $tara = !$k; $k ??= $eski; if (!$k) break;
+        $r = forumAc(fn() => konuHazirla($k, $tara)); if ($r) { $n++; sinifYaz((int) $k['sinif']); } else q('update {konu} set deneme = deneme + ?, zaman = ? where id = ?', $GLOBALS['mufServis'] ?? false ? 0 : 1, $tara ? time() - 6 * 86400 : ($GLOBALS['mufServis'] ?? false ? 0 : time()), $k['id']);
         if (!$r) break;
     } while (time() - $s < $sure); } finally { q("update {is} set son = ? where ad = 'mufredat'", time() + ($n ? 5 : 50)); }
     return $n;

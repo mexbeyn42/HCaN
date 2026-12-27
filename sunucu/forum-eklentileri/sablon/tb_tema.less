@@ -47,9 +47,9 @@ html[data-template="forum_post_thread"] .block-body > .formRow:first-of-type > d
 .structItem-title .xgt_onek_tasarim { margin-right: 1px; }
 .structItem-cell--icon:not(.structItem-cell--iconEnd) { width: 60px; padding: 6px 6px 5px 4px; text-align: center; }
 .structItem-cell--icon .structItem-iconContainer { width: 40px; margin: 0 auto; }
-.tbl-n { display: block; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; font-size: 11px; font-weight: 700; line-height: 16px; }
 .structItem-startDate:before { display: none !important; }
-.structItem-parts > li.tbl-u, .structItem-parts > li.tbl-s, .structItem-parts > li.tbl-d { display: none; }
+.tbl-u .username { display: inline-block; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; font-weight: 700; }
+.structItem-parts > li.tbl-s, .structItem-parts > li.tbl-d { display: none; }
 <xf:if is="property('tbListeSerit')">
 .structItem--thread:not(.is-moderated):not(.is-deleted):not(.is-mod-selected) { --srt: @xf-contentBg; background: var(--srt); &:nth-child(even) { --srt: #eef0f3; } html[data-variation="alternate"] &:nth-child(even) { --srt: #22272f; } }
 </xf:if>
@@ -59,7 +59,7 @@ html[data-template="forum_post_thread"] .block-body > .formRow:first-of-type > d
 	.structItem--thread .structItem-title { font-size: 14px; font-weight: 500; line-height: 21px; }
 	.structItem--thread .structItem-minor { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
 	.structItem--thread .structItem-extraInfo { order: 2; float: none; display: flex; align-items: center; margin: 0; padding: 0; > li { margin: 0; } }
-	.structItem--thread .structItem-parts { display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: center; gap: 2px 14px; margin: 0; font-size: 12px; line-height: 18px; > li { &:before, &:after { display: none !important; } } > li.tbl-s, > li.tbl-d { display: block; margin: 0; } > li.tbl-d { margin-left: auto; } }
+	.structItem--thread .structItem-parts { display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: center; gap: 2px 10px; margin: 0; font-size: 12px; line-height: 18px; > li { &:before, &:after { display: none !important; } } > li.tbl-s, > li.tbl-d { display: block; margin: 0; } }
 }
 .pageNav-page.pageNav-page--current, .pageNavSimple-el--current { background: #1f73b7 !important; border-color: #1a5f98 !important; color: #fff !important; a { color: #fff !important; } }
 // ---- Renkler ve sayfa zemini
