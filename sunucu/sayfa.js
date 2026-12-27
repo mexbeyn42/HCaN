@@ -33,8 +33,8 @@ const KAPAK = {
   insan: ["♥ ☮ ⚖ ✦", '<circle cx="21" cy="19" r="8" fill="#ffd9b3"/><circle cx="43" cy="19" r="8" fill="#e0a477"/><path d="M8 48q0-18 13-18 8 0 11 7 3-7 11-7 13 0 13 18z" fill="#fff"/><path d="M32 57l-9-9q-4-6 2-8 4-1 7 3 3-4 7-3 6 2 2 8z" fill="#ff5a5f"/>'],
 };
 KAPAK.sanat = KAPAK.gorsel = ["♪ ✎ ★ ♫", '<path d="M32 8c15 0 26 9 26 21 0 9-8 12-15 11-5-1-7 3-5 7 2 5-1 9-6 9C17 56 6 46 6 32S17 8 32 8z" fill="#fff4d6"/><circle cx="20" cy="24" r="4.500" fill="#e5484d"/><circle cx="33" cy="17" r="4.500" fill="#ffc53d"/><circle cx="46" cy="25" r="4.500" fill="#30a46c"/><circle cx="17" cy="38" r="4.500" fill="#3b82f6"/>'];
-const kitapRaf = D => { const n = D.length, k = n < 6 ? Math.max(n, 3) : n === 6 ? 3 : n < 9 ? 4 : 5;
-  return `<div class="kr" style="--k:${k};--n:${Math.max(n, 5)}">${D.map((s, i) => { const [z, c] = KAPAK[s.id] || ["", ""]; return `<a class="kt" href="#${s.id}" style="--c:${s.renk};--i:${i}"><span><i aria-hidden="true">${(z + " ").repeat(14)}</i>${c ? `<svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c}</svg>` : simge(s.id)}<b>${s.ad}</b></span></a>`; }).join("")}</div>`; };
+const kitapRaf = D => {
+  return `<div class="kr">${D.map((s, i) => { const [z, c] = KAPAK[s.id] || ["", ""]; return `<a class="kt" href="#${s.id}" style="--c:${s.renk};--i:${i}"><span><i aria-hidden="true">${(z + " ").repeat(14)}</i>${c ? `<svg viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c}</svg>` : simge(s.id)}<b>${s.ad}</b></span></a>`; }).join("")}</div>`; };
 function ana() {
   const son = KONU[S.son[0]], ilk = son || DERS.find(s => s.u.length)?.u[0].k[0], T = Object.values(KONU), R = ["#2f7fc4", "#0c7a5b", "#b4541a", "#6b3fa0", "#a8286e", "#0f7f8c", "#3c4fa8", "#b07a00"];
   const bol = l => l.filter(x => !x[4] || App.uye).map(([h, a, s, i]) => FK.sat(h, simge(h), a, s, R[i])).join("");
