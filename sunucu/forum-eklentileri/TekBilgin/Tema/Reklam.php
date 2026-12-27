@@ -8,6 +8,9 @@ class Reklam
 	/** İlk reklamdan önce ve son reklamdan sonra en az bu kadar harf olur. */
 	const PAY = 500;
 
+	/** İlk reklam telefonda ilk ekranın altına düşsün: sonradan dolunca ya da kapanınca okunan yazı kaymaz */
+	const ILK = 700;
+
 	public static function konu(string $html, $mesaj): string
 	{
 		$o = \XF::options();
@@ -50,7 +53,7 @@ class Reklam
 			{
 				$resim = $yazi;
 			}
-			$uygun = $derin <= 0 && $yazi - $son >= ($yer ? $aralik : self::PAY) && $toplam - $yazi >= self::PAY && (!$resim || $yazi - $resim >= 80);
+			$uygun = $derin <= 0 && $yazi - $son >= ($yer ? $aralik : self::ILK) && $toplam - $yazi >= self::PAY && (!$resim || $yazi - $resim >= 80);
 			if ($uygun && preg_match('~^<h[2-4]\b~i', $x))
 			{
 				$yer[] = $y - strlen($x);
