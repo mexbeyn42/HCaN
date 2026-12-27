@@ -232,7 +232,17 @@ class Islem
 			return self::uzat($is, $v);
 		}
 		$db = \XF::db();
-		$sabit = $is['kaynak_id'] ? (int) $db->fetchOne('SELECT node_id FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $is['kaynak_id']) : (int) ($v['bolum'] ?? 0);
+		$rom = $v['kaynak']['rom'] ?? null;
+		if ($rom)
+		{
+			$is['kaynak_baslik'] = $v['kaynak']['baslik'];
+			$db->update('xf_tb_bot_is', ['kaynak_baslik' => mb_substr($is['kaynak_baslik'], 0, 250)], 'is_id = ?', $is['is_id']);
+			if ($a = Rom::varMi($rom, array_column(self::basliklar(), 'title')))
+			{
+				return ['asama' => 'atlandi', 'bilgi' => 'Bu ROM bu cihaz için açılmış: ' . $a];
+			}
+		}
+		$sabit = $rom ? $rom['bolum'] : ($is['kaynak_id'] ? (int) $db->fetchOne('SELECT node_id FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $is['kaynak_id']) : (int) ($v['bolum'] ?? 0));
 		$bol = self::bolumler($sabit);
 		$onek = $db->fetchPairs("SELECT p.prefix_id, (SELECT phrase_text FROM xf_phrase WHERE title = CONCAT('thread_prefix.', p.prefix_id) AND language_id = 0) FROM xf_thread_prefix p WHERE p.prefix_id NOT IN (2, 3, 9, 10)");
 		$ic = self::ilgili($is['kaynak_baslik']);
@@ -245,7 +255,13 @@ class Islem
 		{
 			return ['asama' => 'atlandi', 'bilgi' => 'Uygun bulunmadı: ' . mb_substr((string) $c['neden'], 0, 300)];
 		}
-		$c['baslik'] = trim(strtr((string) $c['baslik'], ['**' => '', '`' => '']));
+		$c['baslik'] = $rom ? $v['kaynak']['baslik'] : trim(strtr((string) $c['baslik'], ['**' => '', '`' => '']));
+		if ($rom)
+		{
+			$o = Rom::ozet($rom);
+			$c = ['onek' => Rom::ONEK, 'dosyalar' => [], 'bilgi' => array_map(fn($a, $d) => ['ad' => $a, 'deger' => $d], array_keys($o), $o)] + $c;
+			$c = Rom::yazilimTablosu($c, $v['kaynak']['metin']);
+		}
 		foreach ($c['bolumler'] AS $n => $b)
 		{
 			// Tablosu ya da listesi boş gelen kısa bölüm yarım kalmış görünür, hiç konmaz
@@ -262,7 +278,7 @@ class Islem
 		{
 			return self::tekrar($is, $v, 'Konu çok kısa kaldı; istenen uzunlukta ve bütün alanları dolu yaz.', "Yazı kısa çıktı ($kelime kelime)");
 		}
-		if ($a = self::ayni($c['baslik']))
+		if (!$rom && ($a = self::ayni($c['baslik'])))
 		{
 			return ['asama' => 'atlandi', 'bilgi' => 'Forumda benzer konu var: ' . $a];
 		}
@@ -356,12 +372,27 @@ class Islem
 
 	protected static function denetle(array $is, array $v): array
 	{
+		if ($rom = $v['kaynak']['rom'] ?? null)
+		{
+			$kod = [];
+			foreach ($v['konu']['bolumler'] AS $b)
+			{
+				foreach ($b['parcalar'] AS $p)
+				{
+					$kod[] = $p['tur'] === 'kod' ? ($p['metin'] ?? '') . "\n" . implode("\n", $p['maddeler'] ?? []) : '';
+				}
+			}
+			if ($l = Rom::yanlis(Yazar::duzMetin($v['konu']), $kod, $v['kaynak']))
+			{
+				return self::tekrar($is, $v, '- ' . implode("\n- ", array_slice($l, 0, 10)), 'Kaynakta olmayan bilgi: ' . mb_substr($l[0], 0, 120));
+			}
+		}
 		[$d, $h] = Yazar::denetle($v['konu'], $v['kaynak'], self::yakin($v['konu']['baslik'], 30));
 		if (!$d)
 		{
 			return ['bekle' => 420, 'bilgi' => "Denetim için yapay zekâ bekleniyor ($h)"];
 		}
-		if (trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']))
+		if (!$rom && trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']))
 		{
 			return ['asama' => 'atlandi', 'bilgi' => 'Forumda aynı konu var: ' . mb_substr($d['ayni_konu'], 0, 200)];
 		}
@@ -452,6 +483,10 @@ class Islem
 					$ek['dosyalar'][] = '[B]' . strtr($d['ad'], ['[' => '(', ']' => ')']) . "[/B] · sürüm $d[surum] · lisans $d[lisans] · [URL='$d[adres]']resmî indirme sayfası[/URL]" . ($d['yol'] !== '' ? "\n[ATTACH]" . $koy($d['yol'], $d['ad']) . '[/ATTACH]' : ' (cihazınıza uygun dosyayı seçin)');
 				}
 			}
+		}
+		if (!empty($v['kaynak']['rom']))
+		{
+			$ek['dosyalar'] = Rom::indir($v['kaynak']['rom']);
 		}
 		if (!empty($o->tbKbKaynak) && $is['adres'] !== '' && !Motor::mi($is['adres']))
 		{

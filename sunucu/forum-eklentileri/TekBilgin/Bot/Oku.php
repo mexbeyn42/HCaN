@@ -28,6 +28,10 @@ class Oku
 		{
 			return Git::liste($adres, $sayfa, $kat);
 		}
+		if (Rom::mi($adres))
+		{
+			return Rom::liste($adres, $sayfa, $kat);
+		}
 		$p = parse_url($adres);
 		$kok = $p['scheme'] . '://' . $p['host'];
 		$sonra = gmdate('Y-m-d\TH:i:s', \XF::$time - max(1, $gun) * 86400);
@@ -51,11 +55,11 @@ class Oku
 				return array_map(fn($x) => ['adres' => $x['link'], 'baslik' => self::duz($x['title']['rendered'] ?? ''), 'wp' => (int) $x['id']], $l);
 			}
 		}
-		if ($sayfa > 1 || $kat)
+		if ($kat)
 		{
 			return [];
 		}
-		foreach ([$adres, rtrim($adres, '/') . '/feed/'] AS $u)
+		foreach ($sayfa > 1 ? [rtrim($adres, '/') . '/feed/?paged=' . $sayfa] : [$adres, rtrim($adres, '/') . '/feed/'] AS $u)
 		{
 			$x = @simplexml_load_string((string) self::al($u), 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOCDATA);
 			$l = [];
@@ -65,7 +69,7 @@ class Oku
 				$t = strtotime((string) ($i->pubDate ?: $i->updated)) ?: \XF::$time;
 				if (parse_url($a, PHP_URL_HOST) && $t > \XF::$time - $gun * 86400)
 				{
-					$l[] = ['adres' => $a, 'baslik' => self::duz((string) $i->title), 'wp' => 0];
+					$l[] = ['adres' => $a, 'baslik' => preg_replace('~\s*\((?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\)$~', '', self::duz((string) $i->title)), 'wp' => 0];
 				}
 			}
 			if ($l)
@@ -107,6 +111,10 @@ class Oku
 		{
 			return array_map(fn($n, $k) => ['id' => $n, 'ad' => $k[0], 'say' => 0], array_keys(Git::KONU), Git::KONU);
 		}
+		if (Rom::mi($adres))
+		{
+			return array_map(fn($n, $k) => ['id' => $n, 'ad' => $k[0], 'say' => 0], array_keys(Rom::MARKA), Rom::MARKA);
+		}
 		$p = parse_url($adres);
 		$l = [];
 		for ($s = 1; $s <= 3; $s++)
@@ -135,6 +143,11 @@ class Oku
 		{
 			$k = Git::yazi($d);
 			return $k ? ['baslik' => explode('/', $d)[1], 'kaynak' => $k] : null;
+		}
+		if (Rom::sayfa($adres))
+		{
+			$k = Rom::yazi($adres);
+			return $k ? ['baslik' => $k['baslik'], 'kaynak' => $k] : null;
 		}
 		$s = (string) self::al($adres);
 		if ($s === '')
@@ -174,6 +187,10 @@ class Oku
 		if ($d = Git::depo($adres))
 		{
 			return Git::yazi($d);
+		}
+		if (Rom::sayfa($adres))
+		{
+			return Rom::yazi($adres);
 		}
 		$p = parse_url($adres);
 		$h = null;
