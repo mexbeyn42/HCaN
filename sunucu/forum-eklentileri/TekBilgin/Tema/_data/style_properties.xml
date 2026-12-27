@@ -63,138 +63,141 @@
   <style_property property_name="tbKatSimge" group_name="tbTema" title="Başlığın sağındaki silik simge" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="210">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbKatSerit" group_name="tbTema" title="Satırlar bir koyu bir açık olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="220">
+  <style_property property_name="tbKatGuc" group_name="tbTema" title="Kategori başında güç düğmesi" description="Kategoride okunmamış konu varsa tema renginde yanar, yoksa silik durur." property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="220">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbKatOk" group_name="tbTema" title="Alt bölüm işareti" description="" property_type="value" value_type="radio" has_variations="0" value_group="AnaSayfa" display_order="230">
+  <style_property property_name="tbKatSerit" group_name="tbTema" title="Satırlar bir koyu bir açık olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="230">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbKatOk" group_name="tbTema" title="Alt bölüm işareti" description="" property_type="value" value_type="radio" has_variations="0" value_group="AnaSayfa" display_order="240">
     <value><![CDATA["»"]]></value>
     <value_parameters><![CDATA[»=Çift ok »
 ›=Tek ok ›
 •=Nokta •
 –=Çizgi –]]></value_parameters>
   </style_property>
-  <style_property property_name="tbToplam" group_name="tbTema" title="Kategori toplamları" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="240">
+  <style_property property_name="tbToplam" group_name="tbTema" title="Kategori toplamları" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="250">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbGelen" group_name="tbTema" title="Son gelen üyeler" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="250">
+  <style_property property_name="tbGelen" group_name="tbTema" title="Son gelen üyeler" description="" property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="260">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbGelenSaat" group_name="tbTema" title="Son gelenler kaç saat" description="1 ile 168 arası." property_type="value" value_type="number" has_variations="0" value_group="AnaSayfa" display_order="260">
+  <style_property property_name="tbGelenSaat" group_name="tbTema" title="Son gelenler kaç saat" description="1 ile 168 arası." property_type="value" value_type="number" has_variations="0" value_group="AnaSayfa" display_order="270">
     <value><![CDATA[48]]></value>
   </style_property>
-  <style_property property_name="tbGelenAdet" group_name="tbTema" title="En çok kaç üye yazılsın" description="1 ile 60 arası." property_type="value" value_type="number" has_variations="0" value_group="AnaSayfa" display_order="270">
+  <style_property property_name="tbGelenAdet" group_name="tbTema" title="En çok kaç üye yazılsın" description="1 ile 60 arası." property_type="value" value_type="number" has_variations="0" value_group="AnaSayfa" display_order="280">
     <value><![CDATA[60]]></value>
   </style_property>
-  <style_property property_name="tbGelenSira" group_name="tbTema" title="Üyelerin sırası" description="" property_type="value" value_type="radio" has_variations="0" value_group="AnaSayfa" display_order="280">
+  <style_property property_name="tbGelenSira" group_name="tbTema" title="Üyelerin sırası" description="" property_type="value" value_type="radio" has_variations="0" value_group="AnaSayfa" display_order="290">
     <value><![CDATA["son"]]></value>
     <value_parameters><![CDATA[son=Son giren önce
 ad=Ada göre
 mesaj=Mesajı çok olan önce]]></value_parameters>
   </style_property>
-  <style_property property_name="tbGelenBicim" group_name="tbTema" title="Üyeler nasıl görünsün" description="" property_type="value" value_type="radio" has_variations="0" value_group="AnaSayfa" display_order="290">
+  <style_property property_name="tbGelenBicim" group_name="tbTema" title="Üyeler nasıl görünsün" description="" property_type="value" value_type="radio" has_variations="0" value_group="AnaSayfa" display_order="300">
     <value><![CDATA["ad"]]></value>
     <value_parameters><![CDATA[ad=Yalnız ad
 resim=Yalnız resim
 iki=Resim ve ad]]></value_parameters>
   </style_property>
-  <style_property property_name="tbGelenYazi" group_name="tbTema" title="Kutunun başlığı" description="{saat} ve {sayi} yerine sayılar yazılır." property_type="value" value_type="string" has_variations="0" value_group="AnaSayfa" display_order="300">
+  <style_property property_name="tbGelenYazi" group_name="tbTema" title="Kutunun başlığı" description="{saat} ve {sayi} yerine sayılar yazılır." property_type="value" value_type="string" has_variations="0" value_group="AnaSayfa" display_order="310">
     <value><![CDATA["Son {saat} saatte gelenler"]]></value>
   </style_property>
-  <style_property property_name="tbYanKapali" group_name="tbTema" title="Telefonda alttaki kutular kapalı gelsin" description="En yeni üyeler, son mesajlar, trend içerikler gibi kutular dokununca açılır. Geniş ekranda hep açıktır." property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="310">
+  <style_property property_name="tbYanKapali" group_name="tbTema" title="Telefonda alttaki kutular kapalı gelsin" description="En yeni üyeler, son mesajlar, trend içerikler gibi kutular dokununca açılır. Geniş ekranda hep açıktır." property_type="value" value_type="boolean" has_variations="0" value_group="AnaSayfa" display_order="320">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbBar" group_name="tbTema" title="Sabit ve normal konu ayırıcısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="320">
+  <style_property property_name="tbBar" group_name="tbTema" title="Sabit ve normal konu ayırıcısı" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="330">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbBarSabit" group_name="tbTema" title="Sabit konu yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="KonuListesi" display_order="330">
+  <style_property property_name="tbBarSabit" group_name="tbTema" title="Sabit konu yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="KonuListesi" display_order="340">
     <value><![CDATA["Sabit konular"]]></value>
   </style_property>
-  <style_property property_name="tbBarNormal" group_name="tbTema" title="Normal konu yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="KonuListesi" display_order="340">
+  <style_property property_name="tbBarNormal" group_name="tbTema" title="Normal konu yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="KonuListesi" display_order="350">
     <value><![CDATA["Konular"]]></value>
   </style_property>
-  <style_property property_name="tbBarSabitRenk" group_name="tbTema" title="Sabit konu çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="KonuListesi" display_order="350">
+  <style_property property_name="tbBarSabitRenk" group_name="tbTema" title="Sabit konu çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="KonuListesi" display_order="360">
     <value><![CDATA[{"default": "#e8890c"}]]></value>
   </style_property>
-  <style_property property_name="tbBarNormalRenk" group_name="tbTema" title="Normal konu çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="KonuListesi" display_order="360">
+  <style_property property_name="tbBarNormalRenk" group_name="tbTema" title="Normal konu çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="KonuListesi" display_order="370">
     <value><![CDATA[{"default": "#2b86c8"}]]></value>
   </style_property>
-  <style_property property_name="tbBarSimge" group_name="tbTema" title="Ayırıcıda simge olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="370">
+  <style_property property_name="tbBarSimge" group_name="tbTema" title="Ayırıcıda simge olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="380">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbBarSayi" group_name="tbTema" title="Ayırıcıda konu sayısı yazsın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="380">
+  <style_property property_name="tbBarSayi" group_name="tbTema" title="Ayırıcıda konu sayısı yazsın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="390">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbSabitZemin" group_name="tbTema" title="Sabit konuların zemini hafif renkli olsun" description="Sabit konu çizgisinin rengi kullanılır." property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="390">
+  <style_property property_name="tbSabitZemin" group_name="tbTema" title="Sabit konuların zemini hafif renkli olsun" description="Sabit konu çizgisinin rengi kullanılır." property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="400">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbHizliKonu" group_name="tbTema" title="Listenin başında hızlı konu kutusu" description="Kapalıyken konu &quot;Konu aç&quot; düğmesiyle açılır." property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="400">
+  <style_property property_name="tbHizliKonu" group_name="tbTema" title="Listenin başında hızlı konu kutusu" description="Kapalıyken konu &quot;Konu aç&quot; düğmesiyle açılır." property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="410">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbListeSerit" group_name="tbTema" title="Konular bir beyaz bir gri olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="410">
+  <style_property property_name="tbListeSerit" group_name="tbTema" title="Konular bir beyaz bir gri olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KonuListesi" display_order="420">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbEditorBoy" group_name="tbTema" title="Konu açarken yazı alanının yüksekliği (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="Mesaj" display_order="420">
+  <style_property property_name="tbEditorBoy" group_name="tbTema" title="Konu açarken yazı alanının yüksekliği (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="Mesaj" display_order="430">
     <value><![CDATA[420]]></value>
   </style_property>
-  <style_property property_name="tbEditorSabit" group_name="tbTema" title="Yazı araçları üstte sabit kalsın" description="Uzun yazıda sayfa kaydırılınca araç çubuğu ekranın üstünde durur." property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="430">
+  <style_property property_name="tbEditorSabit" group_name="tbTema" title="Yazı araçları üstte sabit kalsın" description="Uzun yazıda sayfa kaydırılınca araç çubuğu ekranın üstünde durur." property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="440">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbTekSatir" group_name="tbTema" title="Konu başlığı tek satırlık bar olsun" description="Uzun başlık üç nokta ile kısalır, dokununca açılır." property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="440">
+  <style_property property_name="tbTekSatir" group_name="tbTema" title="Konu başlığı tek satırlık bar olsun" description="Uzun başlık üç nokta ile kısalır, dokununca açılır." property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="450">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbCerceve" group_name="tbTema" title="Kıdeme göre resim çerçevesi" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="450">
+  <style_property property_name="tbCerceve" group_name="tbTema" title="Kıdeme göre resim çerçevesi" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="460">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbCerceveKalin" group_name="tbTema" title="Çerçeve kalınlığı (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="Mesaj" display_order="460">
+  <style_property property_name="tbCerceveKalin" group_name="tbTema" title="Çerçeve kalınlığı (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="Mesaj" display_order="470">
     <value><![CDATA[3]]></value>
   </style_property>
-  <style_property property_name="tbCerceveGun" group_name="tbTema" title="Çerçeve günleri" description="Dört kenarın renkleneceği üyelik günü, virgülle." property_type="value" value_type="string" has_variations="0" value_group="Mesaj" display_order="470">
+  <style_property property_name="tbCerceveGun" group_name="tbTema" title="Çerçeve günleri" description="Dört kenarın renkleneceği üyelik günü, virgülle." property_type="value" value_type="string" has_variations="0" value_group="Mesaj" display_order="480">
     <value><![CDATA["22,32,42,52"]]></value>
   </style_property>
-  <style_property property_name="tbCerceveUst" group_name="tbTema" title="Üst kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="480">
+  <style_property property_name="tbCerceveUst" group_name="tbTema" title="Üst kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="490">
     <value><![CDATA[{"default": "#4285f4"}]]></value>
   </style_property>
-  <style_property property_name="tbCerceveSag" group_name="tbTema" title="Sağ kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="490">
+  <style_property property_name="tbCerceveSag" group_name="tbTema" title="Sağ kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="500">
     <value><![CDATA[{"default": "#ea4335"}]]></value>
   </style_property>
-  <style_property property_name="tbCerceveAlt" group_name="tbTema" title="Alt kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="500">
+  <style_property property_name="tbCerceveAlt" group_name="tbTema" title="Alt kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="510">
     <value><![CDATA[{"default": "#fbbc05"}]]></value>
   </style_property>
-  <style_property property_name="tbCerceveSol" group_name="tbTema" title="Sol kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="510">
+  <style_property property_name="tbCerceveSol" group_name="tbTema" title="Sol kenar" description="" property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="520">
     <value><![CDATA[{"default": "#34a853"}]]></value>
   </style_property>
-  <style_property property_name="tbCerceveBicim" group_name="tbTema" title="Çerçeve biçimi" description="" property_type="value" value_type="radio" has_variations="0" value_group="Mesaj" display_order="520">
+  <style_property property_name="tbCerceveBicim" group_name="tbTema" title="Çerçeve biçimi" description="" property_type="value" value_type="radio" has_variations="0" value_group="Mesaj" display_order="530">
     <value><![CDATA["solid"]]></value>
     <value_parameters><![CDATA[solid=Düz
 dashed=Kesik
 dotted=Noktalı
 double=Çift]]></value_parameters>
   </style_property>
-  <style_property property_name="tbCerceveEkip" group_name="tbTema" title="Yöneticilerin çerçevesi hep tam olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="530">
+  <style_property property_name="tbCerceveEkip" group_name="tbTema" title="Yöneticilerin çerçevesi hep tam olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="540">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbCerceveIsik" group_name="tbTema" title="Tam çerçeve hafif parlasın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="540">
+  <style_property property_name="tbCerceveIsik" group_name="tbTema" title="Tam çerçeve hafif parlasın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Mesaj" display_order="550">
     <value><![CDATA[false]]></value>
   </style_property>
-  <style_property property_name="tbUyeKod" group_name="tbTema" title="Üyelikte resimli güvenlik kodu" description="Resimdeki beş rakam yazılır." property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="550">
+  <style_property property_name="tbUyeKod" group_name="tbTema" title="Üyelikte resimli güvenlik kodu" description="Resimdeki beş rakam yazılır." property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="560">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbUyeKutu" group_name="tbTema" title="Üyelikte &quot;Ben insanım&quot; kutusu" description="Dokununca tarayıcı arkada küçük bir hesap yapar. Güvenlik kodu kapalıysa bu kutu her zaman çıkar." property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="560">
+  <style_property property_name="tbUyeKutu" group_name="tbTema" title="Üyelikte &quot;Ben insanım&quot; kutusu" description="Dokununca tarayıcı arkada küçük bir hesap yapar. Güvenlik kodu kapalıysa bu kutu her zaman çıkar." property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="570">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbHizliSira" group_name="tbTema" title="Hızlı giriş düğmelerinin sırası" description="Virgülle. Yazılmayanlar sona gelir." property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="570">
+  <style_property property_name="tbHizliSira" group_name="tbTema" title="Hızlı giriş düğmelerinin sırası" description="Virgülle. Yazılmayanlar sona gelir." property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="580">
     <value><![CDATA["google, facebook, github"]]></value>
   </style_property>
-  <style_property property_name="tbHizliUst" group_name="tbTema" title="Üye olurken hızlı giriş düğmeleri görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="580">
+  <style_property property_name="tbHizliUst" group_name="tbTema" title="Üye olurken hızlı giriş düğmeleri görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="Uyelik" display_order="590">
     <value><![CDATA[true]]></value>
   </style_property>
-  <style_property property_name="tbGirisYazi" group_name="tbTema" title="Giriş penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="590">
+  <style_property property_name="tbGirisYazi" group_name="tbTema" title="Giriş penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="600">
     <value><![CDATA["Tek Bilgin’e hoş geldiniz"]]></value>
   </style_property>
-  <style_property property_name="tbUyeYazi" group_name="tbTema" title="Üyelik penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="600">
+  <style_property property_name="tbUyeYazi" group_name="tbTema" title="Üyelik penceresinin üst yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="Uyelik" display_order="610">
     <value><![CDATA["Aramıza katılın"]]></value>
   </style_property>
-  <style_property property_name="tbBenzerRenk" group_name="tbTema" title="Benzer konular rengi" description="Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır." property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="610">
+  <style_property property_name="tbBenzerRenk" group_name="tbTema" title="Benzer konular rengi" description="Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır." property_type="value" value_type="color" has_variations="1" value_group="Mesaj" display_order="620">
     <value><![CDATA[{"default": "#1f73b7"}]]></value>
   </style_property>
 </style_properties>
