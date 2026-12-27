@@ -35,6 +35,17 @@ const CSS = `#tbg{position:fixed;inset:0;z-index:100000;background:#0008}
 .tbk-o{flex:none;width:16px;height:16px;border:1px solid #8893a0;border-radius:50%}
 html[data-hareket=az] #tbk{transition:none}`;
 const sv = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+// Alt bar reklamın bu sayfadaki durumu; satırı yalnız yönetim görür.
+const altDurum = () => {
+  let t = 0; try { t = +localStorage.getItem("tbAlt2") || 0; } catch {}
+  const s = document.querySelector('script[src*="adsbygoogle.js"]'), i = document.querySelector("ins[data-anchor-status]");
+  if (K.oku().altbar === "kapali") return "ayardan kapalı.";
+  if (i) return i.getAttribute("data-ad-status") === "unfilled" ? "istendi, Google şu an reklam vermedi." : i.getAttribute("data-anchor-status") === "dismissed" ? "kulaktan kapatıldı." : "Google reklamı hazırladı.";
+  const k = Math.ceil((t + 864e5 - Date.now()) / 36e5); if (k > 0) return `kulaktan kapatılmış; ${k} saat sonra yeniden istenir. Hemen açmak için "Açık"a dokunun.`;
+  if (!s) return "reklam kodu yok (giriş, hata gibi sayfalarda reklam bulunmaz).";
+  if (!window.adsbygoogle?.loaded) return "reklam betiği inemedi; reklam engelleyici ya da özel DNS açık olabilir.";
+  return s.dataset.overlays ? "istendi, Google bu sayfa için henüz alt reklam vermedi." : "istenmedi; sayfayı yenileyin.";
+};
 let sekme = "renk", donus = null, dug = null;
 const koyu = () => { const h = document.documentElement.dataset; return K.xf ? h.variation === "alternate" || !h.variation && matchMedia("(prefers-color-scheme:dark)").matches : h.theme === "dark"; };
 const al = k => K.oku()[k] || (k === "tema" ? koyu() ? "dark" : "light" : k === "boy" ? "k" : "");
@@ -46,7 +57,7 @@ function ciz() {
   p.querySelectorAll("[data-skm]").forEach(b => b.setAttribute("aria-pressed", b.dataset.skm === sekme));
   p.querySelector(".tbk-g").innerHTML = sekme === "renk"
     ? `<h3>Rengini seç</h3><p>Düğmeler, başlıklar ve zemin bu renge uyar. Seçmezsen sitenin kendi renkleri kalır.</p><div class="tbk-r">${RENK.map(([v, a, x, y]) => dg("renk", v, `<span><i style="background:${x}"></i><i style="background:${y}"></i></span>${a}`)).join("")}</div><h3>Tema</h3><div class="tbk-d">${TEMA.map(([v, a, i]) => dg("tema", v, sv(i) + a)).join("")}</div>`
-    : AYARLAR.filter(a => a[3] === 2 ? window.tbYet : K.xf || !a[3]).map(([a, k, l, , n]) => `<h3>${a}</h3>${n ? `<p>${n}</p>` : ""}<div class="tbk-d">${l.map(([v, x, r]) => dg(k, v, (r ? `<b class="tbk-o" style="background:${r}"></b>` : "") + x)).join("")}</div>`).join("") + '<button type="button" class="tbk-z" data-sifir>Hepsini ilk hâline getir</button>';
+    : AYARLAR.filter(a => a[3] === 2 ? window.tbYet : K.xf || !a[3]).map(([a, k, l, , n]) => `<h3>${a}</h3>${n ? `<p>${n}</p>` : ""}${k === "altbar" ? `<p><b>Bu sayfada:</b> ${altDurum()}</p>` : ""}<div class="tbk-d">${l.map(([v, x, r]) => dg(k, v, (r ? `<b class="tbk-o" style="background:${r}"></b>` : "") + x)).join("")}</div>`).join("") + '<button type="button" class="tbk-z" data-sifir>Hepsini ilk hâline getir</button>';
 }
 function kapat() { const p = p_(); if (!p) return; p.remove(); document.getElementById("tbg").remove(); dug?.setAttribute("aria-expanded", "false"); donus?.isConnected && donus.focus({ preventScroll: true }); }
 K.ac = b => {
@@ -61,6 +72,7 @@ document.addEventListener("click", e => {
   if (d.skm) { sekme = d.skm; ciz(); p_().querySelector(".tbk-g").scrollTop = 0; return; }
   if ("sifir" in d) { ["renk", "tema", ...AYARLAR.map(a => a[1])].forEach(k => K.yaz(k, k === "tema" ? "light" : "")); ciz(); const z = p_().querySelector("[data-sifir]"); z.textContent = "İlk hâline döndü"; z.focus({ preventScroll: true }); return; }
   // Seçili renge yeniden dokunmak seçimi kaldırır.
+  if (d.k === "altbar" && !d.v) try { localStorage.removeItem("tbAlt2"); } catch {}
   K.yaz(d.k, d.k === "renk" && al("renk") === d.v ? "" : d.v); const g = p_().querySelector(".tbk-g").scrollTop, y = b.closest(".tbk-s") ? ".tbk-s" : ".tbk-g"; ciz(); p_().querySelector(".tbk-g").scrollTop = g; p_().querySelector(`${y} [data-k="${d.k}"][data-v="${d.v}"]`)?.focus({ preventScroll: true });
 });
 document.addEventListener("keydown", e => {
