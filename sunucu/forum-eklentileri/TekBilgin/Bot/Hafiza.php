@@ -34,6 +34,14 @@ class Hafiza
 			return $l;
 		}
 		$l = Ara::bul($baslik, $mesaj, $en, $boy);
+		try
+		{
+			$l = array_merge($l, array_slice(Resmi::bul($baslik, $mesaj), 0, 4));
+		}
+		catch (\Throwable $e)
+		{
+			// Resmî kaynak açılmazsa arama sonuçlarıyla devam edilir
+		}
 		if ($l && self::dolu($l, $boy))
 		{
 			$db->query('INSERT INTO xf_tb_bilgi (ozet, soru, metin, kim, thread_id, tarih) VALUES (?, ?, ?, ?, ?, ?)

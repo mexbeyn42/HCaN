@@ -42,6 +42,7 @@ class Cevap
 		Gemini::$sure = 30;
 		// Kendi anahtarı varsa Konu Botu'nun günlük hakkından yemez
 		Gemini::$anahtar = trim((string) (\XF::options()->tbAsAnahtar ?? ''));
+		self::$deneme = (int) $is['deneme'];
 		try
 		{
 			[$durum, $bilgi, $ek] = ($is['tur'] === 'denet' ? self::denetle($p) : ($is['tur'] === 'takip' ? Takip::karar($p) : self::cevapla($p, $is['tur']))) + [2 => []];
@@ -142,7 +143,13 @@ class Cevap
 				$istek .= "\n[" . ($n + 1) . "] {$x['baslik']}\n{$x['metin']}\n";
 			}
 		}
-		$net = empty($o->tbAsAra) || ($tur === 'bot' && self::tarih($k)) ? [] : Arastir::bul($k->title, self::duz(($arsiv ? $k->FirstPost : $p)->message, 1500), (string) ($o->tbAsDenetModel ?? ''), $k->thread_id);
+		// Aynı sorun sitede çözülmüşse yapay zekâya sorulmaz, işe yarayan cevap gösterilir
+		if ($tur === 'konu' && ($n = self::ayniSorun($k->title, $kaynak)) !== null)
+		{
+			$y = self::yaz($k, self::sitedenCevap([$kaynak[$n]]));
+			return ['yazildi', 'Sitedeki çözümden, yapay zekâsız', ['yanit' => $y->post_id]];
+		}
+		$net = empty($o->tbAsAra) || ($tur === 'bot' && self::tarih($k)) ? [] : Arastir::bul($k->title, self::duz(($arsiv ? $k->FirstPost : $p)->message, 1500), $k->thread_id);
 		if ($net)
 		{
 			$istek .= "\n\nİNTERNETTEN BULUNANLAR:";
@@ -168,6 +175,13 @@ class Cevap
 		], self::resimler($arsiv ? $k->FirstPost : $p), $arsiv ? trim(strtok((string) ($o->tbAsDenetModel ?? ''), ',')) : (string) ($o->tbAsModel ?? ''));
 		if (!$v)
 		{
+			// Bütün servislerin kotası doluysa üye cevapsız kalmaz: sitede çözülmüş benzer konular yazılır
+			$c = array_values(array_filter($kaynak, fn($x) => ($x['cozum'] ?? '') !== '' && self::ortak($k->title, $x['baslik']) >= 0.4));
+			if (self::$deneme >= 3 && $c && in_array($tur, ['konu', 'cagri'], true))
+			{
+				$y = self::yaz($k, self::sitedenCevap(array_slice($c, 0, 2)));
+				return ['yazildi', 'Servisler doluydu, sitedeki çözümler yazıldı', ['yanit' => $y->post_id]];
+			}
 			return ['hata', $hata];
 		}
 		if ($tur === 'devam' && ($v['durum'] ?? '') === 'cozuldu' && !Destek::cozuk($k))
@@ -412,9 +426,54 @@ class Cevap
 			{
 				$metin .= "\n" . (isset($cozum[$t->thread_id]) ? 'ÇÖZÜLMÜŞ, işe yarayan cevap: ' : 'Konudaki cevap: ') . self::duz($c, 1000);
 			}
-			$l[] = ['baslik' => $t->title, 'adres' => \XF::app()->router('public')->buildLink('canonical:threads', $t), 'metin' => $metin];
+			$l[] = ['baslik' => $t->title, 'adres' => \XF::app()->router('public')->buildLink('canonical:threads', $t), 'metin' => $metin, 'cozum' => isset($cozum[$t->thread_id]) ? self::duz($c, 900) : ''];
 		}
 		return array_merge($l, self::blog($k->title));
+	}
+
+	/** İşin kaçıncı denemesi */
+	protected static int $deneme = 0;
+
+	/** İki başlığın ortak sözcük oranı (kısa olana göre değil, uzun olana göre: 1 = aynı konu) */
+	public static function ortak(string $a, string $b): float
+	{
+		$s = function (string $t): array
+		{
+			preg_match_all('~[\p{L}\p{N}][\p{L}\p{N}+-]*~u', mb_strtolower(strtr($t, ['I' => 'ı', 'İ' => 'i'])), $m);
+			return array_values(array_unique(array_map(fn($x) => preg_match('~\d~', $x) ? $x : mb_substr($x, 0, 5), array_filter($m[0], fn($x) => (mb_strlen($x) > 2 || preg_match('~\d~', $x)) && !in_array($x, \TekBilgin\Bot\Ara::BOS, true)))));
+		};
+		[$x, $y] = [$s($a), $s($b)];
+		return $x && $y ? count(array_intersect($x, $y)) / max(count($x), count($y)) : 0.0;
+	}
+
+	/** Sitede çözülmüş, başlığı neredeyse aynı konu; model ve sürüm sayıları da tutmalı */
+	public static function ayniSorun(string $baslik, array $kaynak): ?int
+	{
+		$sayi = function (string $t): array
+		{
+			preg_match_all('~[\p{L}]*\d[\p{L}\d.]*~u', mb_strtolower($t), $m);
+			sort($m[0]);
+			return $m[0];
+		};
+		foreach ($kaynak AS $n => $x)
+		{
+			if (mb_strlen($x['cozum'] ?? '') >= 120 && self::ortak($baslik, $x['baslik']) >= 0.8 && count(preg_split('~\s+~', trim($baslik))) >= 3 && $sayi($baslik) === $sayi($x['baslik']))
+			{
+				return $n;
+			}
+		}
+		return null;
+	}
+
+	/** Yapay zekâsız cevap: sitedeki çözümü alıntılar */
+	protected static function sitedenCevap(array $l): string
+	{
+		$b = 'Bu soruna benzer ' . (count($l) > 1 ? 'konular' : 'bir konu') . " sitede çözülmüş. İşe yarayan cevap:\n";
+		foreach ($l AS $x)
+		{
+			$b .= "\n[URL='{$x['adres']}'][B]" . strtr($x['baslik'], '[]', '()') . "[/B][/URL]\n[QUOTE]" . strtr($x['cozum'], '[]', '()') . "[/QUOTE]\n";
+		}
+		return $b . "\n[SIZE=2][I]Bu cevap sitedeki çözülmüş konulardan otomatik bulundu. Sorununuz farklıysa cihaz modelini ve hatayı yazın, birlikte bakalım.[/I][/SIZE]";
 	}
 
 	/** Blogdaki en yakın iki yazı; açılmazsa onsuz devam edilir */

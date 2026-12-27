@@ -19,6 +19,9 @@ class Gemini
 	/** Çağıran eklentinin kendi anahtarı; boşsa Konu Botu'nun anahtarı kullanılır */
 	public static string $anahtar = '';
 
+	/** Seçilen modellerin ardından denenenler. Google her modele ayrı ücretsiz günlük hak verir; biri dolunca sıradaki sürer. */
+	protected const EK = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-2.5-flash', 'gemma-4-31b-it', 'gemini-3.1-flash-lite'];
+
 	/** @return array{0:?array,1:string} çözülmüş JSON ve hata yazısı */
 	public static function yazi(string $talimat, string $istek, array $sema, array $ek = [], string $model = ''): array
 	{
@@ -43,7 +46,7 @@ class Gemini
 				$hata[] = "$m: $h";
 				if (strpos($h, '429') === 0 || strpos($h, '402') === 0)
 				{
-					self::kota($m, time() + (strpos($h, 'yoğun') !== false ? 150 : 900));
+					self::kota($m, preg_match('~per.?day|daily~i', $h) ? time() + 3 * 3600 : time() + (strpos($h, 'yoğun') !== false ? 150 : 900));
 				}
 				if ($h === 'zaman aşımı')
 				{
@@ -84,7 +87,11 @@ class Gemini
 			$hata[] = "$m: $kod $h";
 			if ($kod === 429)
 			{
-				self::kota($m, time() + 600);
+				self::kota($m, stripos(json_encode($j), 'PerDay') !== false ? self::gunSonu() : time() + 90);
+			}
+			else if ($kod === 404 || $kod === 503)
+			{
+				self::kota($m, time() + ($kod === 404 ? 86400 : 300));
 			}
 			else if ($h === 'zaman aşımı' && self::$sure >= 60)
 			{
@@ -124,7 +131,7 @@ class Gemini
 		$y = $yedek ? Yedek::modeller() : [];
 		if (self::$guclu)
 		{
-			$l = array_filter($l, fn($m) => strpos($m, 'lite') === false);
+			$l = array_filter($l, fn($m) => strpos($m, 'lite') === false && strpos($m, 'gemma') !== 0);
 			$y = array_values(array_filter($y, fn($m) => preg_match('~^(openrouter|zai):~', $m)));
 		}
 		if (!$y || !$l)
@@ -154,7 +161,13 @@ class Gemini
 	{
 		$l = array_values(array_filter(array_map('trim', preg_split('~[\s,]+~', trim($model) !== '' ? $model : (string) (\XF::options()->tbKbModel ?? '')))));
 		$n = $l ? self::$deneme % count($l) : 0;
-		return array_merge(array_slice($l, $n), array_slice($l, 0, $n));
+		return $l ? array_merge(array_slice($l, $n), array_slice($l, 0, $n), array_values(array_diff(self::EK, $l))) : [];
+	}
+
+	/** Google günlük hakları Pasifik saatiyle gece yarısı yeniler; en çok üç saatte bir yine de yoklanır */
+	protected static function gunSonu(): int
+	{
+		return min(time() + 3 * 3600, (new \DateTime('tomorrow', new \DateTimeZone('America/Los_Angeles')))->getTimestamp() + 60);
 	}
 
 	protected static function cagir(string $model, array $g, int $sure): array

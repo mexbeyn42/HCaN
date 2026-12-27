@@ -38,7 +38,7 @@ function sinifYaz(int $s): void {
 
 /** Ücretsiz servisler sırayla denenir. Gemini ve OpenRouter kullanılmaz: o kotalar Tek Asistan'ın ve forum botunundur. */
 function ucretsiz(string $tal, string $ist, array $sema, string $haric = ''): array {
-    $Y = 'TekBilgin\Bot\Yedek'; $l = array_filter($Y::modeller(), fn($m) => !str_starts_with($m, 'openrouter:')); $on = fn(string $m) => [strpos($m, 'zai:') === 0 ? 0 : (strpos($m, 'cloudflare:') === 0 ? 1 : (strpos($m, 'groq:') === 0 ? 2 : 3)), $m];
+    $Y = 'TekBilgin\Bot\Yedek'; $l = array_filter($Y::modeller(), fn($m) => !str_starts_with($m, 'openrouter:') && !str_contains($m, 'gpt-oss-20b')); $on = fn(string $m) => [strpos($m, 'zai:') === 0 ? 0 : (strpos($m, 'cloudflare:') === 0 ? 1 : (strpos($m, 'groq:') === 0 ? 2 : 3)), $m];
     usort($l, fn($a, $b) => ($a === $haric) <=> ($b === $haric) ?: $on($a) <=> $on($b)); $son = time() + 200;
     // Dakikalık sınırda kısa süre beklenir; yarım kalan işin emeği boşa gitmez.
     do { $h = []; $ac = [];
