@@ -74,7 +74,7 @@ html[data-theme=dark] .tb-dug{border-color:#343c46;background:linear-gradient(#1
 .tb-kler .tbk{content-visibility:auto;contain-intrinsic-size:auto 380px}
 /* Reklam: yeri önceden ayrılır */
 .tb-rk{display:flex;justify-content:center;width:100%;margin:10px 0;clear:both;text-align:center;overflow:hidden}.tb-rk>ins{flex:0 0 auto;width:100%;margin:0}
-.tb-tanit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;margin:10px 0;padding:9px 12px;background:linear-gradient(120deg,#17456e,#1f73b7);border-top:3px solid #f39a16;color:#fff;font-size:13px;text-align:center}.tb-tanit b{font-size:17px}.tb-tanit p{display:flex;gap:8px;margin:0}.tb-tanit a{padding:7px 16px;border-radius:4px;background:#fff;color:#17456e;font-weight:600;text-decoration:none}.tb-rk-yazi,.tb-rk-esnek,.tb-rk-kare,.tb-rk-coklu{min-height:280px}
+.tb-tanit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;margin:10px 0;padding:9px 12px;background:linear-gradient(120deg,#17456e,#1f73b7);border-top:3px solid #f39a16;color:#fff;font-size:13px;text-align:center}.tb-tanit b{font-size:17px}.tb-tanit p{display:flex;gap:8px;margin:0}.tb-tanit a{padding:7px 16px;border-radius:4px;background:#fff;color:#17456e;font-weight:600;text-decoration:none}.tb-rk-yazi,.tb-rk-esnek,.tb-rk-coklu{min-height:280px}.tb-rk-feed{min-height:120px}
 .tb-rk.tb-yok{display:none}.tb-rk.tb-yok:has(ins[data-ad-status=filled]){display:flex}.tb-rksiz .tb-rk{display:none!important}.tb-rk:has(ins[data-ad-status=unfilled]){display:none!important}
 /* Bölüm */
 .tbk{background:var(--k);border-top:2px solid var(--tur);border-radius:4px;box-shadow:var(--gol);margin:0 0 12px;overflow:hidden}

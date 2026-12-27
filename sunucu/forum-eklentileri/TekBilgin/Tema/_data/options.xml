@@ -46,7 +46,7 @@ summary=Küçük resim</edit_format_params>
     <relation group_id="tbTema" display_order="100"/>
   </option>
   <option option_id="tbRkBirim" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>7249255732</default_value>
+    <default_value>6911996771</default_value>
     <relation group_id="tbTema" display_order="110"/>
   </option>
   <option option_id="tbRkEnAz" edit_format="spinbox" data_type="unsigned_integer" advanced="0">

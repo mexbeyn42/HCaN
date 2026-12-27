@@ -4,10 +4,10 @@ defined( 'ABSPATH' ) || exit;
 
 const TKB_MUSTERI = 'ca-pub-7173821337229444';
 const TKB_REKLAM  = array(
-	'yazi'  => array( '9620149628', 'data-ad-layout="in-article" data-ad-format="fluid"' ),  // yazı içi
-	'esnek' => array( '2029781390', 'data-ad-format="auto" data-full-width-responsive="true"' ),
-	'kare'  => array( '7979302997', 'data-ad-format="rectangle" data-full-width-responsive="true"' ),
-	'coklu' => array( '3907530349', 'data-ad-format="autorelaxed"' ),                         // içerik önerili
+	'yazi'  => array( '6911996771', 'data-ad-layout="in-article" data-ad-format="fluid"' ),                 // yazı içi
+	'esnek' => array( '1054687945', 'data-ad-format="auto" data-full-width-responsive="true"' ),            // görüntülü
+	'feed'  => array( '7587472554', 'data-ad-format="fluid" data-ad-layout-key="-i0+2-8-k+1x"' ),            // liste arası
+	'coklu' => array( '9518455147', 'data-ad-format="autorelaxed"' ),                                      // multiplex
 );
 
 function tkb_reklam( $tur, $sayfa ) {
@@ -42,6 +42,7 @@ add_action( 'init', function () {
 	}
 } );
 add_action( 'wp_head', function () {
+	echo '<meta name="google-adsense-account" content="', TKB_MUSTERI, '">', "\n"; // phpcs:ignore
 	if ( tkb_reklam_uygun() ) {
 		echo '<script>(function(d){if(/(^|; )tb_rk=g?b/.test(d.cookie)){d.documentElement.classList.add("tb-rksiz");return}tb3("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=', TKB_MUSTERI, '",1);var l=d.createElement("link");l.rel="preconnect";l.href="https://googleads.g.doubleclick.net";d.head.appendChild(l)})(document)</script>', "\n"; // phpcs:ignore
 	}
@@ -79,7 +80,7 @@ add_filter( 'the_content', function ( $h ) {
 	$uygun = array_filter( array_slice( $yer, 1, $n - 2, true ) );
 	$sec   = array_filter( $uygun, fn( $p ) => $harf[ $p ] >= 700 );
 	if ( ! $sec && $uygun && $top > 2000 ) { $sec = array( array_key_last( $uygun ) => end( $uygun ) ); }
-	$tur  = array_slice( array( 'yazi', 'esnek', 'kare' ), 0, $n >= 18 ? 3 : ( $n >= 10 ? 2 : 1 ) );
+	$tur  = array_slice( array( 'yazi', 'esnek', 'yazi' ), 0, $n >= 18 ? 3 : ( $n >= 10 ? 2 : 1 ) );
 	$once = 0;
 	$son  = 0;
 	foreach ( $sec as $sira => $p ) {

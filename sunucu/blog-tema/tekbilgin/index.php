@@ -46,7 +46,7 @@ if ( is_home() && ! is_paged() ) :
 
 <div class="tb-kler"><?php
 	if ( tkb_ayar( 'kategori' ) ) :
-	echo tkb_bellek( 'ana-bolum:' . tkb_surum(), 1800, function () {
+	$bolum = tkb_bellek( 'ana-bolum:' . tkb_surum(), 1800, function () {
 	$h = '';
 	foreach ( get_categories( array( 'orderby' => 'count', 'order' => 'DESC', 'hide_empty' => true ) ) as $kat ) {
 		$l = tkb_yazilar( array( 'cat' => $kat->term_id ), (int) tkb_ayar( 'kategori_adet' ) );
@@ -55,6 +55,9 @@ if ( is_home() && ! is_paged() ) :
 	}
 	return $h;
 	} );
+	// İkinci bölüm kutusundan sonra liste görünümlü reklam (bellekteki metne girmez: üyeye göre değişir)
+	$kutu = explode( '</details>', $bolum, 3 );
+	echo 3 === count( $kutu ) && '' !== trim( $kutu[2] ) ? $kutu[0] . '</details>' . $kutu[1] . '</details>' . tkb_reklam( 'feed', 'ana' ) . $kutu[2] : $bolum;
 	endif;
 	?></div>
 <?php echo tkb_reklam( 'esnek', 'ana' ); ?>
@@ -74,7 +77,9 @@ else :
 <?php if ( $yazilar ) : ?>
 <div class="tbl-u" aria-hidden="true"><span>Yazı</span><span>Tarih</span><span>Okunma</span><span>Beğeni</span></div>
 <?php
-	echo tkb_liste( $yazilar, ! is_category() );
+	$feed = count( $yazilar ) > 9 ? tkb_reklam( 'feed', 'liste' ) : '';
+	echo tkb_liste( $feed ? array_slice( $yazilar, 0, 6 ) : $yazilar, ! is_category() );
+	if ( $feed ) { echo $feed, tkb_liste( array_slice( $yazilar, 6 ), ! is_category() ); }
 	?>
 <?php else : ?><p class="tb-bos">Yazı bulunamadı. Başka bir kelimeyle ara ya da <a href="<?php echo esc_url( home_url( '/forum/search/' ) ); ?>">forumda ara</a>.</p><?php endif; ?>
 </section>

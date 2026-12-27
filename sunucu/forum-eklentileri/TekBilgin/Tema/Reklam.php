@@ -23,9 +23,9 @@ class Reklam
 		{
 			return $html;
 		}
-		$kutu = '<div class="tb-rk tb-rk-ic" role="complementary" aria-label="Reklam"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="' . htmlspecialchars($o->tekDlReklamMusteri ?? 'ca-pub-7173821337229444') . '" data-ad-slot="' . htmlspecialchars($o->tbRkBirim ?? '7249255732') . '" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
+		$kutu = '<div class="tb-rk tb-rk-ic" role="complementary" aria-label="Reklam"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="' . htmlspecialchars($o->tekDlReklamMusteri ?? 'ca-pub-7173821337229444') . '" data-ad-slot="' . htmlspecialchars($o->tbRkBirim ?? '6911996771') . '" data-ad-layout="in-article" data-ad-format="fluid"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
 		$bas = preg_match('~^\s*<div class="bbWrapper">~', $html, $m) ? strlen($m[0]) : 0;
-		$yerler = self::ara($html, $bas, max(1000, (int) ($o->tbRkAralik ?? 2500)), ($o->tbRkOrta ?? true) ? 2 : 1);
+		$yerler = self::ara($html, $bas, max(1000, (int) ($o->tbRkAralik ?? 2500)), ($o->tbRkOrta ?? true) ? 3 : 1);
 		foreach (array_reverse($yerler) as $y)
 		{
 			$html = substr($html, 0, $y) . $kutu . substr($html, $y);

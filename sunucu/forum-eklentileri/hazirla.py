@@ -137,6 +137,8 @@ T_OZ = [
     ('tbBenzerRenk', 'color', '#1f73b7', 'Benzer konular rengi', 'Seçili sekme, satır çizgileri ve önceki konu. Sonraki konu temanın turuncu rengini kullanır.', 'Mesaj'),
 ]
 T_DEG = [
+    # Bölümdeki konu listesinin 10. konusundan sonra liste görünümlü (feed içi) reklam; kısa listede çıkmaz
+    deg('tb_feed_reklam', 'forum_view', r'#(<xf:foreach loop="\$threads" value="\$thread")(>[\s\S]*?args="\{\$templateOverrides\.thread_list_macro_args\}"\s*/>)(\s*</xf:foreach>)#', '$1 i="$tbSira"$2\n<xf:if is="$tbSira == 10 && count($threads) > 14 && !$xf.visitor.isMemberOf($xf.options.tbReklamGizli.forum)"><div class="tb-rk tb-rk-feed" role="complementary" aria-label="Reklam"><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-hx-1b-17-2f+jb" data-ad-client="ca-pub-7173821337229444" data-ad-slot="1851241787"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></xf:if>$3'),
     # Konu listesinde açanın resmi yeter; üstündeki küçük "siz de yazdınız" resmi basılmaz
     deg('tb_kucuk_resim', 'thread_list_macros', r'#<xf:if is="\$thread\.getUserPostCount\(\)">\s*<xf:avatar user="\$xf\.visitor"[\s\S]*?</xf:if>#', ''),
     # Sayfa iskeleti: XenForo'nun kendi şablonları elle değiştirilmez, bütün farklar burada
@@ -243,9 +245,9 @@ E = {
      ('tbPaylasHaric', 'textbox', 'string', '', '', 'Hep yedek resim kullanılacak bölümler', 'Bölüm numaraları, virgülle.'),
      ('tbPaylasKart', 'radio', 'string', 'summary_large_image', 'summary_large_image=Büyük resim\nsummary=Küçük resim', 'X kart biçimi', ''),
      ('tbRk', 'onoff', 'boolean', '1', '', 'Yazının içinde reklam', 'Konunun ilk mesajında paragraf aralarında çıkar. Yazının üstündeki ve altındaki reklamlar Reklam bölümünden gelir.'),
-     ('tbRkBirim', 'textbox', 'string', '7249255732', '', 'Bu reklamın AdSense birim numarası', 'Yazı içi (in-article) birim olmalı.'),
+     ('tbRkBirim', 'textbox', 'string', '6911996771', '', 'Bu reklamın AdSense birim numarası', 'Yazı içi (in-article) birim olmalı.'),
      ('tbRkEnAz', 'spinbox', 'positive_integer', '250', 'min=0\nmax=5000\nstep=50', 'En az kaç harflik yazıda çıksın', 'En az 1000 harf sayılır.'),
-     ('tbRkOrta', 'onoff', 'boolean', '1', '', 'Uzun yazıda ikinci reklam', 'Kapalıyken yazının içinde en çok bir reklam olur.'),
+     ('tbRkOrta', 'onoff', 'boolean', '1', '', 'Uzun yazıda birden çok reklam (en çok 3)', 'Kapalıyken yazının içinde en çok bir reklam olur.'),
      ('tbRkAralik', 'spinbox', 'positive_integer', '2500', 'min=1000\nmax=10000\nstep=250', 'Yazı içindeki reklamlar arasında kaç harf olsun', ''),
      ('tbAltBaslik', 'textbox', 'string', 'Türkçe teknoloji topluluğu', '', 'Sayfa altı: başlık', ''),
      ('tbAltYazi', 'textbox', 'string', 'Android, Samsung ve Xiaomi rehberleri, ROM dosyaları ve hata çözümleri.', 'rows=2', 'Sayfa altı: tanıtım yazısı', ''),
@@ -502,7 +504,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1100770, '1.10.7'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150170, '1.15.1'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1060570, '1.6.5'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1100870, '1.10.8'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150170, '1.15.1'), 'Backlink': (1010170, '1.1.1'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1060570, '1.6.5'), 'Baglanti': (1030270, '1.3.2')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

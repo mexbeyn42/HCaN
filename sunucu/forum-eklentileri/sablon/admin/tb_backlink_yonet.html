@@ -7,14 +7,19 @@
 </xf:pageaction>
 
 <div class="block"><div class="block-container">
-	<div class="tbl-o">
-		<div><b>{$say.alinan|number}</b><span>Alınan bağlantı</span></div>
-		<div><b>{$say.dofollow|number}</b><span>Dofollow</span></div>
-		<div><b>{$say.sirada|number}</b><span>Sırada</span></div>
-		<div><b>{$ziyaret|number}</b><span>Bu sitelerden ziyaret</span></div>
-	</div>
-	<div class="tbl-n">Siteyi açın, hazır metni kendi cümlenizle yazıp ekleyin, sonra bağlantının göründüğü sayfanın adresini kaydedin. Her bağlantı {$gun} günde bir kendiliğinden denetlenir. Haftada iki üç taneden fazla eklemeyin.</div>
+	<h2 class="block-header">Ziyaretçi nereden geliyor? (son 7 gün)</h2>
+	<div class="tbl-k"><xf:foreach loop="$kaynak" key="$k" value="$ad"><div><span>{$ad}</span><i><b style="width:{$yuzde.{$k}}%"></b></i><strong>{$ozet.{$k}|number}</strong></div></xf:foreach></div>
+	<div class="tbl-n"><strong>Bunlar kendiliğinden çalışır:</strong> size bağlantı veren yeni siteler bulunup “Alınan” listesine eklenir, eldeki {$say.alinan|number} bağlantı {$gun} günde bir denetlenir, ziyaretler saatte bir sayılır. <a href="{{ link('tb-bot/paylasim') }}">Sosyal medya hesabınızı bağlarsanız</a> yeni konular da kendiliğinden paylaşılır.</div>
 </div></div>
+
+<xf:if is="$hafta"><div class="block"><div class="block-container">
+	<h2 class="block-header">Bu haftanın tek işi: {$hafta.ad}</h2>
+	<div class="tbl-n">{$hafta.nasil}</div>
+	<xf:if is="$hafta.metin"><div class="tbl-n"><details open><summary><strong>1.</strong> Bu yazıyı kopyalayın</summary><div class="tbl-h">{$hafta.metin}</div><div class="tbl-a"><button type="button" class="button button--link tbl-kopya">Kopyala</button></div></details></div></xf:if>
+	<div class="tbl-n"><strong>2.</strong> Siteyi açıp ekleyin<div class="tbl-a"><a class="button button--link" href="{$hafta.adres}" target="_blank" rel="noopener noreferrer">{$hafta.ad} sayfasını aç</a></div></div>
+	<div class="tbl-n"><strong>3.</strong> <xf:if is="$hafta.tur == 'arama'">Bitince işaretleyin<div class="tbl-a"><xf:form action="{{ link('tb-backlink/durum', $hafta, {'durum': 'alindi'}) }}"><xf:button type="submit" class="button--primary">Yaptım</xf:button></xf:form><xf:else />Bağlantınızın göründüğü sayfanın adresini yapıştırın<xf:form action="{{ link('tb-backlink/bagla', $hafta) }}" ajax="true" class="tbl-f"><input type="text" class="input" name="baglanti" inputmode="url" dir="ltr" placeholder="https://" aria-label="Bağlantının göründüğü sayfa" /><xf:button type="submit" class="button--primary">Kaydet</xf:button></xf:form><div class="tbl-a"></xf:if>
+	<xf:form action="{{ link('tb-backlink/durum', $hafta, {'durum': 'gec'}) }}"><xf:button type="submit" class="button--link">Bunu geç, sıradakini göster</xf:button></xf:form></div></div>
+</div></div></xf:if>
 
 <div class="block" id="siteler"><div class="block-container">
 	<nav class="tbl-t" aria-label="Durum"><xf:foreach loop="$sekme" key="$k" value="$ad"><a href="{{ link('tb-backlink', null, {'durum': $k, 'dil': $dil}) }}#siteler"{{ $k == $durum ? ' aria-current="true"' : '' }}>{$ad}</a></xf:foreach></nav>
@@ -82,6 +87,7 @@
 </xf:if>
 
 <style>
+.tbl-k{padding:12px 15px 4px}.tbl-k>div{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:10px;padding:4px 0}.tbl-k i{height:12px;border-radius:3px;background:rgba(128,128,128,.16);overflow:hidden}.tbl-k i b{display:block;height:100%;background:#1f73b7}.tbl-k strong{text-align:right}
 .tbl-o{display:grid;grid-template-columns:repeat(4,1fr)}.tbl-o div{padding:12px 6px;text-align:center;border-right:1px solid rgba(128,128,128,.22);border-bottom:1px solid rgba(128,128,128,.22)}.tbl-o div:last-child{border-right:0}.tbl-o b{display:block;font-size:22px;line-height:1.25}.tbl-o span{font-size:13px;opacity:.75}
 .tbl-n{padding:12px 15px;line-height:1.5}
 .tbl-t{display:flex;overflow-x:auto;border-bottom:1px solid rgba(128,128,128,.22)}.tbl-t a{padding:10px 13px;white-space:nowrap;border-bottom:3px solid transparent}.tbl-t a[aria-current]{border-color:#e8890c;font-weight:700}.tbl-t--k a{padding:7px 13px;font-size:13px}

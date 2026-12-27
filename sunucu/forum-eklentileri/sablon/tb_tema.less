@@ -358,6 +358,8 @@ html[data-template="member_view"] .p-body-header { display: none; }
 // İlk ekrandaki reklamın yeri baştan ayrılır, dolunca sayfa kaymaz; beklerken boş görünmesin diye soluk yazı
 .tb-rk.tb-rk-ust { position: relative; } .tb-rk.tb-rk-ust:before { content: "Reklam"; position: absolute; top: 50%; left: 0; right: 0; margin-top: -9px; color: @xf-textColorMuted; font-size: 12px; line-height: 18px; opacity: .7; } .tb-rk.tb-rk-ust > ins { position: relative; }
 .tb-rk.tb-rk-ust { min-height: 90px; }
+// Konu listesinin içindeki reklam: yeri baştan ayrılır, dolmazsa kapanır
+.tb-rk.tb-rk-feed { min-height: 120px; padding: 6px; background: @xf-contentBg; }
 @media (max-width: 650px) { .tb-rk.tb-rk-ust { min-height: 280px; } }
 // Yazı içi reklam: dar, ortada, üstünde küçük etiket
 .message--post .message-body .tb-rk-ic > ins.adsbygoogle { max-width: 600px; }

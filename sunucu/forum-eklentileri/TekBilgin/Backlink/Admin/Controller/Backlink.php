@@ -48,8 +48,19 @@ class Backlink extends AbstractController
 			'ziyaret' => (int) $db->fetchOne('SELECT SUM(sayi) FROM xf_tb_bl_gelen WHERE gizli = 0'),
 			'gelen' => $db->fetchAll('SELECT * FROM xf_tb_bl_gelen WHERE gizli = 0 ORDER BY sayi DESC, son DESC LIMIT 25'),
 			'olaylar' => $db->fetchAll('SELECT * FROM xf_tb_bl_olay ORDER BY olay_id DESC LIMIT 10'),
+			'kaynak' => \TekBilgin\Backlink\Gunluk::KAYNAK,
+			'ozet' => $oz = \TekBilgin\Backlink\Gunluk::ozet(),
+			'yuzde' => array_map(fn($n) => $n ? max(1, (int) round($n * 100 / max($oz))) : 0, $oz),
+			'hafta' => $this->haftalik(),
 			'gun' => (int) ($this->options()->tbBlGun ?? 7),
 		]);
+	}
+
+	/** Sıradaki iş: önce metni olduğu gibi kullanılabilen kolaylar, sonra kalanlar */
+	protected function haftalik(): ?Site
+	{
+		$f = fn() => $this->finder('TekBilgin\Backlink:Site')->where('durum', 'sirada')->order([['oncelik', 'asc'], ['site_id', 'asc']]);
+		return $f()->where('metin', 'NOT LIKE', '%(%')->fetchOne() ?: $f()->fetchOne();
 	}
 
 	public function actionAdd()

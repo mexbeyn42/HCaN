@@ -9,6 +9,54 @@ class Gunluk
 	/** Arama motorları, kendi hizmetlerimiz ve bağlantı sayılmayacak yerler */
 	protected const DISI = '~(?:^|\.)(?:google\.[a-z.]+|bing\.com|yandex\.[a-z.]+|yahoo\.[a-z.]+|yahoo\.co\.jp|duckduckgo\.com|baidu\.com|ecosia\.org|search\.brave\.com|coccoc\.com|naver\.com|binance\.com|wordpress\.org|blo\.gs|example\.com|localhost|googleusercontent\.com|doubleclick\.net|googlesyndication\.com|gstatic\.com|translate\.goog)$~';
 
+	/** Ziyaretin geldiği yer: sayfadaki kısa özet için */
+	public const KAYNAK = ['google' => 'Google', 'arama' => 'Diğer arama', 'sosyal' => 'Sosyal medya', 'yapay' => 'Yapay zekâ', 'site' => 'Başka siteler'];
+
+	public static function kaynak(string $s): string
+	{
+		$p = explode('"', $s);
+		if (count($p) < 6 || !preg_match('~^ 200 ~', $p[2]) || !preg_match('~^GET (/[^ ?]*)~', $p[1], $q) || !preg_match('~^(?:https?|android-app)://([^/:]+)~i', $p[3], $m))
+		{
+			return '';
+		}
+		if (preg_match('~\.\w{2,5}$|^/forum/(?:js|css|data|styles|proxy|connected_account|login|register)|^/wp-|admin~', $q[1]) || strncmp($p[5], 'Mozilla', 7) || preg_match('~bot|crawl|spider|headless|facebookext~i', $p[5]))
+		{
+			return '';
+		}
+		$h = strtolower($m[1]);
+		$a = Denet::alan();
+		if ($h === $a || str_ends_with($h, '.' . $a) || preg_match('~^accounts\.|doubleclick|googlesyndication|gstatic|localhost~', $h))
+		{
+			return '';
+		}
+		return match (true)
+		{
+			(bool) preg_match('~(?:^|\.)google\.|googlequicksearchbox|^com\.google~', $h) => 'google',
+			(bool) preg_match('~(?:^|\.)(?:bing|yandex|yahoo|duckduckgo|baidu|ecosia|naver|coccoc)\.|search\.brave~', $h) => 'arama',
+			(bool) preg_match('~(?:^|\.)(?:facebook|instagram|youtube|t\.co$|x\.com$|twitter|pinterest|reddit|linkedin|lnkd|telegram|t\.me$|bsky|threads|tumblr|tiktok|whatsapp|mewe)~', $h) => 'sosyal',
+			(bool) preg_match('~(?:^|\.)(?:chatgpt|openai|perplexity|gemini|claude|copilot|deepseek|grok)\.~', $h) => 'yapay',
+			default => 'site',
+		};
+	}
+
+	/** Son $gun günün ziyaretleri, kaynağa göre */
+	public static function ozet(int $gun = 7): array
+	{
+		$t = array_fill_keys(array_keys(self::KAYNAK), 0);
+		$en = gmdate('Ymd', \XF::$time + 10800 - ($gun - 1) * 86400);
+		foreach ((\XF::registry()->get('tbBlGun') ?: []) AS $g => $x)
+		{
+			if ((string) $g >= $en)
+			{
+				foreach ($x AS $k => $n)
+				{
+					$t[$k] = ($t[$k] ?? 0) + $n;
+				}
+			}
+		}
+		return $t;
+	}
+
 	public static function dosya(): string
 	{
 		return dirname(\XF::getRootDirectory(), 2) . '/access-logs/' . Denet::alan() . '-ssl_log';
@@ -57,7 +105,7 @@ class Gunluk
 			fgets($k);
 		}
 		$alan = Denet::alan();
-		$l = [];
+		$l = $kay = $gor = [];
 		while (($s = fgets($k)) !== false)
 		{
 			if (!str_ends_with($s, "\n"))
@@ -65,6 +113,16 @@ class Gunluk
 				break; // yarım satır sonraki sefere
 			}
 			$yer = ftell($k);
+			if ($t = self::kaynak($s))
+			{
+				// Aynı kişi aynı okumada bir kez sayılır; adresi yalnız bellekte durur, kaydedilmez
+				$kim = md5(strtok($s, ' ') . $t);
+				if (!isset($gor[$kim]))
+				{
+					$gor[$kim] = 1;
+					$kay[$t] = ($kay[$t] ?? 0) + 1;
+				}
+			}
 			if ($x = self::satir($s, $alan))
 			{
 				$l[$x[0]] ??= [0, '', ''];
@@ -83,6 +141,65 @@ class Gunluk
 			$db->query('INSERT INTO xf_tb_bl_gelen (alan, adres, hedef, sayi, ilk, son) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE sayi = sayi + VALUES(sayi), son = VALUES(son), hedef = VALUES(hedef), adres = IF(CHAR_LENGTH(VALUES(adres)) > CHAR_LENGTH(adres), VALUES(adres), adres)', [$e, $a, $h, $n, \XF::$time, \XF::$time]);
 		}
 		\XF::registry()->set('tbBacklink', ['yer' => $yer]);
+		if ($kay)
+		{
+			$g = \XF::registry()->get('tbBlGun') ?: [];
+			$bu = gmdate('Ymd', \XF::$time + 10800);
+			foreach ($kay AS $t => $n)
+			{
+				$g[$bu][$t] = ($g[$bu][$t] ?? 0) + $n;
+			}
+			ksort($g);
+			\XF::registry()->set('tbBlGun', array_slice($g, -30, null, true));
+		}
 		return count($l);
+	}
+
+	/** Ziyaretçi yollayan yeni siteyi kendisi yoklar; bağlantı gerçekten oradaysa "Alınan" listesine ekler. */
+	public static function tani(int $adet = 3): int
+	{
+		$db = \XF::db();
+		$bak = \XF::registry()->get('tbBlBakilan') ?: [];
+		$n = 0;
+		foreach ($db->fetchAll('SELECT * FROM xf_tb_bl_gelen WHERE gizli = 0 ORDER BY son DESC LIMIT 200') AS $g)
+		{
+			$alan = $g['alan'];
+			if ($adet <= 0)
+			{
+				break;
+			}
+			// Bir adres bir kez, daha uzun adres görülünce bir kez daha yoklanır
+			$im = substr(md5($g['adres']), 0, 8);
+			if (($bak[$alan] ?? '') === $im || preg_match('~^(?:t\.co|x\.com|(?:[a-z-]+\.)*(?:facebook|instagram|youtube|pinterest|linkedin|reddit|chatgpt|openai|perplexity|github)\.com)$~', $alan))
+			{
+				continue;
+			}
+			$bak[$alan] = $im;
+			$bagli = $db->fetchOne("SELECT COUNT(*) FROM xf_tb_bl_site WHERE durum = 'alindi' AND baglanti LIKE ?", '%//%' . $db->escapeLike($alan) . '/%');
+			if ($bagli)
+			{
+				continue;
+			}
+			$adet--;
+			$html = '';
+			try
+			{
+				$y = \XF::app()->http()->reader()->getUntrusted($g['adres'], ['time' => 8, 'bytes' => 3 * 1024 * 1024], null, ['headers' => ['User-Agent' => Denet::TARAYICI, 'Accept' => 'text/html'], 'http_errors' => false]);
+				$html = $y && $y->getStatusCode() === 200 && $y->getBody() ? $y->getBody()->getContents() : '';
+			}
+			catch (\Throwable $e)
+			{
+			}
+			[$rel, $bul] = $html === '' ? ['', ''] : Denet::ayikla($html, Denet::alan());
+			if (!in_array($rel, ['dofollow', 'nofollow'], true))
+			{
+				continue;
+			}
+			$s = \XF::em()->findOne('TekBilgin\Backlink:Site', ['ad' => mb_substr($alan, 0, 80)]) ?: \XF::em()->create('TekBilgin\Backlink:Site');
+			$s->bulkSet(['ad' => mb_substr($alan, 0, 80), 'adres' => $g['adres'], 'dil' => str_ends_with($alan, '.tr') ? 'tr' : 'en', 'tur' => 'gelen', 'durum' => 'alindi', 'baglanti' => $g['adres'], 'rel' => $rel, 'bulunan' => $bul, 'son_bakis' => \XF::$time, 'sonuc' => 'Kendiliğinden bulundu', 'nasil' => ''], ['forceConstraint' => true]);
+			$n += (int) $s->save(false);
+		}
+		\XF::registry()->set('tbBlBakilan', array_slice($bak, -400, null, true));
+		return $n;
 	}
 }
