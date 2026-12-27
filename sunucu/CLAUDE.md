@@ -149,3 +149,4 @@
 
 (48) Blog reklamları da (47) mantığında: ana sayfada tek reklam kategorilerin altında (`rk_ana`; `rk_anaalt` kaldırıldı), kategori/etikette tek reklam sayfa numaralarının altında, yazıda ilk reklam 700 harften sonra ve reklamlar arasında en az 700 harf, bir de yazının altında. Eski dosyalar: `~/bilgin-tasima/27aralik-blog-reklam/`. Yazı sonundaki "Kaynak" ve "Forumda konuşun" satırları `tkb_forum_kutu` kartına döner (yazı değişmez). Blog altlığı düz zeminli.
 Forumda konu başlıkları her listede TEK SATIR, taşan "…" ile biter (`tb_tema.less`); YENi işareti artık başlık bağlantısının değil `.structItem-title`'ın `:after`'ı.
+Blogda da liste, manşet, "Bunu da oku" ve forum kartı başlıkları tek satır (`tema.css`, `yazi.css`); telefonda bölüm etiketi başlıkla aynı satırda.
