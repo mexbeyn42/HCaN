@@ -193,7 +193,7 @@ async function ayrintiS(e) {
 ]);
 
 // ---- Cihazda saklanan sayfa kopyaları: düzen değişti, eski kopya yeni stille gösterilmesin
-for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana5", 1], ["bilgin-sayfa", "bilgin-sayfa5", 1]]);
+for (const f of ["bellek.js", "uyelik.js"]) yama(f, [["bilgin-ana", "bilgin-ana6", 1], ["bilgin-sayfa", "bilgin-sayfa6", 1]]);
 { const oz = x => "'sha256-" + crypto.createHash("sha256").update(x).digest("base64") + "'"; let h = oku("index.html"), n = 0;
   for (const [, e] of [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)]) if (/bilgin-(ana|sayfa)\b/.test(e)) { const y = e.replace(/bilgin-(ana|sayfa)\b/g, (x, a) => `bilgin-${a}4`); if (!h.includes(oz(e))) throw new Error("index.html: saklanan sayfa betiği"); h = h.replace(e, () => y).replace(oz(e), () => oz(y)); n++; }
   if (!n) throw new Error("index.html: saklanan sayfa betiği yok"); yaz("index.html", h); }
