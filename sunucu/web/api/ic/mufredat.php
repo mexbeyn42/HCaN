@@ -82,7 +82,7 @@ function semaL(array $i): array { return ['type' => 'ARRAY', 'items' => $i]; }
 function konuCozdur(array $k, string $yazi, array $so, array $dy, string $kaynak, string $m): ?array {
     $S = ['type' => 'STRING']; $s = (int) $k['sinif']; $c = []; $met = "Bilgi ifadeleri (c alanına doğruysa D, yanlışsa Y yaz):\n"; foreach ($dy as $i => $x) $met .= "Y$i. $x[0]\n"; $met .= "\nSorular:\n";
     foreach ($so as $i => [$q, $o]) { $r = [0, 1, 2, 3]; shuffle($r); $c[$i] = 'ABCD'[array_search(0, $r, true)]; $met .= "S$i. $q\n"; foreach ($r as $n => $x) $met .= '   ' . 'ABCD'[$n] . ") $o[$x]\n"; }
-    [$w, $m2] = ucretsiz('Titiz bir öğretmensin. ' . DERSLER[$k['ders']][0] . ', ' . DUZEY[$s] . ' düzeyindeki soruları tek tek dikkatle çöz. Doğru cevap yoksa, birden çoksa ya da soru bilgi yanlışı içeriyorsa cevap olarak X yaz. Konu yazısını da oku; kesin olarak yanlış bilgi içeren cümleleri yanlislar listesine aynen kopyala (yoksa boş bırak). cevaplar içinde no alanına satır başındaki kodu aynen yaz (S0, S1, Y0 gibi); hem Y hem S satırlarının hepsi cevaplar listesinde olsun. sonuc alanına önce kendi çözümünü ve bulduğun değeri kısaca yaz, sonra c alanına yalnız tek harf yaz. Bulduğun değer seçeneklerde tam olarak yoksa X yaz, yakın olanı seçme.',
+    [$w, $m2] = ucretsiz('Titiz bir öğretmensin. ' . DERSLER[$k['ders']][0] . ', ' . DUZEY[$s] . ' düzeyindeki soruları tek tek dikkatle çöz. Doğru cevap yoksa, birden çok seçenek kabul edilebiliyorsa, soru yalnız konu yazısındaki bir örneği ezberletiyorsa ya da bilgi yanlışı içeriyorsa cevap olarak X yaz. Konu yazısını da oku; kesin olarak yanlış bilgi içeren cümleleri yanlislar listesine aynen kopyala (yoksa boş bırak). cevaplar içinde no alanına satır başındaki kodu aynen yaz (S0, S1, Y0 gibi); hem Y hem S satırlarının hepsi cevaplar listesinde olsun. sonuc alanına önce kendi çözümünü ve bulduğun değeri kısaca yaz, sonra c alanına yalnız tek harf yaz. Bulduğun değer seçeneklerde tam olarak yoksa X yaz, yakın olanı seçme.',
         ($kaynak !== '' ? "Başvuru metni (konuyla ilgisizse yok say):\n$kaynak\n\n" : '') . "Konu yazısı:\n$yazi\n\n$met", semaN(['cevaplar' => semaL(semaN(['no' => $S, 'sonuc' => $S, 'c' => $S])), 'yanlislar' => semaL($S)]), $m);
     if (!$w) return null;
     $cv = []; foreach ($w['cevaplar'] ?? [] as $x) if (preg_match('/([SY])\W*(\d+)/i', (string) ($x['no'] ?? ''), $e1) && preg_match('/\b([ABCDXY])\b/', strtoupper((string) ($x['c'] ?? '')), $e2)) $cv[strtoupper($e1[1]) . $e1[2]] = $e2[1];
@@ -90,12 +90,14 @@ function konuCozdur(array $k, string $yazi, array $so, array $dy, string $kaynak
     return [array_values(array_filter($so, fn($i) => ($cv["S$i"] ?? '') === $c[$i], ARRAY_FILTER_USE_KEY)), array_values(array_filter($dy, fn($x, $i) => ($cv["Y$i"] ?? '') === ($x[1] ? 'D' : 'Y'), ARRAY_FILTER_USE_BOTH)),
         array_values(array_filter((array) ($w['yanlislar'] ?? []), fn($x) => is_string($x) && mb_strlen($x) > 12 && str_contains($yazi, trim($x)))), (string) $m2];
 }
-function soruSatir(array $so, array $dy): string { $t = ''; foreach ($dy as [$a, $b]) $t .= "d $a | " . ($b ? 'D' : 'Y') . "\n"; foreach ($so as [$q, $o, $a]) $t .= "? $q | " . implode(' | ', $o) . ($a !== '' ? " = $a" : '') . "\n"; return $t; }
+/** Boşluk doldurma: cevap yerine konunca doğru bir cümle çıkmalı; saat ya da tarih gibi tahmin edilemeyen cevap olmaz. */
+function boslukIfade(string $a, string $b): ?array { return substr_count($a, '___') === 1 && $b !== '' && !preg_match('~[/:]~', $b) ? [str_replace('___', $b, $a) . " (boşluğa gelen: $b)", true, "b $a | $b"] : null; }
+function soruSatir(array $so, array $dy): string { $t = ''; foreach ($dy as $x) if (isset($x[2])) $t .= $x[2] . "\n"; foreach ($dy as $x) if (!isset($x[2])) [$a, $b] = $x and $t .= "d $a | " . ($b ? 'D' : 'Y') . "\n"; foreach ($so as [$q, $o, $a]) $t .= "? $q | " . implode(' | ', $o) . ($a !== '' ? " = $a" : '') . "\n"; return $t; }
 /** Haftalık denetim: yayındaki sorular yeniden çözdürülür, uyuşmayan soru kalkar. Yazıda yanlış bulunursa ya da soru azalırsa false: konu baştan hazırlanır. */
 function konuDenetle(array $k): ?bool {
     $so = $dy = []; $kalan = ''; foreach (explode("\n", $k['metin']) as $l) {
         if (str_starts_with($l, '? ')) { $p = array_map('trim', explode('|', substr($l, 2), 5)); if (count($p) < 5) continue; $x = explode(' = ', $p[4], 2); $so[] = [$p[0], [$p[1], $p[2], $p[3], $x[0]], $x[1] ?? '']; }
-        elseif (preg_match('/^d (.+) \| ([DY])$/u', $l, $x)) $dy[] = [$x[1], $x[2] === 'D']; else $kalan .= "$l\n"; }
+        elseif (preg_match('/^d (.+) \| ([DY])$/u', $l, $x)) $dy[] = [$x[1], $x[2] === 'D']; elseif (preg_match('/^b (.+) \| (.+)$/u', $l, $x)) { if ($y = boslukIfade($x[1], $x[2])) $dy[] = $y; } else $kalan .= "$l\n"; }
     $r = konuCozdur($k, $k['yazi'], $so, $dy, vikiMetni($k), ''); if (!$r) return null; if ($r[2] || count($r[0]) < max(5, count($so) * .7)) return false;
     q('update {konu} set metin = ?, zaman = ? where id = ?', rtrim($kalan . soruSatir($r[0], $r[1])), time(), $k['id']); return true;
 }
@@ -126,6 +128,7 @@ function konuHazirla(array $k, bool $tara): bool {
     }
     if (count($so) < 5) { gunlukYaz("Müfredat: {$k['id']} soru kısa geldi ($m1)"); unset($ts['s']); $sakla($ts); return false; }
     $dy = array_values(array_filter(array_map(fn($x) => [konuSade($x['s'] ?? '', 250), !empty($x['d'])], array_slice((array) ($v['dy'] ?? []), 0, 4)), fn($x) => mb_strlen($x[0]) > 7));
+    foreach (array_slice((array) ($v['bosluk'] ?? []), 0, 3) as $x) if ($y = boslukIfade(konuSade((string) preg_replace('/_{2,}|\.{4,}|…/u', '___', (string) ($x['s'] ?? '')), 250), konuSade($x['c'] ?? '', 40))) $dy[] = $y;
     $r = konuCozdur($k, $yazi, $so, $dy, vikiMetni($k), $m1); if (!$r) { $GLOBALS['mufServis'] = true; return false; } @unlink($tf); $ilk = count($so); [$so, $dy, $yan, $m2] = $r;
     // Yazıda çok yanlış bulunduysa baştan yazılır; az sayıdaki yanlış cümle çıkarılır.
     if (count($yan) > 3 || count($so) < min(5, $adet - 3)) { gunlukYaz("Müfredat: {$k['id']} denetimden geçmedi (" . count($so) . "/$ilk soru, " . count($yan) . " yanlış; $m, $m1, $m2)"); return false; }
@@ -133,7 +136,6 @@ function konuHazirla(array $k, bool $tara): bool {
     $t = ''; foreach (array_slice((array) ($v['notlar'] ?? []), 0, 5) as $x) if (($x = konuSade($x, 250)) !== '') $t .= "- $x\n";
     if (($x = konuSade($v['ipucu'] ?? '', 250)) !== '') $t .= "! $x\n"; if (($x = konuSade($v['etkinlik'] ?? '', 300)) !== '') $t .= "* $x\n";
     $e = []; foreach (array_slice((array) ($v['esler'] ?? []), 0, 6) as $x) { $a = konuSade($x['a'] ?? '', 60); $b = konuSade($x['b'] ?? '', 90); if ($a !== '' && $b !== '' && !preg_match('/[=;]/', $a . $b) && !isset($e[$a]) && !in_array("$a=$b", $e, true)) $e[$a] = "$a=$b"; } if (count($e) > 2 && count(array_unique(array_map(fn($x) => explode('=', $x)[1], $e))) === count($e)) $t .= 'e ' . implode('; ', $e) . "\n";
-    foreach (array_slice((array) ($v['bosluk'] ?? []), 0, 3) as $x) { $a = konuSade((string) preg_replace('/_{2,}|\.{4,}|…/u', '___', (string) ($x['s'] ?? '')), 250); $b = konuSade($x['c'] ?? '', 40); if (substr_count($a, '___') === 1 && $b !== '' && !str_contains($b, '/')) $t .= "b $a | $b\n"; }
     q('update {konu} set metin = ?, yazi = ?, durum = 1, deneme = 0, istek = 0, zaman = ? where id = ?', rtrim($t . soruSatir($so, $dy)), $yazi, time(), $k['id']); return true;
 }
 /** Tarihte Bugün sayfasının ve ana sayfa barının günlük dosyası: forumun hazırladığı seçim, çocuklara uygun olmayan olaylar çıkarılarak. */
