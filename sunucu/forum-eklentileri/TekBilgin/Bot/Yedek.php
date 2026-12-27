@@ -17,13 +17,14 @@ class Yedek
 	];
 
 	/** @return string[] "servis:model" adları, anahtarı girilmiş servislerden */
-	public static function modeller(): array
+	public static function modeller(bool $bilgin = false): array
 	{
 		$o = \XF::options();
 		$l = [];
 		foreach (self::SERVIS AS $ad => $s)
 		{
-			if (trim((string) ($o->{$s[0]} ?? '')) === '')
+			// Cloudflare hakkı yalnız Bilgin'in konu üretimine ayrıldı, forum botları kullanmaz
+			if (trim((string) ($o->{$s[0]} ?? '')) === '' || ($ad === 'cloudflare' && !$bilgin))
 			{
 				continue;
 			}

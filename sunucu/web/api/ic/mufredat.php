@@ -38,14 +38,14 @@ function sinifYaz(int $s): void {
 
 /** Ücretsiz servisler sırayla denenir. Gemini ve OpenRouter kullanılmaz: o kotalar Tek Asistan'ın ve forum botunundur. */
 function ucretsiz(string $tal, string $ist, array $sema, string $haric = ''): array {
-    $Y = 'TekBilgin\Bot\Yedek'; $l = array_filter($Y::modeller(), fn($m) => !str_starts_with($m, 'openrouter:') && !str_contains($m, 'gpt-oss-20b')); $on = fn(string $m) => [strpos($m, 'zai:') === 0 ? 0 : (strpos($m, 'cloudflare:') === 0 ? 1 : (strpos($m, 'groq:') === 0 ? 2 : 3)), $m];
+    $Y = 'TekBilgin\Bot\Yedek'; $l = array_filter($Y::modeller(true), fn($m) => !str_starts_with($m, 'openrouter:') && !str_contains($m, 'gpt-oss-20b')); $on = fn(string $m) => [strpos($m, 'zai:') === 0 ? 0 : (strpos($m, 'cloudflare:') === 0 ? 1 : (strpos($m, 'groq:') === 0 ? 2 : 3)), $m];
     usort($l, fn($a, $b) => ($a === $haric) <=> ($b === $haric) ?: $on($a) <=> $on($b)); $son = time() + 200;
     // Dakikalık sınırda kısa süre beklenir; yarım kalan işin emeği boşa gitmez.
     do { $h = []; $ac = [];
         foreach ($l as $m) {
             $an = 'mz-' . dechex(crc32($m)); if (($bk = (int) deger('select son from {is} where ad = ?', $an)) > time()) { $h[] = "$m dinleniyor"; $ac[] = $bk; continue; }
             $t0 = microtime(true); [$v, $x] = $Y::yazi($m, $tal, $ist, $sema, str_starts_with($m, 'zai:') ? 270 : 90); if ($v !== null) { q('delete from {is} where ad = ?', "mk$an"); return [$v, $m]; }
-            $x = (string) preg_replace('/ in organization `[^`]*`/', '', (string) $x); $h[] = "$m " . sol($x, 80); $dk = str_contains($x, '429') && !preg_match('/per day|TPD|RPD|too large/i', $x);
+            $x = (string) preg_replace('/ in organization `[^`]*`/', '', (string) $x); $h[] = "$m " . sol($x, 80); $dk = str_contains($x, '429') && !preg_match('/per day|TPD|RPD|too large|neurons|daily/i', $x);
             if (!$dk) gunlukYaz("Müfredat servis: $m " . round(microtime(true) - $t0) . ' sn ' . sol($x, 230)); q('insert into {is} (ad, son) values (?, 1) on duplicate key update son = son + 1', "mk$an");
             $b = time() + ($dk ? 62 : min(3600, 75 * 2 ** min(6, (int) deger('select son from {is} where ad = ?', "mk$an") - 1))); q('insert into {is} (ad, son) values (?, ?) on duplicate key update son = ?', $an, $b, $b); $ac[] = $b;
         }

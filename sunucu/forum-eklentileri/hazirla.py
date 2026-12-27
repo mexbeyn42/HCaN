@@ -428,7 +428,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbOpenRouter', 'textbox', 'string', '', '', 'OpenRouter anahtarı', 'Ücretsiz: openrouter.ai/settings/keys. Yalnız ücretsiz modeller kullanılır. Asistan ve Tarihte Bugün de yararlanır.'),
     ('tbKbOpenRouterModel', 'textbox', 'string', '', '', 'OpenRouter modelleri', 'Boşsa hazır liste kullanılır. Adı “:free” ile bitmeyen model hiç çağrılmaz.'),
     ('tbKbZai', 'textbox', 'string', '', '', 'Z.ai anahtarı', 'Ücretsiz: z.ai/manage-apikey/apikey-list. Yalnız ücretsiz GLM-4.7-Flash modeli çağrılır.'),
-    ('tbKbCloudflare', 'textbox', 'string', '', '', 'Cloudflare hesap kimliği ve anahtarı', 'Araya virgül koyun: hesap kimliği, anahtar. Ücretsiz planda günlük hak dolunca istek reddedilir, ücret yazmaz.'),
+    ('tbKbCloudflare', 'textbox', 'string', '', '', 'Cloudflare hesap kimliği ve anahtarı', 'Araya virgül koyun: hesap kimliği, anahtar. Hakkı yalnız Bilgin kullanır. Ücretsiz planda günlük hak dolunca istek reddedilir, ücret yazmaz.'),
     ('tbKbGroq', 'textbox', 'string', '', '', 'Groq anahtarı', 'Ücretsiz: console.groq.com/keys. Kısa işlerde kullanılır; uzun konu yazmaya hakkı yetmez.'),
     ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', ''),
     ('tbPayAcik', 'onoff', 'boolean', '0', '', 'Yayınlanan konuları sosyal medyada paylaş', 'Hedefleri ve giriş bilgilerini Konu Botu sayfasının altındaki "Sosyal medya paylaşımı" bölümünden ekleyin.')])
@@ -501,7 +501,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1100470, '1.10.4'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1130770, '1.13.7'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1060070, '1.6.0'), 'Baglanti': (1030170, '1.3.1')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1100470, '1.10.4'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1130870, '1.13.8'), 'Backlink': (1000070, '1.0.0'), 'Dil': (1000170, '1.0.1'), 'Asistan': (1060070, '1.6.0'), 'Baglanti': (1030170, '1.3.1')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
