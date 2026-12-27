@@ -85,8 +85,8 @@ class Cevap
 		{
 			return 'Bu konuda yeterince yazdı';
 		}
-		// Bot konuları site sahibinin adıyla açılır; onun kişisel sınırından yemez
-		if (!in_array($tur, ['elle', 'bot'], true) && (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE user_id = ? AND tur <> 'bot' AND $iyi", $p->user_id) >= (int) ($o->tbAsKisiSinir ?? 8))
+		// Bot konuları ve eski konu kapanışları kişinin hakkından yemez; yöneticide kişisel sınır yoktur
+		if (!in_array($tur, ['elle', 'bot', 'arsiv'], true) && !($p->User && $p->User->is_staff) && (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE user_id = ? AND tur NOT IN ('bot', 'arsiv') AND $iyi", $p->user_id) >= (int) ($o->tbAsKisiSinir ?? 8))
 		{
 			return 'Kişinin günlük sınırı doldu';
 		}
