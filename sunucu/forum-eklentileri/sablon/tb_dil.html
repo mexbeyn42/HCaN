@@ -1,7 +1,7 @@
 <xf:comment>Konunun ilk mesajı üstünde dil sekmeleri. Betik ve çeviri yalnız English seçilince iner, sayfaya yük bindirmez.</xf:comment>
 <xf:macro id="sekme" arg-post="!">
 <xf:css src="tb_dil.less" />
-<div class="tbdl" id="tbdl" role="group" aria-label="Dil / Language" data-id="{$post.post_id}" data-url="{{ link('tb-dil') }}" data-js="{{ base_url('js/tekbilgin/tek-dil.js?v=2') }}">
+<div class="tbdl" id="tbdl" role="group" aria-label="Dil / Language" data-id="{$post.post_id}" data-url="{{ link('tb-dil') }}" data-js="{{ base_url('js/tekbilgin/tek-dil.js?v=3') }}">
 <button type="button" class="tbdl-d is-acik" data-dil="tr" aria-pressed="true"><i class="tbdl-b tbdl-b--tr" aria-hidden="true"></i>Türkçe</button><button type="button" class="tbdl-d" data-dil="en" aria-pressed="false" lang="en"><i class="tbdl-b tbdl-b--en" aria-hidden="true"></i>English</button><span class="tbdl-n" role="status" aria-live="polite"></span>
 </div>
 <script>(function(k,oto){var y=0,g=function(d){k.dataset.istek=d;if(window.tbDil)return tbDil(k,d);if(d=="tr"||y)return;y=1;var s=document.createElement("script");s.src=k.dataset.js;s.onerror=function(){y=0;s.remove()};document.head.appendChild(s)},

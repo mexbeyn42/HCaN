@@ -7,7 +7,8 @@ use XF\Entity\Post;
 /** Çeviri bir kez yapılır, veri tabanında durur. Mesaj değişirse yalnız değişen satırlar yeniden çevrilir. */
 class Cevir
 {
-	protected const PARCA = 3200;
+	/** Konu en çok bu kadar parçaya eşit bölünür ve hepsi aynı anda çevrilir; süre en yavaş parça kadardır */
+	protected const PARCA = 2400, EN_COK = 6;
 
 	public static function ozet(Post $p): string
 	{
@@ -75,9 +76,12 @@ class Cevir
 		}
 		$grup = [[]];
 		$boy = 0;
+		$top = array_sum(array_map('strlen', $l));
+		$sinir = $top / max(1, min(self::EN_COK, (int) ceil($top / self::PARCA)));
 		foreach ($l AS $n => $t)
 		{
-			if ($boy + strlen($t) > self::PARCA && end($grup))
+			// Satır yarıdan çoğu sığıyorsa bu parçada kalır, yoksa yeni parça başlar
+			if ($boy + strlen($t) / 2 > $sinir && end($grup) && count($grup) < self::EN_COK)
 			{
 				$grup[] = [];
 				$boy = 0;
@@ -98,17 +102,17 @@ class Cevir
 		$bas = microtime(true);
 		foreach (array_slice($model, 0, 3) AS $m)
 		{
-			foreach (array_chunk($grup, 4, true) AS $dilim)
+			foreach (array_chunk($grup, self::EN_COK, true) AS $dilim)
 			{
 				$s = [];
 				foreach ($dilim AS $k => $x)
 				{
 					$s[$k] = $c->postAsync('https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode($m) . ':generateContent', [
-						'headers' => ['x-goog-api-key' => $a], 'timeout' => 40, 'connect_timeout' => 6, 'http_errors' => false,
+						'headers' => ['x-goog-api-key' => $a], 'timeout' => 25, 'connect_timeout' => 5, 'http_errors' => false,
 						'json' => [
 							'systemInstruction' => ['parts' => [['text' => $talimat]]],
 							'contents' => [['role' => 'user', 'parts' => [['text' => json_encode($x, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]]]],
-							'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 8000, 'temperature' => 0.2, 'thinkingConfig' => ['thinkingLevel' => 'low']],
+							'generationConfig' => ['responseMimeType' => 'application/json', 'responseSchema' => $sema, 'maxOutputTokens' => 8000, 'temperature' => 0.2, 'thinkingConfig' => ['thinkingLevel' => 'minimal']],
 						],
 					]);
 				}

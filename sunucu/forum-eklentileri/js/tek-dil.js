@@ -89,7 +89,7 @@
 			if (bitti++) return;
 			var s = d && d.durum;
 			if (s === 'tamam') { mesgul = 0; soz = d; return goster(k, k.dataset.istek); }
-			if ((s === 'bekle' || !s) && n < 12) return setTimeout(function () { sor(k, n + (s ? 1 : 5)); }, 4000);
+			if ((s === 'bekle' || !s) && n < 40) return setTimeout(function () { sor(k, n + (s ? 1 : 15)); }, s ? 1200 : 3000);
 			mesgul = 0; k.dataset.istek = 'tr';
 			isaret(k, 'tr', k.dataset.oto ? '' : s === 'dolu' ? 'The translation limit is reached, please try later.' : 'The translation is not available right now.');
 		};
