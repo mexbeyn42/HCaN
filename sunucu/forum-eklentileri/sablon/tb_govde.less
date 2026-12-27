@@ -238,7 +238,7 @@ html, body, div, a, button, label, summary, [role="button"], [data-xf-click], .o
 a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
 @media (hover: none) {
 	a { transition: opacity .12s ease; }
-	a:active { opacity: .65; }
+	a:active { opacity: .75; }
 	.button, .p-nav-smallLogo a, .pageNav-jump, .pageNav-page, .reaction, .avatar, .block-outerOpposite a, .p-navgroup-link { transition: transform .12s ease, opacity .12s ease; }
 	.button:active, .pageNav-jump:active, .pageNav-page:active, .avatar:active { transform: scale(.96); opacity: 1; }
 	.node-body, .structItem, .menu-linkRow, .offCanvasMenu-link, .tabs-tab, .blockLink, .contentRow, .collapseTrigger, .block-header--button { transition: background-color .15s ease; }
@@ -246,6 +246,7 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not
 	.menu-linkRow:active, .offCanvasMenu-link:active, .tabs-tab:active, .blockLink:active { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .button:active, .pageNav-jump:active, .pageNav-page:active, .avatar:active { transform: none; } }
+// Tıklanan başlığın rengi tb_alt.html içindedir: bu dosya ilk dokunuştan sonra iniyor, renk o ana yetişmez.
 // ---- DOKUNMA VURGUSU SONU ----
 /* "Konu aç": beyaz yazı okunur zeminde */
 .p-body .buttonGroup > a.button { &.button--cta, &.button--icon--write { background: #0b7a80; border-color: #0b7a80; color: #fff; &:hover { background: #09656a; } } }

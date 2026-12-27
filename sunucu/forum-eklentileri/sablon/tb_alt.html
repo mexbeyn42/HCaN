@@ -9,3 +9,8 @@
 </xf:foreach></div>
 <p class="tba-s">{{ $xf.options.tbAltSon|replace('{yil}', date($xf.time, 'Y')) }}</p>
 </div></footer>
+<style>.p-body a.tb-bas,.p-body :is(.node-title,.subNodeLink,.structItem-title,.tbv,.tbz) a:active{opacity:1!important;color:#b84e00!important;-webkit-text-stroke:.5px currentColor;transition:none!important}.p-body .tb-bas-s{background:#fff0dc!important;box-shadow:inset 4px 0 0 #e8890c!important;transition:none!important}html[data-variation="alternate"] .p-body a.tb-bas,html[data-variation="alternate"] .p-body :is(.node-title,.subNodeLink,.structItem-title,.tbv,.tbz) a:active{color:#ffb35c!important}html[data-variation="alternate"] .p-body .tb-bas-s{background:#3a2c1a!important}</style>
+<script>(function(d){var l,s,sil=function(){l&&l.classList.remove('tb-bas');s&&s.classList.remove('tb-bas-s');l=s=null};
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.p-body a[href]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target=='_blank'||a.matches('.button,.avatar,[data-xf-click]')||a.closest('.bbWrapper,.message-actionBar,.pageNav'))return;
+setTimeout(function(){if(e.defaultPrevented||a.hash&&a.pathname==location.pathname)return;sil();l=a;a.classList.add('tb-bas');s=a.closest('.node-body,.structItem,.tbv-l > li,.tbz-o,.contentRow,.block-row');s&&s.classList.add('tb-bas-s')},0)});
+addEventListener('pageshow',function(e){e.persisted&&setTimeout(sil,1200)})})(document)</script>

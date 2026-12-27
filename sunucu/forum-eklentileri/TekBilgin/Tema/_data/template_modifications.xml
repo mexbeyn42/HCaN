@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <template_modifications>
+  <modification type="public" template="thread_list_macros" modification_key="tb_kucuk_resim" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if is="\$thread\.getUserPostCount\(\)">\s*<xf:avatar user="\$xf\.visitor"[\s\S]*?</xf:if>#]]></find>
+    <replace><![CDATA[]]></replace>
+  </modification>
   <modification type="public" template="PAGE_CONTAINER" modification_key="tb_kisisel" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
     <find><![CDATA[/<head>/]]></find>
     <replace><![CDATA[<head>
