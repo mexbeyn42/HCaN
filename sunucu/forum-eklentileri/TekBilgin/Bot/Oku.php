@@ -263,6 +263,15 @@ class Oku
 			return $t;
 		};
 		$t = trim(preg_replace(['~[ \t]+~', '~ ?\n ?~', '~\n{3,}~'], [' ', "\n", "\n\n"], $gez($d->documentElement ?? $d)));
+		// Yazının sonunda tek başına dizili bağlantılar yazar kutusunun hesaplarıdır, konuya girmez
+		if (preg_match('~\n(?:\s*\{B\d+\})+\s*$~', $t, $m))
+		{
+			$t = rtrim(substr($t, 0, -strlen($m[0])));
+			while ($b && strpos($t, '{B' . count($b) . '}') === false)
+			{
+				array_pop($b);
+			}
+		}
 		return ['metin' => mb_substr($t, 0, 26000), 'baglanti' => $b];
 	}
 }
