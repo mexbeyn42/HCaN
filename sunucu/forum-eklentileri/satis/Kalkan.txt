@@ -1,0 +1,14 @@
+KALKAN İÇİN EK ADIM
+Eklentiyi kurduktan sonra src/config.php dosyasının SONUNA şu satırları ekleyin:
+
+if (is_file(__DIR__ . '/addons/TekBilgin/Kalkan/motor/kalkan.php'))
+{
+	include_once __DIR__ . '/addons/TekBilgin/Kalkan/motor/kalkan.php';
+}
+
+- APCu PHP eklentisi açık olmalı.
+- Ülke listesi: motor/geo.php ilk kurulumda bir kez çalışınca iner
+  (ülke verisi DB-IP, CC BY 4.0). İnmemişse ülke kuralları uygulanmaz.
+  Komut: php -r 'define("TBK_YOL","motor klasörünün yolu"); require "geo.php"; TB_Geo::guncelle();'
+- Acil kapatma: motor klasörüne KAPAT adlı boş bir dosya koyun.
+- Nginx kullanıyorsanız src/ klasörüne dışarıdan erişimi kapatın.

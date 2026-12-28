@@ -1,0 +1,3 @@
+YAPAY ZEKA ANAHTARI
+Kendi Gemini API anahtarınızı Seçenekler > Tek Konu Botu bölümüne yazın.
+Pakette anahtar yoktur. Kullanım ücreti ve kota sizin hesabınıza aittir.

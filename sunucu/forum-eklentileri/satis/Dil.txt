@@ -1,0 +1,3 @@
+ÇEVİRİ ANAHTARI
+Kendi Gemini API anahtarınızı Seçenekler sayfasındaki eklenti bölümüne yazın.
+Pakette anahtar yoktur.
