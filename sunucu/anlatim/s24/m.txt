@@ -1,0 +1,142 @@
+[B]Tek Bilgin baştan aşağı yenilendi.[/B] Sorunuza cevap veren yapay zekâsından telefonunuzun ekranına uyan AMOLED moduna, rozetli profillerden dosya güvenliğine kadar her parçayı elden geçirdik. Bütün yenilikler bu konuda: ne değişti, [B]size ne kazandırıyor[/B] ve nasıl kullanılıyor.
+{Yenilenen Tek Bilgin}
+[HEADING=2]Bir bakışta yenilikler[/HEADING]
+[TABLE]
+[TR][TH]Yenilik[/TH][TH]Size faydası[/TH][/TR]
+[TR][TD][B]Tek Asistan[/B][/TD][TD]Üyelerin yanında yapay zekâ da sorunuza adım adım cevap yazar[/TD][/TR]
+[TR][TD][B]5 görünüm, 12 renk[/B][/TD][TD]Site sizin zevkinize uyar; AMOLED'de siyahlar gerçekten siyah[/TD][/TR]
+[TR][TD][B]Rozetli profil[/B][/TD][TD]Emeğiniz görünür, telefonunuz ve takımınız profilinizde durur[/TD][/TR]
+[TR][TD][B]Yeni ana sayfa[/B][/TD][TD]Konular, mesajlar ve duyurular sekmelerde, bir dokunuş uzakta[/TD][/TR]
+[TR][TD][B]Yeni konu sayfası[/B][/TD][TD]Bilgiler üstte, dosyalar kartta, benzer konular altta[/TD][/TR]
+[TR][TD][B]24 ön ek[/B][/TD][TD]Aradığınız konuyu renginden tanırsınız[/TD][/TR]
+[TR][TD][B]Multimedya[/B][/TD][TD]Ücretsiz duvar kâğıdı, zil sesi, hareketli video ve çıkartma[/TD][/TR]
+[TR][TD][B]Destek Merkezi[/B][/TD][TD]Hangi sorun açık, hangisi çözüldü, hemen görürsünüz[/TD][/TR]
+[TR][TD][B]Güvenlik[/B][/TD][TD]Dosya taraması, bağlantı uyarısı, sahte üyeliğe ve botlara engel[/TD][/TR]
+[TR][TD][B]Blog, Bilgin, uygulamalar[/B][/TD][TD]Aynı görünüm, telefona kurulabilen üç uygulama[/TD][/TR]
+[/TABLE]
+[HEADING=2]1. Tek Asistan: gece yarısı bile yanınızda[/HEADING]
+Telefonunuz ısınıyor, ROM açılmıyor ya da bir hata kodu çıktı. Mesajınıza [B][USER=2987]@Tek Asistan[/USER][/B] yazmanız yeterli. Önce forumdaki çözümlere, sonra internete bakar ve size sırayla uygulayacağınız bir cevap hazırlar.
+{Tek Asistan bir soruya cevap yazıyor}
+[LIST]
+[*][B]Ekran görüntünüzü okur:[/B] hatayı yazmakla uğraşmayın, resmini ekleyin.
+[*][B]Tek dokunuşla sorarsınız:[/B] cevap kutusundaki [B]Asistana Sor[/B] düğmesi adını sizin yerinize yazar.
+[*][B]Sohbeti sürdürür:[/B] cevabını alıntılayın ya da adını yeniden yazın, kaldığı yerden devam eder.
+[*][B]Unutulan konulara döner:[/B] cevapsız kalmış eski soruları da sırayla yanıtlıyor.
+[*][B]İpucu:[/B] telefon modelinizi ve hatanın tam yazısını eklerseniz cevap daha isabetli olur.
+[/LIST]
+Asistanımız sizinle birlikte büyüyor. Cevap yazdıkça ve sorun çözdükçe seviye atlıyor: Çırak, Yardımcı, Uzman, Usta, Üstat ve Bilge. Şimdiki seviyesi [URL='https://www.tkbilgin.com/forum/kullanicilar/tek-asistan.2987/']profilinde[/URL].
+{Tek Asistan seviyeleri}
+[SIZE=2]Yapay zekâ yanılabilir. Format, ROM ya da root gibi geri dönüşü zor işlemlerden önce mutlaka yedek alın.[/SIZE]
+[HEADING=2]2. Kendi Tek Bilgin'inizi yapın[/HEADING]
+Sağ üstteki [B]palet simgesine[/B] dokunun. Seçiminiz sayfa yenilenmeden uygulanır.
+{Renk paneli, açık, koyu ve AMOLED görünüm}
+[LIST]
+[*][B]5 görünüm:[/B] açık, koyu, AMOLED, cihazla aynı ya da yalnız geceleri koyu.
+[*][B]AMOLED:[/B] gerçek siyah zemin. AMOLED ekranda siyah noktalar ışık yaymaz; gözünüz de piliniz de rahat eder.
+[*][B]12 renk:[/B] mavi, turuncu, yeşil, mor, turkuaz, kırmızı, pembe, gri, lacivert, zeytin, kahve ve çelik.
+[*][B]Yazı ayarları:[/B] boyut, yazı tipi, kalınlık ve satır aralığı. Uzun rehberleri zorlanmadan okuyun.
+[*][B]Ayrıntılar:[/B] arka plan deseni, köşeler, avatar biçimi, sabit üst çubuk, imzalar ve hareketler.
+[/LIST]
+Seçiminiz o cihazda saklanır, forumda ve [URL='https://www.tkbilgin.com/']blogda[/URL] aynı görünür.
+[HEADING=2]3. Profiliniz artık vitrininiz[/HEADING]
+Yazdığınız mesaj, çözdüğünüz sorun, paylaştığınız dosya; hepsi profilinizde iz bırakıyor.
+{Rozetli profil sayfası}
+On rozetin her biri Bronz, Gümüş, Altın ve Elmas olarak dört basamaklı:
+{ROZET}
+[LIST]
+[*][B]Rütbeler:[/B] Yeni Üye, Üye, Aktif Üye ve Tanınmış Üye. Puanınız arttıkça yükselirsiniz.
+[*][B]Altın yıldız:[/B] foruma gerçekten değer katan üyelere kurucunun verdiği özel işaret.
+[*][B]Kullandıklarınız:[/B] telefonunuz, arayüzünüz, hattınız, bilgisayarınız, takımınız ve oyununuz. [URL='https://www.tkbilgin.com/forum/hesap/hesap-ayarlari']Hesap ayarlarından[/URL] doldurulur, hepsi isteğe bağlı.
+[*][B]Küçük simgeler:[/B] mesajlarda tarayıcınız, işletim sisteminiz ve ülkeniz görünür. İstemeyen panelden gizler.
+[/LIST]
+[HEADING=2]4. Ana sayfa: aradığınız bir dokunuş uzakta[/HEADING]
+{Sekmeli ana sayfa ve duyuru barları}
+[LIST]
+[*][B]Yeni üst çubuk:[/B] hareketli logo, tek kutuda arama, bildirim, mesaj, renk ve profil.
+[*][B]Sekmeli liste:[/B] Konular, Nedir?, Multimedya, Mesajlar, Çok indirilen, Ayın üyeleri ve daha fazlası.
+[*][B]Duyuru barı:[/B] sabit konular turuncu, normal konular mavi bar altında. Önemli duyuru arada kaybolmaz.
+[*][B]Sade bölüm listesi:[/B] her bölümün simgesi, alt bölümleri, sayıları ve son konuları aynı hizada.
+[*][B]Tarihte Bugün:[/B] her gün Türkiye'den ve dünyadan o günün hikâyesi. [URL='https://www.tkbilgin.com/forum/konular/tarihte-bugun.56/']Bölüme git[/URL]
+[*][B]Çevrim içi üyeler:[/B] giriş yapan üyeler, şu anda kimlerin sitede olduğunu ve son 48 saatte kimlerin uğradığını görür.
+[*][B]Düzenli alt kısım:[/B] rehberler, dosyalar, kurallar ve sosyal hesaplarımız sütunlar hâlinde.
+[/LIST]
+[HEADING=2]5. Konu sayfası: okuması daha kolay[/HEADING]
+{Yeni konu sayfası, İngilizce çeviri, dosya kartı ve benzer konular}
+[LIST]
+[*][B]Bilgiler üstte:[/B] bölüm, tarih, okunma ve cevap sayısı ilk mesajın üstünde.
+[*][B]Türkçe ve İngilizce:[/B] [B]English[/B] sekmesi yazıyı çevirir. Yurt dışındaki arkadaşınıza da gönderin.
+[*][B]Dosya kartı:[/B] boyut, tür, tarih ve indirme sayısı bir arada. APK, ZIP, PDF gibi türlerin ayrı simgesi var, dosyalar kendi adıyla iner.
+[*][B]Akıllı konu altı:[/B] Benzer, En yeni, Çok okunan ve Çok yorum sekmeleri sıradaki yazıyı önünüze getirir.
+[*][B]Uzun başlıklar:[/B] telefonda üç noktayla kısalan başlığa dokunun, tamamı açılır.
+[/LIST]
+[B]Yazanlar için açılır kutu:[/B] editördeki spoiler düğmesi artık başlık, 48 simge, renk ve satır soruyor, eklemeden önce de gösteriyor. Dokunup deneyin:
+[SPOILER="Örnek kutu|smartphone||||"]
+[SATIR]Uzun bilgileri kutuya koyun, konunuz kısa kalsın.[/SATIR]
+[SATIR]Bağlantıları alt alta, düzenli sıralayın.[/SATIR]
+[SATIR]Renk ve simgeyle dikkat çekin.[/SATIR]
+[/SPOILER]
+[HEADING=2]6. Ön ekler: konunun kimliği[/HEADING]
+{24 renkli ön ek}
+Her ön ekin kendi rengi ve simgesi var. Yeşil [B]Çözüldü[/B] gördüğünüzde cevabın hazır olduğunu, [B]Rom[/B] gördüğünüzde kurulum dosyasına yaklaştığınızı bilirsiniz. [B]Zil Sesi[/B], [B]Çıkartma[/B] ve [B]Hareketli[/B] en yenileri.
+[HEADING=2]7. Multimedya: telefonunuzu baştan giydirin[/HEADING]
+{Multimedya bölümü}
+[LIST]
+[*][URL='https://www.tkbilgin.com/forum/konu/196663/']QHD+ telefon duvar kâğıtları[/URL]
+[*][URL='https://www.tkbilgin.com/forum/konu/196668/']Hareketli duvar kâğıtları[/URL]
+[*][URL='https://www.tkbilgin.com/forum/konu/196664/']Marimba zil sesleri[/URL]
+[*][URL='https://www.tkbilgin.com/forum/konu/196667/']Komik WhatsApp çıkartmaları[/URL]
+[/LIST]
+Bu dört konudaki dosyalar Tek Bilgin için hazırlandı, üzerlerinde filigran yok. Tek tek ya da tek ZIP dosyasıyla indirebilirsiniz.
+[HEADING=2]8. Destek Merkezi: sorun açılır, çözülür, işaretlenir[/HEADING]
+{Destek Merkezi}
+[LIST=1]
+[*][URL='https://www.tkbilgin.com/forum/konular/mobil-cihazlar-yardim.12/']Yardım[/URL] ya da [URL='https://www.tkbilgin.com/forum/konular/mobil-cihazlar-soru.54/']Soru[/URL] bölümünde konunuzu açın.
+[*]Tek Asistan ve üyeler cevap yazsın.
+[*]İşe yarayan mesajda [B]Çözüm[/B] düğmesine dokunun. Aynı sorunu yaşayan herkes doğru cevabı en üstte bulsun.
+[/LIST]
+Sorun yeniden başlarsa konunuzu tek dokunuşla tekrar açabilirsiniz.
+[HEADING=2]9. Güvenlik: siz rahat edin diye[/HEADING]
+{Forumun güvenlik özellikleri}
+[LIST]
+[*][B]Dosyalar:[/B] tarama bittiğinde dosya kartından VirusTotal raporuna tek dokunuşla ulaşırsınız.
+[*][B]Bağlantılar:[/B] başka siteye giderken adresin adını büyük harflerle görürsünüz. Ziyaretçiler mesajlardaki dış bağlantıları göremez.
+[*][B]Üyelik:[/B] güvenlik kodu ve "Ben insanım" denetimi sahte hesapları zorlar; siz e-posta onayı beklemeden başlarsınız. Google ile de girebilirsiniz.
+[*][B]Tek Bilgin Kalkan:[/B] botları ve şifre denemelerini durdurur. Şüpheli ziyarette kısa bir kontrol sayfası çıkabilir.
+[*][B]Gizlilik:[/B] cihaz ve ülke simgeleri için IP adresiniz kaydedilmez.
+[*][B]Blog:[/B] ayrı üyelik ve yorum tamamen kapalı. Yorumların yeri forum.
+[/LIST]
+Hiçbir site yüzde yüz güvenlik sözü veremez. Şifrenizi başka sitelerde kullanmayın ve şüpheli bir dosya ya da mesaj görürseniz [B]Rapor[/B] düğmesine basın.
+[HEADING=2]10. Blog, Bilgin ve uygulamalar[/HEADING]
+{Forum, Blog, Bilgin ve uygulamalar}
+[LIST]
+[*][B][URL='https://www.tkbilgin.com/']Blog[/URL]:[/B] forumla aynı görünüm, aynı renk seçimi. Yazının sonundaki kutu sizi forumdaki konuya götürür.
+[*][B][URL='https://bilgin.tkbilgin.com/']Bilgin[/URL]:[/B] 1. sınıftan 12. sınıfa ders konuları, sorular ve eğitici oyunlar. Reklam yok.
+[*][B][URL='https://www.tkbilgin.com/indir/']Uygulamalar[/URL]:[/B] Forum, Blog ve Bilgin'i telefona kurun. Bağımsız uygulamalar Android 6 ve üstünde çalışır, bildirim gönderir. Sayfa iPhone ve bilgisayar için de yol gösterir.
+[/LIST]
+[HEADING=2]11. Özel günlerde logomuz da kutluyor[/HEADING]
+{Özel günlerde süslenen logolar}
+Yılbaşında kardan adam, 23 Nisan'da balonlar, Ramazan'da fener, 10 Kasım'da karanfil. Süsleme istemeyen kişiselleştirme panelinden kapatır.
+[HEADING=2]12. Daha hızlı, daha düzenli[/HEADING]
+Ziyaretçiler için sayfanın sunucuda hazırlanma süresi, 24 Aralık ölçümümüz:
+[TABLE]
+[TR][TH]Sayfa[/TH][TH]Önce[/TH][TH]Sonra[/TH][/TR]
+[TR][TD]Ana sayfa[/TD][TD]517 ms[/TD][TD][B]112 ms[/B][/TD][/TR]
+[TR][TD]Konu[/TD][TD]347 ms[/TD][TD][B]92 ms[/B][/TD][/TR]
+[TR][TD]Bölüm[/TD][TD]259 ms[/TD][TD][B]86 ms[/B][/TD][/TR]
+[/TABLE]
+[LIST]
+[*][B]Aşağı çekince yenilenir:[/B] sayfanın en üstünde parmağınızı aşağı çekip bırakın.
+[*][B]Hafif sayfalar:[/B] resimler küçüldü, gereksiz parçalar ve eski eklentiler kalktı.
+[*][B]Daha az reklam boşluğu:[/B] her mesajın üstündeki reklam kalktı, boş kalan alanlar kapanıyor.
+[*][B]Geri gelen dosyalar:[/B] 21 konuya 29 indirme dosyası, 50 konuya kaybolan resimleri geri geldi, 93 mesajdaki bozuk bağlantı düzeltildi.
+[*][B]Tam Türkçe:[/B] İngilizce kalan 1400 yazı çevrildi.
+[/LIST]
+[HEADING=2]Hemen şimdi deneyin[/HEADING]
+[LIST=1]
+[*]Üye değilseniz [URL='https://www.tkbilgin.com/forum/register/']birkaç dakikada üye olun[/URL].
+[*]Palet simgesinden renginizi ve modunuzu seçin.
+[*]Profilinize telefonunuzu ve takımınızı ekleyin.
+[*]Aklınızdaki soruyu [B][USER=2987]@Tek Asistan[/USER][/B] yazarak sorun.
+[*]Bildiğiniz bir sorunu çözün, [B]Çözüm bulan[/B] rozetinizi alın.
+[/LIST]
+[B]Yeni Tek Bilgin sizinle tamamlanıyor.[/B] En çok hangi yeniliği beğendiniz, sırada ne olsun? Aşağıya yazın, hepsini okuyorum. Beğendiyseniz bu konuyu bir arkadaşınızla paylaşın.

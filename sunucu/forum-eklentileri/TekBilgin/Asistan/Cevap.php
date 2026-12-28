@@ -203,7 +203,7 @@ class Cevap
 			return self::kapat($p);
 		}
 		$esik = $tur === 'eski' ? max(85, (int) ($o->tbAsEmin ?? 60)) : (int) ($o->tbAsEmin ?? 60);
-		$metin = trim(preg_replace('~\s*[\[(]K\d+(?:\s*,\s*K?\d+)*[\])]~u', '', (string) ($v['cevap'] ?? '')));
+		$metin = trim(preg_replace('~\s*[\[(]K\d+(?:\s*,\s*K?\d+)*[\])]~u', '', preg_replace('~(?:\\\\r)?\\\\n(?![a-zçğıöşü])~u', "\n", (string) ($v['cevap'] ?? '')))); // model bazen satır sonunu yazı olarak verir
 		if (empty($v['cevapla']) || $metin === '' || (!$ds && in_array($tur, ['konu', 'bot', 'eski'], true) && (int) $v['eminlik'] < $esik))
 		{
 			return ['gecildi', 'Eminlik ' . (int) ($v['eminlik'] ?? 0) . ': ' . (string) ($v['neden'] ?? '')];
