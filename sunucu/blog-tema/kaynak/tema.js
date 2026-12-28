@@ -41,9 +41,4 @@ if(pb)pb.addEventListener("click",function(){if(navigator.share&&matchMedia("(po
 var kp=q("[data-kopya]");if(kp)kp.addEventListener("click",function(){navigator.clipboard.writeText(kp.dataset.kopya).then(function(){kp.textContent="Kopyalandı"})})}
 all(".tk-video").forEach(function(v){v.addEventListener("click",function(){var f=d.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+v.dataset.v+"?autoplay=1";f.allow="autoplay;encrypted-media;picture-in-picture;fullscreen";f.allowFullscreen=true;f.title="YouTube videosu";f.style.cssText="width:100%;height:auto;aspect-ratio:16/9;border:0;margin:0 0 16px";v.replaceWith(f)})});
 var sr=q("[name=tb_sure]");if(sr){var s0=Date.now();sr.form.addEventListener("submit",function(){sr.value=Math.min(9,Math.round((Date.now()-s0)/1000))})}
-/* Giriş penceresi */
-var g=d.getElementById("tb-giris");if(!g||!g.showModal)return;
-d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".d-giris");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();q("[name=redirect_to]",g).value=location.href.split("#")[0];g.showModal()});
-g.addEventListener("click",function(e){if(e.target===g||e.target.closest(".tbg-x"))g.close()});
-q(".tbg-g",g).addEventListener("click",function(){var p=q("[name=pwd]",g),a=p.type==="password";p.type=a?"text":"password";this.textContent=a?"Gizle":"Göster"});
 })();

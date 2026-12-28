@@ -1,5 +1,5 @@
 <?php
-/** Giriş penceresi ve üyelik. Üyelik forumdadır. */
+/** Üyelik ve giriş. Üyelik forumdadır. */
 defined( 'ABSPATH' ) || exit;
 
 function tkb_kayit() {
@@ -28,22 +28,26 @@ function tkb_avatar( $uye ) {
 	return $a ? '<img src="' . esc_url( $a ) . '" alt="" width="32" height="32">' : esc_html( mb_strtoupper( mb_substr( $uye->display_name, 0, 1 ) ) );
 }
 
-function tkb_giris_penceresi() {
-	if ( is_user_logged_in() ) { return; }
-	?>
-<dialog id="tb-giris" class="tbg" aria-labelledby="tbg-b"><form method="post" action="<?php echo esc_url( site_url( 'wp-login.php', 'login_post' ) ); ?>">
-<header><b id="tbg-b">Blog girişi</b><button type="button" class="tbg-x" aria-label="Kapat">✕</button></header>
-<label>Kullanıcı adı ya da e-posta<input name="log" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-<label>Şifre<span class="tbg-s"><input type="password" name="pwd" autocomplete="current-password" required><button type="button" class="tbg-g">Göster</button></span></label>
-<label class="tbg-h"><input type="checkbox" name="rememberme" value="forever" checked> Beni hatırla</label>
-<input type="hidden" name="redirect_to" value="<?php echo esc_url( home_url( '/' ) ); ?>">
-<button class="tbg-d">Giriş yap</button>
-<a class="tbg-u" rel="nofollow" href="<?php echo esc_url( wp_lostpassword_url() ); ?>">Şifremi unuttum</a>
-<p>Üyelik forumdadır.</p>
-<div class="tbg-f"><a rel="nofollow" href="<?php echo esc_url( tkb_kayit() ); ?>">Üye ol</a><a rel="nofollow" href="<?php echo esc_url( home_url( '/forum/login/' ) ); ?>">Foruma giriş</a></div>
-</form></dialog>
-	<?php
-}
+// Yorum tümüyle kapalı.
+add_filter( 'comments_open', '__return_false', 99 );
+add_filter( 'pings_open', '__return_false', 99 );
+
+/**
+ * Yönetim girişi yalnız gizli adresten açılır: wp-login.php?<anahtar>. Anahtar veritabanındadır (tkb_giris_yolu); boşaltılırsa koruma kapanır.
+ * Şifre yenileme, çıkış ve şifreli yazı işlemleri etkilenmez.
+ */
+add_action( 'login_init', function () {
+	$k = (string) get_option( 'tkb_giris_yolu' );
+	if ( '' === $k || is_user_logged_in() || in_array( $_REQUEST['action'] ?? '', array( 'rp', 'resetpass', 'logout', 'postpass' ), true ) ) { return; }
+	$iz = wp_hash( 'tkb-giris|' . $k );
+	if ( isset( $_GET[ $k ] ) ) {
+		setcookie( 'tkb_giris', $iz, array( 'expires' => time() + HOUR_IN_SECONDS, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax' ) );
+		return;
+	}
+	if ( hash_equals( $iz, (string) ( $_COOKIE['tkb_giris'] ?? '' ) ) ) { return; }
+	nocache_headers();
+	wp_die( 'Aradığınız sayfa bulunamadı.', 'Bulunamadı', array( 'response' => 404 ) );
+} );
 
 // WordPress'in kendi giriş sayfası da aynı görünümde.
 add_action( 'login_enqueue_scripts', fn() => wp_enqueue_style( 'tkb-giris', tkb_adres( 'giris.css' ), array( 'login' ), null ) ); // phpcs:ignore

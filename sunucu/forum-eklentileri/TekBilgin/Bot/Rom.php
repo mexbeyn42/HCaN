@@ -202,15 +202,10 @@ class Rom
 	/** Konunun İndirme bölümü */
 	public static function indir(array $r): array
 	{
-		$u = str_replace(["'", '[', ']', ' '], ['%27', '%5B', '%5D', '%20'], $r['indir']);
-		$l = ['[B]' . strtr($r['dosya'] ?: "$r[rom] $r[kod] dosyaları", '[]', '()') . "[/B] · [URL='$u']resmî indirme sayfası[/URL]" . ($r['boyut'] !== '' ? " ($r[boyut])" : '')];
-		if ($r['sha'] !== '')
-		{
-			$l[] = "SHA-256 doğrulama kodu: [ICODE]$r[sha][/ICODE]";
-		}
+		$l = [Dosya::kutu($r['dosya'] ?: "$r[rom] $r[kod] dosyaları", $r['indir'], trim(($r['boyut'] !== '' ? "Boyut: $r[boyut]" : '') . ($r['sha'] !== '' ? "\nSHA-256 doğrulama kodu: [ICODE]$r[sha][/ICODE]" : '')))];
 		foreach ($r['arac'] ?? [] AS $ad => $a)
 		{
-			$l[] = "[B]{$ad}[/B] · [URL='$a']resmî indirme sayfası[/URL]";
+			$l[] = Dosya::kutu((string) $ad, $a);
 		}
 		$l[] = "Dosya yalnız [B]$r[kod][/B] kod adlı cihaz içindir. Yeni yapılar aynı sayfada yayınlanır.";
 		return $l;

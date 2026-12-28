@@ -203,6 +203,38 @@ class Cihaz
 		return $r;
 	}
 
+	/** Arama motorları: XenForo robot adı => [simge, görünen ad, renk, koyu temada açılsın mı]. Reklam ve denetim robotları sayılmaz. */
+	const ROBOT = [
+		'google' => ['google', 'Google', '#4285f4'], 'google-inspectiontool' => ['google', 'Google', '#4285f4'], 'google-other' => ['google', 'Google', '#4285f4'],
+		'bing' => ['bing', 'Bing', '#0c8484'], 'msnbot' => ['bing', 'Bing', '#0c8484'],
+		'yandex' => ['yandex', 'Yandex', '#fc3f1d'], 'baidu' => ['baidu', 'Baidu', '#2932e1', 1], 'yahoo' => ['yahoo', 'Yahoo', '#6001d2', 1],
+		'duckduckgo' => ['duckduckgo', 'DuckDuckGo', '#de5833'], 'duckduckgo-assist' => ['duckduckgo', 'DuckDuckGo', '#de5833'],
+		'applebot' => ['apple', 'Apple', '#111111', 1], 'petalsearch' => ['huawei', 'Petal', '#e2001a'], 'sogou' => ['sogou', 'Sogou', '#fb6022'],
+		'perplexity' => ['perplexity', 'Perplexity', '#1b8a9b'], 'perplexity-user' => ['perplexity', 'Perplexity', '#1b8a9b'],
+		'openai-search' => ['openai', 'ChatGPT', '#0f7a5f'], 'openai-chatgpt' => ['openai', 'ChatGPT', '#0f7a5f'],
+		'anthropic-search' => ['anthropic', 'Claude', '#c15f3c'], 'anthropic-user' => ['anthropic', 'Claude', '#c15f3c'],
+	];
+
+	/** Son bir saatte forumu gezen arama motorları, çoktan aza; iki dakikada bir hesaplanır */
+	public static function robotlar(): array
+	{
+		$l = self::acik() ? apcu_fetch('tbch-robot') : false;
+		if (!is_array($l))
+		{
+			$l = [];
+			foreach (\XF::db()->fetchPairs("SELECT robot_key, COUNT(*) FROM xf_session_activity WHERE user_id = 0 AND robot_key <> '' AND view_date > ? GROUP BY robot_key", \XF::$time - 3600) AS $k => $n)
+			{
+				if ($r = self::ROBOT[$k] ?? null)
+				{
+					$l[$r[0]] = ['kod' => $r[0], 'ad' => $r[1], 'renk' => $r[2], 'sinif' => empty($r[3]) ? '' : 'k', 'sayi' => ($l[$r[0]]['sayi'] ?? 0) + $n];
+				}
+			}
+			usort($l, fn($a, $b) => $b['sayi'] <=> $a['sayi']);
+			self::acik() && apcu_store('tbch-robot', $l, 120);
+		}
+		return $l;
+	}
+
 	/** Çevrim içi sayısı cihaz sayılarının toplamıyla aynıdır: botlar girmez, önbellekten açılan sayfalar girer. Bellek boşsa XenForo'nun sayısı kalır. */
 	public static function cevrim(array $s): array
 	{

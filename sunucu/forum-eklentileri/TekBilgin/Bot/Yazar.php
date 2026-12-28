@@ -40,8 +40,8 @@ class Yazar
 				'tur' => ['type' => 'STRING', 'enum' => ['metin', 'altbaslik', 'adimlar', 'liste', 'kod', 'tablo', 'uyari', 'ipucu']], 'metin' => $y, 'maddeler' => $l, 'sutunlar' => $l, 'satirlar' => ['type' => 'ARRAY', 'items' => $l],
 			]]]]]],
 			'kartlar' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['bolum_sirasi', 'baslik', 'simge', 'maddeler'], 'properties' => ['bolum_sirasi' => ['type' => 'INTEGER'], 'baslik' => $y, 'simge' => ['type' => 'STRING', 'enum' => self::simgeler()], 'maddeler' => $l]]],
-			'anlatimlar' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['bolum_sirasi', 'baslik', 'vurgu', 'adimlar'], 'properties' => ['bolum_sirasi' => ['type' => 'INTEGER'], 'baslik' => $y, 'vurgu' => $y, 'adimlar' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['ekran', 'hedef', 'tur', 'aciklama'], 'properties' => [
-				'ekran' => $y, 'hedef' => $y, 'tur' => ['type' => 'STRING', 'enum' => ['menu', 'anahtar', 'dugme', 'yazi', 'komut', 'tus']], 'aciklama' => $y]]]]]],
+			'anlatimlar' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['bolum_sirasi', 'baslik', 'adimlar', 'notlar'], 'properties' => ['notlar' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['tur', 'baslik', 'yazi'], 'properties' => ['tur' => $y, 'baslik' => $y, 'yazi' => $y]]], 'bolum_sirasi' => ['type' => 'INTEGER'], 'baslik' => $y, 'vurgu' => $y, 'adimlar' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['ekran', 'hedef', 'tur', 'aciklama'], 'properties' => [
+				'ekran' => $y, 'hedef' => $y, 'tur' => ['type' => 'STRING', 'enum' => ['menu', 'anahtar', 'dugme', 'yazi', 'komut', 'tus']], 'aciklama' => $y, 'satirlar' => $l]]]]]],
 			'sss' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['soru', 'cevap'], 'properties' => ['soru' => $y, 'cevap' => $y]]],
 			'etiketler' => $l, 'dosyalar' => ['type' => 'ARRAY', 'items' => ['type' => 'INTEGER']],
 		]];
@@ -74,7 +74,7 @@ Kurallar:
 - bolumler: 5-8 bölüm. Adım adım işlem varsa "adimlar" parçası kullan, her adım tam bir cümle olsun. Veri kaybı, garanti ya da kilitlenme riski varsa "uyari" ekle. Karşılaştırılacak bilgi varsa "tablo" kullan (sutunlar ve satirlar dolu olsun). Komutlar "kod" parçasında, metin alanında.
 - bilgi: kurguda isteniyorsa konuyu özetleyen 3-6 satırlık kısa tablo (örneğin Zorluk, Gerekenler, Desteklenen sürüm). Yalnız kaynaktan bilinenler.
 - kapak: kapak resmine yazılacak 3-7 sözcüklük, en çok 48 karakterlik başlık. kapak_vurgu: o başlığın içinden renkli yazılacak 1-2 sözcük, aynen. kapak_alt: en çok 34 karakterlik alt yazı. cihaz: işlem nerede yapılıyorsa. ozellikler: konunun 3-4 ana başlığı, her biri en çok 18 karakter ve uygun simge.
-- anlatimlar: menüde ya da ekranda yapılan işlemleri gösteren 1-3 resim. Her resimde sırayla 2-4 adım: ekran = o an açık olan ekranın adı (en çok 22 karakter), hedef = dokunulacak satırın, anahtarın ya da düğmenin adı ya da yazılacak söz/komut (en çok 26 karakter), tur = menu, anahtar (aç/kapa), dugme, yazi (arama kutusu), komut ya da tus (telefonun yan tuşları; hedef 'Güç tuşu', 'Ses kısma + Güç' gibi), aciklama = ne yapılacağı, en çok 75 karakter. Yalnız kaynakta geçen ya da kesin bildiğin menü adlarını yaz; bilmiyorsan o adımı koyma. Konuda adım adım yapılan bir işlem varsa en az bir anlatım resmi zorunludur; yoksa boş bırak. baslik en çok 45 karakter, vurgu onun içinden 1-2 sözcük.
+- anlatimlar: menüde ya da ekranda yapılan işlemlerin ekran görüntüleri. Yazının her 200 kelimesine yaklaşık bir tane düşsün: işlem anlatan uzun konuda 5-8, kısa konuda 2-4, her biri başka bölümde. Her birinde sırayla 1-3 adım: ekran = o an açık olan ekranın gerçek adı (en çok 26 karakter; Samsung'da Türkçe One UI adı: Ayarlar, Telefon hakkında, Yazılım bilgileri, Geliştirici seçenekleri, Yazılım güncelleme, Cihaz bakımı, Genel yönetim gibi), hedef = dokunulacak satırın, anahtarın ya da düğmenin ekrandaki adı ya da yazılacak söz/komut (en çok 34 karakter), tur = menu, anahtar (aç/kapa), dugme, yazi (arama kutusu), komut ya da tus (telefonun yan tuşları; hedef 'Güç tuşu', 'Ses kısma + Güç' gibi), aciklama = ne yapılacağı, en çok 75 karakter, satirlar = o ekranda hedefle birlikte görünen öbür satırların adları, sırasıyla, 4-7 tane; satırın altında küçük yazı varsa 'Ad | küçük yazı' biçiminde; yalnız kaynakta geçenleri ya da kesin bildiklerini yaz, emin değilsen boş bırak. Bilmediğin menüyü uydurma, o adımı koyma. İşlem anlatmayan konuda boş bırak. baslik en çok 38 karakter. notlar = ekranın yanındaki açıklama kartları, 2-3 tane: tur = bilgi (ayar ne işe yarar), ipucu, dikkat ya da oneri; baslik en çok 30 karakter; yazi en çok 130 karakter, tam cümle ve o ekrana özgü olsun, yazıdaki cümleyi yineleme.
 - kartlar: en çok 1 özet resim, 4-6 madde, her madde en çok 60 karakter, işaretsiz düz yazı. bolum_sirasi resmin konacağı bölümün sırası (1'den başlar); her resim başka bölümde olsun.
 - sss: kurguda isteniyorsa gerçekçi sorular ve 2-3 cümlelik cevaplar. etiketler: 5 arama ifadesi, küçük harf, doğru Türkçe harflerle, her biri 2-5 sözcük ve en çok 45 harf. Konunun tam işini anlatsın, insanların Google'a yazdığı gibi olsun (örnek: "samsung boot loop çözümü", "telefon logoda kaldı", "galaxy s24 recovery moduna alma"). "android", "samsung", "yazılım", "rehber" gibi tek başına genel söz yazma, birbirinin aynısı olmasın.
 - onek ve bolum: verilen listelerden konuya en uygun numara; uygun ön ek yoksa 0.
@@ -257,7 +257,7 @@ T;
 			$y = trim($m[3] ?? '', " \t*`");
 			if ($m[1] === 'B' && isset($this->bag[$n]))
 			{
-				return '[URL=\'' . str_replace(["'", '[', ']', ' '], ['%27', '%5B', '%5D', '%20'], $this->bag[$n][0]) . '\']' . ($y ?: strtr($this->bag[$n][1] ?: parse_url($this->bag[$n][0], PHP_URL_HOST), ['[' => '(', ']' => ')'])) . '[/URL]';
+				return '[B][URL=\'' . str_replace(["'", '[', ']', ' '], ['%27', '%5B', '%5D', '%20'], $this->bag[$n][0]) . '\']' . ($y ?: strtr($this->bag[$n][1] ?: parse_url($this->bag[$n][0], PHP_URL_HOST), ['[' => '(', ']' => ')'])) . '[/URL][/B]';
 			}
 			if ($m[1] === 'K' && isset($this->ic[$n]))
 			{
@@ -266,6 +266,7 @@ T;
 			return $y;
 		}, $t);
 		$t = preg_replace('~\*\*(.+?)\*\*~us', '[B]$1[/B]', $t);
+		$t = str_replace(['[B][B]', '[/B][/B]'], ['[B]', '[/B]'], $t);
 		$t = preg_replace('~`([^`\n]+)`~u', '[ICODE]$1[/ICODE]', $t);
 		return str_replace(['**', '`'], '', $t);
 	}

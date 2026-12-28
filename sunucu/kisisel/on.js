@@ -51,7 +51,7 @@ var G;function gun(){if(G)return;var t=new Date(Date.now()+108e5).toISOString().
 if(!m)return;G=document.createElement("script");G.async=true;G.fetchPriority="low";G.dataset.gun=m;G.src="/forum/js/tekbilgin/gun.js?v=__G__";(document.head||h).appendChild(G)}
 function uygula(){var a=oku(),t=a.tema;a.boy=a.boy||"k";if(a.boy==="n")a.boy="";var s=new Date().getHours(),d;["renk","font","zemin","kose","hareket","boy","satir","kalin","en","bag","cubuk","avatar","simge","imza","sus"].forEach(function(n){a[n]?h.setAttribute("data-"+n,a[n]):h.removeAttribute("data-"+n)});a.sus||gun();
 if(!t&&!X){try{t=localStorage.getItem("alven-theme");t=t==="system"?"auto":t}catch(e){}}
-if(!t){if(X&&h.getAttribute("data-variation"))return;t="light"}d=t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches||t==="saat"&&(s<7||s>18);
+if(!t){if(X&&h.getAttribute("data-variation"))return;t="light"}d=t==="amoled";h.toggleAttribute("data-amoled",d);d=d||t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches||t==="saat"&&(s<7||s>18);
 if(X){h.setAttribute("data-variation",d?"alternate":"default");h.setAttribute("data-color-scheme",d?"dark":"light")}else{h.setAttribute("data-theme",d?"dark":"light");try{localStorage.setItem("alven-theme",t==="auto"?"system":d?"dark":"light")}catch(e){}}}
 function yaz(k,v){oku();if(v)L[k]=v;else delete L[k];try{localStorage.setItem("tbKisi",JSON.stringify(L))}catch(e){}uygula()}
 window.tbKisi={oku:oku,yaz:yaz,uygula:uygula,xf:X};uygula();

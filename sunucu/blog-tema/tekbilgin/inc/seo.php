@@ -3,9 +3,9 @@
 defined( 'ABSPATH' ) || exit;
 
 const TKB_ANA_BASLIK = 'Tek Bilgin - Mobil Teknoloji ve Android Platformu';
-const TKB_ANA_ACK    = 'Teknoloji, Android, Samsung, One UI, Windows ve yapay zekâ hakkında güncel haberler, rehberler, ipuçları, incelemeler ve pratik çözümler. Tek Bilgin’i keşfedin.';
+const TKB_ANA_ACK    = 'Android’in Türkçe bilgi merkezi: ROM, root ve yazılım rehberleri, hata çözümleri, güncel teknoloji haberleri ve yapay zekâ ipuçları. Aradığınızı adım adım anlatıyoruz.';
 const TKB_LOGO       = '/wp-content/uploads/2025/11/android-chrome-512x512-1-tekbilgin.webp';
-const TKB_KAPAK      = '/wp-content/uploads/2026/12/tekbilgin-kapak.jpg';
+const TKB_KAPAK      = '/wp-content/uploads/2026/12/tekbilgin-kapak-2.jpg';
 const TKB_SOSYAL     = array( 'https://x.com/tekbilgin', 'https://www.instagram.com/tekbilgin', 'https://www.facebook.com/share/g/195j8oAZ2L/', 'https://www.pinterest.com/tekbilgin', 'https://www.youtube.com/tekbilgin' );
 const TKB_KAT_BASLIK = array(
 	'rom'                      => 'Android ROM İncelemeleri ve Kurulum Rehberleri',

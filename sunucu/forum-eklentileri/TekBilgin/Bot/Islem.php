@@ -466,30 +466,29 @@ class Islem
 		// Numara sırayla arttığı için art arda konularda renk ve yerleşim hep değişir
 		$r = (int) $is['is_id'];
 		$ek = ['kartlar' => [], 'dosyalar' => []];
-		$islem = \XF::repository('XF:Attachment')->getAttachmentHandler('post');
-		$koy = function (string $yol, string $ad) use ($islem, $u, $hash): int
-		{
-			return (int) \XF::service(PreparerService::class)->insertAttachment($islem, new FileWrapper($yol, $ad), $u, $hash)->attachment_id;
-		};
+		$koy = self::ekleyici($u, $hash);
 		$resim = fn(int $id, string $alt) => "[ATTACH type=\"full\" alt=\"" . strtr($alt, ['"' => '', '[' => '(', ']' => ')']) . "\"]{$id}[/ATTACH]";
 		if (($o->tbKbGorsel ?? 'cizim') !== 'yok')
 		{
+			$ilkAdim = array_values(array_filter($c['anlatimlar'][0]['adimlar'] ?? [], fn($x) => in_array($x['tur'] ?? '', ['menu', 'anahtar', 'dugme'], true) && trim($x['hedef'] ?? '') !== ''))[0] ?? null;
 			$y = null;
 			if ($o->tbKbGorsel === 'gemini' && ($b = Gemini::resim("Original modern flat editorial illustration for a tech guide about: {$c['baslik']}. Clean shapes, a device and symbolic icons, soft gradient background. No text, no letters, no logos, no watermark, no real app screenshots.")))
 			{
 				$y = Gorsel::uydur($b);
 			}
-			$ek['kapak'] = $resim($koy($y ?? Gorsel::kapak(['yazi' => $c['kapak'] ?: $c['baslik'], 'vurgu' => (string) ($c['kapak_vurgu'] ?? ''), 'alt' => (string) ($c['kapak_alt'] ?? '') ?: mb_substr($f->title, 0, 34), 'simge' => $c['simge'], 'cihaz' => (string) ($c['cihaz'] ?? 'telefon'), 'ozellik' => $c['ozellikler'] ?? []], $r), "$slug.webp"), $c['baslik']);
+			$ek['kapak'] = $resim($koy($y ?? Gorsel::kapak(['yazi' => $c['kapak'] ?: $c['baslik'], 'vurgu' => (string) ($c['kapak_vurgu'] ?? ''), 'alt' => (string) ($c['kapak_alt'] ?? '') ?: mb_substr($f->title, 0, 34), 'simge' => $c['simge'], 'cihaz' => (string) ($c['cihaz'] ?? 'telefon'), 'adim' => $ilkAdim, 'ozellik' => $c['ozellikler'] ?? []], $r), "$slug.webp"), $c['baslik']);
 			$sade = fn($x) => trim(preg_replace(['~\{[BK]\d+\|?([^{}]*)\}~u', '~[*`]~'], ['$1', ''], (string) $x));
-			foreach (array_slice($c['anlatimlar'] ?? [], 0, 3) AS $n => $k)
+			// Resim sayısı konunun uzunluğuna göre: 200 kelimeye bir, en az 3, en çok 8
+			$cok = max(3, min(8, (int) round(count(preg_split('~\s+~u', Yazar::duzMetin($c))) / 200)));
+			foreach (array_slice($c['anlatimlar'] ?? [], 0, $cok) AS $n => $k)
 			{
-				$m = array_values(array_filter(array_map(fn($x) => array_map($sade, array_map('strval', $x)), $k['adimlar'] ?? []), fn($x) => $x['hedef'] !== '' && $x['aciklama'] !== ''));
-				if (count($m) < 2)
+				$m = array_values(array_filter(array_map(fn($x) => array_map($sade, array_map('strval', array_diff_key($x, ['satirlar' => 1]))) + ['satirlar' => array_map($sade, (array) ($x['satirlar'] ?? [])), 'ekran' => '', 'tur' => 'menu', 'hedef' => '', 'aciklama' => ''], $k['adimlar'] ?? []), fn($x) => $x['hedef'] !== '' && $x['aciklama'] !== ''));
+				if (!$m)
 				{
 					continue;
 				}
 				$s = max(1, min(count($c['bolumler']), (int) $k['bolum_sirasi']));
-				$ek['kartlar'][$s][] = $resim($koy(Gorsel::anlatim($sade($k['baslik']), $sade($k['vurgu'] ?? ''), $m, ($c['cihaz'] ?? '') === 'bilgisayar', $r + 3 * ($n + 1)), $slug . '-anlatim-' . ($n + 1) . '.webp'), $sade($k['baslik']));
+				$ek['kartlar'][$s][] = $resim($koy(Ekran::dizi($sade($k['baslik']), $m, array_map(fn($x) => array_map($sade, array_map('strval', (array) $x)), (array) ($k['notlar'] ?? [])), ($c['cihaz'] ?? '') === 'bilgisayar', $r), $slug . '-anlatim-' . ($n + 1) . '.webp'), $sade($k['baslik']));
 			}
 			foreach (array_slice($c['kartlar'], 0, 1) AS $n => $k)
 			{
@@ -513,7 +512,8 @@ class Islem
 				if ($d && !isset($gorulen[$d['depo']]) && count($gorulen) < 2)
 				{
 					$gorulen[$d['depo']] = 1;
-					$ek['dosyalar'][] = '[B]' . strtr($d['ad'], ['[' => '(', ']' => ')']) . "[/B] · sürüm $d[surum] · lisans $d[lisans] · [URL='$d[adres]']resmî indirme sayfası[/URL]" . ($d['yol'] !== '' ? "\n[ATTACH]" . $koy($d['yol'], $d['ad']) . '[/ATTACH]' : ' (cihazınıza uygun dosyayı seçin)');
+					$bilgi = '[B]' . strtr($d['ad'], ['[' => '(', ']' => ')']) . "[/B] · sürüm $d[surum]" . ($d['boyut'] !== '' ? " · $d[boyut]" : '') . " · lisans $d[lisans]";
+					$ek['dosyalar'][] = $d['yol'] !== '' ? $bilgi . "\n[ATTACH]" . $koy($d['yol'], $d['ad']) . '[/ATTACH]' : $bilgi . "\n" . Dosya::kutu($d['ad'], $d['adres'], 'Cihazınıza uygun dosyayı seçin.');
 				}
 			}
 		}
@@ -526,21 +526,38 @@ class Islem
 			$ek['kaynak'] = "[SIZE=2]Yararlanılan kaynak: [URL='" . str_replace(["'", '[', ']'], ['%27', '%5B', '%5D'], $is['adres']) . "']" . preg_replace('~^www\.~', '', parse_url($is['adres'], PHP_URL_HOST)) . '[/URL][/SIZE]';
 		}
 		$mesaj = (new Yazar($v['kaynak']['baglanti'], $v['ic'] ?? []))->kod($c, $ek);
-		$konu = \XF::asVisitor($u, function () use ($f, $u, $c, $mesaj, $onek, $hash)
+		$konu = self::konuAc($f, $u, $c['baslik'], $mesaj, $onek, $hash, $c['etiketler']);
+		\XF::db()->update('xf_tb_bot_is', ['thread_id' => $konu->thread_id], 'is_id = ?', $is['is_id']);
+		self::onayBildirimiSil((int) $is['is_id']);
+		\XF::repository(UserAlertRepository::class)->alert($u, $u->user_id, $u->username, 'thread', $konu->thread_id, 'tb_bot_yayin', ['is_id' => (int) $is['is_id']]);
+		self::yorumlat($konu->thread_id);
+		return ['asama' => 'yayinda', 'thread_id' => $konu->thread_id];
+	}
+
+	/** Dosyayı açılacak konuya ek yapan işlev: (yol, ad) => ek numarası */
+	public static function ekleyici(User $u, string $hash): \Closure
+	{
+		$islem = \XF::repository('XF:Attachment')->getAttachmentHandler('post');
+		return fn(string $yol, string $ad): int => (int) \XF::service(PreparerService::class)->insertAttachment($islem, new FileWrapper($yol, $ad), $u, $hash)->attachment_id;
+	}
+
+	/** Konuyu yazarın adıyla açar */
+	public static function konuAc(Forum $f, User $u, string $baslik, string $mesaj, int $onek, string $hash, array $etiket)
+	{
+		return \XF::asVisitor($u, function () use ($f, $baslik, $mesaj, $onek, $hash, $etiket)
 		{
 			/** @var CreatorService $s */
 			$s = \XF::service(CreatorService::class, $f);
 			$s->setIsAutomated();
 			$s->setPerformValidations(false);
-			$s->setContent($c['baslik'], $mesaj);
+			$s->setContent($baslik, $mesaj);
 			$s->setPrefix($onek);
 			$s->logIp(false);
 			$s->setAttachmentHash($hash);
-			$s->logIp(false);
 			$s->setDiscussionState('visible');
 			$sinir = (int) (\XF::options()->tagLength['max'] ?? 0) ?: 60;
 			// Tek sözcüklü genel etiketler alınmaz; eksik kalırsa Tek Etiket başlıktan tamamlar
-			$s->setTags(array_slice(array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(strtr(trim($e, " #,"), [',' => ' ', 'I' => 'ı', 'İ' => 'i'])), $c['etiketler']), fn($e) => mb_strlen($e) > 6 && mb_strlen($e) <= $sinir && preg_match('~\S\s+\S~u', $e)))), 0, 5));
+			$s->setTags(array_slice(array_values(array_unique(array_filter(array_map(fn($e) => mb_strtolower(strtr(trim($e, " #,"), [',' => ' ', 'I' => 'ı', 'İ' => 'i'])), $etiket), fn($e) => mb_strlen($e) > 6 && mb_strlen($e) <= $sinir && preg_match('~\S\s+\S~u', $e)))), 0, 5));
 			if (!$s->validate($hata))
 			{
 				throw new \RuntimeException(implode(' ', array_map('strval', $hata)));
@@ -549,12 +566,6 @@ class Islem
 			$s->sendNotifications();
 			return $k;
 		});
-		\XF::db()->update('xf_tb_bot_is', ['thread_id' => $konu->thread_id], 'is_id = ?', $is['is_id']);
-		self::onayBildirimiSil((int) $is['is_id']);
-		\XF::repository(UserAlertRepository::class)->alert($u, $u->user_id, $u->username, 'thread', $konu->thread_id, 'tb_bot_yayin', ['is_id' => (int) $is['is_id']]);
-		\TekBilgin\Bot\Paylasim::enqueue($konu->thread_id);
-		self::yorumlat($konu->thread_id);
-		return ['asama' => 'yayinda', 'thread_id' => $konu->thread_id];
 	}
 
 	/** Tek Asistan kuruluysa yeni konunun altına hemen bilgi yorumu yazar; aksaması yayını bozmaz */

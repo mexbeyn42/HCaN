@@ -123,6 +123,7 @@ class Listener
 		$templater->addFunction('tb_cihaz', fn($t, &$escape, $uye) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::bul((int) $uye), []));
 		$templater->addFunction('tb_cihaz_son', fn($t, &$escape, $uye) => $dene(fn() => empty(\XF::options()->tbCihazSon) ? [] : Cihaz::son($uye), []));
 		$templater->addFunction('tb_cevrim', fn($t, &$escape, $s) => $dene(fn() => empty(\XF::options()->tbCihaz) ? $s : Cihaz::cevrim((array) $s), $s));
+		$templater->addFunction('tb_robotlar', fn($t, &$escape) => $dene(fn() => Cihaz::robotlar(), []));
 		$templater->addFunction('tb_cihazlar', fn($t, &$escape) => $dene(fn() => empty(\XF::options()->tbCihaz) ? [] : Cihaz::toplam(), []));
 		$templater->addFunction('tb_uye_bilgi', fn($t, &$escape, $u) => $dene(fn() => Uye::bilgi($u), []));
 		$templater->addFunction('tb_yildiz', fn($t, &$escape, $uye) => $dene(fn() => Uye::yildiz((int) $uye), false));

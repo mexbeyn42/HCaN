@@ -7,7 +7,7 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 	add_image_size( 'tkb-450', 450 );
 	add_image_size( 'tkb-850', 850 );
 	register_nav_menus( array( 'serit' => 'Alt bölüm ızgarası', 'yan' => 'Yan menü' ) );
@@ -97,7 +97,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles', 'dashicons' ) as $s ) {
 		if ( ! is_user_logged_in() || 'dashicons' !== $s ) { wp_dequeue_style( $s ); }
 	}
-	if ( ! is_singular() || ! comments_open() ) { wp_dequeue_script( 'comment-reply' ); }
+	wp_dequeue_script( 'comment-reply' );
 }, 100 );
 
 /* ---------- Biçim ve betik ---------- */

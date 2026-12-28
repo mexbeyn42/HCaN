@@ -19,6 +19,7 @@ class ApproverService extends XFCP_ApproverService
 		if ($bot && $s)
 		{
 			\XF::db()->update('xf_tb_bot_is', ['asama' => 'yayinda'], 'is_id = ?', $bot);
+			\TekBilgin\Bot\Paylasim::yeni($t);
 		}
 		return $s;
 	}

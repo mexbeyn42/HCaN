@@ -27,7 +27,6 @@ echo tkb_iz();
 <?php echo tkb_reklam( 'coklu', 'yazialt' ); ?>
 <?php $say = (int) tkb_ayar( 'benzer' ); if ( $ben && $say ) : ?><section class="tbk"><div class="tbk-b"><h2>Benzer yazılar</h2></div><?php echo tkb_liste( array_slice( array_slice( $ben, 1 ) ?: $ben, 0, $say ), true, false ); ?></section><?php endif; ?>
 <?php $e = get_the_tags(); if ( $e ) : ?><details class="tbt"><summary><h2><?php echo tkb_simge( 'etiket' ); ?>Anahtar kelimeler</h2><span class="tbt-k" aria-hidden="true"></span></summary><div class="tbt-l"><?php foreach ( array_slice( $e, 0, 12 ) as $t ) : ?><a href="<?php echo esc_url( get_tag_link( $t ) ); ?>"><?php echo esc_html( $t->name ); ?></a><?php endforeach; ?></div></details><?php endif; ?>
-<?php if ( comments_open() || get_comments_number() ) { comments_template(); } ?>
 </div>
 <?php tkb_yan(); ?>
 </div>

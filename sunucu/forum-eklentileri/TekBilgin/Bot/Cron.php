@@ -17,6 +17,10 @@ class Cron
 			\XF::app()->jobManager()->enqueueUnique('tbBot', Job\Hazirla::class, ['dilim' => $d], false);
 			return;
 		}
+		if (!empty($o->tbKbAcik) && Medya::bekliyor())
+		{
+			\XF::app()->jobManager()->enqueueUnique('tbBotMedya', Job\Medya::class, [], false);
+		}
 		if ($db->fetchOne("SELECT 1 FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'yayinla') AND sonraki <= ? LIMIT 1", \XF::$time))
 		{
 			\XF::app()->jobManager()->enqueueUnique('tbBot', Job\Hazirla::class, [], false);

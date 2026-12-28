@@ -45,7 +45,7 @@ class Dosya
 		}
 		if ($proje && !empty($s['assets']) && ($esit !== 1 || $sec[1]['size'] > $sinir))
 		{
-			return ['yol' => '', 'ad' => (string) $d['name'], 'depo' => $depo, 'surum' => (string) $s['tag_name'], 'lisans' => $lisans, 'adres' => $d['html_url'] . '/releases'];
+			return ['yol' => '', 'ad' => (string) $d['name'], 'depo' => $depo, 'surum' => (string) $s['tag_name'], 'lisans' => $lisans, 'adres' => $d['html_url'] . '/releases', 'boyut' => ''];
 		}
 		if (!$sec)
 		{
@@ -57,6 +57,13 @@ class Dosya
 		{
 			return null;
 		}
-		return ['yol' => $yol, 'ad' => $sec[1]['name'], 'depo' => $depo, 'surum' => (string) $s['tag_name'], 'lisans' => $lisans, 'adres' => $d['html_url'] . '/releases'];
+		return ['yol' => $yol, 'ad' => $sec[1]['name'], 'depo' => $depo, 'surum' => (string) $s['tag_name'], 'lisans' => $lisans, 'adres' => $d['html_url'] . '/releases', 'boyut' => number_format(filesize($yol) / 1048576, 1, ',', '.') . ' MB'];
+	}
+
+	/** İndirme bağlantısı: düz yazıda kaybolmasın diye açılır kutuda, kalın */
+	public static function kutu(string $ad, string $adres, string $ek = ''): string
+	{
+		$ad = strtr($ad, ['[' => '(', ']' => ')', '"' => '', "'" => '’']);
+		return "[SPOILER=\"İndirme bağlantısı: $ad\"][B][URL='" . str_replace(["'", '[', ']', ' '], ['%27', '%5B', '%5D', '%20'], $adres) . "']{$ad} indir[/URL][/B]" . ($ek !== '' ? "\n$ek" : '') . '[/SPOILER]';
 	}
 }

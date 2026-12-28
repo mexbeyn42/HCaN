@@ -17,7 +17,7 @@
     <relation group_id="tbTema" display_order="40"/>
   </option>
   <option option_id="tbPaylasResim" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>https://www.tkbilgin.com/wp-content/uploads/2026/12/tekbilgin-kapak.webp</default_value>
+    <default_value>https://www.tkbilgin.com/wp-content/uploads/2026/12/tekbilgin-kapak-2.webp</default_value>
     <relation group_id="tbTema" display_order="50"/>
   </option>
   <option option_id="tbPaylasEn" edit_format="spinbox" data_type="unsigned_integer" advanced="0">

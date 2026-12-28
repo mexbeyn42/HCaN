@@ -52,6 +52,21 @@ class Gonderici
 		return !empty($j['ok']) ? [true, 'gönderildi'] : [false, mb_substr($j['description'] ?? "HTTP $k", 0, 150)];
 	}
 
+	/** Tumblr bağlantı gönderisi, OAuth 1 imzasıyla */
+	protected static function tumblr(array $a, Thread $t, array $m): array
+	{
+		$a = array_map('trim', $a);
+		$url = 'https://api.tumblr.com/v2/blog/' . rawurlencode(preg_replace('~^https?://|/.*$~', '', $a['blog'] ?? '')) . '/post';
+		$g = ['type' => 'link', 'url' => $m['url'], 'title' => $m['baslik'], 'description' => $m['ozet'], 'tags' => implode(',', array_map(fn($x) => ltrim($x, '#'), $m['etiket']))];
+		$o = ['oauth_consumer_key' => $a['ck'] ?? '', 'oauth_nonce' => bin2hex(random_bytes(12)), 'oauth_signature_method' => 'HMAC-SHA1', 'oauth_timestamp' => (string) time(), 'oauth_token' => $a['jeton'] ?? '', 'oauth_version' => '1.0'];
+		$p = $g + $o;
+		ksort($p);
+		$imza = 'POST&' . rawurlencode($url) . '&' . rawurlencode(http_build_query($p, '', '&', PHP_QUERY_RFC3986));
+		$o['oauth_signature'] = base64_encode(hash_hmac('sha1', $imza, rawurlencode($a['cs'] ?? '') . '&' . rawurlencode($a['js'] ?? ''), true));
+		[$k, $b] = self::istek('POST', $url, ['form_params' => $g, 'headers' => ['Authorization' => 'OAuth ' . implode(', ', array_map(fn($x, $y) => $x . '="' . rawurlencode($y) . '"', array_keys($o), $o))]]);
+		return $k === 201 || $k === 200 ? [true, 'gönderildi'] : [false, mb_substr(json_decode($b, true)['errors'][0]['detail'] ?? "HTTP $k", 0, 150)];
+	}
+
 	protected static function discord(array $a, Thread $t, array $m): array
 	{
 		[$k, $b] = self::istek('POST', trim($a['webhook'] ?? ''), ['json' => ['content' => $m['baslik'] . "\n" . $m['url'], 'embeds' => [['title' => $m['baslik'], 'description' => $m['ozet'], 'url' => $m['url']]]]]);

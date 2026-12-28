@@ -110,4 +110,3 @@ function tkb_paylas( $adres, $ad ) {
 }
 
 // Yorum formu: internet sitesi alanı yok (yalnız istenmeyen bağlantı çekiyordu).
-add_filter( 'comment_form_default_fields', function ( $a ) { unset( $a['url'] ); return $a; } );

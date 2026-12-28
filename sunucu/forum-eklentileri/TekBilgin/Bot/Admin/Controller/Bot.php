@@ -354,7 +354,7 @@ class Bot extends AbstractController
 		$konular = [];
 		foreach ($this->finder('XF:Thread')->with(['Forum', 'Forum.Node', 'FirstPost'])->where('discussion_state', 'visible')->where('discussion_type', '<>', 'redirect')->order('post_date', 'desc')->limit(25)->fetch() AS $t)
 		{
-			if (count($konular) < 12 && \XF::asVisitor($misafir, fn() => $t->canView()))
+			if (count($konular) < 6 && \XF::asVisitor($misafir, fn() => $t->canView()))
 			{
 				$konular[] = ['t' => $t] + \TekBilgin\Bot\Paylasim::dokun($t);
 			}

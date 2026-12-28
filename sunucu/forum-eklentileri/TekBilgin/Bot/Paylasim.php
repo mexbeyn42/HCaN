@@ -16,23 +16,39 @@ class Paylasim
 		'telegram' => ['Telegram grubu ya da kanalı', ['jeton' => 'Bot anahtarı', 'kanal' => 'Grup ya da kanal (boş bırakırsanız kendisi bulur)'], 'Telegram’da @BotFather’a /newbot yazın, verdiği anahtarı buraya yapıştırın. Sonra botu grubunuza ekleyip yönetici yapın ve gruba bir mesaj yazın.'],
 		'bluesky' => ['Bluesky', ['kullanici' => 'Kullanıcı adı (ornek.bsky.social)', 'sifre' => 'Uygulama şifresi'], 'Bluesky’da Ayarlar, Gizlilik ve güvenlik, Uygulama şifreleri bölümünden bir şifre alın. Asıl şifrenizi yazmayın.'],
 		'mastodon' => ['Mastodon', ['sunucu' => 'Sunucu (https://mastodon.social)', 'jeton' => 'Erişim anahtarı'], 'Mastodon’da Tercihler, Geliştirme bölümünden yeni uygulama açıp erişim anahtarını alın.'],
+		'tumblr' => ['Tumblr', ['blog' => 'Blog adı (ornek.tumblr.com)', 'ck' => 'Consumer Key', 'cs' => 'Consumer Secret', 'jeton' => 'Token', 'js' => 'Token Secret'], 'tumblr.com/oauth/apps sayfasında ücretsiz bir uygulama kaydedin. Sonra api.tumblr.com/console adresinde “Allow” deyince dört anahtar birlikte görünür.'],
 		'discord' => ['Discord kanalı', ['webhook' => 'Webhook adresi'], 'Discord’da kanal ayarları, Entegrasyonlar, Webhook bölümünden adresi kopyalayın.'],
 	];
 
-	/** Tek dokunuşla paylaşım bağlantıları: ağın kendi paylaşım penceresi, metni hazır açılır */
+	/** Dışarıdan paylaşıma izin vermeyen ağlar: kendi paylaşım penceresi, metni hazır açılır */
 	public const DOKUN = [
-		'WhatsApp' => 'https://wa.me/?text={mu}', 'Facebook' => 'https://www.facebook.com/sharer/sharer.php?u={u}', 'Telegram' => 'https://t.me/share/url?url={u}&text={b}',
-		'X' => 'https://x.com/intent/post?text={b}&url={u}', 'Threads' => 'https://www.threads.net/intent/post?text={mu}', 'Pinterest' => 'https://www.pinterest.com/pin/create/button/?url={u}&media={r}&description={b}',
-		'LinkedIn' => 'https://www.linkedin.com/sharing/share-offsite/?url={u}', 'Tumblr' => 'https://www.tumblr.com/widgets/share/tool?canonicalUrl={u}&title={b}', 'Bluesky' => 'https://bsky.app/intent/compose?text={mu}',
-		'MeWe' => 'https://mewe.com/share?link={u}', 'Mix' => 'https://mix.com/add?url={u}', 'Reddit' => 'https://www.reddit.com/submit?url={u}&title={b}', 'Flipboard' => 'https://share.flipboard.com/bookmarklet/popout?v=2&title={b}&url={u}', 'VK' => 'https://vk.com/share.php?url={u}&title={b}',
+		'WhatsApp' => 'https://wa.me/?text={mu}', 'Facebook grupları' => 'https://www.facebook.com/sharer/sharer.php?u={u}', 'Reddit' => 'https://www.reddit.com/submit?url={u}&title={b}', 'Flipboard' => 'https://share.flipboard.com/bookmarklet/popout?v=2&title={b}&url={u}',
+		'MeWe' => 'https://mewe.com/share?link={u}', 'Mix' => 'https://mix.com/add?url={u}', 'VK' => 'https://vk.com/share.php?url={u}&title={b}',
 	];
 
 	public static function dokun(Thread $t): array
 	{
 		$u = \XF::app()->router('public')->buildLink('canonical:threads', $t);
-		$r = $t->FirstPost && $t->FirstPost->Attachments ? $t->FirstPost->Attachments->filter(fn($a) => $a->Data && $a->Data->width > 200)->first() : null;
-		$d = ['{mu}' => rawurlencode($t->title . "\n" . $u), '{u}' => rawurlencode($u), '{b}' => rawurlencode($t->title), '{r}' => $r ? rawurlencode(\XF::app()->router('public')->buildLink('canonical:attachments', $r)) : ''];
+		$d = ['{mu}' => rawurlencode($t->title . "\n" . $u), '{u}' => rawurlencode($u), '{b}' => rawurlencode($t->title)];
 		return ['url' => $u, 'l' => array_map(fn($x) => strtr($x, $d), self::DOKUN)];
+	}
+
+	/** Yeni konu: yalnız sitenin kendi yazarının, ziyaretçiye açık konusu paylaşılır; üye konuları gitmez */
+	public static function yeni(Thread $t): void
+	{
+		try
+		{
+			$y = Islem::yazarKullanici();
+			if ($y && $t->user_id === $y->user_id && $t->discussion_state === 'visible' && !empty(\XF::options()->tbKbPaylas)
+				&& \XF::asVisitor(\XF::repository('XF:User')->getGuestUser(), fn() => $t->canView()))
+			{
+				self::enqueue($t->thread_id);
+			}
+		}
+		catch (\Throwable $e)
+		{
+			\XF::logException($e, false, 'Sosyal medya: ');
+		}
 	}
 
 	public static function enqueue(int $threadId): void
@@ -66,7 +82,7 @@ class Paylasim
 		$ozet = '';
 		if ($t->FirstPost)
 		{
-			$ozet = Oku::duz(\XF::app()->bbCode()->render($t->FirstPost->message, 'html', 'post', $t->FirstPost));
+			$ozet = Oku::duz(\XF::app()->bbCode()->render(preg_replace('~\[ATTACH\b.*?\[/ATTACH\]~is', '', $t->FirstPost->message), 'html', 'post', $t->FirstPost));
 			$ozet = self::kisalt($ozet, 200);
 		}
 		$etiket = [];
