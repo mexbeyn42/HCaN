@@ -47,7 +47,7 @@ s, n = re.subn(r'\{href_matches:"/\*"\},\{not:\{href_matches:\[.*?\]\}\}', '''{h
 t['tb_kisisel.html'] = s
 s, n = re.subn(r'<a class="tba-o".*?</a>', '''<a class="tba-o" href="{{ link('index') }}"><xf:if is="property('publicLogoUrl')"><img src="{{ base_url(property('publicLogoUrl')) }}" height="44" alt="{$xf.options.boardTitle}" loading="lazy" /><xf:else />{$xf.options.boardTitle}</xf:if></a>''', t['tb_alt.html'], flags=re.S); assert n == 1
 t['tb_alt.html'] = s.replace('aria-label="Tek Bilgin {$x.ad}"', 'aria-label="{$x.ad}"')
-de('tb_tema.less', '/forum/js/tekbilgin/asistan.svg?v=2', "{{ base_url('js/tekbilgin/asistan.svg?v=2') }}")
+de('tb_tema.less', '/forum/js/tekbilgin/asistan.svg?v=3', "{{ base_url('js/tekbilgin/asistan.svg?v=3') }}")
 s = t['tb_govde.less']; s, n = re.subn(r'\n\.p-nav \.p-nav-smallLogo a\{position:relative;display:block;width:82px.*?(?=\n\n\.p-nav \.p-nav-menuTrigger\{)', '\n.p-nav .p-nav-smallLogo img{display:block;width:auto;height:30px;max-width:150px}', s, flags=re.S); assert n == 1
 s, n = re.subn(r'\.p-nav \.p-nav-smallLogo a\{width:74px;height:25px\}', '', s); assert n == 1; t['tb_govde.less'] = s
 de('tb_uye.html', 'title="Tek Bilgin yıldızı" aria-label="Tek Bilgin yıldızı"', 'title="Yönetim yıldızı" aria-label="Yönetim yıldızı"')

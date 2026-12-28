@@ -297,7 +297,6 @@ summary.tbs-alt { padding-bottom: 8px; cursor: pointer; }
 .tbs-not { margin: 0; padding: 7px 4px 0; color: #44566a; font-size: 12px; line-height: 1.45; }
 @media (max-width: 480px) { .tbs-izgara { gap: 5px; } .tbs-izgara:not(.uc) .tbs-kart { padding: 7px 6px 6px; font-size: 12px; } .tbs-izgara:not(.uc) .tbs-kart > b { font-size: 16px; } .tbs-kart > small { font-size: 11px; } }
 @media (max-width: 339px) { .tbs-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .tbs-canli::before, .tbs-oyna svg { animation: none; } }
 </style>
 <div class="block" id="sunucu-durumu"><div class="block-container">
 	<div class="block-body block-row tb-sunucu">

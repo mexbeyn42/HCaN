@@ -144,7 +144,7 @@ html[data-variation="alternate"] { .username[data-user-id="2987"], .username[dat
 .avatar--xxs[data-user-id="2987"]:after, .avatar--xs[data-user-id="2987"]:after { display: none; }
 .avatar--m[data-user-id="2987"]:after, .avatar--l[data-user-id="2987"]:after, .avatar--o[data-user-id="2987"]:after { content: "Seviye " var(--tbas, ""); right: 0; border-radius: 0; font-size: 12px; line-height: 20px; }
 // Avatarı yalnız büyük boyda (konu içi, profil) göz kırpar, konuşur; listelerde durağandır, telefon yorulmaz
-.avatar--m[data-user-id="2987"] img, .avatar--l[data-user-id="2987"] img, .avatar--o[data-user-id="2987"] img { content: url("/forum/js/tekbilgin/asistan.svg?v=2"); }
+.avatar--m[data-user-id="2987"] img, .avatar--l[data-user-id="2987"] img, .avatar--o[data-user-id="2987"] img { content: url("/forum/js/tekbilgin/asistan.svg?v=3"); }
 // Nick sabit genişlikte: sonraki simge ve sayılar her satırda alt alta aynı hizada
 .tbk-b { > .username { flex: 0 0 84px; } > .tbk-g { flex: 0 0 44px; } > .tbk-c { flex: 0 0 34px; } }
 @media (max-width: 650px) { .structItem--thread .structItem-parts { > li.tbl-u { flex: 0 0 104px; min-width: 0; .username { max-width: 100%; } } > li.tbl-u + li.tbl-s { flex: 0 0 46px; } > li.tbl-s + li.tbl-s { flex: 0 0 44px; white-space: nowrap; } } }
@@ -176,7 +176,7 @@ html[data-template] .p-body-header { position: relative; overflow: hidden; displ
 .p-body-header .p-description { margin: 3px 0 0; font-size: 12px; line-height: 17px; }
 <xf:if is="property('tbGuc')">
 .p-body-header:after { content: ""; position: absolute; right: 8px; top: 0; bottom: 0; width: 26px; height: 26px; margin: auto 0; background: #1f8fd6; opacity: .14; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 2v10'/%3E%3Cpath d='M18.4 6.6a9 9 0 1 1-12.77.04' /%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 2v10'/%3E%3Cpath d='M18.4 6.6a9 9 0 1 1-12.77.04' /%3E%3C/svg%3E") center / contain no-repeat; }
-@media (prefers-reduced-motion: no-preference) { .p-body-header:after { animation: tbGuc 12s ease-in-out infinite; } }
+html:not([data-hareket=az]) { .p-body-header:after { animation: tbGuc 12s ease-in-out infinite; } }
 </xf:if>
 @keyframes tbGuc { 0%, 62%, 100% { transform: none; background: #1f8fd6; opacity: .14; } 70% { transform: translateX(-10px) rotate(-22deg); background: #14a0ea; opacity: .85; } 82% { transform: translateX(-10px) rotate(180deg); background: #e02b3c; opacity: .85; } 92% { transform: translateX(-4px) rotate(360deg); background: #3d444d; opacity: .5; } 99.9% { transform: rotate(360deg); background: #1f8fd6; opacity: .14; } }
 <xf:if is="property('tbTekSatir')">
@@ -437,7 +437,6 @@ button.p-navEl-splitTrigger, button.offCanvasMenu-closer { appearance: none; bor
 	&:after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #93c572; opacity: 0; pointer-events: none; animation: tb-cevrimici 2.8s ease-out infinite; }
 }
 @keyframes tb-cevrimici { 0% { transform: scale(1); opacity: .65; } 60%, 100% { transform: scale(2.3); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .message .message-avatar-online:after { animation: none !important; } }
 // Profil resmi büyük açılır; küçük kalmış resim de ekrana göre büyür
 .tbfo { max-width: none; padding: 0; border: 0; background: none; outline: 0; &::backdrop { background: rgba(8,12,20,.86); } button { display: block; padding: 0; border: 0; outline: 0; background: none; color: #fff; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; } img { display: block; width: ~"min(92vw, 80vh, 480px)"; height: auto; border-radius: 8px; background: #fff; } span { display: block; padding: 10px 4px 0; text-align: center; overflow-wrap: anywhere; } }
 // Alıntı 28 satırı geçerse daralır. Bağlantı 28. satırın hizasındadır; kısa alıntıda kutunun dışında kaldığı için hiç görünmez
@@ -494,3 +493,4 @@ html[data-simge=yok] .message-userDetails .tbys { display: none; }
 html[data-template="forum_post_thread"] { .p-body-inner { padding-bottom: 8px; } .p-body-pageContent > :last-child, .p-body-pageContent .block:last-child { margin-bottom: 0; } }
 // Konu sayfası: bloklar arası boşluk dar
 html[data-template="thread_view"], html[data-template^="thread_view"] { .p-body-pageContent { .block { margin-bottom: 6px; } .block--messages { margin-bottom: 4px; } .block--messages > .block-outer--after { padding-top: 3px; } .tbt { margin-top: 6px; } } .p-body-inner { padding-bottom: 6px; } .js-quickReply { margin-top: 0; } }
+html[data-hareket=az] .message .message-avatar .message-avatar-online:after { animation: none !important; }

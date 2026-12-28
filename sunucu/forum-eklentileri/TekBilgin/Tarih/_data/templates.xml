@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_tarih" version_id="1010470" version_string="1.1.4"><![CDATA[<xf:macro id="kutu" arg-yer="">
+  <template type="public" title="tb_tarih" version_id="1010570" version_string="1.1.5"><![CDATA[<xf:macro id="kutu" arg-yer="">
 <xf:if is="$xf.reply.template == 'forum_list'"><xf:set var="$b" value="{{ tb_tarih($yer) }}" /></xf:if>
 <xf:if is="$b.konu">
 <xf:css src="tb_tarih.less" />
@@ -15,7 +15,7 @@
 </xf:if>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_tarih.less" version_id="1010470" version_string="1.1.4"><![CDATA[// Ana sayfadaki "Tarihte Bugün Ne Oldu?" barı. Olaylar sırayla döner; betik yok, boyu sabit
+  <template type="public" title="tb_tarih.less" version_id="1010570" version_string="1.1.5"><![CDATA[// Ana sayfadaki "Tarihte Bugün Ne Oldu?" barı. Olaylar sırayla döner; betik yok, boyu sabit
 .tbgun {
 	display: flex; align-items: center; gap: 12px; min-height: 64px; margin-bottom: 8px; padding: 8px 12px 8px 8px; box-sizing: border-box; overflow: hidden;
 	color: #fff; background: linear-gradient(100deg, #174a86, #0c2348 62%, #7d0d20); border-left: 4px solid #ffc20e; border-radius: @xf-blockBorderRadius; box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
@@ -46,7 +46,7 @@
 @keyframes tbgun3 { 0% { opacity: 0; transform: translateY(6px); } 2.0%, 31.3% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-6px); } }
 @keyframes tbgun4 { 0% { opacity: 0; transform: translateY(6px); } 1.5%, 23.5% { opacity: 1; transform: none; } 25.0%, 100% { opacity: 0; transform: translateY(-6px); } }
 @keyframes tbgun5 { 0% { opacity: 0; transform: translateY(6px); } 1.2%, 18.8% { opacity: 1; transform: none; } 20.0%, 100% { opacity: 0; transform: translateY(-6px); } }
-@media (prefers-reduced-motion: no-preference) {
+html:not([data-hareket=az]) {
 	.tbgun--2 .tbgun-o { opacity: 0; animation: tbgun2 12s linear infinite both; }
 	.tbgun--2 .tbgun-o:nth-child(2) { animation-delay: 6s; }
 	.tbgun--3 .tbgun-o { opacity: 0; animation: tbgun3 18s linear infinite both; }
@@ -64,7 +64,7 @@
 	.tbgun:hover .tbgun-o, .tbgun:focus-visible .tbgun-o { animation-play-state: paused; }
 }
 ]]></template>
-  <template type="admin" title="tb_tarih_yonet" version_id="1010470" version_string="1.1.4"><![CDATA[<xf:title>Tarihte Bugün</xf:title>
+  <template type="admin" title="tb_tarih_yonet" version_id="1010570" version_string="1.1.5"><![CDATA[<xf:title>Tarihte Bugün</xf:title>
 <xf:pageaction>
 	<div class="buttonGroup">
 		<xf:button href="{{ link('options/groups', {'group_id': 'tbTarih'}) }}" icon="cog">Ayarlar</xf:button>

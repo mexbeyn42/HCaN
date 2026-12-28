@@ -12,7 +12,8 @@
 <xf:if is="!property('tbOnSimge')">.xgt_onek_tasarim:before, .userBanner.tbo:before { display: none !important; } .xgt_onek_tasarim, .userBanner.tbo { padding: 0 7px; }</xf:if>
 <xf:if is="property('tbOnTek') && property('tbOnSimge')">@media (max-width: 650px) { .structItem .xgt_onek_tasarim[class*=":"] { gap: 0; padding: 0 5px; font-size: 0; } }</xf:if>
 <xf:if is="property('tbOynat')">
-@media (prefers-reduced-motion: no-preference) {
+// Hareketi Windows/telefon ayarı değil, kişiselleştirme panelindeki "Hareketler" düğmesi kapatır
+html:not([data-hareket=az]) {
 	.xgt_onek_tasarim:before, .userBanner.tbo:before { animation: var(--h, tbo-{{ property('tbOnHareket') ?: 'salla' }}) {{ property('tbOnSure') / 10 }}s ease-in-out {{ property('tbOnSurekli') ? 'infinite' : '2' }}; }
 	.p-title-value .xgt_onek_tasarim:before, .message-userDetails .tbo:before, .memberHeader-banners .tbo:before { animation-duration: {{ property('tbOnSure') / 6 }}s; animation-iteration-count: infinite; }
 	a:hover > .xgt_onek_tasarim:before, .structItem:hover .xgt_onek_tasarim:before { animation: var(--h, tbo-{{ property('tbOnHareket') ?: 'salla' }}) 1s ease-in-out infinite; }

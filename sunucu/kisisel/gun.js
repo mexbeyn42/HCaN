@@ -52,7 +52,7 @@ function kur() {
 .tg-a .tg-t{animation:tg-t 5s 1.500s}.p-nav .p-nav-smallLogo .tg-a.tg-a:before,.p-nav .p-nav-smallLogo .tg-a.tg-a:after{animation:tg-l 5s 1.500s}.tb-logo.tg-a>i{animation:tg-l 5s 1.500s}
 @keyframes tg-t{0%,100%{opacity:0;transform:scale(.8)}10%,90%{opacity:1;transform:none}}@keyframes tg-l{10%,90%{opacity:0}}
 ${matem ? ".p-nav .p-nav-smallLogo a:before,.p-nav .p-nav-smallLogo a:after,.tb-logo>i{filter:grayscale(1)!important}" : ""}
-html[data-sus=yok] .tb-gun{display:none}@media(prefers-reduced-motion:reduce){.tb-gun *,.tg-t{animation:none!important}}</style>`);
+html[data-sus=yok] .tb-gun{display:none}</style>`);
   l.insertAdjacentHTML("beforeend", `<svg class="tb-gun" viewBox="0 0 90 54" aria-hidden="true">${sus}</svg>${yaz ? `<span class="tg-t" aria-hidden="true"><span>${a1}</span><span>${a2}</span></span>` : ""}`);
   l.title = `${a1} ${a2}`; yaz && l.classList.add("tg-a");
 }

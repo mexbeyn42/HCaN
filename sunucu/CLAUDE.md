@@ -209,3 +209,5 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 
 - 28.12.2026 (78): Gövde `zoom` (.89) yüzünden üst menüden dar kalıyordu; `tb_govde.less` 901 px üstünde `.p-body-inner` genişliğini ve kenar boşluğunu ölçeğe böler, gövde logo ile sağ kutunun hizasındadır. Satış paketindeki Tema'da bu düzeltme henüz yok.
   Yan sütundaki arama motoru satırı (`.tbon-r`) 901 px üstünde kaydırmasız, ikişerli satırlarda (yalnız üyelere görünür; ziyaretçide biçim yüklenmez).
+
+- 28.12.2026 (79): HAREKETLER. Kullanıcının Windows'unda "Animasyon efektleri" kapalı olduğundan `prefers-reduced-motion` bütün simgeleri donduruyordu. Site sahibinin isteğiyle forum ve blogda bu koşul kaldırıldı; hareketi yalnız paneldeki "Hareketler: Kapalı" (`html[data-hareket=az]`) durdurur. Yeni harekette `prefers-reduced-motion` yerine `html:not([data-hareket=az])` kullan. Bilgin'de (`forum.css`, `yama.js`) koşul duruyor: orada kapatma düğmesi yok. Onek 1.4.1, Tarih 1.1.5, Kalkan 1.3.5. Satış zip'leri henüz eski.

@@ -29,7 +29,7 @@
 @keyframes tbgun3 { 0% { opacity: 0; transform: translateY(6px); } 2.0%, 31.3% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-6px); } }
 @keyframes tbgun4 { 0% { opacity: 0; transform: translateY(6px); } 1.5%, 23.5% { opacity: 1; transform: none; } 25.0%, 100% { opacity: 0; transform: translateY(-6px); } }
 @keyframes tbgun5 { 0% { opacity: 0; transform: translateY(6px); } 1.2%, 18.8% { opacity: 1; transform: none; } 20.0%, 100% { opacity: 0; transform: translateY(-6px); } }
-@media (prefers-reduced-motion: no-preference) {
+html:not([data-hareket=az]) {
 	.tbgun--2 .tbgun-o { opacity: 0; animation: tbgun2 12s linear infinite both; }
 	.tbgun--2 .tbgun-o:nth-child(2) { animation-delay: 6s; }
 	.tbgun--3 .tbgun-o { opacity: 0; animation: tbgun3 18s linear infinite both; }
