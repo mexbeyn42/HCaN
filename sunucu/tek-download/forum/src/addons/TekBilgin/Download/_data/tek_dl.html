@@ -34,7 +34,7 @@
 			<xf:else />
 				<a class="tekdl-indir" href="{$adres}" rel="nofollow"><svg aria-hidden="true"><use href="{$ikon}#k-indir"></use></svg>Giriş yapıp indir</a>
 			</xf:if>
-			<xf:if is="!$a.temp_hash AND $xf.visitor.hasPermission('general', 'tekDlIndirenler')">
+			<xf:if is="!$a.temp_hash AND $xf.visitor AND $xf.visitor.hasPermission('general', 'tekDlIndirenler')">
 				<a href="{{ link('attachments/indirenler', $a) }}" data-tekdl="{{ link('attachments/indirenler', $a, {'_xfResponseType': 'json'}) }}" aria-expanded="false" rel="nofollow"><svg aria-hidden="true"><use href="{$ikon}#k-kisi"></use></svg>İndirenler<svg class="tekdl-ac" aria-hidden="true"><use href="{$ikon}#k-asagi"></use></svg></a>
 			</xf:if>
 		</span>
