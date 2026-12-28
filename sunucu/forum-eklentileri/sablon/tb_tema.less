@@ -91,7 +91,7 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .node-description { display: block !important; margin: 1px 0 0; font-size: 13px; line-height: 1.4; }
 .tbb-a, .tbb-s, .tbk-y { list-style: none; margin: 0; padding: 0; }
 // Konu satırı: solda resim, sağda başlık; başlığın altında yazan, görüntüleme, yorum, tarih
-.tbk { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 9px; align-items: center; padding: 3px 0; text-align: left; }
+.tbk { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 9px; align-items: center; padding: 2px 0; text-align: left; }
 .tbk + .tbk { border-top: 1px solid rgba(120,130,150,.2); }
 .tbk > .avatar { display: block; width: 32px; height: 32px; }
 .tbk-m { min-width: 0; }
@@ -121,13 +121,16 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .block--category .node { position: relative; background: #f6f7f8; }
 <xf:if is="property('tbKatSerit')">.block--category .node:nth-child(even) { background: #ebecee; }</xf:if>
 .block--category .node + .node { border-top: 1px solid rgba(120,130,150,.18); }
-.node-body { display: grid; grid-template-columns: 58px minmax(0, 1fr) 57%; align-items: stretch; padding: 0; }
+.node-body { display: grid; grid-template-columns: 58px minmax(0, 1fr) 54%; align-items: stretch; padding: 0; }
 .node-icon { display: flex; align-items: center; justify-content: center; width: auto; padding: 0 !important; border-right: 1px solid rgba(120,130,150,.18); }
-.node-main { align-self: center; min-width: 0; padding: 9px 12px !important; }
+.node-main { align-self: center; min-width: 0; padding: 5px 4px 5px 12px !important; }
 .node-title { margin: 0; font-size: 16px !important; font-weight: 600 !important; line-height: 1.3; }
-.tbb-r { padding: 3px 12px; }
-.tbb-s { display: grid; grid-template-columns: minmax(0, 104px) minmax(0, 1fr); gap: 0 8px; margin-top: 7px; white-space: nowrap; font-size: 13px; line-height: 1.6; color: #62676e; b { color: #15181c; font-weight: 500; } }
+.tbb-r { align-self: center; padding: 1px 12px; }
+.tbb-s { display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1fr) minmax(max-content, 1.4fr); gap: 0 5px; margin-top: 3px; white-space: nowrap; font-size: 12.5px; line-height: 1.6; color: #62676e; b { color: #15181c; font-weight: 500; } }
 .tbb-a { display: grid; gap: 0; margin-top: 3px; font-size: 13px; a { display: block; padding: 3px 0; line-height: 20px; color: inherit; &:before { content: "{{ property('tbKatOk') }}"; margin-right: 9px; color: @xf-tbTuruncu; font-size: 18px; font-weight: 800; line-height: 1; } } }
+// En yeni üyeler: satırı tam dolduran kareler, geniş ekranda 4-4-4, telefonda 6-6
+.block[data-widget-key="enyeni"] .listHeap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0; > li { display: block; margin: 0; } .avatar { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; aspect-ratio: 1; } .avatar img { width: 100%; height: 100%; object-fit: cover; } }
+@media (min-width: 901px) { .block[data-widget-key="enyeni"] .listHeap { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 // Kategori toplamı: bölüm satırıyla aynı sütunlar
 .tbb-t { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; padding: 3px 0; border-top: 1px solid rgba(120,130,150,.35); background: #e6f1f9; font-size: 12px; &:before, &:after { display: none; } > span { display: flex; justify-content: center; .tbs { width: 16px; height: 16px; margin: 0; } } .tbb-s { grid-template-columns: 104px 130px minmax(0, 1fr); margin: 0; padding: 0 12px; b { font-weight: 600; } } }
 html[data-variation="alternate"] {
@@ -142,7 +145,8 @@ html[data-variation="alternate"] {
 	.node-body { grid-template-columns: 50px minmax(0, 1fr); }
 	.node-icon { padding-left: 5px !important; }
 	.tbb-t { grid-template-columns: 50px minmax(0, 1fr); > span { padding-left: 5px; } .tbb-s { padding-right: 4px; } }
-	.node-main { padding-right: 4px !important; }
+	.node-main { padding: 9px 4px 9px 12px !important; }
+	.tbb-s { margin-top: 7px; font-size: 13px; }
 	.tbb-r { grid-column: 1 / -1; padding: 0 12px; border-top: 1px solid rgba(120,130,150,.18); }
 	<xf:if is="!property('tbKonuMobil')">.tbb-r { display: none; }</xf:if>
 }
