@@ -93,6 +93,60 @@ class Veri
 		return ['saat' => $saat, 'n' => $v['n'], 'uye' => \XF::em()->findByIds('XF:User', $v['id'])->sortByList($v['id'])];
 	}
 
+	/** Ana sayfadaki üye sıralaması: her sekmede ilk altı üye (yapay zekâ üyesi hariç) ve bakan üyenin kendi sırası. */
+	public static function siralama(): array
+	{
+		$bot = trim((string) (\XF::options()->tbAsHesap ?? ''));
+		$bot = $bot === '' ? 0 : self::sakla('bot-' . md5($bot), 3600, fn() => (int) \XF::db()->fetchOne('SELECT user_id FROM xf_user WHERE username = ?', $bot));
+		$sart = "u.user_state = 'valid' AND u.is_banned = 0 AND u.user_id <> " . $bot;
+		$alan = ['mesaj' => 'message_count', 'tepki' => 'reaction_score', 'kupa' => 'trophy_points'];
+		$konu = "SELECT t.user_id, COUNT(*) AS n FROM xf_thread t INNER JOIN xf_user u ON u.user_id = t.user_id WHERE t.discussion_state = 'visible' AND t.discussion_type <> 'redirect' AND $sart GROUP BY t.user_id";
+		$v = self::sakla("sira-$bot", 900, function () use ($sart, $alan, $konu)
+		{
+			$l = [];
+			foreach ($alan AS $k => $a)
+			{
+				$l[$k] = \XF::db()->fetchPairs("SELECT u.user_id, u.$a FROM xf_user u WHERE $sart AND u.$a > 0 ORDER BY u.$a DESC, u.user_id LIMIT 6");
+			}
+			$l['konu'] = \XF::db()->fetchPairs("$konu ORDER BY n DESC, t.user_id LIMIT 6");
+			return $l;
+		});
+		$no = [];
+		foreach ($v AS $l)
+		{
+			$no += $l;
+		}
+		if (!$no)
+		{
+			return [];
+		}
+		$b = \XF::visitor();
+		$ben = $b->user_id && $b->user_id != $bot ? self::sakla("sira-$bot-{$b->user_id}", 900, function () use ($b, $sart, $alan, $konu)
+		{
+			$db = \XF::db();
+			$l = [];
+			foreach ($alan AS $k => $a)
+			{
+				$l[$k] = $b->$a > 0 ? ['n' => $b->$a, 's' => 1 + $db->fetchOne("SELECT COUNT(*) FROM xf_user u WHERE $sart AND u.$a > ?", $b->$a)] : [];
+			}
+			$n = (int) $db->fetchOne("SELECT COUNT(*) FROM xf_thread WHERE user_id = ? AND discussion_state = 'visible' AND discussion_type <> 'redirect'", $b->user_id);
+			$l['konu'] = $n ? ['n' => $n, 's' => 1 + $db->fetchOne("SELECT COUNT(*) FROM ($konu HAVING n > ?) x", $n)] : [];
+			return $l;
+		}) : [];
+		$uye = \XF::em()->findByIds('XF:User', array_keys($no));
+		$c = [];
+		foreach (['mesaj' => ['Mesaj', 'mesaj', 'most_messages'], 'tepki' => ['Tepki', 'tepki puanı', 'highest_reaction_score'], 'konu' => ['Konu', 'konu', ''], 'kupa' => ['Kupa', 'kupa puanı', 'most_points']] AS $k => $x)
+		{
+			$u = [];
+			foreach ($v[$k] AS $id => $n)
+			{
+				isset($uye[$id]) && $u[] = ['u' => $uye[$id], 'n' => (int) $n, 's' => count($u) + 1];
+			}
+			$u && $c[$k] = ['ad' => $x[0], 'birim' => $x[1], 'sayfa' => $x[2], 'ilk' => array_slice($u, 0, 3), 'kalan' => array_slice($u, 3), 'ben' => $ben[$k] ?? []];
+		}
+		return $c;
+	}
+
 	/** Kategori açık mı: üyenin son seçimi, yoksa ayardaki "başta kapalı" listesi. */
 	public static function katAcik(int $no, $tema): bool
 	{

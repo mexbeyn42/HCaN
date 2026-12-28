@@ -351,6 +351,10 @@ $1]]></replace>
     <find><![CDATA[#(p-nav-menuTrigger"[^>]*>\s*<i aria-hidden="true"></i>)#s]]></find>
     <replace><![CDATA[$1<xf:macro id="tb_tema_mod::rozet" />]]></replace>
   </modification>
+  <modification type="public" template="widget_member_stat" modification_key="tb_uye_sira" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#^(.*)$#s]]></find>
+    <replace><![CDATA[<xf:if is="$widget.key == 'uyeistatistikleri'"><xf:macro id="tb_cihaz::sira" arg-w="{$widget}" arg-baslik="{$title}" /><xf:else />$1</xf:if>]]></replace>
+  </modification>
   <modification type="public" template="widget_members_online" modification_key="tb_cihaz_kutu" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<div class="block" data-widget-section="onlineNow".*$#s]]></find>
     <replace><![CDATA[<xf:macro id="tb_cihaz::cevrim" arg-w="{$widget}" arg-baslik="{$title}" arg-o="{$online}" />]]></replace>
