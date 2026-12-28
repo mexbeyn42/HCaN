@@ -26,7 +26,6 @@
 :is(.ed-y,.ed-o,.yt) blockquote{margin:6px 0;padding:7px 10px;font-size:15px;background:var(--sky);border:1px solid var(--line);border-left:3px solid var(--vur)}:is(.ed-y,.ed-o,.yt) ul{margin:4px 0;padding-left:24px;list-style:disc}
 .yr-kirmizi{color:light-dark(#c62828,#ff8a80)}.yr-turuncu{color:light-dark(#c25a00,#ffb070)}.yr-yesil{color:light-dark(#1b7a3a,#7bdc9b)}.yr-mavi{color:light-dark(#1565c0,#82bdff)}.yr-mor{color:light-dark(#6a35a8,#c9a3ff)}.yr-pembe{color:light-dark(#b3206b,#ff94c8)}.yr-kahve{color:light-dark(#7a4a21,#d9b08c)}.yr-gri{color:var(--soft)}
 .yc{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:15px;background:var(--sky);border-bottom:1px solid var(--line)}.yc span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yc button{margin:0;padding:0 12px;min-height:36px}
-@media(prefers-reduced-motion:reduce){.ybk i{animation:none}}
 /* Forum zemini ve bölümleri */
 :root{--serit:linear-gradient(90deg,light-dark(#cfd1d3,#23282f),light-dark(#e9eaec,#30363f));--tek:light-dark(#f6f7f8,#1f242a);--cift:light-dark(#ebecee,#262b32);--cz:light-dark(#d3d7dd,#39414b)}
 :root:not(.yonet) body{background:radial-gradient(circle at 12px 12px,light-dark(#0000000a,#ffffff0a) 2px,transparent 2.5px) 0 0/24px 24px,light-dark(#e8edf2,#14181d)}
@@ -109,13 +108,13 @@
 @keyframes tbgun2 { 0% { opacity: 0; transform: translateY(6px); } 3.0%, 47.0% { opacity: 1; transform: none; } 50.0%, 100% { opacity: 0; transform: translateY(-6px); } }
 @keyframes tbgun3 { 0% { opacity: 0; transform: translateY(6px); } 2.0%, 31.3% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-6px); } }
 @keyframes tbgun4 { 0% { opacity: 0; transform: translateY(6px); } 1.5%, 23.5% { opacity: 1; transform: none; } 25.0%, 100% { opacity: 0; transform: translateY(-6px); } }
-@media(prefers-reduced-motion:no-preference){.tbgun--2 .tbgun-o{opacity:0;animation:tbgun2 12s linear infinite both}.tbgun--2 .tbgun-o:nth-child(2){animation-delay:6s}.tbgun--3 .tbgun-o{opacity:0;animation:tbgun3 18s linear infinite both}.tbgun--3 .tbgun-o:nth-child(2){animation-delay:6s}.tbgun--3 .tbgun-o:nth-child(3){animation-delay:12s}.tbgun--4 .tbgun-o{opacity:0;animation:tbgun4 24s linear infinite both}.tbgun--4 .tbgun-o:nth-child(2){animation-delay:6s}.tbgun--4 .tbgun-o:nth-child(3){animation-delay:12s}.tbgun--4 .tbgun-o:nth-child(4){animation-delay:18s}}
+.tbgun--2 .tbgun-o{opacity:0;animation:tbgun2 12s linear infinite both}.tbgun--2 .tbgun-o:nth-child(2){animation-delay:6s}.tbgun--3 .tbgun-o{opacity:0;animation:tbgun3 18s linear infinite both}.tbgun--3 .tbgun-o:nth-child(2){animation-delay:6s}.tbgun--3 .tbgun-o:nth-child(3){animation-delay:12s}.tbgun--4 .tbgun-o{opacity:0;animation:tbgun4 24s linear infinite both}.tbgun--4 .tbgun-o:nth-child(2){animation-delay:6s}.tbgun--4 .tbgun-o:nth-child(3){animation-delay:12s}.tbgun--4 .tbgun-o:nth-child(4){animation-delay:18s}
 #ust button#md{flex:none}
 
 /* Sınıf seçimi, hareketli rütbe, "Kullandıkları" kartları, yıldız düğmesi ve Tarihte Bugün sayfası */
 #app .snf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:6px 6px 6px 12px;background:var(--card);border-left:4px solid #e9890c;border-radius:3px;font-weight:600}#app .snf>span{display:flex;align-items:center;gap:7px;min-width:0}#app .snf select{width:auto;min-width:112px;min-height:36px;margin:0;padding:4px 30px 4px 12px;font-weight:700;color:#fff;background-color:#2f6fb0;border:0;border-radius:3px}#app .snf :is(option,optgroup){color:var(--ink);background:var(--card)}
 .srt{font-weight:700}
-@media(prefers-reduced-motion:no-preference){.srt svg{animation:srt-s 2.6s ease-in-out infinite}.srt-kurucu svg{animation-name:srt-z}.srt-yonetici svg{animation-name:srt-n}.rz-y{animation:srt-y 3.2s ease-in-out infinite}.pf .rzs .rz:hover svg,.ozg>li:hover .rz svg{animation:srt-s 1s ease-in-out infinite}.ozg>li{animation:oz-g .35s ease-out backwards;animation-delay:calc(var(--i)*35ms)}}
+.srt svg{animation:srt-s 2.6s ease-in-out infinite}.srt-kurucu svg{animation-name:srt-z}.srt-yonetici svg{animation-name:srt-n}.rz-y{animation:srt-y 3.2s ease-in-out infinite}.pf .rzs .rz:hover svg,.ozg>li:hover .rz svg{animation:srt-s 1s ease-in-out infinite}.ozg>li{animation:oz-g .35s ease-out backwards;animation-delay:calc(var(--i)*35ms)}
 @keyframes srt-s{0%,60%,100%{transform:none}70%{transform:rotate(-14deg) scale(1.18)}80%{transform:rotate(12deg) scale(1.18)}90%{transform:rotate(-6deg)}}@keyframes srt-z{0%,60%,100%{transform:none}70%{transform:translateY(-3px)}80%{transform:translateY(1px)}90%{transform:translateY(-2px)}}@keyframes srt-n{0%,60%,100%{transform:none}80%{transform:scale(1.35)}}@keyframes srt-y{0%,70%,100%{transform:none}80%{transform:rotate(-18deg) scale(1.15)}90%{transform:rotate(14deg) scale(1.1)}}@keyframes oz-g{from{opacity:0;transform:translateY(8px)}}
 #app .tbyv{min-height:26px;margin:8px 0 0;padding:2px 10px;font-size:12.5px;font-weight:700;color:#7a4b00;background:#ffe9b0;border:1px solid #f0b429;border-radius:3px;box-shadow:none}#app .tbyv.is-dolu{color:var(--soft);background:none;border-color:var(--cz)}
 #app :is(.ozk,.ozkf)>h2:not(#x){justify-content:space-between}#app .ozd{min-height:28px;margin:0;padding:2px 12px;font-size:13px;font-weight:600;color:#fff;background:#2f6fb0;border:0;border-radius:3px;box-shadow:none}#app .ozg b{font-size:14.5px}#app .ozg span{font-size:12.5px;color:var(--soft)}#app .ozb{margin:0;padding:12px 14px}.ozi{border-bottom-color:#0003}
@@ -149,7 +148,6 @@ header>nav>#ada,#menu>#md{zoom:calc(1/var(--z))!important}header>nav>.logo{zoom:
 .kt svg{position:relative;width:88%;height:auto;aspect-ratio:1;min-height:0;flex:0 1 auto;filter:drop-shadow(0 2px 2px #0005)}
 .kt b{position:relative;margin-inline:-6%;display:flex;align-items:center;justify-content:center;width:112%;min-height:2.4em;font-size:clamp(11px,16cqw,14.500px);letter-spacing:-.01em;overflow-wrap:normal;word-break:normal;white-space:normal;hyphens:none;line-height:1.15;text-align:center;text-shadow:0 1px 2px #0007;border-top:1.500px solid #ffe08a}
 .kt:hover>span,.kt:focus-visible>span{translate:0 -6px;rotate:-2deg}.kt:active>span{translate:0 -2px}
-@media(prefers-reduced-motion:reduce){.kt{animation:none}.kt>span{transition:none}}
 #ust #ada #adm{font-size:0!important}#ust #ada #adm span{display:none!important}
 /* Tek raf: kitap inceldikçe boyu uzar, çok incelince adı dikey yazılır */
 @container(max-width:95px){.kt>span{aspect-ratio:3/4.700}}
@@ -159,3 +157,18 @@ header>nav>#ada,#menu>#md{zoom:calc(1/var(--z))!important}header>nav>.logo{zoom:
 /* Konu altı: başlıksız yorum alanı, hafif renkli asistan düğmesi */
 .yl:empty{display:none}.yrm{margin-top:14px}.yl:empty+.yf{margin-top:0}
 #app .ya button.yas{color:light-dark(#4b32b8,#cbbcff);background:light-dark(#efebfe,#2a2446);border-color:light-dark(#c9bcf5,#5a4b96)}#app .ya button.yas:hover{background:light-dark(#e4dcfd,#352d59)}
+/* Bilgisayar: sayfa forumla aynı genişlikte, içerik logo ile sağdaki kutunun hizasında, arkada beyaz sayfa */
+:root{--gn:calc(1382px/var(--z))}.kapida{--gn:1382px}
+@media(min-width:901px){:root:not(.yonet){--yan:calc(12px/var(--z))}.kapida:not(.yonet){--yan:12px}
+:root:not(.yonet) header>nav{padding-inline:max(var(--yan),calc(50% - var(--gn)/2 + var(--yan)))}
+:root:not(.yonet) body{position:relative;min-height:calc(100vh/var(--z));box-sizing:border-box}.kapida:not(.yonet) body{min-height:100vh}
+:root:not(.yonet) #konum nav{max-width:none;margin:0 0 6px}
+:root:not(.yonet) body::before{content:"";position:absolute;z-index:-1;inset:0 max(0px,calc(50% - var(--gn)/2));background:light-dark(#fff,#191d23);border-inline:1px solid var(--line);box-shadow:0 0 18px #0b1a3a14}
+:root:not(.yonet) :is(.w,.hero>div,#konum,.krs,.gz-alt,.alt-kartlar,#app .nar:not(.oy,.oyz),#app .nar.oyz:has(>.oy-grup)){max-width:var(--gn)}
+:root:not(.yonet) :is(#hser,#app .band .w){max-width:calc(var(--gn) - 2*var(--yan))}
+:root:not(.yonet) .krs{padding:14px var(--yan) 20px}
+.krs-u{gap:14px}.krs-f>form{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box;margin:0}}
+/* Firefox açılır listesi: seçenekler bitişik, seçili satır okunur */
+#app select :is(option,optgroup){border-radius:0!important;margin:0;font-family:Poppins,sans-serif;font-style:normal;background-color:var(--card);color:var(--ink)}#app select optgroup{font-weight:700;color:light-dark(#1c5f96,#8cc6f5)}#app select option{padding:5px 12px;font-weight:500}#app select option:checked{background:#2f6fb0 linear-gradient(#2f6fb0,#2f6fb0);color:#fff}
+/* Okunmamış sayısı: forumdaki gibi kırmızı (rütbe simgesinin .rz stili üstüne biniyordu) */
+#ust #zk .rozet.rz{background:#c0261c;border:0;color:#fff;box-sizing:border-box;inset:1px 1px auto auto;box-shadow:none;overflow:visible}
