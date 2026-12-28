@@ -49,7 +49,7 @@ yama("index.html", [
   [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul, ortaokul ve lise öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
   [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
   [`<script src="konum.js"></script>`, `<script src="konum.js"></script>\n<script src="editor.js"></script>\n<script src="yorum.js"></script>\n<script src="ozellik.js"></script>`],
-  [`<script src="uygulama.js"></script>`, `<script src="uygulama.js"></script>\n<script src="sinif.js"></script>`],
+  [`<script src="uygulama.js"></script>`, `<script src="uygulama.js"></script>\n<script src="sinif.js"></script>\n<script src="alt.js"></script>`],
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
@@ -206,6 +206,18 @@ yama("rozet.js", [["m => m.test, [1, 10, 50]", "m => m.test, [1, 10, 50, 150]"],
   ["herkes = {}; for (const x of j.l)", "const bn = herkes[App.uye?.id]; herkes = {}; for (const x of j.l)"], ["App.uye) return; herkesZaman = Date.now();", "App.uye) return; herkesZaman = Date.now(); const uy = App.uye.id;"], ["herkes[x.id] = [seviye(+x.puan), x.sahip ? 1 : 0, x.rol];", "herkes[x.id] = [seviye(+x.puan), x.sahip || x.yildiz ? 1 : 0, x.rol, x.d, +x.puan]; if (bn?.[4] > herkes[uy]?.[4]) herkes[uy] = bn;"], ["avatarlar(); } catch {}\n}", "avatarlar(); App.rozetTaze(); } catch {}\n}"]]);
 ara("rozet.js", "async function profilRozet(el, id) {", "// ---- Giriş cihazı", fs.readFileSync(path.join(__dirname, "rutbe.js"), "utf8"));
 yama("profil.js", [["let p; try { p = await rpc(\"emir_profil\", \"al\", { id });", "App.profilOn?.(id || App.uye.id); let p; try { p = await rpc(\"emir_profil\", \"al\", { id });"]]);
+// Forumun ana sayfa düzeni (alt.js). Eski kitap rafı (.shelf) kalktığı için duyuru, tarih ve alt bölümler çizilmiyordu.
+yaz("alt.js", fs.readFileSync(path.join(__dirname, "alt.js"), "utf8")); fs.copyFileSync(path.join(__dirname, "forum-eklentileri/js/robot.svg"), path.join(K, "ikon/robot.svg")); fs.mkdirSync(path.join(K, "ikon/cihaz"), { recursive: true });
+for (const [a, b] of [["android", "android"], ["windows", "windows"], ["mac", "mac"], ["linux", "linux"], ["iphone", "ios"], ["web", "web"]]) fs.copyFileSync(path.join(__dirname, `forum-eklentileri/js/cihaz/s-${a}.webp`), path.join(K, `ikon/cihaz/${b}.webp`));
+yama("profil.js", [[`!app.querySelector(".shelf") ||`, `!app.querySelector("#vt") ||`], [`  sayilar();\n`, `  App.altKur();\n`]]);
+{ // Sayfa altı: forumun alt kısmıyla aynı düzen
+  const h = oku("index.html"), e = h.match(/<footer id="alt">[\s\S]*?<\/footer>/)[0], sos = [...e.slice(e.indexOf('class="takip"')).matchAll(/<a [\s\S]*?<\/a>/g)].map((m, i) => m[0].replace("<a ", `<a class="${["x", "ig", "fb", "pn", "yt"][i]}" `)).join("");
+  if ((sos.match(/<a /g) || []).length !== 5) throw new Error("index.html: takip düğmeleri bulunamadı");
+  const F = "https://www.tkbilgin.com/forum/", L = [["Dersler", "uy", [["#ana", "Dersler ve konular"], ["#deneme", "Deneme sınavları"], ["#yanlislar", "Yanlışlarım"], ["#ilerleme", "İlerlemem"], ["#sor", "Sor Bilgin"]]], ["Eğlen ve öğren", "uy", [["#oyunlar", "Oyunlar"], ["#kitaplar", "Kitaplarım"], ["#sozluk", "Sözlük"], ["#harita", "Haritalar"], ["#tarih", "Tarihte bugün"]]],
+    ["Tek Bilgin", "", [["https://www.tkbilgin.com/", "Blog"], [F, "Forum"], ["https://www.tkbilgin.com/indir/", "Uygulamalar"], ["#duyurular", "Duyurular"], ["#yenilikler", "Güncellemeler"]]], ["Yardım", "", [["#kilavuz", "Kullanım rehberi"], ["#istek", "İstek ve öneri"], ["#gizlilik", "Gizlilik"], [F + "cesitli/iletisim", "İletişim"], ["mailto:can@tkbilgin.com", "can@tkbilgin.com"]]]];
+  const y = `<footer id="alt"><div class="aa"><div class="aa-t"><span class="aa-o" aria-hidden="true"><img src="ikon/logo-yazi.svg" alt="" width="124" height="42"><img src="ikon/logo-halka.svg" alt="" width="124" height="42"></span><p><b>1-12. sınıf ders topluluğu</b>Konu anlatımı, testler, denemeler, oyunlar ve kitaplar.</p><div class="aa-k" aria-label="Takip et">${sos}</div><a class="aa-y" href="mailto:can@tkbilgin.com">Bize yaz<span>Soru, istek, öneri</span></a></div><div class="aa-l">${L.map(([a, c, l]) => `<nav${c ? ` class="${c}"` : ""} aria-label="${a}"><h2>${a}</h2><ul>${l.map(([u, b]) => `<li><a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${b}</a></li>`).join("")}</ul></nav>`).join("")}</div><p class="aa-s">Tek Bilgin © 2021-${new Date().getFullYear()} · İçerikler izinsiz kopyalanamaz.</p></div></footer>`;
+  yaz("index.html", h.replace(e, () => y)); }
+yama("sosyal.js", [[`  const kok = $("#syc"); if (!kok || !j) return; const ad = x`, `  return App.altCiz(j, $("#syc")); const kok = 0, ad = x`], [`$("#enyeni").textContent = "-"; `, ""], [`  $("#enyeni").textContent = j.yeni || "-";\n`, ""]]);
 yama("profil.js", [[".filter(o => o[0] === k).slice(0, 1).map(", ".filter(o => o[0] === k).slice(0, 2).map("]]);
 // ---- Alt bar reklam ayarı: yalnız üyeye görünür; reklam konular/ sayfalarındadır (konular/uret.js), altbar.json ile açılır.
 if (require("./altbar.json").bilgin) {

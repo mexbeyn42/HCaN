@@ -15,7 +15,7 @@ $GLOBALS['asil_ini'] = ['memory_limit' => ini_get('memory_limit'), 'max_executio
 ini_set('memory_limit', '256M'); set_time_limit(60);
 ini_set('display_errors', '0'); ini_set('zlib.output_compression', '0'); /* sıkıştırmayı web sunucusu yapar; dosya boyutu şaşmasın */ ini_set('html_errors', '0'); error_reporting(E_ALL);
 set_error_handler(function (int $n, string $m, string $f, int $s): bool { if (error_reporting() & $n) throw new ErrorException($m, 0, $n, $f, $s); return true; });
-foreach (['temel', 'izin', 'emir', 'panel', 'posta', 'hesap', 'dosya', 'kanal', 'bildir', 'is', 'sunucu', 'yorum', 'ozellik', 'mufredat'] as $d) require __DIR__ . "/ic/$d.php";
+foreach (['temel', 'izin', 'emir', 'panel', 'posta', 'hesap', 'dosya', 'kanal', 'bildir', 'is', 'sunucu', 'yorum', 'ozellik', 'mufredat', 'alt'] as $d) require __DIR__ . "/ic/$d.php";
 $GLOBALS['sonra'] = [];
 
 header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: no-referrer'); header('X-Robots-Tag: noindex'); header('X-LiteSpeed-Cache-Control: no-cache'); header_remove('X-Powered-By');

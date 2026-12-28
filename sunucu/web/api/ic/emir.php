@@ -545,7 +545,7 @@ function emir_ziyaret(string $i, array $v): mixed {
         }
         if (izin($u['id'], 'rehber')) $yeni = satirlar('select t.id, ' . GORUNEN . ' as ad, ' . GORUNEN . " as nick, t.rol from {uye} t left join {profil} p on p.uye = t.id where t.durum = 'etkin' and (? or t.gizli = 0) order by t.kayit desc, t.id limit 12", $sahip);
         if (izin($u['id'], 'ziyaret_gor')) $gun = array_map('intval', satir("select coalesce(sum(say = 1 and bot = '' and gun = ?), 0) as tekil, coalesce(sum(uye is not null and gun = ?), 0) as uye, coalesce(sum(uye is null and say = 1 and bot = '' and gun = ?), 0) as ziyaretci, coalesce(sum(if(bot = '' and gun = ?, hit, 0)), 0) as hit, coalesce(sum(say = 1 and bot = '' and gun = ?), 0) as dun from {tekil} where gun >= ?", $bugun, $bugun, $bugun, $bugun, gunYaz(1), gunYaz(1)));
-        return ['simdi' => $simdi, 'kisi' => $kisi, 'yeni' => $yeni, 'ziyaretci' => sayi("select count(*) from {tekil} where uye is null and bot = '' and son > ?", $simdi - 180), 'robot' => sutun("select distinct bot from {tekil} where bot <> '' and son > ? order by bot", $simdi - 900), 'gun' => $gun];
+        return ['simdi' => $simdi, 'kisi' => $kisi, 'yeni' => $yeni, 'ziyaretci' => sayi("select count(*) from {tekil} where uye is null and bot = '' and son > ?", $simdi - 180), 'robot' => sutun("select distinct bot from {tekil} where bot <> '' and son > ? order by bot", $simdi - 900), 'gun' => $gun, 'alt' => altBilgi($u, $simdi)];
     }
     if ($i === 'gunluk') {
         if (!izin($u['id'], 'ziyaret_gor')) yetkisiz('Günlük ziyaretçileri görme yetkin yok.');

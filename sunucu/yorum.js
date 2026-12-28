@@ -99,7 +99,7 @@ async function panel(yp) {
 // ---- Ana sayfa: forumdaki gibi son yorumlar; yalnız ekrana yaklaşınca istenir
 let sonG;
 function sonKur() {
-  const o = app_.querySelector("#syc"); if (!o || app_.querySelector("#sny") || !App.uye) return; const b = document.createElement("section"); b.className = "blok"; b.id = "sny"; b.hidden = !sonV; o.before(b); if (sonV) sonCiz(b); sonG?.disconnect();
+  const o = app_.querySelector("#alf-y"); if (!o || app_.querySelector("#sny") || !App.uye) return; const b = document.createElement("section"); b.id = "sny"; b.hidden = !sonV; o.append(b); if (sonV) sonCiz(b); sonG?.disconnect();
   sonG = new IntersectionObserver(async e => { if (!e.some(x => x.isIntersecting)) return; sonG.disconnect(); await sonAl(); if (sonV && b.isConnected) sonCiz(b); }, { rootMargin: "300px" }); sonG.observe(o);
 }
 let sonV = null, ySay = {}; try { ySay = JSON.parse(localStorage.getItem("bilgin-ysay")) || {}; } catch {}
@@ -107,7 +107,7 @@ let sonV = null, ySay = {}; try { ySay = JSON.parse(localStorage.getItem("bilgin
 const kisaSay = n => n < 1000 ? String(n) : (n / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + "K";
 App.sayYaz = () => { const g = App.goruntuSay; app_.querySelectorAll("[data-gz]").forEach(e => { const id = e.dataset.gz, d = DERS.find(x => x.id === id), top = l => l.reduce((n, t) => n + g(t.id), 0), n = id === "*" ? top(Object.values(KONU)) : d ? top(d.u.flatMap(u => u.k)) : id.startsWith("y:") ? D[id.slice(2)]?.top ?? ySay[id.slice(2)] ?? 0 : g(id), y = kisaSay(+n); if (e.textContent !== y) e.textContent = y; }); };
 const eskiCiz = App.konumCiz; App.konumCiz = (...a) => { App.sayYaz(); return eskiCiz?.(...a); };
-function sonCiz(b) { b.hidden = !sonV.length; b.innerHTML = `<h2>${IK.yorum}Son yorumlar</h2><ul class="pyo">${sonV.map(m => `<li><a href="#${esc(m.konu)}">${m.uye ? App.kisi.avatar(m.uye, m.ad) : `<span class="av yav">${IK.bot}</span>`}<span><b>${esc(App.konuAd(m.konu))}</b><span>${esc(m.metin)}</span><small>${m.uye ? App.kisi.yalin(m.uye, m.ad, m.rol, m.ad) : `<span class="yb-ad">${esc(m.ad)}</span>`} · ${once(m.zaman)}</small></span></a></li>`).join("")}</ul>`; }
+function sonCiz(b) { b.hidden = !sonV.length; b.closest(".alf")?.toggleAttribute("hidden", !sonV.length); b.innerHTML = `<ul class="pyo">${sonV.map(m => `<li><a href="#${esc(m.konu)}">${m.uye ? App.kisi.avatar(m.uye, m.ad) : `<span class="av yav">${IK.bot}</span>`}<span><b>${esc(App.konuAd(m.konu))}</b><span>${esc(m.metin)}</span><small>${m.uye ? App.kisi.yalin(m.uye, m.ad, m.rol, m.ad) : `<span class="yb-ad">${esc(m.ad)}</span>`} · ${once(m.zaman)}</small></span></a></li>`).join("")}</ul>`; }
 // Son yorumlar ve konu başına yorum sayısı; iki dakikada bir yenilenir.
 let sonZ = 0;
 async function sonAl() { if (Date.now() - sonZ < 12e4) return; sonZ = Date.now(); try { const j = await cagir("son"); sonV = j.l; ySay = j.say; try { localStorage.setItem("bilgin-ysay", JSON.stringify(ySay)); } catch {} App.sayYaz(); } catch { sonZ = 0; } }
@@ -123,7 +123,7 @@ const eskiAda = App.ada; App.ada = () => { const a = eskiAda(); if (!a.querySele
   let z, e = 0; addEventListener("scroll", () => { const s = scrollY; if (s < 300) y.hidden = true; else if (s < e - 8) y.hidden = false; e = s; clearTimeout(z); z = setTimeout(() => y.hidden = true, 3000); }, { passive: true }); }
 const bak = () => { if (App.uye && app_.querySelector(".nod.satir")) sonAl(); const t = app_.querySelector(".tarih")?.parentElement, v = app_.querySelector("#vt"); if (t && v && v.nextElementSibling !== t) { v.after(t); t.className = "tb-w"; gunBar(t); } sonKur(); const k = location.hash.slice(1), w = app_.querySelector('.tabs [data-s=anlat][aria-pressed=true]')?.closest(".w.konu"); /* yorumlar yalnız Konu sekmesinde */ if (w && App.uye && Object.hasOwn(KONU, k) && !app_.querySelector(".yrm")) kur(k, w); };
 new MutationObserver(bak).observe(app_, { childList: true }); bak();
-App.yorum = { panel, cagir, once, kart, IK, serit, unut: () => { for (const k in D) delete D[k]; } };
+App.sonKur = sonKur; App.yorum = { panel, cagir, once, kart, IK, serit, unut: () => { for (const k in D) delete D[k]; } };
 }
 // Profil: forumdaki üye kartı. Kurdeleler, kazanılan rozetler, yorum / beğeni / puan kutuları ve son yorumlar.
 {
