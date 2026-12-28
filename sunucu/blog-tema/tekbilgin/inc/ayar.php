@@ -67,7 +67,7 @@ Gizlilik | /gizlilik-politikasi/
 Çerezler | /forum/yardim/cerez-kullanimimiz/
 Yardım | /forum/yardim/
 İletişim | /iletisim/', 'Sütunlar', '# ile başlayan satır sütunun başlığıdır. Altındaki satırlar: yazı | adres.' ),
-		'alt_son' => array( 'yazi', 'Tek Bilgin © 2021-{yil} · İçerikler izinsiz kopyalanamaz.', 'Son satır', '{yil} yerine içinde bulunulan yıl yazılır.' ),
+		'alt_son' => array( 'yazi', 'Tek Bilgin © 2011 - {yil} · İçerikler izinsiz kopyalanamaz. (Emir ❤️ Burak)', 'Son satır', '{yil} yerine içinde bulunulan yıl yazılır.' ),
 	),
 );
 function tkb_ayar( $ad ) {

@@ -10,5 +10,5 @@ defined( 'ABSPATH' ) || exit;
 <div class="tba-l">
 <?php echo tkb_alt_sutun(); // phpcs:ignore ?>
 </div>
-<p class="tba-s"><?php echo esc_html( str_replace( '{yil}', wp_date( 'Y' ), tkb_ayar( 'alt_son' ) ) ); ?></p>
+<p class="tba-s"><?php echo strtr( esc_html( str_replace( '{yil}', wp_date( 'Y' ), tkb_ayar( 'alt_son' ) ) ), array( '(' => '<span class="tba-i">(', ')' => ')</span>', '❤️' => '<i>❤️</i>' ) ); ?></p>
 </div></footer>

@@ -7,7 +7,7 @@
 <div class="tba-l">
 <xf:foreach loop="$tbAlt.sutun" value="$s"><nav aria-label="{$s.ad}"><h2>{$s.ad}</h2><ul><xf:foreach loop="$s.l" value="$x"><li><a href="{$x.u}">{$x.ad}</a></li></xf:foreach></ul></nav>
 </xf:foreach></div>
-<p class="tba-s">{{ $xf.options.tbAltSon|replace('{yil}', date($xf.time, 'Y')) }}</p>
+<p class="tba-s">{{ $xf.options.tbAltSon|replace({'{yil}': date($xf.time, 'Y'), '(': '<span class="tba-i">(', ')': ')</span>', '❤️': '<i>❤️</i>'})|raw }}</p>
 </div></footer>
 <style>.p-body a.tb-bas,.p-body :is(.node-title,.subNodeLink,.structItem-title,.tbv,.tbz) a:active{opacity:1!important;color:#b84e00!important;-webkit-text-stroke:.5px currentColor;transition:none!important}.p-body .tb-bas-s{background:#fff0dc!important;box-shadow:inset 4px 0 0 #e8890c!important;transition:none!important}html[data-variation="alternate"] .p-body a.tb-bas,html[data-variation="alternate"] .p-body :is(.node-title,.subNodeLink,.structItem-title,.tbv,.tbz) a:active{color:#ffb35c!important}html[data-variation="alternate"] .p-body .tb-bas-s{background:#3a2c1a!important}</style>
 <script>(function(d){var l,s,sil=function(){l&&l.classList.remove('tb-bas');s&&s.classList.remove('tb-bas-s');l=s=null};

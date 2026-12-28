@@ -223,3 +223,7 @@ header .lo{flex:none;width:82px}.kapida header .lo{width:74px}
 @media(min-width:901px){#atac{right:max(8px,calc((100% - var(--gn))/2 - 76px))}}
 #app .alf-sor p{max-width:none;text-align:center}#app .aon-b>a:first-child i,#app .als-a>i,#app .aon-r i{border-radius:50%}#app .alk-l a{font-weight:600}#app .alk-l small{font-weight:400}
 #alt .aa p{max-width:none}#app .aon-s b{color:light-dark(#1f73b7,#6fb7f2)}#app .aon-s span:first-child b{color:light-dark(#2b8a3e,#69cf80)}[data-theme=dark] .aon-l img[src*="ios"]{filter:invert(1)}
+#alt .aa-i { display: inline-block; font-weight: 600; white-space: nowrap; }
+#alt .aa-i i { display: inline-block; margin: 0 2px; color: #e03131; font-style: normal; animation: aa-kalp 1.8s ease-in-out infinite; }
+@keyframes aa-kalp { 0%, 40%, 100% { transform: none; } 14% { transform: scale(1.22); } 26% { transform: scale(1.06); } }
+html[data-hareket=az] #alt .aa-i i { animation: none; }

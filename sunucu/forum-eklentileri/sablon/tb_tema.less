@@ -412,6 +412,10 @@ html[data-template^="whats_new"] .p-body-pageContent > .tabs--standalone { borde
 .tba-l a:hover { text-decoration: underline; }
 @media (max-width: 560px) { .tba-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tba-t { gap: 12px; } .tba-t .tba-y { flex: 1 1 auto; } .tba-t p { flex: 1 1 200px; } }
 .tba-s { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid rgba(120,130,150,.25); text-align: center; font-size: 13px; }
+.tba-i { display: inline-block; font-weight: 600; white-space: nowrap; }
+.tba-i i { display: inline-block; margin: 0 2px; color: #e03131; font-style: normal; animation: tba-kalp 1.8s ease-in-out infinite; }
+@keyframes tba-kalp { 0%, 40%, 100% { transform: none; } 14% { transform: scale(1.22); } 26% { transform: scale(1.06); } }
+html[data-hareket=az] .tba-i i { animation: none; }
 .tb-tema-son { color: inherit; }
 // ---- Konu içindeki reklamlar yazıya ve indirme düğmesine yapışmasın
 .message--post .message-body .tb-rk:has(ins[data-ad-status=filled]) { margin: 14px 0; }
