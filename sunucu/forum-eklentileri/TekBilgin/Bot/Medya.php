@@ -10,7 +10,7 @@ use XF\Entity\Forum;
  */
 class Medya
 {
-	public const BOLUM = ['mobil' => 30, 'pc' => 31, 'zil' => 32, 'cikartma' => 60, 'hareketli' => 30];
+	public const BOLUM = ['mobil' => 30, 'pc' => 31, 'zil' => 32, 'cikartma' => 93, 'hareketli' => 30];
 	protected const ADET = 8;
 	/** Tür => ön ek numarası */
 	protected const ONEK = ['mobil' => 9, 'pc' => 9, 'hareketli' => 28, 'zil' => 26, 'cikartma' => 27];
@@ -96,6 +96,11 @@ class Medya
 		if (empty($o->tbKbMedya))
 		{
 			return false;
+		}
+		if (($z = Zaman::ozel()) && \XF::$time < $z[0] && $z[2])
+		{
+			$gelen = count(array_filter($z[2], fn($t) => $t <= \XF::$time));
+			return (int) \XF::db()->fetchOne("SELECT COUNT(*) FROM xf_tb_bot_is WHERE adres LIKE 'medya:%' AND tarih >= ?", $z[1][0] ?? $z[2][0]) < $gelen;
 		}
 		$g = new \DateTime('now', new \DateTimeZone('Europe/Istanbul'));
 		$g->setTime(0, 0);
@@ -275,9 +280,16 @@ class Medya
 			$giris = 'Ekranınız yaşasın: kısa ve kesintisiz dönen, sessiz video duvar kağıtları. Bitişi başına bağlandığı için kesinti görünmez.';
 			$baslik = 'Hareketli Telefon Duvar Kağıtları: ' . $n . ' Adet' . ($q ? ' · ' . ($q + 1) . '. Seri' : '');
 			$kare = array_slice(glob(dirname(self::hareketli($q)[0]) . '/*.jpg') ?: [], 0, 3);
+			$resim = glob(dirname(self::hareketli($q)[0]) . '/*.jpg') ?: [];
+			$onizle = function (string $ad) use ($resim): string
+			{
+				$g = \XF\Util\File::getTempFile(); // eklenen dosya taşınır, asıl kalsın
+				copy($resim[(int) preg_replace('~^.*-(\d+)\.mp4$~', '$1', $ad) - 1], $g);
+				return $g;
+			};
 			$kapak = Ekran::vitrin($kare, false, 'Hareketli Duvar Kağıtları', "$n adet · Video", $q + 2);
 			$bol = [
-				'Duvar kağıtları' => '[CENTER]' . implode("\n\n", array_map(fn($x) => "[B]{$x[2]}[/B]\n[ATTACH type=\"full\" width=\"260px\"]" . $koy($x[0], $x[1]) . '[/ATTACH]', $d)) . '[/CENTER]',
+				'Duvar kağıtları' => '[CENTER]' . implode("\n\n", array_map(fn($x) => "[B]{$x[2]}[/B]\n[ATTACH width=\"170px\" alt=\"{$x[2]} hareketli duvar kağıdı\"]" . $koy($onizle($x[1]), strtr($x[1], ['.mp4' => '.jpg'])) . "[/ATTACH]\n[ATTACH type=\"full\"]" . $koy($x[0], $x[1]) . '[/ATTACH]', $d)) . '[/CENTER]',
 				'Hepsini tek seferde indirin' => "[B]{$n} video, tek dosya[/B] · $boy\n[ATTACH]" . $koy($zip, 'tkbilgin-hareketli-duvar-kagitlari-' . ($q + 1) . '.zip') . '[/ATTACH]',
 				'Samsung telefonda nasıl ayarlanır?' => "[LIST=1]\n[*]Videoyu telefona indirin.\n[*]Galeride videoyu açın, üç nokta menüsünden [B]Duvar kağıdı olarak ayarla[/B] seçeneğine dokunun.\n[*][B]Kilit ekranı[/B] seçip onaylayın.\n[/LIST]\nSamsung videoyu yalnız kilit ekranında oynatır. Ana ekranda da hareket isterseniz Play Store’daki video duvar kağıdı uygulamalarından birini kullanabilirsiniz.",
 				'Bilgi' => "[LIST]\n[*]Çözünürlük: [B]1080 x 2340[/B], saniyede 30 kare\n[*]Dosya türü: MP4, sessiz\n[*]Videolar Tek Bilgin için hazırlandı; filigran yoktur, kişisel kullanım için ücretsizdir.\n[/LIST]\nHareketli duvar kağıdı durağan olana göre biraz daha fazla pil harcar.",
@@ -303,7 +315,7 @@ class Medya
 			$baslik = "$ad WhatsApp Çıkartmaları: $n Adet";
 			$kapak = Ekran::pano($yol, "$ad Çıkartmaları", "$n adet · WhatsApp", $q);
 			$bol = [
-				'Çıkartmalar' => '[CENTER]' . implode(' ', array_map(fn($x) => '[ATTACH type="full" width="160px" alt="' . strtr($x[2], ['"' => '']) . ' çıkartması"]' . $koy($x[0], $x[1]) . '[/ATTACH]', $d)) . '[/CENTER]',
+				'Çıkartmalar' => '[CENTER]' . implode(' ', array_map(fn($x) => '[ATTACH width="115px" alt="' . strtr($x[2], ['"' => '']) . ' çıkartması"]' . $koy($x[0], $x[1]) . '[/ATTACH]', $d)) . '[/CENTER]',
 				'Hepsini tek seferde indirin' => "[B]{$n} çıkartma, tek dosya[/B] · $boy\n[ATTACH]" . $koy($zip, 'tkbilgin-' . \XF::app()->router('public')->prepareStringForUrl($ad, true) . '-cikartma.zip') . '[/ATTACH]',
 				'WhatsApp’a nasıl eklenir?' => "[LIST=1]\n[*]Çıkartmayı telefona kaydedin. Hepsini istiyorsanız zip dosyasını indirip [B]Dosyalarım[/B] uygulamasında açın.\n[*]WhatsApp’ta bir sohbet açın, ifade simgesine ve ardından [B]çıkartma[/B] sekmesine dokunun.\n[*][B]Oluştur[/B] düğmesine basıp kaydettiğiniz resmi seçin ve gönderin.\n[*]Gönderdiğiniz çıkartmaya dokunup [B]Favorilere ekle[/B] derseniz sonraki seferde hazır bulunur.\n[/LIST]",
 				'Bilgi' => 'Çıkartmalar 512 x 512 piksel ve saydam zeminlidir. Yazılar Tek Bilgin için hazırlandı, simgeler Microsoft’un açık lisanslı Fluent Emoji takımındandır.',

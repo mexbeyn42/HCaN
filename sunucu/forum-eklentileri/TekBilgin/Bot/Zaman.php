@@ -46,13 +46,41 @@ class Zaman
 		return $l;
 	}
 
+	/**
+	 * Tek günlük yoğun program (tbKbOzel: "28.12.2026 17:00 | yazı | multimedya"). Saatler o andan gece yarısına eşit yayılır.
+	 * @return array{0:int,1:int[],2:int[]}|null [bitiş, yazı saatleri, multimedya saatleri]
+	 */
+	public static function ozel(): ?array
+	{
+		if (!preg_match('~^\s*(\d\d\.\d\d\.\d{4} \d\d:\d\d)\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})\s*$~', (string) (\XF::options()->tbKbOzel ?? ''), $m)
+			|| !($g = \DateTime::createFromFormat('d.m.Y H:i', $m[1], new \DateTimeZone('Europe/Istanbul'))))
+		{
+			return null;
+		}
+		$bas = $g->getTimestamp() - $g->getTimestamp() % 60;
+		$bit = (clone $g)->setTime(24, 0)->getTimestamp();
+		$yay = fn(int $n, float $k) => $n ? array_map(fn($i) => (int) ($bas + ($i + $k) * ($bit - $bas) / $n), range(0, $n - 1)) : [];
+		return \XF::$time >= $bas && \XF::$time < $bit + 86400 ? [$bit, $yay((int) $m[2], 0), $yay((int) $m[3], 0.4)] : null;
+	}
+
 	/** Zamanı gelmiş ve henüz karşılanmamış saat, yoksa 0. */
 	public static function bekleyen(): int
 	{
-		$db = \XF::db();
-		foreach (self::dilimler() AS $d)
+		$o = self::ozel();
+		if ($o && \XF::$time < $o[0])
 		{
-			if ($d > \XF::$time || $d < \XF::$time - self::PENCERE)
+			return self::bos($o[1], 86400);
+		}
+		// Yoğun programdan yetişmeyenler ertesi gün, günün kendi konularından sonra tamamlanır
+		return self::bos(self::dilimler(), self::PENCERE) ?: ($o ? self::bos($o[1], 2 * 86400) : 0);
+	}
+
+	protected static function bos(array $l, int $pencere): int
+	{
+		$db = \XF::db();
+		foreach ($l AS $d)
+		{
+			if ($d > \XF::$time || $d < \XF::$time - $pencere)
 			{
 				continue;
 			}

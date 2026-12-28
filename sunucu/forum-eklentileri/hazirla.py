@@ -418,6 +418,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbGunluk', 'spinbox', 'positive_integer', '5', 'min=1\nmax=24', 'Günde kaç konu', ''),
     ('tbKbSaatIlk', 'spinbox', 'positive_integer', '9', 'min=0\nmax=23', 'İlk konu en erken saat', 'Konular iki saatin arasına eşit yayılır. 24 saate yaymak için 0 ve 24 yazın.'),
     ('tbKbSaatSon', 'spinbox', 'positive_integer', '21', 'min=1\nmax=24', 'Son konu en geç saat', ''),
+    ('tbKbOzel', 'textbox', 'string', '', '', 'Tek günlük yoğun program', 'Yalnız o gün geçerlidir: başlangıç | yazı sayısı | multimedya sayısı. Örnek: 28.12.2026 17:00 | 15 | 5. Yetişmeyen yazılar ertesi gün tamamlanır.'),
     ('tbKbSaatler', 'textbox', 'string', '', '', 'Kesin saatler', 'Doluysa yukarıdaki üç ayar yerine bunlar geçerlidir. Örnek: 10:00, 13:30, 19:15'),
     ('tbKbYazar', 'username', 'string', 'CaN', '', 'Konuları açan kullanıcı', 'Bildirim de bu kullanıcıya gelir.'),
     ('tbKbUzun', 'radio', 'string', 'uzun', 'orta=Orta (700-900 kelime)\nuzun=Uzun (1300-1700 kelime)\ncok=Çok uzun (1900-2500 kelime)', 'Konu uzunluğu', ''),
@@ -508,7 +509,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1101570, '1.10.15'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1160170, '1.16.1'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1081370, '1.9.3'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1101570, '1.10.15'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1160470, '1.16.4'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1081370, '1.9.3'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

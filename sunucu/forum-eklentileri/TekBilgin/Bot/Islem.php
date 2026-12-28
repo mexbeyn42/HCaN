@@ -544,6 +544,11 @@ class Islem
 	/** Konuyu yazarın adıyla açar */
 	public static function konuAc(Forum $f, User $u, string $baslik, string $mesaj, int $onek, string $hash, array $etiket)
 	{
+		// Premium ve gizli bölümlere hiçbir yoldan konu açılmaz
+		if (!\XF::asVisitor(\XF::repository('XF:User')->getGuestUser(), fn() => $f->canView()))
+		{
+			throw new \RuntimeException('Bölüm herkese açık değil: ' . $f->Node->title);
+		}
 		return \XF::asVisitor($u, function () use ($f, $baslik, $mesaj, $onek, $hash, $etiket)
 		{
 			/** @var CreatorService $s */
