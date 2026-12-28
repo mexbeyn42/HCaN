@@ -7,6 +7,7 @@
 [TR][TD][B]5 görünüm, 12 renk[/B][/TD][TD]Site sizin zevkinize uyar; AMOLED'de siyahlar gerçekten siyah[/TD][/TR]
 [TR][TD][B]Rozetli profil[/B][/TD][TD]Emeğiniz görünür, telefonunuz ve takımınız profilinizde durur[/TD][/TR]
 [TR][TD][B]Yeni ana sayfa[/B][/TD][TD]Konular, mesajlar ve duyurular sekmelerde, bir dokunuş uzakta[/TD][/TR]
+[TR][TD][B]Çevrim içi kutusu[/B][/TD][TD]Şu an sitede kimler var, son 48 saatte kimler uğradı[/TD][/TR]
 [TR][TD][B]Yeni konu sayfası[/B][/TD][TD]Bilgiler üstte, dosyalar kartta, benzer konular altta[/TD][/TR]
 [TR][TD][B]24 ön ek[/B][/TD][TD]Aradığınız konuyu renginden tanırsınız[/TD][/TR]
 [TR][TD][B]Multimedya[/B][/TD][TD]Ücretsiz duvar kâğıdı, zil sesi, hareketli video ve çıkartma[/TD][/TR]
@@ -57,10 +58,21 @@ On rozetin her biri Bronz, Gümüş, Altın ve Elmas olarak dört basamaklı:
 [*][B]Duyuru barı:[/B] sabit konular turuncu, normal konular mavi bar altında. Önemli duyuru arada kaybolmaz.
 [*][B]Sade bölüm listesi:[/B] her bölümün simgesi, alt bölümleri, sayıları ve son konuları aynı hizada.
 [*][B]Tarihte Bugün:[/B] her gün Türkiye'den ve dünyadan o günün hikâyesi. [URL='https://www.tkbilgin.com/forum/konular/tarihte-bugun.56/']Bölüme git[/URL]
-[*][B]Çevrim içi üyeler:[/B] giriş yapan üyeler, şu anda kimlerin sitede olduğunu ve son 48 saatte kimlerin uğradığını görür.
 [*][B]Düzenli alt kısım:[/B] rehberler, dosyalar, kurallar ve sosyal hesaplarımız sütunlar hâlinde.
 [/LIST]
-[HEADING=2]5. Konu sayfası: okuması daha kolay[/HEADING]
+[HEADING=2]5. Kimler çevrim içi?[/HEADING]
+Forumda yalnız olmadığınızı görün: o anda kimlerin sitede olduğu, telefonda da bilgisayarda da tek kutuda.
+{Bilgisayarda ve telefonda çevrim içi üyeler}
+[LIST]
+[*][B]Üyeler ve ziyaretçiler:[/B] sayıları ayrı ayrı, üyeler avatarı ve renkli adıyla.
+[*][B]Cihaz simgesi:[/B] üyenin hangi sistemle girdiği avatarının köşesinde.
+[*][B]Cihaz dağılımı:[/B] Windows, Android, Mac ve Linux kullananların sayısı renkli çubukta.
+[*][B]Arama motorları:[/B] Google, Bing, Yandex ve diğerlerinin son bir saatteki ziyaretleri.
+[*][B]Son 48 saatte gelenler:[/B] dokununca açılan listede uğrayan üyeler.
+[/LIST]
+{Çevrim içi kutusunun bölümleri}
+Çevrim içi kutusunu giriş yapan üyeler görür.
+[HEADING=2]6. Konu sayfası: okuması daha kolay[/HEADING]
 {Yeni konu sayfası, İngilizce çeviri, dosya kartı ve benzer konular}
 [LIST]
 [*][B]Bilgiler üstte:[/B] bölüm, tarih, okunma ve cevap sayısı ilk mesajın üstünde.
@@ -75,10 +87,10 @@ On rozetin her biri Bronz, Gümüş, Altın ve Elmas olarak dört basamaklı:
 [SATIR]Bağlantıları alt alta, düzenli sıralayın.[/SATIR]
 [SATIR]Renk ve simgeyle dikkat çekin.[/SATIR]
 [/SPOILER]
-[HEADING=2]6. Ön ekler: konunun kimliği[/HEADING]
+[HEADING=2]7. Ön ekler: konunun kimliği[/HEADING]
 {24 renkli ön ek}
 Her ön ekin kendi rengi ve simgesi var. Yeşil [B]Çözüldü[/B] gördüğünüzde cevabın hazır olduğunu, [B]Rom[/B] gördüğünüzde kurulum dosyasına yaklaştığınızı bilirsiniz. [B]Zil Sesi[/B], [B]Çıkartma[/B] ve [B]Hareketli[/B] en yenileri.
-[HEADING=2]7. Multimedya: telefonunuzu baştan giydirin[/HEADING]
+[HEADING=2]8. Multimedya: telefonunuzu baştan giydirin[/HEADING]
 {Multimedya bölümü}
 [LIST]
 [*][URL='https://www.tkbilgin.com/forum/konu/196663/']QHD+ telefon duvar kâğıtları[/URL]
@@ -87,7 +99,7 @@ Her ön ekin kendi rengi ve simgesi var. Yeşil [B]Çözüldü[/B] gördüğün�
 [*][URL='https://www.tkbilgin.com/forum/konu/196667/']Komik WhatsApp çıkartmaları[/URL]
 [/LIST]
 Bu dört konudaki dosyalar Tek Bilgin için hazırlandı, üzerlerinde filigran yok. Tek tek ya da tek ZIP dosyasıyla indirebilirsiniz.
-[HEADING=2]8. Destek Merkezi: sorun açılır, çözülür, işaretlenir[/HEADING]
+[HEADING=2]9. Destek Merkezi: sorun açılır, çözülür, işaretlenir[/HEADING]
 {Destek Merkezi}
 [LIST=1]
 [*][URL='https://www.tkbilgin.com/forum/konular/mobil-cihazlar-yardim.12/']Yardım[/URL] ya da [URL='https://www.tkbilgin.com/forum/konular/mobil-cihazlar-soru.54/']Soru[/URL] bölümünde konunuzu açın.
@@ -95,7 +107,7 @@ Bu dört konudaki dosyalar Tek Bilgin için hazırlandı, üzerlerinde filigran 
 [*]İşe yarayan mesajda [B]Çözüm[/B] düğmesine dokunun. Aynı sorunu yaşayan herkes doğru cevabı en üstte bulsun.
 [/LIST]
 Sorun yeniden başlarsa konunuzu tek dokunuşla tekrar açabilirsiniz.
-[HEADING=2]9. Güvenlik: siz rahat edin diye[/HEADING]
+[HEADING=2]10. Güvenlik: siz rahat edin diye[/HEADING]
 {Forumun güvenlik özellikleri}
 [LIST]
 [*][B]Dosyalar:[/B] tarama bittiğinde dosya kartından VirusTotal raporuna tek dokunuşla ulaşırsınız.
@@ -106,17 +118,17 @@ Sorun yeniden başlarsa konunuzu tek dokunuşla tekrar açabilirsiniz.
 [*][B]Blog:[/B] ayrı üyelik ve yorum tamamen kapalı. Yorumların yeri forum.
 [/LIST]
 Hiçbir site yüzde yüz güvenlik sözü veremez. Şifrenizi başka sitelerde kullanmayın ve şüpheli bir dosya ya da mesaj görürseniz [B]Rapor[/B] düğmesine basın.
-[HEADING=2]10. Blog, Bilgin ve uygulamalar[/HEADING]
+[HEADING=2]11. Blog, Bilgin ve uygulamalar[/HEADING]
 {Forum, Blog, Bilgin ve uygulamalar}
 [LIST]
 [*][B][URL='https://www.tkbilgin.com/']Blog[/URL]:[/B] forumla aynı görünüm, aynı renk seçimi. Yazının sonundaki kutu sizi forumdaki konuya götürür.
 [*][B][URL='https://bilgin.tkbilgin.com/']Bilgin[/URL]:[/B] 1. sınıftan 12. sınıfa ders konuları, sorular ve eğitici oyunlar.
 [*][B][URL='https://www.tkbilgin.com/indir/']Uygulamalar[/URL]:[/B] Forum, Blog ve Bilgin'i telefona kurun. Bağımsız uygulamalar Android 6 ve üstünde çalışır, bildirim gönderir. Sayfa iPhone ve bilgisayar için de yol gösterir.
 [/LIST]
-[HEADING=2]11. Özel günlerde logomuz da kutluyor[/HEADING]
+[HEADING=2]12. Özel günlerde logomuz da kutluyor[/HEADING]
 {Özel günlerde süslenen logolar}
 Yılbaşında kardan adam, 23 Nisan'da balonlar, Ramazan'da fener, 10 Kasım'da karanfil. Süsleme istemeyen kişiselleştirme panelinden kapatır.
-[HEADING=2]12. Daha hızlı, daha düzenli[/HEADING]
+[HEADING=2]13. Daha hızlı, daha düzenli[/HEADING]
 Ziyaretçiler için sayfanın sunucuda hazırlanma süresi, 24 Aralık ölçümümüz:
 [TABLE]
 [TR][TH]Sayfa[/TH][TH]Önce[/TH][TH]Sonra[/TH][/TR]
