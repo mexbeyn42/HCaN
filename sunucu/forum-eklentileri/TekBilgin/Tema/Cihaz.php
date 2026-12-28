@@ -202,4 +202,12 @@ class Cihaz
 		}
 		return $r;
 	}
+
+	/** Çevrim içi sayısı cihaz sayılarının toplamıyla aynıdır: botlar girmez, önbellekten açılan sayfalar girer. Bellek boşsa XenForo'nun sayısı kalır. */
+	public static function cevrim(array $s): array
+	{
+		$t = array_sum(array_column(self::toplam(), 'sayi'));
+		$u = (int) ($s['members'] ?? 0);
+		return $t > $u ? ['total' => $t, 'members' => $u, 'guests' => $t - $u] + $s : $s;
+	}
 }

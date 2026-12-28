@@ -217,6 +217,7 @@ T_DEG = [
     deg('tb_istatistik', 'widget_forum_statistics', '#^.*$#s', '<xf:macro id="tb_tema_ek::cevrim" arg-w="{$widget}" arg-s="{$forumStatistics}" />', 'preg_replace', 1000),
     deg('tb_mod_rozet', 'PAGE_CONTAINER', '#(p-nav-menuTrigger"[^>]*>\\s*<i aria-hidden="true"></i>)#s', '$1<xf:macro id="tb_tema_mod::rozet" />', 'preg_replace', 1000),
     deg('tb_cihaz_kutu', 'widget_members_online', '#<div class="block" data-widget-section="onlineNow".*$#s', '<xf:macro id="tb_cihaz::cevrim" arg-w="{$widget}" arg-baslik="{$title}" arg-o="{$online}" />', 'preg_replace', 1000),
+    deg('tb_cevrim_sayi', 'widget_online_statistics', '#^#', '<xf:set var="$counts" value="{{ tb_cevrim($counts) }}" />', 'preg_replace', 1000),
     deg('tb_cihaz_son_liste', 'online_list', r'#(<li><xf:date time="\{\$activity\.view_date\}" /></li>.*?</ul>\s*</div>)#s', '$1\n<xf:if is="$activity.User"><xf:macro id="tb_cihaz::son" arg-uye="{$activity.User}" /></xf:if>', 'preg_replace', 1000),
     deg('tb_cihaz_son_mesaj', 'message_macros', r'#(</div>\s*<xf:if is="\$user\.user_id">\s*<xf:set var="\$extras")#', '<xf:if is="$user.user_id"><xf:macro id="tb_uye::yildiz" arg-uye="{$user.user_id}" /><xf:macro id="tb_cihaz::son" arg-uye="{$user}" /></xf:if>\n$1', 'preg_replace', 2000),
     deg('tb_uye_kart', 'member_view', r'#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#', '<xf:macro id="tb_uye::kart" arg-uye="{$user}" />\n\t\t$1', 'preg_replace', 5),
@@ -504,7 +505,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1101370, '1.10.13'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050170, '1.5.1'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150470, '1.15.4'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1080070, '1.8.0'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1101470, '1.10.14'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050170, '1.5.1'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150470, '1.15.4'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1080070, '1.8.0'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

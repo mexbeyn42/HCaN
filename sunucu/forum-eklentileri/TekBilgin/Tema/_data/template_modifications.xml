@@ -355,6 +355,10 @@ $1]]></replace>
     <find><![CDATA[#<div class="block" data-widget-section="onlineNow".*$#s]]></find>
     <replace><![CDATA[<xf:macro id="tb_cihaz::cevrim" arg-w="{$widget}" arg-baslik="{$title}" arg-o="{$online}" />]]></replace>
   </modification>
+  <modification type="public" template="widget_online_statistics" modification_key="tb_cevrim_sayi" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#^#]]></find>
+    <replace><![CDATA[<xf:set var="$counts" value="{{ tb_cevrim($counts) }}" />]]></replace>
+  </modification>
   <modification type="public" template="online_list" modification_key="tb_cihaz_son_liste" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<li><xf:date time="\{\$activity\.view_date\}" /></li>.*?</ul>\s*</div>)#s]]></find>
     <replace><![CDATA[$1
