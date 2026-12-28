@@ -110,7 +110,7 @@ Hiçbir site yüzde yüz güvenlik sözü veremez. Şifrenizi başka sitelerde k
 {Forum, Blog, Bilgin ve uygulamalar}
 [LIST]
 [*][B][URL='https://www.tkbilgin.com/']Blog[/URL]:[/B] forumla aynı görünüm, aynı renk seçimi. Yazının sonundaki kutu sizi forumdaki konuya götürür.
-[*][B][URL='https://bilgin.tkbilgin.com/']Bilgin[/URL]:[/B] 1. sınıftan 12. sınıfa ders konuları, sorular ve eğitici oyunlar. Reklam yok.
+[*][B][URL='https://bilgin.tkbilgin.com/']Bilgin[/URL]:[/B] 1. sınıftan 12. sınıfa ders konuları, sorular ve eğitici oyunlar.
 [*][B][URL='https://www.tkbilgin.com/indir/']Uygulamalar[/URL]:[/B] Forum, Blog ve Bilgin'i telefona kurun. Bağımsız uygulamalar Android 6 ve üstünde çalışır, bildirim gönderir. Sayfa iPhone ve bilgisayar için de yol gösterir.
 [/LIST]
 [HEADING=2]11. Özel günlerde logomuz da kutluyor[/HEADING]
