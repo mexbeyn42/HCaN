@@ -52,3 +52,27 @@ function ekVer(string $ad, string $bitis, string $imza): never {
     header('Cache-Control: private, max-age=3000'); if ($e[1] !== 'pdf') header("Content-Security-Policy: default-src 'none'; sandbox");
     while (ob_get_level()) ob_end_clean(); readfile($y); exit;
 }
+
+// ---- Profil resminin büyük hali. İlk satırı küçük resmin özetidir: küçük resim değişince ya da kaldırılınca eski büyük resim geçersiz olur.
+function fotoYolu(string $id): string { if (!uuidMi($id)) throw new Hata('Üye bulunamadı.'); return VERI . '/ek/' . strtolower($id) . '/profil.dat'; }
+function fotoSil(string $id): void { $y = fotoYolu($id); $GLOBALS['sonra'][] = function () use ($y, $id) {
+    // Yeni büyük resim bu arada gelmiş olabilir; yalnız şimdiki küçük resme ait olmayan silinir.
+    if (!is_file($y) || strtok((string) @file_get_contents($y, false, null, 0, 80), "\n") === hash('sha256', (string) deger('select foto from {profil} where uye = ?', $id))) return;
+    @unlink($y); @rmdir(dirname($y));
+}; }
+function fotoKucuk(array $u, string $id): string {
+    return (string) (deger("select p.foto from {profil} p join {uye} t on t.id = p.uye where p.uye = ? and t.durum = 'etkin' and (t.gizli = 0 or ? or t.id = ?)", $id, (bool) $u['sahip'], $u['id']) ?? '');
+}
+function fotoBuyuk(array $u, string $id): string {
+    $y = fotoYolu($id); $k = fotoKucuk($u, $id); if ($k === '' || !is_file($y)) return '';
+    $d = explode("\n", (string) @file_get_contents($y), 2); return count($d) === 2 && hash_equals($d[0], hash('sha256', $k)) ? 'data:image/jpeg;base64,' . base64_encode($d[1]) : '';
+}
+function fotoBuyukYaz(array $u, string $id, string $f): array {
+    if ($id !== $u['id'] && $u['rol'] !== 'yonetici') yetkisiz();
+    $y = fotoYolu($id); $k = fotoKucuk($u, $id); $b = preg_match('#^data:image/jpeg;base64,([A-Za-z0-9+/=]+)$#D', $f, $m) && strlen($f) < 700000 ? base64_decode($m[1], true) : false;
+    $o = $b ? @getimagesizefromstring($b) : false;
+    if ($k === '' || !$o || $o['mime'] !== 'image/jpeg' || $o[0] > 1024 || $o[1] > 1024) throw new Hata('Resim uygun değil. Başka bir resim seç.');
+    if (!is_dir(dirname($y)) && !@mkdir(dirname($y), 0755, true) && !is_dir(dirname($y))) throw new RuntimeException('ek klasoru acilamadi');
+    $g = $y . '.' . bin2hex(random_bytes(4)); if (@file_put_contents($g, hash('sha256', $k) . "\n" . $b) === false || !@rename($g, $y)) { @unlink($g); throw new RuntimeException('dosya yazilamadi'); }
+    return ['tamam' => true];
+}

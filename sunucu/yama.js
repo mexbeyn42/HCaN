@@ -49,7 +49,7 @@ yama("index.html", [
   [`content="İlkokul 4. sınıf: konular, sesli anlatım, testler ve denemeler."`, `content="İlkokul, ortaokul ve lise öğrencileri için sesli konu anlatımı, testler, denemeler ve hikâye kitapları. Telefon, tablet ve bilgisayarda çalışır."`],
   [/<link rel="preconnect" href="https:\/\/xuibvrqkqtcyhtlltbdy[^\n]*\n/, ""], [" wss://xuibvrqkqtcyhtlltbdy.supabase.co", ""], [" https://xuibvrqkqtcyhtlltbdy.supabase.co", "", 1], [" https://api.github.com", ""],
   [`<script src="konum.js"></script>`, `<script src="konum.js"></script>\n<script src="editor.js"></script>\n<script src="yorum.js"></script>\n<script src="ozellik.js"></script>`],
-  [`<script src="uygulama.js"></script>`, `<script src="uygulama.js"></script>\n<script src="sinif.js"></script>\n<script src="alt.js"></script>`],
+  [`<script src="uygulama.js"></script>`, `<script src="uygulama.js"></script>\n<script src="sinif.js"></script>\n<script src="alt.js"></script>\n<script src="foto.js"></script>`],
   [`<script src="supabase.js"></script>`, `<script src="istemci.js"></script>`], [ESKI, YENI, 1],
 ]);
 for (const x of fs.readdirSync(path.join(K, "p"))) yama("p/" + x, [[ESKI, YENI, 1]]);
@@ -207,8 +207,10 @@ yama("rozet.js", [["m => m.test, [1, 10, 50]", "m => m.test, [1, 10, 50, 150]"],
 ara("rozet.js", "async function profilRozet(el, id) {", "// ---- Giriş cihazı", fs.readFileSync(path.join(__dirname, "rutbe.js"), "utf8"));
 yama("profil.js", [["let p; try { p = await rpc(\"emir_profil\", \"al\", { id });", "App.profilOn?.(id || App.uye.id); let p; try { p = await rpc(\"emir_profil\", \"al\", { id });"]]);
 // Forumun ana sayfa düzeni (alt.js). Eski kitap rafı (.shelf) kalktığı için duyuru, tarih ve alt bölümler çizilmiyordu.
-yaz("alt.js", fs.readFileSync(path.join(__dirname, "alt.js"), "utf8")); fs.copyFileSync(path.join(__dirname, "forum-eklentileri/js/robot.svg"), path.join(K, "ikon/robot.svg")); fs.mkdirSync(path.join(K, "ikon/cihaz"), { recursive: true });
+yaz("foto.js", fs.readFileSync(path.join(__dirname, "foto.js"), "utf8")); yaz("alt.js", fs.readFileSync(path.join(__dirname, "alt.js"), "utf8")); fs.copyFileSync(path.join(__dirname, "forum-eklentileri/js/robot.svg"), path.join(K, "ikon/robot.svg")); fs.mkdirSync(path.join(K, "ikon/cihaz"), { recursive: true });
 for (const [a, b] of [["android", "android"], ["windows", "windows"], ["mac", "mac"], ["linux", "linux"], ["iphone", "ios"], ["web", "web"]]) fs.copyFileSync(path.join(__dirname, `forum-eklentileri/js/cihaz/s-${a}.webp`), path.join(K, `ikon/cihaz/${b}.webp`));
+yama("profil.js", [[`if (d.length < 85000) return d; }`, `if (d.length < 85000) { App.fotoHazir(img, d); return d; } }`], [`await rpc("emir_profil", "kaydet", { ...v, foto });`, `await rpc("emir_profil", "kaydet", { ...v, foto }); await App.fotoYaz(p.id, foto);`],
+  [`await rpc("emir_uye", "profil", { ...v, id: m.id, foto });`, `await rpc("emir_uye", "profil", { ...v, id: m.id, foto }); await App.fotoYaz(m.id, foto);`], [`<div id="pa">`, `<div id="pa" role="button" tabindex="0" aria-label="Profil resmini büyüt">`]]);
 yama("profil.js", [[`!app.querySelector(".shelf") ||`, `!app.querySelector("#vt") ||`], [`  sayilar();\n`, `  App.altKur();\n`]]);
 { // Sayfa altı: forumun alt kısmıyla aynı düzen
   const h = oku("index.html"), e = h.match(/<footer id="alt">[\s\S]*?<\/footer>/)[0], sos = [...e.slice(e.indexOf('class="takip"')).matchAll(/<a [\s\S]*?<\/a>/g)].map((m, i) => m[0].replace("<a ", `<a class="${["x", "ig", "fb", "pn", "yt"][i]}" `)).join("");

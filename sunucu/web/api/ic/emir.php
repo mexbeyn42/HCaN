@@ -207,7 +207,10 @@ function emir_ek(string $i, array $v): mixed {
 }
 
 function emir_foto(array $v): mixed {
-    $u = etkin(); if (!is_array($v['l'] ?? null) || !array_is_list($v['l'])) return nesne();
+    $u = etkin();
+    if (isset($v['yaz'])) return fotoBuyukYaz($u, ms($v, 'yaz'), ms($v, 'foto'));
+    if (isset($v['buyuk'])) return ['foto' => fotoBuyuk($u, ms($v, 'buyuk'))];
+    if (!is_array($v['l'] ?? null) || !array_is_list($v['l'])) return nesne();
     $l = array_values(array_filter(array_map(fn($x) => metinYap($x) ?? '', array_slice($v['l'], 0, 40)), 'uuidMi')); if (!$l) return nesne();
     return nesne(array_column(satirlar("select p.uye, p.foto from {profil} p join {uye} t on t.id = p.uye where p.foto <> '' and t.durum = 'etkin' and (t.gizli = 0 or ? or t.id = ?) and p.uye in (" . yerler($l) . ')', (bool) $u['sahip'], $u['id'], ...$l), 'foto', 'uye'));
 }
