@@ -25,6 +25,36 @@ class Listener
 		}
 	}
 
+	/** Asistanın cevabı beğenilirse o konuda kullandığı araştırmanın puanı artar, beğeni geri alınırsa düşer */
+	public static function begeni(Entity $r)
+	{
+		if ($r->isInsert())
+		{
+			self::ogren($r, 1);
+		}
+	}
+
+	public static function begeniSil(Entity $r)
+	{
+		self::ogren($r, -1);
+	}
+
+	protected static function ogren(Entity $r, int $yon): void
+	{
+		try
+		{
+			if ($r->content_type === 'post' && $r->content_user_id && $r->content_user_id === Sira::hesap()->user_id && $r->reaction_user_id !== $r->content_user_id
+				&& ($p = (int) ($r->Reaction->reaction_score ?? 0)) && ($k = (int) \XF::db()->fetchOne('SELECT thread_id FROM xf_post WHERE post_id = ?', $r->content_id)))
+			{
+				\TekBilgin\Bot\Hafiza::puan($k, $yon * ($p <=> 0));
+			}
+		}
+		catch (\Throwable $e)
+		{
+			\XF::logException($e, false, 'Tek Asistan: ');
+		}
+	}
+
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
 		$templater->addFunction('tb_asistan_gelisim', fn($t, &$escape) => Gelisim::durum());

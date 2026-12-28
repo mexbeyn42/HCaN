@@ -14,3 +14,4 @@
 <script>tb3("https://fundingchoicesmessages.google.com/i/pub-7173821337229444?ers=1");
 (function f(){if(window.frames.googlefcPresent)return;if(!document.body)return setTimeout(f,0);var i=document.createElement("iframe");i.style.display="none";i.name="googlefcPresent";document.body.appendChild(i)})()</script>
 <script>(function(d,k){var m=/(?:^|; )tb_rk=(\w*)/.exec(d.cookie);if((m?m[1]:"")!==k)d.cookie="tb_rk="+k+";domain=.tkbilgin.com;path=/;max-age="+(k?2592000:0)+";secure;samesite=lax"})(document,"{{ $xf.visitor.isMemberOf($xf.options.tbReklamGizli.bilgin) ? 'g' : '' }}{{ $xf.visitor.isMemberOf($xf.options.tbReklamGizli.blog) ? 'b' : '' }}")</script>
+<xf:if is="is_addon_active('TekBilgin/Asistan')"><xf:set var="$tbG" value="{{ tb_asistan_gelisim() }}" /><style>:root{--tbas:"{$tbG.seviye}";--tbasr:{$tbG.ton}}</style></xf:if>

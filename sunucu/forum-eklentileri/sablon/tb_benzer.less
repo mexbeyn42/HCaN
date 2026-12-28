@@ -9,7 +9,8 @@
 .tbz-o { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 10px; border-bottom: 1px solid color-mix(in srgb, var(--bz) 38%, transparent); &:last-child { border-bottom: 0; } }
 .tbz-o:nth-child(odd) { border-right: 1px solid color-mix(in srgb, var(--bz) 38%, transparent); }
 .tbz-o:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
-.tbz-a { flex: 0 1 auto; min-width: 0; }
+.tbz-a { flex: 0 0 86px; min-width: 0; }
+.tbz-a + li { flex: 0 0 46px; }
 .tbz-a .username { display: block; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
 .tbz-k { position: relative; width: 72px; height: 42px; overflow: hidden; display: flex; align-items: center; justify-content: center; border-radius: 3px; background: linear-gradient(135deg, #243240, @xf-tbBenzerRenk); color: #fff; font-size: 20px; font-weight: 700; }
 .tbz-k:hover { text-decoration: none; }

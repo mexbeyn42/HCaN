@@ -96,6 +96,20 @@ class Hafiza
 		}
 	}
 
+	/** Saatte bir: en çok işe yarayan ama eskiyen bir araştırma internetten yenilenir; yapay zekâ hakkı harcanmaz */
+	public static function tazele(): void
+	{
+		$db = \XF::db();
+		$r = $db->fetchRow("SELECT bilgi_id, soru FROM xf_tb_bilgi WHERE kim = 'asistan' AND tarih < ? AND puan >= 0 AND puan + kullanim > 0 ORDER BY puan + kullanim DESC, tarih LIMIT 1", \XF::$time - self::TAZE);
+		if (!$r)
+		{
+			return;
+		}
+		$l = Ara::bul($r['soru'], '');
+		// Sonuç gelmezse eski bilgi kalır, tarihi ilerlediği için sıra öbürüne geçer
+		$db->update('xf_tb_bilgi', ['tarih' => \XF::$time] + ($l ? ['metin' => json_encode($l, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)] : []), 'bilgi_id = ?', $r['bilgi_id']);
+	}
+
 	/** Günde bir: hiç işe yaramamış eski kayıtlar gider, tablo büyüyüp yük olmaz */
 	public static function topla(): void
 	{

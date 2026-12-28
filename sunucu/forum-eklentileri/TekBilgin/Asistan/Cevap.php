@@ -161,17 +161,19 @@ class Cevap
 		$istek .= $arsiv ? "\n\nBu eski konuyu kapatan son cevabı yaz." : ($tur === 'bot' ? (self::tarih($k)
 			? "\n\nBu yazıdaki olaylardan EN İLGİNÇ BİRİNİ seç, adını ve yılını söyle, o olayın öncesini, sonucunu ya da az bilinen bir yönünü anlat."
 			: "\n\nBu rehberin altına ilk yorumu yaz: rehberde OLMAYAN tamamlayıcı bilgi ver.") : ($tur === 'konu' ? "\n\nKonu sahibinin sorusuna cevap ver." : ($tur === 'devam' ? "\n\nKonu sahibi yeniden yazdı. Önce sorunun çözülüp çözülmediğine karar ver, sonra cevap ver." : "\n\nSon mesajda sana seslenildi. O mesaja cevap ver.") . "\nCEVAPLANACAK MESAJ: " . self::duz($p->message, 1500)));
-		[$v, $hata] = Gemini::yazi(self::talimat($ben, $tur, self::tarih($k), $ds && !$arsiv), $istek, [
+		$ciz = in_array($tur, ['cagri', 'devam', 'elle'], true) && self::cizimMi(self::duz($p->message, 1500)) && Sira::cagriMi($p->message);
+		$tasarim = $ciz ? ['tasarim' => self::tasarimSema()] : [];
+		[$v, $hata] = Gemini::yazi(self::talimat($ben, $tur, self::tarih($k), $ds && !$arsiv) . ($ciz ? self::TASARIM : ''), $istek, [
 			'type' => 'OBJECT',
-			'properties' => [
+			'properties' => $tasarim + [
 				'durum' => ['type' => 'STRING', 'enum' => ['cozuldu', 'suruyor', 'belirsiz'], 'description' => 'Konu sahibi son mesajında sorununun çözüldüğünü açıkça söylüyorsa cozuldu; sürdüğünü söylüyorsa suruyor; yalnız teşekkür, yeni soru ya da ek bilgi ise belirsiz.'],
 				'cozum_no' => ['type' => 'INTEGER', 'description' => 'KONUŞMA içinde sorunu gerçekten çözen mesajın köşeli ayraçtaki numarası. Yoksa ya da konuşma numarasızsa 0.'],
 				'kanit' => ['type' => 'STRING', 'description' => 'İnternetten bulunanlarda ve ilk mesajın TAMAMINDA (özellikle sonunda) soruyu yanıtlayan cümleler, aynen. Sürüm sorusunda geçen bütün sürüm numaraları ve hangisinin en güncel olduğunu söyleyen cümle. Yoksa boş.'],
 				'cevapla' => ['type' => 'BOOLEAN'], 'neden' => ['type' => 'STRING'], 'eminlik' => ['type' => 'INTEGER'],
 				'cevap' => ['type' => 'STRING'], 'konular' => ['type' => 'ARRAY', 'items' => ['type' => 'INTEGER']],
 			],
-			'required' => ['durum', 'cozum_no', 'kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
-			'propertyOrdering' => ['durum', 'cozum_no', 'kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
+			'required' => [...array_keys($tasarim), 'durum', 'cozum_no', 'kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
+			'propertyOrdering' => [...array_keys($tasarim), 'durum', 'cozum_no', 'kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
 		], self::resimler($arsiv ? $k->FirstPost : $p), $arsiv ? trim(strtok((string) ($o->tbAsDenetModel ?? ''), ',')) : (string) ($o->tbAsModel ?? ''));
 		if (!$v)
 		{
@@ -205,6 +207,12 @@ class Cevap
 			$metin = "Özel yazılım yüklendikten sonra şebeke gelmiyorsa en güvenli yol **stok yazılıma** dönmektir.\n\n1. Önce verilerinizi yedekleyin.\n2. Cihazın modeline ve bölge koduna uygun stok yazılımı `Odin` ile yükleyin.\n3. Kurulum bitince fabrika ayarlarına döndürüp SIM kartı yeniden takın.\n\nStok yazılımda da şebeke gelmiyorsa sorun yazılımla ilgili olmayabilir. Bu durumda cihazı yetkili servise göstermek gerekir.";
 		}
 		$bb = self::bbcode($metin);
+		$hash = '';
+		if ($ciz && ($r = self::ciz((array) ($v['tasarim'] ?? []))))
+		{
+			[$hash, $resim] = $r;
+			$bb = $resim . "\n\n" . $bb;
+		}
 		$ic = [];
 		foreach (array_unique(array_map('intval', $v['konular'] ?? [])) AS $n)
 		{
@@ -222,11 +230,11 @@ class Cevap
 		{
 			$bb = "[QUOTE=\"" . strtr($p->username, '"[]', "'()") . ", post: {$p->post_id}, member: {$p->user_id}\"]\n" . mb_substr(self::duz($p->message, 300), 0, 300) . "\n[/QUOTE]\n" . $bb;
 		}
-		if (($o->tbAsYayin ?? 'oto') === 'onay' && $tur !== 'elle')
+		if (($o->tbAsYayin ?? 'oto') === 'onay' && $tur !== 'elle' && $hash === '')
 		{
 			return ['onay', (string) $v['neden'], ['metin' => $bb]];
 		}
-		$y = self::yaz($k, $bb, !$arsiv);
+		$y = self::yaz($k, $bb, !$arsiv, $hash);
 		if ($arsiv)
 		{
 			Destek::coz($k, 'asistan', Sira::hesap()->user_id, $no[(int) ($v['cozum_no'] ?? 0)] ?? $y->post_id);
@@ -330,15 +338,16 @@ class Cevap
 		return false;
 	}
 
-	public static function yaz(Thread $k, string $bb, bool $haber = true): Post
+	public static function yaz(Thread $k, string $bb, bool $haber = true, string $hash = ''): Post
 	{
 		$u = Sira::hesap();
-		return \XF::asVisitor($u, function () use ($k, $bb, $u, $haber)
+		return \XF::asVisitor($u, function () use ($k, $bb, $u, $haber, $hash)
 		{
 			$r = \XF::service('XF:Thread\Replier', $k);
 			$r->setIsAutomated();
 			$r->getPost()->username = $u->user_id ? $u->username : Sira::ad();
 			$r->setMessage($bb, false);
+			$hash !== '' && $r->setAttachmentHash($hash);
 			$r->getPost()->message_state = 'visible';
 			if (!$r->validate($e))
 			{
@@ -352,6 +361,49 @@ class Cevap
 			}
 			return $p;
 		});
+	}
+
+	protected const TASARIM = "\n- Üye senden resim tasarlamanı istiyor. Resmi sitenin çizim motoru senin 'tasarim' alanına yazdıklarınla çizer: başlıklı, simgeli, renkli bir afiş ya da kapak olur; fotoğraf, insan ve marka logosu çizemez. Bütün yazılarda Türkçe harfleri (ç, ğ, ı, ö, ş, ü) doğru kullan. yazi: resmin büyük yazısı, 2-7 sözcük, en çok 48 karakter. vurgu: o yazının içinden renkli yazılacak 1-2 sözcük, aynen. alt: en çok 34 karakterlik alt yazı. ozellik: konuyu anlatan 3-4 simge ve 1-3 sözcüklük yazısı. cevap: 1-3 cümleyle ne tasarladığını anlat; üye fotoğraf, insan ya da logo istediyse bunu çizemediğini açıkça söyle. Hakaret, cinsellik, siyaset, gerçek kişi ya da sahte belge isteğinde cevapla=false yap.";
+
+	/** Üye resim tasarlamasını mı istiyor? */
+	public static function cizimMi(string $m): bool
+	{
+		return (bool) preg_match('~(?:resim|resmi|görsel|kapak|afiş|afis|banner|poster|logo)[^.?!\n]{0,60}\b(?:tasarla|çiz|ciz|hazırla|hazirla|oluştur|olustur|yap(?:ar|ıver|sana|abilir)?\b)|(?:tasarla|çiz(?:er)?\b|çizim yap)[^.?!\n]{0,60}(?:resim|görsel|kapak|afiş|banner|poster|logo)~iu', $m)
+			&& !preg_match('~nasıl|nasil|neden|niye|hangi (?:program|uygulama)|açılmıyor|olmuyor~iu', $m);
+	}
+
+	protected static function tasarimSema(): array
+	{
+		$y = ['type' => 'STRING'];
+		$s = $y + ['enum' => \TekBilgin\Bot\Yazar::simgeler()];
+		return ['type' => 'OBJECT', 'required' => ['yazi', 'vurgu', 'alt', 'simge', 'cihaz', 'ozellik'], 'properties' => [
+			'yazi' => $y, 'vurgu' => $y, 'alt' => $y, 'simge' => $s, 'cihaz' => $y + ['enum' => ['telefon', 'bilgisayar']],
+			'ozellik' => ['type' => 'ARRAY', 'items' => ['type' => 'OBJECT', 'required' => ['simge', 'yazi'], 'properties' => ['simge' => $s, 'yazi' => $y]]],
+		]];
+	}
+
+	/** Resmi sitenin kendi çizim motoru çizer; dış servis ve ücret yoktur. @return ?array{0:string,1:string} ek anahtarı ve BBCode */
+	protected static function ciz(array $t): ?array
+	{
+		$sade = fn($x, int $n) => mb_substr(trim(preg_replace('~[*`\[\]{}"]|\s+~u', ' ', is_scalar($x) ? (string) $x : '')), 0, $n);
+		$yazi = $sade($t['yazi'] ?? '', 60);
+		$u = Sira::hesap();
+		if ($yazi === '' || !$u->user_id)
+		{
+			return null;
+		}
+		$var = \TekBilgin\Bot\Yazar::simgeler();
+		$s = fn($x) => in_array($x, $var, true) ? $x : 'lightbulb';
+		$oz = [];
+		foreach (array_slice(array_filter((array) ($t['ozellik'] ?? []), 'is_array'), 0, 4) AS $x)
+		{
+			$oz[] = ['simge' => $s($x['simge'] ?? ''), 'yazi' => $sade($x['yazi'] ?? '', 30)];
+		}
+		$hash = md5(\XF::generateRandomString(32));
+		$yol = \TekBilgin\Bot\Gorsel::kapak(['yazi' => $yazi, 'vurgu' => $sade($t['vurgu'] ?? '', 30), 'alt' => $sade($t['alt'] ?? '', 34), 'simge' => $s($t['simge'] ?? ''), 'cihaz' => (string) ($t['cihaz'] ?? ''), 'ozellik' => $oz], random_int(0, 63));
+		$ad = (substr(\XF::app()->router('public')->prepareStringForUrl($yazi, true), 0, 60) ?: 'tasarim') . '.webp';
+		$ek = \XF::service(\XF\Service\Attachment\PreparerService::class)->insertAttachment(\XF::repository('XF:Attachment')->getAttachmentHandler('post'), new \XF\FileWrapper($yol, $ad), $u, $hash);
+		return [$hash, "[ATTACH type=\"full\" alt=\"$yazi\"]{$ek->attachment_id}[/ATTACH]"];
 	}
 
 	protected static function talimat(string $ben, string $tur, bool $tarih = false, bool $ds = false): string

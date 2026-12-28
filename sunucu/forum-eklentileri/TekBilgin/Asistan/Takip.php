@@ -14,6 +14,14 @@ class Takip
 	/** Saatlik: bir gündür yazılmayan, cevap almış açık konular. Aynı son mesaja bir kez bakılır. */
 	public static function bak(): void
 	{
+		try
+		{
+			\TekBilgin\Bot\Hafiza::tazele();
+		}
+		catch (\Throwable $e)
+		{
+			\XF::logException($e, false, 'Tek Asistan: ');
+		}
 		$o = \XF::options();
 		$b = class_exists(Destek::class) ? Destek::bolumler() : [];
 		if (empty($o->tbAsAcik) || empty($o->tbDsAsistan) || !$b)
