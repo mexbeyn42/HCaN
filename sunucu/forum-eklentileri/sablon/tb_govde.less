@@ -207,6 +207,8 @@ html[data-zemin=cizgili] .p-pageWrapper{background:~"repeating-linear-gradient(1
 html[data-zemin=cizgili][data-variation=alternate] .p-pageWrapper{background:~"repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px),#12161c"}
 html{--tb-b:1}@media(min-width:379px) and (max-width:700px){html{--tb-b:1.05}}
 .p-body{zoom:~"calc(var(--tb-b,1)*var(--tb-o,1))"}
+// Gövde küçültülse de kenarları üst menüdeki logo ve sağdaki kutuyla aynı hizada kalır
+@media(min-width:901px){.p-body .p-body-inner{max-width:~"calc(@{xf-pageWidthMax}/(var(--tb-b,1)*var(--tb-o,1)))";padding-left:~"calc(12px/(var(--tb-b,1)*var(--tb-o,1)))";padding-right:~"calc(10px/(var(--tb-b,1)*var(--tb-o,1)))"}}
 .p-body :is(.fr-box,.editorPlaceholder){zoom:~"calc(1/(var(--tb-b,1)*var(--tb-o,1)))"}
 @media(max-width:700px){.p-pageWrapper{overflow-x:clip}}
 html[data-renk] :is(.block-header,.block-minorHeader,.menu-header,.overlay-title){background:linear-gradient(180deg,var(--tb-g1),var(--tb-g2));color:#fff}
@@ -228,7 +230,7 @@ html[data-cubuk=kay] .p-navSticky{position:static !important}
 html[data-simge=yok] .message-userDetails :is(.tbr-m,.tbcs){display:none !important}
 html[data-imza=yok] .message-signature{display:none}
 html[data-avatar=daire] .avatar,html[data-avatar=daire] .avatar img,html[data-avatar=daire] .avatar>span{border-radius:50% !important}
-@media (min-width:1383px){html[data-en=genis] :is(.p-body-inner,.p-nav-inner,.p-footer-inner){max-width:none}}
+@media (min-width:1383px){html[data-en=genis] :is(.p-body .p-body-inner,.p-nav-inner,.p-footer-inner){max-width:none}}
 html[data-kose=yuvarlak] .block-container>:is(.block-header,.block-minorHeader):first-child{border-radius:16px 16px 0 0 !important}
 .p-nav .p-nav-opposite .p-navgroup-link--kis{order:4;border:0;border-left:1px solid rgba(127,140,160,.35) !important;background:none;color:inherit;cursor:pointer}
 .p-nav .p-nav-opposite .p-navgroup-link--kis:before{display:none !important}
