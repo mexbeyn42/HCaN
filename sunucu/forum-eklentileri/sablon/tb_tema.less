@@ -257,6 +257,19 @@ html[data-template="member_view"] .p-body-header { display: none; }
 	.p-body-sidebar .block:has(> .tby) { margin-bottom: 8px; }
 }
 @media (max-width: 800px) { .tbo-i { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.p-body-sidebar .tbo-i { grid-template-columns: minmax(0, 1fr); .tbo-c { flex-wrap: wrap; } }
+// ---- "Çevrim içi üyeler" kutusu: ana sayfa (geniş ekranda yan sütunun en üstü, telefonda altta) ve Neler yeni
+.tbon-b { display: flex; align-items: center; gap: 8px; a { display: flex; align-items: center; gap: 9px; flex: 1 1 auto; color: inherit; } i { width: 9px; height: 9px; border-radius: 50%; background: #37b24d; box-shadow: 0 0 0 4px rgba(55,178,77,.22); } > b { padding: 0 9px; border-radius: 4px; background: #2b8a3e; color: #fff; font-size: 13px; line-height: 22px; } }
+.tbon-s { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 10px 0; span { padding: 5px 4px; border: 1px solid rgba(120,130,150,.28); border-radius: 4px; text-align: center; font-size: 12px; } b { display: block; font-size: 17px; line-height: 1.3; } span:first-child b { color: #2b8a3e; } span:last-child b { color: #1f73b7; } }
+.tbon-u { display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow: auto; list-style: none; margin: 0; padding: 10px 10px 0; li { display: flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; padding: 3px 7px 3px 3px; border: 1px solid rgba(120,130,150,.28); border-radius: 4px; background: rgba(120,130,150,.08); font-size: 13px; } .username { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .tbch { flex: none; margin: 0; } }
+.tbon-d { display: block; margin: 0; padding: 8px 10px 0; font-size: 12px; }
+.tbon-c { display: flex; gap: 2px; height: 8px; margin: 12px 10px 0; border-radius: 4px; overflow: hidden; i { flex: 1 1 0; min-width: 4px; background: #6b7280; } .d-android { background: #2f9e44; } .d-windows, .d-chromeos { background: #1c7ed6; } .d-linux { background: #c98a00; } .d-tv { background: #7048e8; } .d-web { background: #0c8599; } }
+.tbon-l { padding: 8px 10px 11px; }
+html[data-variation="alternate"] { .tbon-s span:first-child b { color: #69db7c; } .tbon-s span:last-child b { color: #74c0fc; } }
+// ---- Neler yeni sayfası: renkli kutu başlıkları ve düğme gibi sekmeler
+.block[data-widget-key="yinikonular"], .block[data-widget-key="new_postsss"] { --b: #2b86c8; .block-container { border-top-color: var(--b); } .block-header, .block-minorHeader { display: flex; align-items: center; gap: 9px; border-top-color: var(--b); border-bottom: 1px solid var(--b); background: rgba(43,134,200,.16); background: linear-gradient(90deg, color-mix(in srgb, var(--b) 32%, @xf-contentBg), color-mix(in srgb, var(--b) 10%, @xf-contentBg)); &:before { .m-faBase(); .m-faContent(@fa-var-comments-alt); color: var(--b); } } }
+.block[data-widget-key="new_postsss"] { --b: #e8890c; .block-header:before, .block-minorHeader:before { .m-faContent(@fa-var-reply); } }
+html[data-template^="whats_new"] .p-body-pageContent > .tabs--standalone { border: 0; background: none; .hScroller-scroll { display: flex; gap: 6px; } .tabs-tab { padding: 6px 12px; border: 1px solid @xf-borderColor; border-radius: 4px; background: @xf-contentBg; color: @xf-textColor; font-weight: 600; &:hover { background: rgba(31,115,183,.12); } &.is-active { border-color: #1a5f98; background: #1f73b7; color: #fff; } } }
 // ---- Çevrim içi olanların cihazı
 .tbch { display: inline-block; width: 15px; height: 15px; margin-right: 4px; vertical-align: -2px; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 .tbch-l { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; > span { display: inline-flex; align-items: center; white-space: nowrap; } b { margin-left: 4px; } }

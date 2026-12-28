@@ -352,12 +352,8 @@ $1]]></replace>
     <replace><![CDATA[$1<xf:macro id="tb_tema_mod::rozet" />]]></replace>
   </modification>
   <modification type="public" template="widget_members_online" modification_key="tb_cihaz_kutu" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
-    <find><![CDATA[#<li>(<xf:username user="\$user" rich="true" class="\{\{ !\$user\.visible)#]]></find>
-    <replace><![CDATA[<li><xf:macro id="tb_cihaz::uye" arg-uye="{$user.user_id}" />$1]]></replace>
-  </modification>
-  <modification type="public" template="widget_members_online" modification_key="tb_cihaz_toplam" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
-    <find><![CDATA[#<div class="block-footer">\s*<span class="block-footer-counter">\{\{ phrase\('online_now#]]></find>
-    <replace><![CDATA[<xf:macro id="tb_cihaz::toplam" />$0]]></replace>
+    <find><![CDATA[#<div class="block" data-widget-section="onlineNow".*$#s]]></find>
+    <replace><![CDATA[<xf:macro id="tb_cihaz::cevrim" arg-w="{$widget}" arg-baslik="{$title}" arg-o="{$online}" />]]></replace>
   </modification>
   <modification type="public" template="online_list" modification_key="tb_cihaz_son_liste" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#(<li><xf:date time="\{\$activity\.view_date\}" /></li>.*?</ul>\s*</div>)#s]]></find>

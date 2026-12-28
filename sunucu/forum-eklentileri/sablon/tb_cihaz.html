@@ -1,3 +1,11 @@
 <xf:macro id="uye" arg-uye="!"><xf:set var="$c" value="{{ tb_cihaz($uye) }}" /><xf:if is="$c"><i class="tbch tbch--{$c.kod}" role="img" title="{$c.ad}" aria-label="{$c.ad}"></i></xf:if></xf:macro>
-<xf:macro id="toplam"><xf:set var="$l" value="{{ tb_cihazlar() }}" /><xf:if is="$l is not empty"><div class="block-row block-row--minor tbch-l"><xf:foreach loop="$l" value="$c"><span title="{$c.ad}"><i class="tbch tbch--{$c.kod}" aria-hidden="true"></i>{$c.ad} <b>{$c.sayi|number}</b></span></xf:foreach></div></xf:if></xf:macro>
 <xf:macro id="son" arg-uye="!"><xf:set var="$l" value="{{ tb_cihaz_son($uye) }}" /><xf:if is="$l is not empty"><div class="tbcs" role="group" aria-label="Son giriş"><xf:foreach loop="$l" value="$c"><img src="{{ base_url('js/tekbilgin/cihaz/') }}{$c.dosya}.webp" alt="{$c.ad}" title="{$c.ad}" width="22" height="22" loading="lazy" decoding="async" /></xf:foreach></div></xf:if></xf:macro>
+<xf:macro id="cevrim" arg-w="!" arg-baslik="!" arg-o="!"><div class="block tbon"{{ widget_data($w) }}><div class="block-container">
+<h3 class="block-minorHeader tbon-b"><a href="{{ link('online') }}"><i></i>{$baslik}</a><b title="Toplam">{$o.counts.total|number}</b></h3>
+<div class="tbon-s"><span><b>{$o.counts.members|number}</b>Üye</span><span><b>{$o.counts.guests|number}</b>Ziyaretçi</span></div>
+<xf:if is="$o.users is not empty"><ul class="tbon-u"><xf:foreach loop="$o.users" value="$u"><li><xf:avatar user="$u" size="xxs" /><xf:username user="$u" rich="true" class="{{ !$u.visible ? 'username--invisible' : '' }}" /><xf:macro id="uye" arg-uye="{$u.user_id}" /></li></xf:foreach></ul>
+<xf:if is="$o.counts.unseen"><a class="tbon-d" href="{{ link('online') }}">{$o.counts.unseen|number} üye daha</a></xf:if>
+<xf:else /><p class="tbon-d">{{ phrase('no_members_online_now') }}</p></xf:if>
+<xf:set var="$l" value="{{ tb_cihazlar() }}" /><xf:if is="$l is not empty"><div class="tbon-c" aria-hidden="true"><xf:foreach loop="$l" value="$c"><i class="d-{$c.kod}" style="flex-grow:{$c.sayi}"></i></xf:foreach></div>
+<div class="tbch-l tbon-l"><xf:foreach loop="$l" value="$c"><span title="{$c.ad}"><i class="tbch tbch--{$c.kod}" aria-hidden="true"></i>{$c.ad} <b>{$c.sayi|number}</b></span></xf:foreach></div></xf:if>
+</div></div></xf:macro>
