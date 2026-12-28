@@ -260,14 +260,15 @@ E = {
    ayar=[('tbEtiketAdet', 'spinbox', 'positive_integer', '4', 'min=0\nmax=10', 'Konu başına anahtar kelime', 'Üye 3 ya da daha çok etiket yazdıysa eklenmez. 0 yazılırsa eklenti durur.'), ('tbEtiketOneri', 'onoff', 'boolean', '1', '', 'Google arama önerilerinden yararlan', 'Yalnız herkese açık konularda, başlıktaki birkaç söz Google önerilerinde aranır. Kapalıyken etiketler yalnız başlıktan çıkar.'), ('tbEtiketHaric', 'textbox', 'string', '89,90,91', '', 'Hariç bölümler', 'Anahtar kelime yazılmayacak bölümlerin numaraları, virgülle. RSS ile gelen haberler zaten hariçtir.'), ('tbEtiketYasak', 'textbox', 'string', '', 'rows=3', 'Yazılmayacak sözler', 'Virgülle ya da alt alta. Bu sözlerin geçtiği anahtar kelime eklenmez.')],
    deg=[deg('tb_etiket_not', 'tag_macros', r'#(<xf:explain>\s*\{\{ phrase\(\'multiple_tags_may_be_separated_by_commas\'\) \}\})#', "$1<xf:if is=\"$xf.options.tbEtiketAdet && $xf.reply.template == 'forum_post_thread'\"> {{ phrase('tb_etiket_not') }}</xf:if>")],
    soz={'tb_etiket_not': 'Boş bırakırsan konu başlığına uygun anahtar kelimeler kendiliğinden yazılır.'}),
- 'Benzer': dict(ad='Tek Benzer Konular', ac='Konu altında sekmeli liste: benzer konular, bölümün en yenileri, bölümün en çok okunanları. İlk mesajın altında önceki ve sonraki konu. Hepsi ayarlanabilir.', simge='fa-layer-group', renk=('layers', '#1f73b7'), dinle='sablon',
+ 'Benzer': dict(ad='Tek Benzer Konular', ac='Konu altında sekmeli liste: benzer konular, bölümün en yenileri, bölümün en çok okunanları ve en çok yorum alanları. İlk mesajın altında önceki ve sonraki konu. Hepsi ayarlanabilir.', simge='fa-layer-group', renk=('layers', '#1f73b7'), dinle='sablon',
    sab=['tb_benzer.html', 'tb_onceki.html', 'tb_benzer.less'], ayar=[('tbBenzerAdet', 'spinbox', 'positive_integer', '6', 'min=3\nmax=10', 'Sekme başına konu', ''),
-     ('tbBenzer1', 'onoff', 'boolean', '1', '', 'Birinci sekme: benzer konular', ''), ('tbBenzerIlk', 'radio', 'string', 'benzer', 'benzer=Benzer konular\nyeni=Bölümün en yenileri\nhit=Bölümün çok okunanları', 'Başta açık gelen sekme', ''),
+     ('tbBenzer1', 'onoff', 'boolean', '1', '', 'Birinci sekme: benzer konular', ''), ('tbBenzerIlk', 'radio', 'string', 'benzer', 'benzer=Benzer konular\nyeni=Bölümün en yenileri\nhit=Bölümün çok okunanları\nyorum=Bölümün çok yorum alanları', 'Başta açık gelen sekme', ''),
      ('tbBenzerKim', 'radio', 'string', 'hepsi', 'hepsi=Herkes\nuye=Yalnız üyeler\nmisafir=Yalnız ziyaretçiler', 'Kim görsün', ''),
      ('tbBenzerMobil', 'radio', 'string', '0', '0=Bilgisayardaki kadar\n3=3\n4=4\n5=5\n6=6\n8=8', 'Telefonda sekme başına konu', ''), ('tbBenzerAd1', 'textbox', 'string', 'Benzer', '', 'Birinci sekmenin adı', ''),
      ('tbBenzer2', 'onoff', 'boolean', '1', '', 'İkinci sekme: bölümün en yenileri', ''), ('tbBenzerAd2', 'textbox', 'string', 'En yeni', '', 'İkinci sekmenin adı', ''),
      ('tbBenzer3', 'onoff', 'boolean', '1', '', 'Üçüncü sekme: bölümün çok okunanları', ''), ('tbBenzerAd3', 'textbox', 'string', 'Çok okunan', '', 'Üçüncü sekmenin adı', ''),
-     ('tbBenzerGun', 'spinbox', 'positive_integer', '90', 'min=7\nmax=3650', 'Çok okunanlar kaç günden seçilsin', 'Yeterli konu yoksa bütün zamanlara bakılır.'),
+     ('tbBenzer4', 'onoff', 'boolean', '1', '', 'Dördüncü sekme: bölümün en çok yorum alanları', ''), ('tbBenzerAd4', 'textbox', 'string', 'Çok yorum', '', 'Dördüncü sekmenin adı', ''),
+     ('tbBenzerGun', 'spinbox', 'positive_integer', '90', 'min=7\nmax=3650', 'Çok okunan ve çok yorum alanlar kaç günden seçilsin', 'Yeterli konu yoksa bütün zamanlara bakılır.'),
      ('tbBenzerBolum', 'onoff', 'boolean', '0', '', 'Benzerler yalnız aynı bölümden gelsin', ''),
      ('tbBenzerSutun', 'radio', 'string', '2', '2=İki sütun\n1=Tek sütun', 'Bilgisayarda görünüm', 'Telefonda hep tek sütundur.'),
      ('tbBenzerResim', 'onoff', 'boolean', '1', '', 'Kapak resmi', ''), ('tbBenzerYazar', 'onoff', 'boolean', '1', '', 'Yazar adı', ''), ('tbBenzerBilgi', 'onoff', 'boolean', '1', '', 'Cevap, okunma ve tarih', ''),
@@ -504,7 +505,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1100870, '1.10.8'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1040070, '1.4.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150170, '1.15.1'), 'Backlink': (1010170, '1.1.1'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1060570, '1.6.5'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1101070, '1.10.10'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050070, '1.5.0'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150170, '1.15.1'), 'Backlink': (1010170, '1.1.1'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1060570, '1.6.5'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

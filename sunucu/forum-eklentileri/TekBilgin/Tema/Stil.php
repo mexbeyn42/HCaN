@@ -153,7 +153,18 @@ class Stil
 		$s = $app->extendClass(\XF\CssRenderer::class);
 		$r = new $s($app, $app->templater(), $app->cache('css'));
 		$w = $app->extendClass(\XF\CssWriter::class);
-		$y = (new $w($app, $r))->run(explode(',', $q['css']), (int) ($q['s'] ?? 0), (int) ($q['l'] ?? 0), $q['k']);
+		// CssWriter ortak cevap nesnesine "text/css" ve bir yıllık önbellek başlığı yazar; sayfanınki bozulmasın diye kopyası verilir
+		$kap = $app->container();
+		$asil = $app->response();
+		$kap['response'] = clone $asil;
+		try
+		{
+			$y = (new $w($app, $r))->run(explode(',', $q['css']), (int) ($q['s'] ?? 0), (int) ($q['l'] ?? 0), $q['k']);
+		}
+		finally
+		{
+			$kap['response'] = $asil;
+		}
 		$b = $y->body();
 		return $y->httpCode() === 200 && is_string($b) && strlen($b) > 1000 ? $b : null;
 	}

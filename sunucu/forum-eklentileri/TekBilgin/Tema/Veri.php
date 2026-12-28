@@ -22,7 +22,7 @@ class Veri
 	{
 		$u = $k->LastPoster;
 		$d = \XF::language();
-		$ad = md5(serialize([$t->getStyleId(), $d->getId(), $d->getTimeZone()->getName(), $k->thread_id, $k->last_post_id, $k->last_post_date, $k->title, $k->prefix_id, $k->last_post_username,
+		$ad = md5(serialize([$t->getStyleId(), $d->getId(), $d->getTimeZone()->getName(), $k->thread_id, $k->last_post_id, $k->last_post_date, $k->reply_count, 2, $k->title, $k->prefix_id, $k->last_post_username,
 			$u ? [$u->user_id, $u->username, $u->avatar_date, $u->avatar_highdpi, $u->gravatar, $u->display_style_group_id, $u->is_staff, $u->is_banned] : 0]));
 		return self::sakla('satir' . $ad, 1800, fn() => (string) $t->renderMacro('public:tb_tema_ek', 'konu', ['t' => $k]));
 	}

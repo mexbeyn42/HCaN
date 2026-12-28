@@ -5,7 +5,7 @@ namespace TekBilgin\Benzer;
 use XF\Entity\Thread;
 use XF\Mvc\Entity\Entity;
 
-/** Konunun altındaki üç sekmenin listesi: benzer konular, bölümün en yenileri, bölümün en çok okunanları. */
+/** Konunun altındaki dört sekmenin listesi: benzer konular, bölümün en yenileri, en çok okunanları ve en çok yorum alanları. */
 class Liste
 {
 	const ADAY = 18;
@@ -29,6 +29,7 @@ class Liste
 			'benzer' => ($o->tbBenzer1 ?? true) ? self::sakla('b' . $konu->thread_id . '-' . (int) ($o->tbBenzerBolum ?? 0), 1800, fn() => self::benzer($konu)) : [],
 			'yeni' => ($o->tbBenzer2 ?? true) ? self::sakla("yeni$n", 600, fn() => self::bolum($n, 'post_date', $gun)) : [],
 			'hit' => ($o->tbBenzer3 ?? true) ? self::sakla("hit$n-$gun", 3600, fn() => self::bolum($n, 'view_count', $gun)) : [],
+			'yorum' => ($o->tbBenzer4 ?? true) ? self::sakla("yorum$n-$gun", 3600, fn() => self::bolum($n, 'reply_count', $gun)) : [],
 		]);
 		// Seçilen sekme başa gelir ve açık başlar
 		$ilk = $o->tbBenzerIlk ?? 'benzer';
@@ -168,7 +169,7 @@ class Liste
 	{
 		$db = \XF::db();
 		$s = fn(string $ek) => array_map('intval', $db->fetchAllColumn("SELECT thread_id FROM xf_thread WHERE node_id = ? AND discussion_state = 'visible' AND discussion_type <> 'redirect' $ek ORDER BY $sira DESC LIMIT " . self::ADAY, $n));
-		if ($sira !== 'view_count')
+		if ($sira === 'post_date')
 		{
 			return $s('');
 		}
