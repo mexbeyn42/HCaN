@@ -130,7 +130,7 @@ class Cevap
 			[$x, $no] = Takip::konusma($k);
 			$istek = strstr($istek, "\n\nİLK MESAJ:", true) . "\n\nKONUŞMA (ilk mesaj ve cevaplar):$x";
 		}
-		$once = $arsiv ? [] : \XF::db()->fetchAll("SELECT post_id, user_id, username, message FROM xf_post WHERE thread_id = ? AND post_id <> ? AND post_id <= ? AND message_state = 'visible' ORDER BY position DESC LIMIT 6", [$k->thread_id, $k->first_post_id, $p->post_id]);
+		$once = $arsiv ? [] : \XF::db()->fetchAll("SELECT post_id, user_id, username, message FROM xf_post WHERE thread_id = ? AND post_id <> ? AND post_id <= ? AND message_state = 'visible' ORDER BY position DESC LIMIT " . Gelisim::guc('mesaj'), [$k->thread_id, $k->first_post_id, $p->post_id]);
 		foreach (array_reverse($once) AS $m)
 		{
 			$istek .= "\n\n" . (Sira::kendisi((int) $m['user_id'], $m['username']) ? 'SENİN ÖNCEKİ CEVABIN' : ($m['user_id'] == $k->user_id ? 'KONU SAHİBİ' : 'BAŞKA ÜYE')) . ":\n" . self::duz($m['message'], 1500);
@@ -400,10 +400,18 @@ class Cevap
 			$oz[] = ['simge' => $s($x['simge'] ?? ''), 'yazi' => $sade($x['yazi'] ?? '', 30)];
 		}
 		$hash = md5(\XF::generateRandomString(32));
-		$yol = \TekBilgin\Bot\Gorsel::kapak(['yazi' => $yazi, 'vurgu' => $sade($t['vurgu'] ?? '', 30), 'alt' => $sade($t['alt'] ?? '', 34), 'simge' => $s($t['simge'] ?? ''), 'cihaz' => (string) ($t['cihaz'] ?? ''), 'ozellik' => $oz], random_int(0, 63));
-		$ad = (substr(\XF::app()->router('public')->prepareStringForUrl($yazi, true), 0, 60) ?: 'tasarim') . '.webp';
-		$ek = \XF::service(\XF\Service\Attachment\PreparerService::class)->insertAttachment(\XF::repository('XF:Attachment')->getAttachmentHandler('post'), new \XF\FileWrapper($yol, $ad), $u, $hash);
-		return [$hash, "[ATTACH type=\"full\" alt=\"$yazi\"]{$ek->attachment_id}[/ATTACH]"];
+		$ad = substr(\XF::app()->router('public')->prepareStringForUrl($yazi, true), 0, 60) ?: 'tasarim';
+		$islem = \XF::repository('XF:Attachment')->getAttachmentHandler('post');
+		$r = random_int(0, 63);
+		$bb = [];
+		for ($n = 0; $n < Gelisim::guc('resim'); $n++)
+		{
+			// Beş ileri gidince hem renk hem yerleşim değişir
+			$yol = \TekBilgin\Bot\Gorsel::kapak(['yazi' => $yazi, 'vurgu' => $sade($t['vurgu'] ?? '', 30), 'alt' => $sade($t['alt'] ?? '', 34), 'simge' => $s($t['simge'] ?? ''), 'cihaz' => (string) ($t['cihaz'] ?? ''), 'ozellik' => $oz], $r + 5 * $n);
+			$ek = \XF::service(\XF\Service\Attachment\PreparerService::class)->insertAttachment($islem, new \XF\FileWrapper($yol, $ad . ($n ? '-' . ($n + 1) : '') . '.webp'), $u, $hash);
+			$bb[] = "[ATTACH type=\"full\" alt=\"$yazi\"]{$ek->attachment_id}[/ATTACH]";
+		}
+		return [$hash, implode("\n", $bb)];
 	}
 
 	protected static function talimat(string $ben, string $tur, bool $tarih = false, bool $ds = false): string

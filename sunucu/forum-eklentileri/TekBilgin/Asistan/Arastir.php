@@ -20,7 +20,8 @@ class Arastir
 		{
 			return [];
 		}
-		$net = Hafiza::ara($baslik, $mesaj, 'asistan', $konu);
+		Hafiza::$enBenzer = Gelisim::guc('benzer');
+		$net = Hafiza::ara($baslik, $mesaj, 'asistan', $konu, Gelisim::guc('kaynak'));
 		$depo = [];
 		foreach ($net AS $x)
 		{

@@ -20,6 +20,14 @@
 .tbas-c { height: 6px; margin: 10px 0; border-radius: 3px; overflow: hidden; background: rgba(120,130,150,.28); i { display: block; height: 100%; border-radius: 3px; background: #1f73b7; } }
 .tbas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
 .tbas li { padding: 8px 6px; border: 1px solid rgba(120,130,150,.28); border-radius: 4px; text-align: center; b { display: block; font-size: 17px; font-weight: 600; } span { font-size: 12px; } }
+.tbas-h { margin: 16px 0 8px; font-size: 14px; font-weight: 700; }
+.tbas-a > div { display: grid; grid-template-columns: 170px minmax(0, 1fr) 28px; align-items: center; gap: 10px; font-size: 13px; line-height: 24px; i { height: 8px; border-radius: 4px; overflow: hidden; background: rgba(120,130,150,.24); } b { display: block; height: 100%; border-radius: 4px; background: #6446e3; } em { font-style: normal; font-weight: 700; text-align: right; } }
+.tbas-l section { position: relative; display: flex; gap: 12px; padding: 0 0 14px; > i { position: relative; z-index: 1; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--z); color: #fff; font: 700 14px/30px @xf-fontFamilyUi; text-align: center; } &:not(:last-child):before { content: ''; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: rgba(120,130,150,.35); } > div { flex: 1 1 auto; min-width: 0; padding-top: 4px; }
+	b { font-size: 14px; } small { margin-left: 6px; font-size: 12px; font-weight: 500; color: @xf-textColorMuted; } p { position: relative; margin: 3px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; &:before { content: '\2713'; position: absolute; left: 0; color: #3c9a45; font-weight: 700; } } }
+.tbas-l .is-simdi { > div { margin-top: -4px; margin-bottom: 0; padding: 8px 10px; border: 1px solid var(--z); border-radius: 4px; background: rgba(120,130,150,.08); } small { color: inherit; font-weight: 700; } }
+.tbas-l .is-sonra { > i { background: rgba(120,130,150,.5); } p:before { content: '\2022'; color: @xf-textColorMuted; } p { color: @xf-textColorMuted; } }
+.tbas-n { margin: 0; font-size: 12px; color: @xf-textColorMuted; }
+@media (max-width: 420px) { .tbas-a > div { grid-template-columns: 148px minmax(0, 1fr) 24px; } }
 
 /* "Asistana Sor": yalnız renk ve simge; ölçü ve düzen temadadır (tb_tema.less, "Form düğmeleri") */
 .button.tbas-sor { color: light-dark(#4b32b8, #cbbcff); background: light-dark(#efebfe, #2a2446); border-color: light-dark(#c9bcf5, #5a4b96); &:hover, &:focus, &:active { color: light-dark(#4b32b8, #cbbcff); background: light-dark(#e4dcfd, #352d59); } .button-text { color: inherit; }

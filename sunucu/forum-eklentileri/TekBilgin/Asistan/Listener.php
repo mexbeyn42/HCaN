@@ -57,6 +57,7 @@ class Listener
 
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		$templater->addFunction('tb_asistan_profil', fn($t, &$escape) => Gelisim::profil());
 		$templater->addFunction('tb_asistan_gelisim', fn($t, &$escape) => Gelisim::durum());
 		$templater->addFunction('tb_asistan_sor', fn($t, &$escape, $yer = '') => Sira::sorulur((string) $yer));
 		$templater->addFunction('tb_asistan_mi', fn($t, &$escape, $uye, $ad) => Sira::kendisi((int) ($uye->user_id ?? 0), (string) ($uye->username ?? $ad)));

@@ -16,7 +16,7 @@ class Takip
 	{
 		try
 		{
-			\TekBilgin\Bot\Hafiza::tazele();
+			\TekBilgin\Bot\Hafiza::tazele(Gelisim::guc('tazele'));
 		}
 		catch (\Throwable $e)
 		{

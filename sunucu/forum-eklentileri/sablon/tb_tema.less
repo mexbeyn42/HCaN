@@ -141,6 +141,7 @@ html[data-variation="alternate"] .bbWrapper a:not(.button):not(.username):not(.t
 .username[data-user-id="2987"], .username[data-user-id="2987"] > span { color: #6446e3 !important; }
 html[data-variation="alternate"] { .username[data-user-id="2987"], .username[data-user-id="2987"] > span { color: #a99bff !important; } }
 .avatar[data-user-id="2987"] { position: relative; &:after { content: var(--tbas, ""); position: absolute; left: 0; bottom: 0; min-width: 14px; padding: 0 3px; border-radius: 0 4px 0 0; background: var(--tbasr, #4a6079); color: #fff; font: 700 10px/14px @xf-fontFamilyUi; text-align: center; box-sizing: border-box; } }
+.avatar--xxs[data-user-id="2987"]:after, .avatar--xs[data-user-id="2987"]:after { display: none; }
 .avatar--m[data-user-id="2987"]:after, .avatar--l[data-user-id="2987"]:after, .avatar--o[data-user-id="2987"]:after { content: "Seviye " var(--tbas, ""); right: 0; border-radius: 0; font-size: 12px; line-height: 20px; }
 // Nick sabit genişlikte: sonraki simge ve sayılar her satırda alt alta aynı hizada
 .tbk-b { > .username { flex: 0 0 84px; } > .tbk-g { flex: 0 0 44px; } > .tbk-c { flex: 0 0 34px; } }
@@ -326,8 +327,9 @@ html[data-template="member_view"] .p-body-header { display: none; }
 .tbcv4 { border-left-color: @xf-tbCerceveSol; <xf:if is="property('tbCerceveIsik')">box-shadow: 0 0 9px @xf-tbCerceveUst;</xf:if> }
 </xf:if>
 // ---- Sabit ve normal konu ayırıcıları
-.tbs-b { display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: rgba(120,130,150,.14); border-left: 4px solid @xf-tbBarNormalRenk; font-size: 14px; font-weight: 700; }
-.tbs-b.sabit { border-left-color: @xf-tbBarSabitRenk; }
+.tbs-b { --b: @xf-tbBarNormalRenk; display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: rgba(43,134,200,.28); background: linear-gradient(90deg, color-mix(in srgb, var(--b) 34%, @xf-contentBg), color-mix(in srgb, var(--b) 14%, @xf-contentBg)); border: solid color-mix(in srgb, var(--b) 55%, @xf-contentBg); border-width: 1px 0; box-shadow: inset 5px 0 0 var(--b); font-size: 14px; font-weight: 700; .fa--xf { color: color-mix(in srgb, var(--b) 75%, @xf-textColor); } }
+.tbs-b.sabit { --b: @xf-tbBarSabitRenk; }
+@supports not (color: color-mix(in srgb, red, blue)) { .tbs-b.sabit { background: rgba(232,137,12,.3); } }
 <xf:if is="property('tbSabitZemin')">.structItemContainer-group--sticky .structItem { --sz: @xf-tbBarSabitRenk; background: ~"color-mix(in srgb, var(--sz) 9%, transparent)"; }</xf:if>
 .tbs-b small { font-size: 12px; font-weight: 400; color: @xf-textColorMuted; }
 <xf:if is="property('tbSimge')">

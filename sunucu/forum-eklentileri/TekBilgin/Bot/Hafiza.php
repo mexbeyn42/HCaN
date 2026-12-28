@@ -17,6 +17,9 @@ class Hafiza
 	/** Benzer soruda en çok bu kadar eski bulguya bakılır */
 	const ESKI = 120 * 86400;
 
+	/** Benzer sorudan en çok kaç eski bulgu alınır; Asistan seviyesi yükselince artırır */
+	public static int $enBenzer = 2;
+
 	/** @return array<int, array{ad:string,adres:string,metin:string}> */
 	public static function ara(string $baslik, string $mesaj, string $kim, int $konu = 0, int $en = 5, int $boy = 2200): array
 	{
@@ -71,14 +74,14 @@ class Hafiza
 		$s = fn(string $t) => array_unique(array_filter(explode(' ', mb_strtolower($t)), fn($x) => mb_strlen($x) > 1));
 		$a = $s($q);
 		$l = [];
-		foreach (\XF::db()->fetchAll('SELECT bilgi_id, soru, metin, tarih FROM xf_tb_bilgi WHERE MATCH(soru) AGAINST (?) AND ozet <> ? AND puan >= 0 AND tarih > ? ORDER BY puan DESC, MATCH(soru) AGAINST (?) DESC LIMIT 6', [implode(' ', $a), $oz, \XF::$time - self::ESKI, implode(' ', $a)]) AS $r)
+		foreach (\XF::db()->fetchAll('SELECT bilgi_id, soru, metin, tarih FROM xf_tb_bilgi WHERE MATCH(soru) AGAINST (?) AND ozet <> ? AND puan >= 0 AND tarih > ? ORDER BY puan DESC, MATCH(soru) AGAINST (?) DESC LIMIT 12', [implode(' ', $a), $oz, \XF::$time - self::ESKI, implode(' ', $a)]) AS $r)
 		{
 			$b = $s($r['soru']);
 			$o = count(array_intersect($a, $b));
 			if ($o >= 2 && $o / max(1, min(count($a), count($b))) >= 0.6 && ($x = json_decode($r['metin'], true)))
 			{
 				$l[] = ['ad' => $x[0]['ad'] . ', ' . date('Y-m-d', $r['tarih']) . ' tarihinde okundu'] + $x[0];
-				if (count($l) > 1)
+				if (count($l) >= self::$enBenzer)
 				{
 					break;
 				}
@@ -97,7 +100,7 @@ class Hafiza
 	}
 
 	/** Saatte bir: en çok işe yarayan ama eskiyen bir araştırma internetten yenilenir; yapay zekâ hakkı harcanmaz */
-	public static function tazele(): void
+	public static function tazele(int $kac = 1): void
 	{
 		$db = \XF::db();
 		$r = $db->fetchRow("SELECT bilgi_id, soru FROM xf_tb_bilgi WHERE kim = 'asistan' AND tarih < ? AND puan >= 0 AND puan + kullanim > 0 ORDER BY puan + kullanim DESC, tarih LIMIT 1", \XF::$time - self::TAZE);
@@ -108,6 +111,10 @@ class Hafiza
 		$l = Ara::bul($r['soru'], '');
 		// Sonuç gelmezse eski bilgi kalır, tarihi ilerlediği için sıra öbürüne geçer
 		$db->update('xf_tb_bilgi', ['tarih' => \XF::$time] + ($l ? ['metin' => json_encode($l, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)] : []), 'bilgi_id = ?', $r['bilgi_id']);
+		if ($kac > 1)
+		{
+			self::tazele($kac - 1);
+		}
 	}
 
 	/** Günde bir: hiç işe yaramamış eski kayıtlar gider, tablo büyüyüp yük olmaz */

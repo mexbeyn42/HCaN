@@ -113,7 +113,7 @@ iki=Resim ve ad]]></value_parameters>
     <value><![CDATA["Sabit konular"]]></value>
   </style_property>
   <style_property property_name="tbBarNormal" group_name="tbTema" title="Normal konu yazısı" description="" property_type="value" value_type="string" has_variations="0" value_group="KonuListesi" display_order="350">
-    <value><![CDATA["Konular"]]></value>
+    <value><![CDATA["Normal konular"]]></value>
   </style_property>
   <style_property property_name="tbBarSabitRenk" group_name="tbTema" title="Sabit konu çizgisi" description="" property_type="value" value_type="color" has_variations="1" value_group="KonuListesi" display_order="360">
     <value><![CDATA[{"default": "#e8890c"}]]></value>

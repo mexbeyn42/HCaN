@@ -425,7 +425,7 @@ class Islem
 		{
 			return ['bekle' => 420, 'bilgi' => "Denetim için yapay zekâ bekleniyor ($h)"];
 		}
-		if (!$rom && trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']))
+		if (!$rom && trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']) && !self::genel($v['konu']['baslik'], $d['ayni_konu']))
 		{
 			return ['asama' => 'atlandi', 'bilgi' => 'Forumda aynı konu var: ' . mb_substr($d['ayni_konu'], 0, 200)];
 		}
@@ -632,6 +632,14 @@ class Islem
 		return array_unique(array_diff(array_map(fn($x) => strtr($x, ['ı' => 'i', 'ş' => 's', 'ğ' => 'g', 'ü' => 'u', 'ö' => 'o', 'ç' => 'c']), $m[0]), ['nasil', 'yapilir', 'nedir', 've', 'ile', 'icin', 'how', 'to', 'the', 'on', 'any', 'in', 'of', 'for', 'and', 'fix', 'with', 'your', 'phone', 'device', 'devices', 'guide', 'rehberi', 'rehber', 'adim', 'from', 'is', 'not', 'best', 'use', 'get', 'yolu', 'yollari', 'bir', 'en']));
 	}
 
+	/** Forumdaki başlık yalnız genel bir ad mı ("Google Camera"), aday ise belirli bir cihazı ya da işi mi anlatıyor? O zaman aynı konu değildir. */
+	protected static function genel(string $aday, string $forum): bool
+	{
+		$f = self::sozler($forum);
+		$fark = array_diff(self::sozler($aday), $f, ['download', 'indir', 'indirme', 'install', 'kurulum', 'kurulumu', 'guide', 'rehber', 'rehberi', 'latest', 'new', 'for', 'and', 'phone', 'phones', 'telefon', 'telefonlar']);
+		return count($f) <= 2 && !array_diff($f, self::sozler($aday)) && count($fark) >= 1;
+	}
+
 	/** Aynı işi anlatan konu varsa başlığı */
 	public static function ayni(string $baslik): ?string
 	{
@@ -672,7 +680,7 @@ class Islem
 		$no = array_keys($kalan);
 		foreach (Yazar::ayni(array_values($kalan), $l) AS $i => $f)
 		{
-			if (isset($no[$i], $l[$f]))
+			if (isset($no[$i], $l[$f]) && !self::genel($kalan[$no[$i]], $l[$f]))
 			{
 				$var[$no[$i]] = $l[$f];
 			}

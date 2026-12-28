@@ -1,6 +1,6 @@
 <xf:if is="tb_asistan_mi($user, '')">
 <xf:css src="tb_asistan.less" />
-<xf:set var="$tbG" value="{{ tb_asistan_gelisim() }}" />
+<xf:set var="$tbG" value="{{ tb_asistan_profil() }}" />
 <div class="tbas">
 	<div class="tbas-b tbo--s{$tbG.renk}"><i></i><div><b>Seviye {$tbG.seviye}: {$tbG.ad}</b><span>{{ $tbG.sonraki ? $tbG.sonraki . ' için ' . number($tbG.kalan) . ' puan kaldı' : 'En üst seviye' }}</span></div></div>
 	<div class="tbas-c"><i style="width:{$tbG.yuzde}%"></i></div>
@@ -9,5 +9,13 @@
 		<li><b>{$tbG.cozum|number}</b><span>Çözdüğü sorun</span></li>
 		<li><b>{$tbG.bilgi|number}</b><span>Öğrendiği bilgi</span></li>
 	</ul>
+	<xf:if is="$tbG.alan is not empty"><h3 class="tbas-h">Ne kadar biliyor</h3>
+	<div class="tbas-a"><xf:foreach loop="$tbG.alan" value="$x"><div><span>{$x.ad}</span><i><b style="width:{$x.yuzde}%"></b></i><em>{$x.say|number}</em></div></xf:foreach></div></xf:if>
+	<h3 class="tbas-h">Seviyeler</h3>
+	<div class="tbas-l"><xf:foreach loop="$tbG.liste" value="$s"><section class="tbo--s{$s.renk} is-{$s.hal}"><i>{$s.no}</i><div>
+		<b>{$s.ad} <small>{{ $s.hal == 'gecti' ? 'Tamamlandı' : ($s.hal == 'simdi' ? 'Şu an burada' : number($s.puan) . ' puanda açılır') }}</small></b>
+		<xf:foreach loop="$s.yetenek" value="$y"><p>{$y}</p></xf:foreach>
+	</div></section></xf:foreach></div>
+	<p class="tbas-n">Puan nasıl artıyor: her cevap 1, öğrendiği her bilgi 1, çözdüğü her sorun 5 puan. Yeni seviyenin yetenekleri kendiliğinden açılır.</p>
 </div>
 </xf:if>
