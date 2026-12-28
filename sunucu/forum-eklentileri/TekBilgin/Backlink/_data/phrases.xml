@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="admin_navigation.tbBacklink" version_id="1010170" version_string="1.1.1"><![CDATA[Backlink Takibi]]></phrase>
-  <phrase title="option_group.tbBacklink" version_id="1010170" version_string="1.1.1"><![CDATA[Tek Backlink]]></phrase>
-  <phrase title="option_group_description.tbBacklink" version_id="1010170" version_string="1.1.1"><![CDATA[Siteye bağlantı alınabilecek kaynaklar, hazır metinler ve alınan bağlantıların takibi. Bağlantının durup durmadığını ve dofollow olup olmadığını haftada bir kendisi denetler, ziyaretçi yollayan siteleri bulur.]]></phrase>
-  <phrase title="option.tbBlGun" version_id="1010170" version_string="1.1.1"><![CDATA[Bağlantılar kaç günde bir denetlensin]]></phrase>
-  <phrase title="option_explain.tbBlGun" version_id="1010170" version_string="1.1.1"><![CDATA[Saatte en çok üç bağlantıya bakılır, sunucuya yük olmaz.]]></phrase>
-  <phrase title="option.tbBlGelen" version_id="1010170" version_string="1.1.1"><![CDATA[Ziyaretçi yollayan siteleri bul]]></phrase>
-  <phrase title="option_explain.tbBlGelen" version_id="1010170" version_string="1.1.1"><![CDATA[Sunucunun erişim günlüğündeki yeni satırlar saatte bir okunur. IP ya da kişisel bilgi saklanmaz.]]></phrase>
-  <phrase title="cron_entry.tbBacklink" version_id="1010170" version_string="1.1.1"><![CDATA[Tek Backlink: saat denetimi]]></phrase>
+  <phrase title="admin_navigation.tbBacklink" version_id="1010270" version_string="1.1.2"><![CDATA[Backlink Takibi]]></phrase>
+  <phrase title="option_group.tbBacklink" version_id="1010270" version_string="1.1.2"><![CDATA[Tek Backlink]]></phrase>
+  <phrase title="option_group_description.tbBacklink" version_id="1010270" version_string="1.1.2"><![CDATA[Siteye bağlantı alınabilecek kaynaklar, hazır metinler ve alınan bağlantıların takibi. Bağlantının durup durmadığını ve dofollow olup olmadığını haftada bir kendisi denetler, ziyaretçi yollayan siteleri bulur.]]></phrase>
+  <phrase title="option.tbBlGun" version_id="1010270" version_string="1.1.2"><![CDATA[Bağlantılar kaç günde bir denetlensin]]></phrase>
+  <phrase title="option_explain.tbBlGun" version_id="1010270" version_string="1.1.2"><![CDATA[Saatte en çok üç bağlantıya bakılır, sunucuya yük olmaz.]]></phrase>
+  <phrase title="option.tbBlGelen" version_id="1010270" version_string="1.1.2"><![CDATA[Ziyaretçi yollayan siteleri bul]]></phrase>
+  <phrase title="option_explain.tbBlGelen" version_id="1010270" version_string="1.1.2"><![CDATA[Sunucunun erişim günlüğündeki yeni satırlar saatte bir okunur. IP ya da kişisel bilgi saklanmaz.]]></phrase>
+  <phrase title="cron_entry.tbBacklink" version_id="1010270" version_string="1.1.2"><![CDATA[Tek Backlink: saat denetimi]]></phrase>
 </phrases>

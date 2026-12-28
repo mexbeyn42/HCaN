@@ -106,4 +106,15 @@ document.addEventListener('click', function (e) {
 	y = d.closest('details').querySelector('.tbl-h').textContent;
 	navigator.clipboard.writeText(y).then(function () { d.textContent = 'Kopyalandı'; setTimeout(function () { d.textContent = 'Kopyala'; }, 2000); });
 });
+// Android: bağlantının uygulaması kuruluysa uygulama, değilse tarayıcı açılır
+var tblUyg = {'bsky.app': 'xyz.blueskyweb.app', 't.me': 'org.telegram.messenger', 'youtube.com': 'com.google.android.youtube', 'medium.com': 'com.medium.reader', 'flipboard.com': 'flipboard.app', 'tumblr.com': 'com.tumblr', 'pinterest.com': 'com.pinterest', 'reddit.com': 'com.reddit.frontpage', 'x.com': 'com.twitter.android', 'twitter.com': 'com.twitter.android', 'instagram.com': 'com.instagram.android', 'facebook.com': 'com.facebook.katana', 'linkedin.com': 'com.linkedin.android', 'github.com': 'com.github.android', 'quora.com': 'com.quora.android', 'threads.net': 'com.instagram.barcelona', 'threads.com': 'com.instagram.barcelona', 'tiktok.com': 'com.zhiliaoapp.musically', 'discord.com': 'com.discord'};
+document.addEventListener('click', function (e) {
+	var a = e.target.closest('.tbl-a a[target=_blank], .tbl-b a[target=_blank], .tbl-m a[target=_blank]'), h, p;
+	if (!a || a.protocol !== 'https:' || !/Android/.test(navigator.userAgent)) { return; }
+	h = a.hostname.split('.');
+	p = tblUyg[h.slice(-2).join('.')];
+	if (!p) { return; }
+	e.preventDefault();
+	location.href = 'intent://' + a.host + a.pathname + a.search + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=' + p + ';S.browser_fallback_url=' + encodeURIComponent(a.href) + ';end';
+});
 </xf:js>
