@@ -469,6 +469,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
     ('tbAsAnahtar', 'textbox', 'string', '', '', 'Asistanın kendi Gemini anahtarı', 'Girilirse Asistan yalnız bunu kullanır, Konu Botu’nun günlük hakkından yemez. Boşsa ortak anahtar kullanılır.'),
     ('tbAsKonu', 'onoff', 'boolean', '1', '', 'Cevapsız sorulara cevap yazsın', 'Yetkili üyelerin açtığı konulara yazmaz.'),
     ('tbAsBot', 'onoff', 'boolean', '1', '', 'Bot konularına hemen yorum yazsın', 'Konu Botu ve Tarihte Bugün konu açınca altına ek bilgi ve ilgili forum konularını yazar.'),
+    ('tbAsEski', 'spinbox', 'positive_integer', '24', 'min=0\nmax=240', 'Günde kaç eski konuya baksın', 'Hiç cevap almamış eski konulara güne yayarak yazar: önce üyelerin konuları, sonra en çok okunan rehberler. Katacak bilgisi yoksa yazmaz. 0 kapatır.'),
     ('tbAsBekle', 'spinbox', 'positive_integer', '10', 'min=0\nmax=1440', 'Kaç dakika beklesin', 'Bu sürede bir üye cevap verirse asistan yazmaz.'),
     ('tbAsCagri', 'onoff', 'boolean', '1', '', 'Çağrılınca cevap versin', 'Mesajda @ ile adı yazılırsa ya da cevabı alıntılanırsa.'),
     ('tbAsYayin', 'radio', 'string', 'oto', 'oto=Hemen yayınlansın\nonay=Önce ben onaylayayım', 'Cevaplar', 'Onay bekleyenler Yapay Asistan sayfasında durur.'),
@@ -505,7 +506,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1101470, '1.10.14'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050170, '1.5.1'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150470, '1.15.4'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1080070, '1.8.0'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Tarih': (1010470, '1.1.4'), 'Onek': (1040070, '1.4.0'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1101470, '1.10.14'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050170, '1.5.1'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1150470, '1.15.4'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1081370, '1.9.3'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

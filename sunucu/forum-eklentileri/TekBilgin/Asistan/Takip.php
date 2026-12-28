@@ -23,6 +23,7 @@ class Takip
 			\XF::logException($e, false, 'Tek Asistan: ');
 		}
 		$o = \XF::options();
+		self::eski((int) ceil(max(0, (int) ($o->tbAsEski ?? 0)) / 24));
 		$b = class_exists(Destek::class) ? Destek::bolumler() : [];
 		if (empty($o->tbAsAcik) || empty($o->tbDsAsistan) || !$b)
 		{
@@ -40,6 +41,48 @@ class Takip
 				Sira::ekle($p, 'takip', $n * 60);
 			}
 		}
+	}
+
+	/** Bütün bölümlerde cevapsız kalmış eski konular: önce üyelerin konuları, sonra cevapsız son sorular, sonra en çok okunan rehberler. Her mesaja bir kez bakılır. */
+	public static function eski(int $adet): int
+	{
+		$o = \XF::options();
+		$db = \XF::db();
+		if ($adet < 1 || empty($o->tbAsAcik))
+		{
+			return 0;
+		}
+		// Kota yüzünden yazılamayanlar bir gün sonra yeniden sıraya girer; bekleyen varken yenisi eklenmez
+		$db->delete('xf_tb_asistan', "tur = 'eski' AND durum = 'hata' AND bitis < ?", \XF::$time - 86400);
+		$adet -= (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE tur = 'eski' AND durum = 'sirada'");
+		$ben = (int) Sira::hesap()->user_id;
+		$n = 0;
+		foreach (['t.reply_count = 0 AND u.is_admin = 0', "t.reply_count > 0 AND u.is_admin = 0 AND p.message LIKE '%?%'", 't.reply_count = 0'] AS $kosul)
+		{
+			if ($n >= $adet)
+			{
+				break;
+			}
+			$l = $db->fetchAll("SELECT t.last_post_id, t.node_id, p.message FROM xf_thread AS t INNER JOIN xf_post AS p ON (p.post_id = t.last_post_id) INNER JOIN xf_user AS u ON (u.user_id = p.user_id)
+				LEFT JOIN xf_tb_asistan AS a ON (a.post_id = t.last_post_id AND a.tur IN ('eski', 'bot', 'konu', 'cagri', 'devam'))
+				WHERE $kosul AND t.discussion_state = 'visible' AND t.discussion_open = 1 AND t.discussion_type <> 'redirect' AND p.message_state = 'visible' AND p.user_id <> ? AND t.last_post_date < ? AND a.is_id IS NULL
+				ORDER BY t.view_count DESC LIMIT 400", [$ben, \XF::$time - 3 * 86400]);
+			foreach ($l AS $x)
+			{
+				// Alıntının ve bağlantının içindeki soru işareti sayılmaz
+				$m = preg_replace('~\[QUOTE.*?\[/QUOTE\]|https?://\S+~is', '', $x['message']);
+				if (!Sira::bolumUygun((int) $x['node_id']) || (str_contains($kosul, '?') && !str_contains($m, '?')) || !($p = \XF::em()->find('XF:Post', $x['last_post_id'], ['Thread'])) || Sira::destek($p->Thread))
+				{
+					continue;
+				}
+				Sira::ekle($p, 'eski', 60 + (int) ($n * 3000 / max(1, $adet)));
+				if (++$n >= $adet)
+				{
+					break;
+				}
+			}
+		}
+		return $n;
 	}
 
 	/** @return array{0:string,1:string} */

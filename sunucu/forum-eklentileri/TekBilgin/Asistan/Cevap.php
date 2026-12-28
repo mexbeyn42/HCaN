@@ -78,7 +78,7 @@ class Cevap
 		$gun = \XF::$time - 86400;
 		$iyi = "durum IN ('yazildi', 'onay') AND bitis > $gun";
 		// Bot konularının yorumu ve eski konu kapanışları üyelerin hakkından yemez
-		if ($tur !== 'bot' && (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE tur NOT IN ('bot', 'arsiv') AND $iyi") >= (int) ($o->tbAsGunluk ?? 40))
+		if (!in_array($tur, ['bot', 'eski'], true) && (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE tur NOT IN ('bot', 'arsiv', 'eski') AND $iyi") >= (int) ($o->tbAsGunluk ?? 40))
 		{
 			return 'Günlük sınır doldu';
 		}
@@ -87,7 +87,7 @@ class Cevap
 			return 'Bu konuda yeterince yazdı';
 		}
 		// Bot konuları ve eski konu kapanışları kişinin hakkından yemez; yöneticide kişisel sınır yoktur
-		if (!in_array($tur, ['elle', 'bot', 'arsiv'], true) && !($p->User && $p->User->is_staff) && (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE user_id = ? AND tur NOT IN ('bot', 'arsiv') AND $iyi", $p->user_id) >= (int) ($o->tbAsKisiSinir ?? 8))
+		if (!in_array($tur, ['elle', 'bot', 'arsiv', 'eski'], true) && !($p->User && $p->User->is_staff) && (int) $db->fetchOne("SELECT COUNT(*) FROM xf_tb_asistan WHERE user_id = ? AND tur NOT IN ('bot', 'arsiv', 'eski') AND $iyi", $p->user_id) >= (int) ($o->tbAsKisiSinir ?? 8))
 		{
 			return 'Kişinin günlük sınırı doldu';
 		}
@@ -120,6 +120,11 @@ class Cevap
 		if ($tur === 'konu' && \XF::db()->fetchOne("SELECT COUNT(*) FROM xf_post WHERE thread_id = ? AND user_id <> ? AND message_state = 'visible'", [$k->thread_id, $k->user_id]))
 		{
 			return ['gecildi', 'Başka bir üye cevap vermiş'];
+		}
+		// Eski konu sıradayken biri yazdıysa soru artık cevapsız değildir
+		if ($tur === 'eski' && (int) $k->last_post_id !== (int) $p->post_id)
+		{
+			return ['gecildi', 'Bu arada cevap yazılmış'];
 		}
 		$ben = Sira::ad();
 		$kaynak = self::kaynaklar($k, $tur === 'bot' ? '' : self::duz(($arsiv ? $k->FirstPost : $p)->message, 600));
@@ -158,11 +163,17 @@ class Cevap
 				$istek .= "\n[K" . ($n + 1) . "] {$x['ad']}\n{$x['metin']}\n";
 			}
 		}
-		$istek .= $arsiv ? "\n\nBu eski konuyu kapatan son cevabı yaz." : ($tur === 'bot' ? (self::tarih($k)
+		$istek .= $tur === 'eski' ? ($p->isFirstPost() ? "\n\nBu eski konuya hiç cevap yazılmamış. İlk cevabı yaz." : "\n\nBu eski konunun son mesajı cevapsız kalmış. O mesaja cevap ver.\nCEVAPLANACAK MESAJ: " . self::duz($p->message, 1500)) : ($arsiv ? "\n\nBu eski konuyu kapatan son cevabı yaz." : ($tur === 'bot' ? (self::tarih($k)
 			? "\n\nBu yazıdaki olaylardan EN İLGİNÇ BİRİNİ seç, adını ve yılını söyle, o olayın öncesini, sonucunu ya da az bilinen bir yönünü anlat."
-			: "\n\nBu rehberin altına ilk yorumu yaz: rehberde OLMAYAN tamamlayıcı bilgi ver.") : ($tur === 'konu' ? "\n\nKonu sahibinin sorusuna cevap ver." : ($tur === 'devam' ? "\n\nKonu sahibi yeniden yazdı. Önce sorunun çözülüp çözülmediğine karar ver, sonra cevap ver." : "\n\nSon mesajda sana seslenildi. O mesaja cevap ver.") . "\nCEVAPLANACAK MESAJ: " . self::duz($p->message, 1500)));
+			: "\n\nBu rehberin altına ilk yorumu yaz: rehberde OLMAYAN tamamlayıcı bilgi ver.") : ($tur === 'konu' ? "\n\nKonu sahibinin sorusuna cevap ver." : ($tur === 'devam' ? "\n\nKonu sahibi yeniden yazdı. Önce sorunun çözülüp çözülmediğine karar ver, sonra cevap ver." : "\n\nSon mesajda sana seslenildi. O mesaja cevap ver.") . "\nCEVAPLANACAK MESAJ: " . self::duz($p->message, 1500))));
 		$ciz = in_array($tur, ['cagri', 'devam', 'elle'], true) && self::cizimMi(self::duz($p->message, 1500)) && Sira::cagriMi($p->message);
 		$tasarim = $ciz ? ['tasarim' => self::tasarimSema()] : [];
+		// Eski rehberlere yalnız güçlü Gemini modelleri yazar (boş olmayan ek parça öbür servisleri devre dışı bırakır); üyelerin sorularının modeli en sona kalır, onların hakkı yenmez
+		Gemini::$guclu = $tur === 'eski';
+		if ($tur === 'eski')
+		{
+			$tasarim = ['yeni' => ['type' => 'STRING', 'description' => 'Cevabın ekleyeceği, İLK MESAJDA VE CEVAPLARDA YAZMAYAN somut bilgi, tek cümle. Yoksa boş.']];
+		}
 		[$v, $hata] = Gemini::yazi(self::talimat($ben, $tur, self::tarih($k), $ds && !$arsiv) . ($ciz ? self::TASARIM : ''), $istek, [
 			'type' => 'OBJECT',
 			'properties' => $tasarim + [
@@ -174,7 +185,8 @@ class Cevap
 			],
 			'required' => [...array_keys($tasarim), 'durum', 'cozum_no', 'kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
 			'propertyOrdering' => [...array_keys($tasarim), 'durum', 'cozum_no', 'kanit', 'cevapla', 'neden', 'eminlik', 'cevap', 'konular'],
-		], self::resimler($arsiv ? $k->FirstPost : $p), $arsiv ? trim(strtok((string) ($o->tbAsDenetModel ?? ''), ',')) : (string) ($o->tbAsModel ?? ''));
+		], self::resimler($arsiv ? $k->FirstPost : $p) ?: ($tur === 'eski' ? [['text' => 'Resim yok.']] : []), $tur === 'eski' ? 'gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-2.5-flash' : ($arsiv ? trim(strtok((string) ($o->tbAsDenetModel ?? ''), ',')) : (string) ($o->tbAsModel ?? '')));
+		Gemini::$guclu = false;
 		if (!$v)
 		{
 			// Bütün servislerin kotası doluysa üye cevapsız kalmaz: sitede çözülmüş benzer konular yazılır
@@ -190,11 +202,15 @@ class Cevap
 		{
 			return self::kapat($p);
 		}
-		$esik = (int) ($o->tbAsEmin ?? 60);
+		$esik = $tur === 'eski' ? max(85, (int) ($o->tbAsEmin ?? 60)) : (int) ($o->tbAsEmin ?? 60);
 		$metin = trim(preg_replace('~\s*[\[(]K\d+(?:\s*,\s*K?\d+)*[\])]~u', '', (string) ($v['cevap'] ?? '')));
-		if (empty($v['cevapla']) || $metin === '' || (!$ds && in_array($tur, ['konu', 'bot'], true) && (int) $v['eminlik'] < $esik))
+		if (empty($v['cevapla']) || $metin === '' || (!$ds && in_array($tur, ['konu', 'bot', 'eski'], true) && (int) $v['eminlik'] < $esik))
 		{
 			return ['gecildi', 'Eminlik ' . (int) ($v['eminlik'] ?? 0) . ': ' . (string) ($v['neden'] ?? '')];
+		}
+		if ($tur === 'eski' && (trim((string) ($v['yeni'] ?? '')) === '' || self::tekrar($metin, $k->title . ' ' . self::duz((string) ($k->FirstPost->message ?? ''), 20000)) > 0.6))
+		{
+			return ['gecildi', 'Konuda yazanı tekrar ediyor'];
 		}
 		// Tarih yazısının yorumu yazıda geçen bir olayı anlatmalı; genel sözler yayınlanmaz
 		if ($tur === 'bot' && self::tarih($k) && !self::olayVar($metin, self::duz((string) ($k->FirstPost->message ?? ''), 20000)))
@@ -202,6 +218,10 @@ class Cevap
 			return ['hata', 'Yorum yazıdaki bir olaya değinmiyor'];
 		}
 		// Eski konuda geçse bile asistan IMEI, EFS ve sertifika müdahalesi önermez
+		if ($tur === 'eski' && preg_match('~\bIMEI|\bEFS\b|patch cert|cert patch~iu', $metin))
+		{
+			return ['gecildi', 'Riskli işlem anlatıyor'];
+		}
 		if ($arsiv && preg_match('~\bIMEI|\bEFS\b|patch cert|cert patch~iu', $metin))
 		{
 			$metin = "Özel yazılım yüklendikten sonra şebeke gelmiyorsa en güvenli yol **stok yazılıma** dönmektir.\n\n1. Önce verilerinizi yedekleyin.\n2. Cihazın modeline ve bölge koduna uygun stok yazılımı `Odin` ile yükleyin.\n3. Kurulum bitince fabrika ayarlarına döndürüp SIM kartı yeniden takın.\n\nStok yazılımda da şebeke gelmiyorsa sorun yazılımla ilgili olmayabilir. Bu durumda cihazı yetkili servise göstermek gerekir.";
@@ -234,12 +254,12 @@ class Cevap
 		{
 			return ['onay', (string) $v['neden'], ['metin' => $bb]];
 		}
-		$y = self::yaz($k, $bb, !$arsiv, $hash);
+		$y = self::yaz($k, $bb, !$arsiv && ($tur !== 'eski' || !$p->User || !$p->User->is_admin), $hash);
 		if ($arsiv)
 		{
 			Destek::coz($k, 'asistan', Sira::hesap()->user_id, $no[(int) ($v['cozum_no'] ?? 0)] ?? $y->post_id);
 		}
-		return ['yazildi', 'Eminlik ' . (int) $v['eminlik'], ['yanit' => $y->post_id]];
+		return ['yazildi', 'Eminlik ' . (int) $v['eminlik'] . ($tur === 'eski' ? ' · ' . ($v['_model'] ?? '') . ' · ' . trim((string) $v['yeni']) : ''), ['yanit' => $y->post_id]];
 	}
 
 	/** Destek konusunda konu sahibi yeniden yazdı. Null dönerse asistan cevap yazar. */
@@ -318,6 +338,14 @@ class Cevap
 	}
 
 	/** Metindeki bir yıl yazıda da geçiyor ve o yılın yanındaki özel adlardan biri metinde var mı */
+	public static function tekrar(string $cevap, string $konu): float
+	{
+		// Sözcüklerin ilk beş harfi: Türkçe ekler karşılaştırmayı bozmaz
+		$s = fn(string $t): array => array_unique(array_map(fn($x) => mb_substr($x, 0, 5), preg_match_all('~[\p{L}\d]{4,}~u', mb_strtolower($t), $m) ? $m[0] : []));
+		$c = $s($cevap);
+		return $c ? count(array_intersect($c, $s($konu))) / count($c) : 1;
+	}
+
 	public static function olayVar(string $metin, string $yazi): bool
 	{
 		preg_match_all('~(?<!\d)(?:1\d{3}|20\d{2}|[3-9]\d{2})(?!\d)~', $metin, $m);
@@ -428,7 +456,8 @@ class Cevap
 			. "- Çalıntı cihaz açma, hesap ele geçirme, korsan yazılım, kimlik ya da kart bilgisi, IMEI değiştirme isteklerine yardım etme: cevapla=false. Sağlık, hukuk, para ve siyaset sorularında da cevapla=false.\n"
 			. ($ds ? "- Burası destek bölümü: insanlar cihaz sorunlarına çözüm arıyor. Her soruya yardım et, cevapla=true yap; yalnız yasak ve tehlikeli isteklerde cevapla=false. En olası nedenden ve en güvenli, veri silmeyen çözümden başla, sonra diğerlerine geç. Çözüm için cihaz modeli, sürüm ya da hata yazısı gerekiyorsa hem şimdiden denenebilecek adımı yaz hem de eksik bilgiyi sor. Konu sahibinin denediğini söylediği yolu yeniden önerme.\n- 'ÇÖZÜLMÜŞ' yazan site konularında işe yaramış çözüm vardır; soru benziyorsa önce onu kullan.\n" : '')
 			. ($tur === 'arsiv' ? "- Bu eski bir destek konusu, kapanış cevabını sen yazıyorsun: 80-200 kelime. Konuda işe yarayan çözüm verildiyse onu özetle ve kimin yaptığını adsız söyle ('konuda önerilen yöntem' gibi). Cevapsız ya da yarım kalan bir şey varsa onu cevapla. O günden bugüne değişen, bildiğin önemli bir şey varsa (yeni sürüm, artık geçerli olmayan yol) ekle. Konu görüş, sohbet ya da öneri konusuysa yazılanları toparla. Soru SORMA, bilgi isteme, 'dene ve yaz' deme. cevapla=true yap. IMEI değiştirme ya da yama anlatma; şebeke sorununda stok yazılım ve yetkili servis öner.\n" : '')
-			. ((($ds || $tur === 'arsiv') && $tur !== 'cagri') ? '' : ($tur === 'cagri'
+			. ($tur === 'eski' ? "- Bu eski bir konu ve cevapsız kalmış. Konu açıldığından bugüne neyin değiştiğini hesaba kat. İki durum var:\n  a) Bir soru ya da sorun varsa ona açık, uygulanabilir cevap ver.\n  b) Rehber, bilgi ya da paylaşım ise okura YENİ bir şey kat: bugün geçerli yol ya da sürüm, sık yapılan hata ve çözümü, işe yarayan ipucu. 60-160 kelime. Yazılanı özetleme, övme, teşekkür etme; 'harika rehber', 'faydalı paylaşım' gibi sözler YASAK.\n- Konudaki adımları yeniden sıralama; okur onları zaten gördü. Önce 'yeni' alanına konuda YAZMAYAN bilgiyi yaz, cevabı onun üzerine kur. Menü, komut, sürüm ve model adlarını yalnız kesin biliyorsan ya da internetten bulunanlarda varsa yaz.\n- Katacak somut ve doğru bir bilgin yoksa (duvar kâğıdı, müzik, zil sesi, kutlama, sohbet, yalnız dosya paylaşımı) cevapla=false yap; boş yorum yazmaktansa hiç yazma. Bozuk olabilecek indirme bağlantısı için kesin konuşma.\n- IMEI, EFS ya da sertifika müdahalesi anlatma. İlgili forum konularını 'konular' listesine koy.\n" : '')
+			. ((($ds || $tur === 'arsiv' || $tur === 'eski') && $tur !== 'cagri') ? '' : ($tur === 'cagri'
 				? "- Sana doğrudan seslenildi: soru olmasa bile her zaman kısa, sıcak ve yardımcı bir karşılık ver (selam/teşekkür/sohbete de). cevapla=true yap; yalnız yukarıdaki yasak ve tehlikeli isteklerde cevapla=false.\n"
 				: ($tur === 'bot' && $tarih ? "- İlk mesaj sitenin tarihte bugün yazısıdır, soru değildir. Yazıdaki olaylardan yalnız BİRİNİ seç ve ilk cümlede yılıyla, adıyla an. 90-160 kelime, 2-3 kısa paragraf, önemli ifadeler **kalın**: o olay neden oldu, sonrasında ne değişti, az bilinen gerçek yönü ne. Yazıdaki cümleleri tekrarlama. Takvim, zaman, tarihin önemi gibi genel sözler, övgü ve öğüt YASAK. Emin olmadığın ad, sayı ve tarihi yazma. Siyasi yorum yapma, taraf tutma; savaş ve felakette saygılı ol. En sonda o olayla ilgili tek kısa soru sor.\n- 'konular' listesini boş bırak. cevapla=true yap. Tarih konusu olduğu için siyaset yasağı yalnız güncel siyaset içindir.\n"
 				: ($tur === 'bot' ? "- İlk mesaj sitenin kendi rehberi ya da bilgi konusudur, soru değildir. Altına okura ek değer katan bir yorum yaz: 90-180 kelime, 2-3 kısa paragraf, önemli ifadeler **kalın**. Rehberi özetleme, adımlarını tekrarlama, övme. Bunun yerine ondan sonra akla gelecek şeyleri anlat: sık yapılan bir hata ve çözümü, işe yarayan bir ipucu, farklı sürüm ya da cihazdaki durum, ilginç bir ek bilgi. En sonda okura konuyla ilgili tek kısa soru sor. Soru sorma kuralı ve 'soruya cevap' kuralları burada geçmez.\n- İlgili forum konularını 'konular' listesine mutlaka koy (aynı cihaz, program ya da iş hakkındaysa; en çok 3). Gerçekten ilgisizse boş bırak.\n- cevapla=true yap; yalnız konu yasak ya da tehlikeliyse cevapla=false.\n"
