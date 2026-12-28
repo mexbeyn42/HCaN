@@ -208,3 +208,4 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - 28.12.2026 (77): HATA GÜNLÜĞÜ. Tema 1.10.19 `XF/Job/ContentIndexNow` (silinen içerik), Download 1.1.1 (`tek_dl`'de `$xf.visitor` boş olabilir; arka plan işleri), `wp-settings.php` dışarıya 403. Sonra XF günlüğü, `logs/php.error.log` ve `public_html/error_log` kullanıcı izniyle sıfırlandı (temel sayı 0). Gizli bölümdeki satış zip'leri de bu sürümlere yenilendi (196689, 196684).
 
 - 28.12.2026 (78): Gövde `zoom` (.89) yüzünden üst menüden dar kalıyordu; `tb_govde.less` 901 px üstünde `.p-body-inner` genişliğini ve kenar boşluğunu ölçeğe böler, gövde logo ile sağ kutunun hizasındadır. Satış paketindeki Tema'da bu düzeltme henüz yok.
+  Yan sütundaki arama motoru satırı (`.tbon-r`) 901 px üstünde kaydırmasız, ikişerli satırlarda (yalnız üyelere görünür; ziyaretçide biçim yüklenmez).

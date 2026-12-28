@@ -297,6 +297,8 @@ html[data-variation="alternate"] .tbon-i:is(.d-mac, .d-iphone, .d-ipad) { filter
 html[data-variation="alternate"] .tbon-u .tbon-i:is(.d-mac, .d-iphone, .d-ipad) { background: #fff; }
 // Arama motorları: son bir saatte siteyi gezenler, tek satır; sığmazsa yana kayar
 .tbon-r { display: flex; align-items: center; gap: 6px; padding: 10px 10px 0; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } span { --z: #666; flex: none; display: inline-flex; align-items: center; gap: 5px; height: 26px; box-sizing: border-box; padding: 0 8px 0 6px; border: 1px solid rgba(120,130,150,.28); border-radius: 4px; font-size: 12px; white-space: nowrap; } svg { width: 15px; height: 15px; fill: var(--z); } b { font-variant-numeric: tabular-nums; } }
+// Dar yan sütunda fareyle kaydırılamadığı için hepsi ikişerli satırlarda, altındaki cihaz listesi gibi durur
+@media (min-width: 901px) { .p-body-sidebar .tbon-r { flex-wrap: wrap; overflow: visible; span { flex: 1 0 ~"calc(50% - 3px)"; } svg { flex: none; } b { margin-left: auto; } } }
 .tbon-c { display: flex; gap: 2px; height: 8px; margin: 12px 10px 0; border-radius: 4px; overflow: hidden; i { flex: 1 1 0; min-width: 4px; background: #6b7280; } .d-android { background: #2f9e44; } .d-windows, .d-chromeos { background: #1c7ed6; } .d-linux { background: #c98a00; } .d-tv { background: #7048e8; } .d-web { background: #0c8599; } }
 html[data-variation="alternate"] .tbon-r span.k { --z: #e8eaed !important; }
 html[data-variation="alternate"] { .tbon-s span:first-child b { color: #69db7c; } .tbon-s span:last-child b { color: #74c0fc; } }
