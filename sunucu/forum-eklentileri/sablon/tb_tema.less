@@ -143,6 +143,8 @@ html[data-variation="alternate"] { .username[data-user-id="2987"], .username[dat
 .avatar[data-user-id="2987"] { position: relative; &:after { content: var(--tbas, ""); position: absolute; left: 0; bottom: 0; min-width: 14px; padding: 0 3px; border-radius: 0 4px 0 0; background: var(--tbasr, #4a6079); color: #fff; font: 700 10px/14px @xf-fontFamilyUi; text-align: center; box-sizing: border-box; } }
 .avatar--xxs[data-user-id="2987"]:after, .avatar--xs[data-user-id="2987"]:after { display: none; }
 .avatar--m[data-user-id="2987"]:after, .avatar--l[data-user-id="2987"]:after, .avatar--o[data-user-id="2987"]:after { content: "Seviye " var(--tbas, ""); right: 0; border-radius: 0; font-size: 12px; line-height: 20px; }
+// Avatarı yalnız büyük boyda (konu içi, profil) göz kırpar, konuşur; listelerde durağandır, telefon yorulmaz
+.avatar--m[data-user-id="2987"] img, .avatar--l[data-user-id="2987"] img, .avatar--o[data-user-id="2987"] img { content: url("/forum/js/tekbilgin/asistan.svg?v=2"); }
 // Nick sabit genişlikte: sonraki simge ve sayılar her satırda alt alta aynı hizada
 .tbk-b { > .username { flex: 0 0 84px; } > .tbk-g { flex: 0 0 44px; } > .tbk-c { flex: 0 0 34px; } }
 @media (max-width: 650px) { .structItem--thread .structItem-parts { > li.tbl-u { flex: 0 0 104px; min-width: 0; .username { max-width: 100%; } } > li.tbl-u + li.tbl-s { flex: 0 0 46px; } > li.tbl-s + li.tbl-s { flex: 0 0 38px; } } }
