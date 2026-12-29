@@ -114,7 +114,7 @@ Yardım | {yardim}
     <relation group_id="tbTema" display_order="180"/>
   </option>
   <option option_id="tbAltSon" edit_format="textbox" data_type="string" advanced="0">
-    <default_value>Tek Bilgin © 2021-{yil} · İçerikler izinsiz kopyalanamaz.</default_value>
+    <default_value>Tek Bilgin © 2011 - {yil} · İçerikler izinsiz kopyalanamaz. (Emir ❤️ Burak)</default_value>
     <relation group_id="tbTema" display_order="190"/>
   </option>
 </options>
