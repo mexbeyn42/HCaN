@@ -14,6 +14,16 @@
     <replace><![CDATA[<head>
 <xf:include template="tb_kisisel" />]]></replace>
   </modification>
+  <modification type="public" template="helper_js_global" modification_key="tb_servis" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:if is="\$xf\.serviceWorkerPath !== null">\s*serviceWorkerPath: \'[^\n]*\',#]]></find>
+    <replace><![CDATA[<xf:if is="true">
+serviceWorkerPath: '{{ base_url('tb-sw.js')|escape('js') }}',]]></replace>
+  </modification>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_eksik" description="[Tek Tema]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<div class="p-pageWrapper"#]]></find>
+    <replace><![CDATA[<script>if(!window.tbKisi)(function(s,n,z){while(n=s.previousSibling)n.remove();try{z=+sessionStorage.getItem("tbEks")||0;if(Date.now()-z>6e4){sessionStorage.setItem("tbEks",Date.now());location.reload()}}catch(e){}})(document.currentScript)</script>
+$0]]></replace>
+  </modification>
   <modification type="public" template="google_analytics" modification_key="tb_olcum_tek" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#\A.*\z#s]]></find>
     <replace><![CDATA[]]></replace>
