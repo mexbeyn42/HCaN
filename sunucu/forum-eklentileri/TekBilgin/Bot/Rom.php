@@ -97,7 +97,7 @@ class Rom
 		}
 		$ust = self::parca($h, '</h1>', 'Other phones on');
 		// Yalnız geliştiricisinin hâlâ güncellediği yapılar: eski ve bırakılmış olanlara konu açılmaz
-		if (strpos(Oku::duz($ust), 'Current build') === false || !preg_match('~href="/download\?url=([^&"]+)&amp;name=([^&"]+)~', $ust, $i))
+		if (strpos(Oku::duz($ust), 'Current build') === false || !preg_match('~href="/download\?url=([^&"]+)(?:&amp;[^"]*?\bname=([^&"]+))?~', $ust, $i))
 		{
 			return null;
 		}
@@ -121,7 +121,7 @@ class Rom
 		$r = [
 			'rom' => Oku::duz($b[1]), 'cihaz' => Oku::duz($b[2]), 'kod' => $y[1], 'bolum' => $bolum, 'indir' => $indir,
 			'android' => $alan['Android'], 'surum' => $alan['Version'] ?? '', 'tarih' => strtotime($alan['Last build'] ?? '') ?: 0, 'boyut' => $alan['Size'] ?? '',
-			'gapps' => $alan['Variant'] ?? '', 'yapan' => $alan['Maintainer'] ?? '', 'dosya' => ($n = urldecode($i[2])) === 'download' ? '' : $n,
+			'gapps' => $alan['Variant'] ?? '', 'yapan' => $alan['Maintainer'] ?? '', 'dosya' => ($n = urldecode($i[2] ?? '')) === 'download' ? '' : $n,
 			'sha' => preg_match('~\b[0-9a-f]{64}\b~', $ust, $s) ? $s[0] : '', 'yazilim' => $alan['Required firmware'] ?? '', 'modeller' => [],
 		];
 

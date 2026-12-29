@@ -135,11 +135,47 @@ class Islem
 					$aday = array_diff_key($aday, $ayni);
 					$durum = $aday ? $durum : 'Yeni yazıların konusu forumda zaten var';
 				}
+				$bos = [];
+				$bak = 0;
 				foreach ($aday AS $h => $x)
 				{
-					$db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => $h, 'kaynak_baslik' => mb_substr($x['baslik'], 0, 250), 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => json_encode(['wp' => $x['wp'], 'bak' => 1])]);
+					if (++$bak > 5 || count($bos) > 2)
+					{
+						break;
+					}
+					// Yazı listeye alınmadan okunur: okunamayan, kısa ya da forumda olan konu hiç kayıt açmaz
+					try
+					{
+						$yz = Oku::yazi($x['adres'], (int) $x['wp']);
+					}
+					catch (\Throwable $e)
+					{
+						$yz = null;
+					}
+					if (!$yz || mb_strlen($yz['metin']) < 900)
+					{
+						$bos[] = $h;
+						continue;
+					}
+					if (!empty($yz['rom']) && Rom::varMi($yz['rom'], array_column(self::basliklar(), 'title')))
+					{
+						self::gor([$h]);
+						$durum = 'Yeni yazıların konusu forumda zaten var';
+						continue;
+					}
+					$db->insert('xf_tb_bot_is', ['kaynak_id' => $k['kaynak_id'], 'adres' => mb_substr($x['adres'], 0, 500), 'adres_ozet' => $h, 'kaynak_baslik' => mb_substr($x['baslik'], 0, 250), 'dilim' => $dilim, 'tarih' => \XF::$time, 'veri' => json_encode(['wp' => $x['wp'], 'bak' => 1, 'kaynak' => $yz])]);
 					$id = (int) $db->lastInsertId();
 					$durum = 'Çalışıyor';
+					break;
+				}
+				if ($bos && $id)
+				{
+					self::gor($bos);
+				}
+				elseif (count($bos) > 2)
+				{
+					// Arka arkaya hiçbiri okunamıyorsa sorun yazıda değil sitededir: sıra öbür kaynaklara geçer, siteye yarın yeniden bakılır
+					$durum = 'Okunamıyor: sitenin sayfa düzeni değişmiş olabilir';
 					break;
 				}
 			}
