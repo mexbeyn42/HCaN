@@ -233,3 +233,5 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - `Cron::gerek()`: aynı anda en çok 4 konu yazılır, 16 konu stokta durur; biri yapay zekâ beklerken öbürleri sürer. Aynı kaynağın ikinci yazısı, ilki yazılırken alınmaz.
 - Forum karşılaştırması yapılamazsa (yapay zekâ yanıtsız) konu ALINMAZ (`Islem::$bakilamadi`); stoktaki konular da karşılaştırmaya girer; yayından hemen önce bir kez daha bakılır. `surumFarki`: ColorOS 17 ile 14 ayrı konudur.
 - Ayarlar: `tbKbMedyaAdet`, `tbKbGece` yeni; `tbKbOzel` kalktı. Kaynak günlük sınırları: GitHub 3, Kendi araştırması 6, 11-14 numaralar 3, ROM 3 (kullanıcı kararı, değişmez).
+
+**(89)** 30 Aralık: kaldırılmış medya galerisine giden 454 kırık bağlantı (34 ileti, 30 konu) silindi; eski metinler `~/bilgin-tasima/30aralik-kirik-medya.json`. Asıl resimler sunucuda yok, `forum/data/xfmg` yalnız küçük önizleme.
