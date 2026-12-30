@@ -235,3 +235,9 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - Ayarlar: `tbKbMedyaAdet`, `tbKbGece` yeni; `tbKbOzel` kalktı. Kaynak günlük sınırları: GitHub 3, Kendi araştırması 6, 11-14 numaralar 3, ROM 3 (kullanıcı kararı, değişmez).
 
 **(89)** 30 Aralık: kaldırılmış medya galerisine giden 454 kırık bağlantı (34 ileti, 30 konu) silindi; eski metinler `~/bilgin-tasima/30aralik-kirik-medya.json`. Asıl resimler sunucuda yok, `forum/data/xfmg` yalnız küçük önizleme.
+
+**(90)** 30 Aralık temizlik ve blog yazıları:
+- Forum: `forum/data/xfmg` ve hiçbir yere bağlı olmayan 53 ek silindi.
+- Blog: kullanılmayan 1.004 ortam kaydı yedeksiz silindi (kullanıcı isteği). Yazılarda görünen bazı resimlerin aslı eskiden beri kayıptı; 32'si yanındaki `.webp` kopyasından yeniden üretildi. `.webp` yan dosyaları "artık" sanılıp silinmez, önce asıl dosya var mı bakılır.
+- 9 eski yazı (2586, 2808, 2810, 7398, 7436, 8180, 8614, 9821, 22442) baştan yazıldı, adresleri aynı, tarihleri yenilendi. İndirmeler resmî adrese gider: Magisk ve Frija GitHub, ADB Google, TWRP kendi sitesi. Odin forum konusundan. Eski hâlleri `~/bilgin-tasima/30aralik-blog-9yazi.json`.
+- `[pars_download]` satırlarının arasında boş satır olmalı, yoksa kutular arasında fazladan boşluk çıkar.
