@@ -52,6 +52,10 @@ class Motor
 			$aday = array_slice(array_diff_key($o, array_intersect($oz, $var)), 0, 10, true);
 			$ayni = $aday ? Islem::forumda($aday) : [];
 			Islem::gor(array_values(array_intersect_key($oz, $ayni)));
+			if (Islem::$bakilamadi)
+			{
+				return [null, 'Forumla karşılaştırılamadı, birazdan yeniden bakılacak', $sira];
+			}
 			foreach (array_diff_key($aday, $ayni) AS $n => $q)
 			{
 				return [['adres' => $adres[$n], 'baslik' => mb_strtoupper(mb_substr($q, 0, 1)) . mb_substr($q, 1), 'wp' => 0], 'Çalışıyor', $sira + 1];

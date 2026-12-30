@@ -419,10 +419,10 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
   rota=[('admin', 'tb-bot', ':int<kaynak_id,baslik>/', 'TekBilgin\\Bot:Bot', 'tbBot')], nav=[('tbBot', 'content', 15, 'tb-bot', 'fa-robot', 'option', 'Konu Botu'), ('tbPaylas', 'content', 16, 'tb-bot/paylasim', 'fa-share-alt', 'option', 'Sosyal Medya')],
   ayar=[('tbKbAcik', 'onoff', 'boolean', '0', '', 'Bot açık olsun', 'Kapalıyken yalnız "Şimdi bir konu hazırla" düğmesi çalışır.'),
     ('tbKbYayin', 'radio', 'string', 'onay', 'onay=Önce ben onaylayayım (bildirim gelir)\notomatik=Kendiliğinden yayınlansın', 'Yayın', 'Onayda bekleyen konuyu yalnız yöneticiler görür. Konuyu açıp "Onayla" düğmesine basınca yayınlanır.'),
-    ('tbKbGunluk', 'spinbox', 'positive_integer', '5', 'min=1\nmax=24', 'Günde kaç konu', ''),
-    ('tbKbSaatIlk', 'spinbox', 'positive_integer', '9', 'min=0\nmax=23', 'İlk konu en erken saat', 'Konular iki saatin arasına eşit yayılır. 24 saate yaymak için 0 ve 24 yazın.'),
+    ('tbKbGunluk', 'spinbox', 'positive_integer', '5', 'min=1\nmax=60', 'Günde kaç yazı', 'Gece saatleri bu sayının içindedir; multimedya konuları ayrıca eklenir.'),
+    ('tbKbSaatIlk', 'spinbox', 'positive_integer', '9', 'min=0\nmax=23', 'İlk konu en erken saat', 'İlk konu bu saatte, son konu aşağıdaki saatte çıkar; öbürleri araya eşit yayılır. Konular önceden hazırlanıp saatini bekler.'),
     ('tbKbSaatSon', 'spinbox', 'positive_integer', '21', 'min=1\nmax=24', 'Son konu en geç saat', ''),
-    ('tbKbOzel', 'textbox', 'string', '', '', 'Tek günlük yoğun program', 'Yalnız o gün geçerlidir: başlangıç | yazı sayısı | multimedya sayısı. Örnek: 28.12.2026 17:00 | 15 | 5. Yetişmeyen yazılar ertesi gün tamamlanır.'),
+    ('tbKbGece', 'textbox', 'string', '', '', 'Gece saatleri', 'Bu saatlerin her birinde bir yazı çıkar. Örnek: 02:00, 04:00'),
     ('tbKbSaatler', 'textbox', 'string', '', '', 'Kesin saatler', 'Doluysa yukarıdaki üç ayar yerine bunlar geçerlidir. Örnek: 10:00, 13:30, 19:15'),
     ('tbKbYazar', 'username', 'string', 'CaN', '', 'Konuları açan kullanıcı', 'Bildirim de bu kullanıcıya gelir.'),
     ('tbKbUzun', 'radio', 'string', 'uzun', 'orta=Orta (700-900 kelime)\nuzun=Uzun (1300-1700 kelime)\ncok=Çok uzun (1900-2500 kelime)', 'Konu uzunluğu', ''),
@@ -430,7 +430,8 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbDosya', 'onoff', 'boolean', '1', '', 'Gerekli dosyalar konuya yüklensin', "Yalnız GitHub'da açık kaynak lisansıyla yayınlanan araçların resmî son sürümü alınır. Diğerleri resmî bağlantı olarak yazılır."),
     ('tbKbDosyaBoy', 'spinbox', 'positive_integer', '60', 'min=1\nmax=300', 'En büyük dosya (MB)', ''),
     ('tbKbPaylas', 'onoff', 'boolean', '1', '', 'Yeni konular sosyal medyada kendiliğinden paylaşılsın', 'Sizin ve botun açtığı konular, açıldığı anda bağlı hesaplara gider. Üyelerin konuları paylaşılmaz.'),
-    ('tbKbMedya', 'onoff', 'boolean', '1', '', 'Günde bir multimedya konusu', 'Bot sırayla telefon duvar kâğıdı, zil sesi, PC duvar kâğıdı ve WhatsApp çıkartması konusu açar. Dosyaları kendisi üretir; kota harcamaz.'),
+    ('tbKbMedya', 'onoff', 'boolean', '1', '', 'Multimedya konuları', 'Bot sırayla telefon duvar kâğıdı, zil sesi, PC duvar kâğıdı ve WhatsApp çıkartması konusu açar. Dosyaları kendisi üretir; kota harcamaz.'),
+    ('tbKbMedyaAdet', 'spinbox', 'positive_integer', '1', 'min=1\nmax=24', 'Günde kaç multimedya konusu', 'Yazıların arasına eşit dağıtılır.'),
     ('tbKbKaynak', 'onoff', 'boolean', '0', '', 'Konunun sonunda kaynak bağlantısı olsun', 'Bot yazıyı baştan yazdığı için varsayılanı kapalıdır.'),
     ('tbKbOzgun', 'spinbox', 'positive_integer', '70', 'min=40\nmax=95', 'En düşük özgünlük puanı', 'Altında kalan konu yeniden yazılır, yine olmazsa atlanır.'),
     ('tbKbYas', 'spinbox', 'positive_integer', '365', 'min=7\nmax=3650', 'En eski kaynak yazı (gün)', ''),
@@ -513,7 +514,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102170, '1.10.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1160570, '1.16.5'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102170, '1.10.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1170070, '1.17.0'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

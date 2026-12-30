@@ -17,7 +17,7 @@
 	</div>
 	<div class="tbb-d">
 		<p><span class="tbb-r tbb-r--{{ $acik ? 'yayinda' : 'hata' }}">{{ $acik ? 'Bot açık' : 'Bot kapalı' }}</span> {{ $onay ? 'Konular onayınızı bekler.' : 'Konular kendiliğinden yayınlanır.' }}<xf:if is="$acik && $sonraki"> Sıradaki saat {$sonraki}.</xf:if> Asistanla ortak hafızada {$bilgi|number} araştırma var.</p>
-		<div class="tbb-s"><xf:foreach loop="$saatler" value="$s"><span class="tbb-s--{$s.h}" title="{{ $s.h == 'tamam' ? 'Hazırlandı' : ($s.h == 'gecti' ? 'Boş geçti' : 'Bekliyor') }}">{$s.ad}{{ $s.h == 'tamam' ? ' ✓' : '' }}</span></xf:foreach></div>
+		<div class="tbb-s"><xf:foreach loop="$saatler" value="$s"><span class="tbb-s--{$s.h}" title="{{ $s.h == 'tamam' ? 'Yayınlandı' : ($s.h == 'gecti' ? 'Saati geçti, konu bekleniyor' : 'Bekliyor') }}{{ $s.tur == 'm' ? ' · Multimedya' : '' }}">{$s.ad}{{ $s.tur == 'm' ? ' ♪' : '' }}{{ $s.h == 'tamam' ? ' ✓' : '' }}</span></xf:foreach></div>
 		<xf:form action="{{ link('tb-bot/simdi') }}" ajax="true"><xf:button type="submit" class="button--primary" icon="add">Şimdi bir konu hazırla</xf:button> <xf:button href="{{ link('tb-bot/ver') }}" icon="link" class="button--link">Bağlantıdan hazırla</xf:button></xf:form>
 	</div>
 </div></div>

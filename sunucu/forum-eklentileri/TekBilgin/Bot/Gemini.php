@@ -16,8 +16,8 @@ class Gemini
 	/** Konu yazarken açılır: hafif modeller uzun yazıda boş söz ve yanlış bilgi üretiyor, o işe karışmaz */
 	public static bool $guclu = false;
 
-	/** Kısa ön kontrollerde açılır: yalnız hafif modellere sorulur, konu yazan modellerin hakkına dokunulmaz */
-	public static bool $hafif = false;
+	/** Kısa ön kontrollerde açılır (1: hafif modeller, 2: onlar yanıt vermezse gemma ve Groq); konu yazan modellerin hakkına dokunulmaz */
+	public static int $hafif = 0;
 
 	/** Çağıran eklentinin kendi anahtarı; boşsa Konu Botu'nun anahtarı kullanılır */
 	public static string $anahtar = '';
@@ -131,6 +131,10 @@ class Gemini
 	/** Güçlü Gemini modelleri, sonra öbür ücretsiz servisler, en sonda hafif (lite) modeller. Resimli istek yalnız Gemini'ye gider. */
 	protected static function sira(array $l, bool $yedek): array
 	{
+		if (self::$hafif === 2)
+		{
+			return array_merge(array_values(array_filter($l, fn($m) => strpos($m, 'gemma') === 0)), array_values(array_filter(Yedek::modeller(), fn($m) => strpos($m, 'groq:') === 0)));
+		}
 		if (self::$hafif)
 		{
 			return array_values(array_filter($l, fn($m) => strpos($m, 'lite') !== false));

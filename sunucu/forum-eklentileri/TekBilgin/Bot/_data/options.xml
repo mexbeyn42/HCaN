@@ -13,7 +13,7 @@ otomatik=Kendiliğinden yayınlansın</edit_format_params>
   <option option_id="tbKbGunluk" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>5</default_value>
     <edit_format_params>min=1
-max=24</edit_format_params>
+max=60</edit_format_params>
     <relation group_id="tbBot" display_order="30"/>
   </option>
   <option option_id="tbKbSaatIlk" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
@@ -28,7 +28,7 @@ max=23</edit_format_params>
 max=24</edit_format_params>
     <relation group_id="tbBot" display_order="50"/>
   </option>
-  <option option_id="tbKbOzel" edit_format="textbox" data_type="string" advanced="0">
+  <option option_id="tbKbGece" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
     <relation group_id="tbBot" display_order="60"/>
   </option>
@@ -72,56 +72,62 @@ max=300</edit_format_params>
     <default_value>1</default_value>
     <relation group_id="tbBot" display_order="140"/>
   </option>
+  <option option_id="tbKbMedyaAdet" edit_format="spinbox" data_type="positive_integer" advanced="0">
+    <default_value>1</default_value>
+    <edit_format_params>min=1
+max=24</edit_format_params>
+    <relation group_id="tbBot" display_order="150"/>
+  </option>
   <option option_id="tbKbKaynak" edit_format="onoff" data_type="boolean" advanced="0">
     <default_value>0</default_value>
-    <relation group_id="tbBot" display_order="150"/>
+    <relation group_id="tbBot" display_order="160"/>
   </option>
   <option option_id="tbKbOzgun" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>70</default_value>
     <edit_format_params>min=40
 max=95</edit_format_params>
-    <relation group_id="tbBot" display_order="160"/>
+    <relation group_id="tbBot" display_order="170"/>
   </option>
   <option option_id="tbKbYas" edit_format="spinbox" data_type="positive_integer" advanced="0">
     <default_value>365</default_value>
     <edit_format_params>min=7
 max=3650</edit_format_params>
-    <relation group_id="tbBot" display_order="170"/>
+    <relation group_id="tbBot" display_order="180"/>
   </option>
   <option option_id="tbKbHaric" edit_format="textbox" data_type="string" advanced="0">
     <default_value>2,3,4,45,54,12,42,52,56,89,90,91</default_value>
-    <relation group_id="tbBot" display_order="180"/>
+    <relation group_id="tbBot" display_order="190"/>
   </option>
   <option option_id="tbKbAnahtar" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbBot" display_order="190"/>
+    <relation group_id="tbBot" display_order="200"/>
   </option>
   <option option_id="tbKbModel" edit_format="textbox" data_type="string" advanced="0">
     <default_value>gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.7-flash</default_value>
-    <relation group_id="tbBot" display_order="200"/>
+    <relation group_id="tbBot" display_order="210"/>
   </option>
   <option option_id="tbKbOpenRouter" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbBot" display_order="210"/>
+    <relation group_id="tbBot" display_order="220"/>
   </option>
   <option option_id="tbKbOpenRouterModel" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbBot" display_order="220"/>
+    <relation group_id="tbBot" display_order="230"/>
   </option>
   <option option_id="tbKbZai" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbBot" display_order="230"/>
+    <relation group_id="tbBot" display_order="240"/>
   </option>
   <option option_id="tbKbCloudflare" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbBot" display_order="240"/>
+    <relation group_id="tbBot" display_order="250"/>
   </option>
   <option option_id="tbKbGroq" edit_format="textbox" data_type="string" advanced="0">
     <default_value></default_value>
-    <relation group_id="tbBot" display_order="250"/>
+    <relation group_id="tbBot" display_order="260"/>
   </option>
   <option option_id="tbKbResimModel" edit_format="textbox" data_type="string" advanced="0">
     <default_value>gemini-3.1-flash-image</default_value>
-    <relation group_id="tbBot" display_order="260"/>
+    <relation group_id="tbBot" display_order="270"/>
   </option>
 </options>

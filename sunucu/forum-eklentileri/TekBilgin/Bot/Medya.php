@@ -5,7 +5,7 @@ namespace TekBilgin\Bot;
 use XF\Entity\Forum;
 
 /**
- * Multimedya konuları: duvar kâğıdı, zil sesi, çıkartma. Günde bir konu, tür sırayla değişir.
+ * Multimedya konuları: duvar kâğıdı, zil sesi, çıkartma. Tür her konuda sırayla değişir.
  * Bütün dosyaları bot kendisi üretir (Duvar, Ses, cikartma); telif sorunu olmaz, dış servise ve yapay zekâ kotasına gerek yoktur.
  */
 class Medya
@@ -87,26 +87,6 @@ class Medya
 		}
 		$s = (int) ($say[$en] ?? 0);
 		return [$en, $s % $l[$en], intdiv($s, $l[$en])];
-	}
-
-	/** Bugünün medya konusu açıldı mı, saati geldi mi */
-	public static function bekliyor(): bool
-	{
-		$o = \XF::options();
-		if (empty($o->tbKbMedya))
-		{
-			return false;
-		}
-		if (($z = Zaman::ozel()) && \XF::$time < $z[0] && $z[2])
-		{
-			$gelen = count(array_filter($z[2], fn($t) => $t <= \XF::$time));
-			return (int) \XF::db()->fetchOne("SELECT COUNT(*) FROM xf_tb_bot_is WHERE adres LIKE 'medya:%' AND tarih >= ?", $z[1][0] ?? $z[2][0]) < $gelen;
-		}
-		$g = new \DateTime('now', new \DateTimeZone('Europe/Istanbul'));
-		$g->setTime(0, 0);
-		$gun = $g->getTimestamp();
-		$saat = $gun + 16 * 3600 + crc32((string) $gun) % 10800; // 16.00-19.00 arası, her gün başka dakika
-		return \XF::$time >= $saat && !\XF::db()->fetchOne("SELECT 1 FROM xf_tb_bot_is WHERE adres LIKE 'medya:%' AND tarih >= ?", $gun);
 	}
 
 	/** Üretilecek dosya sayısı */
@@ -226,7 +206,7 @@ class Medya
 	 * Konuyu açar.
 	 * @param array<int,array{0:string,1:string,2:string}> $d üretilen dosyalar
 	 */
-	public static function yayinla(array $s, array $d): ?int
+	public static function yayinla(array $s, array $d, int $dilim = 0): ?int
 	{
 		[$t, $q, $seri] = $s;
 		$u = Islem::yazarKullanici();
@@ -238,7 +218,7 @@ class Medya
 		}
 		// Kayıt konudan önce yazılır; iş iki kez çalışsa da ikinci konu açılmaz
 		$adres = "medya:$t:$q:$seri";
-		if (!\XF::db()->insert('xf_tb_bot_is', ['kaynak_id' => 0, 'adres' => $adres, 'adres_ozet' => md5($adres), 'kaynak_baslik' => 'Multimedya', 'baslik' => 'Multimedya', 'asama' => 'yayinda', 'tarih' => \XF::$time, 'sonraki' => 0, 'ozgunluk' => 100, 'thread_id' => 0, 'bilgi' => 'Botun kendi üretimi', 'veri' => ''], false, false, 'IGNORE'))
+		if (!\XF::db()->insert('xf_tb_bot_is', ['kaynak_id' => 0, 'adres' => $adres, 'adres_ozet' => md5($adres), 'kaynak_baslik' => 'Multimedya', 'baslik' => 'Multimedya', 'asama' => 'yayinda', 'tarih' => \XF::$time, 'dilim' => $dilim, 'sonraki' => 0, 'ozgunluk' => 100, 'thread_id' => 0, 'bilgi' => 'Botun kendi üretimi', 'veri' => ''], false, false, 'IGNORE'))
 		{
 			return null;
 		}

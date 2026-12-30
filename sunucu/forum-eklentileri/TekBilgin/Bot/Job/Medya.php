@@ -8,7 +8,7 @@ use XF\Job\AbstractJob;
 /** Multimedya konusu: her çalışmada birkaç dosya üretir, hepsi bitince konuyu açar */
 class Medya extends AbstractJob
 {
-	protected $defaultData = ['sira' => null, 'dosya' => []];
+	protected $defaultData = ['sira' => null, 'dosya' => [], 'dilim' => 0];
 
 	public function run($maxRunTime)
 	{
@@ -37,7 +37,7 @@ class Medya extends AbstractJob
 			$d = array_filter($this->data['dosya'], fn($x) => is_file($x[0]));
 			if (count($d) === count($this->data['dosya']))
 			{
-				$this->data['konu'] = M::yayinla($s, $d);
+				$this->data['konu'] = M::yayinla($s, $d, (int) $this->data['dilim']);
 			}
 		}
 		catch (\Throwable $e)

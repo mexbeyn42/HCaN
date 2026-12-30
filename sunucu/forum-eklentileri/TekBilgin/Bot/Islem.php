@@ -11,21 +11,26 @@ use XF\Service\Thread\CreatorService;
 
 class Islem
 {
-	/** Sıradaki kaynaktan işlenmemiş bir yazı seçer. @return int iş numarası */
-	public static function sec(int $dilim, int $kaynakId = 0): int
+	/** Son seçimde adaylar yapay zekâya sorulup forumla karşılaştırılamadı mı */
+	public static bool $bakilamadi = false;
+	/** İşlenen kaydın numarası; konu kendi kaydıyla karşılaştırılmasın */
+	protected static int $kendi = 0;
+
+	/** Sıradaki kaynaktan işlenmemiş bir yazı seçer. $dilim 1 ise konu saat beklemeden yayınlanır. @return int iş numarası */
+	public static function sec(int $dilim = 0, int $kaynakId = 0): int
 	{
+		self::$bakilamadi = false;
 		$db = \XF::db();
 		// Silinen taslak yedi gün geri alınabilir, sonra metni atılır
 		$db->update('xf_tb_bot_is', ['veri' => null], "(asama = 'reddedildi' OR (kaynak_id = 0 AND asama IN ('atlandi', 'hata'))) AND veri IS NOT NULL AND tarih < ?", \XF::$time - 7 * 86400);
 		// Yazıldıktan sonra benzeri çıkan konu listede birikmez, ertesi gün kendiliğinden silinir
 		self::bosalt("i.asama = 'atlandi' AND i.thread_id = 0 AND i.bilgi LIKE 'Forumda %' AND i.tarih < ". (\XF::$time - 86400));
-		$gun = Zaman::dilimler()[0] ?? \XF::$time;
-		$gun = min($gun, \XF::$time) - 3 * 3600;
+		$gun = (new \DateTime('today', new \DateTimeZone('Europe/Istanbul')))->getTimestamp();
 		$gecti = $db->fetchPairs("SELECT kaynak_id, COUNT(*) FROM xf_tb_bot_is WHERE tarih > ? AND asama NOT IN ('atlandi', 'hata') GROUP BY kaynak_id", $gun);
 		$kay = $db->fetchAll('SELECT * FROM xf_tb_bot_kaynak WHERE ' . ($kaynakId ? 'kaynak_id = ' . $kaynakId : 'aktif = 1') . ' ORDER BY son_bakis, kaynak_id');
 		// Kaynaklar sırayla gezilince ROM günlük sayısına ulaşamaz: günün geçen kısmına göre geride kaldıysa öne alınır
-		$dl = Zaman::dilimler();
-		$pay = count(array_filter($dl, fn($t) => $t <= \XF::$time)) / max(1, count($dl));
+		$pay = min(1, (\XF::$time - $gun) / 72000);
+		$suren = $db->fetchAllColumn("SELECT DISTINCT kaynak_id FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle')");
 		$geri = fn($k) => Rom::mi($k['adres']) && $k['gunluk'] && ($gecti[$k['kaynak_id']] ?? 0) < ceil($k['gunluk'] * $pay) ? 0 : 1;
 		usort($kay, fn($a, $b) => $geri($a) <=> $geri($b));
 		foreach ($kay AS $k)
@@ -34,8 +39,18 @@ class Islem
 			{
 				continue;
 			}
+			// Bir kaynağın yazısı beklerken sıra öbür kaynaklara geçer, takılan site günü tüketmez
+			if (!$kaynakId && in_array($k['kaynak_id'], $suren))
+			{
+				continue;
+			}
 			// Okunamayan siteye her saat değil, günde bir bakılır
 			if (!$kaynakId && $k['son_bakis'] > \XF::$time - 86400 && strpos($k['durum'], 'Okunamıyor') === 0)
+			{
+				continue;
+			}
+			// Forumla karşılaştırma o an yapılamıyorsa öbür siteler boşuna gezilmez; ROM'lar yapay zekâsız karşılaştırılır
+			if (self::$bakilamadi && !Rom::mi($k['adres']))
 			{
 				continue;
 			}
@@ -134,6 +149,13 @@ class Islem
 					self::gor(array_keys($ayni));
 					$aday = array_diff_key($aday, $ayni);
 					$durum = $aday ? $durum : 'Yeni yazıların konusu forumda zaten var';
+					if (self::$bakilamadi)
+					{
+						// Karşılaştırma yapılamadan konu alınmaz; adaylar elenmez, sonra yeniden bakılır
+						$aday = [];
+						$durum = 'Forumla karşılaştırılamadı, birazdan yeniden bakılacak';
+						break;
+					}
 				}
 				$bos = [];
 				$bak = 0;
@@ -230,7 +252,7 @@ class Islem
 		{
 			return 'Forumda bu konu zaten var: ' . $a[0];
 		}
-		$db->insert('xf_tb_bot_is', ['kaynak_id' => 0, 'adres' => mb_substr($adres, 0, 500), 'adres_ozet' => $oz, 'kaynak_baslik' => mb_substr($baslik ?: 'Elle verilen yazı', 0, 250), 'tarih' => \XF::$time, 'veri' => json_encode(['kaynak' => $k, 'bolum' => $bolum, 'bak' => 1])]);
+		$db->insert('xf_tb_bot_is', ['kaynak_id' => 0, 'adres' => mb_substr($adres, 0, 500), 'adres_ozet' => $oz, 'kaynak_baslik' => mb_substr($baslik ?: 'Elle verilen yazı', 0, 250), 'dilim' => 1, 'tarih' => \XF::$time, 'veri' => json_encode(['kaynak' => $k, 'bolum' => $bolum, 'bak' => 1])]);
 		return (int) $db->lastInsertId();
 	}
 
@@ -250,6 +272,7 @@ class Islem
 		try
 		{
 			Gemini::$deneme = (int) $is['deneme'];
+			self::$kendi = (int) $is['is_id'];
 			$v = json_decode((string) $is['veri'], true) ?: [];
 			$g = ['yaz' => [self::class, 'yaz'], 'denetle' => [self::class, 'denetle'], 'yayinla' => [self::class, 'yayinla']][$is['asama']]($is, $v);
 			if (isset($g['bekle']))
@@ -461,7 +484,7 @@ class Islem
 		{
 			return ['bekle' => 420, 'bilgi' => "Denetim için yapay zekâ bekleniyor ($h)"];
 		}
-		if (!$rom && trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']) && !self::genel($v['konu']['baslik'], $d['ayni_konu']))
+		if (!$rom && trim((string) $d['ayni_konu']) !== '' && self::varMi($d['ayni_konu']) && !self::genel($v['konu']['baslik'], $d['ayni_konu']) && !self::surumFarki($v['konu']['baslik'], $d['ayni_konu']))
 		{
 			return ['asama' => 'atlandi', 'bilgi' => 'Forumda aynı konu var: ' . mb_substr($d['ayni_konu'], 0, 200)];
 		}
@@ -486,6 +509,21 @@ class Islem
 		if ($is['thread_id'])
 		{
 			return ['asama' => 'yayinda']; // konu açılmış, yalnız son adım yarıda kalmış
+		}
+		// Konu stokta beklerken forumda aynısı açılmış olabilir, yayından hemen önce bir kez daha bakılır
+		$r = $v['kaynak']['rom'] ?? null;
+		if ($a = $r ? Rom::varMi($r, array_column(self::basliklar(), 'title')) : self::ayni($v['konu']['baslik']))
+		{
+			return ['asama' => 'atlandi', 'bilgi' => 'Forumda aynı konu var: ' . mb_substr($a, 0, 200)];
+		}
+		$dilim = (int) $is['dilim'];
+		if ($dilim !== 1)
+		{
+			[$dilim, $an] = Zaman::yayin('y');
+			if ($an > time())
+			{
+				return ['bekle' => $an - time(), 'bilgi' => $is['bilgi'], 'deneme' => (int) $is['deneme']];
+			}
 		}
 		$o = \XF::options();
 		$c = $v['konu'];
@@ -563,7 +601,7 @@ class Islem
 		}
 		$mesaj = (new Yazar($v['kaynak']['baglanti'], $v['ic'] ?? []))->kod($c, $ek);
 		$konu = self::konuAc($f, $u, $c['baslik'], $mesaj, $onek, $hash, $c['etiketler']);
-		\XF::db()->update('xf_tb_bot_is', ['thread_id' => $konu->thread_id], 'is_id = ?', $is['is_id']);
+		\XF::db()->update('xf_tb_bot_is', ['thread_id' => $konu->thread_id, 'dilim' => $dilim], 'is_id = ?', $is['is_id']);
 		self::onayBildirimiSil((int) $is['is_id']);
 		\XF::repository(UserAlertRepository::class)->alert($u, $u->user_id, $u->username, 'thread', $konu->thread_id, 'tb_bot_yayin', ['is_id' => (int) $is['is_id']]);
 		self::yorumlat($konu->thread_id);
@@ -675,7 +713,8 @@ class Islem
 
 	protected static function basliklar(): array
 	{
-		return \XF::db()->fetchAll("SELECT t.thread_id, t.title FROM xf_thread t INNER JOIN xf_forum f ON f.node_id = t.node_id WHERE t.discussion_state IN ('visible', 'moderated') AND t.discussion_type <> 'redirect' AND f.allow_index = 'allow' ORDER BY t.thread_id DESC LIMIT 6000");
+		// Yazılmakta olan ve saatini bekleyen konular da sayılır, aynı konu iki kez hazırlanmaz
+		return array_merge(\XF::db()->fetchAll("SELECT 0 AS thread_id, IF(baslik <> '', baslik, kaynak_baslik) AS title FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'yayinla', 'onayda') AND thread_id = 0 AND is_id <> ?", self::$kendi), \XF::db()->fetchAll("SELECT t.thread_id, t.title FROM xf_thread t INNER JOIN xf_forum f ON f.node_id = t.node_id WHERE t.discussion_state IN ('visible', 'moderated') AND t.discussion_type <> 'redirect' AND f.allow_index = 'allow' ORDER BY t.thread_id DESC LIMIT 6000"));
 	}
 
 	protected static function sozler(string $t): array
@@ -692,6 +731,30 @@ class Islem
 		return count($f) <= 2 && !array_diff($f, self::sozler($aday)) && count($fark) >= 1;
 	}
 
+	/** Aynı ürünün başka sürümü ya da modeli mi: "ColorOS 17" ile "ColorOS 14", "Galaxy S24" ile "Galaxy S23" ayrı konudur */
+	protected static function surumFarki(string $a, string $b): bool
+	{
+		$l = function (string $t): array
+		{
+			preg_match_all('~\b(android|one ?ui|[a-z]*os|miui|windows|galaxy [a-z]|(?:redmi )?note|redmi|poco [a-z]|pixel|iphone|mi) ?(\d+(?:\.\d+)?)~i', $t, $m, PREG_SET_ORDER);
+			$y = [];
+			foreach ($m AS $x)
+			{
+				$y[str_replace(' ', '', strtolower($x[1]))][] = (float) $x[2];
+			}
+			return $y;
+		};
+		$x = $l($a);
+		foreach ($l($b) AS $ad => $s)
+		{
+			if (isset($x[$ad]) && !array_intersect(array_map('strval', $x[$ad]), array_map('strval', $s)))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** Aynı işi anlatan konu varsa başlığı */
 	public static function ayni(string $baslik): ?string
 	{
@@ -700,7 +763,7 @@ class Islem
 		{
 			$b = self::sozler($t['title']);
 			$o = count(array_intersect($a, $b));
-			if ($o >= 2 && $o / max(1, count(array_unique(array_merge($a, $b)))) >= 0.7)
+			if ($o >= 2 && $o / max(1, count(array_unique(array_merge($a, $b)))) >= 0.7 && !self::surumFarki($baslik, $t['title']))
 			{
 				return $t['title'];
 			}
@@ -715,6 +778,7 @@ class Islem
 	 */
 	public static function forumda(array $aday): array
 	{
+		self::$bakilamadi = false;
 		$var = [];
 		foreach ($aday AS $n => $b)
 		{
@@ -730,9 +794,17 @@ class Islem
 			return $var;
 		}
 		$no = array_keys($kalan);
-		foreach (Yazar::ayni(array_values($kalan), $l) AS $i => $f)
+		$c = Yazar::ayni(array_values($kalan), $l);
+		if ($c === null)
 		{
-			if (isset($no[$i], $l[$f]) && !self::genel($kalan[$no[$i]], $l[$f]))
+			// Hafif modeller yanıt vermezse öbür servislere yalnız en yakın başlıklar sorulur
+			$l = array_values(array_unique(array_merge(...array_map(fn($b) => self::yakin($b, 15), array_values($kalan)))));
+			$c = $l ? Yazar::ayni(array_values($kalan), $l, 2) : null;
+		}
+		self::$bakilamadi = $c === null;
+		foreach ($c ?? [] AS $i => $f)
+		{
+			if (isset($no[$i], $l[$f]) && !self::genel($kalan[$no[$i]], $l[$f]) && !self::surumFarki($kalan[$no[$i]], $l[$f]))
 			{
 				$var[$no[$i]] = $l[$f];
 			}
@@ -817,7 +889,7 @@ class Islem
 		foreach (self::basliklar() AS $t)
 		{
 			$o = count(array_intersect($a, self::sozler($t['title'])));
-			if ($o >= 1)
+			if ($o >= 1 && $t['thread_id'])
 			{
 				$p[$t['thread_id']] = $o;
 			}

@@ -12,7 +12,7 @@ use XF\Mvc\ParameterBag;
 
 class Bot extends AbstractController
 {
-	protected const ASAMA = ['yaz' => 'Yazılıyor', 'denetle' => 'Denetleniyor', 'onayda' => 'Onayınızı bekliyor', 'yayinda' => 'Yayında', 'atlandi' => 'Atlandı', 'hata' => 'Hata', 'silindi' => 'Silindi', 'reddedildi' => 'Reddedildi', 'yayinla' => 'Yayınlanıyor'];
+	protected const ASAMA = ['yaz' => 'Yazılıyor', 'denetle' => 'Denetleniyor', 'onayda' => 'Onayınızı bekliyor', 'yayinda' => 'Yayında', 'atlandi' => 'Atlandı', 'hata' => 'Hata', 'silindi' => 'Silindi', 'reddedildi' => 'Reddedildi', 'yayinla' => 'Hazır'];
 
 	protected function preDispatchController($action, ParameterBag $params)
 	{
@@ -52,15 +52,15 @@ class Bot extends AbstractController
 		};
 		$tz = new \DateTimeZone('Europe/Istanbul');
 		$bugun = (new \DateTime('today', $tz))->getTimestamp();
-		$dolu = $db->fetchAllColumn("SELECT DISTINCT dilim FROM xf_tb_bot_is WHERE dilim >= ? AND asama NOT IN ('atlandi', 'hata')", $bugun);
+		$dolu = $db->fetchAllColumn("SELECT DISTINCT dilim FROM xf_tb_bot_is WHERE dilim >= ? AND asama = 'yayinda'", $bugun);
 		$saatler = [];
 		$sonraki = '';
-		foreach (Zaman::dilimler() AS $s)
+		foreach (Zaman::plan() AS $s => $tur)
 		{
 			$ad = (new \DateTime('@' . $s))->setTimezone($tz)->format('H:i');
 			$h = in_array($s, $dolu) ? 'tamam' : ($s <= \XF::$time ? 'gecti' : ($sonraki === '' ? 'sirada' : ''));
 			$sonraki = $h === 'sirada' ? $ad : $sonraki;
-			$saatler[] = ['ad' => $ad, 'h' => $h];
+			$saatler[] = ['tur' => $tur, 'ad' => $ad === '00:00' && $s > $bugun ? '24:00' : $ad, 'h' => $h];
 		}
 		$toplam = (int) $db->fetchOne("SELECT COUNT(*) $from WHERE $kosul");
 		return $this->view('TekBilgin\Bot:Liste', 'tb_bot_yonet', [
@@ -205,11 +205,11 @@ class Bot extends AbstractController
 	public function actionSimdi(ParameterBag $params)
 	{
 		$this->assertPostOnly();
-		if ($this->app->db()->fetchOne("SELECT 1 FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle', 'yayinla')"))
+		if ($this->app->db()->fetchOne("SELECT COUNT(*) FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle')") > 5)
 		{
-			return $this->error('Hazırlanan bir konu var, bitince yeniden deneyin.');
+			return $this->error('Yazılmakta olan çok konu var, biri bitince yeniden deneyin.');
 		}
-		if (!($id = Islem::sec(0, (int) $params->kaynak_id)))
+		if (!($id = Islem::sec(1, (int) $params->kaynak_id)))
 		{
 			$d = $params->kaynak_id ? (string) $this->app->db()->fetchOne('SELECT durum FROM xf_tb_bot_kaynak WHERE kaynak_id = ?', $params->kaynak_id) : '';
 			return $this->error('Alınacak yeni yazı bulunamadı.' . ($d !== '' ? ' ' . $d . '.' : ''));
@@ -226,7 +226,7 @@ class Bot extends AbstractController
 		{
 			return $this->error('Bu konu onay beklemiyor.');
 		}
-		$g = ['asama' => 'yayinla', 'sonraki' => 0, 'deneme' => 0];
+		$g = ['asama' => 'yayinla', 'dilim' => 1, 'sonraki' => 0, 'deneme' => 0];
 		$v = json_decode((string) $is['veri'], true) ?: [];
 		if (empty($v['konu']))
 		{
@@ -252,7 +252,7 @@ class Bot extends AbstractController
 	public function actionReddet(ParameterBag $params)
 	{
 		$is = $this->is((int) $params->kaynak_id);
-		if ($is['thread_id'] || !in_array($is['asama'], ['onayda', 'atlandi', 'hata', 'yaz', 'denetle'], true))
+		if ($is['thread_id'] || !in_array($is['asama'], ['onayda', 'atlandi', 'hata', 'yaz', 'denetle', 'yayinla'], true))
 		{
 			return $this->error('Bu kayıt silinemez.');
 		}
