@@ -239,6 +239,15 @@ T_DEG = [
     deg('tb_normal_bar', 'forum_view', '#(<div class="structItemContainer-group js-threadList">)(\\s*<xf:if is="\\$threads is not empty">)#', '<xf:if is="$stickyThreads is not empty"><xf:macro id="tb_tema_ek::bar" arg-tur="normal" arg-n="{$total}" /></xf:if>$1$2', 'preg_replace', 1000),
 ]
 S = 'TekBilgin\\%s\\Listener'
+
+# Lisans: alan adı kilidi. Public (doğrulama) anahtarı; gizli anahtar yalnız satıcıdadır, depoya girmez.
+LACIK = '7fa293272301f7d0474c53c3d9141881bc14c12753efd5161bb6e998dc2b6bbf'
+LISANS = {'Vitrin'}  # lisans kilidi olan ürünler (kademeli açılır)
+def yaz_lisans(a):
+    t = open(f'{K}/lisans/sablon.php').read()
+    t = t.replace('__NS__', a).replace('__URUN__', a).replace('__AYAR__', 'tbLisans' + a).replace('__ACIK__', LACIK).replace('__CID__', 'TekBilgin/' + a)
+    open(f'{K}/TekBilgin/{a}/Lisans.php', 'w').write(t)
+
 E = {
  'Tema': dict(uz=[('XF\\Job\\ContentIndexNow', 'TekBilgin\\Tema\\XF\\Job\\ContentIndexNow'), ('XF\\Pub\\Controller\\RegisterController', 'TekBilgin\\Tema\\XF\\Pub\\Controller\\RegisterController'), ('XF\\Entity\\Forum', 'TekBilgin\\Tema\\XF\\Entity\\Forum'), ('XF\\ControllerPlugin\\LoginPlugin', 'TekBilgin\\Tema\\XF\\ControllerPlugin\\LoginPlugin'), ('XF\\ConnectedAccount\\ProviderData\\GoogleProviderData', 'TekBilgin\\Tema\\XF\\ConnectedAccount\\ProviderData\\GoogleProviderData'), ('XF\\ConnectedAccount\\ProviderData\\FacebookProviderData', 'TekBilgin\\Tema\\XF\\ConnectedAccount\\ProviderData\\FacebookProviderData'), ('XF\\Repository\\ConnectedAccountRepository', 'TekBilgin\\Tema\\XF\\Repository\\ConnectedAccountRepository')], ad='Tek Tema', ac='Tek Bilgin temasının çalışan kodu: hız, cihaz simgeleri, reklam yerleri, arama motoru verileri. Görünüm şablonları, renkler ve ölçüler temanın kendisindedir (Görünüm ve diller, Temalar, Tek Bilgin).', simge='fa-palette', renk=('palette', '#1b3558'), dinle='sablon', dinle2=[('app_complete', 'baglanti', ''), ('app_pub_complete', 'stil', ''), ('app_pub_complete', 'marka', ''), ('app_setup', 'ziyaretci', 'XF\\Pub\\App'), ('visitor_setup', 'uye', ''), ('entity_post_delete', 'uyeSilindi', 'XF\\Entity\\User')],
    # Görünüm şablonları eklentide değil temanın içinde (stil 21); tema_yaz.py yazar
@@ -526,10 +535,15 @@ E['Urun'] = dict(ad='Tek Cihaz', ac='Yeni telefon ve bilgisayarların özellik, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Urun': (1010070, '1.1.0'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102470, '1.10.24'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180270, '1.18.2'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020270, '1.2.2'), 'Asistan': (1081670, '1.9.6'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Urun': (1010070, '1.1.0'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070770, '1.7.7'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102470, '1.10.24'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180270, '1.18.2'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020270, '1.2.2'), 'Asistan': (1081670, '1.9.6'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
+    if a in LISANS:
+        yaz_lisans(a)
+        e.setdefault('ayar', [])
+        if not any(o[0] == 'tbLisans' + a for o in e['ayar']):
+            e['ayar'].append(('tbLisans' + a, 'textbox', 'string', '', '', 'Lisans anahtarı', 'Bu ürün için size verilen, alan adınıza özel anahtardır. Boşsa ya da yanlışsa eklentinin özellikleri kapalı kalır. Yardım için satıcınıza yazın.'))
     json.dump(dict(legacy_addon_id='', title=e['ad'], description=e['ac'], version_id=no, version_string=ys, dev='Tek Bilgin', dev_url='https://www.tkbilgin.com/', faq_url='', support_url='https://www.tkbilgin.com/forum/', extra_urls=[['Tek Bilgin', 'https://www.tkbilgin.com/']], require={'XF': [2030000, 'XenForo 2.3.0+'], 'php': ['8.0.0', 'PHP 8.0+'], **({'TekBilgin/Tema': [1030070, 'Tek Tema 1.3.0+']} if a in ('Benzer', 'Onek') else {'TekBilgin/Onek': [1040070, 'Tek Ön Ek 1.4.0+']} if a == 'Destek' else {})}, icon='simge.png'), open(y + 'addon.json', 'w'), ensure_ascii=False, indent=4)
     def veri(ad, l):
         # Liste boşaldıysa dosya boş yazılır; eskisi kalırsa kaldırılan öğeler forumda durur

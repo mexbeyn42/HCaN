@@ -62,4 +62,8 @@ max=3600
 step=30</edit_format_params>
     <relation group_id="tbVitrin" display_order="110"/>
   </option>
+  <option option_id="tbLisansVitrin" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbVitrin" display_order="120"/>
+  </option>
 </options>

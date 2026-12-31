@@ -8,6 +8,10 @@ class Listener
 	{
 		$templater->addFunction('tb_vitrin', function ($t, &$escape, $yer = '')
 		{
+			if (!Lisans::acik())
+			{
+				return [];
+			}
 			try
 			{
 				return Liste::vitrin((string) $yer);
