@@ -142,10 +142,10 @@ T_DEG = [
     # Konu listesinde açanın resmi yeter; üstündeki küçük "siz de yazdınız" resmi basılmaz
     deg('tb_kucuk_resim', 'thread_list_macros', r'#<xf:if is="\$thread\.getUserPostCount\(\)">\s*<xf:avatar user="\$xf\.visitor"[\s\S]*?</xf:if>#', ''),
     # Sayfa iskeleti: XenForo'nun kendi şablonları elle değiştirilmez, bütün farklar burada
-    deg('tb_kisisel', 'PAGE_CONTAINER', '/<head>/', '<head>\n<xf:include template="tb_kisisel" />'),
-    # iPhone'da sayfa arka plan servisinden geçmez (js/tb-sw.js); başı eksik gelen sayfa bir kez kendiliğinden yenilenir
+    deg('tb_kisisel', 'PAGE_CONTAINER', '/<head>/', '<head>\n<xf:include template="tb_kisisel" /><script>if(!window.tbKisi)(function(h,z){h.style.visibility="hidden";try{z=+sessionStorage.getItem("tbEks")||0;if(Date.now()-z>6e4){sessionStorage.setItem("tbEks",Date.now());window.tbEks=1;location.reload()}}catch(e){}})(document.documentElement)</script>'),
+    # Sayfa arka plan servisinden geçmez (js/tb-sw.js); başı eksik gelen sayfa yazı görünmeden gizlenir ve bir kez yenilenir
     deg('tb_servis', 'helper_js_global', r'#<xf:if is="\$xf\.serviceWorkerPath !== null">\s*serviceWorkerPath: \'[^\n]*\',#', '<xf:if is="true">\nserviceWorkerPath: \'{{ base_url(\'tb-sw.js\')|escape(\'js\') }}\','),
-    deg('tb_eksik', 'PAGE_CONTAINER', r'#<div class="p-pageWrapper"#', '<script>if(!window.tbKisi)(function(s,n,z){while(n=s.previousSibling)n.remove();try{z=+sessionStorage.getItem("tbEks")||0;if(Date.now()-z>6e4){sessionStorage.setItem("tbEks",Date.now());location.reload()}}catch(e){}})(document.currentScript)</script>\n$0'),
+    deg('tb_eksik', 'PAGE_CONTAINER', r'#<div class="p-pageWrapper"#', '<script>if(!window.tbKisi)(function(s,n,z){while(n=s.previousSibling)n.remove();if(window.tbEks)return;document.documentElement.style.visibility="";try{z=+sessionStorage.getItem("tbEks")||0;if(Date.now()-z>6e4){sessionStorage.setItem("tbEks",Date.now());location.reload()}}catch(e){}})(document.currentScript)</script>\n$0'),
     # Ölçüm tek yerde (tb_bas, gecikmeli); XenForo'nun hemen inen ikinci kopyası çift sayıyordu
     deg('tb_olcum_tek', 'google_analytics', r'#\A.*\z#s', '', 'preg_replace', 1000),
     deg('tb_bas', 'PAGE_CONTAINER', r'#<meta charset="utf-8" />(?=\s*<title><xf:title )#', '$0\n\t<xf:include template="tb_bas" />', 'preg_replace', 5),
@@ -526,7 +526,7 @@ E['Urun'] = dict(ad='Tek Cihaz', ac='Yeni telefon ve bilgisayarların özellik, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Urun': (1010070, '1.1.0'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102370, '1.10.23'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180170, '1.18.1'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020170, '1.2.1'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Urun': (1010070, '1.1.0'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102470, '1.10.24'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180170, '1.18.1'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020170, '1.2.1'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)
