@@ -512,7 +512,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
     ('tbDsBildir', 'textbox', 'string', '1', '', 'Bildirim gidecek üyeler', 'Asistan konuyu çözüldü yapınca ya da çözülmüş görünce haber verilir. Üye numaraları, virgülle; boşsa bildirim gitmez.'),
     ('tbDsOnek', 'textbox', 'string', '', '', 'Ön ek numaraları', 'Kurulumda kendiliğinden yazılır, değiştirmeyin.')])
 E['Urun'] = dict(ad='Tek Cihaz', ac='Yeni telefon ve bilgisayarların özellik, fiyat ve satış bağlantısı konularını kendiliğinden açar, fiyatları her gün yeniler. Bölüm üstünde kayan cihaz şeridi, cihaz listesi ve yan yana karşılaştırma sayfası vardır. Sözlük bölümlerine alfabetik harf çubuğu ekler. Yapay zekâ hakkı kullanmaz.', simge='fa-mobile', renk=('monitor-smartphone', '#1d4f91'),
-  dinle='sablon', dinle2=[('entity_post_delete', 'konuSil', 'XF\\Entity\\Thread')], sab=['tb_urun.html', 'tb_urun.less', 'tb_urun_liste.html', 'tb_urun_kars.html'], cron=('tbUrun', 'TekBilgin\\Urun\\Bot', 'calis', [3, 13, 23, 33, 43, 53]),
+  dinle='sablon', dinle2=[('entity_post_delete', 'konuSil', 'XF\\Entity\\Thread'), ('entity_post_save', 'konu', 'XF\\Entity\\Thread')], sab=['tb_urun.html', 'tb_urun.less', 'tb_urun_liste.html', 'tb_urun_kars.html'], cron=('tbUrun', 'TekBilgin\\Urun\\Bot', 'calis', [3, 13, 23, 33, 43, 53]),
   uz=[('XF\\Pub\\Controller\\ForumController', 'TekBilgin\\Urun\\XF\\Pub\\Controller\\ForumController')],
   rota=[('public', 'cihazlar', '', 'TekBilgin\\Urun:Urun', 'forums'), ('public', 'cihaz-karsilastir', ':str<cift>/', 'TekBilgin\\Urun:Kars', 'forums')],
   deg=[deg('tb_urun_harf', 'forum_view', '<div class="filterBar">', '<div class="filterBar"><xf:macro id="tb_urun::harf" arg-forum="{$forum}" arg-filtre="{$filters}" />', 'str_replace', 1000),
@@ -526,7 +526,7 @@ E['Urun'] = dict(ad='Tek Cihaz', ac='Yeni telefon ve bilgisayarların özellik, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Urun': (1000170, '1.0.1'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102370, '1.10.23'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180170, '1.18.1'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020170, '1.2.1'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Urun': (1010070, '1.1.0'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102370, '1.10.23'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180170, '1.18.1'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020170, '1.2.1'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

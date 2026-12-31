@@ -70,10 +70,17 @@ class Setup extends AbstractSetup
 		{
 			Kur::vitrin($no, 27);
 		}
+		Alan::kur();
+	}
+
+	public function postUpgrade($previousVersion, array &$stateChanges)
+	{
+		Alan::kur();
 	}
 
 	public function uninstallStep1()
 	{
+		Alan::kaldir();
 		$this->schemaManager()->dropTable('xf_tb_urun');
 		$this->schemaManager()->dropTable('xf_tb_urun_kaynak');
 	}

@@ -89,8 +89,13 @@ class Bot
 		$l = array_filter(self::PAY, fn($t) => isset($bek[$t]) && ($tur === '' || $t === $tur), ARRAY_FILTER_USE_KEY);
 		uksort($l, fn($a, $b) => ($say[$a] ?? 0) / $l[$a] <=> ($say[$b] ?? 0) / $l[$b]);
 		$tur = (string) key($l);
+		$atla = [0];
+		foreach (new \APCUIterator('/^tburun:resimsiz:/') AS $k)
+		{
+			$atla[] = (int) substr(strrchr($k['key'], ':'), 1);
+		}
 		$x = $tur === '' ? null : $db->fetchRow("SELECT u.urun_id FROM xf_tb_urun u LEFT JOIN (SELECT marka, COUNT(*) n FROM xf_tb_urun WHERE durum = 'yayinda' AND tur = ? GROUP BY marka) m ON m.marka = u.marka
-			WHERE u.durum = 'sira' AND u.stok = 1 AND u.tur = ? ORDER BY IFNULL(m.n, 0), u.sku DESC LIMIT 1", [$tur, $tur]);
+			WHERE u.durum = 'sira' AND u.stok = 1 AND u.tur = ? AND u.urun_id NOT IN (" . implode(',', $atla) . ") ORDER BY IFNULL(m.n, 0), u.sku DESC LIMIT 1", [$tur, $tur]);
 		return $x ? Urun::bir((int) $x['urun_id']) : null;
 	}
 
@@ -106,10 +111,14 @@ class Bot
 		{
 			return false;
 		}
-		$v = json_decode($u['veri'], true) ?: [];
-		$u += ['grup' => $v['grup'] ?? [], 's' => $v['s'] ?? []];
+		$u = Urun::bir($id);
 		$u['kisa'] = Urun::kisa($u);
 		$eski = \XF::em()->find('XF:Attachment', (int) $m[2]);
+		// Kullanıcı kapağı kendi resmiyle değiştirmişse dokunulmaz
+		if ($eski && substr($eski->filename, -17) !== '-ozellikleri.webp')
+		{
+			return false;
+		}
 		$hash = md5(uniqid('tburun', true));
 		$yeni = Islem::ekleyici($p->User, $hash)(Kapak::ciz($u, Urun::renk($u), $id), $eski ? $eski->filename : Foto::anahtar($u) . '-ozellikleri.webp');
 		if (!$yeni)
@@ -131,7 +140,7 @@ class Bot
 	public static function yayinla(string $tur = ''): int
 	{
 		$db = \XF::db();
-		for ($n = 0; $n < 4 && ($u = self::aday($tur)); $n++)
+		for ($n = 0; $n < 3 && ($u = self::aday($tur)); $n++)
 		{
 			$y = new Yazi($u);
 			$b = $y->baslik();
@@ -150,13 +159,19 @@ class Bot
 			$u['kisa'] = Urun::kisa($u);
 			try
 			{
-				Foto::bul($u);
+				Foto::bul($u) || Foto::magaza($u);
 			}
 			catch (\Throwable $e)
 			{
 				\XF::logException($e, false, 'Tek Cihaz resmi: ');
 			}
 			$hash = md5(uniqid('tburun', true));
+			// Resmi bulunamayan cihazın konusu çizimle açılmaz; ertesi gün yeniden denenir
+			if (Foto::dosya($u) === '')
+			{
+				apcu_store('tburun:resimsiz:' . $u['urun_id'], 1, 86400);
+				continue;
+			}
 			$ad = \XF::app()->router('public')->prepareStringForUrl($u['model'], true);
 			$id = Islem::ekleyici($k, $hash)(Kapak::ciz($u, Urun::renk($u), (int) $u['urun_id']), mb_substr($ad, 0, 80) . '-ozellikleri.webp');
 			$m = $y->metin("[ATTACH=full alt=\"" . $u['model'] . " özellikleri ve fiyatı\"]{$id}[/ATTACH]");
@@ -182,7 +197,8 @@ class Bot
 			{
 				$db->delete('xf_tb_asistan', "thread_id = ? AND tur = 'konu' AND durum = 'sirada'", $t->thread_id);
 			}
-			Urun::liste('', true);
+			Alan::doldur($t);
+			Urun::tazele();
 			return (int) $t->thread_id;
 		}
 		return 0;

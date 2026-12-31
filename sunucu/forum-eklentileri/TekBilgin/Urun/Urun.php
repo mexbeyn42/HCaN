@@ -75,7 +75,7 @@ class Urun
 	public static function fiyatYenile(int $id): void
 	{
 		$db = \XF::db();
-		$u = $db->fetchRow('SELECT fiyat, stok, veri FROM xf_tb_urun WHERE urun_id = ?', $id);
+		$u = $db->fetchRow('SELECT fiyat, stok, veri, thread_id FROM xf_tb_urun WHERE urun_id = ?', $id);
 		$f = (int) $db->fetchOne('SELECT MIN(fiyat) FROM xf_tb_urun_kaynak WHERE urun_id = ? AND stok = 1 AND fiyat > 0', $id);
 		$y = ['stok' => (int) ($f > 0), 'fiyat_tarih' => \XF::$time];
 		if ($f && $f !== (int) $u['fiyat'])
@@ -87,13 +87,19 @@ class Urun
 			$y += ['fiyat' => $f, 'veri' => json_encode($v, JSON_UNESCAPED_UNICODE)];
 		}
 		$db->update('xf_tb_urun', $y, 'urun_id = ?', $id);
+		// Düzenleme ekranındaki alanlar eski fiyatta kalırsa ilk kayıtta elle girilmiş sayılır
+		if ($u['thread_id'] && ($t = \XF::em()->find('XF:Thread', $u['thread_id'])))
+		{
+			Alan::doldur($t);
+		}
 	}
 
 	protected static function ac(array $u): array
 	{
 		$v = json_decode($u['veri'], true) ?: [];
 		unset($u['veri']);
-		return $u + ['grup' => $v['grup'] ?? [], 's' => $v['s'] ?? [], 'gecmis' => $v['gecmis'] ?? []];
+		$u += ['grup' => $v['grup'] ?? [], 's' => $v['s'] ?? [], 'gecmis' => $v['gecmis'] ?? [], 'el' => $v['el'] ?? []];
+		return Alan::uygula($u);
 	}
 
 	public static function bir(int $id): ?array
@@ -106,7 +112,7 @@ class Urun
 	public static function liste(string $tur = '', bool $taze = false): array
 	{
 		static $l = null;
-		$a = 'tburun:l2:' . \XF::config('db')['dbname'];
+		$a = 'tburun:l3:' . \XF::config('db')['dbname'];
 		if ($taze)
 		{
 			$l = null;
@@ -146,7 +152,7 @@ class Urun
 			$s['ekran'] ? ['monitor', $n($s['ekran']) . '″ ' . ($s['hz'] ? $n($s['hz']) . ' Hz' : ''), 'Ekran'] : null,
 			$s['kg'] ? ['package', $n($s['kg']) . ' kg', 'Ağırlık'] : null,
 		];
-		return array_values(array_filter($l));
+		return Alan::satir(array_values(array_filter($l)), $u['el'] ?? []);
 	}
 
 	/** Konunun başındaki kart */
@@ -165,7 +171,9 @@ class Urun
 		$u['kisa'] = self::kisa($u);
 		$u['cizim'] = Foto::html($u, true);
 		$u['kaynak'] = \XF::db()->fetchAll('SELECT adres, renk, surum, fiyat, stok FROM xf_tb_urun_kaynak WHERE urun_id = ? AND fiyat > 0 ORDER BY stok DESC, fiyat LIMIT 12', $u['urun_id']);
-		$u['adres'] = $u['kaynak'][0]['adres'] ?? '';
+		$u['adres'] = $u['el']['tbc_magaza'] ?? $u['kaynak'][0]['adres'] ?? '';
+		$u['vatan'] = strpos($u['adres'], '.vatanbilgisayar.com/') !== false;
+		$u['elFiyat'] = isset($u['el']['tbc_fiyat']);
 		$ara = preg_replace('~[(),]+~', ' ', $u['model']);
 		$u['magaza'] = array_map(fn($x) => $x . rawurlencode(trim(preg_replace('~\s+~', ' ', $ara))), self::MAGAZA);
 		$u['rakip'] = array_map(fn($r) => $r + ['kars' => self::karsAdres([$u, $r]), 'kisaAd' => trim(preg_replace(['~\s*\(.*$~', '~^(?:' . preg_quote($r['marka'], '~') . '|Samsung Galaxy|Xiaomi)\s+~i'], '', $r['model']))], self::rakip($u, 3));
@@ -194,7 +202,7 @@ class Urun
 		$l['additionalProperty'] = $p;
 		if ($u['stok'] && $u['fiyat'])
 		{
-			$l['offers'] = ['@type' => 'Offer', 'price' => $u['fiyat'], 'priceCurrency' => 'TRY', 'availability' => 'https://schema.org/InStock', 'url' => $u['adres'], 'seller' => ['@type' => 'Organization', 'name' => 'Vatan Bilgisayar']];
+			$l['offers'] = ['@type' => 'Offer', 'price' => $u['fiyat'], 'priceCurrency' => 'TRY', 'availability' => 'https://schema.org/InStock', 'url' => $u['adres']] + ($u['vatan'] ? ['seller' => ['@type' => 'Organization', 'name' => 'Vatan Bilgisayar']] : []);
 		}
 		return json_encode($l, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 	}
@@ -226,6 +234,16 @@ class Urun
 		return \XF::app()->router('public')->buildLink('cihaz-karsilastir', ['cift' => $s]);
 	}
 
+	/** Liste, şerit ve misafir sayfaları hemen yenilensin */
+	public static function tazele(): void
+	{
+		self::liste('', true);
+		foreach (new \APCUIterator('/^tburun:s\d/') AS $k)
+		{
+			apcu_delete($k['key']);
+		}
+	}
+
 	/** Bölüm ve kategori sayfasının üstünde kayan şerit */
 	public static function serit(int $bolum): array
 	{
@@ -236,7 +254,7 @@ class Urun
 		{
 			return [];
 		}
-		$a = 'tburun:s4:' . $t . key($l) . count($l);
+		$a = 'tburun:s5:' . $t . key($l) . count($l);
 		$c = apcu_fetch($a);
 		if (!is_array($c))
 		{

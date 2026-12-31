@@ -275,3 +275,5 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - Konuların eski metni: `~/bilgin-tasima/31aralik-cihaz-mesaj.json`.
 
 **(95)** 31 Aralık: Backlink 1.2.1 (yönetim sayfası `$oz` tanımsız hatası), Bot 1.18.1 ("Kaynak ekle" sayfası boş açılıyordu). DERS: yönetim sayfası değişince yalnız `php -l` yetmez; sayfa `\XF::asVisitor` ile denetleyiciden çağrılıp `admin:` şablonu çizdirilerek denenir.
+
+**(96) Tek Cihaz 1.1.0 (31 Aralık):** Cihaz resmi önce üreticiden (`Foto::bul`), olmazsa mağaza ürün sayfasından (`Foto::magaza`, kullanıcı onaylı; `<slug>-<urun_id>.webp`) alınır. Resmi bulunamayan cihazın konusu açılmaz, ertesi gün yeniden denenir. Kart, XenForo özel konu alanlarıyla (`tbc_*`, `Alan.php`) ilk mesajı düzenlerken değiştirilir; yalnız grup 3 ve 4 düzenler. Elle verilen değer `xf_tb_urun.veri.el` içinde durur, boşaltılan alan mağaza değerine döner. Elle verilen resim `-el.webp` dosyasıdır. Alanların `display_group` değeri bilerek `tb_kart`: `before/after` yapılırsa değerler yazının içinde ikinci kez çıkar. XenForo yönetiminden bir `tbc_*` alanı kaydedilirse grup sıfırlanabilir; `Alan::kur()` düzeltir.

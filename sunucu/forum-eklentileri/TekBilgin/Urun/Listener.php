@@ -24,6 +24,18 @@ class Listener
 		$templater->addFunction('tb_urun_harf', fn($t, &$escape, $b) => $d(fn() => Harf::cubuk((int) $b)));
 	}
 
+	public static function konu(\XF\Mvc\Entity\Entity $k)
+	{
+		try
+		{
+			Alan::kaydedildi($k);
+		}
+		catch (\Throwable $e)
+		{
+			\XF::logException($e, false, 'Tek Cihaz: ');
+		}
+	}
+
 	public static function konuSil(\XF\Mvc\Entity\Entity $k)
 	{
 		if (isset(Urun::bolumler()[$k->node_id]))

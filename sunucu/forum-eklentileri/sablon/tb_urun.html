@@ -13,10 +13,10 @@
 <xf:macro id="kart" arg-konu="!"><xf:set var="$u" value="{{ tb_urun_kart($konu) }}" />
 <xf:if is="$u is not empty"><xf:css src="tb_urun.less" />
 <section class="block tbu-c" aria-label="{$u.model}"><div class="block-container">
-	<div class="tbu-r"><figure>{$u.cizim|raw}<xf:if is="!$u.foto"><figcaption>Temsilî çizim</figcaption></xf:if></figure>
+	<div class="tbu-r"><figure>{$u.cizim|raw}</figure>
 		<div class="tbu-g"><h2>{$u.model}</h2><xf:macro id="kisa" arg-l="{$u.kisa}" />
-		<p class="tbu-f"><xf:if is="$u.stok"><b>{$u.fiyat|number} TL</b><small>{{ $u.tur == 'telefon' ? 'En ucuz seçenek, ' : '' }}Vatan Bilgisayar, <xf:date time="{$u.fiyat_tarih}" format="d.m.Y" /></small><xf:else /><b>Stokta yok</b><small>Son görülen fiyat {$u.fiyat|number} TL</small></xf:if></p></div></div>
-	<div class="tbu-m"><xf:if is="$u.adres"><a class="is-ana" href="{$u.adres}" target="_blank" rel="nofollow noopener">Vatan</a></xf:if><xf:foreach loop="$u.magaza" key="$ad" value="$a"><a href="{$a}" target="_blank" rel="nofollow noopener" title="{$ad}’da ara">{$ad}</a></xf:foreach></div>
+		<p class="tbu-f"><xf:if is="$u.stok"><b>{$u.fiyat|number} TL</b><small><xf:if is="$u.elFiyat">Güncel satış fiyatı<xf:else />{{ $u.tur == 'telefon' ? 'En ucuz seçenek, ' : '' }}Vatan Bilgisayar, <xf:date time="{$u.fiyat_tarih}" format="d.m.Y" /></xf:if></small><xf:else /><b>Stokta yok</b><small>Son görülen fiyat {$u.fiyat|number} TL</small></xf:if></p></div></div>
+	<div class="tbu-m"><xf:if is="$u.adres"><a class="is-ana" href="{$u.adres}" target="_blank" rel="nofollow noopener">{{ $u.vatan ? 'Vatan' : 'Satın al' }}</a></xf:if><xf:foreach loop="$u.magaza" key="$ad" value="$a"><a href="{$a}" target="_blank" rel="nofollow noopener" title="{$ad}’da ara">{$ad}</a></xf:foreach></div>
 	<xf:if is="count($u.kaynak) > 1"><details class="tbu-d"><summary>Renk ve bellek seçenekleri ({{ count($u.kaynak) }})</summary><ul><xf:foreach loop="$u.kaynak" value="$k"><li><a href="{$k.adres}" target="_blank" rel="nofollow noopener">{{ $k.surum ? $k.surum : 'Standart' }}{{ $k.renk ? ' · ' . $k.renk : '' }}</a><span>{{ $k.stok ? number($k.fiyat) . ' TL' : 'Stokta yok' }}</span></li></xf:foreach></ul></details></xf:if>
 	<xf:if is="$u.cizgi"><details class="tbu-d"><summary>Fiyat geçmişi (en düşük {$u.dusuk|number} TL)</summary><div class="tbu-z">{$u.cizgi|raw}</div></details></xf:if>
 	<xf:if is="$u.rakip is not empty"><div class="tbu-v"><h3>Karşılaştır</h3><xf:foreach loop="$u.rakip" value="$r"><a href="{{ link('cihaz-karsilastir', {'cift': $r.kars}) }}" title="{$r.model}">{$r.kisaAd}</a></xf:foreach><a href="{{ link('cihazlar', null, {'sec': $u.urun_id}) }}">Başka seç</a></div></xf:if>

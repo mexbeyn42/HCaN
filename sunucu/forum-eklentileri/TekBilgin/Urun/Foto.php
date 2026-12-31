@@ -9,13 +9,23 @@ class Foto
 
 	public static function anahtar(array $u): string
 	{
-		return trim(preg_replace('~[^a-z0-9]+~', '-', strtolower(\XF::app()->router('public')->prepareStringForUrl(preg_replace('~\s*\(.*$~', '', $u['model']), true))), '-');
+		return trim(preg_replace('~[^a-z0-9]+~', '-', strtolower(\XF::app()->router('public')->prepareStringForUrl(preg_replace('~\s*\(.*$~', '', $u['asil'] ?? $u['model']), true))), '-');
 	}
 
 	public static function dosya(array $u, bool $kucuk = false): string
 	{
-		$f = \XF::getRootDirectory() . '/' . self::KLASOR . self::anahtar($u) . ($kucuk ? '-k' : '') . '.webp';
-		return is_file($f) ? $f : '';
+		// Önce elle verilen, sonra yalnız bu cihaza ait, en son modelin ortak resmi
+		$n = self::anahtar($u);
+		$i = $n . '-' . (int) ($u['urun_id'] ?? 0);
+		foreach (empty($u['urun_id']) ? [$n] : [$i . '-el', $i, $n] AS $a)
+		{
+			$f = \XF::getRootDirectory() . '/' . self::KLASOR . $a . ($kucuk ? '-k' : '') . '.webp';
+			if (is_file($f))
+			{
+				return $f;
+			}
+		}
+		return '';
 	}
 
 	/** Sayfadaki küçük resim; yoksa çizim */
@@ -29,6 +39,34 @@ class Foto
 		$a = \XF::app()->templater()->func('base_url', [self::KLASOR . basename($f) . '?' . filemtime($f)], false);
 		$k = getimagesize($f) ?: [1, 1];
 		return '<img class="tbu-foto" src="' . htmlspecialchars($a) . '" width="' . $k[0] . '" height="' . $k[1] . '" alt="' . htmlspecialchars(preg_replace('~\s*\(.*$~', '', $u['model'])) . '" decoding="async"' . ($cift ? ' fetchpriority="high"' : ' loading="lazy"') . ' />';
+	}
+
+	/** Üreticide bulunamayan resim, cihazın satıldığı mağaza sayfasından alınır */
+	public static function magaza(array $u): bool
+	{
+		if ((\XF::registry()->get('tbUrun')['bekle'] ?? 0) > \XF::$time)
+		{
+			return false;
+		}
+		$a = (string) \XF::db()->fetchOne('SELECT adres FROM xf_tb_urun_kaynak WHERE urun_id = ? AND hata = 0 ORDER BY stok DESC, fiyat LIMIT 1', $u['urun_id']);
+		[$k, $h] = $a === '' ? [0, ''] : Oku::al([$a])[$a];
+		return $k === 200 && preg_match('~https://cdn\.vatanbilgisayar\.com/Upload/PRODUCT/[^"\s<>]+?_large\.(?:jpe?g|png|webp)~i', str_replace('\/', '/', $h), $m) && self::al($u, [$m[0]], [0, 0, 1, 1], '-' . (int) $u['urun_id']);
+	}
+
+	/** Yöneticinin verdiği adres; iç ağ adresleri XenForo'nun güvenli istemcisiyle engellenir */
+	public static function adresten(array $u, string $adres): bool
+	{
+		$f = \XF\Util\File::getTempFile();
+		$r = \XF::app()->http()->reader()->getUntrusted($adres, ['time' => 15, 'bytes' => 12000000], $f);
+		return $r && $r->getStatusCode() === 200 && self::isle($u, [(string) file_get_contents($f)], [0, 0, 1, 1], '-' . (int) $u['urun_id'] . '-el');
+	}
+
+	public static function geriAl(array $u): void
+	{
+		foreach (['', '-k'] AS $e)
+		{
+			@unlink(\XF::getRootDirectory() . '/' . self::KLASOR . self::anahtar($u) . '-' . (int) $u['urun_id'] . '-el' . $e . '.webp');
+		}
 	}
 
 	/** Yeni modelin resmini üreticinin sayfasında arar; adı birebir tutmayan resim alınmaz */
@@ -98,12 +136,19 @@ class Foto
 	}
 
 	/** @param array $r bir resim ya da arka + ön yüz; $kes: [sol, üst, sağ, alt] 0-1 */
-	public static function al(array $u, array $r, array $kes = [0, 0, 1, 1]): bool
+	public static function al(array $u, array $r, array $kes = [0, 0, 1, 1], string $ozel = ''): bool
+	{
+		return self::isle($u, array_map(fn($x) => $x[0] === 200 ? $x[1] : '', array_values(Oku::al($r))), $kes, $ozel);
+	}
+
+	protected static function isle(array $u, array $r, array $kes, string $ozel): bool
 	{
 		$l = [];
-		foreach (Oku::al($r) AS [$k, $h])
+		foreach ($r AS $h)
 		{
-			$i = $k === 200 && strlen($h) < 12000000 ? @imagecreatefromstring($h) : false;
+			// Açılınca belleği dolduracak kadar büyük resim alınmaz
+			$b = $h !== '' && strlen($h) < 12000000 ? @getimagesizefromstring($h) : false;
+			$i = $b && $b[0] * $b[1] < 30000000 ? @imagecreatefromstring($h) : false;
 			if (!$i)
 			{
 				return false;
@@ -132,7 +177,7 @@ class Foto
 			[$w, $h] = [(int) round(imagesx($i) * $o), (int) round(imagesy($i) * $o)];
 			$y = self::bos($w, $h);
 			imagecopyresampled($y, $i, 0, 0, 0, 0, $w, $h, imagesx($i), imagesy($i));
-			imagewebp($y, $d . self::anahtar($u) . $ek . '.webp', $ek ? 82 : 88);
+			imagewebp($y, $d . self::anahtar($u) . $ozel . $ek . '.webp', $ek ? 82 : 88);
 		}
 		return true;
 	}
