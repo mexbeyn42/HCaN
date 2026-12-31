@@ -22,6 +22,15 @@ class Gemini
 	/** Çağıran eklentinin kendi anahtarı; boşsa Konu Botu'nun anahtarı kullanılır */
 	public static string $anahtar = '';
 
+	/** O an kullanılan anahtar */
+	protected static string $sec = '';
+
+	/** Virgülle ayrılmış anahtarlar; her anahtarın (Google projesinin) günlük hakkı ayrıdır */
+	public static function anahtarlar(): array
+	{
+		return preg_split('~[\s,;]+~', self::$anahtar !== '' ? self::$anahtar : (string) (\XF::options()->tbKbAnahtar ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+	}
+
 	/** Seçilen modellerin ardından denenenler. Google her modele ayrı ücretsiz günlük hak verir; biri dolunca sıradaki sürer. */
 	protected const EK = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-2.5-flash', 'gemma-4-31b-it', 'gemini-3.1-flash-lite'];
 
@@ -30,8 +39,19 @@ class Gemini
 	{
 		$hata = [];
 		$bas = microtime(true);
+		$is = [];
+		$anahtar = self::anahtarlar() ?: [''];
 		foreach (self::sira(self::modeller($model), !$ek) AS $m)
 		{
+			// Bir modelin hakkı ilk anahtarda dolduysa aynı model sıradaki anahtarla denenir
+			foreach (Yedek::mi($m) ? [''] : $anahtar AS $a)
+			{
+				$is[] = [$m, $a];
+			}
+		}
+		foreach ($is AS [$m, $a])
+		{
+			self::$sec = $a;
 			$bekle = self::kota($m);
 			if ($bekle > time())
 			{
@@ -92,9 +112,10 @@ class Gemini
 			{
 				self::kota($m, stripos(json_encode($j), 'PerDay') !== false ? self::gunSonu() : time() + 90);
 			}
-			else if ($kod === 404 || $kod === 503)
+			else if (in_array($kod, [401, 402, 403, 404, 503], true))
 			{
-				self::kota($m, time() + ($kod === 404 ? 86400 : 300));
+				// Geçersiz, kapalı ya da ücret isteyen anahtar bir saat dinlenir, öteki anahtarlarla sürülür
+				self::kota($m, time() + ($kod === 404 ? 86400 : ($kod === 503 ? 300 : 3600)));
 			}
 			else if ($h === 'zaman aşımı' && self::$sure >= 60)
 			{
@@ -117,6 +138,7 @@ class Gemini
 		{
 			return null;
 		}
+		self::$sec = self::anahtarlar()[0] ?? '';
 		[$kod, $j] = self::cagir($m, ['contents' => [['parts' => [['text' => $istek]]]], 'generationConfig' => ['responseModalities' => ['TEXT', 'IMAGE'], 'imageConfig' => ['aspectRatio' => '16:9']]], 80);
 		foreach ($kod === 200 ? ($j['candidates'][0]['content']['parts'] ?? []) : [] AS $p)
 		{
@@ -159,7 +181,7 @@ class Gemini
 	protected static function kota(string $m, int $son = 0): int
 	{
 		$c = \XF::app()->simpleCache();
-		$k = 'k' . md5($m . (Yedek::mi($m) ? '' : self::$anahtar));
+		$k = 'k' . md5($m . (Yedek::mi($m) ? '' : self::$sec));
 		if ($son)
 		{
 			$c->setValue('TekBilgin/Bot', $k, $son);
@@ -183,7 +205,7 @@ class Gemini
 
 	protected static function cagir(string $model, array $g, int $sure): array
 	{
-		$a = self::$anahtar !== '' ? self::$anahtar : trim((string) (\XF::options()->tbKbAnahtar ?? ''));
+		$a = self::$sec;
 		if ($a === '')
 		{
 			return [0, null, 'Gemini anahtarı girilmemiş'];

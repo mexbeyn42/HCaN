@@ -436,7 +436,7 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbOzgun', 'spinbox', 'positive_integer', '70', 'min=40\nmax=95', 'En düşük özgünlük puanı', 'Altında kalan konu yeniden yazılır, yine olmazsa atlanır.'),
     ('tbKbYas', 'spinbox', 'positive_integer', '365', 'min=7\nmax=3650', 'En eski kaynak yazı (gün)', ''),
     ('tbKbHaric', 'textbox', 'string', '2,3,4,45,54,12,42,52,56,89,90,91', '', 'Botun konu açmayacağı bölümler', 'Bölüm numaraları, virgülle.'),
-    ('tbKbAnahtar', 'textbox', 'string', '', '', 'Gemini anahtarı', ''),
+    ('tbKbAnahtar', 'textbox', 'string', '', '', 'Gemini anahtarı', 'Birden çok anahtar virgülle ayrılır; birinin günlük hakkı dolunca sıradakine geçilir. Yalnız ücretsiz sınıftaki anahtarları yazın.'),
     ('tbKbModel', 'textbox', 'string', 'gemini-3.5-flash, gemini-3.5-flash-lite, gemini-3.7-flash', '', 'Yazı modelleri', 'Sırayla denenir; birinin kotası dolarsa öbürüne geçer.'),
     ('tbKbOpenRouter', 'textbox', 'string', '', '', 'OpenRouter anahtarı', 'Ücretsiz: openrouter.ai/settings/keys. Yalnız ücretsiz modeller kullanılır. Asistan ve Tarihte Bugün de yararlanır.'),
     ('tbKbOpenRouterModel', 'textbox', 'string', '', '', 'OpenRouter modelleri', 'Boşsa hazır liste kullanılır. Adı “:free” ile bitmeyen model hiç çağrılmaz.'),
@@ -474,7 +474,7 @@ E['Asistan'] = dict(ad='Tek Asistan', ac='Yapay zekâ yardımcısı. Cevapsız k
     + [deg('tb_asistan_profil', 'member_view', r'#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#', '<xf:include template="tb_asistan_profil" />\n\t\t$1', 'preg_replace', 5)],
   rota=[('admin', 'tb-asistan', ':int<is_id,title>/', 'TekBilgin\\Asistan:Asistan', 'tbAsistan')], nav=[('tbAsistan', 'content', 14, 'tb-asistan', 'fa-robot', 'option', 'Yapay Asistan')],
   ayar=[('tbAsAcik', 'onoff', 'boolean', '1', '', 'Asistan açık olsun', ''),
-    ('tbAsAnahtar', 'textbox', 'string', '', '', 'Asistanın kendi Gemini anahtarı', 'Girilirse Asistan yalnız bunu kullanır, Konu Botu’nun günlük hakkından yemez. Boşsa ortak anahtar kullanılır.'),
+    ('tbAsAnahtar', 'textbox', 'string', '', '', 'Asistanın kendi Gemini anahtarı', 'Girilirse Asistan yalnız bunu kullanır, Konu Botu’nun günlük hakkından yemez. Boşsa ortak anahtar kullanılır. Birden çok anahtar virgülle ayrılır.'),
     ('tbAsKonu', 'onoff', 'boolean', '1', '', 'Cevapsız sorulara cevap yazsın', 'Yetkili üyelerin açtığı konulara yazmaz.'),
     ('tbAsBot', 'onoff', 'boolean', '1', '', 'Bot konularına hemen yorum yazsın', 'Konu Botu ve Tarihte Bugün konu açınca altına ek bilgi ve ilgili forum konularını yazar.'),
     ('tbAsEski', 'spinbox', 'positive_integer', '24', 'min=0\nmax=240', 'Günde kaç eski konuya baksın', 'Hiç cevap almamış eski konulara güne yayarak yazar: önce üyelerin konuları, sonra en çok okunan rehberler. Katacak bilgisi yoksa yazmaz. 0 kapatır.'),
@@ -526,7 +526,7 @@ E['Urun'] = dict(ad='Tek Cihaz', ac='Yeni telefon ve bilgisayarların özellik, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Urun': (1010070, '1.1.0'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102470, '1.10.24'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180170, '1.18.1'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020170, '1.2.1'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Urun': (1010070, '1.1.0'), 'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102470, '1.10.24'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1180270, '1.18.2'), 'Backlink': (1020170, '1.2.1'), 'Dil': (1020270, '1.2.2'), 'Asistan': (1081670, '1.9.6'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

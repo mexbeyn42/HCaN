@@ -111,6 +111,8 @@ class Cevir
 			[$ayar, $adres, $boy, $yan, $jeton] = self::SERVIS[$ad];
 			$k = trim((string) ($o->$ayar ?? ''));
 			$k = $ad === 'gemini' ? (trim((string) ($o->tbDlAnahtar ?? '')) ?: $k) : $k;
+			// Kutuda birden çok anahtar varsa çeviri ilkini kullanır
+			$k = trim((string) (preg_split('~[\s,;]+~', trim((string) $k))[0] ?? ''));
 			// OpenRouter'da ücretsiz olmayan model hiç çağrılmaz
 			if ($k === '' || ($ad === 'openrouter' && !str_ends_with($m, ':free')) || (self::$arka && preg_match(self::BOTUN, $m)) || self::dinlen($m) > time())
 			{
