@@ -75,6 +75,6 @@ class Setup extends AbstractSetup
 		{
 			$this->schemaManager()->dropTable($t);
 		}
-		\XF::registry()->delete('tbBacklink');
+		\XF::registry()->delete(['tbBacklink', 'tbBlGun', 'tbBlBakilan', 'tbBlKirik', 'tbBlHedef']);
 	}
 }

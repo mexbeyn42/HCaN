@@ -12,6 +12,7 @@ class Cron
 			Gunluk::oku();
 			Gunluk::tani();
 		}
+		Denet::hedefler();
 		$gun = max(1, (int) (\XF::options()->tbBlGun ?? 7));
 		foreach (\XF::finder('TekBilgin\Backlink:Site')->where('durum', ['alindi', 'basvuru', 'kayip'])->where('baglanti', '<>', '')->where('son_bakis', '<', \XF::$time - $gun * 86400)->order('son_bakis')->fetch(3) AS $s)
 		{

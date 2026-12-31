@@ -9,6 +9,10 @@ class Gunluk
 	/** Arama motorları, kendi hizmetlerimiz ve bağlantı sayılmayacak yerler */
 	protected const DISI = '~(?:^|\.)(?:google\.[a-z.]+|bing\.com|yandex\.[a-z.]+|yahoo\.[a-z.]+|yahoo\.co\.jp|duckduckgo\.com|baidu\.com|ecosia\.org|search\.brave\.com|coccoc\.com|naver\.com|binance\.com|wordpress\.org|blo\.gs|example\.com|localhost|googleusercontent\.com|doubleclick\.net|googlesyndication\.com|gstatic\.com|translate\.goog)$~';
 
+	/** Site karşılaştırma ve sahte yönlendirme yerleri: ziyaretçi de bağlantı da sayılmaz */
+	protected const SAHTE = '~(?:^|\.)(?:sitelike\.org|website\.informer\.com|linksdirectory\.net|semalt\.com|similarweb\.com|serpcraft\.online|hvyao\.com|dash\.samdesk\.io|onecdn\.static\.microsoft)$|\.(?:click|loan|work|xyz\.com)$~';
+	protected const SAHTE_YOL = '~/similar/|/link-profile/|/blog/\d+/profile~';
+
 	/** Ziyaretin geldiği yer: sayfadaki kısa özet için */
 	public const KAYNAK = ['google' => 'Google', 'arama' => 'Diğer arama', 'sosyal' => 'Sosyal medya', 'yapay' => 'Yapay zekâ', 'site' => 'Başka siteler'];
 
@@ -29,6 +33,11 @@ class Gunluk
 		{
 			return '';
 		}
+		return self::sinif($h);
+	}
+
+	public static function sinif(string $h): string
+	{
 		return match (true)
 		{
 			(bool) preg_match('~(?:^|\.)google\.|googlequicksearchbox|^com\.google~', $h) => 'google',
@@ -39,14 +48,16 @@ class Gunluk
 		};
 	}
 
-	/** Son $gun günün ziyaretleri, kaynağa göre */
-	public static function ozet(int $gun = 7): array
+	/** Son $gun günün ziyaretleri, kaynağa göre; $once kadar gün geriden */
+	public static function ozet(int $gun = 7, int $once = 0): array
 	{
 		$t = array_fill_keys(array_keys(self::KAYNAK), 0);
-		$en = gmdate('Ymd', \XF::$time + 10800 - ($gun - 1) * 86400);
+		$son = \XF::$time + 10800 - $once * 86400;
+		$en = gmdate('Ymd', $son - ($gun - 1) * 86400);
+		$son = gmdate('Ymd', $son);
 		foreach ((\XF::registry()->get('tbBlGun') ?: []) AS $g => $x)
 		{
-			if ((string) $g >= $en)
+			if ((string) $g >= $en && (string) $g <= $son)
 			{
 				foreach ($x AS $k => $n)
 				{
@@ -63,16 +74,16 @@ class Gunluk
 	}
 
 	/** @return array{0: string, 1: string, 2: string}|null alan, sayfa, bizim sayfa */
-	public static function satir(string $s, string $alan): ?array
+	public static function satir(string $s, string $alan, string $kod = '200|304'): ?array
 	{
 		$p = explode('"', $s);
-		if (count($p) < 6 || strncmp($p[3], 'http', 4) || !preg_match('~^ (?:200|304) ~', $p[2]) || !preg_match('~^GET (/[^ ?]*)~', $p[1], $q))
+		if (count($p) < 6 || strncmp($p[3], 'http', 4) || !preg_match('~^ (?:' . $kod . ') ~', $p[2]) || !preg_match('~^GET (/[^ ?]*)~', $p[1], $q))
 		{
 			return null;
 		}
 		$h = parse_url($p[3]);
 		$e = preg_replace('~^(?:www|m|amp|l|lm)\.~', '', strtolower($h['host'] ?? ''));
-		if ($e === $alan || str_ends_with($e, '.' . $alan) || isset($h['port']) || strlen($e) > 100 || !preg_match('~^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$~', $e) || preg_match(self::DISI, $e))
+		if ($e === $alan || str_ends_with($e, '.' . $alan) || isset($h['port']) || strlen($e) > 100 || preg_match(self::SAHTE, $e) || preg_match(self::SAHTE_YOL, $h['path'] ?? '') || !preg_match('~^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$~', $e) || preg_match(self::DISI, $e))
 		{
 			return null;
 		}
@@ -105,7 +116,7 @@ class Gunluk
 			fgets($k);
 		}
 		$alan = Denet::alan();
-		$l = $kay = $gor = [];
+		$l = $kay = $gor = $kir = [];
 		while (($s = fgets($k)) !== false)
 		{
 			if (!str_ends_with($s, "\n"))
@@ -122,6 +133,11 @@ class Gunluk
 					$gor[$kim] = 1;
 					$kay[$t] = ($kay[$t] ?? 0) + 1;
 				}
+			}
+			if (preg_match('~" 4(?:04|10) ~', $s) && !preg_match('~^[^"]*"\w+ /(?:\.|cdn-cgi|forum/(?:cesitli|misc|neler-yeni|whats-new))~', $s) && ($x = self::satir($s, $alan, '404|410')))
+			{
+				$kir[$x[2]] = [($kir[$x[2]][0] ?? 0) + 1, $x[1]];
+				continue;
 			}
 			if ($x = self::satir($s, $alan))
 			{
@@ -141,6 +157,18 @@ class Gunluk
 			$db->query('INSERT INTO xf_tb_bl_gelen (alan, adres, hedef, sayi, ilk, son) VALUES (?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE sayi = sayi + VALUES(sayi), son = VALUES(son), hedef = VALUES(hedef), adres = IF(CHAR_LENGTH(VALUES(adres)) > CHAR_LENGTH(adres), VALUES(adres), adres)', [$e, $a, $h, $n, \XF::$time, \XF::$time]);
 		}
 		\XF::registry()->set('tbBacklink', ['yer' => $yer]);
+		if ($kir)
+		{
+			// Başka sitelerdeki bağlantı bizde silinmiş sayfaya gidiyor: en yeni 40 tanesi saklanır
+			$g = \XF::registry()->get('tbBlKirik') ?: [];
+			foreach ($kir AS $h => [$n, $a])
+			{
+				$n += $g[$h]['n'] ?? 0;
+				unset($g[$h]);
+				$g[$h] = ['n' => $n, 'yer' => $a, 'son' => \XF::$time];
+			}
+			\XF::registry()->set('tbBlKirik', array_slice($g, -40, null, true));
+		}
 		if ($kay)
 		{
 			$g = \XF::registry()->get('tbBlGun') ?: [];
@@ -184,7 +212,7 @@ class Gunluk
 			$html = '';
 			try
 			{
-				$y = \XF::app()->http()->reader()->getUntrusted($g['adres'], ['time' => 8, 'bytes' => 3 * 1024 * 1024], null, ['headers' => ['User-Agent' => Denet::TARAYICI, 'Accept' => 'text/html'], 'http_errors' => false]);
+				$y = \XF::app()->http()->reader()->getUntrusted(Denet::okunur($g['adres']) ?: $g['adres'], ['time' => 8, 'bytes' => 3 * 1024 * 1024], null, ['headers' => ['User-Agent' => Denet::TARAYICI, 'Accept' => 'text/html'], 'http_errors' => false]);
 				$html = $y && $y->getStatusCode() === 200 && $y->getBody() ? $y->getBody()->getContents() : '';
 			}
 			catch (\Throwable $e)

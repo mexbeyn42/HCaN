@@ -66,15 +66,61 @@ class Denet
 		return ['', '', 'Sayfada bağlantı bulunamadı'];
 	}
 
+	/** Telegram kanalının yazıları yalnız /s/ adresinde okunur; X giriş yapmadan hiçbir şey göstermez */
+	public static function okunur(string $u): string
+	{
+		$h = preg_replace('~^(?:www|m|mobile)\.~', '', strtolower((string) parse_url($u, PHP_URL_HOST)));
+		if (in_array($h, ['x.com', 'twitter.com', 't.co'], true))
+		{
+			return '';
+		}
+		return $h === 't.me' ? preg_replace('~^(https?://[^/]+/)(?!s/)([A-Za-z]\w{3,})(?=[/?#]|$)~', '$1s/$2', $u) : $u;
+	}
+
+	/** Hazır metinlerin gösterdiği kendi sayfalarımız açılıyor mu? Günde bir; açılmayanların listesi saklanır. */
+	public static function hedefler(): void
+	{
+		$k = \XF::registry()->get('tbBlHedef') ?: [];
+		if (($k['gun'] ?? '') === gmdate('Ymd', \XF::$time))
+		{
+			return;
+		}
+		$bozuk = [];
+		foreach (\XF::db()->fetchAllColumn("SELECT DISTINCT hedef FROM xf_tb_bl_site WHERE hedef <> '' AND durum IN ('sirada', 'basvuru', 'alindi') LIMIT 25") AS $u)
+		{
+			try
+			{
+				$kod = \XF::app()->http()->client()->get($u, ['timeout' => 6, 'http_errors' => false, 'stream' => true, 'headers' => ['User-Agent' => self::TARAYICI]])->getStatusCode();
+			}
+			catch (\Throwable $e)
+			{
+				$kod = 0;
+			}
+			if ($kod === 404 || $kod === 410)
+			{
+				$bozuk[] = $u;
+			}
+		}
+		\XF::registry()->set('tbBlHedef', ['gun' => gmdate('Ymd', \XF::$time), 'bozuk' => $bozuk]);
+	}
+
 	public static function bak(Site $s): void
 	{
 		$s->son_bakis = \XF::$time;
+		$adres = self::okunur($s->baglanti);
+		if ($adres === '')
+		{
+			$s->sonuc = 'Bu site otomatik okunamıyor. Bağlantıyı kendiniz görüp "Elle onayla" deyin.';
+			$s->kacirma = 0;
+			$s->saveIfChanged();
+			return;
+		}
 		$kod = 0;
 		$html = '';
 		$bas = '';
 		try
 		{
-			$y = \XF::app()->http()->reader()->getUntrusted($s->baglanti, ['time' => 8, 'bytes' => 3 * 1024 * 1024], null, ['headers' => ['User-Agent' => self::TARAYICI, 'Accept' => 'text/html'], 'http_errors' => false]);
+			$y = \XF::app()->http()->reader()->getUntrusted($adres, ['time' => 8, 'bytes' => 3 * 1024 * 1024], null, ['headers' => ['User-Agent' => self::TARAYICI, 'Accept' => 'text/html'], 'http_errors' => false]);
 			if ($y)
 			{
 				$kod = $y->getStatusCode();
@@ -119,6 +165,11 @@ class Denet
 		else
 		{
 			$s->kacirma = min(2, $s->kacirma + 1);
+			if ($s->tur === 'gelen' && $s->durum === 'basvuru' && $s->kacirma >= 2)
+			{
+				// İki kez bakıldı, bağlantı yok: bekleyenler listesini doldurmasın
+				$s->durum = 'gec';
+			}
 		}
 		$s->saveIfChanged();
 	}

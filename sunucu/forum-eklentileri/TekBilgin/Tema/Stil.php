@@ -15,7 +15,8 @@ class Stil
 	 * Tam stil ilk gerçek harekette iner; bakıp çıkan ziyaretçi hiç indirmez. Sayılmayanlar: tarayıcının açılışta
 	 * kendiliğinden bildirdiği yerinde imleç hareketi, betiğin yaptığı olaylar, sayfa içindeki kutuların kayması.
 	 */
-	protected const BEKLET = "<script>(function(d,w){var o=['pointerdown','pointermove','touchstart','wheel','scroll','keydown','focusin','beforeprint'],y=function(e){if(!o||!e.isTrusted||e.type==='pointermove'&&!e.movementX&&!e.movementY||e.type==='scroll'&&(e.target!==d||w.scrollY<2))return;o.forEach(function(x){w.removeEventListener(x,y,true)});o=0;d.querySelectorAll('link[rel=tb-stil]').forEach(function(l){l.href=l.dataset.href;l.rel='stylesheet'})};o.forEach(function(x){w.addEventListener(x,y,{capture:true,passive:true})})})(document,window)</script>";
+	/** Dosyalar ayrı ayrı uygulanırsa satırlar arada büyüyüp küçülür (CLS); hepsi inince birlikte açılır */
+	protected const BEKLET = "<script>(function(d,w){var o=['pointerdown','pointermove','touchstart','wheel','scroll','keydown','focusin','beforeprint'],y=function(e){if(!o||!e.isTrusted||e.type==='pointermove'&&!e.movementX&&!e.movementY||e.type==='scroll'&&(e.target!==d||w.scrollY<2))return;o.forEach(function(x){w.removeEventListener(x,y,true)});o=0;var L=[].slice.call(d.querySelectorAll('link[rel=tb-stil]')),n=L.length,z=function(){if(!--n){L.forEach(function(l){l.media='all'});w.dispatchEvent(new Event('resize'))}};L.forEach(function(l){l.media=e.type==='beforeprint'?'all':'print';l.addEventListener('load',z,{once:true});l.addEventListener('error',z,{once:true});l.href=l.dataset.href;l.rel='stylesheet'})};o.forEach(function(x){w.addEventListener(x,y,{capture:true,passive:true})})})(document,window)</script>";
 
 	/** Sayfa kaynağında olmayan, açılırken betiğin eklediği adlar */
 	protected const SONRADAN = ['.is-active', '.is-calculated', '.hScroller-action', '.hScroller-action--start', '.hScroller-action--end', '.tb-yok'];

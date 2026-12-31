@@ -246,3 +246,11 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - Sıra `Cevir::SIRA`: önce Groq `gpt-oss-20b` (botlar az kullanır), sonra Gemini lite, qwen, gemma, OpenRouter `:free`. Biri dolunca yalnız kalan satırlar sıradakine geçer; "dinleniyor" kaydı Konu Botu ile ortaktır.
 - Arka planda (`Cevir::$arka`) qwen, gemma, gpt-oss-120b KULLANILMAZ: botun zorunlu forum karşılaştırması onlara muhtaç.
 - Gelen satırlar yarım da olsa saklanır (`y` = gösterilmez, `n` = deneme sayısı). Cron 10 dakikada bir yarım kalanları tamamlar, en çok 12 deneme.
+
+**(92)** 31 Aralık genel bakım:
+- **Backlink 1.2.0:** önceki 7 günle karşılaştırma; silinmiş sayfamıza gelen bağlantılar (`tbBlKirik`), hazır metinlerdeki kendi sayfalarımızın günlük denetimi (`tbBlHedef`), kaybolan bağlantı uyarısı. Telegram `/s/` adresinden okunur, X otomatik okunamaz. Kendiliğinden bulunan site iki bakışta da bağlantısızsa "Geçildi" olur. Sahte yönlendirme siteleri (`Gunluk::SAHTE`) sayılmaz. 4 kaynak eklendi (Uptodown, AlternativeTo, Mastodon, DeviantArt).
+- **Tema 1.10.22:** ilk harekette inen iki stil dosyası ayrı uygulanınca bölüm sayfası kayıyordu (CLS 0,41). `Stil::BEKLET` artık ikisini `media=print` ile indirip birlikte açar; CLS 0.
+- **`bilgin-kalkan/webp.php`:** 30 Aralık'ta silinen `forum/data/xfmg` yüzünden her çalışmada çöküyordu; olmayan klasör artık atlanır. Küçülmeyen resim `atlanan.txt`'ye yazılır, her gece yeniden denenmez. Bir klasör silinmeden önce zamanlanmış görevlerin onu kullanıp kullanmadığına bakılır.
+- **Blog veritabanı:** kaldırılmış eklenti ve temalardan kalan 1.654 ayar, 8.849 yazı bilgisi (beğenenlerin IP adresleri dahil), 585 kayıt silindi; yedek `~/bilgin-tasima/31aralik-blog-artik.json.gz`. `rank_math_description` durur.
+- Blog `.htaccess`: eski site haritası adresleri (`post-sitemap.xml` vb.) `sitemap.xml`'e 301.
+- Güvenlik denetimi: XenForo 13.825, WordPress ve LiteSpeed Cache dosyaları asıllarıyla aynı; zararlı kod ve yazılabilir dosya yok.

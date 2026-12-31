@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="admin" title="tb_backlink_yonet" version_id="1010270" version_string="1.1.2"><![CDATA[<xf:title>Backlink Takibi</xf:title>
+  <template type="admin" title="tb_backlink_yonet" version_id="1020070" version_string="1.2.0"><![CDATA[<xf:title>Backlink Takibi</xf:title>
 <xf:pageaction>
 	<div class="buttonGroup">
 		<xf:button href="{{ link('tb-backlink/add') }}" icon="add" overlay="true">Site ekle</xf:button>
@@ -11,8 +11,14 @@
 <div class="block"><div class="block-container">
 	<h2 class="block-header">Ziyaretçi nereden geliyor? (son 7 gün)</h2>
 	<div class="tbl-k"><xf:foreach loop="$kaynak" key="$k" value="$ad"><div><span>{$ad}</span><i><b style="width:{$yuzde.{$k}}%"></b></i><strong>{$ozet.{$k}|number}</strong></div></xf:foreach></div>
+	<xf:if is="$once7"><div class="tbl-n">Toplam {$bu7|number} ziyaret; önceki 7 gün {$once7|number}.</div></xf:if>
 	<div class="tbl-n"><strong>Bunlar kendiliğinden çalışır:</strong> size bağlantı veren yeni siteler bulunup “Alınan” listesine eklenir, eldeki {$say.alinan|number} bağlantı {$gun} günde bir denetlenir, ziyaretler saatte bir sayılır. <a href="{{ link('tb-bot/paylasim') }}">Sosyal medya hesabınızı bağlarsanız</a> yeni konular da kendiliğinden paylaşılır.</div>
 </div></div>
+
+<xf:if is="$kayip or $bozuk is not empty"><div class="blockMessage blockMessage--warning">
+	<xf:if is="$kayip"><div><a href="{{ link('tb-backlink', null, {'durum': 'kayip'}) }}#siteler">{$kayip|number} bağlantı kayboldu.</a> Sayfayı açıp bakın; silindiyse site sahibine yazabilirsiniz.</div></xf:if>
+	<xf:foreach loop="$bozuk" value="$u"><div>Hazır metinlerde geçen sayfanız açılmıyor: {$u}</div></xf:foreach>
+</div></xf:if>
 
 <xf:if is="$hafta"><div class="block"><div class="block-container">
 	<h2 class="block-header">Bu haftanın tek işi: {$hafta.ad}</h2>
@@ -81,6 +87,12 @@
 	<xf:if is="$gelen is empty"><div class="block-row">Henüz kayıt yok. Saatte bir güncellenir.</div></xf:if>
 </div></div>
 
+<xf:if is="$kirik is not empty"><div class="block" id="kirik"><div class="block-container">
+	<h2 class="block-header">Silinmiş sayfanıza gelen bağlantılar</h2>
+	<div class="tbl-n">Bu siteler, sizde artık olmayan bir sayfaya ziyaretçi yolluyor. Aynı konuyu yeniden açarsanız ya da site sahibi adresi düzeltirse bağlantı geri kazanılır.</div>
+	<xf:foreach loop="$kirik" key="$h" value="$k"><div class="tbl-i"><div class="tbl-b">{$h}</div><div class="tbl-m"><a href="{$k.yer}" target="_blank" rel="noopener noreferrer">{$k.yer}</a><span>{$k.n|number} ziyaret</span><span>Son <xf:date time="{$k.son}" /></span></div></div></xf:foreach>
+</div></div></xf:if>
+
 <xf:if is="$olaylar is not empty">
 	<div class="block"><div class="block-container">
 		<h2 class="block-header">Son değişiklikler</h2>
@@ -121,7 +133,7 @@ document.addEventListener('click', function (e) {
 });
 </xf:js>
 ]]></template>
-  <template type="admin" title="tb_backlink_form" version_id="1010270" version_string="1.1.2"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Site ekle' : 'Düzenle: ' . $s.ad }}</xf:title>
+  <template type="admin" title="tb_backlink_form" version_id="1020070" version_string="1.2.0"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Site ekle' : 'Düzenle: ' . $s.ad }}</xf:title>
 <xf:form action="{{ link('tb-backlink/save', $s) }}" class="block" ajax="true">
 	<div class="block-container">
 		<div class="block-body">
