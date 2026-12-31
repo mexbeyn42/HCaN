@@ -6,14 +6,14 @@ os.makedirs('sat/yk',exist_ok=True);K=[]
 for a in SIRA:
   t,c,renk,_,kart,oz,ay,ger,f=U[a];ad,s=L[a][0],L[a][1]
   z=f"{ad.translate(tr).replace(' ','-')}-{s}.zip";assert os.path.exists('sat/c/sat/'+z),z
-  R=[(f'{a}-kapak.webp',f'{ad} tanıtım kapağı'),(f'{a}-ozellikler.webp',f'{ad} özellikleri (hareketli)')]+([('Panel-tam.webp','Tek Sunucu Paneli bilgisayar görünümü')] if a=='Panel' else [])
+  R=[(f'{a}-kapak.webp',f'{ad} tanıtım kapağı'),(f'{a}-ozellikler.webp',f'{ad} özellikleri (hareketli)')]+([('Panel-tam.webp','Tek Sunucu Paneli bilgisayar görünümü')] if a=='Panel' else [])+[('kurulum.webp','6 adımda kurulum: zip’i aç, yedek al, arşivden kur, lisans anahtarını gir')]
   li=lambda x:'[LIST]\n'+'\n'.join('[*]'+i for i in x)+'\n[/LIST]'
   r=lambda i:f'[CENTER][ATTACH type="full" alt="{R[i][1]}"]%{i}%[/ATTACH][/CENTER]'
   ornek={'Panel':'Resimlerdeki rakamlar örnektir.','Kalkan':'Resimlerdeki ekranlar örnek verilerle çizilmiştir.','Backlink':'Resimlerdeki ekran örnek verilerle çizilmiştir.','Baglanti':'Resimlerdeki ekran örnek verilerle çizilmiştir.'}.get(a,'')
   k=['Bu konunun altındaki zip dosyasını indirip bilgisayarınızda açın. İçinde KURULUM.txt ve kurulum zip’i bulunur.','Forumunuzun yedeğini alın.','Yönetim paneli > Eklentiler > “Arşivden kur” deyip içteki TekBilgin zip dosyasını seçin. Birden çoksa numara sırasıyla kurun.']
   if a=='Tema':k+=['Görünüm > Temalar > İçe aktar deyip Tek-Tema-stil.xml dosyasını yükleyin, sonra varsayılan tema yapın.']
   if a=='Kalkan':k+=['KURULUM.txt içindeki kısa bloğu src/config.php dosyasının sonuna ekleyin. Acil durumda tek boş dosyayla kapanır.']
-  k+=['Seçenekler sayfasından ayarlarınızı yapın.']
+  k+=['Yönetim paneli > Kurulum > Seçenekler sayfasında eklentinin adını açın, size verilen anahtarı “Lisans anahtarı” kutusuna yapıştırıp kaydedin. Anahtar alan adınıza özeldir.','Aynı sayfadan ayarlarınızı yapın.']
   m=f'''{r(0)}
 
 [B][SIZE=5]{c}[/SIZE][/B]
@@ -35,6 +35,8 @@ for a in SIRA:
 {li(['XenForo 2.3 (lisansı ayrıca gerekir, pakete dahil değildir)','PHP 8.0 ve üstü']+([ger] if ger else []))}
 
 [HEADING=2]Kurulum[/HEADING]
+{r(len(R)-1)}
+
 {li(k).replace('[LIST]','[LIST=1]')}
 
 [HEADING=2]Paketin içinde ne var?[/HEADING]

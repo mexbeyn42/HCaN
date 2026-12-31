@@ -453,6 +453,9 @@ E['Bot'] = dict(ad='Tek Konu Botu', ac='Seçilen sitelerdeki rehberleri okur, Ge
     ('tbKbCloudflare', 'textbox', 'string', '', '', 'Cloudflare hesap kimliği ve anahtarı', 'Araya virgül koyun: hesap kimliği, anahtar. Hakkı yalnız Bilgin kullanır. Ücretsiz planda günlük hak dolunca istek reddedilir, ücret yazmaz.'),
     ('tbKbGroq', 'textbox', 'string', '', '', 'Groq anahtarı', 'Ücretsiz: console.groq.com/keys. Kısa işlerde kullanılır; uzun konu yazmaya hakkı yetmez.'),
     ('tbKbResimModel', 'textbox', 'string', 'gemini-3.1-flash-image', '', 'Görsel modeli', '')])
+# Yalnız kendi sitemizde: satış kaydı ve paketler. satis.py bunu PAKETLEMEZ, lisans kilidi yoktur, kod üretmez.
+E['Satis'] = dict(ad='Tek Satış', ac='Satılan eklentilerin müşteri, alan adı ve lisans kodu kayıtları ile satış paketleri. Yalnız site sahibi görür.', simge='fa-receipt', renk=('receipt-text', '#0f766e'),
+  asab=['tb_satis_yonet.html', 'tb_satis_form.html', 'tb_satis_sil.html'], rota=[('admin', 'tb-satis', ':int<satis_id,musteri>/', 'TekBilgin\\Satis:Satis', 'tbSatis')], nav=[('tbSatis', 'content', 17, 'tb-satis', 'fa-receipt', 'option', 'Satış ve Lisans')])
 E['Backlink'] = dict(ad='Tek Backlink', ac='Siteye bağlantı alınabilecek kaynaklar, hazır metinler ve alınan bağlantıların takibi. Bağlantının durup durmadığını ve dofollow olup olmadığını haftada bir kendisi denetler, ziyaretçi yollayan siteleri bulur.', simge='fa-link', renk=('milestone', '#7c3aed'),
   asab=['tb_backlink_yonet.html', 'tb_backlink_form.html'], cron=('tbBacklink', 'TekBilgin\\Backlink\\Cron', 'saat', 17),
   rota=[('admin', 'tb-backlink', ':int<site_id,ad>/', 'TekBilgin\\Backlink:Backlink', 'tbBacklink')], nav=[('tbBacklink', 'content', 16, 'tb-backlink', 'fa-link', 'option', 'Backlink Takibi')],
@@ -535,7 +538,7 @@ E['Urun'] = dict(ad='Tek Cihaz', ac='Yeni telefon ve bilgisayarların özellik, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Kutu': (1030170, '1.3.1'), 'Urun': (1010170, '1.1.1'), 'Tarih': (1010670, '1.1.6'), 'Onek': (1040270, '1.4.2'), 'Vitrin': (1070770, '1.7.7'), 'Destek': (1020470, '1.2.4'), 'Tema': (1102570, '1.10.25'), 'Simge': (1030270, '1.3.2'), 'Rozet': (1040270, '1.4.2'), 'Benzer': (1050370, '1.5.3'), 'Etiket': (1040170, '1.4.1'), 'Bot': (1180370, '1.18.3'), 'Backlink': (1020270, '1.2.2'), 'Dil': (1020370, '1.2.3'), 'Asistan': (1090770, '1.9.7'), 'Baglanti': (1030470, '1.3.4')}
+SURUM = {'Satis': (1000170, '1.0.1'), 'Kutu': (1030170, '1.3.1'), 'Urun': (1010170, '1.1.1'), 'Tarih': (1010670, '1.1.6'), 'Onek': (1040270, '1.4.2'), 'Vitrin': (1070770, '1.7.7'), 'Destek': (1020470, '1.2.4'), 'Tema': (1102570, '1.10.25'), 'Simge': (1030270, '1.3.2'), 'Rozet': (1040270, '1.4.2'), 'Benzer': (1050370, '1.5.3'), 'Etiket': (1040170, '1.4.1'), 'Bot': (1180370, '1.18.3'), 'Backlink': (1020270, '1.2.2'), 'Dil': (1020370, '1.2.3'), 'Asistan': (1090770, '1.9.7'), 'Baglanti': (1030470, '1.3.4')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

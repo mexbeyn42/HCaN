@@ -253,7 +253,7 @@ html[data-template="member_view"] .p-body-header { display: none; }
 	.p-body-sidebar .tby { content-visibility: visible; }
 	.tby > .block-minorHeader { position: relative; padding-right: 40px; }
 	.tby-d { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; width: 100%; padding: 0 12px 0 0; border: 0; background: none; cursor: pointer; }
-	.tby:not(.is-active) > :not(.block-minorHeader) { display: none; }
+	.p-body-sidebar .tby:not(.is-active) > :not(.block-minorHeader) { display: none; } // .tby konu altındaki önceki/sonraki barının da adıdır, yan sütunla sınırlı kalmalı
 	.tby:not(.is-active) > .block-minorHeader { border-bottom: 0; }
 	.p-body-sidebar .block:has(> .tby) { margin-bottom: 8px; }
 }

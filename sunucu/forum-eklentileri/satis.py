@@ -19,7 +19,7 @@ class D:
         if k < 1 or (n and k != n): raise SystemExit(f'{s.y}: {k} kez: {a[:90]}')
     def ayar(s, ad, v): s.r(r'(option_id="%s"[^>]*>\s*<default_value>)(.*?)(?=</default_value>)' % ad, r'\g<1>' + v.replace('\\', '\\\\'))
 YER = {}  # eklenti -> [(yerel, pakette)]
-for a in sorted(os.listdir(K + '/TekBilgin')): shutil.copytree(f'{K}/TekBilgin/{a}', G + a)
+for a in sorted(set(os.listdir(K + '/TekBilgin')) - {'Satis'}): shutil.copytree(f'{K}/TekBilgin/{a}', G + a)
 for a in ('Kalkan', 'Download'): shutil.copytree(f'{KAY}/{a}', G + a)
 j = lambda a, *l: YER.setdefault(a, []).extend((y, 'js/tekbilgin/' + os.path.basename(y)) for y in l)
 TUR, BNZ = '#e8890c', '#1f73b7'
