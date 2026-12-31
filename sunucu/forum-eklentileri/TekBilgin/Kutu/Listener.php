@@ -7,6 +7,7 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Kutu\Lisans::acik()) { return; }
 		$templater->addFunction('tb_kutu', fn($t, &$escape, $baslik = '') => self::coz((string) $baslik));
 	}
 

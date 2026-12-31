@@ -9,6 +9,7 @@ class Html extends XFCP_Html
 {
 	public function renderTagUrl(array $children, $option, array $tag, array $options)
 	{
+		if (!\TekBilgin\Baglanti\Lisans::acik()) { return parent::renderTagUrl($children, $option, $tag, $options); }
 		$html = parent::renderTagUrl($children, $option, $tag, $options);
 		// Bağlantıya dönüşmeyen (sansürlü, bozuk) adres olduğu gibi kalır
 		if (\XF::visitor()->user_id || strpos($html, '<a ') === false)

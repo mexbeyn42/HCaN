@@ -6,6 +6,7 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Rozet\Lisans::acik()) { return; }
 		$dene = function (\Closure $f)
 		{
 			try

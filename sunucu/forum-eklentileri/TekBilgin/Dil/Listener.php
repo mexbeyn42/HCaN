@@ -9,6 +9,7 @@ class Listener
 {
 	public static function mesaj(Entity $p)
 	{
+		if (!\TekBilgin\Dil\Lisans::acik()) { return; }
 		$yeni = $p->isInsert() || $p->isStateChanged('message_state', 'visible') === 'enter';
 		if (!$yeni && !$p->isChanged('message'))
 		{

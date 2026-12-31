@@ -19,4 +19,8 @@ max=40</edit_format_params>
     <default_value></default_value>
     <relation group_id="tbUrun" display_order="40"/>
   </option>
+  <option option_id="tbLisansUrun" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbUrun" display_order="50"/>
+  </option>
 </options>

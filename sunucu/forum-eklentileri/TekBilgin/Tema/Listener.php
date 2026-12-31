@@ -6,22 +6,26 @@ class Listener
 {
 	public static function baglanti(\XF\App $app, \XF\Http\Response &$response)
 	{
+		if (!\TekBilgin\Tema\Lisans::acik()) { return; }
 		Baglanti::sayfa($app, $response);
 	}
 
 	public static function stil(\XF\App $app, \XF\Http\Response &$response)
 	{
+		if (!\TekBilgin\Tema\Lisans::acik()) { return; }
 		Stil::tamamla($app, $response);
 	}
 
 	public static function marka(\XF\App $app, \XF\Http\Response &$response)
 	{
+		if (!\TekBilgin\Tema\Lisans::acik()) { return; }
 		Marka::ekle($app, $response);
 	}
 
 	/** Çevrim içi listesindeki cihaz simgeleri */
 	public static function ziyaretci(\XF\App $app)
 	{
+		if (!\TekBilgin\Tema\Lisans::acik()) { return; }
 		if (!empty($app->options()->tbCihaz))
 		{
 			Cihaz::ziyaretci($app);
@@ -30,6 +34,7 @@ class Listener
 
 	public static function uye(\XF\Entity\User &$visitor)
 	{
+		if (!\TekBilgin\Tema\Lisans::acik()) { return; }
 		if ($visitor->user_id && (!empty(\XF::options()->tbCihaz) || !empty(\XF::options()->tbCihazSon)))
 		{
 			// Olay anında ziyaretçi henüz yerine konmamıştır
@@ -50,6 +55,7 @@ class Listener
 	/** Üyelik silinince son giriş kaydı da silinir */
 	public static function uyeSilindi(\XF\Mvc\Entity\Entity $entity)
 	{
+		if (!\TekBilgin\Tema\Lisans::acik()) { return; }
 		try
 		{
 			Cihaz::sil((int) $entity->user_id);
@@ -63,6 +69,7 @@ class Listener
 
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Tema\Lisans::acik()) { return; }
 		$dene = function (\Closure $f, $bos)
 		{
 			try

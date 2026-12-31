@@ -117,4 +117,8 @@ Yardım | {yardim}
     <default_value>Tek Bilgin © 2011 - {yil} · İçerikler izinsiz kopyalanamaz. (Emir ❤️ Burak)</default_value>
     <relation group_id="tbTema" display_order="190"/>
   </option>
+  <option option_id="tbLisansTema" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbTema" display_order="200"/>
+  </option>
 </options>

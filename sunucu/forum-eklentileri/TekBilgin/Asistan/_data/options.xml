@@ -124,4 +124,8 @@ max=100</edit_format_params>
     <default_value>gemini-3.5-flash-lite, gemini-3.5-flash</default_value>
     <relation group_id="tbAsistan" display_order="250"/>
   </option>
+  <option option_id="tbLisansAsistan" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbAsistan" display_order="260"/>
+  </option>
 </options>

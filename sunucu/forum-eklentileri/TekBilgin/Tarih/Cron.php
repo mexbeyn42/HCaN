@@ -7,6 +7,7 @@ class Cron
 	/** Saat 23'ten sonra yarının konusu hazırlanır, gece yarısından sonra yayınlanır */
 	public static function bak()
 	{
+		if (!\TekBilgin\Tarih\Lisans::acik()) { return; }
 		if (empty(\XF::options()->tbTrAcik))
 		{
 			return;

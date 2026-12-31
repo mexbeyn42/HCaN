@@ -10,4 +10,8 @@ max=30</edit_format_params>
     <default_value>1</default_value>
     <relation group_id="tbBacklink" display_order="20"/>
   </option>
+  <option option_id="tbLisansBacklink" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBacklink" display_order="30"/>
+  </option>
 </options>

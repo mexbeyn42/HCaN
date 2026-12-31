@@ -39,6 +39,7 @@ class CreatorService extends XFCP_CreatorService
 
 	protected function tbEtiketle(Thread $konu)
 	{
+		if (!\TekBilgin\Etiket\Lisans::acik()) { return; }
 		$o = $this->app->options();
 		$adet = (int) ($o->tbEtiketAdet ?? 4);
 		$haric = array_map('intval', explode(',', (string) ($o->tbEtiketHaric ?? '')));

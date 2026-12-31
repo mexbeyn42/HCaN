@@ -8,6 +8,7 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Destek\Lisans::acik()) { return; }
 		$dene = function (callable $is)
 		{
 			try
@@ -28,11 +29,13 @@ class Listener
 
 	public static function konu(Entity $k)
 	{
+		if (!\TekBilgin\Destek\Lisans::acik()) { return; }
 		Destek::kayit($k);
 	}
 
 	public static function konuSil(Entity $k)
 	{
+		if (!\TekBilgin\Destek\Lisans::acik()) { return; }
 		if (Destek::icinde((int) $k->node_id))
 		{
 			Destek::sil((int) $k->thread_id);

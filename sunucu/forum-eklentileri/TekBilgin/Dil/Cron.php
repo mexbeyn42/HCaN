@@ -7,6 +7,7 @@ class Cron
 	/** On dakikada bir: önce yarım kalan çeviriler tamamlanır, yoksa çok okunan ve çevirisi olmayan konu hazırlanır */
 	public static function saat()
 	{
+		if (!\TekBilgin\Dil\Lisans::acik()) { return; }
 		$n = min(5, (int) (\XF::options()->tbDlOnce ?? 1));
 		if ($n < 1 || !apcu_add('tbdil:cron', 1, 300))
 		{

@@ -6,6 +6,7 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Urun\Lisans::acik()) { return; }
 		// Buradaki bir hata sayfayı bozmaz, kutu görünmez
 		$d = function (callable $is)
 		{
@@ -26,6 +27,7 @@ class Listener
 
 	public static function konu(\XF\Mvc\Entity\Entity $k)
 	{
+		if (!\TekBilgin\Urun\Lisans::acik()) { return; }
 		try
 		{
 			Alan::kaydedildi($k);
@@ -38,6 +40,7 @@ class Listener
 
 	public static function konuSil(\XF\Mvc\Entity\Entity $k)
 	{
+		if (!\TekBilgin\Urun\Lisans::acik()) { return; }
 		if (isset(Urun::bolumler()[$k->node_id]))
 		{
 			\XF::db()->update('xf_tb_urun', ['durum' => 'atlandi', 'thread_id' => 0], 'thread_id = ?', $k->thread_id);

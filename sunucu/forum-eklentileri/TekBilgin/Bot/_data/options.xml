@@ -130,4 +130,8 @@ max=3650</edit_format_params>
     <default_value>gemini-3.1-flash-image</default_value>
     <relation group_id="tbBot" display_order="270"/>
   </option>
+  <option option_id="tbLisansBot" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBot" display_order="280"/>
+  </option>
 </options>

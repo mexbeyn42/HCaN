@@ -46,4 +46,8 @@ y | Kıdemli | yıl | 1, 2, 3, 5</default_value>
     <default_value>10, 25, 60, 120</default_value>
     <relation group_id="tbRozet" display_order="70"/>
   </option>
+  <option option_id="tbLisansRozet" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbRozet" display_order="80"/>
+  </option>
 </options>

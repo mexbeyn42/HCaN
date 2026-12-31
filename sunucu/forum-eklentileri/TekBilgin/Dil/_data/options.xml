@@ -20,4 +20,8 @@ max=5000</edit_format_params>
 max=5</edit_format_params>
     <relation group_id="tbDil" display_order="40"/>
   </option>
+  <option option_id="tbLisansDil" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbDil" display_order="50"/>
+  </option>
 </options>

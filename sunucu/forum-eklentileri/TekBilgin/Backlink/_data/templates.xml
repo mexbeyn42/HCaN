@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="admin" title="tb_backlink_yonet" version_id="1020170" version_string="1.2.1"><![CDATA[<xf:title>Backlink Takibi</xf:title>
+  <template type="admin" title="tb_backlink_yonet" version_id="1020270" version_string="1.2.2"><![CDATA[<xf:title>Backlink Takibi</xf:title>
 <xf:pageaction>
 	<div class="buttonGroup">
 		<xf:button href="{{ link('tb-backlink/add') }}" icon="add" overlay="true">Site ekle</xf:button>
@@ -133,7 +133,7 @@ document.addEventListener('click', function (e) {
 });
 </xf:js>
 ]]></template>
-  <template type="admin" title="tb_backlink_form" version_id="1020170" version_string="1.2.1"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Site ekle' : 'Düzenle: ' . $s.ad }}</xf:title>
+  <template type="admin" title="tb_backlink_form" version_id="1020270" version_string="1.2.2"><![CDATA[<xf:title>{{ $s.isInsert() ? 'Site ekle' : 'Düzenle: ' . $s.ad }}</xf:title>
 <xf:form action="{{ link('tb-backlink/save', $s) }}" class="block" ajax="true">
 	<div class="block-container">
 		<div class="block-body">

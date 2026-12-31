@@ -14,6 +14,7 @@ class Takip
 	/** Saatlik: bir gündür yazılmayan, cevap almış açık konular. Aynı son mesaja bir kez bakılır. */
 	public static function bak(): void
 	{
+		if (!\TekBilgin\Asistan\Lisans::acik()) { return; }
 		try
 		{
 			\TekBilgin\Bot\Hafiza::tazele(Gelisim::guc('tazele'));

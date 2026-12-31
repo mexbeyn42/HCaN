@@ -142,4 +142,8 @@ forum=Bütün forum</edit_format_params>
     <default_value></default_value>
     <relation group_id="tbBenzer" display_order="290"/>
   </option>
+  <option option_id="tbLisansBenzer" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbBenzer" display_order="300"/>
+  </option>
 </options>

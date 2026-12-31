@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_dil" version_id="1020270" version_string="1.2.2"><![CDATA[<xf:comment>Konunun ilk mesajı üstünde dil sekmeleri. Betik ve çeviri yalnız English seçilince iner, sayfaya yük bindirmez.</xf:comment>
+  <template type="public" title="tb_dil" version_id="1020370" version_string="1.2.3"><![CDATA[<xf:comment>Konunun ilk mesajı üstünde dil sekmeleri. Betik ve çeviri yalnız English seçilince iner, sayfaya yük bindirmez.</xf:comment>
 <xf:macro id="sekme" arg-post="!">
 <xf:css src="tb_dil.less" />
 <div class="tbdl" id="tbdl" role="group" aria-label="Dil / Language" data-id="{$post.post_id}" data-url="{{ link('tb-dil') }}" data-js="{{ base_url('js/tekbilgin/tek-dil.js?v=3') }}">
@@ -12,7 +12,7 @@ k.onclick=function(e){var b=e.target.closest("button");if(!b)return;delete k.dat
 try{var c=localStorage.getItem("tbDil");if(c?c=="en":oto&&yabanci()){k.dataset.oto=1;document.addEventListener("DOMContentLoaded",function(){k.dataset.istek||g("en")})}}catch(x){}})(document.getElementById("tbdl"),{{ $xf.options.tbDlOto ? 1 : 0 }})</script>
 </xf:macro>
 ]]></template>
-  <template type="public" title="tb_dil.less" version_id="1020270" version_string="1.2.2"><![CDATA[.tbdl { display: flex; align-items: flex-end; flex-wrap: wrap; margin: 0 0 12px; border-bottom: 1px solid rgba(120,130,150,.35); }
+  <template type="public" title="tb_dil.less" version_id="1020370" version_string="1.2.3"><![CDATA[.tbdl { display: flex; align-items: flex-end; flex-wrap: wrap; margin: 0 0 12px; border-bottom: 1px solid rgba(120,130,150,.35); }
 .tbdl-d { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 0 -1px; padding: 0 14px; border: 1px solid transparent; border-bottom: 0; border-radius: 4px 4px 0 0; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .tbdl-d.is-acik { border-color: rgba(120,130,150,.35); border-top: 2px solid @xf-tbTuruncu; background: @xf-contentBg; }
 .tbdl-d:focus-visible { outline: 2px solid @xf-tbTuruncu; outline-offset: -2px; }

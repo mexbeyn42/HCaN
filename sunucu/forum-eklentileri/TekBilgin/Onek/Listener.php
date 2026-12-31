@@ -6,6 +6,7 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Onek\Lisans::acik()) { return; }
 		$templater->addFunction('tb_onekler', function ($t, &$escape)
 		{
 			try

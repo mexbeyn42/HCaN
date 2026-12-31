@@ -11,6 +11,7 @@ class Bot
 
 	public static function calis(): void
 	{
+		if (!\TekBilgin\Urun\Lisans::acik()) { return; }
 		$o = \XF::options();
 		if (empty($o->tbUrAcik) || !Urun::bolumler() || !apcu_add('tburun:kilit', 1, 240))
 		{

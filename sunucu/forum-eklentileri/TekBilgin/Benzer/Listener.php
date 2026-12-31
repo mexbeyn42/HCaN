@@ -6,6 +6,7 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Benzer\Lisans::acik()) { return; }
 		foreach (['tb_benzer' => 'getir', 'tb_komsu' => 'komsu'] AS $ad => $is)
 		{
 			$templater->addFunction($ad, function ($t, &$escape, $konu) use ($is)

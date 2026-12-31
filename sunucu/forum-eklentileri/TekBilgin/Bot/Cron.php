@@ -11,6 +11,7 @@ class Cron
 
 	public static function bak()
 	{
+		if (!\TekBilgin\Bot\Lisans::acik()) { return; }
 		$o = \XF::options();
 		if (gmdate('Gi', \XF::$time) < 5)
 		{

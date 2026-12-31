@@ -9,6 +9,7 @@ class Saatlik
 	/** Saat başı son iki saatte gelen üyeler, gece 04'te bütün üyeler yeniden sayılır. */
 	public static function calis()
 	{
+		if (!\TekBilgin\Rozet\Lisans::acik()) { return; }
 		if (gmdate('G', \XF::$time + 10800) === '4')
 		{
 			Rozetler::hesapla();

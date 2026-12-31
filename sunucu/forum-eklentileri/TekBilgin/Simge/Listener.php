@@ -10,6 +10,7 @@ class Listener
 {
 	public static function sablon(\XF\Container $container, \XF\Template\Templater &$templater)
 	{
+		if (!\TekBilgin\Simge\Lisans::acik()) { return; }
 		$templater->addFunction('tb_simge', function ($t, &$escape, $node, $yeni = false, $renk = 'renkli')
 		{
 			try
@@ -26,6 +27,7 @@ class Listener
 
 	public static function dugum(Manager $em, Structure &$structure)
 	{
+		if (!\TekBilgin\Simge\Lisans::acik()) { return; }
 		foreach (['tb_simge' => 200, 'tb_simge_yeni' => 200, 'tb_simge_renk' => 40, 'tb_simge_zemin' => 40] AS $ad => $boy)
 		{
 			$structure->columns[$ad] = ['type' => Entity::STR, 'maxLength' => $boy, 'default' => ''];

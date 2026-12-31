@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-  <template type="public" title="tb_baglanti" version_id="1030370" version_string="1.3.3"><![CDATA[<xf:title>{{ $xf.options.tbBgBaslik ?: 'Siteden ayrılıyorsun' }}</xf:title>
+  <template type="public" title="tb_baglanti" version_id="1030470" version_string="1.3.4"><![CDATA[<xf:title>{{ $xf.options.tbBgBaslik ?: 'Siteden ayrılıyorsun' }}</xf:title>
 <xf:css src="tb_baglanti.less" />
 <div class="block tbcik">
 	<div class="block-container">
@@ -29,11 +29,11 @@
 })();
 </script>
 ]]></template>
-  <template type="public" title="tb_baglanti_gizli" version_id="1030370" version_string="1.3.3"><![CDATA[<xf:css src="tb_baglanti.less" />
+  <template type="public" title="tb_baglanti_gizli" version_id="1030470" version_string="1.3.4"><![CDATA[<xf:css src="tb_baglanti.less" />
 <xf:set var="$b" value="{{ property('tbBgBicim') }}" />
 <span class="tbbg tbbg--{$b}"><xf:if is="property('tbBgSimge')"><i class="tbbg-i"><xf:fa icon="fa-lock" /></i></xf:if><span class="tbbg-y">{{ $xf.options.tbBgYazi ?: 'Bağlantıyı görmek için' }} <a href="{{ link('login') }}" data-xf-click="overlay">{{ $xf.options.tbBgDugme ?: 'giriş yap ya da üye ol' }}</a></span></span>
 ]]></template>
-  <template type="public" title="tb_baglanti.less" version_id="1030370" version_string="1.3.3"><![CDATA[.tbbg { display: inline-flex; align-items: stretch; max-width: 100%; margin: 4px 0; border-radius: {{ property('tbBgKose') }}px; overflow: hidden; background: @xf-tbBgZemin; color: @xf-tbBgYaziRenk; font-weight: 500; font-size: {{ property('tbBgPunto') ?: 14 }}px; line-height: 1.4; vertical-align: middle; }
+  <template type="public" title="tb_baglanti.less" version_id="1030470" version_string="1.3.4"><![CDATA[.tbbg { display: inline-flex; align-items: stretch; max-width: 100%; margin: 4px 0; border-radius: {{ property('tbBgKose') }}px; overflow: hidden; background: @xf-tbBgZemin; color: @xf-tbBgYaziRenk; font-weight: 500; font-size: {{ property('tbBgPunto') ?: 14 }}px; line-height: 1.4; vertical-align: middle; }
 .tbbg-i { display: flex; align-items: center; padding: 0 9px; background: @xf-tbBgSimgeZemin; color: @xf-tbBgSimgeRenk; font-style: normal; }
 .tbbg-y { padding: 5px 10px; a { font-weight: 700; text-decoration: underline; } }
 .tbbg--ince { background: none; border: 1px dashed @xf-tbBgSimgeZemin; .tbbg-i { background: none; color: @xf-tbBgSimgeZemin; padding-right: 0; } .tbbg-y { padding: 2px 8px; } }
