@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.88", "--headless", "--isolated", "--executable-path", "/opt/pw-browsers/chromium"]
+    },
+    "gemini": {
+      "command": "npx",
+      "args": ["-y", "@houtini/gemini-mcp@2.10.1"],
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY:-placeholder}",
+        "NODE_USE_ENV_PROXY": "1"
+      }
+    }
+  }
+}
