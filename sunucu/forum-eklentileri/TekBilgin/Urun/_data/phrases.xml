@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <phrases>
-  <phrase title="option_group.tbUrun" version_id="1000070" version_string="1.0.0"><![CDATA[Tek Cihaz]]></phrase>
-  <phrase title="option_group_description.tbUrun" version_id="1000070" version_string="1.0.0"><![CDATA[Yeni telefon ve bilgisayarların özellik, fiyat ve satış bağlantısı konularını kendiliğinden açar, fiyatları her gün yeniler. Bölüm üstünde kayan cihaz şeridi, cihaz listesi ve yan yana karşılaştırma sayfası vardır. Sözlük bölümlerine alfabetik harf çubuğu ekler. Yapay zekâ hakkı kullanmaz.]]></phrase>
-  <phrase title="option.tbUrAcik" version_id="1000070" version_string="1.0.0"><![CDATA[Cihaz botu çalışsın]]></phrase>
-  <phrase title="option_explain.tbUrAcik" version_id="1000070" version_string="1.0.0"><![CDATA[10 dakikada bir birkaç ürün sayfası okur, fiyatları yeniler ve sırası gelen konuyu açar.]]></phrase>
-  <phrase title="option.tbUrGunluk" version_id="1000070" version_string="1.0.0"><![CDATA[Günde kaç cihaz konusu]]></phrase>
-  <phrase title="option_explain.tbUrGunluk" version_id="1000070" version_string="1.0.0"><![CDATA[09.00 ile 23.00 arasına eşit dağılır. 0 yazılırsa yeni konu açılmaz, fiyatlar yenilenmeye devam eder.]]></phrase>
-  <phrase title="option.tbUrBolum" version_id="1000070" version_string="1.0.0"><![CDATA[Bölümler]]></phrase>
-  <phrase title="option_explain.tbUrBolum" version_id="1000070" version_string="1.0.0"><![CDATA[Her satırda bir bölüm: numara=tür|marka. Türler: telefon, laptop, masaustu. Marka yerine * yazılan bölüm öteki markaları alır.]]></phrase>
-  <phrase title="option.tbUrHarf" version_id="1000070" version_string="1.0.0"><![CDATA[Harf çubuğu çıkacak bölümler]]></phrase>
-  <phrase title="option_explain.tbUrHarf" version_id="1000070" version_string="1.0.0"><![CDATA[Bölüm numaraları, virgülle. Bu bölümlerde konular alfabetik sıralanır.]]></phrase>
-  <phrase title="cron_entry.tbUrun" version_id="1000070" version_string="1.0.0"><![CDATA[Tek Cihaz: fiyat ve yeni cihaz]]></phrase>
+  <phrase title="option_group.tbUrun" version_id="1000170" version_string="1.0.1"><![CDATA[Tek Cihaz]]></phrase>
+  <phrase title="option_group_description.tbUrun" version_id="1000170" version_string="1.0.1"><![CDATA[Yeni telefon ve bilgisayarların özellik, fiyat ve satış bağlantısı konularını kendiliğinden açar, fiyatları her gün yeniler. Bölüm üstünde kayan cihaz şeridi, cihaz listesi ve yan yana karşılaştırma sayfası vardır. Sözlük bölümlerine alfabetik harf çubuğu ekler. Yapay zekâ hakkı kullanmaz.]]></phrase>
+  <phrase title="option.tbUrAcik" version_id="1000170" version_string="1.0.1"><![CDATA[Cihaz botu çalışsın]]></phrase>
+  <phrase title="option_explain.tbUrAcik" version_id="1000170" version_string="1.0.1"><![CDATA[10 dakikada bir birkaç ürün sayfası okur, fiyatları yeniler ve sırası gelen konuyu açar.]]></phrase>
+  <phrase title="option.tbUrGunluk" version_id="1000170" version_string="1.0.1"><![CDATA[Günde kaç cihaz konusu]]></phrase>
+  <phrase title="option_explain.tbUrGunluk" version_id="1000170" version_string="1.0.1"><![CDATA[09.00 ile 23.00 arasına eşit dağılır. 0 yazılırsa yeni konu açılmaz, fiyatlar yenilenmeye devam eder.]]></phrase>
+  <phrase title="option.tbUrBolum" version_id="1000170" version_string="1.0.1"><![CDATA[Bölümler]]></phrase>
+  <phrase title="option_explain.tbUrBolum" version_id="1000170" version_string="1.0.1"><![CDATA[Her satırda bir bölüm: numara=tür|marka. Türler: telefon, laptop, masaustu. Marka yerine * yazılan bölüm öteki markaları alır.]]></phrase>
+  <phrase title="option.tbUrHarf" version_id="1000170" version_string="1.0.1"><![CDATA[Harf çubuğu çıkacak bölümler]]></phrase>
+  <phrase title="option_explain.tbUrHarf" version_id="1000170" version_string="1.0.1"><![CDATA[Bölüm numaraları, virgülle. Bu bölümlerde konular alfabetik sıralanır.]]></phrase>
+  <phrase title="cron_entry.tbUrun" version_id="1000170" version_string="1.0.1"><![CDATA[Tek Cihaz: fiyat ve yeni cihaz]]></phrase>
 </phrases>

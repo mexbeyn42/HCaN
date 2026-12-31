@@ -95,6 +95,39 @@ class Bot
 	}
 
 	/** @return int açılan konu; konu açılmadıysa 0 */
+	/** Resmi sonradan gelen cihazın konusundaki kapağı yeniler */
+	public static function kapak(int $id): bool
+	{
+		$db = \XF::db();
+		$u = $db->fetchRow('SELECT * FROM xf_tb_urun WHERE urun_id = ? AND thread_id > 0', $id);
+		$t = $u ? \XF::em()->find('XF:Thread', $u['thread_id']) : null;
+		$p = $t ? $t->FirstPost : null;
+		if (!$p || !preg_match('~(\[ATTACH[^\]]*\])(\d+)(\[/ATTACH\])~i', $p->message, $m))
+		{
+			return false;
+		}
+		$v = json_decode($u['veri'], true) ?: [];
+		$u += ['grup' => $v['grup'] ?? [], 's' => $v['s'] ?? []];
+		$u['kisa'] = Urun::kisa($u);
+		$eski = \XF::em()->find('XF:Attachment', (int) $m[2]);
+		$hash = md5(uniqid('tburun', true));
+		$yeni = Islem::ekleyici($p->User, $hash)(Kapak::ciz($u, Urun::renk($u), $id), $eski ? $eski->filename : Foto::anahtar($u) . '-ozellikleri.webp');
+		if (!$yeni)
+		{
+			return false;
+		}
+		\XF::asVisitor($p->User, function () use ($p, $m, $yeni, $hash, $eski)
+		{
+			$e = \XF::service('XF:Post\Editor', $p);
+			$e->logEdit(false);
+			$e->setMessage(str_replace($m[0], $m[1] . $yeni . $m[3], $p->message), false);
+			$e->setAttachmentHash($hash);
+			$e->save();
+			$eski && $eski->delete();
+		});
+		return true;
+	}
+
 	public static function yayinla(string $tur = ''): int
 	{
 		$db = \XF::db();
@@ -115,6 +148,14 @@ class Bot
 				return 0;
 			}
 			$u['kisa'] = Urun::kisa($u);
+			try
+			{
+				Foto::bul($u);
+			}
+			catch (\Throwable $e)
+			{
+				\XF::logException($e, false, 'Tek Cihaz resmi: ');
+			}
 			$hash = md5(uniqid('tburun', true));
 			$ad = \XF::app()->router('public')->prepareStringForUrl($u['model'], true);
 			$id = Islem::ekleyici($k, $hash)(Kapak::ciz($u, Urun::renk($u), (int) $u['urun_id']), mb_substr($ad, 0, 80) . '-ozellikleri.webp');

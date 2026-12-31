@@ -163,14 +163,15 @@ class Urun
 		}
 		$u = self::ac($u);
 		$u['kisa'] = self::kisa($u);
-		$u['cizim'] = Cizim::svg($u, self::renk($u), true);
+		$u['cizim'] = Foto::html($u, true);
 		$u['kaynak'] = \XF::db()->fetchAll('SELECT adres, renk, surum, fiyat, stok FROM xf_tb_urun_kaynak WHERE urun_id = ? AND fiyat > 0 ORDER BY stok DESC, fiyat LIMIT 12', $u['urun_id']);
 		$u['adres'] = $u['kaynak'][0]['adres'] ?? '';
 		$ara = preg_replace('~[(),]+~', ' ', $u['model']);
 		$u['magaza'] = array_map(fn($x) => $x . rawurlencode(trim(preg_replace('~\s+~', ' ', $ara))), self::MAGAZA);
-		$u['rakip'] = array_map(fn($r) => $r + ['kars' => self::karsAdres([$u, $r])], self::rakip($u, 3));
+		$u['rakip'] = array_map(fn($r) => $r + ['kars' => self::karsAdres([$u, $r]), 'kisaAd' => trim(preg_replace(['~\s*\(.*$~', '~^(?:' . preg_quote($r['marka'], '~') . '|Samsung Galaxy|Xiaomi)\s+~i'], '', $r['model']))], self::rakip($u, 3));
 		$g = $u['gecmis'];
 		$u['dusuk'] = $g ? min(array_column($g, 1)) : 0;
+		$u['foto'] = Foto::dosya($u) !== '';
 		$u['cizgi'] = count($g) > 1 ? Cizim::gecmis($g) : '';
 		$u['ld'] = self::ld($u, $t);
 		return $u;
@@ -235,11 +236,11 @@ class Urun
 		{
 			return [];
 		}
-		$a = 'tburun:s2:' . $t . key($l) . count($l);
+		$a = 'tburun:s4:' . $t . key($l) . count($l);
 		$c = apcu_fetch($a);
 		if (!is_array($c))
 		{
-			$c = array_map(fn($u) => Cizim::svg($u, self::renk($u)), $l);
+			$c = array_map(fn($u) => Foto::html($u), $l);
 			apcu_store($a, $c, 3600);
 		}
 		foreach ($l AS $i => &$u)

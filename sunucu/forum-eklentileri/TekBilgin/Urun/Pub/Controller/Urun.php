@@ -2,7 +2,7 @@
 
 namespace TekBilgin\Urun\Pub\Controller;
 
-use TekBilgin\Urun\Cizim;
+use TekBilgin\Urun\Foto;
 use TekBilgin\Urun\Urun as Veri;
 use XF\Pub\Controller\AbstractController;
 
@@ -31,7 +31,7 @@ class Urun extends AbstractController
 		$l = array_slice($l, ($s - 1) * $n, $n, true);
 		foreach ($l AS &$u)
 		{
-			$u['cizim'] = Cizim::svg($u, Veri::renk($u));
+			$u['cizim'] = Foto::html($u);
 		}
 		$ad = $g['tur'] ? ['telefon' => 'Yeni Telefonlar', 'laptop' => 'Yeni Laptoplar', 'masaustu' => 'Yeni Masaüstü Bilgisayarlar'][$g['tur']] : 'Yeni Telefonlar ve Bilgisayarlar';
 		return $this->view('TekBilgin\Urun:Liste', 'tb_urun_liste', ['l' => $l, 'g' => $g, 'sec' => $sec, 'marka' => $marka, 'turler' => Veri::TUR, 'sirala' => self::SIRA, 'ad' => ($g['marka'] !== '' ? $g['marka'] . ' ' : '') . $ad, 'top' => $top, 'sayfa' => $s, 'adet' => $n,

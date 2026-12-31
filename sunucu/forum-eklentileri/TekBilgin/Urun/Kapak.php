@@ -32,7 +32,21 @@ class Kapak extends \TekBilgin\Bot\Gorsel
 			}
 			self::yaz($i, self::kisalt($yazi, $p, true, 415), $p, $x + 186, $yy + 142, [17, 24, 48], true);
 		}
-		$u['tur'] === 'telefon' ? self::telefon($i, $u, Cizim::hex($renk)) : self::makine($i, $u, Cizim::hex($renk));
+		$f = Foto::dosya($u);
+		if ($f !== '' && ($g = @imagecreatefromwebp($f)))
+		{
+			self::golge($i, 1450, 110, 2320, 1210, 60, 45);
+			self::yuvarlak($i, 1450, 110, 2320, 1210, 60, self::renk($i, [255, 255, 255]));
+			[$gw, $gh] = [imagesx($g), imagesy($g)];
+			$o = min(770 / $gw, 1000 / $gh, 3);
+			[$ww, $hh] = [(int) ($gw * $o), (int) ($gh * $o)];
+			imagealphablending($i, true);
+			imagecopyresampled($i, $g, 1885 - intdiv($ww, 2), 660 - intdiv($hh, 2), 0, 0, $ww, $hh, $gw, $gh);
+		}
+		else
+		{
+			$u['tur'] === 'telefon' ? self::telefon($i, $u, Cizim::hex($renk)) : self::makine($i, $u, Cizim::hex($renk));
+		}
 		self::imza($i, $w - 60, $h - 100, $a);
 		return self::kaydet($i, 1200, 700);
 	}

@@ -341,7 +341,7 @@ $1]]></replace>
   </modification>
   <modification type="public" template="node_list_category" modification_key="tb_bolum_baslik" description="[Tek Tema]" execution_order="1000" enabled="1" action="preg_replace">
     <find><![CDATA[#<h2 class="block-header">\s*(<a href="[^\n]*</a>)\s*(?:<xf:if is="\{\$node\.description\}">[^\n]*</xf:if>\s*)?</h2>\s*<div class="block-body">(.*?)</div>\s*</div>\s*</div>\s*</xf:macro>#s]]></find>
-    <replace><![CDATA[<xf:set var="$tbK" value="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}" />
+    <replace><![CDATA[<xf:set var="$tbK" value="{{ base_url('js/tekbilgin/bolum.svg?v=6') }}#k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23,94,105]) ? $node.node_id : 0 }}" />
 			<xf:set var="$tbA" value="{{ !property('tbDaralt') || tb_kat_acik($node.node_id) }}" />
 			<h2 class="block-header tbc"><xf:if is="property('tbKatSimge')"><svg class="tbc-b" aria-hidden="true"><use href="{$tbK}"></use></svg></xf:if>
 				<div class="block-header--left">$1<xf:if is="property('tbAciklama') && $node.description"><span class="block-desc">{$node.description|raw}</span></xf:if></div>

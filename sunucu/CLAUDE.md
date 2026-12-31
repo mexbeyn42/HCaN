@@ -265,3 +265,11 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - PDF başlıkları: Konu Botu kaynak 15 (`https://www.google.com/?terim`, 87 terim → 53) ve 16 (`?karsi`, 46 çift → 67), günde 2'şer; sırayla, forumda olan atlanır, başlık listedeki gibi kalır (`Motor::listeden`).
 - Yeni bölüm açarken: kategori kaydedildikten sonra `\XF::triggerRunOnce()` çalışmadan altına bölüm eklenemez.
 - Yedek: `~/bilgin-tasima/31aralik-cihaz-oncesi.json` (bölümler, vitrin, ayarlar).
+
+**(94)** 31 Aralık: Tek Cihaz 1.0.1, Tema 1.10.23.
+- Kullanıcı isteği: cihazlarda temsilî çizim yerine GERÇEK ürün resmi. `Foto.php` resmi yalnız üreticinin kendi sayfasından alır (`data/assets/tb_urun/<model>.webp` + `-k`), adı birebir tutmayan resim alınmaz, bulunamazsa çizim kalır. Yeni konu açılırken `Foto::bul` kendisi arar; resim sonradan gelirse `Foto::al(['model'=>…],[adres],[kes])` ardından `Bot::kapak(urun_id)`.
+- mi.com, msi.com, lenovo.com, acer.com botları 403 ile çeviriyor, AŞILMAZ; bu markalar çizimle duruyor. Casper Excalibur'un kasa modeli belli olmadığından fotoğraf konmadı.
+- Mağaza ve karşılaştırma düğmeleri telefonda da TEK SATIR (kullanıcı isteği).
+- Vivo, Tecno, General Mobile, Laptop, Masaüstü bölüm simgeleri öbürleriyle aynı gri tarzda (`forum-gorunum/gri/`); kategori başlıklarına `k94` ve `k105` simgeleri eklendi.
+- DERS: `.tbu-p` sınıfı karşılaştırma çubuğunundur; yeni sınıf adı vermeden önce less dosyasında ara.
+- Konuların eski metni: `~/bilgin-tasima/31aralik-cihaz-mesaj.json`.

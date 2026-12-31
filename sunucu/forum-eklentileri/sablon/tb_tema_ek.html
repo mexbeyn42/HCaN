@@ -1,5 +1,5 @@
 <xf:comment>Sonradan eklenen küçük parçalar</xf:comment>
-<xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=5') }}#{$ad}"></use></svg></xf:macro>
+<xf:macro id="ikon" arg-ad="!" arg-sinif="tbs"><svg class="{$sinif}" aria-hidden="true"><use href="{{ base_url('js/tekbilgin/bolum.svg?v=6') }}#{$ad}"></use></svg></xf:macro>
 <xf:macro id="konu" arg-t="!">
 <div class="tbk"><xf:avatar user="{$t.LastPoster}" defaultname="{$t.last_post_username}" size="s" notooltip="true" /><div class="tbk-m"><a href="{{ $xf.visitor.user_id ? link('threads/post', $t, {'post_id': $t.last_post_id}) : link('threads', $t) }}">{{ $t.prefix_id ? prefix('thread', $t) : '' }}{$t.title}</a><div class="tbk-b"><xf:username user="{$t.LastPoster}" defaultname="{$t.last_post_username}" rich="true" notooltip="true" /><i class="tbk-g" title="{{ phrase('views') }}">{$t.view_count|number_short}</i><i class="tbk-c" title="{{ phrase('replies') }}">{$t.reply_count|number_short}</i><time datetime="{{ date($t.last_post_date, 'c') }}">{{ date($t.last_post_date, 'd.m.Y') }} · {{ time($t.last_post_date, 'H:i') }}</time></div></div></div>
 </xf:macro>

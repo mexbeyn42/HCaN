@@ -2,7 +2,7 @@
 
 namespace TekBilgin\Urun\Pub\Controller;
 
-use TekBilgin\Urun\Cizim;
+use TekBilgin\Urun\Foto;
 use TekBilgin\Urun\Urun as Veri;
 use XF\Mvc\ParameterBag;
 use XF\Pub\Controller\AbstractController;
@@ -32,7 +32,7 @@ class Kars extends AbstractController
 		$l = [];
 		foreach (array_unique(array_filter(array_slice($m, 1))) AS $id)
 		{
-			isset($hepsi[$id]) && ($u = Veri::bir((int) $id)) && $l[] = $u + ['title' => $hepsi[$id]['title'], 'kisa' => $hepsi[$id]['kisa'], 'cizim' => Cizim::svg($u, Veri::renk($u), true)];
+			isset($hepsi[$id]) && ($u = Veri::bir((int) $id)) && $l[] = $u + ['title' => $hepsi[$id]['title'], 'kisa' => $hepsi[$id]['kisa'], 'cizim' => Foto::html($u, true)];
 		}
 		if (count($l) < 2 || ($l[0]['tur'] === 'telefon') !== (end($l)['tur'] === 'telefon'))
 		{
