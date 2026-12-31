@@ -45,11 +45,20 @@ s = re.sub(r'"/forum/js/tekbilgin/(gun|kisisel)\.js\?v=\w+"', r'''"{{ base_url('
 # Ön yükleme: yalnız forumun kendi klasörü; hesap, giriş ve yönetim adresleri dışında
 s, n = re.subn(r'\{href_matches:"/\*"\},\{not:\{href_matches:\[.*?\]\}\}', '''{href_matches:"{{ base_url('')|escape('js') }}*"},{not:{href_matches:["/*\\\\\\\\?(.+)","/*admin.php*","/*/log*","/*/attachments/*","/*/account/*","/*/data/*","/*/tb-*"]}}''', s); assert n == 1
 t['tb_kisisel.html'] = s
-s, n = re.subn(r'<a class="tba-o".*?</a>', '''<a class="tba-o" href="{{ link('index') }}"><xf:if is="property('publicLogoUrl')"><img src="{{ base_url(property('publicLogoUrl')) }}" height="44" alt="{$xf.options.boardTitle}" loading="lazy" /><xf:else />{$xf.options.boardTitle}</xf:if></a>''', t['tb_alt.html'], flags=re.S); assert n == 1
+s, n = re.subn(r'<a class="tba-o".*?</a>', '''<a class="tba-o" href="{{ link('index') }}"><xf:if is="property_variation('publicLogoUrl', 'default')"><img src="{{ base_url(property_variation('publicLogoUrl', 'default')) }}" height="44" alt="{$xf.options.boardTitle}" loading="lazy" /><xf:else />{$xf.options.boardTitle}</xf:if></a>''', t['tb_alt.html'], flags=re.S); assert n == 1
 t['tb_alt.html'] = s.replace('aria-label="Tek Bilgin {$x.ad}"', 'aria-label="{$x.ad}"')
 de('tb_tema.less', '/forum/js/tekbilgin/asistan.svg?v=3', "{{ base_url('js/tekbilgin/asistan.svg?v=3') }}")
 s = t['tb_govde.less']; s, n = re.subn(r'\n\.p-nav \.p-nav-smallLogo a\{position:relative;display:block;width:82px.*?(?=\n\n\.p-nav \.p-nav-menuTrigger\{)', '\n.p-nav .p-nav-smallLogo img{display:block;width:auto;height:30px;max-width:150px}', s, flags=re.S); assert n == 1
 s, n = re.subn(r'\.p-nav \.p-nav-smallLogo a\{width:74px;height:25px\}', '', s); assert n == 1; t['tb_govde.less'] = s
+# Özel gün süsü logoya göre yerleşir; yazı çıkarken alıcının logosu gizlenir. XenForo'nun beyaz yazılı hazır logosu açık zeminde koyu çizilir
+t['tb_govde.less'] += """
+.p-nav .p-nav-smallLogo a{position:relative;display:block}
+.p-nav .p-nav-smallLogo img[src*="xenforo-logo"],.tba-o img[src*="xenforo-logo"]{filter:brightness(0);opacity:.75}
+html[data-variation="alternate"] .p-nav .p-nav-smallLogo img[src*="xenforo-logo"],html[data-variation="alternate"] .tba-o img[src*="xenforo-logo"]{filter:brightness(0) invert(1)}
+"""
+t['tb_giris.less'] += '\n.tbu-bos + .block{display:none}\n'
+# İstatistik kutusu yan sütunda da durabilir (XenForo'nun hazır yeri orasıdır)
+t['tb_tema.less'] += '\n.p-body-sidebar .tbo-i{grid-template-columns:minmax(0,1fr);gap:8px}\n'
 de('tb_uye.html', 'title="Tek Bilgin yıldızı" aria-label="Tek Bilgin yıldızı"', 'title="Yönetim yıldızı" aria-label="Yönetim yıldızı"')
 s = t['tb_tema_ek.html'].replace('TekBilgin\\Kalkan\\Bolum', 'TekBilgin\\Tema\\Bolum'); t['tb_tema_ek.html'] = s
 for s in SAB: t[s] = t[s].replace('tbReklamGizli', 'tbReklamsiz')
@@ -91,7 +100,7 @@ with D('Tema/Listener.php') as d:
 		$templater->addFunction('tb_sira',''')
     d.t = d.t.replace('\\\\', '\\')
 with D('Tema/Seo.php') as d:
-    d.d("'name' => 'Tek Bilgin'", "'name' => $o->boardTitle"); d.r(r"\n\s*'logo' => \['@type'.*?\],", "\n\t\t\t\t'logo' => \\XF::app()->style()->getProperty('publicLogoUrl') ? ['@type' => 'ImageObject', 'url' => \\XF::canonicalizeUrl(\\XF::app()->style()->getProperty('publicLogoUrl'))] : null,".replace('\\', '\\'))
+    d.d("'name' => 'Tek Bilgin'", "'name' => $o->boardTitle"); d.r(r"\n\s*'logo' => \['@type'.*?\],", "\n\t\t\t\t'logo' => \\XF::app()->style()->getPropertyVariation('publicLogoUrl', 'default') ? ['@type' => 'ImageObject', 'url' => \\XF::canonicalizeUrl(\\XF::app()->style()->getPropertyVariation('publicLogoUrl', 'default'))] : null,".replace('\\', '\\'))
     d.t = d.t.replace('/forum/', '/'); d.d('#pars-organization', '#organization', 0)
 with D('Tema/Reklam.php') as d:
     d.d("$o->tekDlReklamMusteri ?? 'ca-pub-7173821337229444'", '$o->tbReklamKimlik'); d.d("$o->tbRkBirim ?? '6911996771'", '$o->tbRkBirim')
@@ -280,6 +289,56 @@ with D('Kalkan/_data/phrases.xml') as d: d.d('</phrases>', '  <phrase title="opt
 gard('Panel/Sunucu.php', 'public static function renderBolum($icerik, array $params, Templater $templater)', ' \'<div class="blockMessage blockMessage--error">Tek Sunucu Paneli için lisans anahtarı girilmemiş ya da geçersiz. Seçenekler, Tek Sunucu Paneli bölümünden girin.</div>\'')
 with D('Panel/_data/options.xml') as d: d.d('</options>', '  <option option_id="tbLisansPanel" edit_format="textbox" data_type="string" advanced="0">\n    <default_value></default_value>\n    <relation group_id="tbPanel" display_order="20"/>\n  </option>\n</options>')
 with D('Panel/_data/phrases.xml') as d: d.d('</phrases>', '  <phrase title="option.tbLisansPanel" version_id="1000070"><![CDATA[Lisans anahtarı]]></phrase>\n  <phrase title="option_explain.tbLisansPanel" version_id="1000070"><![CDATA[Satın alırken aldığınız, alan adınıza özel anahtarı buraya girin.]]></phrase>\n</phrases>')
+
+# ---- Boş forumda görülen eksikler (31 Aralık yerel kurulum denemesi)
+# Lisans yokken şablon fonksiyonları boş değer döndürür: forum sade çalışır, günlüğe hata yazılmaz
+BOS = {'tb_kat_acik': 'true', 'tb_kat_simge': '1', 'tb_okundu': '0', 'tek_tarama': 'null', 'tek_tur': "''"}
+BOS.update({x: "''" for x in 'tb_cerceve tb_satir tb_destek_mesaj tb_simge'.split()})
+BOS.update({x: 'false' for x in 'tb_yildiz tb_yildiz_veren tb_asistan_mi tb_asistan_sor tb_destek_mi tek_dosyali tek_reklam'.split()})
+AYNI = {'tb_sira': 0, 'tb_seo_konu': 0, 'tb_cevrim': 0, 'tb_yan': 1, 'tb_reklam': 1}  # verileni aynen döndürür (1: HTML)
+for f in glob.glob(G + '*/Listener.php'):
+    s = ok(f); a = f.split('/')[-2]; k = f'if (!\\TekBilgin\\{a}\\Lisans::acik()) {{ return; }}'
+    i = s.find('function sablon('); l = re.findall(r"addFunction\('(\w+)'", s) + (['tb_benzer', 'tb_komsu'] if a == 'Benzer' else [])
+    if i < 0 or not l or k not in s[i:i + 260]: continue
+    g = 'if (!\\TekBilgin\\%s\\Lisans::acik())\n\t\t{\n' % a
+    for x in l:
+        g += f"\t\t\t$templater->addFunction('{x}', " + (f"function ($t, &$escape, $x = '', ...$y) {{ {'$escape = false; ' if AYNI[x] else ''}return $x; }}" if x in AYNI else f"fn($t, &$escape, ...$y) => {BOS.get(x, '[]')}") + ');\n'
+    yz(f, s[:i] + s[i:].replace(k, g + '\t\t\treturn;\n\t\t}', 1))
+with D('Simge/Listener.php') as d: d.r(r'(function dugum\([^)]*\)\s*\{\n)\t\tif [^\n]*\n', r'\g<1>')  # sütun tanımı lisanssız da durur; yoksa bölüm sayfaları günlüğe yazar
+with D('Tema/Listener.php') as d:
+    # Servis dosyası forum kökünde yoksa XenForo'nunki kullanılır
+    d.r(r"(public static function sablon\([^)]*\)\s*\{\n)", r"\g<1>" + "\t\t$templater->addFunction('tb_servis', fn($t, &$escape) => is_file(\\XF::getRootDirectory() . '/tb-sw.js') ? 'tb-sw.js' : 'service_worker.js');\n".replace('\\', '\\\\'))
+with D('Tema/_data/template_modifications.xml') as d:
+    d.d("base_url('tb-sw.js')", "base_url(tb_servis())")
+    d.d('<div class="tbu-v">veya</div><div class="blocks-textJoiner">', '<xf:if is="$providers is not empty"><div class="tbu-v">veya</div></xf:if><div class="blocks-textJoiner{{ $providers is empty ? \' tbu-bos\' : \'\' }}">')
+j('Tema', JS + 'tb-sw.js')
+with D('Tema/Setup.php') as d:
+    d.d("	/** Üye alanları kalır", """	/** Arşivden kurulumda forum köküne dosya konmaz; servis dosyası burada kopyalanır (yazılamazsa XenForo'nunki kullanılır) */
+	protected function servis(): void
+	{
+		$k = \\XF::getRootDirectory();
+		if (is_file("$k/js/tekbilgin/tb-sw.js"))
+		{
+			@copy("$k/js/tekbilgin/tb-sw.js", "$k/tb-sw.js");
+		}
+	}
+
+	public function postInstall(array &$stateChanges)
+	{
+		$this->servis();
+	}
+
+	public function postUpgrade($previousVersion, array &$stateChanges)
+	{
+		$this->servis();
+	}
+
+	public function postUninstall()
+	{
+		@unlink(\\XF::getRootDirectory() . '/tb-sw.js');
+	}
+
+	/** Üye alanları kalır""")
 
 # ---- Denetim: bize ait hiçbir şey kalmamalı
 IZIN = re.compile(r'TekBilgin[\\/:\'"]|TekBilgin/|js/tekbilgin|tekbilgin/|Tek Bilgin: |dev_url|Tek Bilgin eklentileri|"Tek Bilgin"', re.I)

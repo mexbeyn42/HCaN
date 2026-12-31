@@ -49,7 +49,7 @@ function kur() {
 @keyframes tg-k{0%{opacity:0;transform:none}12%,80%{opacity:1}100%{opacity:0;transform:translate(5px,48px)}}@keyframes tg-u{0%{opacity:0;transform:none}15%,65%{opacity:1}100%{opacity:0;transform:translateY(-38px)}}
 .tg-t{position:absolute;inset:-1px -4px -1px 0;display:grid;align-content:center;font:700 ${Math.max(a1.length, a2.length) > 13 ? 9.5 : 11}px/14px Poppins,system-ui,sans-serif;text-align:center;letter-spacing:-.02em;white-space:nowrap;opacity:0;z-index:3;pointer-events:none;color:${renk || "#333"}}
 :is([data-variation=alternate],[data-theme=dark]) .tg-t{color:${renk ? `color-mix(in srgb,${renk} 55%,#fff)` : "#e6e6e6"}}
-.tg-a .tg-t{animation:tg-t 5s 1.500s}.p-nav .p-nav-smallLogo .tg-a.tg-a:before,.p-nav .p-nav-smallLogo .tg-a.tg-a:after{animation:tg-l 5s 1.500s}.tb-logo.tg-a>i{animation:tg-l 5s 1.500s}
+.tg-a .tg-t{animation:tg-t 5s 1.500s}.p-nav .p-nav-smallLogo .tg-a.tg-a:before,.p-nav .p-nav-smallLogo .tg-a.tg-a:after{animation:tg-l 5s 1.500s}.tb-logo.tg-a>i,.p-nav-smallLogo .tg-a img{animation:tg-l 5s 1.500s}
 @keyframes tg-t{0%,100%{opacity:0;transform:scale(.8)}10%,90%{opacity:1;transform:none}}@keyframes tg-l{10%,90%{opacity:0}}
 ${matem ? ".p-nav .p-nav-smallLogo a:before,.p-nav .p-nav-smallLogo a:after,.tb-logo>i{filter:grayscale(1)!important}" : ""}
 html[data-sus=yok] .tb-gun{display:none}</style>`);
