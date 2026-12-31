@@ -254,6 +254,33 @@ for a, x in ajo.items():
     if a in ('Panel', 'Kalkan'): x['require']['php-ext/apcu'] = ['*', 'PHP APCu eklentisi']
     x['icon'] = 'simge.png'; json.dump(x, open(f'{G}{a}/addon.json', 'w'), ensure_ascii=False, indent=4)
 
+# ---- Lisans kilidi: Kalkan, Download, Panel (yalnız satış paketinde; canlıya dokunulmaz)
+_ltpl = ok(K + '/lisans/sablon.php')
+LACIK = '7fa293272301f7d0474c53c3d9141881bc14c12753efd5161bb6e998dc2b6bbf'
+def lisans_yaz(a):
+    yz(G + f'{a}/Lisans.php', _ltpl.replace('__NS__', a).replace('__URUN__', a).replace('__AYAR__', 'tbLisans' + a).replace('__CID__', 'TekBilgin/' + a).replace('__ACIK__', LACIK))
+def gard(path, imza, ret=''):
+    y = G + path; t = ok(y); ns = path.split('/')[0]
+    g = f"\n\t\tif (!\\TekBilgin\\{ns}\\Lisans::acik()) {{ return{ret}; }}"
+    t2, n = re.subn(re.escape(imza) + r'(\s*\n\s*\{)', lambda m: imza + m.group(1) + g, t, count=1)
+    if n != 1: raise SystemExit('gard bulunamadi: ' + path + ' :: ' + imza)
+    yz(y, t2)
+for a in ('Download', 'Kalkan', 'Panel'): lisans_yaz(a)
+gard('Download/Listener.php', 'public static function sablon(\\XF\\Container $container, Templater &$templater)')
+gard('Download/Cron/Saatlik.php', 'public static function calis()')
+yeni('Download', 'tbLisansDownload', 'Lisans anahtarı', 'Satın alırken aldığınız, alan adınıza özel anahtarı buraya girin. Boşsa dosya kartları çalışmaz.')
+for act in ('actionIndex', 'actionAyar', 'actionKaydet', 'actionAdres'):
+    gard('Kalkan/Admin/Controller/Kalkan.php', 'public function ' + act + '()', " $this->error('Tek Kalkan için lisans anahtarı girilmemiş ya da geçersiz. Seçenekler, Tek Kalkan bölümünden anahtarınızı girin.')")
+gard('Kalkan/Captcha/Insan.php', 'public function renderInternal(Templater $templater)', " ''")
+gard('Kalkan/Captcha/Insan.php', 'public function isValid()', ' true')
+gard('Kalkan/Sikistir.php', 'public static function tamamla(\\XF\\App $app, \\XF\\Http\\Response &$response): void')
+yz(G + 'Kalkan/_data/options.xml', '<?xml version="1.0" encoding="utf-8"?>\n<options>\n  <option option_id="tbLisansKalkan" edit_format="textbox" data_type="string" advanced="0">\n    <default_value></default_value>\n    <relation group_id="tbKalkan" display_order="10"/>\n  </option>\n</options>\n')
+yz(G + 'Kalkan/_data/option_groups.xml', '<?xml version="1.0" encoding="utf-8"?>\n<option_groups>\n  <group group_id="tbKalkan" icon="fa-shield" display_order="5020" debug_only="0"/>\n</option_groups>\n')
+with D('Kalkan/_data/phrases.xml') as d: d.d('</phrases>', '  <phrase title="option.tbLisansKalkan" version_id="1"><![CDATA[Lisans anahtarı]]></phrase>\n  <phrase title="option_explain.tbLisansKalkan" version_id="1"><![CDATA[Satın alırken aldığınız, alan adınıza özel anahtarı buraya girin. Boşsa yönetim paneli ve koruma ayarları açılmaz.]]></phrase>\n  <phrase title="option_group.tbKalkan" version_id="1"><![CDATA[Tek Kalkan]]></phrase>\n  <phrase title="option_group_description.tbKalkan" version_id="1"><![CDATA[Lisans anahtarı ve koruma ayarları.]]></phrase>\n</phrases>')
+gard('Panel/Sunucu.php', 'public static function renderBolum($icerik, array $params, Templater $templater)', ' \'<div class="blockMessage blockMessage--error">Tek Sunucu Paneli için lisans anahtarı girilmemiş ya da geçersiz. Seçenekler, Tek Sunucu Paneli bölümünden girin.</div>\'')
+with D('Panel/_data/options.xml') as d: d.d('</options>', '  <option option_id="tbLisansPanel" edit_format="textbox" data_type="string" advanced="0">\n    <default_value></default_value>\n    <relation group_id="tbPanel" display_order="20"/>\n  </option>\n</options>')
+with D('Panel/_data/phrases.xml') as d: d.d('</phrases>', '  <phrase title="option.tbLisansPanel" version_id="1000070"><![CDATA[Lisans anahtarı]]></phrase>\n  <phrase title="option_explain.tbLisansPanel" version_id="1000070"><![CDATA[Satın alırken aldığınız, alan adınıza özel anahtarı buraya girin.]]></phrase>\n</phrases>')
+
 # ---- Denetim: bize ait hiçbir şey kalmamalı
 IZIN = re.compile(r'TekBilgin[\\/:\'"]|TekBilgin/|js/tekbilgin|tekbilgin/|Tek Bilgin: |dev_url|Tek Bilgin eklentileri|"Tek Bilgin"', re.I)
 kotu = 0
