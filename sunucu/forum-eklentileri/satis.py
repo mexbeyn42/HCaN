@@ -62,7 +62,7 @@ with D('Tema/_data/template_modifications.xml') as d:
     d.d('| Tek Bilgin<xf:else /><xf:title formatter="%s | Tek Bilgin" fallback="Tek Bilgin Forum: Android, Samsung Root, ROM ve TWRP"', '| {$xf.options.boardTitle}<xf:else /><xf:title formatter="%s | %s" fallback="{$xf.options.boardTitle}"')
     d.d('indirme bilgileri Tek Bilgin Forum’da.', 'indirme bilgileri.')
     d.r(r"tb_seo_ana\(\[.*?\]\)", 'tb_seo_ana([])'); d.t = d.t.replace('TekBilgin\\Kalkan\\Bolum', 'TekBilgin\\Tema\\Bolum')
-    d.d("k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23]) ? $node.node_id : 0 }}", 'k{{ tb_kat_simge($node.node_id) }}')
+    d.d("k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23,94,105]) ? $node.node_id : 0 }}", 'k{{ tb_kat_simge($node.node_id) }}')
 yz(G + 'Tema/Bolum.php', ok(KAY + '/Kalkan/Bolum.php').replace('namespace TekBilgin\\Kalkan;', 'namespace TekBilgin\\Tema;').replace("apcu_fetch('tbk:okuma2', $var)", "Bolum::al('okuma', $var)").replace("apcu_store('tbk:okuma2', $say, 3600)", "Bolum::koy('okuma', $say, 3600)").replace("apcu_fetch('tbk:cevrimici', $var)", "Bolum::al('cevrimici', $var)").replace("apcu_store('tbk:cevrimici', $n, 60)", "Bolum::koy('cevrimici', $n, 60)").rstrip().rstrip('}') + '''
 	/** APCu yoksa her sayfada bir kez sayılır; çalışır, yalnız biraz yavaş olur */
 	public static function al(string $ad, &$var)
@@ -138,6 +138,7 @@ with D('Bot/_data/options.xml') as d: d.ayar('tbKbYazar', ''); d.ayar('tbKbHaric
 with D('Tarih/_data/options.xml') as d: d.ayar('tbTrBolum', '1'); d.ayar('tbTrYazar', ''); d.ayar('tbTrAcik', '0')
 with D('Destek/_data/options.xml') as d: d.ayar('tbDsBolum', ''); d.ayar('tbDsAsistan', '0')
 with D('Bot/Oku.php') as d: d.d("'Mozilla/5.0 (compatible; TekBilginBot/1.0; +https://www.tkbilgin.com/forum/)'", "'Mozilla/5.0 (compatible; ForumBot/1.0; +' . \\XF::options()->boardUrl . ')'")
+with D('Urun/Oku.php') as d: d.d("'Mozilla/5.0 (compatible; TekBilginBot/1.0; +https://www.tkbilgin.com/)'", "'Mozilla/5.0 (compatible; ForumBot/1.0; +' . \\XF::options()->boardUrl . ')'")
 with D('Bot/Ara.php') as d: d.d('tkbilgin\\.com|', ''); d.d("$ev === '' ||", "$ev === '' || $ev === strtolower((string) " + ADR + ') ||')
 for f in ('Bot/Gorsel.php', 'Bot/Ekran.php'):
     with D(f) as d: d.t = d.t.replace("'www.tkbilgin.com'", '(string) ' + ADR).replace("'Tek Bilgin'", 'mb_substr((string) \\XF::options()->boardTitle, 0, 18)')
@@ -259,7 +260,7 @@ kotu = 0
 for f in glob.glob(G + '**/*', recursive=True) + [y for l in YER.values() for y, _ in l]:
     if not os.path.isfile(f) or not re.search(r'\.(php|xml|js|svg|html|less|json)$', f): continue
     for n, x in enumerate(ok(f).split('\n'), 1):
-        for m in re.finditer(r'ca-pub-\d+|\b\d{10}\b(?=")|tkbilgin|Tek ?Bilgin|bilgin\.|106291155|v2h3i0dsbs|/home/|/indir/|@gmail|AIza|sk-[a-z]|\bCaN\b|"/forum/|\'/forum/', x):
+        for m in re.finditer(r'ca-pub-\d+|\b\d{10}\b(?=")|tkbilgin|Tek ?Bilgin|bilgin\.|106291155|v2h3i0dsbs|/home/|/indir/|@gmail|AIza|sk-[a-z0-9]{20}|\bCaN\b|"/forum/|\'/forum/', x):
             c = x[max(0, m.start() - 30):m.end() + 40]
             if 'addon.json' in f or 'Marka.php' in f or IZIN.search(x[max(0, m.start() - 14):m.end() + 14]) or re.search(r'namespace|TekBilgin\\', c): continue
             kotu += 1; print('KALDI', f.replace(G, ''), n, c.strip()[:120])
