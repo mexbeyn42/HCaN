@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "model": "sonnet",
+  "effortLevel": "medium",
+  "autoCompactWindow": 100000,
+  "bashOutputMaxChars": 10000,
+  "skillListingMaxDescChars": 200,
+  "promptSuggestionEnabled": false,
+  "workflowSizeGuideline": "small",
+  "disabledMcpjsonServers": ["gemini"]
+}
