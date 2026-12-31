@@ -49,34 +49,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "hyperframes": {
-      "commit": "5f22c7d692a1ab2b87de4f9c2e947c8c8fa002ec",
-      "computedHash": "62fafc4b39e1a25c9b608f2309636e18bf195d7f636188656cd58df76b0d6284",
-      "skillPath": "skills/hyperframes/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github"
-    },
-    "hyperframes-cli": {
-      "commit": "5f22c7d692a1ab2b87de4f9c2e947c8c8fa002ec",
-      "computedHash": "adeed853cede07fbc7e42ff81d6d4b6360ba561a25e758c67318763e4f5c177e",
-      "skillPath": "skills/hyperframes-cli/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github"
-    },
-    "hyperframes-registry": {
-      "commit": "5f22c7d692a1ab2b87de4f9c2e947c8c8fa002ec",
-      "computedHash": "e42dc988157fc59f9ec9f0b0cc4b8e6b597519970b0c845ffa035920cbeda06a",
-      "skillPath": "skills/hyperframes-registry/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github"
-    },
-    "media-use": {
-      "commit": "5f22c7d692a1ab2b87de4f9c2e947c8c8fa002ec",
-      "computedHash": "fc01d10c1a5d31d9f238f2f9a939cf35e9be440954b024cdba34de395af10d3d",
-      "skillPath": "skills/media-use/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github"
-    },
     "performance": {
       "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
       "computedHash": "06902ebc4a8b91bfb8d1a99a03f186f0535b03d1a776ef751206104ef9b86c4c",
