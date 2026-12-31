@@ -136,6 +136,11 @@ class Bot
 			\XF::triggerRunOnce();
 			// Çeviri hakkı üyelerin ve rehberlerin konularına kalsın; İngilizcesi istenince hazırlanır
 			\XF::app()->jobManager()->cancelUniqueJob('tbDil' . $t->first_post_id);
+			// Asistan'ın günlük hakkı üyelerin sorularına kalsın: tanıtım konusu soru sayılmaz, altına yazılan sorular yine cevaplanır
+			if (\XF::isAddOnActive('TekBilgin/Asistan'))
+			{
+				$db->delete('xf_tb_asistan', "thread_id = ? AND tur = 'konu' AND durum = 'sirada'", $t->thread_id);
+			}
 			Urun::liste('', true);
 			return (int) $t->thread_id;
 		}
