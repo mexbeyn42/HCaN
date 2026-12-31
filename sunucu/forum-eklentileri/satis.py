@@ -58,6 +58,9 @@ html[data-variation="alternate"] .p-nav .p-nav-smallLogo img[src*="xenforo-logo"
 """
 t['tb_giris.less'] += '\n.tbu-bos + .block{display:none}\n'
 # İstatistik kutusu yan sütunda da durabilir (XenForo'nun hazır yeri orasıdır)
+# Az konulu forumda 900px tahmini yer ayırmak sayfayı zıplatır; üye adlarının dokunma alanı 24px olur
+t['tb_tema.less'], n = re.subn(r'content-visibility:\s*auto;\s*contain-intrinsic-size:\s*auto 900px', 'content-visibility:visible', t['tb_tema.less']); assert n == 1
+t['tb_tema.less'] += '\n.tbon-u .username{display:block;padding:6px 0}.tbk-b > .username{padding:6px 0;margin:-2px 0}.structItem-minor .tbl-u .username,.structItem-cell--latest > a{display:inline-block;padding:6px 0;margin:-2px 0;min-height:28px}.message-attribution .tbi-l a{display:inline-flex;align-items:center;justify-content:center;min-width:28px !important;min-height:28px !important}.bbCodeBlock-title{color:@xf-textColor}\n'
 t['tb_tema.less'] += '\n.p-body-sidebar .tbo-i{grid-template-columns:minmax(0,1fr);gap:8px}\n'
 de('tb_uye.html', 'title="Tek Bilgin yıldızı" aria-label="Tek Bilgin yıldızı"', 'title="Yönetim yıldızı" aria-label="Yönetim yıldızı"')
 s = t['tb_tema_ek.html'].replace('TekBilgin\\Kalkan\\Bolum', 'TekBilgin\\Tema\\Bolum'); t['tb_tema_ek.html'] = s
@@ -72,6 +75,12 @@ with D('Tema/_data/template_modifications.xml') as d:
     d.d('indirme bilgileri Tek Bilgin Forum’da.', 'indirme bilgileri.')
     d.r(r"tb_seo_ana\(\[.*?\]\)", 'tb_seo_ana([])'); d.t = d.t.replace('TekBilgin\\Kalkan\\Bolum', 'TekBilgin\\Tema\\Bolum')
     d.d("k{{ in_array($node.node_id, [1,10,26,29,33,68,14,79,18,5,40,23,94,105]) ? $node.node_id : 0 }}", 'k{{ tb_kat_simge($node.node_id) }}')
+with D('Tema/_data/template_modifications.xml') as d:  # üye unvanı başlık etiketi olmasın (erişilebilirlik)
+    d.d('</template_modifications>', '''  <modification type="public" template="message_macros" modification_key="tb_unvan_etiket" description="[Tek Tema]" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[tag="h5" class="message-userTitle"]]></find>
+    <replace><![CDATA[tag="div" class="message-userTitle"]]></replace>
+  </modification>
+</template_modifications>''')
 yz(G + 'Tema/Bolum.php', ok(KAY + '/Kalkan/Bolum.php').replace('namespace TekBilgin\\Kalkan;', 'namespace TekBilgin\\Tema;').replace("apcu_fetch('tbk:okuma2', $var)", "Bolum::al('okuma', $var)").replace("apcu_store('tbk:okuma2', $say, 3600)", "Bolum::koy('okuma', $say, 3600)").replace("apcu_fetch('tbk:cevrimici', $var)", "Bolum::al('cevrimici', $var)").replace("apcu_store('tbk:cevrimici', $n, 60)", "Bolum::koy('cevrimici', $n, 60)").rstrip().rstrip('}') + '''
 	/** APCu yoksa her sayfada bir kez sayılır; çalışır, yalnız biraz yavaş olur */
 	public static function al(string $ad, &$var)
