@@ -254,3 +254,14 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - **Blog veritabanı:** kaldırılmış eklenti ve temalardan kalan 1.654 ayar, 8.849 yazı bilgisi (beğenenlerin IP adresleri dahil), 585 kayıt silindi; yedek `~/bilgin-tasima/31aralik-blog-artik.json.gz`. `rank_math_description` durur.
 - Blog `.htaccess`: eski site haritası adresleri (`post-sitemap.xml` vb.) `sitemap.xml`'e 301.
 - Güvenlik denetimi: XenForo 13.825, WordPress ve LiteSpeed Cache dosyaları asıllarıyla aynı; zararlı kod ve yazılabilir dosya yok.
+
+**(93)** 31 Aralık: **Tek Cihaz 1.0.0** (`TekBilgin/Urun`, yap.sh kodu `R`) ve Bot 1.18.0.
+- Bölümler: 94 Yeni Mobil Cihazlar (95-104 markalar, 104 Diğer), 105 Yeni Bilgisayarlar (106 Laptop, 107 Masaüstü). Eşleme `tbUrBolum`. Konu Botu buralara yazmaz (`tbKbHaric`). Ana sayfada "Yeni Cihazlar" sekmesi Multimedya ile Mesajlar arasında.
+- `Urun\Bot` (10 dakikada bir, yapay zekâsız) Vatan Bilgisayar'ın ürün sayfalarını okur, günde 12 konu açar (09-23, `tbUrGunluk`), fiyatları yeniler. Vatan'da robots izinli; epey.com ve incehesap botları 403 ile çeviriyor, AŞILMAZ. Fotoğraf alınmaz, çizim bizimdir (`Cizim` SVG, `Kapak` 1200x700).
+- DERS: ilk dolumda ~5 dakikada 720 sayfa okununca Vatan bağlantıyı kesti. Bot turda en çok 3 sayfa okur; bağlantı kesilince 6 saat bekler (`registry tbUrun.bekle`). Toplu okuma YAPILMAZ.
+- Konu metni `Yazi.php`: her cümle ürünün verisinden ya da benzer fiyatlı cihazların ortancasından. Toplama bilgisayarlar işlemci + ekran kartına göre tek konu (aynı içerikli onlarca sayfa olmasın). Bu konular sosyal hesaplara gitmez, önden çevrilmez.
+- Sayfalar: `/forum/cihazlar/` (süzgeçli hâli noindex), `/forum/cihaz-karsilastir/<ad-ve-ad_1_2>/` (3 cihazlı noindex).
+- Harf çubuğu ve Türkçe alfabetik sıra: 53 ve 67 (`tbUrHarf`; `Harf.php`, `XF/Pub/Controller/ForumController.php`).
+- PDF başlıkları: Konu Botu kaynak 15 (`https://www.google.com/?terim`, 87 terim → 53) ve 16 (`?karsi`, 46 çift → 67), günde 2'şer; sırayla, forumda olan atlanır, başlık listedeki gibi kalır (`Motor::listeden`).
+- Yeni bölüm açarken: kategori kaydedildikten sonra `\XF::triggerRunOnce()` çalışmadan altına bölüm eklenemez.
+- Yedek: `~/bilgin-tasima/31aralik-cihaz-oncesi.json` (bölümler, vitrin, ayarlar).

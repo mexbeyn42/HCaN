@@ -348,6 +348,12 @@ class Islem
 			return ['asama' => 'atlandi', 'bilgi' => 'Uygun bulunmadı: ' . mb_substr((string) $c['neden'], 0, 300)];
 		}
 		$c['baslik'] = $rom ? $v['kaynak']['baslik'] : trim(strtr((string) $c['baslik'], ['**' => '', '`' => '']));
+		if ($lo = Motor::listeOnek((string) $is['adres']))
+		{
+			// Sözlük ve karşılaştırma başlığı alfabetik sırada durduğu için listedeki gibi kalır
+			$c['baslik'] = $is['kaynak_baslik'];
+			$c['onek'] = $lo;
+		}
 		if ($rom)
 		{
 			$o = Rom::ozet($rom);

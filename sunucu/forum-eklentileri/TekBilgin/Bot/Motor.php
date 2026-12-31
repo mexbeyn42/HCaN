@@ -24,9 +24,53 @@ class Motor
 		return (bool) preg_match('~^https?://(?:www\.)?google\.com(?:\.tr)?(?:[/?]|$)~i', $adres);
 	}
 
+	/** Verilen listeden sırayla: "terim" kaynağında satır "TWRP", "karsi" kaynağında "AMOLED | IPS LCD" biçimindedir. Forumda olan başlık atlanır. */
+	protected static function listeden(array $k, string $tur): array
+	{
+		$l = array_values(array_filter(array_map('trim', explode("\n", $k['altlink']))));
+		$aday = [];
+		foreach ($l AS $s)
+		{
+			$c = array_map('trim', explode('|', $s));
+			if ($tur === 'karsi' && count($c) !== 2)
+			{
+				continue;
+			}
+			$b = $tur === 'karsi' ? "$c[0] ve $c[1] Arasındaki Farklar" : "$s Nedir? Ne İşe Yarar?";
+			$aday[self::ADRES . 'search?q=' . rawurlencode($b) . '#' . $tur] = $b;
+		}
+		$oz = array_map('md5', array_combine(array_keys($aday), array_keys($aday)));
+		$aday = array_slice(array_diff_key($aday, array_intersect($oz, Islem::gorulen(array_values($oz)))), 0, 8, true);
+		if (!$aday)
+		{
+			return [null, 'Listedeki bütün başlıklar işlendi', 0];
+		}
+		$ayni = Islem::forumda($aday);
+		Islem::gor(array_values(array_intersect_key($oz, $ayni)));
+		if (Islem::$bakilamadi)
+		{
+			return [null, 'Forumla karşılaştırılamadı, birazdan yeniden bakılacak', 0];
+		}
+		foreach (array_diff_key($aday, $ayni) AS $a => $b)
+		{
+			return [['adres' => $a, 'baslik' => $b, 'wp' => 0], 'Çalışıyor', 0];
+		}
+		return [null, 'Sıradaki başlıklar forumda zaten var', 0];
+	}
+
+	/** Listeden gelen konunun ön eki: 6 Nedir?, 13 Farklar; listeden değilse 0 */
+	public static function listeOnek(string $adres): int
+	{
+		return self::mi($adres) && preg_match('~#(terim|karsi)$~', $adres, $m) ? ($m[1] === 'terim' ? 6 : 13) : 0;
+	}
+
 	/** @return array{0:?array,1:string,2:int} seçilen konu, durum yazısı, sıradaki sözün yeri */
 	public static function sec(array $k): array
 	{
+		if (preg_match('~[?&](terim|karsi)\b~', $k['adres'], $m))
+		{
+			return self::listeden($k, $m[1]);
+		}
 		$db = \XF::db();
 		$soz = $k['altlink'] === '' ? self::SOZ : explode("\n", $k['altlink']);
 		$sira = (int) $k['alt_sira'];
@@ -91,7 +135,9 @@ class Motor
 	{
 		// İki ayrı arama: konunun kendisi ve çevresindeki sorunlar
 		$l = [];
-		foreach ([$q, $q . ' sorun çözüm ayarlar'] AS $s)
+		$ek = preg_match('~ Nedir\? Ne İşe Yarar\?$~u', $q) ? ['Android ' . $q, 'Android ' . preg_replace('~ Nedir\?.*$~u', '', $q) . ' nasıl çalışır avantajları']
+			: (preg_match('~ Arasındaki Farklar$~u', $q) ? [$q, preg_replace('~ Arasındaki Farklar$~u', '', $q) . ' hangisi telefon karşılaştırma'] : [$q, $q . ' sorun çözüm ayarlar']);
+		foreach ($ek AS $s)
 		{
 			foreach (Hafiza::ara($s, '', 'bot', 0, 5, 5000) AS $x)
 			{

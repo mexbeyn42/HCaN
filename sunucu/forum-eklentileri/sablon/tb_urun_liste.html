@@ -1,0 +1,21 @@
+<xf:title page="{$sayfa}">{$ad}: Özellikler, Fiyatlar ve Karşılaştırma</xf:title>
+<xf:h1>{$ad}</xf:h1>
+<xf:description>{$ad} listesi: teknik özellikler, güncel Türkiye fiyatları ve yan yana karşılaştırma.</xf:description>
+<xf:macro id="metadata_macros::canonical_url" arg-canonicalUrl="{{ link('canonical:cihazlar', null, {'tur': $g.tur, 'marka': $g.marka, 'page': ($sayfa > 1 ? $sayfa : null)}) }}" />
+<xf:if is="!$dizin"><xf:head option="metaNoindex"><meta name="robots" content="noindex" /></xf:head></xf:if>
+<xf:css src="tb_urun.less" />
+<div class="block tbu-l"><div class="block-container">
+	<nav class="tbu-t" aria-label="Tür"><a href="{{ link('cihazlar') }}" class="{{ $g.tur ? '' : 'is-acik' }}">Hepsi</a><xf:foreach loop="$turler" key="$k" value="$t"><a href="{{ link('cihazlar', null, {'tur': $k}) }}" class="{{ $g.tur == $k ? 'is-acik' : '' }}">{$t}</a></xf:foreach></nav>
+	<form class="tbu-q" action="{{ link('cihazlar') }}" method="get"><xf:if is="$sec"><input type="hidden" name="sec" value="{$g.sec}" /><xf:elseif is="$g.tur" /><input type="hidden" name="tur" value="{$g.tur}" /></xf:if>
+		<label>Marka<select name="marka" class="input"><option value="">Hepsi</option><xf:foreach loop="$marka" key="$m" value="$n"><option value="{$m}"{{ $g.marka == $m ? ' selected' : '' }}>{$m} ({$n})</option></xf:foreach></select></label>
+		<label>En çok fiyat (TL)<input class="input" type="number" name="en" min="0" step="1000" inputmode="numeric" value="{{ $g.en ? $g.en : '' }}" /></label>
+		<label>Sırala<select name="sirala" class="input"><xf:foreach loop="$sirala" key="$k" value="$t"><option value="{$k}"{{ $g.sirala == $k ? ' selected' : '' }}>{$t}</option></xf:foreach></select></label>
+		<button type="submit" class="button button--primary">Göster</button></form>
+	<xf:if is="$sec"><p class="tbu-n"><b>{$sec.model}</b> ile karşılaştırılacak bir ya da iki cihaz işaretleyin.</p></xf:if>
+	<xf:if is="$l is not empty">
+	<form action="{{ link('cihaz-karsilastir') }}" method="get"><xf:if is="$sec"><input type="hidden" name="c[]" value="{$sec.urun_id}" /></xf:if>
+		<ul class="tbu-w"><xf:foreach loop="$l" value="$u"><li><a href="{{ link('threads', {'thread_id': $u.thread_id, 'title': $u.title}) }}">{$u.cizim|raw}<b>{$u.model}</b></a><span class="tbu-y">{$u.kisa.0.1} · {$u.kisa.1.1} · {$u.kisa.2.1}</span><strong>{{ $u.stok ? number($u.fiyat) . ' TL' : 'Stokta yok' }}</strong><xf:if is="!$sec OR $sec.urun_id != $u.urun_id"><label><input type="checkbox" name="c[]" value="{$u.urun_id}" /> Karşılaştır</label></xf:if></li></xf:foreach></ul>
+		<div class="tbu-p"><button type="submit" class="button button--primary">Seçilenleri karşılaştır</button><small>Aynı türden 2 ya da 3 cihaz seçin.</small></div></form>
+	<xf:else /><div class="blockMessage">Bu seçime uyan cihaz yok. Fiyatı ya da markayı değiştirin.</div></xf:if>
+</div>
+<xf:pagenav page="{$sayfa}" perpage="{$adet}" total="{$top}" link="cihazlar" params="{$suz}" wrapperclass="block-outer block-outer--after" /></div>

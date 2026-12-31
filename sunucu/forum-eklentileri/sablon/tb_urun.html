@@ -1,0 +1,23 @@
+<xf:macro id="harf" arg-forum="!" arg-filtre="{{ [] }}"><xf:set var="$h" value="{{ tb_urun_harf($forum.node_id) }}" />
+<xf:if is="$h is not empty"><xf:css src="tb_urun.less" /><nav class="tbu-h" aria-label="Alfabetik sıralama"><a href="{{ link('forums', $forum) }}" class="{{ (!$filtre.harf && $filtre.harf !== '0') ? 'is-acik' : '' }}">Tümü</a><xf:foreach loop="$h" key="$k" value="$n"><xf:set var="$a" value="{{ $k == '#' ? '0' : $k }}" /><xf:if is="$n"><a href="{{ link('forums', $forum, {'harf': $a}) }}" title="{{ $k == '#' ? 'Rakam ya da işaretle' : $k . ' harfiyle' }} başlayan {$n} konu" class="{{ $filtre.harf === $a ? 'is-acik' : '' }}">{{ $k == '#' ? '0-9' : $k }}</a><xf:else /><span>{{ $k == '#' ? '0-9' : $k }}</span></xf:if></xf:foreach></nav></xf:if></xf:macro>
+
+<xf:macro id="serit" arg-bolum="!"><xf:set var="$s" value="{{ tb_urun_serit($bolum) }}" />
+<xf:if is="$s is not empty"><xf:css src="tb_urun.less" />
+<section class="block tbu-s" aria-label="{{ $s.tur == 'telefon' ? 'Yeni telefonlar' : 'Yeni bilgisayarlar' }}"><div class="block-container">
+	<h3 class="block-header"><span>{{ $s.tur == 'telefon' ? 'Yeni telefonlar' : 'Yeni bilgisayarlar' }}</span><a href="{{ link('cihazlar', null, $s.tur == 'telefon' ? {'tur': 'telefon'} : {}) }}">Tümü ve karşılaştırma</a></h3>
+	<div class="tbu-k"><div class="tbu-b" style="--sn:{$s.sure}s"><xf:foreach loop="[0, 1]" value="$t"><ul{{ $t ? ' aria-hidden="true"' : '' }}><xf:foreach loop="$s.l" value="$u"><li><a href="{{ link('threads', {'thread_id': $u.thread_id, 'title': $u.title}) }}"{{ $t ? ' tabindex="-1"' : '' }}>{$u.cizim|raw}<b>{$u.kisaAd}</b><small><xf:if is="$u.stok">{$u.fiyat|number} TL<xf:else />Stokta yok</xf:if></small></a></li></xf:foreach></ul></xf:foreach></div></div>
+</div></section></xf:if></xf:macro>
+
+<xf:macro id="kisa" arg-l="!"><ul class="tbu-o"><xf:foreach loop="$l" value="$x"><li><small>{$x.2}</small><b>{$x.1}</b></li></xf:foreach></ul></xf:macro>
+
+<xf:macro id="kart" arg-konu="!"><xf:set var="$u" value="{{ tb_urun_kart($konu) }}" />
+<xf:if is="$u is not empty"><xf:css src="tb_urun.less" />
+<section class="block tbu-c" aria-label="{$u.model}"><div class="block-container">
+	<div class="tbu-r"><figure>{$u.cizim|raw}<figcaption>Temsilî çizim</figcaption></figure>
+		<div class="tbu-g"><h2>{$u.model}</h2><xf:macro id="kisa" arg-l="{$u.kisa}" />
+		<p class="tbu-f"><xf:if is="$u.stok"><b>{$u.fiyat|number} TL</b><small>{{ $u.tur == 'telefon' ? 'En ucuz seçenek, ' : '' }}Vatan Bilgisayar, <xf:date time="{$u.fiyat_tarih}" format="d.m.Y" /></small><xf:else /><b>Stokta yok</b><small>Son görülen fiyat {$u.fiyat|number} TL</small></xf:if></p></div></div>
+	<div class="tbu-m"><xf:if is="$u.adres"><a class="is-ana" href="{$u.adres}" target="_blank" rel="nofollow noopener">Vatan’da gör</a></xf:if><xf:foreach loop="$u.magaza" key="$ad" value="$a"><a href="{$a}" target="_blank" rel="nofollow noopener">{$ad}’da ara</a></xf:foreach></div>
+	<xf:if is="count($u.kaynak) > 1"><details class="tbu-d"><summary>Renk ve bellek seçenekleri ({{ count($u.kaynak) }})</summary><ul><xf:foreach loop="$u.kaynak" value="$k"><li><a href="{$k.adres}" target="_blank" rel="nofollow noopener">{{ $k.surum ? $k.surum : 'Standart' }}{{ $k.renk ? ' · ' . $k.renk : '' }}</a><span>{{ $k.stok ? number($k.fiyat) . ' TL' : 'Stokta yok' }}</span></li></xf:foreach></ul></details></xf:if>
+	<xf:if is="$u.cizgi"><details class="tbu-d"><summary>Fiyat geçmişi (en düşük {$u.dusuk|number} TL)</summary><div class="tbu-z">{$u.cizgi|raw}</div></details></xf:if>
+	<xf:if is="$u.rakip is not empty"><div class="tbu-v"><h3>Karşılaştır</h3><xf:foreach loop="$u.rakip" value="$r"><a href="{{ link('cihaz-karsilastir', {'cift': $r.kars}) }}">{$r.model} ile</a></xf:foreach><a href="{{ link('cihazlar', null, {'sec': $u.urun_id}) }}">Başka cihaz seç</a></div></xf:if>
+</div><script type="application/ld+json">{$u.ld|raw}</script></section></xf:if></xf:macro>

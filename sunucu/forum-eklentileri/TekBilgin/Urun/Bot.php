@@ -1,0 +1,144 @@
+<?php
+
+namespace TekBilgin\Urun;
+
+use TekBilgin\Bot\Islem;
+
+/** Cihaz botu: 10 dakikada bir birkaç sayfa okur, fiyatları yeniler ve sırası gelen cihazın konusunu açar. Yapay zekâ kullanmaz. */
+class Bot
+{
+	const PAY = ['telefon' => 3, 'laptop' => 2, 'masaustu' => 1];
+
+	public static function calis(): void
+	{
+		$o = \XF::options();
+		if (empty($o->tbUrAcik) || !Urun::bolumler() || !apcu_add('tburun:kilit', 1, 240))
+		{
+			return;
+		}
+		try
+		{
+			$r = \XF::registry()->get('tbUrun') ?: [];
+			if (($r['harita'] ?? 0) < \XF::$time - 86400)
+			{
+				$r['yeni'] = Oku::harita();
+				$r['harita'] = $r['yeni'] < 0 ? \XF::$time - 82800 : \XF::$time;
+				\XF::registry()->set('tbUrun', $r);
+			}
+			else
+			{
+				($r['bekle'] ?? 0) < \XF::$time && self::oku(3);
+			}
+			self::sirasiMi() && self::yayinla();
+		}
+		catch (\Throwable $e)
+		{
+			\XF::logException($e, false, 'Tek Cihaz: ');
+		}
+		apcu_delete('tburun:kilit');
+	}
+
+	/** Önce hiç okunmamış adresler, sonra yayındaki cihazların bir günü geçen fiyatları, en son sırada bekleyenler */
+	public static function oku(int $adet): array
+	{
+		$db = \XF::db();
+		$t = \XF::$time;
+		$l = $db->fetchAll('SELECT * FROM xf_tb_urun_kaynak WHERE bakis = 0 ORDER BY kaynak_id LIMIT ' . $adet);
+		$kalan = $adet - count($l);
+		$kalan && $l = array_merge($l, $db->fetchAll("SELECT k.* FROM xf_tb_urun_kaynak k INNER JOIN xf_tb_urun u ON u.urun_id = k.urun_id AND u.durum = 'yayinda' WHERE k.bakis < ? AND k.hata < 5 ORDER BY k.bakis LIMIT " . $kalan, $t - 86400));
+		$kalan = $adet - count($l);
+		$kalan && $l = array_merge($l, $db->fetchAll('SELECT * FROM xf_tb_urun_kaynak WHERE bakis > 0 AND bakis < ? AND hata < 5 AND kaynak_id NOT IN (' . implode(',', array_merge([0], array_column($l, 'kaynak_id'))) . ') ORDER BY bakis LIMIT ' . $kalan, $t - 5 * 86400));
+		$r = [];
+		if ($l)
+		{
+			$s = Oku::al(array_column($l, 'adres'));
+			foreach ($l AS $k)
+			{
+				[$kod, $h] = $s[$k['adres']];
+				// Mağazaya ulaşılamadıysa kayıt bozulmaz, bir sonraki turda yeniden bakılır
+				if ($kod === 0 || $kod === 403 || $kod === 429 || $kod >= 500)
+				{
+					// Mağaza bağlantıyı kesmişse altı saat hiç istek gönderilmez
+					$g = \XF::registry()->get('tbUrun') ?: [];
+					$g['bekle'] = $t + 21600;
+					\XF::registry()->set('tbUrun', $g);
+					$r[$k['adres']] = -$kod;
+					continue;
+				}
+				$r[$k['adres']] = Urun::kaydet($k, $kod === 200 ? Oku::coz($h, $k['tur']) : null);
+			}
+		}
+		return $r;
+	}
+
+	/** Günün konuları 09.00 ile 23.00 arasına eşit dağılır */
+	public static function sirasiMi(): bool
+	{
+		$n = (int) \XF::options()->tbUrGunluk;
+		$g = (new \DateTime('today', new \DateTimeZone('Europe/Istanbul')))->getTimestamp();
+		$gecen = (\XF::$time - $g - 9 * 3600) / (14 * 3600);
+		return $n > 0 && $gecen >= 0 && (int) \XF::db()->fetchOne('SELECT COUNT(*) FROM xf_tb_urun WHERE yayin >= ?', $g) < min($n, floor($gecen * $n) + 1);
+	}
+
+	/** Sıradaki cihaz: payına göre geride kalan tür, o türde en az konusu olan marka, o markanın en yeni modeli */
+	public static function aday(string $tur = ''): ?array
+	{
+		$db = \XF::db();
+		$say = $db->fetchPairs("SELECT tur, COUNT(*) FROM xf_tb_urun WHERE durum = 'yayinda' GROUP BY tur");
+		$bek = $db->fetchPairs("SELECT tur, COUNT(*) FROM xf_tb_urun WHERE durum = 'sira' AND stok = 1 GROUP BY tur");
+		$l = array_filter(self::PAY, fn($t) => isset($bek[$t]) && ($tur === '' || $t === $tur), ARRAY_FILTER_USE_KEY);
+		uksort($l, fn($a, $b) => ($say[$a] ?? 0) / $l[$a] <=> ($say[$b] ?? 0) / $l[$b]);
+		$tur = (string) key($l);
+		$x = $tur === '' ? null : $db->fetchRow("SELECT u.urun_id FROM xf_tb_urun u LEFT JOIN (SELECT marka, COUNT(*) n FROM xf_tb_urun WHERE durum = 'yayinda' AND tur = ? GROUP BY marka) m ON m.marka = u.marka
+			WHERE u.durum = 'sira' AND u.stok = 1 AND u.tur = ? ORDER BY IFNULL(m.n, 0), u.sku DESC LIMIT 1", [$tur, $tur]);
+		return $x ? Urun::bir((int) $x['urun_id']) : null;
+	}
+
+	/** @return int açılan konu; konu açılmadıysa 0 */
+	public static function yayinla(string $tur = ''): int
+	{
+		$db = \XF::db();
+		for ($n = 0; $n < 4 && ($u = self::aday($tur)); $n++)
+		{
+			$y = new Yazi($u);
+			$b = $y->baslik();
+			// Aynı cihazın konusu bir üye ya da eski konu olarak açılmışsa yenisi açılmaz
+			if ($v = $db->fetchOne("SELECT thread_id FROM xf_thread WHERE title = ? AND discussion_state = 'visible'", $b))
+			{
+				$db->update('xf_tb_urun', ['durum' => 'atlandi'], 'urun_id = ?', $u['urun_id']);
+				continue;
+			}
+			$f = \XF::em()->find('XF:Forum', Urun::bolumBul($u['tur'], $u['marka']));
+			$k = Islem::yazarKullanici();
+			if (!$f || !$k)
+			{
+				return 0;
+			}
+			$u['kisa'] = Urun::kisa($u);
+			$hash = md5(uniqid('tburun', true));
+			$ad = \XF::app()->router('public')->prepareStringForUrl($u['model'], true);
+			$id = Islem::ekleyici($k, $hash)(Kapak::ciz($u, Urun::renk($u), (int) $u['urun_id']), mb_substr($ad, 0, 80) . '-ozellikleri.webp');
+			$m = $y->metin("[ATTACH=full alt=\"" . $u['model'] . " özellikleri ve fiyatı\"]{$id}[/ATTACH]");
+			$kisa = preg_replace('~\s*\(.*$~', '', $u['model']);
+			// Günde onlarca cihaz konusu sosyal hesaplara yağmasın
+			$o = \XF::options();
+			$p = $o->tbKbPaylas ?? null;
+			$o->tbKbPaylas = false;
+			try
+			{
+				$t = Islem::konuAc($f, $k, $b, $m, 0, $hash, [$kisa . ' özellikleri', $kisa . ' fiyatı', $kisa . ' inceleme', $u['tur'] === 'telefon' ? $kisa . ' batarya' : $kisa . ' ekran kartı']);
+			}
+			finally
+			{
+				$o->tbKbPaylas = $p;
+			}
+			$db->update('xf_tb_urun', ['thread_id' => $t->thread_id, 'durum' => 'yayinda', 'yayin' => \XF::$time], 'urun_id = ?', $u['urun_id']);
+			\XF::triggerRunOnce();
+			// Çeviri hakkı üyelerin ve rehberlerin konularına kalsın; İngilizcesi istenince hazırlanır
+			\XF::app()->jobManager()->cancelUniqueJob('tbDil' . $t->first_post_id);
+			Urun::liste('', true);
+			return (int) $t->thread_id;
+		}
+		return 0;
+	}
+}
