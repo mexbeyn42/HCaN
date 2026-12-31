@@ -14,16 +14,17 @@ class Hazirla extends AbstractJob
 	{
 		$id = (int) $this->data['id'];
 		$p = \XF::em()->find('XF:Post', $id, ['Thread', 'Thread.User', 'Thread.Forum']);
-		$gun = (int) \XF::db()->fetchOne('SELECT COUNT(*) FROM xf_tb_dil WHERE tarih >= ?', time() - 86400);
 		// Aynı kilit: o sırada English'e basan kişi ikinci bir çeviri başlatmaz, bunu bekler
-		if ($p && Listener::uygun($p) && $gun < max(1, (int) (\XF::options()->tbDlGunluk ?? 200)) && apcu_add("tbdil:$id", 1, 60))
+		if ($p && Listener::uygun($p) && Cevir::gunluk() < max(1, (int) (\XF::options()->tbDlGunluk ?? 200)) && apcu_add("tbdil:$id", 1, 90))
 		{
 			try
 			{
+				Cevir::$arka = true;
 				Cevir::yap($p);
 			}
 			finally
 			{
+				Cevir::$arka = false;
 				apcu_delete("tbdil:$id");
 			}
 		}

@@ -460,10 +460,10 @@ E['Tarih'] = dict(ad='Tek Tarihte Bugün', ac='Her gün o günün tarihini anlat
     ('tbTrYazar', 'username', 'string', 'CaN', '', 'Konuyu açan üye', ''),
     ('tbTrBar', 'onoff', 'boolean', '1', '', 'Ana sayfada bar göstersin', 'Tıklayınca günün konusu açılır.'),
     ('tbTrYer', 'radio', 'string', 'ekmek_ust', 'ekmek_ust=Sayfanın üstünde, konu listesinin altında\nekmek_alt=Başlığın üstünde\nicerik_ust=İçeriğin üstünde\nicerik_alt=İçeriğin altında', 'Bar nerede çıksın', 'Vitrin ile aynı yer seçilirse bar vitrinin altında durur.')])
-E['Dil'] = dict(ad='Tek Dil', ac='Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi ilk istendiğinde Gemini ile bir kez çevrilir, kaydedilir ve sonra hazır gelir. Konu Botu ile aynı anahtarı kullanır.', simge='fa-language', renk=('languages', '#1d4ed8'),
-  dinle2=[('entity_post_save', 'mesaj', 'XF\\Entity\\Post')], sab=['tb_dil.html', 'tb_dil.less'], cron=('tbDil', 'TekBilgin\\Dil\\Cron', 'saat', 41), rota=[('public', 'tb-dil', '', 'TekBilgin\\Dil:Dil', '')],
+E['Dil'] = dict(ad='Tek Dil', ac='Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi konu açılınca ücretsiz yapay zekâ servisleriyle çevrilir, kaydedilir ve hazır gelir. Konu Botu\'na girilen anahtarları kullanır.', simge='fa-language', renk=('languages', '#1d4ed8'),
+  dinle2=[('entity_post_save', 'mesaj', 'XF\\Entity\\Post')], sab=['tb_dil.html', 'tb_dil.less'], cron=('tbDil', 'TekBilgin\\Dil\\Cron', 'saat', [6, 16, 26, 36, 46, 56]), rota=[('public', 'tb-dil', '', 'TekBilgin\\Dil:Dil', '')],
   deg=[deg('tb_dil_sekme', 'post_macros', '#<xf:macro id="post_user_content" arg-post="\\{\\$post\\}" arg-thread="\\{\\$thread\\}" />#', '<xf:if is="$post.isFirstPost()"><xf:macro id="tb_dil::sekme" arg-post="{$post}" /></xf:if>\n$0', 'preg_replace', 1000)],
-  ayar=[('tbDlModel', 'textbox', 'string', 'gemini-3.5-flash-lite, gemini-3.5-flash', '', 'Çeviri modelleri', 'Virgülle ayrılır. Biri yanıt vermezse sıradaki denenir.'),
+  ayar=[('tbDlModel', 'textbox', 'string', 'groq:openai/gpt-oss-20b, gemini-3.5-flash-lite, gemini-3.1-flash-lite, groq:qwen/qwen3.8-27b, gemma-4-31b-it, openrouter:particle-ai/particle-1:free, openrouter:z-ai/glm-5.3:free', '', 'Çeviri modelleri', 'Virgülle ayrılır. Biri dolunca kalan satırlar sıradakine geçer; hepsi ücretsizdir. OpenRouter modeli :free ile bitmelidir.'),
     ('tbDlOto', 'onoff', 'boolean', '1', '', 'Yurt dışından gelene İngilizce açılsın', 'Türkiye, Kıbrıs, Azerbaycan, Kazakistan, Kırgızistan, Özbekistan ve Türkmenistan ile cihaz dili Türkçe olanlarda Türkçe açılır. Botlara her zaman Türkçe gösterilir. Ziyaretçinin seçtiği dil hatırlanır.'),
     ('tbDlGunluk', 'spinbox', 'positive_integer', '200', 'min=1\nmax=5000', 'Günde en çok kaç konu çevrilsin', 'Hazır çeviriler bu sınıra girmez.'),
     ('tbDlOnce', 'spinbox', 'positive_integer', '1', 'min=0\nmax=5', 'Saatte kaç konu önceden hazırlansın', 'En çok okunan konulardan başlanır. Yeni ve düzenlenen konular ayrıca hemen hazırlanır. 0 yazılırsa yalnız istenen konular çevrilir.')])
@@ -514,7 +514,7 @@ E['Destek'] = dict(ad='Tek Destek', ac='Destek bölümleri için Sorun, Destek, 
 # 0 yazılabilen sayı: XenForo positive_integer türünde 0'ı 1 yapar
 for e in E.values(): e['ayar'] = [(i, b, 'unsigned_integer' if t == 'positive_integer' and 'min=0' in p else t, d, p, ad, ac) for i, b, t, d, p, ad, ac in e.get('ayar', [])]
 # yeni sürümü çıkan eklentiler; öbürleri 1.3.0
-SURUM = {'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102170, '1.10.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1170070, '1.17.0'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1010070, '1.1.0'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
+SURUM = {'Tarih': (1010570, '1.1.5'), 'Onek': (1040170, '1.4.1'), 'Vitrin': (1070670, '1.7.6'), 'Destek': (1020370, '1.2.3'), 'Tema': (1102170, '1.10.21'), 'Simge': (1030170, '1.3.1'), 'Rozet': (1040170, '1.4.1'), 'Benzer': (1050270, '1.5.2'), 'Etiket': (1040070, '1.4.0'), 'Bot': (1170070, '1.17.0'), 'Backlink': (1010270, '1.1.2'), 'Dil': (1020170, '1.2.1'), 'Asistan': (1081570, '1.9.5'), 'Baglanti': (1030370, '1.3.3')}
 DENET = {'tbYildizVeren': ' validation_class="TekBilgin\\Tema\\Uye" validation_method="ayarDenetle"'}
 for a, e in E.items():
     y = f'{K}/TekBilgin/{a}/'; no, ys = SURUM.get(a, (1030070, '1.3.0')); surum = f'version_id="{no}" version_string="{ys}"'; os.makedirs(y + '_data', exist_ok=True)

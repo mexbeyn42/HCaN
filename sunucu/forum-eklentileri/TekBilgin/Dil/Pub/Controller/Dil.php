@@ -21,6 +21,7 @@ class Dil extends AbstractController
 		[$v, $guncel] = Cevir::kayit($p);
 		if (!$guncel)
 		{
+			$v = empty($v['y']) ? $v : null;
 			$d = $this->yeni($p);
 			if (is_string($d))
 			{
@@ -40,20 +41,19 @@ class Dil extends AbstractController
 	/** Sunucu yorulmasın: aynı konu iki kez, aynı anda üçten çok konu çevrilmez; kişi ve gün sınırı vardır */
 	protected function yeni($p)
 	{
-		$db = $this->app->db();
-		if ((int) $db->fetchOne('SELECT COUNT(*) FROM xf_tb_dil WHERE tarih >= ?', \XF::$time - 86400) >= max(1, (int) ($this->options()->tbDlGunluk ?? 200)))
+		if (Cevir::gunluk() >= max(1, (int) ($this->options()->tbDlGunluk ?? 200)))
 		{
 			return 'dolu';
 		}
 		$k = 'tbdil:' . $p->post_id;
-		if (!apcu_add($k, 1, 60))
+		if (!apcu_add($k, 1, 90))
 		{
 			return 'bekle';
 		}
 		$yer = null;
 		for ($i = 0; $i < 3 && $yer === null; $i++)
 		{
-			$yer = apcu_add("tbdil:yer$i", 1, 60) ? "tbdil:yer$i" : null;
+			$yer = apcu_add("tbdil:yer$i", 1, 90) ? "tbdil:yer$i" : null;
 		}
 		try
 		{

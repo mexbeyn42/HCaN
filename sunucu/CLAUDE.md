@@ -241,3 +241,8 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - Blog: kullanılmayan 1.004 ortam kaydı yedeksiz silindi (kullanıcı isteği). Yazılarda görünen bazı resimlerin aslı eskiden beri kayıptı; 32'si yanındaki `.webp` kopyasından yeniden üretildi. `.webp` yan dosyaları "artık" sanılıp silinmez, önce asıl dosya var mı bakılır.
 - 9 eski yazı (2586, 2808, 2810, 7398, 7436, 8180, 8614, 9821, 22442) baştan yazıldı, adresleri aynı, tarihleri yenilendi. İndirmeler resmî adrese gider: Magisk ve Frija GitHub, ADB Google, TWRP kendi sitesi. Odin forum konusundan. Eski hâlleri `~/bilgin-tasima/30aralik-blog-9yazi.json`.
 - `[pars_download]` satırlarının arasında boş satır olmalı, yoksa kutular arasında fazladan boşluk çıkar.
+
+**(91)** 31 Aralık: Tek Dil 1.2.1. Çeviri yalnız Gemini'ye bağlıydı; bot günde 40 konuya çıkınca günlük hak bitti, yeni konular çevrilmedi ve başarısız olan bir daha denenmiyordu.
+- Sıra `Cevir::SIRA`: önce Groq `gpt-oss-20b` (botlar az kullanır), sonra Gemini lite, qwen, gemma, OpenRouter `:free`. Biri dolunca yalnız kalan satırlar sıradakine geçer; "dinleniyor" kaydı Konu Botu ile ortaktır.
+- Arka planda (`Cevir::$arka`) qwen, gemma, gpt-oss-120b KULLANILMAZ: botun zorunlu forum karşılaştırması onlara muhtaç.
+- Gelen satırlar yarım da olsa saklanır (`y` = gösterilmez, `n` = deneme sayısı). Cron 10 dakikada bir yarım kalanları tamamlar, en çok 12 deneme.

@@ -91,7 +91,7 @@
 			if (s === 'tamam') { mesgul = 0; soz = d; return goster(k, k.dataset.istek); }
 			if ((s === 'bekle' || !s) && n < 40) return setTimeout(function () { sor(k, n + (s ? 1 : 15)); }, s ? 1200 : 3000);
 			mesgul = 0; k.dataset.istek = 'tr';
-			isaret(k, 'tr', k.dataset.oto ? '' : s === 'dolu' ? 'The translation limit is reached, please try later.' : 'The translation is not available right now.');
+			isaret(k, 'tr', k.dataset.oto ? '' : s === 'dolu' ? 'The translation limit is reached, please try later.' : s === 'hata' ? 'The translation is being prepared, please try again in a few minutes.' : 'The translation is not available right now.');
 		};
 		var r = XF.ajax('post', k.dataset.url, { id: k.dataset.id }, son, { skipDefault: true, skipError: true, global: false, timeout: 110000 });
 		if (r && r.then) r.then(function () { setTimeout(son, 300); }, function () { son(); });
