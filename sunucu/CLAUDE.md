@@ -273,3 +273,5 @@ Blog: üyelik, yorum, ping kapalı; yorum şablonu ve giriş penceresi kaldırı
 - Vivo, Tecno, General Mobile, Laptop, Masaüstü bölüm simgeleri öbürleriyle aynı gri tarzda (`forum-gorunum/gri/`); kategori başlıklarına `k94` ve `k105` simgeleri eklendi.
 - DERS: `.tbu-p` sınıfı karşılaştırma çubuğunundur; yeni sınıf adı vermeden önce less dosyasında ara.
 - Konuların eski metni: `~/bilgin-tasima/31aralik-cihaz-mesaj.json`.
+
+**(95)** 31 Aralık: Backlink 1.2.1 (yönetim sayfası `$oz` tanımsız hatası), Bot 1.18.1 ("Kaynak ekle" sayfası boş açılıyordu). DERS: yönetim sayfası değişince yalnız `php -l` yetmez; sayfa `\XF::asVisitor` ile denetleyiciden çağrılıp `admin:` şablonu çizdirilerek denenir.

@@ -35,6 +35,7 @@ class Backlink extends AbstractController
 		{
 			$sekme[$k] = $ad . ' (' . (int) ($say[$k] ?? 0) . ')';
 		}
+		$oz = \TekBilgin\Backlink\Gunluk::ozet();
 		return $this->view('TekBilgin\Backlink:Liste', 'tb_backlink_yonet', [
 			'siteler' => $f->limitByPage($sayfa, $boy)->fetch(),
 			'toplam' => $f->total(),
@@ -55,7 +56,7 @@ class Backlink extends AbstractController
 			'once7' => array_sum(\TekBilgin\Backlink\Gunluk::ozet(7, 7)),
 			'olaylar' => $db->fetchAll('SELECT * FROM xf_tb_bl_olay ORDER BY olay_id DESC LIMIT 10'),
 			'kaynak' => \TekBilgin\Backlink\Gunluk::KAYNAK,
-			'ozet' => $oz = \TekBilgin\Backlink\Gunluk::ozet(),
+			'ozet' => $oz,
 			'yuzde' => array_map(fn($n) => $n ? max(1, (int) round($n * 100 / max($oz))) : 0, $oz),
 			'hafta' => $this->haftalik(),
 			'gun' => (int) ($this->options()->tbBlGun ?? 7),

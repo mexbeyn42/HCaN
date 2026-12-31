@@ -67,7 +67,7 @@ class Kaynak extends Entity
 
 	public function isMotor(): bool
 	{
-		return \TekBilgin\Bot\Motor::mi($this->adres);
+		return \TekBilgin\Bot\Motor::mi((string) $this->adres);
 	}
 
 	public function getAltlar(): array
