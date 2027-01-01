@@ -21,8 +21,8 @@ android {
         applicationId = "com.tkbilgin.testter" // Mağazadaki paket adı; kod paketi (namespace) ayrıdır ve rontgen kalır.
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["admobUygulama"] = ayar("ADMOB_UYGULAMA")
         buildConfigField("String", "ADMOB_BANNER", "\"${ayar("ADMOB_BANNER")}\"")

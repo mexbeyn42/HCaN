@@ -11,7 +11,7 @@ Cihaz bilgisi, donanım testi, gizli ayarlar ve sistem temizliği. Kotlin + Jetp
 
 ## Yayın sırası
 1. **Gizlilik sayfası**: `mexbeyn42.github.io` deposundaki `rontgen/gizlilik.html` ana dala alınmalı (adres: https://mexbeyn42.github.io/rontgen/gizlilik.html).
-2. **AdMob** (uygulama içi reklam AdSense ile değil AdMob ile olur): uygulamayı ve iki reklam birimini (banner, geçiş) açın, kimlikleri `gradle.properties` içine yazın. Banner kimliği yazıldı; uygulama kimliği (`~` işaretli) hâlâ Google'ın test kimliğidir ve değiştirilmeden yayınlanmamalıdır. Geçiş kimliği boşken geçiş reklamı gösterilmez. Debug derlemesi hep test reklamı kullanır. Reklam görünmüyorsa: Ayarlar ekranının altındaki sürüm yazısına dokununca nedeni (AdMob hata kodu) görünür. *Privacy & messaging* bölümünden GDPR mesajını yayınlayın.
+2. **AdMob** (uygulama içi reklam AdSense ile değil AdMob ile olur): uygulamayı ve iki reklam birimini (banner, geçiş) açın, kimlikleri `gradle.properties` içine yazın. Uygulama ve banner kimlikleri yazıldı. Geçiş kimliği boşken geçiş reklamı gösterilmez. Debug derlemesi hep test reklamı kullanır. Reklam görünmüyorsa: Ayarlar ekranının altındaki sürüm yazısına dokununca nedeni (AdMob hata kodu) görünür. *Privacy & messaging* bölümünden GDPR mesajını yayınlayın.
 3. Yeniden derleyin, `.aab` dosyasını Play Console'da **Dahili test** kanalına yükleyin.
 4. **Ürün**: Play Console > Para kazanma > Tek seferlik ürünler: kimlik `omur_boyu`, fiyatı siz belirleyin, etkinleştirin. Ödeme profili gerekir.
 5. Lisans test kullanıcısı ekleyip satın almayı ve geri yüklemeyi deneyin.
