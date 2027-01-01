@@ -28,8 +28,8 @@ import com.tkbilgin.rontgen.veri.Paketler
 
 const val SITE = "https://www.tkbilgin.com"
 const val GIZLILIK = "$SITE/gizlilik-politikasi/"
-/** Uygulamanın forumdaki konusu (gradle.properties: FORUM_KONU); konu açılmadıysa forumun ana sayfası. */
-val FORUM = com.tkbilgin.rontgen.BuildConfig.FORUM_KONU.ifEmpty { "$SITE/forum/" }
+/** Uygulamanın forumdaki kaynak sayfası (gradle.properties: FORUM_KONU); açılmadıysa Kaynaklar bölümü. */
+val FORUM = com.tkbilgin.rontgen.BuildConfig.FORUM_KONU.ifEmpty { "$SITE/forum/kaynaklar/" }
 const val GELISTIRICI = "HCaN"
 const val EPOSTA = "can@tkbilgin.com"
 
@@ -71,7 +71,7 @@ fun AyarlarEkrani() {
                 if (!Paketler.baslat(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$EPOSTA?subject=" + Uri.encode("TestTer ${BuildConfig.VERSION_NAME}"))))) ctx.bildir(t("E-posta uygulaması bulunamadı", "No email app found"))
             }
             Oge(SITE.substringAfter("//"), t("Web sitesi", "Website"), Ikon.Public) { web(SITE) }
-            Oge(t("Forum konusu", "Forum topic"), t("Tanıtım, soru ve öneriler", "Guide, questions and ideas"), Ikon.Layers) { web(FORUM) }
+            Oge(t("Uygulamanın forum sayfası", "App page on the forum"), t("Ayrıntılı bilgi, kullanım ve sorular", "Details, guide and questions"), Ikon.Layers) { web(FORUM) }
             Oge(t("Gizlilik politikası", "Privacy policy"), null, Ikon.PrivacyTip) { g.git("gizlilik") }
             if (Reklam.rizaGerekli) Oge(t("Reklam izni tercihleri", "Ad consent choices"), null, Ikon.Tune) { ctx.etkinlik()?.let(Reklam::rizaAc) }
             if (SatinAlma.MAGAZA) Oge(t("Uygulamayı değerlendir", "Rate the app"), null, Ikon.StarRate) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))) web("https://play.google.com/store/apps/details?id=${ctx.packageName}") }
