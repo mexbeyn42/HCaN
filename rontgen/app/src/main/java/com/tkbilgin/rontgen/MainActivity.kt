@@ -33,7 +33,8 @@ class RontgenApp : Application() {
 class MainActivity : ComponentActivity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        enableEdgeToEdge(SystemBarStyle.light(0, 0), SystemBarStyle.light(0, 0))
+        // İkinci renk, tuşları hep beyaz çizen Android 7 içindir.
+        enableEdgeToEdge(SystemBarStyle.light(0, 0), SystemBarStyle.light(0, 0x990E2A3B.toInt()))
         SatinAlma.basla(this); Yetki.basla()
         setContent { RontgenTema { Uygulama(); LaunchedEffect(SatinAlma.bilinen) { if (SatinAlma.bilinen && !SatinAlma.premium) Reklam.basla(this@MainActivity) } } }
     }

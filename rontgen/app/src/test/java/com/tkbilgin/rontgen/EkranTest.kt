@@ -38,7 +38,7 @@ class EkranTest {
         Shadows.shadowOf(ctx.getSystemService(android.app.ActivityManager::class.java)).setMemoryInfo(android.app.ActivityManager.MemoryInfo().apply { totalMem = 7_900_000_000; availMem = 3_300_000_000; threshold = 200_000_000 })
         org.robolectric.shadows.ShadowStatFs.registerStats(android.os.Environment.getDataDirectory(), 58_000_000, 21_000_000, 21_000_000)
         listOf("0", "1", "2", "3").forEach { Shadows.shadowOf(ctx.getSystemService(android.hardware.camera2.CameraManager::class.java)).addCamera(it, org.robolectric.shadows.ShadowCameraCharacteristics.newCameraCharacteristics()) }
-        Shadows.shadowOf(ctx.getSystemService(android.app.usage.StorageStatsManager::class.java)).setStorageDeviceFreeAndTotalBytes(android.os.storage.StorageManager.UUID_DEFAULT, 90_000_000_000, 256_000_000_000)
+        if (Build.VERSION.SDK_INT >= 26) Shadows.shadowOf(ctx.getSystemService(android.app.usage.StorageStatsManager::class.java)).setStorageDeviceFreeAndTotalBytes(android.os.storage.StorageManager.UUID_DEFAULT, 90_000_000_000, 256_000_000_000)
         Dil.sec(ctx, "tr"); TestKayit.sifirla(ctx)
     }
 
@@ -102,6 +102,8 @@ class EkranTest {
     }
     @Test fun butunEkranlarAcilir() = hepsi()
     @Test @Config(sdk = [26]) fun butunEkranlarEskiAndroidde() = hepsi()
+    @Test @Config(sdk = [24]) fun butunEkranlarAndroid7() = hepsi()
+    @Test fun video() { ac("arac/video", "24-video"); k.onNodeWithText("Hepsini sırayla oynat").assertExists() }
     @Test fun ingilizce() { Dil.sec(ctx, "en"); ac("ozet", "16-en"); k.onNodeWithText("Second-hand check").assertExists(); k.onNodeWithText("78%  31°C").assertExists() }
     @Test @Config(qualifiers = "tr-w320dp-h640dp-xhdpi") fun kucukEkran() { ctx.resources.configuration.fontScale = 1.3f; ac("ozet", "17-kucuk") }
 

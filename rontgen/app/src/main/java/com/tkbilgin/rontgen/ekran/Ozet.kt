@@ -41,7 +41,7 @@ fun OzetEkrani() {
     val g = YerelGezgin.current
     val v = oku(araMs = 3000) {
         val m = Bellek.ram(ctx); val (top, bos) = Bellek.depo()
-        val gercek = runCatching { ctx.getSystemService(android.app.usage.StorageStatsManager::class.java).getTotalBytes(android.os.storage.StorageManager.UUID_DEFAULT) }.getOrDefault(top)
+        val gercek = Bellek.depoToplam(ctx)
         OzetVeri(Pil.oku(ctx), ((m.totalMem - m.availMem) * 100 / m.totalMem.coerceAtLeast(1)).toInt(), Bellek.etiket(m.totalMem, Bellek.RAM), ((top - bos) * 100 / top.coerceAtLeast(1)).toInt(), Bellek.etiket(gercek, Bellek.DEPO),
             runCatching { Ekran.ekran(ctx).supportedModes.maxOf { it.refreshRate }.roundToInt() }.getOrDefault(60), Islemci.soc(), runCatching { ctx.getSystemService(android.hardware.camera2.CameraManager::class.java).cameraIdList.size }.getOrDefault(0))
     }
@@ -126,7 +126,7 @@ private data class Uc(val kategori: String, val ad: String, val deger: String, v
 @Composable
 fun RontgenCizimi(v: OzetVeri?, git: (String) -> Unit) {
     val tara = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { if (ValueAnimator.areAnimatorsEnabled()) tara.animateTo(1f, tween(1800, 250, LinearEasing)) else tara.snapTo(1f) }
+    LaunchedEffect(Unit) { if ((Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled())) tara.animateTo(1f, tween(1800, 250, LinearEasing)) else tara.snapTo(1f) }
     // hedef: telefon gövdesine göre 0..1 konum
     val sol = listOf(Uc("KAMERA", t("Kamera", "Cameras"), v?.let { "${it.kamera} " + t("adet", "total") } ?: "–", Offset(.24f, .12f)),
         Uc("ISLEMCI", t("İşlemci", "Processor"), v?.soc ?: "–", Offset(.30f, .375f)), Uc("PIL", t("Pil", "Battery"), v?.let { "${yuzde(it.pil.yuzde)}  ${sayi(it.pil.sicaklik, 0)}°C" } ?: "–", Offset(.30f, .74f)))

@@ -39,6 +39,9 @@ object Bellek {
 
     fun depo(): Pair<Long, Long> = StatFs(Environment.getDataDirectory().path).let { it.totalBytes to it.availableBytes }
 
+    /** Telefonun satıldığı kapasiteye en yakın değer; Android 7'de sistem bölümü hariç boyut. */
+    fun depoToplam(ctx: Context): Long = (if (Build.VERSION.SDK_INT >= 26) runCatching { ctx.getSystemService(android.app.usage.StorageStatsManager::class.java).getTotalBytes(StorageManager.UUID_DEFAULT) }.getOrNull() else null) ?: depo().first
+
     fun depoTuru(): String? {
         val b = Prop.ilk("ro.boot.bootdevice", "ro.boot.boot_devices").lowercase()
         return if ("ufs" in b) "UFS" else if ("mmc" in b || "sdhci" in b) "eMMC" else null
@@ -71,7 +74,7 @@ object Bellek {
         }
         bolum(t("Dahili depolama", "Internal storage")) {
             val (top, bos) = depo()
-            satir(t("Kapasite", "Capacity")) { ctx.getSystemService(android.app.usage.StorageStatsManager::class.java).getTotalBytes(StorageManager.UUID_DEFAULT).let { "${etiket((it * 1.0).toLong(), DEPO)} GB" } }
+            satir(t("Kapasite", "Capacity")) { "${etiket(depoToplam(ctx), DEPO)} GB" }
             satir(t("Dolu", "Used")) { "${boyut(top - bos, 1000)} (${yuzde((top - bos) * 100 / top)})" }
             satir(t("Boş", "Free"), if (bos < top / 10) Durum.UYARI else null) { boyut(bos, 1000) }
             satir(t("Bellek türü", "Storage type")) { depoTuru() }
@@ -107,7 +110,7 @@ object Ekran {
         bolum(t("Renk ve HDR", "Colour and HDR")) {
             satir("HDR") { destek(hdr(d).isNotEmpty()) }
             satir(t("HDR biçimleri", "HDR formats")) { hdr(d).joinToString(", ") }
-            satir(t("Geniş renk gamı", "Wide colour gamut")) { destek(d.isWideColorGamut) }
+            satir(t("Geniş renk gamı", "Wide colour gamut")) { destek((Build.VERSION.SDK_INT >= 26 && d.isWideColorGamut)) }
             satir(t("Azami parlaklık (bildirilen)", "Peak brightness (reported)")) { d.hdrCapabilities?.desiredMaxLuminance?.takeIf { it > 0 }?.let { "${it.roundToInt()} nit" } }
         }
     }

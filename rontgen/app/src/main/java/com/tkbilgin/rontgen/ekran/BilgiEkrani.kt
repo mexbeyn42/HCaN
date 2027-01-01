@@ -67,7 +67,8 @@ fun BilgiDetay(k: Kategori) {
         }
         if (k == Kategori.BELLEK || k == Kategori.ISLEMCI) item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             YanDugme(t("Canlı izle", "Live monitor"), Modifier.weight(1f), Ikon.Pulse) { g.git("arac/izle") }
-            if (k == Kategori.BELLEK) YanDugme(t("Yer kullanımı", "Space usage"), Modifier.weight(1f), Ikon.Donut) { g.git("arac/depo") }
+            if (k == Kategori.BELLEK && !Arac.DEPO.uygun) Unit
+            else if (k == Kategori.BELLEK) YanDugme(t("Yer kullanımı", "Space usage"), Modifier.weight(1f), Ikon.Donut) { g.git("arac/depo") }
             else YanDugme(t("Hız testi", "Speed test"), Modifier.weight(1f), Ikon.Speed) { g.git("arac/hiz") }
         } }
         bolumListesi(l)

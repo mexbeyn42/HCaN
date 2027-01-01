@@ -4,6 +4,7 @@ import com.tkbilgin.rontgen.arac.DepoOzeti
 import com.tkbilgin.rontgen.arac.HataRaporu
 import com.tkbilgin.rontgen.arac.Izleme
 import com.tkbilgin.rontgen.arac.Kullanim
+import com.tkbilgin.rontgen.arac.VideoOlcum
 import com.tkbilgin.rontgen.arac.Yetki
 import com.tkbilgin.rontgen.ekran.IkinciEl
 import com.tkbilgin.rontgen.ekran.ton
@@ -31,6 +32,10 @@ class MantikTest {
         assertEquals(2000L, Izleme.hiz(1000, 2000, 500)); assertNull(Izleme.hiz(-1, -1, 1000)); assertNull(Izleme.hiz(5000, 10, 1000))
         assertEquals(41.5, Izleme.derece(41500.0)!!, .01); assertEquals(36.0, Izleme.derece(360.0)!!, .01); assertNull(Izleme.derece(-40000.0)); assertNull(Izleme.bolgeAdi("pmic-tz"))
         assertEquals(listOf("NEON", "DotProd", "AES"), Islemci.komutlar("processor : 0\nFeatures\t: fp asimd aes asimddp\n"))
+    }
+    @Test fun videoHizi() {
+        assertEquals(60, VideoOlcum.hiz(362, 6000, 60)); assertEquals(30, VideoOlcum.hiz(180, 6000, 60)); assertEquals(0, VideoOlcum.hiz(10, 0, 60))
+        assertEquals(Durum.IYI, VideoOlcum.yorum(58, 60).second); assertEquals(Durum.UYARI, VideoOlcum.yorum(45, 60).second); assertEquals(Durum.KOTU, VideoOlcum.yorum(20, 60).second)
     }
     @Test fun depoDagilimi() = assertEquals(10L, DepoOzeti(100, 40, 30, 10, 5, 5, emptyList()).diger)
 

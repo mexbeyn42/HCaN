@@ -71,7 +71,7 @@ data class DepoOzeti(val toplam: Long, val bos: Long, val uygulama: Long, val fo
 
 object Depolama {
     /** "Kullanım erişimi" izni gerekir. veri, önbelleği de içerir (Android'in tanımı). */
-    fun oku(ctx: Context): DepoOzeti? = try {
+    fun oku(ctx: Context): DepoOzeti? = if (Build.VERSION.SDK_INT < 26) null else try {
         val s = ctx.getSystemService(StorageStatsManager::class.java); val u = StorageManager.UUID_DEFAULT; val ben = Process.myUserHandle()
         val k = s.queryStatsForUser(u, ben); val d = s.queryExternalStatsForUser(u, ben)
         val l = Paketler.liste(ctx).mapNotNull { p -> runCatching { s.queryStatsForPackage(u, p.paket, ben) }.getOrNull()?.let { DepoUyg(p.paket, p.ad, it.appBytes, it.dataBytes, it.cacheBytes) } }

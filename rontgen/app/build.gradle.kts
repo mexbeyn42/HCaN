@@ -19,10 +19,10 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "com.tkbilgin.testter" // Mağazadaki paket adı; kod paketi (namespace) ayrıdır ve rontgen kalır.
-        minSdk = 26
+        minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.1.0"
+        versionCode = 6
+        versionName = "1.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["admobUygulama"] = ayar("ADMOB_UYGULAMA")
         buildConfigField("String", "ADMOB_BANNER", "\"${ayar("ADMOB_BANNER")}\"")
@@ -52,7 +52,7 @@ android {
         }
     }
     buildFeatures { compose = true; buildConfig = true; aidl = true }
-    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    compileOptions { isCoreLibraryDesugaringEnabled = true; sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     androidResources { localeFilters += listOf("tr", "en") }
     testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxParallelForks = 2; it.maxHeapSize = "2g" } } }
 }
@@ -60,6 +60,7 @@ android {
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") // Android 7: java.time
     implementation(platform("androidx.compose:compose-bom:2026.03.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")

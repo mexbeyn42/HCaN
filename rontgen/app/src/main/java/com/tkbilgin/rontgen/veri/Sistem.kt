@@ -94,7 +94,7 @@ object Sistem {
         bolum(t("Bileşenler", "Components")) {
             satir("Google Play Hizmetleri|Google Play services".split('|').let { t(it[0], it[1]) }) { Paketler.surum(ctx, "com.google.android.gms") }
             satir("Google Play Store") { Paketler.surum(ctx, "com.android.vending") }
-            satir("WebView") { WebView.getCurrentWebViewPackage()?.versionName }
+            satir("WebView") { if (Build.VERSION.SDK_INT >= 26) WebView.getCurrentWebViewPackage()?.versionName else Paketler.surum(ctx, "com.google.android.webview") }
             satir(t("Dil", "Language")) { java.util.Locale.getDefault().toLanguageTag() }
             satir(t("Saat dilimi", "Time zone")) { TimeZone.getDefault().id }
         }

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -52,12 +53,16 @@ enum class Arac(val yol: String, val tr: String, val en: String, val trAlt: Stri
     RAPORCU("rapor", "Hata raporu çözümleyici", "Bug report analyser", "Gerçek pil sağlığı ve çökmeler", "True battery health and crashes", Ikon.BugReport, Renk.mercan, Renk.mercanAcik, 1),
     SARJ("sarj", "Şarj ölçer", "Charge meter", "Anlık watt ve akım grafiği", "Live wattage and current", Ikon.Bolt, Renk.uyari, Renk.uyariAcik, 1),
     HIZ("hiz", "Hız ve ısınma testi", "Speed and heat test", "İşlemci, bellek, depolama", "CPU, memory, storage", Ikon.Speed, Renk.mercan, Renk.mercanAcik, 1),
+    VIDEO("video", "Video testi", "Video test", "H.264, HEVC, VP9 4K, AV1 akıcılığı", "H.264, HEVC, VP9 4K, AV1 playback", Ikon.Movie, Renk.mor, Renk.morAcik, 1),
     SURE("sure", "Ekran süresi", "Screen time", "Bugünkü kullanım ve kilit açma", "Today's usage and unlocks", Ikon.HourglassBottom, Renk.ana, Renk.anaAcik, 1),
     DOKUM("dokum", "Cihaz dökümü", "Full report", "Bütün bilgiler tek raporda", "Every detail in one report", Ikon.Description, Renk.iyi, Renk.iyiAcik, 1),
     PUSULA("pusula", "Pusula", "Compass", "Manyetik kuzey", "Magnetic north", Ikon.Explore, Renk.mercan, Renk.mercanAcik, 2),
     TERAZI("terazi", "Su terazisi", "Spirit level", "Yüzey eğimi", "Surface tilt", Ikon.Straighten, Renk.iyi, Renk.iyiAcik, 2);
     val ad get() = t(tr, en)
     val alt get() = t(trAlt, enAlt)
+
+    /** Android 7'de uygulama bazında depolama ölçümü yoktur. */
+    val uygun get() = this != DEPO || Build.VERSION.SDK_INT >= 26
 }
 
 @Composable
@@ -66,7 +71,7 @@ fun AracListesi() {
     Sayfa(t("Araçlar", "Tools"), geri = false) {
         listOf(t("Sistem", "System"), t("Ölçüm ve çözümleme", "Measure and analyse"), t("Günlük", "Everyday")).forEachIndexed { n, b ->
             item { Text(b, Modifier.padding(start = 2.dp, top = if (n > 0) 8.dp else 0.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana) }
-            item { Kart { Arac.entries.filter { it.grup == n }.forEachIndexed { i, a ->
+            item { Kart { Arac.entries.filter { it.grup == n && it.uygun }.forEachIndexed { i, a ->
                 if (i > 0) HorizontalDivider(Modifier.padding(start = 70.dp, end = 16.dp), color = Renk.cizgi)
                 Oge(a.ad, a.alt, a.ikon, a.renk, a.acik) { g.git("arac/${a.yol}") }
             } } }
@@ -76,7 +81,7 @@ fun AracListesi() {
 
 @Composable
 fun AracEkrani(a: Arac) = when (a) {
-    Arac.IZLE -> CanliIzleme(); Arac.DEPO -> DepoEkrani()
+    Arac.IZLE -> CanliIzleme(); Arac.DEPO -> DepoEkrani(); Arac.VIDEO -> VideoTesti()
     Arac.GIZLI -> Gizli(); Arac.KODLAR -> Kodlar(); Arac.UYGULAMA -> Uygulamalar(); Arac.DEBLOAT -> DebloatEkrani(); Arac.RAPORCU -> RaporCoz()
     Arac.SARJ -> SarjOlcer(); Arac.HIZ -> HizEkrani(); Arac.SURE -> SureEkrani(); Arac.DOKUM -> Dokum(); Arac.PUSULA -> Pusula(); Arac.TERAZI -> Terazi()
 }

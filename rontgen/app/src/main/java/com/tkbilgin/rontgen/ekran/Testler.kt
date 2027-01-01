@@ -272,14 +272,16 @@ private fun CoroutineScope.kaydet(seviye: (Float) -> Unit): ShortArray {
     return b.copyOf(maxOf(n, 1))
 }
 
+private fun Vibrator.titret(d: LongArray) = if (Build.VERSION.SDK_INT >= 26) vibrate(VibrationEffect.createWaveform(d, -1)) else @Suppress("DEPRECATION") vibrate(d, -1)
+
 @Composable
 private fun TitresimTesti() {
     val ctx = LocalContext.current
     @Suppress("DEPRECATION") val v = remember { ctx.getSystemService(Vibrator::class.java) }
     if (v?.hasVibrator() != true) { Text(t("Bu cihazda titreşim motoru yok.", "No vibration motor.")); return }
-    AnaDugme(t("Kısa vuruşlar", "Short pulses"), ikon = Ikon.Vibration) { v.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 60, 120, 60, 120, 60), -1)) }
-    YanDugme(t("Uzun ve güçlü", "Long and strong"), Modifier.fillMaxWidth()) { v.vibrate(VibrationEffect.createOneShot(900, 255)) }
-    if (v.hasAmplitudeControl()) YanDugme(t("Giderek artan", "Ramping up"), Modifier.fillMaxWidth()) { v.vibrate(VibrationEffect.createWaveform(longArrayOf(200, 200, 200, 200, 300), intArrayOf(30, 80, 140, 200, 255), -1)) }
+    AnaDugme(t("Kısa vuruşlar", "Short pulses"), ikon = Ikon.Vibration) { v.titret(longArrayOf(0, 60, 120, 60, 120, 60)) }
+    YanDugme(t("Uzun ve güçlü", "Long and strong"), Modifier.fillMaxWidth()) { v.titret(longArrayOf(0, 900)) }
+    if (Build.VERSION.SDK_INT >= 26 && v.hasAmplitudeControl()) YanDugme(t("Giderek artan", "Ramping up"), Modifier.fillMaxWidth()) { v.vibrate(VibrationEffect.createWaveform(longArrayOf(200, 200, 200, 200, 300), intArrayOf(30, 80, 140, 200, 255), -1)) }
 }
 
 /** Sensörü ekranda kaldıkça dinler. */

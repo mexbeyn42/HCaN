@@ -2,6 +2,8 @@
 
 Cihaz bilgisi, donanım testi, gizli ayarlar ve sistem temizliği. Kotlin + Jetpack Compose, paket adı `com.tkbilgin.testter` (kod içindeki paket `com.tkbilgin.rontgen`). Bütün veriler uygulamanın içindedir; internet yalnızca reklam ve satın alma için kullanılır.
 
+Android 7.0 (API 24) ve üstü; `targetSdk` 36. Deneme videoları (`res/raw/v_*`) paketin yaklaşık 11,5 MB'ıdır.
+
 ## Derleme
 ```
 ./gradlew testDebugUnitTest     # testler
