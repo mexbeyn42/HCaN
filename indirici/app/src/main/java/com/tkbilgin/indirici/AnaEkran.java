@@ -46,7 +46,8 @@ import java.util.concurrent.Executors;
 /** Dosya yöneticisi görünümlü ana ekran: Ana sayfa, Dosyalar, Ayarlar. */
 public class AnaEkran extends Ekran {
     private static final String[] SIRALAMA = {"En yeni", "Ada göre", "En büyük"};
-    private static final String SITE = "https://www.tkbilgin.com/", EPOSTA = "can@tkbilgin.com";
+    private static final String SITE = "https://www.tkbilgin.com/", EPOSTA = "can@tkbilgin.com",
+            KONU = SITE + "forum/konu/indirici-muzik-video-ve-dosya-indirme-uygulamasi-tanitim-ve-kullanim.197104/";
     private static final Locale TR = new Locale("tr");
 
     private final Handler saat = new Handler(Looper.getMainLooper());
@@ -575,7 +576,7 @@ public class AnaEkran extends Ekran {
         k = grup(p, "Hakkında");
         satir(k, R.drawable.i_bilgi, getString(R.string.ad), null).setText("Sürüm " + surum());
         satir(k, R.drawable.i_kitap, "Tanıtım ve kullanım kılavuzu", v -> Metin.ac(this, "tanitim", "Kullanım kılavuzu")).setText("Özellikler, adım adım kullanım, ayarlar ve sorun giderme");
-        satir(k, R.drawable.i_belge, "Forum", v -> baglan(SITE + "forum/")).setText("Soru sor, öneri yaz: www.tkbilgin.com/forum");
+        satir(k, R.drawable.i_belge, "Forum konusu", v -> baglan(KONU)).setText("Ayrıntılı tanıtım, kullanım, soru ve öneriler");
         satir(k, R.drawable.i_kisi, "Geliştirici", v -> baglan(SITE)).setText("HCaN\nwww.tkbilgin.com");
         satir(k, R.drawable.i_posta, "E-posta", v -> baglan("mailto:" + EPOSTA + "?subject=" + android.net.Uri.encode(getString(R.string.ad) + " " + surum()))).setText(EPOSTA);
         satir(k, R.drawable.i_kalkan, "Gizlilik politikası", v -> Metin.ac(this, "gizlilik", "Gizlilik politikası")).setText("Hangi bilgiler kullanılır, hangileri kullanılmaz");

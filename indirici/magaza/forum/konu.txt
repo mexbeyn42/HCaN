@@ -118,4 +118,4 @@ Kişilerine, konumuna, kamerana ve mikrofonuna erişim istenmez. Ayrıntısı Ay
 Android 7.0 ve üstü telefon ve tabletlerde çalışır. Yalnızca [B]sana ait, kamuya açık lisanslı ya da sahibinin indirmene izin verdiği[/B] içerikleri indir.
 
 [HEADING=2]İletişim[/HEADING]
-Geliştirici: HCaN. Soru, öneri ve hata bildirimi için [EMAIL]can@tkbilgin.com[/EMAIL] adresine yazabilir ya da [URL='https://www.tkbilgin.com/forum/']www.tkbilgin.com/forum[/URL] adresinde konu açabilirsin. Hata bildirirken telefon modelini, Android sürümünü ve indirmek istediğin siteyi yazarsan çözüm hızlanır.
+Geliştirici: HCaN. Soru, öneri ve hata bildirimi için [EMAIL]can@tkbilgin.com[/EMAIL] adresine yazabilir ya da [URL='https://www.tkbilgin.com/forum/konu/indirici-muzik-video-ve-dosya-indirme-uygulamasi-tanitim-ve-kullanim.197104/']forumdaki İndirici konusuna[/URL] mesaj bırakabilirsin. Hata bildirirken telefon modelini, Android sürümünü ve indirmek istediğin siteyi yazarsan çözüm hızlanır.
