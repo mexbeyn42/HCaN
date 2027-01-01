@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad">İndirici</string>
+    <!-- Kendi reklam listen; AdMob reklamı gelmediğinde gösterilir. -->
+    <string name="reklam_adresi" translatable="false">https://www.tkbilgin.com/indirici/reklam.json</string>
+</resources>

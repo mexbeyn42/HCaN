@@ -12,11 +12,15 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.List;
 
 /** Başka uygulamada "Paylaş" denince alttan açılan seçim paneli. */
 public class Paylas extends Activity {
     private String adres, secilen;
     private CheckBox hep;
+    private LinearLayout icerik;
+    private String tur;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -28,16 +32,31 @@ public class Paylas extends Activity {
             finish();
             return;
         }
+        if (!Surum.izinli(adres)) {
+            Toast.makeText(this, "YouTube kendi koşulları gereği bu sürümde desteklenmiyor.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         if (b != null) secilen = b.getString("secilen");
-        String kayitli = Uygulama.ayar(this).getString("hep", null);
-        if (kayitli != null && !n.getBooleanExtra("sor", false)) {
+        tur = b != null ? b.getString("tur") : null;
+        if (tur == null) tur = Bicim.gecerli(Uygulama.ayar(this).getString("sonTur", Bicim.VARSAYILAN));
+        if (tur == null || !Bicim.acik(this, tur)) tur = Bicim.VARSAYILAN;
+        String kayitli = Bicim.gecerli(Uygulama.ayar(this).getString("hep", null));
+        if (kayitli != null && Bicim.acik(this, kayitli) && !n.getBooleanExtra("sor", false)) {
             if (secilen == null) sec(kayitli); // döndürmede ikinci kez başlatma
             return;
         }
         ciz();
     }
 
-    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putString("secilen", secilen); }
+    /** Panel açıkken başka bir bağlantı paylaşılırsa yenisiyle baştan açılır. */
+    @Override protected void onNewIntent(Intent n) {
+        super.onNewIntent(n);
+        finish();
+        startActivity(new Intent(n).setClass(this, Paylas.class).setFlags(0));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putString("secilen", secilen); b.putString("tur", tur); }
 
     private void ciz() {
         int bos = Gor.dp(this, 20);
@@ -48,13 +67,10 @@ public class Paylas extends Activity {
         TextView a = Gor.yazi(this, String.valueOf(Uri.parse(adres).getHost()), 14, R.color.soluk, false);
         p.addView(a, Gor.yer(this, -1, 0, 0, 2));
 
-        p.addView(Gor.dugme(this, "MP3 müzik, 320 kbps", true, v -> sec(Is.MP3)), Gor.yer(this, -1, 0, 0, 16));
-        p.addView(Gor.dugme(this, "Video, en yüksek kalite", false, v -> sec(Is.VIDEO)), Gor.yer(this, -1, 0, 0, 8));
-        LinearLayout s = new LinearLayout(this);
-        s.addView(Gor.dugme(this, "1080p", false, v -> sec(Is.V1080)), Gor.yer(this, 0, 1, 0, 0));
-        s.addView(Gor.dugme(this, "720p", false, v -> sec(Is.V720)), Gor.yer(this, 0, 1, 8, 0));
-        p.addView(s, Gor.yer(this, -1, 0, 0, 8));
-        p.addView(Gor.dugme(this, "Resim veya dosya", false, v -> sec(Is.DOSYA)), Gor.yer(this, -1, 0, 0, 8));
+        icerik = new LinearLayout(this);
+        icerik.setOrientation(LinearLayout.VERTICAL);
+        p.addView(icerik);
+        secenekler();
 
         hep = new CheckBox(this);
         hep.setText("Bundan sonra sormadan böyle indir");
@@ -62,6 +78,7 @@ public class Paylas extends Activity {
         hep.setTextSize(15);
         hep.setMinHeight(Gor.dp(this, 48));
         p.addView(hep, Gor.yer(this, -1, 0, 0, 8));
+        p.addView(Gor.dugme(this, "İndir", true, v -> sec(tur)), Gor.yer(this, -1, 0, 0, 4));
 
         ScrollView k = new ScrollView(this);
         android.graphics.drawable.GradientDrawable z = Gor.kutu(this, R.color.kart, 0);
@@ -80,8 +97,68 @@ public class Paylas extends Activity {
         setContentView(d);
     }
 
+    /** Ses / Video / Dosya sekmesi, tür ve kalite düğmeleri. */
+    private void secenekler() {
+        icerik.removeAllViews();
+        Bicim b = Bicim.bul(tur);
+        int k = Bicim.kalite(tur);
+        LinearLayout s = new LinearLayout(this);
+        s.addView(Gor.cip(this, "Ses", b != null && !b.video, v -> degis(Bicim.VARSAYILAN)), Gor.yer(this, 0, 1, 0, 0));
+        s.addView(Gor.cip(this, "Video", b != null && b.video, v -> degis(Bicim.video(this))), Gor.yer(this, 0, 1, 6, 0));
+        s.addView(Gor.cip(this, "Resim, dosya", b == null, v -> degis(Bicim.DOSYA)), Gor.yer(this, 0, 1.3f, 6, 0));
+        icerik.addView(s, Gor.yer(this, -1, 0, 0, 14));
+        if (b == null) {
+            icerik.addView(Gor.yazi(this, "Bağlantıdaki dosyayı olduğu gibi indirir. Bağlantı bir sayfaysa sayfanın ana resmini alır.", 14, R.color.soluk, false), Gor.yer(this, -1, 0, 0, 14));
+            return;
+        }
+        icerik.addView(Gor.yazi(this, "Dosya türü", 14, R.color.soluk, true), Gor.yer(this, -1, 0, 0, 16));
+        List<TextView> l = new ArrayList<>();
+        for (Bicim x : b.video ? Bicim.VIDEOLAR : Bicim.SESLER)
+            l.add(secenek(x.ad, x == b, kur(x, k)));
+        izgara(l);
+        icerik.addView(Gor.yazi(this, b.not, 13, R.color.soluk, false), Gor.yer(this, -1, 0, 0, 8));
+        if (!b.kaliteli) return;
+        icerik.addView(Gor.yazi(this, "Kalite", 14, R.color.soluk, true), Gor.yer(this, -1, 0, 0, 14));
+        l = new ArrayList<>();
+        for (int x : b.video ? Bicim.VIDEO_KALITE : Bicim.SES_KALITE)
+            if (!b.sinirli() || x <= 1080) l.add(secenek(Bicim.kaliteAdi(b.video, x), x == k, kur(b, x)));
+        izgara(l);
+    }
+
+    /** Premium gerektiren seçenek yıldızla görünür, dokununca Premium ekranını açar. */
+    private TextView secenek(String ad, boolean secili, String hedef) {
+        boolean acik = Bicim.acik(this, hedef);
+        TextView c = Gor.cip(this, acik ? ad : ad + " ★", secili, v -> { if (acik) degis(hedef); else Surum.premiumAc(this); });
+        if (!acik) c.setContentDescription(ad + ", Premium gerekir");
+        return c;
+    }
+
+    private String kur(Bicim b, int kalite) {
+        if (!b.kaliteli) kalite = 0;
+        else if (!b.video && kalite == 0) kalite = 320;
+        else if (b.sinirli() && kalite > 1080) kalite = 0;
+        if (b.video && !b.sinirli() && (kalite == 0 || kalite > 1080) && b != Bicim.bul(tur) && !Surum.premium(this)) kalite = 1080;
+        return (b.video ? "video:" : "ses:") + b.kod + ":" + kalite;
+    }
+
+    private void izgara(List<TextView> l) {
+        for (int n = 0; n < l.size(); n += 4) {
+            LinearLayout s = new LinearLayout(this);
+            for (int m = n; m < n + 4; m++) {
+                View v = m < l.size() ? l.get(m) : new View(this);
+                v.setPadding(0, 0, 0, 0);
+                if (v instanceof TextView) ((TextView) v).setMaxLines(1);
+                s.addView(v, Gor.yer(this, 0, 1, m == n ? 0 : 6, 0));
+            }
+            icerik.addView(s, Gor.yer(this, -1, 0, 0, 6));
+        }
+    }
+
+    private void degis(String yeni) { tur = yeni; secenekler(); }
+
     private void sec(String tur) {
         secilen = tur;
+        Uygulama.ayar(this).edit().putString("sonTur", tur).apply();
         if (hep != null && hep.isChecked()) Uygulama.ayar(this).edit().putString("hep", tur).apply();
         if (!Gor.izinIste(this)) basla();
     }
@@ -99,7 +176,7 @@ public class Paylas extends Activity {
 
     private void basla() {
         IndirmeServisi.baslat(this, adres, secilen);
-        Toast.makeText(this, "İndiriliyor: " + Is.turAdi(secilen), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "İndiriliyor: " + Bicim.ad(secilen), Toast.LENGTH_SHORT).show();
         finish();
     }
 }

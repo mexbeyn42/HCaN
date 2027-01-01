@@ -36,7 +36,7 @@ public class Uygulama extends Application {
         if (a.getInt("motorPaketi", 0) != surum) {
             // Uygulama yenilendi: içindeki yeni motor eskisinin yerine geçsin.
             sil(new File(c.getNoBackupFilesDir(), YoutubeDL.baseName + "/" + YoutubeDL.ytdlpDirName));
-            c.getSharedPreferences(YoutubeDL.baseName, MODE_PRIVATE).edit().clear().commit();
+            c.getSharedPreferences(YoutubeDL.baseName, MODE_PRIVATE).edit().remove("dlpVersion").remove("dlpVersionName").commit();
         }
         YoutubeDL.INSTANCE.init(c);
         FFmpeg.INSTANCE.init(c);

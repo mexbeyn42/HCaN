@@ -4,7 +4,7 @@
 
 - `uygulama/`: uygulama. Dersler `makale-*.js` ve `dersler/`, görünüm `stil.css`, üyelik `uyelik.js`, yönetim `yonetim.js`.
 - `supabase/kurulum.sql`: bütün veritabanı. `arac/yayinla.sh`: `gh-pages` dalına yayınlar.
-- `indirici/`: ayrı Android uygulaması (paylaşılan bağlantıdan müzik, video, dosya indirir). Ayrıntı `indirici/README.md`.
+- `indirici/`: ayrı Android uygulaması (müzik, video, dosya indirir; `premium` ve `magaza` sürümleri). Ayrıntı `indirici/README.md`.
 
 ## Token tasarrufu
 - Kısa ve Türkçe yanıt ver. Yaptığın işi uzun uzun anlatma.

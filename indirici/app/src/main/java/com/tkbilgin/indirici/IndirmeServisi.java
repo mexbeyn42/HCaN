@@ -48,6 +48,8 @@ public class IndirmeServisi extends Service {
         boolean suruyor = i.durum == Is.SURUYOR;
         i.durum = Is.IPTAL;
         i.bilgi = "İptal edildi";
+        Process p = i.islem;
+        if (p != null) p.destroy();
         if (suruyor) new Thread(() -> YoutubeDL.INSTANCE.destroyProcessById("is" + i.no)).start();
     }
 
@@ -102,7 +104,7 @@ public class IndirmeServisi extends Service {
         boolean motorluydu = true;
         try {
             List<File> dosyalar;
-            if (i.tur.equals(Is.DOSYA)) {
+            if (i.tur.equals(Bicim.DOSYA)) {
                 motorluydu = false;
                 durum(i, -1, "Bağlanıyor");
                 dosyalar = Arrays.asList(DosyaIndir.indir(i.adres, klasor, (y, b) -> {
@@ -113,7 +115,7 @@ public class IndirmeServisi extends Service {
             if (i.durum == Is.IPTAL) return;
             durum(i, -1, "Telefona kaydediliyor");
             for (File f : dosyalar) {
-                i.mime = Kayit.mime(f.getName());
+                i.mime = Bicim.mime(f.getName());
                 Uri u = Kayit.tasi(this, f, i.mime);
                 if (u != null) i.dosya = u;
             }
@@ -122,7 +124,6 @@ public class IndirmeServisi extends Service {
             i.yuzde = 100;
             i.bilgi = yer(i.mime);
             i.durum = Is.BITTI;
-            Gecmis.ekle(this, i);
             sonuc(i, i.ad, "İndi: " + i.bilgi);
         } catch (Throwable e) {
             if (i.durum != Is.SURUYOR) return;
@@ -131,7 +132,7 @@ public class IndirmeServisi extends Service {
             i.durum = Is.HATA;
             sonuc(i, "İndirilemedi", i.bilgi);
         } finally { Uygulama.sil(klasor); }
-        if (motorluydu && bostaMi()) try { Uygulama.motoruYenile(this, false); } catch (Exception e) { Log.w("Indirici", "motor yenilenemedi", e); }
+        if (!Surum.MAGAZA && motorluydu && bostaMi()) try { Uygulama.motoruYenile(this, false); } catch (Exception e) { Log.w("Indirici", "motor yenilenemedi", e); }
     }
 
     private static boolean bostaMi() {
@@ -142,60 +143,127 @@ public class IndirmeServisi extends Service {
     private List<File> motorla(Is i, File klasor) throws Exception {
         durum(i, -1, "Hazırlanıyor");
         Uygulama.motoruHazirla(this);
-        try { return calistir(i, klasor); }
+        try { return donustur(i, calistir(i, klasor)); }
         catch (Exception e) {
             if (i.durum != Is.SURUYOR) throw e;
-            List<File> f = bitenler(klasor, i.tur);
-            if (!f.isEmpty()) return f; // listede bazı öğeler açılmadı; inenleri kaydet
+            List<File> f = bitenler(klasor);
+            if (!f.isEmpty()) return donustur(i, f); // listede bazı öğeler açılmadı; inenleri kaydet
+            if (Surum.MAGAZA) throw e; // mağaza kuralı: kod yalnız uygulama güncellemesiyle yenilenir
             // Site değişmiş olabilir: motoru yenileyip bir kez daha dene.
             durum(i, -1, "Motor yenileniyor");
             boolean yeni;
             try { yeni = Uygulama.motoruYenile(this, true); } catch (Exception x) { throw e; }
             if (!yeni || i.durum != Is.SURUYOR) throw e;
-            return calistir(i, klasor);
+            return donustur(i, calistir(i, klasor));
         }
     }
 
     private List<File> calistir(Is i, File klasor) throws Exception {
         durum(i, -1, "Bağlantı çözülüyor");
-        YoutubeDL.INSTANCE.execute(istek(i.adres, i.tur, klasor), "is" + i.no, false, (yuzde, kalan, satir) -> {
+        YoutubeDL.INSTANCE.execute(istek(this, i.adres, i.tur, klasor), "is" + i.no, false, (yuzde, kalan, satir) -> {
             Matcher m = HEDEF.matcher(satir.trim());
             if (m.find()) i.ad = m.group(1);
-            if (satir.startsWith("[ExtractAudio]")) durum(i, -1, "MP3'e dönüştürülüyor");
+            if (satir.startsWith("[ExtractAudio]")) durum(i, -1, "Ses dönüştürülüyor");
             else if (satir.startsWith("[Merger]")) durum(i, -1, "Görüntü ve ses birleştiriliyor");
             else if (satir.startsWith("[download]") && satir.contains("%"))
                 durum(i, Math.round(yuzde), kalan > 0 ? "İniyor, " + sure(kalan) + " kaldı" : "İniyor");
             return Unit.INSTANCE;
         });
-        List<File> f = bitenler(klasor, i.tur);
+        List<File> f = bitenler(klasor);
         if (f.isEmpty()) throw new java.io.IOException("Dosya oluşmadı.");
         return f;
     }
 
-    static YoutubeDLRequest istek(String adres, String tur, File klasor) {
+    static YoutubeDLRequest istek(Context c, String adres, String tur, File klasor) {
         YoutubeDLRequest r = new YoutubeDLRequest(adres);
-        r.addOption("--no-playlist").addOption("--playlist-end", 50).addOption("--no-mtime").addOption("--newline");
+        r.addOption("--no-playlist").addOption("--playlist-end", Surum.premium(c) ? 50 : 3).addOption("--no-mtime").addOption("--newline");
         r.addOption("--windows-filenames").addOption("--retries", 5).addOption("--embed-metadata");
         r.addOption("-o", klasor.getPath() + "/%(playlist_index&{} - |)s%(title).120B.%(ext)s");
-        if (tur.equals(Is.MP3)) {
-            r.addOption("-f", "ba/b").addOption("-x").addOption("--audio-format", "mp3").addOption("--audio-quality", "320K");
-            r.addOption("--embed-thumbnail").addOption("--convert-thumbnails", "jpg");
+        if (Surum.MAGAZA) r.addOption("--use-extractors", "default,-youtube.*"); // başka sayfaya gömülü YouTube da kapalı
+        Bicim b = Bicim.bul(tur);
+        int k = Bicim.kalite(tur);
+        if (!b.video) {
+            r.addOption("-f", b.kod.equals("m4a") || b.kod.equals("aac") ? "ba[ext=m4a]/ba/b" : "ba/b");
+            r.addOption("-x").addOption("--audio-format", b.hazir == null ? "best" : b.hazir).addOption("--audio-quality", sesKalitesi(b, k));
+            if (b.kapakli()) r.addOption("--embed-thumbnail").addOption("--convert-thumbnails", "jpg");
+        } else if (b.sinirli()) {
+            r.addOption("-f", "bv*[vcodec^=avc]+ba[ext=m4a]/b[vcodec^=avc]/bv*+ba/b").addOption("--merge-output-format", "mp4/mkv");
+            r.addOption("-S", "res:" + (k == 0 || k > 1080 ? 1080 : k) + ",acodec:m4a");
+        } else if (b.kod.equals("webm")) {
+            r.addOption("-f", "bv*[ext=webm]+ba[ext=webm]/b[ext=webm]/bv*+ba/b").addOption("--merge-output-format", "webm/mkv");
+            r.addOption("-S", k == 0 ? "res,fps" : "res:" + k + ",fps");
         } else {
-            r.addOption("-f", "bv*+ba/b").addOption("--merge-output-format", "mp4");
-            r.addOption("-S", tur.equals(Is.VIDEO) ? "res,fps,acodec:m4a" : "res:" + tur + ",vcodec:h264,acodec:m4a");
+            r.addOption("-f", "bv*+ba/b").addOption("--merge-output-format", b.kod);
+            String boy = k == 0 ? "res" : "res:" + k;
+            if (b.kod.equals("mkv")) r.addOption("-S", boy + ",fps");
+            else r.addOption("-S", boy + (k > 0 && k <= 1080 ? ",vcodec:h264" : ",fps") + ",acodec:m4a");
         }
         return r;
     }
 
-    private static List<File> bitenler(File klasor, String tur) {
+    /** OPUS ve OGG tek kanallı kayıtta yüksek bit hızını reddeder; onlara uygun değer verilir. */
+    private static String sesKalitesi(Bicim b, int k) {
+        if (b.kod.equals("opus")) return "160K";
+        if (b.kod.equals("ogg")) return k >= 320 ? "1" : k >= 256 ? "2" : k >= 192 ? "4" : "6"; // değişken bit hızı, 0 en iyi
+        return (k > 0 ? k : 256) + "K";
+    }
+
+    /** İnen dosyanın türü istenenden farklıysa çevirir. */
+    private List<File> donustur(Is i, List<File> inen) throws Exception {
+        Bicim b = Bicim.bul(i.tur);
+        List<File> l = new ArrayList<>();
+        for (File f : inen) {
+            String a = f.getName();
+            if (a.endsWith("." + b.uzanti)) { l.add(f); continue; }
+            durum(i, -1, b.ad + " türüne dönüştürülüyor");
+            File h = new File(f.getParentFile(), (a.contains(".") ? a.substring(0, a.lastIndexOf('.')) : a) + "." + b.uzanti);
+            String son = "";
+            boolean oldu = false;
+            for (String d : b.donusum.length > 0 ? b.donusum : new String[]{"-c copy"}) {
+                if (i.durum != Is.SURUYOR) throw new Iptal();
+                son = ffmpeg(i, f, h, b.video, d.replace("{k}", String.valueOf(Bicim.kalite(i.tur))));
+                if (son == null && h.length() > 0) { oldu = true; break; }
+                h.delete();
+            }
+            if (!oldu) { Log.w("Indirici", "ffmpeg: " + son); throw new java.io.IOException(b.ad + " türüne dönüştürülemedi. Başka bir tür dene."); }
+            f.delete();
+            l.add(h);
+        }
+        return l;
+    }
+
+    /** Başarılıysa null, değilse ffmpeg'in son satırlarını döner. */
+    private String ffmpeg(Is i, File giris, File cikis, boolean video, String secenek) throws Exception {
+        List<String> k = new ArrayList<>(Arrays.asList(getApplicationInfo().nativeLibraryDir + "/libffmpeg.so",
+                "-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", giris.getPath(), "-map", "0:a:0?"));
+        if (video) k.addAll(Arrays.asList("-map", "0:V:0"));
+        k.addAll(Arrays.asList("-map_metadata", "0"));
+        k.addAll(Arrays.asList(secenek.split(" ")));
+        k.add(cikis.getPath());
+        ProcessBuilder p = new ProcessBuilder(k).redirectErrorStream(true);
+        String kok = new File(getNoBackupFilesDir(), YoutubeDL.baseName + "/packages").getPath();
+        p.environment().put("LD_LIBRARY_PATH", kok + "/ffmpeg/usr/lib:" + kok + "/python/usr/lib");
+        p.environment().put("TMPDIR", getCacheDir().getPath());
+        Process s = p.start();
+        i.islem = s;
+        try {
+            if (i.durum != Is.SURUYOR) s.destroy(); // başlatılırken iptal edildiyse
+            java.io.BufferedReader o = new java.io.BufferedReader(new java.io.InputStreamReader(s.getInputStream()));
+            StringBuilder y = new StringBuilder();
+            for (String a; (a = o.readLine()) != null; ) if (y.length() < 2000) y.append(a).append('\n');
+            return s.waitFor() == 0 ? null : "kod " + s.exitValue() + " " + y;
+        } finally { i.islem = null; }
+    }
+
+    private static List<File> bitenler(File klasor) {
         List<File> l = new ArrayList<>();
         File[] hepsi = klasor.listFiles();
         if (hepsi == null) return l;
         Arrays.sort(hepsi);
         for (File f : hepsi) {
-            String a = f.getName(), m = Kayit.mime(a);
+            String a = f.getName(), m = Bicim.mime(a);
             if (a.matches(".*\\.(part|ytdl|temp)(\\..*)?$|.*\\.(temp|f[\\w-]+)\\.\\w+$|.*\\.part-Frag.*")) continue;
-            if (tur.equals(Is.MP3) ? a.endsWith(".mp3") : m.startsWith("video/") || m.startsWith("audio/") || a.endsWith(".mkv")) l.add(f);
+            if (m.startsWith("video/") || m.startsWith("audio/")) l.add(f);
         }
         return l;
     }

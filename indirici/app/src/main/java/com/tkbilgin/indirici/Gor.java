@@ -12,6 +12,7 @@ import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
@@ -42,7 +43,7 @@ class Gor {
         d.setGravity(Gravity.CENTER);
         d.setMinHeight(dp(c, 52));
         d.setPadding(dp(c, 14), dp(c, 8), dp(c, 14), dp(c, 8));
-        GradientDrawable z = kutu(c, ana ? R.color.vurgu : R.color.zemin, 14);
+        GradientDrawable z = kutu(c, ana ? R.color.vurgu : R.color.alan, 14);
         d.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33808080), z, null));
         d.setOnClickListener(t);
         d.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -51,6 +52,46 @@ class Gor {
                 n.setClassName("android.widget.Button");
             }
         });
+        return d;
+    }
+
+    static android.graphics.drawable.Drawable basilir(Context c, int renk, float kose) {
+        return new RippleDrawable(ColorStateList.valueOf(0x22808080), kutu(c, renk, kose), kutu(c, renk, kose));
+    }
+
+    static ImageView simge(Context c, int kaynak, int renk, int boy, int ic) {
+        ImageView v = new ImageView(c);
+        v.setImageResource(kaynak);
+        v.setImageTintList(ColorStateList.valueOf(c.getColor(renk)));
+        v.setPadding(dp(c, ic), dp(c, ic), dp(c, ic), dp(c, ic));
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(c, boy), dp(c, boy)));
+        return v;
+    }
+
+    static ImageView simgeDugme(Context c, int kaynak, int renk, String aciklama, View.OnClickListener t) {
+        ImageView v = simge(c, kaynak, renk, 48, 12);
+        v.setContentDescription(aciklama);
+        v.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33808080), null, kutu(c, renk, 24)));
+        v.setOnClickListener(t);
+        return v;
+    }
+
+    /** Rengin açık tonuyla boyanmış yuvarlak köşeli tür simgesi. */
+    static ImageView karo(Context c, int kaynak, int renk, int boy) {
+        ImageView v = simge(c, kaynak, renk, boy, boy / 4);
+        GradientDrawable g = kutu(c, renk, boy / 4f);
+        g.setColor(c.getColor(renk) & 0x00FFFFFF | 0x24000000);
+        v.setBackground(g);
+        return v;
+    }
+
+    /** Seçilebilir küçük düğme. */
+    static TextView cip(Context c, String s, boolean secili, View.OnClickListener t) {
+        TextView d = dugme(c, s, secili, t);
+        d.setTextSize(14);
+        d.setMinHeight(dp(c, 44));
+        d.setBackground(basilir(c, secili ? R.color.vurgu : R.color.alan, 12));
+        d.setSelected(secili);
         return d;
     }
 

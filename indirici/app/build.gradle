@@ -1,24 +1,48 @@
 // İndirici: paylaşılan bağlantıdan müzik, video, resim ve dosya indirir.
+// premium: reklamsız, her şey açık, APK olarak kurulur.  magaza: reklamlı, uygulama içi satın almayla Premium.
 plugins { id "com.android.application" }
+def ayar = { ad, yedek -> project.findProperty(ad) ?: yedek }
 android {
     namespace "com.tkbilgin.indirici"
     compileSdk 36
     defaultConfig {
-        applicationId "com.tkbilgin.indirici"
         minSdk 24
         targetSdk 36
-        versionCode 1
-        versionName "1.0"
-        // Deneme için: -Pabi=x86_64
-        ndk { abiFilters((project.findProperty("abi") ?: "arm64-v8a").split(",")) }
+        versionCode 2
+        versionName "2.0"
+        // Birden çok mimari: -Pabi=arm64-v8a,armeabi-v7a,x86_64
+        ndk { abiFilters(ayar("abi", "arm64-v8a").split(",")) }
+    }
+    flavorDimensions = ["surum"]
+    productFlavors {
+        premium { dimension "surum"; applicationId "com.tkbilgin.indirici" }
+        magaza {
+            dimension "surum"
+            applicationId "com.tkbilgin.indirme"
+            // Değer verilmezse Google'ın deneme reklamları görünür (gelir getirmez, hesabı riske atmaz).
+            manifestPlaceholders = [admobUygulama: ayar("admobUygulama", "ca-app-pub-3940256099942544~3347511713")]
+            resValue "string", "admob_afis", ayar("admobAfis", "ca-app-pub-3940256099942544/9214589741")
+            resValue "string", "play_lisans", ayar("playLisans", "")
+        }
+    }
+    signingConfigs {
+        if (System.getenv("IMZA_DOSYA")) imza {
+            storeFile file(System.getenv("IMZA_DOSYA"))
+            storePassword file(System.getenv("IMZA_SIFRE_DOSYASI")).text.trim()
+            keyAlias "indirici"
+            keyPassword storePassword
+        }
     }
     // Motor dosyaları (python, ffmpeg) diskten çalıştırılır; paket içinde sıkıştırılıp kurulumda açılır.
     packaging { jniLibs { useLegacyPackaging = true } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    buildTypes { release { minifyEnabled false } }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.findByName("imza") } }
     lint { checkReleaseBuilds false }
 }
 dependencies {
     implementation "io.github.junkfood02.youtubedl-android:library:0.18.1"
     implementation "io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1"
+    magazaImplementation "com.android.billingclient:billing:9.2.1"
+    magazaImplementation "com.google.android.gms:play-services-ads:25.6.0"
+    magazaImplementation "com.google.android.ump:user-messaging-platform:4.0.0"
 }

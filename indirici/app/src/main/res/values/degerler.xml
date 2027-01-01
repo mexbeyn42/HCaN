@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="ad">İndirici</string>
     <string name="paylas">İndir</string>
-    <color name="zemin">#F6F4EF</color>
+    <color name="zemin">#F2F4FA</color>
     <color name="kart">#FFFFFF</color>
-    <color name="yazi">#1D2421</color>
-    <color name="soluk">#5F6B65</color>
-    <color name="vurgu">#0B6B4F</color>
+    <color name="yazi">#141A2B</color>
+    <color name="soluk">#596278</color>
+    <color name="vurgu">#4A35E0</color>
     <color name="vurguYazi">#FFFFFF</color>
     <color name="hata">#B3261E</color>
-    <color name="ikonZemin">#0B6B4F</color>
+    <color name="ikonZemin">#4A35E0</color>
+    <color name="alan">#E9ECF5</color>
+    <color name="muzik">#D6336C</color>
+    <color name="video">#6741D9</color>
+    <color name="resim">#087F5B</color>
+    <color name="dosya">#C2620A</color>
     <bool name="acik">true</bool>
     <style name="Ana" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:colorAccent">@color/vurgu</item>

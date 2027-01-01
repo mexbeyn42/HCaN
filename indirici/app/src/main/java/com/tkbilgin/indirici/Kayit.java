@@ -8,7 +8,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
 import android.provider.MediaStore;
-import android.webkit.MimeTypeMap;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -20,13 +19,6 @@ import java.util.concurrent.TimeUnit;
 
 /** Biten dosyayı telefonun Müzik / Filmler / Resimler / İndirilenler klasörüne taşır. */
 class Kayit {
-    static String mime(String ad) {
-        int n = ad.lastIndexOf('.');
-        String u = n < 0 ? "" : ad.substring(n + 1).toLowerCase(java.util.Locale.ROOT);
-        String m = MimeTypeMap.getSingleton().getMimeTypeFromExtension(u);
-        return m != null ? m : "application/octet-stream";
-    }
-
     static Uri tasi(Context c, File f, String mime) throws Exception {
         String klasor; Uri koleksiyon = null;
         boolean yeni = Build.VERSION.SDK_INT >= 29;
