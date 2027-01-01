@@ -1,18 +1,23 @@
 # TestTer (Android)
 
-Cihaz bilgisi, donanım testi, gizli ayarlar ve sistem temizliği. Kotlin + Jetpack Compose, paket adı `com.tkbilgin.testter` (kod içindeki paket `com.tkbilgin.rontgen`). Bütün veriler uygulamanın içindedir; internet yalnızca reklam ve satın alma için kullanılır.
+Cihaz bilgisi, donanım testi, gizli ayarlar ve sistem temizliği. Kotlin + Jetpack Compose, paket adı `com.tkbilgin.testter` (kod içindeki paket `com.tkbilgin.rontgen`). Bütün veriler uygulamanın içindedir; internet yalnızca mağaza sürümünde, reklam ve satın alma için kullanılır.
 
 Android 7.0 (API 24) ve üstü; `targetSdk` 36. Deneme videoları (`res/raw/v_*`) paketin yaklaşık 11,5 MB'ıdır.
 
+## İki sürüm
+- **magaza** (`com.tkbilgin.testter`): reklam ve `omur_boyu` satın alması. Play'e yalnızca bu yüklenir. Kodu `app/src/magaza`.
+- **premium** (`com.tkbilgin.testter.premium`): her şey açık; reklam ve ödeme kitaplığı ile internet izni yoktur. Elden kurulur, **Play'e yüklenmez**. Kodu `app/src/premium`.
+
 ## Derleme
 ```
-./gradlew testDebugUnitTest     # testler
-./gradlew bundleRelease         # Play'e yüklenecek .aab
+./gradlew testMagazaDebugUnitTest testPremiumDebugUnitTest
+./gradlew bundleMagazaRelease      # Play'e yüklenecek .aab
+./gradlew assemblePremiumRelease   # Premium .apk
 ```
 İmza için bu klasöre `yukleme.jks` ve `imza.properties` (dosya, parola, takma_ad) konur. İkisi de git'e girmez; kaybetmeyin.
 
 ## Yayın sırası
-1. **Gizlilik sayfası**: `mexbeyn42.github.io` deposundaki `rontgen/gizlilik.html` ana dala alınmalı (adres: https://mexbeyn42.github.io/rontgen/gizlilik.html).
+1. **Gizlilik sayfası**: https://www.tkbilgin.com/gizlilik-politikasi/ (uygulama buraya bağlanır). `magaza/gizlilik-tkbilgin.html` içeriği bu sayfaya eklenmeli, `magaza/app-ads.txt` site köküne yüklenmeli. Sitenin bot kalkanı bu iki adreste kapalı olmalı; yoksa Play ve AdMob sayfaları okuyamaz.
 2. **AdMob** (uygulama içi reklam AdSense ile değil AdMob ile olur): uygulamayı ve iki reklam birimini (banner, geçiş) açın, kimlikleri `gradle.properties` içine yazın. Uygulama ve banner kimlikleri yazıldı. Geçiş kimliği boşken geçiş reklamı gösterilmez. Debug derlemesi hep test reklamı kullanır. Reklam görünmüyorsa: Ayarlar ekranının altındaki sürüm yazısına dokununca nedeni (AdMob hata kodu) görünür. *Privacy & messaging* bölümünden GDPR mesajını yayınlayın.
 3. Yeniden derleyin, `.aab` dosyasını Play Console'da **Dahili test** kanalına yükleyin.
 4. **Ürün**: Play Console > Para kazanma > Tek seferlik ürünler: kimlik `omur_boyu`, fiyatı siz belirleyin, etkinleştirin. Ödeme profili gerekir.

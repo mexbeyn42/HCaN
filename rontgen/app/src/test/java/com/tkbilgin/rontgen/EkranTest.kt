@@ -14,6 +14,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.tkbilgin.rontgen.arac.Rapor
 import com.tkbilgin.rontgen.arayuz.RontgenTema
 import com.tkbilgin.rontgen.ekran.*
+import com.tkbilgin.rontgen.para.SatinAlma
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Rule
@@ -42,10 +43,12 @@ class EkranTest {
         Dil.sec(ctx, "tr"); TestKayit.sifirla(ctx)
     }
 
+    private val kok = if (SatinAlma.MAGAZA) "build/ekranlar" else "build/ekranlar-premium"
+
     private fun ac(yol: String, ad: String? = null) {
         k.setContent { RontgenTema { Uygulama(yol) } }
         repeat(12) { k.mainClock.advanceTimeBy(400); Thread.sleep(60); k.waitForIdle() }
-        if (ad != null) k.onRoot().captureRoboImage("build/ekranlar/$ad.png")
+        if (ad != null) k.onRoot().captureRoboImage("$kok/$ad.png")
     }
 
     @Test fun ozet() { ac("ozet", "1-ozet"); k.onNodeWithText("Örnek Telefon").assertExists(); k.onNodeWithText("%78  31°C").assertExists() }
@@ -53,8 +56,20 @@ class EkranTest {
     @Test fun pil() { ac("bilgi/PIL", "3-pil"); k.onNodeWithText("Şarj döngüsü").assertExists(); k.onNodeWithText("214").assertExists() }
     @Test fun testler() { TestKayit.yaz(ctx, com.tkbilgin.rontgen.ekran.Test.RENK, true); TestKayit.yaz(ctx, com.tkbilgin.rontgen.ekran.Test.TITRESIM, false); ac("testler", "4-testler") }
     @Test fun araclar() = ac("araclar", "5-araclar")
-    @Test fun ikinciEl() { com.tkbilgin.rontgen.ekran.Test.entries.take(9).forEach { TestKayit.yaz(ctx, it, true) }; ac("ikinciel", "6-ikinciel"); k.onNodeWithText("Kaldığın yerden sürdür").assertExists() }
-    @Test fun premium() { ac("premium", "7-premium"); k.onNodeWithText("Satın al").assertExists() }
+    @Test fun ikinciEl() { com.tkbilgin.rontgen.ekran.Test.entries.take(9).forEach { TestKayit.yaz(ctx, it, true) }; ac("ikinciel", "6-ikinciel"); k.onNodeWithText("Kaldığınız yerden sürdürün").assertExists() }
+    @Test fun premium() { ac("premium", "7-premium"); k.onNodeWithText("Satın al").run { if (SatinAlma.MAGAZA) assertExists() else assertDoesNotExist() }; k.onNodeWithText("Her şey açık", true).run { if (SatinAlma.MAGAZA) assertDoesNotExist() else assertExists() } }
+    @Test fun hakkinda() {
+        ac("ayarlar"); k.onNode(hasScrollAction()).performScrollToNode(hasText("Sürüm", true)); k.waitForIdle(); k.onRoot().captureRoboImage("$kok/25-hakkinda.png"); k.onNodeWithText("HCaN").assertExists()
+        val a = Shadows.shadowOf(ctx)
+        k.onNodeWithText("Gizlilik politikası").performClick(); assertEquals("https://www.tkbilgin.com/gizlilik-politikasi/", a.nextStartedActivity?.dataString)
+        k.onNodeWithText("can@tkbilgin.com").performClick(); assertTrue(a.nextStartedActivity.dataString!!.startsWith("mailto:can@tkbilgin.com?"))
+    }
+    @Test fun ad() = assertEquals(if (SatinAlma.MAGAZA) "TestTer" else "TestTer Premium", ctx.getString(R.string.app_name))
+    @Test fun premiumIzinleri() {
+        val p = ctx.packageManager.getPackageInfo(ctx.packageName, android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
+        assertEquals(SatinAlma.MAGAZA, "android.permission.INTERNET" in p)
+        assertEquals(!SatinAlma.MAGAZA, runCatching { Class.forName("com.google.android.gms.ads.AdView") }.isFailure)
+    }
     @Test fun reklamDurumu() { ac("ayarlar", "18-durum"); k.onNodeWithText("Sürüm", true).performScrollTo().performClick(); k.onNodeWithText("Reklam durumu", true).assertExists() }
     @Test fun ayarlar() { ac("ayarlar", "8-ayarlar"); k.onNodeWithText("English").performClick(); k.onNodeWithText("Settings").assertExists() }
     @Test fun izle() {
@@ -66,7 +81,7 @@ class EkranTest {
         try {
             k.setContent { RontgenTema { Uygulama("arac/izle") } }
             repeat(64) { k.mainClock.advanceTimeBy(1000); Thread.sleep(15); k.waitForIdle() }
-            k.onRoot().captureRoboImage("build/ekranlar/19-izle.png"); k.onNodeWithText("İşlemci temposu").assertExists()
+            k.onRoot().captureRoboImage("$kok/19-izle.png"); k.onNodeWithText("İşlemci temposu").assertExists()
         } finally { com.tkbilgin.rontgen.arac.Izleme.olc = eski }
     }
     @Test fun bellek() { ac("bilgi/BELLEK", "20-bellek"); k.onNodeWithText("Canlı izle").assertExists() }
@@ -78,7 +93,7 @@ class EkranTest {
         val gb = 1_000_000_000L; val ben = ctx.packageName
         val o = com.tkbilgin.rontgen.arac.DepoOzeti(256 * gb, 90 * gb, 62 * gb, 31 * gb, 28 * gb, 4 * gb, listOf("Mesajlaşma" to 14L, "Harita" to 6L, "Müzik" to 3L).mapIndexed { i, (a, n) -> com.tkbilgin.rontgen.arac.DepoUyg("$ben.$i", a, n * gb / 4, n * gb, gb / 3) })
         k.setContent { RontgenTema { androidx.compose.runtime.CompositionLocalProvider(com.tkbilgin.rontgen.arayuz.YerelGezgin provides com.tkbilgin.rontgen.arayuz.Gezgin(mutableListOf("arac/depo"))) { com.tkbilgin.rontgen.arayuz.Sayfa("Depolama çözümleyici") { depoIcerik(ctx, o) } } } }
-        k.waitForIdle(); k.onNodeWithText("90,0 GB boş").assertExists(); k.onRoot().captureRoboImage("build/ekranlar/23-depo.png")
+        k.waitForIdle(); k.onNodeWithText("90,0 GB boş").assertExists(); k.onRoot().captureRoboImage("$kok/23-depo.png")
     }
     @Test fun islemci() = ac("bilgi/ISLEMCI", "22-islemci")
     @Test fun sarj() = ac("arac/sarj", "9-sarj")

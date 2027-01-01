@@ -160,17 +160,25 @@ fun RontgenCizimi(v: OzetVeri?, git: (String) -> Unit) {
     }
 }
 
+/** En uzun sözcük sığmıyorsa yazıyı küçültür; "Snapdr-agon" gibi bölünmeyi önler. */
 @Composable
-private fun EtiketSutun(l: List<Uc>, m: Modifier, yon: TextAlign, git: (String) -> Unit) = Column(m.fillMaxHeight()) {
+private fun sigdir(s: String, stil: androidx.compose.ui.text.TextStyle, en: androidx.compose.ui.unit.Dp): androidx.compose.ui.text.TextStyle {
+    val olcer = androidx.compose.ui.text.rememberTextMeasurer(); val px = with(androidx.compose.ui.platform.LocalDensity.current) { en.toPx() }
+    val oran = remember(s, stil, px) { px / (s.split(' ').maxOf { olcer.measure(it, stil, softWrap = false).size.width } + 1) }
+    return if (oran >= 1f) stil else stil.copy(fontSize = stil.fontSize * oran.coerceAtLeast(.55f))
+}
+
+@Composable
+private fun EtiketSutun(l: List<Uc>, m: Modifier, yon: TextAlign, git: (String) -> Unit) = BoxWithConstraints(m.fillMaxHeight()) { val en = maxWidth - 12.dp; Column {
     l.forEach { u ->
         Box(Modifier.weight(1f).fillMaxWidth(), if (yon == TextAlign.End) Alignment.CenterEnd else Alignment.CenterStart) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { git(u.kategori) }.padding(horizontal = 6.dp, vertical = 8.dp)) {
-                Text(u.ad, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = Renk.soluk, textAlign = yon, maxLines = 1, softWrap = false)
-                Text(u.deger, Modifier.fillMaxWidth(), style = if (LocalConfiguration.current.screenWidthDp < 360) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, textAlign = yon, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(u.ad, Modifier.fillMaxWidth(), style = sigdir(u.ad, MaterialTheme.typography.bodySmall, en), color = Renk.soluk, textAlign = yon, maxLines = 1, softWrap = false)
+                Text(u.deger, Modifier.fillMaxWidth(), style = sigdir(u.deger, if (LocalConfiguration.current.screenWidthDp < 360) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium, en), textAlign = yon, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
-}
+} }
 
 private fun DrawScope.telefon(s: Offset, b: Size, v: OzetVeri?) {
     fun x(o: Float) = s.x + b.width * o

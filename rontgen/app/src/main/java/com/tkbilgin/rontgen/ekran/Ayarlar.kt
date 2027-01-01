@@ -21,7 +21,10 @@ import com.tkbilgin.rontgen.t
 import com.tkbilgin.rontgen.veri.Durum
 import com.tkbilgin.rontgen.veri.Paketler
 
-const val GIZLILIK = "https://mexbeyn42.github.io/rontgen/gizlilik.html"
+const val SITE = "https://www.tkbilgin.com"
+const val GIZLILIK = "$SITE/gizlilik-politikasi/"
+const val GELISTIRICI = "HCaN"
+const val EPOSTA = "can@tkbilgin.com"
 
 @Composable
 fun AyarlarEkrani() {
@@ -29,22 +32,30 @@ fun AyarlarEkrani() {
     fun web(u: String) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(u)))) ctx.bildir(t("Açılamadı", "Could not open")) }
     Sayfa(t("Ayarlar", "Settings")) {
         item { Kart {
-            if (SatinAlma.premium) Oge(t("Reklamsız sürüm etkin", "Ad-free version active"), t("Teşekkürler. Ömür boyu sizin.", "Thank you. Yours for life."), Ikon.WorkspacePremium, Renk.iyi, Renk.iyiAcik) { g.git("premium") }
+            if (!SatinAlma.MAGAZA) Oge("TestTer Premium", t("Bütün özellikler açık, reklam yok", "All features unlocked, no ads"), Ikon.WorkspacePremium, Renk.uyari, Renk.uyariAcik) { g.git("premium") }
+            else if (SatinAlma.premium) Oge(t("Reklamsız sürüm etkin", "Ad-free version active"), t("Teşekkürler. Ömür boyu sizin.", "Thank you. Yours for life."), Ikon.WorkspacePremium, Renk.iyi, Renk.iyiAcik) { g.git("premium") }
             else Oge(t("Reklamları kaldır", "Remove ads"), t("Tek ödeme, ömür boyu", "One payment, for life"), Ikon.WorkspacePremium, Renk.mercan, Renk.mercanAcik) { g.git("premium") }
         } }
         item { Kart {
-            Text(t("Dil", "Language"), Modifier.padding(start = 16.dp, top = 14.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana)
+            Text(t("Dil", "Language"), Modifier.padding(start = 14.dp, top = 14.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana)
             listOf("sistem" to t("Telefonun dili", "Phone language"), "tr" to "Türkçe", "en" to "English").forEach { (k, a) ->
                 Oge(a, null, son = { RadioButton(Dil.secim == k, null) }) { Dil.sec(ctx, k) }
             }
         } }
         item { Kart {
+            Text(t("Hakkında", "About"), Modifier.padding(start = 14.dp, top = 14.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana)
+            Oge(GELISTIRICI, t("Geliştirici", "Developer"), Ikon.Person, son = {}) { web(SITE) }
+            Oge(EPOSTA, t("E-posta", "Email"), Ikon.Mail) {
+                if (!Paketler.baslat(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$EPOSTA?subject=" + Uri.encode("TestTer ${BuildConfig.VERSION_NAME}"))))) ctx.bildir(t("E-posta uygulaması bulunamadı", "No email app found"))
+            }
+            Oge(SITE.substringAfter("//"), t("Web sitesi", "Website"), Ikon.Public) { web(SITE) }
             Oge(t("Gizlilik politikası", "Privacy policy"), null, Ikon.PrivacyTip) { web(GIZLILIK) }
             if (Reklam.rizaGerekli) Oge(t("Reklam izni tercihleri", "Ad consent choices"), null, Ikon.Tune) { ctx.etkinlik()?.let(Reklam::rizaAc) }
-            Oge(t("Uygulamayı değerlendir", "Rate the app"), null, Ikon.StarRate) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))) web("https://play.google.com/store/apps/details?id=${ctx.packageName}") }
+            if (SatinAlma.MAGAZA) Oge(t("Uygulamayı değerlendir", "Rate the app"), null, Ikon.StarRate) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))) web("https://play.google.com/store/apps/details?id=${ctx.packageName}") }
         } }
+        if (!SatinAlma.MAGAZA) item { Bilgi(t("Bu sürümün internet izni yoktur. Telefonunuzun bilgileri cihazdan çıkmaz.", "This version has no internet permission. Your phone's details never leave the device."), Durum.IYI) }
         item { var ac by remember { mutableStateOf(false) }
-            val reklam = if (SatinAlma.premium) t("Reklamsız sürüm", "Ad-free version") else Reklam.durum.ifEmpty { t("Henüz başlamadı", "Not started") }
+            val reklam = if (!SatinAlma.MAGAZA) t("Yok", "None") else if (SatinAlma.premium) t("Reklamsız sürüm", "Ad-free version") else Reklam.durum.ifEmpty { t("Henüz başlamadı", "Not started") }
             Text(t("Sürüm", "Version") + " " + BuildConfig.VERSION_NAME + if (ac) "\n" + t("Reklam durumu", "Ad status") + ": " + reklam else "",
                 Modifier.fillMaxWidth().clickable { ac = !ac }.padding(vertical = 14.dp), style = MaterialTheme.typography.bodySmall, color = Renk.soluk, textAlign = TextAlign.Center) }
     }
@@ -52,26 +63,27 @@ fun AyarlarEkrani() {
 
 @Composable
 fun PremiumEkrani() {
-    val ctx = LocalContext.current
-    Sayfa(t("Reklamsız sürüm", "Ad-free version")) {
-        item { Kart(renk = Renk.mercanAcik) { Column(Modifier.padding(22.dp)) {
-            IkonKutu(Ikon.WorkspacePremium, Renk.mercan, Color.White, 56); Spacer(Modifier.height(16.dp))
-            Text(t("Bir kez öde,\nömür boyu kullan.", "Pay once,\nuse it for life."), style = MaterialTheme.typography.displaySmall)
+    val ctx = LocalContext.current; val m = SatinAlma.MAGAZA
+    Sayfa(if (m) t("Reklamsız sürüm", "Ad-free version") else "TestTer Premium") {
+        item { Kart(renk = if (m) Renk.mercanAcik else Renk.uyariAcik) { Column(Modifier.padding(22.dp)) {
+            IkonKutu(Ikon.WorkspacePremium, if (m) Renk.mercan else Renk.uyari, Color.White, 56); Spacer(Modifier.height(16.dp))
+            Text(if (m) t("Bir kez ödeyin,\nömür boyu kullanın.", "Pay once,\nuse it for life.") else t("Her şey açık,\nreklam yok.", "Everything unlocked,\nno ads."), style = MaterialTheme.typography.displaySmall)
             Spacer(Modifier.height(8.dp))
-            Text(t("Abonelik yok, yenileme yok. Google hesabınıza bağlıdır; telefon değiştirince geri yüklenir.", "No subscription, no renewals. Linked to your Google account and restored on a new phone."), style = MaterialTheme.typography.bodyMedium)
+            Text(if (!m) t("Hesap, ödeme ve internet bağlantısı gerekmez.", "No account, payment or internet connection needed.") else t("Abonelik yok, yenileme yok. Google hesabınıza bağlıdır; telefon değiştirince geri yüklenir.", "No subscription, no renewals. Linked to your Google account and restored on a new phone."), style = MaterialTheme.typography.bodyMedium)
         } } }
-        item { Kart { listOf(Triple(Ikon.Block, t("Hiç reklam yok", "No ads at all"), t("Alt şerit ve geçiş reklamları kalkar.", "Banners and full-screen ads are gone.")),
+        item { Kart { listOf(Triple(Ikon.Block, t("Hiç reklam yok", "No ads at all"), t("Uygulamanın hiçbir ekranında reklam görünmez.", "No ads on any screen.")),
             Triple(Ikon.PictureAsPdf, t("PDF rapor", "PDF report"), t("Cihaz dökümü ve ikinci el raporu PDF olarak kaydedilir.", "Save the device and second-hand reports as PDF.")),
-            Triple(Ikon.AllInclusive, t("Gelecek sürümler dahil", "Future updates included"), t("Bütün güncellemelerde geçerli kalır.", "Stays valid with every update."))).forEach { (i, a, b) ->
+            if (!m) Triple(Ikon.PrivacyTip, t("İnternet izni yok", "No internet permission"), t("Telefonunuzun bilgileri cihazdan çıkmaz.", "Your phone's details never leave the device.")) else Triple(Ikon.AllInclusive, t("Gelecek sürümler dahil", "Future updates included"), t("Bütün güncellemelerde geçerli kalır.", "Stays valid with every update."))).forEach { (i, a, b) ->
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) { IkonKutu(i); Spacer(Modifier.width(14.dp)); Column { Text(a, style = MaterialTheme.typography.titleMedium); Text(b, style = MaterialTheme.typography.bodySmall, color = Renk.soluk) } }
         } } }
-        if (SatinAlma.premium) item { Bilgi(t("Satın alma etkin. İyi kullanımlar!", "Purchase active. Enjoy!"), Durum.IYI) }
+        if (!m) Unit
+        else if (SatinAlma.premium) item { Bilgi(t("Satın alma etkin. İyi kullanımlar!", "Purchase active. Enjoy!"), Durum.IYI) }
         else {
             if (SatinAlma.beklemede) item { Bilgi(t("Ödemeniz onay bekliyor. Tamamlanınca reklamlar kendiliğinden kalkar.", "Your payment is pending. Ads disappear once it completes."), Durum.UYARI) }
             item { AnaDugme(SatinAlma.fiyat?.let { t("$it karşılığında satın al", "Buy for $it") } ?: t("Satın al", "Buy"), renk = Renk.mercan) {
                 if (ctx.etkinlik()?.let(SatinAlma::satinAl) != true) ctx.bildir(t("Google Play'e ulaşılamadı. Bağlantınızı denetleyip yeniden deneyin.", "Google Play is unavailable. Check your connection and try again."))
             } }
-            item { TextButton({ SatinAlma.yenile { v -> ctx.bildir(if (v) t("Satın alma geri yüklendi", "Purchase restored") else t("Bu hesapta satın alma bulunamadı", "No purchase found on this account")) } }, Modifier.fillMaxWidth()) { Text(t("Satın almayı geri yükle", "Restore purchase"), style = MaterialTheme.typography.labelLarge, color = Renk.ana) } }
+            item { TextButton({ SatinAlma.yenile { v -> ctx.bildir(if (v == null) t("Google Play'e ulaşılamadı. Bağlantınızı denetleyip yeniden deneyin.", "Google Play is unavailable. Check your connection and try again.") else if (v) t("Satın alma geri yüklendi", "Purchase restored") else t("Bu hesapta satın alma bulunamadı", "No purchase found on this account")) } }, Modifier.fillMaxWidth()) { Text(t("Satın almayı geri yükle", "Restore purchase"), style = MaterialTheme.typography.labelLarge, color = Renk.ana) } }
         }
     }
 }

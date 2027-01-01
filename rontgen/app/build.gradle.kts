@@ -21,13 +21,21 @@ android {
         applicationId = "com.tkbilgin.testter" // Mağazadaki paket adı; kod paketi (namespace) ayrıdır ve rontgen kalır.
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.2.0"
+        versionCode = 7
+        versionName = "1.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["admobUygulama"] = ayar("ADMOB_UYGULAMA")
-        buildConfigField("String", "ADMOB_BANNER", "\"${ayar("ADMOB_BANNER")}\"")
-        buildConfigField("String", "ADMOB_GECIS", "\"${ayar("ADMOB_GECIS")}\"")
-        buildConfigField("String", "PLAY_LISANS", "\"${ayar("PLAY_LISANS")}\"")
+    }
+    // magaza: reklam + tek seferlik satın alma, Play'e yüklenir. premium: her şey açık, elden kurulur, Play'e yüklenmez.
+    flavorDimensions += "surum"
+    productFlavors {
+        create("magaza") {
+            dimension = "surum"; isDefault = true
+            manifestPlaceholders["admobUygulama"] = ayar("ADMOB_UYGULAMA")
+            buildConfigField("String", "ADMOB_BANNER", "\"${ayar("ADMOB_BANNER")}\"")
+            buildConfigField("String", "ADMOB_GECIS", "\"${ayar("ADMOB_GECIS")}\"")
+            buildConfigField("String", "PLAY_LISANS", "\"${ayar("PLAY_LISANS")}\"")
+        }
+        create("premium") { dimension = "surum"; applicationIdSuffix = ".premium" } // Mağaza sürümüyle yan yana kurulabilsin
     }
     signingConfigs {
         if (!imza.isEmpty) create("yukleme") {
@@ -68,9 +76,9 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.12.4")
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
-    implementation("com.android.billingclient:billing:9.2.1")
-    implementation("com.google.android.gms:play-services-ads:25.6.0")
-    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
+    "magazaImplementation"("com.android.billingclient:billing:9.2.1")
+    "magazaImplementation"("com.google.android.gms:play-services-ads:25.6.0")
+    "magazaImplementation"("com.google.android.ump:user-messaging-platform:4.0.0")
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
 

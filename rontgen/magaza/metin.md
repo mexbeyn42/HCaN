@@ -1,5 +1,7 @@
 # Mağaza metinleri
 
+**Geliştirici adı:** HCaN · **E-posta:** can@tkbilgin.com · **Web sitesi:** https://www.tkbilgin.com · **Gizlilik politikası:** https://www.tkbilgin.com/gizlilik-politikasi/
+
 ## Türkçe
 **Ad (30):** TestTer: Cihaz Testi
 **Kısa açıklama (80):** Pil sağlığı, donanım testi, gizli ayarlar ve ikinci el telefon kontrolü.

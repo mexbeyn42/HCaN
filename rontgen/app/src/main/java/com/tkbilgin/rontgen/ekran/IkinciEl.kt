@@ -67,7 +67,7 @@ fun IkinciElEkrani() {
             Column { Text(if (kalan.isEmpty()) (if (bozuk.isEmpty()) t("Testler tamam, sorun yok", "All tests passed") else t("${bozuk.size} sorun bulundu", "${bozuk.size} faults found")) else t("${kalan.size} test kaldı", "${kalan.size} tests left"), style = MaterialTheme.typography.titleLarge)
                 Text(t("${yapilan.size} / ${testler.size} test yapıldı", "${yapilan.size} / ${testler.size} tests run"), style = MaterialTheme.typography.bodyMedium, color = Renk.soluk) }
         } } }
-        if (kalan.isNotEmpty()) item { AnaDugme(if (yapilan.isEmpty()) t("Kontrole başla", "Start the check") else t("Kaldığın yerden sürdür", "Continue"), ikon = Ikon.PlayArrow) { g.git("sira/${kalan.first().name}") } }
+        if (kalan.isNotEmpty()) item { AnaDugme(if (yapilan.isEmpty()) t("Kontrole başla", "Start the check") else t("Kaldığınız yerden sürdürün", "Continue"), ikon = Ikon.PlayArrow) { g.git("sira/${kalan.first().name}") } }
         else item { YanDugme(t("Baştan yap", "Start over"), Modifier.fillMaxWidth(), Ikon.Refresh) { TestKayit.sifirla(ctx) } }
         if (yapilan.isNotEmpty()) item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             YanDugme(t("Paylaş", "Share"), Modifier.weight(1f), Ikon.Share) { paylas(ctx, t("İkinci el kontrol raporu", "Second-hand check report") + "\n${Sistem.pazarAdi()} (${android.os.Build.MODEL})\n${ozet()}\n\n" + bolumler().metin()) }

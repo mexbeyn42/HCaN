@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED
 import com.android.billingclient.api.BillingClient.BillingResponseCode.OK
 import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams
@@ -27,6 +28,7 @@ import android.os.Looper
 
 /** Tek seferlik "ömür boyu reklamsız" ürünü. Play Console'da aynı kimlikle açılmalıdır. */
 object SatinAlma {
+    const val MAGAZA = true
     const val URUN = "omur_boyu"
 
     var premium by mutableStateOf(false); private set
@@ -45,13 +47,20 @@ object SatinAlma {
         uyg = ctx.applicationContext
         premium = Kayit.al(uyg).getBoolean("premium", false)
         istemci = BillingClient.newBuilder(uyg)
-            .setListener { r, l -> if (r.responseCode == OK) ana.post { isle(l.orEmpty(), false) } }
+            .setListener { r, l -> 
+                if (r.responseCode == OK) ana.post { isle(l.orEmpty(), false) }
+                // Başka telefonda alınmış: ödeme yeniden istenmez, hak hemen açılır.
+                else if (r.responseCode == ITEM_ALREADY_OWNED) ana.post { yenile() }
+            }
             .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
             .enableAutoServiceReconnection().build()
         baglan()
     }
 
-    private fun baglan() = istemci.startConnection(object : BillingClientStateListener {
+    /** İlk bağlantı başarısız olduysa (Play güncelleniyor, çevrimdışı) yeniden dener. */
+    private fun baglan() { if (istemci.connectionState == BillingClient.ConnectionState.DISCONNECTED) baglantiAc() }
+
+    private fun baglantiAc() = istemci.startConnection(object : BillingClientStateListener {
         override fun onBillingSetupFinished(r: BillingResult) { if (r.responseCode == OK) { urunOku(); yenile() } else ana.post { bilinen = true } }
         override fun onBillingServiceDisconnected() { ana.post { bilinen = true } }
     })
@@ -63,17 +72,22 @@ object SatinAlma {
         }
     }
 
-    /** Google hesabındaki satın almayı okur; "geri yükle" düğmesi de bunu çağırır. */
-    fun yenile(bitti: (Boolean) -> Unit = {}) {
+    /** Google hesabındaki satın almayı okur; "geri yükle" düğmesi de bunu çağırır. Play'e ulaşılamazsa null verir. */
+    fun yenile(bitti: (Boolean?) -> Unit = {}) {
+        // Kitaplık bağlantıyı arka planda uzun süre deneyebilir: kullanıcı en geç 8 saniyede yanıt alır, geç gelen sonuç yine işlenir.
+        var soylendi = false
+        fun soyle(v: Boolean?) { if (!soylendi) { soylendi = true; bitti(v) } }
+        ana.postDelayed({ soyle(if (premium) true else null) }, 8000)
         // Bağlantı kurulmadan sorulursa boş yanıt "satın alma yok" sanılır ve ücretli kullanıcıya reklam yüklenir.
-        if (!::istemci.isInitialized || !istemci.isReady) { bitti(premium); return }
+        if (!::istemci.isInitialized || !istemci.isReady) { if (::istemci.isInitialized) baglan(); soyle(if (premium) true else null); return }
+        if (urun == null) urunOku()
         istemci.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build()) { r, l ->
-            ana.post { if (r.responseCode == OK) isle(l, true); bilinen = true; bitti(premium) }
+            ana.post { if (r.responseCode == OK) isle(l, true); bilinen = true; soyle(if (r.responseCode == OK || premium) premium else null) }
         }
     }
 
     /** tam = hesabın bütün satın almaları okundu; ürün yoksa (iade) premium kapanır. */
-    private fun isle(l: List<Purchase>, tam: Boolean) {
+    internal fun isle(l: List<Purchase>, tam: Boolean) {
         val s = l.filter { URUN in it.products && gecerli(it) }
         beklemede = s.any { it.purchaseState == Purchase.PurchaseState.PENDING }
         val alinan = s.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
@@ -97,7 +111,7 @@ object SatinAlma {
 
     /** Ürün bilgisi henüz gelmediyse false döner. */
     fun satinAl(a: Activity): Boolean {
-        val u = urun ?: run { if (::istemci.isInitialized && istemci.isReady) urunOku(); return false }
+        val u = urun ?: run { if (::istemci.isInitialized) { if (istemci.isReady) urunOku() else baglan() }; return false }
         val p = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(u)
             .apply { u.oneTimePurchaseOfferDetails?.offerToken?.takeIf { it.isNotEmpty() }?.let(::setOfferToken) }.build()
         return istemci.launchBillingFlow(a, BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(p)).build()).responseCode == OK
