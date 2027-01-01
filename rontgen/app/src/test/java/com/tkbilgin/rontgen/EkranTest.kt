@@ -51,7 +51,19 @@ class EkranTest {
         if (ad != null) k.onRoot().captureRoboImage("$kok/$ad.png")
     }
 
-    @Test fun ozet() { ac("ozet", "1-ozet"); k.onNodeWithText("Örnek Telefon").assertExists(); k.onNodeWithText("%78  31°C").assertExists() }
+    @Test fun ozet() { ac("ozet", "1-ozet"); k.onNodeWithText("Örnek Telefon").assertExists(); k.onNodeWithText("%78").assertExists(); k.onNodeWithText("Canlı izleme").assertExists() }
+    @Test fun rontgen() { ac("rontgen", "1-rontgen"); k.onNodeWithText("%78  31°C").assertExists() }
+    @Test fun koyuRontgen() { koyu(); ac("rontgen", "k-rontgen") }
+    /** Ana ekrandaki her simge görünür ve kendi ekranını açar. */
+    @Test fun anaEkranSimgeleri() {
+        ac("ozet"); val son = mutableListOf("Röntgen" to "Güvenlik durumu", "İkinci el kontrolü" to "Otomatik kontroller", "Pusula" to "Pusula", "Ayarlar" to "Hakkında")
+        son.forEach { (ad, beklenen) -> k.onNode(hasScrollAction()).performScrollToNode(hasText(ad)); k.onNodeWithText(ad).performClick(); repeat(4) { k.mainClock.advanceTimeBy(400); Thread.sleep(40); k.waitForIdle() }
+            if (k.onAllNodesWithText(beklenen).fetchSemanticsNodes().isEmpty()) k.onNode(hasScrollAction()).performScrollToNode(hasText(beklenen)); k.onNodeWithContentDescription("Geri").performClick(); k.waitForIdle() }
+        (Kategori.entries.map { it.kisa } + Arac.entries.map { it.kisa } + "Forum").forEach { k.onNode(hasScrollAction()).performScrollToNode(hasText(it)); assertTrue(it, k.onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty()) }
+        k.onRoot().captureRoboImage("$kok/1-ozet-alt.png")
+    }
+    /** Listelerde kullanılan her simgenin renkli karşılığı olmalı. */
+    @Test fun renkliSimgeler() = (Kategori.entries.map { it.ikon } + Arac.entries.map { it.ikon } + com.tkbilgin.rontgen.ekran.Test.entries.map { it.ikon }).forEach { assertNotNull(ctx.getDrawable(com.tkbilgin.rontgen.arayuz.renkliSimge(it))) }
     @Test fun bilgi() { ac("bilgi", "2-bilgi"); k.onNodeWithText("Pil").performClick(); k.onNodeWithContentDescription("Geri").assertExists() }
     @Test fun pil() { ac("bilgi/PIL", "3-pil"); k.onNodeWithText("Şarj döngüsü").assertExists(); k.onNodeWithText("214").assertExists() }
     @Test fun testler() { TestKayit.yaz(ctx, com.tkbilgin.rontgen.ekran.Test.RENK, true); TestKayit.yaz(ctx, com.tkbilgin.rontgen.ekran.Test.TITRESIM, false); ac("testler", "4-testler") }
@@ -113,13 +125,13 @@ class EkranTest {
     private fun hepsi() {
         var yol by mutableStateOf("ozet")
         k.setContent { androidx.compose.runtime.key(yol) { RontgenTema { Uygulama(yol) } } }
-        (Kategori.entries.map { "bilgi/${it.name}" } + com.tkbilgin.rontgen.ekran.Test.entries.map { "test/${it.name}" } + Arac.entries.map { "arac/${it.yol}" } + listOf("uyg/${ctx.packageName}", "uyg/yok.boyle", "premium", "ikinciel")).forEach { yol = it; k.mainClock.advanceTimeBy(600); Thread.sleep(40); k.waitForIdle(); k.onRoot().assertExists() }
+        (Kategori.entries.map { "bilgi/${it.name}" } + com.tkbilgin.rontgen.ekran.Test.entries.map { "test/${it.name}" } + Arac.entries.map { "arac/${it.yol}" } + listOf("uyg/${ctx.packageName}", "uyg/yok.boyle", "premium", "ikinciel", "rontgen", "ayarlar", "rehber", "gizlilik")).forEach { yol = it; k.mainClock.advanceTimeBy(600); Thread.sleep(40); k.waitForIdle(); k.onRoot().assertExists() }
     }
     @Test fun butunEkranlarAcilir() = hepsi()
     @Test @Config(sdk = [26]) fun butunEkranlarEskiAndroidde() = hepsi()
     @Test @Config(sdk = [24]) fun butunEkranlarAndroid7() = hepsi()
     @Test fun video() { ac("arac/video", "24-video"); k.onNodeWithText("Hepsini sırayla oynat").assertExists() }
-    @Test fun ingilizce() { Dil.sec(ctx, "en"); ac("ozet", "16-en"); k.onNodeWithText("Second-hand check").assertExists(); k.onNodeWithText("78%  31°C").assertExists() }
+    @Test fun ingilizce() { Dil.sec(ctx, "en"); ac("ozet", "16-en"); k.onNodeWithText("Second-hand check").assertExists(); k.onNodeWithText("78%").assertExists() }
     @Test @Config(qualifiers = "tr-w320dp-h640dp-xhdpi") fun kucukEkran() { ctx.resources.configuration.fontScale = 1.3f; ac("ozet", "17-kucuk") }
 
     @Test fun metinRapor() { val l = Rapor.hepsi(ctx); val m = Rapor.metin(l); assertTrue(m, "Örnek Telefon" in m && "Android" in m) }
@@ -173,7 +185,7 @@ class EkranTest {
         Dil.sec(ctx, dil)
         listOf("rehber", "gizlilik").forEach { ad -> val l = com.tkbilgin.rontgen.ekran.Rehber.oku(ctx, ad); assertTrue(l.size >= 6)
             l.forEach { b -> assertTrue(b.ad, b.satirlar.isNotEmpty()); b.satirlar.forEach { assertTrue(it.yazi, it.yazi.isNotBlank() && '{' !in it.yazi && '}' !in it.yazi)
-                if (it.tur == '>') { val y = it.yazi.substringBefore('|'); assertTrue(y, y in listOf("ozet", "bilgi", "testler", "araclar", "ayarlar", "ikinciel", "bilgi/PIL") || Arac.entries.any { a -> "arac/${a.yol}" == y }) } } } }
+                if (it.tur == '>') { val y = it.yazi.substringBefore('|'); assertTrue(y, y in listOf("ozet", "rontgen", "bilgi", "testler", "araclar", "ayarlar", "ikinciel", "bilgi/PIL") || Arac.entries.any { a -> "arac/${a.yol}" == y }) } } } }
         assertEquals(!SatinAlma.MAGAZA, com.tkbilgin.rontgen.ekran.Rehber.oku(ctx, "rehber").flatMap { it.satirlar }.any { "APK" in it.yazi })
     }
     @Test fun rehber() {

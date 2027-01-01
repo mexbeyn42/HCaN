@@ -1,0 +1,21 @@
+<!-- arac/simge.py üretir -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="64dp" android:height="64dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:pathData="M2,48C2,10 10,2 48,2S94,10 94,48 86,94 48,94 2,86 2,48Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="40" android:startY="2" android:endX="56" android:endY="94" android:startColor="#3a3b3d" android:endColor="#1b1b1c" /></aapt:attr>
+    </path>
+    <path android:pathData="M16,34H80M16,48H80M16,62H80M32,18V78M48,18V78M64,18V78" android:strokeColor="#ffffff" android:strokeAlpha="0.13" android:strokeWidth="1" android:strokeLineJoin="round" android:strokeLineCap="round" />
+    <path android:pathData="M14,52H30L37,32L49,68L57,44L61,52H82" android:strokeColor="#2fe08a" android:strokeAlpha="0.2" android:strokeWidth="9" android:strokeLineJoin="round" android:strokeLineCap="round" />
+    <group android:translateY="3">
+        <path android:pathData="M14,52H30L37,32L49,68L57,44L61,52H82" android:strokeColor="#000000" android:strokeAlpha="0.13" android:strokeWidth="4" android:strokeLineJoin="round" android:strokeLineCap="round" />
+    </group>
+    <group android:translateY="1.4">
+        <path android:pathData="M14,52H30L37,32L49,68L57,44L61,52H82" android:strokeColor="#000000" android:strokeAlpha="0.16" android:strokeWidth="4" android:strokeLineJoin="round" android:strokeLineCap="round" />
+    </group>
+    <path android:pathData="M14,52H30L37,32L49,68L57,44L61,52H82" android:strokeWidth="4" android:strokeLineJoin="round" android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="48" android:startY="18" android:endX="48" android:endY="78" android:startColor="#8affbf" android:endColor="#21c977" /></aapt:attr>
+    </path>
+    <path android:pathData="M78.4,52a3.6,3.6 0 1 1 7.2,0a3.6,3.6 0 1 1 -7.2,0Z" android:fillColor="#ffffff" />
+    <path android:pathData="M2.8,48C2.8,10.6 10.6,2.8 48,2.8S93.2,10.6 93.2,48 85.4,93.2 48,93.2 2.8,85.4 2.8,48Z" android:strokeWidth="1.5" android:strokeLineJoin="round" android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="48" android:startY="2" android:endX="48" android:endY="94" android:startColor="#99ffffff" android:endColor="#14ffffff" /></aapt:attr>
+    </path>
+</vector>

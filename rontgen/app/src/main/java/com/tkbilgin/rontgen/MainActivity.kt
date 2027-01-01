@@ -64,7 +64,7 @@ private val kaydedici = listSaver<SnapshotStateList<String>, String>({ it.toList
 fun Uygulama(ilk: String = "ozet") {
     val yigin = rememberSaveable(saver = kaydedici) { mutableStateListOf(ilk) }
     val g = remember(yigin) { Gezgin(yigin) }
-    val sekmeler = listOf(Triple("ozet", t("Röntgen", "X-Ray"), Ikon.Home to Ikon.HomeBos), Triple("bilgi", t("Bilgi", "Info"), Ikon.Smartphone to Ikon.SmartphoneBos), Triple("testler", t("Testler", "Tests"), Ikon.CheckCircle to Ikon.CheckCircleBos), Triple("araclar", t("Araçlar", "Tools"), Ikon.Build to Ikon.BuildBos))
+    val sekmeler = listOf(Triple("ozet", t("Ana ekran", "Home"), Ikon.Home to Ikon.HomeBos), Triple("bilgi", t("Bilgi", "Info"), Ikon.Smartphone to Ikon.SmartphoneBos), Triple("testler", t("Testler", "Tests"), Ikon.CheckCircle to Ikon.CheckCircleBos), Triple("araclar", t("Araçlar", "Tools"), Ikon.Build to Ikon.BuildBos))
     val kok = sekmeler.any { it.first == g.simdi }
     BackHandler(g.yigin.size > 1 || g.simdi != "ozet") { if (!g.geri()) g.sekme("ozet") }
     CompositionLocalProvider(YerelGezgin provides g) {
@@ -96,6 +96,7 @@ private fun Yonlendir(y: String) {
         "premium" -> PremiumEkrani()
         "rehber" -> if (p.isEmpty()) RehberListesi() else RehberBolumu(p.toInt())
         "gizlilik" -> GizlilikEkrani()
-        else -> OzetEkrani()
+        "rontgen" -> RontgenEkrani()
+        else -> AnaEkran()
     }
 }

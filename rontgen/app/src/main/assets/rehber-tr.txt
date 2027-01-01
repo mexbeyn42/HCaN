@@ -6,20 +6,19 @@ TestTer, Android telefonunuzun içini gösteren bir araçtır. Donanımı tek bi
 - Diller: Türkçe ve İngilizce.
 Bazı bilgiler telefon modeline göre değişir. Telefonun vermediği bilgi gizlenir veya "Okunamadı" yazar.
 # İlk kullanım|PlayArrow
-Uygulamayı açtığınızda Röntgen ekranı gelir. Alttaki dört düğme bütün bölümleri açar.
-- Röntgen: telefonun canlı özeti.
+Uygulama açılınca ana ekran gelir. Bütün bölümler burada simge olarak durur; birine dokunmanız yeter. Üstteki şerit pil, ısı, RAM ve depolamayı canlı gösterir.
+Alttaki dört düğme:
+- Ana ekran: bütün simgeler.
 - Bilgi: donanım ve yazılımın bütün ayrıntıları.
 - Testler: ekran, ses, sensör, kamera ve şarj denemeleri.
 - Araçlar: izleme, temizlik, gizli ayarlar ve ölçüm araçları.
 Sağ üstteki dişli Ayarlar'ı açar. Uygulama açılışta hiçbir izin istemez; izin yalnızca gereken araçta sorulur.
-# Röntgen ekranı|Home
-Telefonun iç yapısını gösteren çizim canlıdır: pil doluluğu, RAM ve depolama kutuları gerçek değerlere göre dolar.
+# Röntgen|Home
+Ana ekrandaki ilk simgedir. Telefonun iç yapısını gösteren çizim canlıdır: pil doluluğu, RAM ve depolama kutuları gerçek değerlere göre dolar.
 - Parçaya dokunun: pil, işlemci, RAM, kamera, ekran veya depolama yazısına dokununca o bölüm açılır.
 - Canlı izleme kartı: RAM, depolama ve telefon izin veriyorsa işlemci temposu.
 - Güvenlik durumu: bootloader, root ve yama yaşından hesaplanan puan.
-- İkinci el kontrolü: alım satımdan önceki toplu denetim.
-- Kısayollar: gizli ayarlar, şarj ölçer ve sistem temizliği.
-> ozet|Röntgen ekranını aç
+> rontgen|Röntgeni aç
 # Telefon bilgisi|Info
 Bilgi bölümünde 12 başlık vardır. Üstteki kutuya en az iki harf yazınca bütün başlıklarda aranır; örneğin "Hz", "DNS" veya "yama". Bir başlığın sağ üstündeki kopyala düğmesi o sayfanın tamamını panoya alır.
 - Cihaz: pazar adı, model, kod adı, anakart, tahmini model yılı, açık kalma süresi.
@@ -61,7 +60,7 @@ Telefonda bulunmayan parçanın testi listede görünmez. Sıfırla düğmesi b�
 > testler|Testleri aç
 # İkinci el telefon kontrolü|FactCheck
 Telefon alırken veya satarken uygulanacak adımlar:
-1. Telefona TestTer'i kurup Röntgen ekranındaki "İkinci el kontrolü" kartını açın.
+1. Telefona TestTer'i kurup ana ekrandaki "İkinci el kontrolü" simgesine dokunun.
 2. Otomatik kontrolleri okuyun: bootloader, root, pil sağlığı, şarj döngüsü, güvenlik yaması, temel sensörler ve Xiaomi'de bölge uyumu.
 3. "Kontrole başla" deyin, testleri sırayla yapın. Yarıda bırakırsanız kaldığınız yerden sürer.
 4. Sonuçtaki puana ve sorun listesine bakın.

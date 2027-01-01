@@ -56,13 +56,18 @@ enum class Arac(val yol: String, val tr: String, val en: String, val trAlt: Stri
     RAPORCU("rapor", "Hata raporu çözümleyici", "Bug report analyser", "Gerçek pil sağlığı ve çökmeler", "True battery health and crashes", Ikon.BugReport, 1),
     SARJ("sarj", "Şarj ölçer", "Charge meter", "Anlık watt ve akım grafiği", "Live wattage and current", Ikon.Bolt, 1),
     HIZ("hiz", "Hız ve ısınma testi", "Speed and heat test", "İşlemci, bellek, depolama", "CPU, memory, storage", Ikon.Speed, 1),
-    VIDEO("video", "Video testi", "Video test", "H.264, HEVC, VP9 4K, AV1 akıcılığı", "H.264, HEVC, VP9 4K, AV1 playback", Ikon.Movie, 1),
+    VIDEO("video", "Video testi", "Video test", "H.264, HEVC, VP9 4K, AV1 akıcılığı", "H.264, HEVC, VP9 4K, AV1 playback", Ikon.PlayArrow, 1),
     SURE("sure", "Ekran süresi", "Screen time", "Bugünkü kullanım ve kilit açma", "Today's usage and unlocks", Ikon.HourglassBottom, 1),
     DOKUM("dokum", "Cihaz dökümü", "Full report", "Bütün bilgiler tek raporda", "Every detail in one report", Ikon.Description, 1),
     PUSULA("pusula", "Pusula", "Compass", "Manyetik kuzey", "Magnetic north", Ikon.Explore, 2),
     TERAZI("terazi", "Su terazisi", "Spirit level", "Yüzey eğimi", "Surface tilt", Ikon.Straighten, 2);
     val ad get() = t(tr, en)
     val alt get() = t(trAlt, enAlt)
+
+    /** Ana ekrandaki simgenin altına sığan ad. */
+    val kisa get() = when (this) {
+        DEPO -> t("Depolama", "Storage"); RAPORCU -> t("Hata raporu", "Bug report"); HIZ -> t("Hız testi", "Speed test"); else -> ad
+    }
 
     /** Android 7'de uygulama bazında depolama ölçümü yoktur. */
     val uygun get() = this != DEPO || Build.VERSION.SDK_INT >= 26

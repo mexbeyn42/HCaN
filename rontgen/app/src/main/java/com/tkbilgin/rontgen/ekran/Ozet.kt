@@ -8,6 +8,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -22,8 +24,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,50 +39,80 @@ import kotlin.math.roundToInt
 
 data class OzetVeri(val pil: PilOlcum, val ramYuzde: Int, val ramGb: Int, val depoYuzde: Int, val depoGb: Int, val hz: Int, val soc: String, val kamera: Int)
 
+private class Kisayol(val ad: String, val ikon: ImageVector, val yol: String)
+
+/** Ana ekran: bütün bölümler telefonun uygulama ızgarası gibi tek sayfada. */
 @Composable
-fun OzetEkrani() {
+fun AnaEkran() {
+    val ctx = LocalContext.current; val g = YerelGezgin.current; val v = ozetOku()
+    val genislik = minOf(LocalConfiguration.current.screenWidthDp, 680) - 24
+    val sutun = (genislik / (86 * LocalDensity.current.fontScale.coerceIn(1f, 1.3f))).toInt().coerceIn(3, 7)
+    val ust = listOf(Kisayol(t("Röntgen", "X-Ray"), Ikon.Home, "rontgen"), Kisayol(t("İkinci el kontrolü", "Second-hand check"), Ikon.FactCheck, "ikinciel"), Kisayol(t("Donanım testleri", "Hardware tests"), Ikon.CheckCircle, "testler"))
+    val son = listOf(Kisayol(t("Kullanım rehberi", "Guide"), Ikon.Info, "rehber"), Kisayol("Forum", Ikon.Forum, "forum"), Kisayol(t("Ayarlar", "Settings"), Ikon.Settings, "ayarlar"))
+    val bilgi = Kategori.entries.map { Kisayol(it.kisa, it.ikon, "bilgi/${it.name}") }
+    val arac = Arac.entries.filter { it.uygun }.map { Kisayol(it.kisa, it.ikon, "arac/${it.yol}") }
+    fun git(y: String) = when (y) { "forum" -> webAc(ctx, FORUM); "testler" -> g.sekme(y); else -> g.git(y) }
+    Sayfa(Sistem.pazarAdi(), geri = false, eylem = {
+        if (!SatinAlma.premium) IconButton({ g.git("premium") }) { Icon(Ikon.WorkspacePremium, t("Reklamsız sürüm", "Ad-free version"), tint = Renk.mercan) }
+        IconButton({ g.git("ayarlar") }) { Icon(Ikon.Settings, t("Ayarlar", "Settings"), tint = Renk.soluk) }
+    }) {
+        item { AltBaslik() }
+        item { DurumSeridi(v) { g.git(it) } }
+        izgara(ust + arac.take(5), sutun, ::git)
+        item { Baslik(t("Telefon bilgisi", "Phone info")) }
+        izgara(bilgi, sutun, ::git)
+        item { Baslik(t("Araçlar", "Tools")) }
+        izgara(arac.drop(5) + son, sutun, ::git)
+    }
+}
+
+private fun LazyListScope.izgara(l: List<Kisayol>, sutun: Int, git: (String) -> Unit) = items(l.chunked(sutun)) { satir ->
+    Row(Modifier.fillMaxWidth()) {
+        satir.forEach { x ->
+            Column(Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).clickable { git(x.yol) }.padding(vertical = 7.dp, horizontal = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                IkonKutu(x.ikon, 66)
+                Text(x.ad, Modifier.padding(top = 7.dp), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        repeat(sutun - satir.size) { Spacer(Modifier.weight(1f)) }
+    }
+}
+
+@Composable
+private fun DurumSeridi(v: OzetVeri?, git: (String) -> Unit) = Kart { Row(Modifier.fillMaxWidth().padding(6.dp)) {
+    listOf(Triple(t("Pil", "Battery"), v?.let { yuzde(it.pil.yuzde) }, "bilgi/PIL"), Triple(t("Isı", "Heat"), v?.let { "${sayi(it.pil.sicaklik, 0)}°C" }, "arac/izle"), Triple("RAM", v?.let { yuzde(it.ramYuzde) }, "arac/izle"), Triple(t("Depo", "Disk"), v?.let { yuzde(it.depoYuzde) }, "bilgi/BELLEK")).forEach { (ad, d, y) ->
+        Column(Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { git(y) }.padding(vertical = 9.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(d ?: "–", style = MaterialTheme.typography.titleLarge, maxLines = 1); Text(ad, style = MaterialTheme.typography.bodySmall, color = Renk.soluk, maxLines = 1)
+        }
+    }
+} }
+
+@Composable
+private fun AltBaslik() = Text(listOfNotNull("Android ${Build.VERSION.RELEASE}", Sistem.arayuz(), Build.MODEL.takeIf { it != Sistem.pazarAdi() }).joinToString("  ·  "), Modifier.padding(horizontal = 2.dp), style = MaterialTheme.typography.bodyMedium, color = Renk.soluk)
+
+@Composable
+private fun ozetOku(): OzetVeri? {
     val ctx = LocalContext.current
-    val g = YerelGezgin.current
     // Değişmeyen bilgiler bir kez okunur.
     val sabit = remember { lazy { Triple(Bellek.etiket(Bellek.depoToplam(ctx), Bellek.DEPO), runCatching { Ekran.ekran(ctx).supportedModes.maxOf { it.refreshRate }.roundToInt() }.getOrDefault(60), runCatching { ctx.getSystemService(android.hardware.camera2.CameraManager::class.java).cameraIdList.size }.getOrDefault(0)) } }
-    val v = oku(araMs = 5000) {
+    return oku(araMs = 5000) {
         val m = Bellek.ram(ctx); val (top, bos) = Bellek.depo()
         val (kapasite, hz, kamera) = sabit.value
         OzetVeri(Pil.oku(ctx), ((m.totalMem - m.availMem) * 100 / m.totalMem.coerceAtLeast(1)).toInt(), Bellek.etiket(m.totalMem, Bellek.RAM), ((top - bos) * 100 / top.coerceAtLeast(1)).toInt(), kapasite,
             hz, Islemci.soc(), kamera)
     }
+}
+
+@Composable
+fun RontgenEkrani() {
+    val ctx = LocalContext.current; val g = YerelGezgin.current; val v = ozetOku()
     val tempo = oku(araMs = 3000) { Islemci.tempo(Islemci.hizlar()) }
     val guv = oku { Guvenlik.ozet(ctx) }
-    Sayfa(Sistem.pazarAdi(), geri = false, eylem = {
-        if (!SatinAlma.premium) IconButton({ g.git("premium") }) { Icon(Ikon.WorkspacePremium, t("Reklamsız sürüm", "Ad-free version"), tint = Renk.mercan) }
-        IconButton({ g.git("ayarlar") }) { Icon(Ikon.Settings, t("Ayarlar", "Settings"), tint = Renk.soluk) }
-    }) {
-        item {
-            Text(listOfNotNull("Android ${Build.VERSION.RELEASE}", Sistem.arayuz(), Build.MODEL.takeIf { it != Sistem.pazarAdi() }).joinToString("  ·  "), Modifier.padding(horizontal = 2.dp), style = MaterialTheme.typography.bodyMedium, color = Renk.soluk)
-        }
+    Sayfa(t("Röntgen", "X-Ray")) {
+        item { AltBaslik() }
         item { Kart { RontgenCizimi(v) { g.git("bilgi/$it") } } }
         item { KaynakKarti(v, tempo) { g.git("arac/izle") } }
         item { GuvenlikKarti(guv) { g.git("bilgi/GUVENLIK") } }
-        item {
-            Kart(renk = Renk.mercanAcik, tikla = { g.git("ikinciel") }) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IkonKutu(Ikon.FactCheck, 48); Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(t("İkinci el kontrolü", "Second-hand check"), style = MaterialTheme.typography.titleLarge)
-                        Text(t("Telefonu almadan veya satmadan önce baştan sona test edin, raporunu paylaşın.", "Test a phone end to end before you buy or sell, and share the report."), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-        }
-        item {
-            Kart {
-                Oge(t("Gizli ayarlar", "Hidden settings"), t("Menülerde görünmeyen ekranlar", "Screens missing from the menus"), Ikon.SettingsSuggest) { g.git("arac/gizli") }
-                HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Renk.cizgi)
-                Oge(t("Şarj ölçer", "Charge meter"), t("Kablo ve adaptörün gerçek gücü", "Real power of your cable and charger"), Ikon.Bolt) { g.git("arac/sarj") }
-                HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Renk.cizgi)
-                Oge(t("Sistem temizliği", "Debloat"), t("Ön yüklü gereksiz uygulamalar", "Unwanted preinstalled apps"), Ikon.CleaningServices) { g.git("arac/debloat") }
-            }
-        }
     }
 }
 

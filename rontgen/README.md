@@ -42,3 +42,6 @@ Her yüklemede `app/build.gradle.kts` içindeki `versionCode` bir artar. Paket a
 
 ## Tanıtım metni
 Uygulamadaki **Tanıtım ve kullanım** ile forum konuları tek kaynaktan gelir: `app/src/main/assets/rehber-tr.txt` (İngilizcesi `rehber-en.txt`). Özellik eklenince burayı güncelleyip `python3 magaza/forum/uret.py` çalıştırın. Forum adımları: `magaza/forum/KONU-ACMA.md`. Gizlilik metni `gizlilik-*.txt` ile `magaza/gizlilik-tkbilgin.html` içinde aynı tutulur.
+
+## Simgeler
+Ana ekran ve listelerdeki renkli simgeler özgün çizimdir; `python3 arac/simge.py [önizleme.html]` ile `res/drawable/s_*.xml` olarak üretilir. Yeni simge `arac/simge.py` ve `arayuz/Ikon.kt` içindeki `renkli` tablosuna eklenir.

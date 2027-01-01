@@ -5,14 +5,14 @@ TestTer shows what is inside your Android phone. Watch the hardware live on one 
 - Languages: Turkish and English.
 Some details depend on the model. What the phone does not provide is hidden or shown as unreadable.
 # Getting started|PlayArrow
-- X-Ray: a live summary of the phone.
+- Home: every section as an icon, with live battery, heat, RAM and storage on top.
 - Info: every hardware and software detail.
 - Tests: screen, sound, sensors, camera and charging.
 - Tools: monitoring, clean-up, hidden settings and measuring tools.
 The gear at the top right opens Settings. No permission is requested at start; a tool asks only when it needs one.
-# X-Ray screen|Home
-The drawing is live: the battery, RAM and storage boxes fill with real values. Tap a label to open its page. Below it are live monitoring, the security score, the second-hand check and shortcuts.
-> ozet|Open X-Ray
+# X-Ray|Home
+The first icon on the home screen. The drawing is live: the battery, RAM and storage boxes fill with real values. Tap a label to open its page. Below it are live monitoring and the security score.
+> rontgen|Open X-Ray
 # Phone info|Info
 There are 12 pages. Type two letters or more in the search box to search all of them, for example "Hz" or "DNS". The copy button at the top of a page copies all of it.
 - Hardware: device, processor and GPU, RAM and storage, display.
@@ -38,7 +38,7 @@ Open tests one by one or run them all in order. Finish each with OK or Faulty; t
 Tests for parts your phone lacks are hidden.
 > testler|Open tests
 # Second-hand check|FactCheck
-1. Install TestTer on the phone and open the second-hand check card.
+1. Install TestTer on the phone and tap the second-hand check icon.
 2. Read the automatic checks: bootloader, root, battery health, cycles, security patch, sensors and Xiaomi region.
 3. Run the tests in order. You can stop and continue later.
 4. Look at the score and the list of faults.

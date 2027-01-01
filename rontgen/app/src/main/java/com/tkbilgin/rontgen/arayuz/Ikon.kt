@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
+import com.tkbilgin.rontgen.R
 
 /** Simge takımı: Google Material Symbols Rounded, dolu (Apache 2.0, lisans: assets/material-symbols-apache2.txt). */
 object Ikon {
@@ -80,6 +81,8 @@ object Ikon {
     val LightMode by lazy { yap("LightMode", "M338.5-338.5Q280-397 280-480t58.5-141.5Q397-680 480-680t141.5 58.5Q680-563 680-480t-58.5 141.5Q563-280 480-280t-141.5-58.5ZM70-445.93q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H70Zm720 0q-14.42 0-24.24-9.88-9.83-9.87-9.83-24.37 0-14.49 9.83-24.19 9.82-9.7 24.24-9.7h100q14.42 0 24.24 9.88 9.83 9.87 9.83 24.37 0 14.49-9.83 24.19-9.82 9.7-24.24 9.7H790ZM455.63-765.76q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm0 720q-9.7-9.82-9.7-24.24v-100q0-14.42 9.88-24.24 9.87-9.83 24.37-9.83 14.49 0 24.19 9.83 9.7 9.82 9.7 24.24v100q0 14.42-9.88 24.24-9.87 9.83-24.37 9.83-14.49 0-24.19-9.83Zm-218.5-629.13-57-56q-10.2-10.2-9.82-24.47.37-14.28 9.72-24.61 10.09-10.1 24.25-10.1 14.15 0 24.59 10.2l56.24 57q9.19 10.2 9.19 23.87 0 13.67-9.19 23.37-9.44 9.7-23.61 9.93-14.17.24-24.37-9.19Zm494 494.76-56.24-57q-9.19-10.2-9.19-24.13 0-13.92 9.69-23.61 9.7-10.2 23.49-10.2t23.99 10.2l57 55.76q10.2 10.2 9.82 24.47-.37 14.28-9.72 24.61-10.09 10.1-24.25 10.1-14.15 0-24.59-10.2Zm-56-494.76q-10.2-10.2-10.2-23.99t10.2-23.99l55.76-57q10.2-10.2 24.47-9.82 14.28.37 24.61 9.72 10.1 10.09 10.1 24.25 0 14.15-10.2 24.59l-57 56.24q-9.2 9.19-23.23 9.19-14.04 0-24.51-9.19Zm-495.1 494.86q-10.1-10.09-10.1-24.25 0-14.15 10.2-24.59l57-56.24q10-10.19 23.65-10.19 13.65 0 23.7 10.19 10.59 10.2 10.59 23.99t-10.2 23.99l-55.76 57q-10.2 10.2-24.47 9.82-14.28-.37-24.61-9.72Z") }
     val Contrast by lazy { yap("Contrast", "M321.76-105.95q-74.05-31.92-128.96-86.83-54.92-54.9-86.85-128.93-31.93-74.04-31.93-158.26 0-84.23 31.98-158.3 31.98-74.08 86.82-128.91 54.83-54.84 128.89-86.94 74.05-32.1 158.29-32.1t158.29 32.1q74.06 32.1 128.89 86.94 54.84 54.83 86.94 128.89 32.1 74.05 32.1 158.29t-32.1 158.29q-32.1 74.06-86.94 128.89Q712.35-137.98 638.3-106q-74.04 31.98-158.27 31.98t-158.27-31.93Zm180.39-36.68q135.33-10.48 225.51-105.28 90.19-94.8 90.19-232.08 0-136.58-90.19-231.62-90.18-95.04-225.51-105.76v674.74Z") }
 
+    val Forum by lazy { yap("Forum", "M120-360v-440q0-17 11.5-28.5T160-840h520q17 0 28.5 11.5T720-800v280q0 17-11.5 28.5T680-480H240L120-360Zm160 120q-17 0-28.5-11.5T240-280v-120h520v-320h40q17 0 28.5 11.5T840-680v560L720-240H280Z") }
+
     // Alt çubukta seçili olmayan sekmeler
     val HomeBos by lazy { yap("HomeBos", "M222.15-182.15h143.78V-400q0-14.42 9.83-24.24 9.82-9.83 24.24-9.83h160q14.42 0 24.24 9.83 9.83 9.82 9.83 24.24v217.85h143.78v-386.81L480-762.37 222.15-568.96v386.81Zm-68.13 0v-386.89q0-16.12 7.14-30.53 7.13-14.42 19.97-23.93l257.85-193.57q17.83-13.67 40.86-13.67t41.18 13.67L778.87-623.5q12.95 9.51 20.15 23.93 7.2 14.41 7.2 30.53v386.89q0 28.35-19.96 48.24t-48.41 19.89H562.63q-14.42 0-24.24-9.82-9.82-9.82-9.82-24.25v-220.48h-97.14v220.48q0 14.43-9.82 24.25t-24.24 9.82H222.15q-28.35 0-48.24-19.89t-19.89-48.24ZM480-472.76Z") }
     val SmartphoneBos by lazy { yap("SmartphoneBos", "M262.39-34.02q-28.45 0-48.41-19.89-19.96-19.89-19.96-48.24v-755.7q0-27.7 20.34-48.03 20.33-20.34 48.03-20.34h433.22q28.45 0 48.41 19.96 19.96 19.96 19.96 48.41v144.65q18 4.05 30.12 18.6 12.12 14.55 12.12 32.7v73.7q0 19.48-12.12 34.2-12.12 14.72-30.12 18.69v433.16q0 28.35-19.96 48.24t-48.41 19.89H262.39Zm-.24-67.89h433.7v-756.18h-433.7v756.18Zm0 0v-756.18 756.18Zm110.48-83.59h212.98q14.37 0 24.1-9.87 9.72-9.87 9.72-24.55 0-14.68-9.65-24.19-9.66-9.52-24.17-9.52H372.63q-14.48 0-24.27 9.87t-9.79 24.41q0 14.53 9.82 24.19 9.82 9.66 24.24 9.66Z") }
@@ -87,19 +90,61 @@ object Ikon {
     val BuildBos by lazy { yap("BuildBos", "M759.1-69.68q-5.84-2.36-11.32-7.84L502.2-323.11q-5.48-5.48-7.84-11.31-2.36-5.84-2.36-12.56 0-6.72 2.36-12.67 2.36-5.96 7.84-11.44l85.47-85.48q5.48-5.47 11.32-7.95 5.84-2.48 12.67-2.48 6.84 0 12.68 2.48 5.83 2.48 11.31 7.95l245.59 245.83q5.48 5.48 7.96 11.2 2.47 5.71 2.47 12.55 0 6.84-2.59 12.79-2.6 5.96-7.84 11.2l-85.48 85.48q-5.48 5.48-11.31 7.84-5.84 2.35-12.68 2.35t-12.67-2.35Zm12.79-75.62 41.57-41.57-201.92-202.15-41.56 41.56L771.89-145.3ZM174.53-69.8q-6.33-2.24-11.81-7.72L78.24-162q-5.48-5.24-7.72-11.46-2.24-6.21-2.24-13.05 0-6.84 2.24-12.79 2.24-5.96 7.72-11.44L308.74-441h87.15l37.28-37.28L255.3-656.15h-58.43L66.85-786.17l104.5-104.5 130.02 130.02v58.43l177.87 177.87 130.72-130.72-68.2-68.19 56-55.76h-113l-20.15-20.39 134.22-134.46 20.39 20.63v112.76l56-56 174.02 174.26q15.48 15.72 24.46 35.94 8.97 20.21 8.97 42.93 0 21.44-7.45 41.25-7.46 19.82-20.42 35.77l-87.15-87.15-57.43 57.44-53.2-53.2-215.06 215.07v86.39L211.46-77.52q-5.48 5.48-11.2 7.72-5.72 2.24-12.55 2.24-6.84 0-13.18-2.24Zm13.06-75.5 202.39-202.16v-41.56h-41.57L146.02-186.87l41.57 41.57Zm0 0-41.57-41.57 21.28 20.28 20.29 21.29Zm584.3 0 41.57-41.57-41.57 41.57Z") }
 }
 
-/** Simge zeminleri: her konunun kendi canlı renk geçişi var; aydınlık ve karanlık temada aynıdır. */
-private val zeminler: Map<String, Pair<Color, Color>> = listOf(
-    (0xFF3FA2FF to 0xFF1457F0) to "Smartphone Description PrivacyTip TouchApp SystemUpdate Apps",
-    (0xFF1FC3F5 to 0xFF0379D6) to "Wifi Public Explore VolumeUp AcUnit",
-    (0xFFA077FF to 0xFF6A2FF0) to "Memory Layers Movie Vibration PanTool AllInclusive",
-    (0xFF35D07F to 0xFF05904F) to "BatteryChargingFull Android Dialpad CheckCircle Power Restore",
-    (0xFF1CCFC0 to 0xFF008B92) to "Ram CleaningServices Straighten Fingerprint",
-    (0xFFFF9D3C to 0xFFF0530A) to "Sensors Donut FactCheck FlashlightOn FolderOpen",
-    (0xFFFF7468 to 0xFFE3203C) to "BugReport Mail Block Mic PictureAsPdf Delete Pulse",
-    (0xFFFF6FB5 to 0xFFD91C80) to "PhotoCamera Speed Palette",
-    (0xFFFFC21F to 0xFFF08400) to "Bolt WorkspacePremium StarRate LightMode",
-    (0xFF6E8BFF to 0xFF3440D8) to "Shield AspectRatio HourglassBottom DarkMode Lock",
-    (0xFF93A4B8 to 0xFF55677D) to "SettingsSuggest Settings Tune Person SmartButton Info Build",
-).flatMap { (r, l) -> l.split(' ').map { it to (Color(r.first) to Color(r.second)) } }.toMap()
+/** Renkli simge takımı: özgün çizim, arac/simge.py üretir. Aydınlık ve karanlık temada aynıdır. */
+private val renkli: Map<String, Int> = mapOf(
+    "AllInclusive" to R.drawable.s_all_inclusive,
+    "Android" to R.drawable.s_android,
+    "Apps" to R.drawable.s_apps,
+    "AspectRatio" to R.drawable.s_aspect_ratio,
+    "BatteryChargingFull" to R.drawable.s_battery_charging_full,
+    "Block" to R.drawable.s_block,
+    "Bolt" to R.drawable.s_bolt,
+    "BugReport" to R.drawable.s_bug_report,
+    "CheckCircle" to R.drawable.s_check_circle,
+    "CleaningServices" to R.drawable.s_cleaning_services,
+    "Description" to R.drawable.s_description,
+    "Dialpad" to R.drawable.s_dialpad,
+    "Donut" to R.drawable.s_donut,
+    "Explore" to R.drawable.s_explore,
+    "FactCheck" to R.drawable.s_fact_check,
+    "Fingerprint" to R.drawable.s_fingerprint,
+    "FlashlightOn" to R.drawable.s_flashlight_on,
+    "Forum" to R.drawable.s_forum,
+    "Home" to R.drawable.s_home,
+    "HourglassBottom" to R.drawable.s_hourglass_bottom,
+    "Info" to R.drawable.s_info,
+    "Layers" to R.drawable.s_layers,
+    "Lock" to R.drawable.s_lock,
+    "Mail" to R.drawable.s_mail,
+    "Memory" to R.drawable.s_memory,
+    "Mic" to R.drawable.s_mic,
+    "Movie" to R.drawable.s_movie,
+    "Palette" to R.drawable.s_palette,
+    "PanTool" to R.drawable.s_pan_tool,
+    "Person" to R.drawable.s_person,
+    "PhotoCamera" to R.drawable.s_photo_camera,
+    "PictureAsPdf" to R.drawable.s_picture_as_pdf,
+    "PlayArrow" to R.drawable.s_play_arrow,
+    "Power" to R.drawable.s_power,
+    "PrivacyTip" to R.drawable.s_privacy_tip,
+    "Public" to R.drawable.s_public,
+    "Pulse" to R.drawable.s_pulse,
+    "Ram" to R.drawable.s_ram,
+    "Sensors" to R.drawable.s_sensors,
+    "Settings" to R.drawable.s_settings,
+    "SettingsSuggest" to R.drawable.s_settings_suggest,
+    "Shield" to R.drawable.s_shield,
+    "SmartButton" to R.drawable.s_smart_button,
+    "Smartphone" to R.drawable.s_smartphone,
+    "Speed" to R.drawable.s_speed,
+    "StarRate" to R.drawable.s_star_rate,
+    "Straighten" to R.drawable.s_straighten,
+    "TouchApp" to R.drawable.s_touch_app,
+    "Tune" to R.drawable.s_tune,
+    "Vibration" to R.drawable.s_vibration,
+    "VolumeUp" to R.drawable.s_volume_up,
+    "Wifi" to R.drawable.s_wifi,
+    "WorkspacePremium" to R.drawable.s_workspace_premium,
+)
 
-fun simgeZemini(i: ImageVector) = zeminler[i.name] ?: (Color(0xFF3FA2FF) to Color(0xFF1457F0))
+fun renkliSimge(i: ImageVector): Int = renkli[i.name] ?: error("Renkli simgesi yok: ${i.name}")

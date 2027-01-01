@@ -23,10 +23,12 @@ Bazı bilgiler telefon modeline göre değişir. Telefonun vermediği bilgi gizl
 
 
 [HEADING=2]İlk kullanım[/HEADING]
-Uygulamayı açtığınızda Röntgen ekranı gelir. Alttaki dört düğme bütün bölümleri açar.
+Uygulama açılınca ana ekran gelir. Bütün bölümler burada simge olarak durur; birine dokunmanız yeter. Üstteki şerit pil, ısı, RAM ve depolamayı canlı gösterir.
+
+Alttaki dört düğme:
 
 [LIST]
-[*][B]Röntgen:[/B] telefonun canlı özeti.
+[*][B]Ana ekran:[/B] bütün simgeler.
 [*][B]Bilgi:[/B] donanım ve yazılımın bütün ayrıntıları.
 [*][B]Testler:[/B] ekran, ses, sensör, kamera ve şarj denemeleri.
 [*][B]Araçlar:[/B] izleme, temizlik, gizli ayarlar ve ölçüm araçları.
@@ -34,15 +36,13 @@ Uygulamayı açtığınızda Röntgen ekranı gelir. Alttaki dört düğme büt�
 Sağ üstteki dişli Ayarlar'ı açar. Uygulama açılışta hiçbir izin istemez; izin yalnızca gereken araçta sorulur.
 
 
-[HEADING=2]Röntgen ekranı[/HEADING]
-Telefonun iç yapısını gösteren çizim canlıdır: pil doluluğu, RAM ve depolama kutuları gerçek değerlere göre dolar.
+[HEADING=2]Röntgen[/HEADING]
+Ana ekrandaki ilk simgedir. Telefonun iç yapısını gösteren çizim canlıdır: pil doluluğu, RAM ve depolama kutuları gerçek değerlere göre dolar.
 
 [LIST]
 [*][B]Parçaya dokunun:[/B] pil, işlemci, RAM, kamera, ekran veya depolama yazısına dokununca o bölüm açılır.
 [*][B]Canlı izleme kartı:[/B] RAM, depolama ve telefon izin veriyorsa işlemci temposu.
 [*][B]Güvenlik durumu:[/B] bootloader, root ve yama yaşından hesaplanan puan.
-[*][B]İkinci el kontrolü:[/B] alım satımdan önceki toplu denetim.
-[*][B]Kısayollar:[/B] gizli ayarlar, şarj ölçer ve sistem temizliği.
 [/LIST]
 
 [HEADING=2]Telefon bilgisi[/HEADING]
@@ -103,7 +103,7 @@ Telefonda bulunmayan parçanın testi listede görünmez. Sıfırla düğmesi b�
 Telefon alırken veya satarken uygulanacak adımlar:
 
 [LIST=1]
-[*]Telefona TestTer'i kurup Röntgen ekranındaki "İkinci el kontrolü" kartını açın.
+[*]Telefona TestTer'i kurup ana ekrandaki "İkinci el kontrolü" simgesine dokunun.
 [*]Otomatik kontrolleri okuyun: bootloader, root, pil sağlığı, şarj döngüsü, güvenlik yaması, temel sensörler ve Xiaomi'de bölge uyumu.
 [*]"Kontrole başla" deyin, testleri sırayla yapın. Yarıda bırakırsanız kaldığınız yerden sürer.
 [*]Sonuçtaki puana ve sorun listesine bakın.

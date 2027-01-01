@@ -29,6 +29,11 @@ enum class Kategori(val tr: String, val en: String, val trAlt: String, val enAlt
     ROM("HyperOS, MIUI ve arayüz", "HyperOS, MIUI and vendor UI", "Sürüm kodu ve bölge çözümü", "Version code and region", Ikon.Layers, 0, Sistem::romBolumleri);
     val ad get() = t(tr, en)
     val alt get() = t(trAlt, enAlt)
+
+    /** Ana ekrandaki simgenin altına sığan ad. */
+    val kisa get() = when (this) {
+        ISLEMCI -> t("İşlemci", "Processor"); BELLEK -> t("RAM ve alan", "RAM and space"); AG -> t("Ağ", "Network"); MEDYA -> t("Medya", "Media"); SISTEM -> "Android"; ROM -> t("Arayüz", "Vendor UI"); else -> ad
+    }
 }
 
 @Composable

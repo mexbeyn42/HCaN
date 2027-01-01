@@ -1,0 +1,24 @@
+<!-- arac/simge.py üretir -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="64dp" android:height="64dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:pathData="M2,48C2,10 10,2 48,2S94,10 94,48 86,94 48,94 2,86 2,48Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="40" android:startY="2" android:endX="56" android:endY="94" android:startColor="#49b6f6" android:endColor="#3b76cb" /></aapt:attr>
+    </path>
+    <group android:translateY="3">
+        <path android:pathData="M20,48a28,28 0 1 1 56,0a28,28 0 1 1 -56,0Z" android:fillColor="#000000" android:fillAlpha="0.13" />
+    </group>
+    <group android:translateY="1.4">
+        <path android:pathData="M20,48a28,28 0 1 1 56,0a28,28 0 1 1 -56,0Z" android:fillColor="#000000" android:fillAlpha="0.16" />
+    </group>
+    <path android:pathData="M20,48a28,28 0 1 1 56,0a28,28 0 1 1 -56,0Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="48" android:startY="18" android:endX="48" android:endY="78" android:startColor="#ffffff" android:endColor="#dfe8f2" /></aapt:attr>
+    </path>
+    <path android:pathData="M43.8,35.5a4.2,4.2 0 1 1 8.4,0a4.2,4.2 0 1 1 -8.4,0Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="48" android:startY="18" android:endX="48" android:endY="78" android:startColor="#49b6f6" android:endColor="#2c6fd0" /></aapt:attr>
+    </path>
+    <path android:pathData="M48,43.5H48A3.7,3.7 0 0 1 51.7,47.2V60.8A3.7,3.7 0 0 1 48,64.5H48A3.7,3.7 0 0 1 44.3,60.8V47.2A3.7,3.7 0 0 1 48,43.5Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="48" android:startY="18" android:endX="48" android:endY="78" android:startColor="#49b6f6" android:endColor="#2c6fd0" /></aapt:attr>
+    </path>
+    <path android:pathData="M2.8,48C2.8,10.6 10.6,2.8 48,2.8S93.2,10.6 93.2,48 85.4,93.2 48,93.2 2.8,85.4 2.8,48Z" android:strokeWidth="1.5" android:strokeLineJoin="round" android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="48" android:startY="2" android:endX="48" android:endY="94" android:startColor="#99ffffff" android:endColor="#14ffffff" /></aapt:attr>
+    </path>
+</vector>

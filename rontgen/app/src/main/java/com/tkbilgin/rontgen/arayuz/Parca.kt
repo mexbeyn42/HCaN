@@ -137,12 +137,7 @@ fun Nokta(d: Durum?) { if (d != null && d != Durum.BILGI) Box(Modifier.padding(e
 
 /** Canlı renk geçişli yuvarlak kare; üst kenarda ince ışık, simgenin altında yumuşak gölge. */
 @Composable
-fun IkonKutu(i: ImageVector, boy: Int = 44) {
-    val (ust, alt) = simgeZemini(i); val kose = RoundedCornerShape((boy * .34f).dp); val ic = Modifier.size((boy * .64f).dp)
-    Box(Modifier.size(boy.dp).clip(kose).background(Brush.linearGradient(listOf(ust, alt))).border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(.45f), Color.Transparent)), kose), Alignment.Center) {
-        Icon(i, null, ic.offset(y = (boy * .03f).dp), tint = lerp(alt, Color.Black, .35f).copy(.45f)); Icon(i, null, ic, tint = Color.White)
-    }
-}
+fun IkonKutu(i: ImageVector, boy: Int = 46) = androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(renkliSimge(i)), null, Modifier.size(boy.dp))
 
 /** İkon, başlık, açıklama ve ok içeren liste öğesi. */
 @Composable

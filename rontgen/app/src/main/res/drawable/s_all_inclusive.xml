@@ -1,0 +1,18 @@
+<!-- arac/simge.py üretir -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="64dp" android:height="64dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:pathData="M2,48C2,10 10,2 48,2S94,10 94,48 86,94 48,94 2,86 2,48Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="40" android:startY="2" android:endX="56" android:endY="94" android:startColor="#43bb33" android:endColor="#068a70" /></aapt:attr>
+    </path>
+    <group android:translateY="3">
+        <path android:pathData="M48,48C40,36 35,33 29,33a15,15 0 0 0 0,30C35,63 40,60 48,48C56,36 61,33 67,33a15,15 0 0 1 0,30C61,63 56,60 48,48" android:strokeColor="#000000" android:strokeAlpha="0.13" android:strokeWidth="7.5" android:strokeLineJoin="round" android:strokeLineCap="round" />
+    </group>
+    <group android:translateY="1.4">
+        <path android:pathData="M48,48C40,36 35,33 29,33a15,15 0 0 0 0,30C35,63 40,60 48,48C56,36 61,33 67,33a15,15 0 0 1 0,30C61,63 56,60 48,48" android:strokeColor="#000000" android:strokeAlpha="0.16" android:strokeWidth="7.5" android:strokeLineJoin="round" android:strokeLineCap="round" />
+    </group>
+    <path android:pathData="M48,48C40,36 35,33 29,33a15,15 0 0 0 0,30C35,63 40,60 48,48C56,36 61,33 67,33a15,15 0 0 1 0,30C61,63 56,60 48,48" android:strokeWidth="7.5" android:strokeLineJoin="round" android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="48" android:startY="18" android:endX="48" android:endY="78" android:startColor="#ffffff" android:endColor="#dfe8f2" /></aapt:attr>
+    </path>
+    <path android:pathData="M2.8,48C2.8,10.6 10.6,2.8 48,2.8S93.2,10.6 93.2,48 85.4,93.2 48,93.2 2.8,85.4 2.8,48Z" android:strokeWidth="1.5" android:strokeLineJoin="round" android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor"><gradient android:type="linear" android:startX="48" android:startY="2" android:endX="48" android:endY="94" android:startColor="#99ffffff" android:endColor="#14ffffff" /></aapt:attr>
+    </path>
+</vector>
