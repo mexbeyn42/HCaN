@@ -1,0 +1,23 @@
+// Blog ve Forum uygulamalarının reklamlı sürümü. Derleme: yap.sh
+plugins { id "com.android.application" version "8.9.1" }
+android {
+    namespace "com.tkbilgin.uygulama"
+    compileSdk 36
+    defaultConfig { minSdk 24; targetSdk 35; versionCode 10; versionName "1.9" }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    flavorDimensions = ["site"]
+    productFlavors {
+        blog { applicationId "com.tkbilgin.uygulama"; resValue "string", "ad", "Blog"; resValue "string", "adres", "https://www.tkbilgin.com/" }
+        forum { applicationId "com.tkbilgin.forumuygulama"; resValue "string", "ad", "Forum"; resValue "string", "adres", "https://www.tkbilgin.com/forum/" }
+    }
+    buildTypes {
+        release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") }
+    }
+    sourceSets {
+        main { manifest.srcFile "AndroidManifest.xml"; java.srcDirs = ["java", "../src"]; res.srcDirs = ["../res"] }
+        blog.res.srcDirs = ["../../site/res"]
+        forum.res.srcDirs = ["../../forum/res"]
+    }
+    lint { checkReleaseBuilds false }
+}
+dependencies { implementation "com.google.android.gms:play-services-ads:25.6.0" }

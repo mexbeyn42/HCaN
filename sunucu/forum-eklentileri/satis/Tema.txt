@@ -1,0 +1,11 @@
+TEMA İÇİN EK ADIM
+1. Önce eklentiyi kurun (kod ve şablonlar oradan gelir).
+2. Görünüm > Temalar > İçe aktar sayfasında Tek-Tema-stil.xml dosyasını yükleyin
+   ve yeni temayı varsayılan yapın (renkler ve ölçüler buradan gelir).
+3. Logonuzu Tema özellikleri > Üst bölüm sayfasından yükleyin.
+4. AdSense kullanacaksanız kendi numaranızı Seçenekler > Tek Tema bölümüne yazın.
+   Boş bırakırsanız temada hiç reklam kodu çıkmaz.
+
+KÜNYE
+Sayfanın altında "Tek Bilgin eklentileriyle güçlendirilmiştir" yazılı bir
+bağlantı bulunur. Satın almadan önce bunu bilmeniz için yazıyoruz.

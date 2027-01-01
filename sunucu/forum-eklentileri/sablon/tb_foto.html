@@ -1,0 +1,16 @@
+<xf:js>
+document.addEventListener('click', function (e) {
+	var a = e.target.closest('.memberHeader-avatar a.avatar[href]'), d, b, i, n;
+	if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement || !a.getAttribute('href')) return;
+	e.preventDefault();
+	d = document.createElement('dialog'); d.className = 'tbfo';
+	b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Kapat');
+	i = new Image(); i.alt = ''; i.src = a.href; b.appendChild(i);
+	n = document.querySelector('.memberHeader-name');
+	if (n) { i.alt = n.textContent.trim(); b.appendChild(document.createElement('span')).textContent = i.alt; }
+	d.appendChild(b); document.body.appendChild(d);
+	d.addEventListener('click', function () { d.close(); });
+	d.addEventListener('close', function () { d.remove(); a.focus(); });
+	d.showModal();
+});
+</xf:js>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_property_groups>
+  <style_property_group group_name="tbTema" title="Tek Bilgin: Gelişmiş Tema Ayarları" description="Tek Bilgin temasının çalışan kodu: hız, cihaz simgeleri, reklam yerleri, arama motoru verileri. Görünüm şablonları, renkler ve ölçüler temanın kendisindedir (Görünüm ve diller, Temalar, Tek Bilgin)." display_order="1"/>
+</style_property_groups>

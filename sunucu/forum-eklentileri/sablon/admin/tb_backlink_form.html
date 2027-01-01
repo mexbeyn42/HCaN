@@ -1,0 +1,19 @@
+<xf:title>{{ $s.isInsert() ? 'Site ekle' : 'Düzenle: ' . $s.ad }}</xf:title>
+<xf:form action="{{ link('tb-backlink/save', $s) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="ad" value="{$s.ad}" maxlength="80" label="Ad" required="true" />
+			<xf:textboxrow name="adres" value="{$s.adres}" maxlength="300" dir="ltr" label="Kayıt ya da gönderim sayfası" required="true" />
+			<xf:radiorow name="dil" value="{$s.dil}" label="Dil" listclass="inputChoices--inline"><xf:option value="tr">Türkçe</xf:option><xf:option value="en">Yabancı</xf:option></xf:radiorow>
+			<xf:selectrow name="tur" value="{$s.tur}" label="Tür"><xf:options source="$turler" /></xf:selectrow>
+			<xf:selectrow name="oncelik" value="{$s.oncelik}" label="Öncelik"><xf:option value="1">Önce yapılacak</xf:option><xf:option value="2">Sonra</xf:option><xf:option value="3">En son</xf:option></xf:selectrow>
+			<xf:selectrow name="durum" value="{$s.durum}" label="Durum"><xf:options source="$durumlar" /></xf:selectrow>
+			<xf:textboxrow name="baglanti" value="{$s.baglanti}" maxlength="500" dir="ltr" label="Bağlantının göründüğü sayfa" />
+			<xf:textboxrow name="hedef" value="{$s.hedef}" maxlength="300" dir="ltr" label="Verilecek sayfamız" />
+			<xf:textarearow name="nasil" value="{$s.nasil}" rows="3" maxlength="600" label="Nasıl yapılır" />
+			<xf:textarearow name="metin" value="{$s.metin}" rows="4" label="Hazır metin" />
+		</div>
+		<xf:submitrow icon="save" />
+		<xf:if is="!$s.isInsert()"><div class="block-footer"><xf:button href="{{ link('tb-backlink/delete', $s) }}" class="button--link" icon="delete" overlay="true">Sil</xf:button></div></xf:if>
+	</div>
+</xf:form>

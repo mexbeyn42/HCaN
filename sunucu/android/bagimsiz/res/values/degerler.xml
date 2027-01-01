@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad">Tek Bilgin</string>
+    <string name="adres" translatable="false">https://www.tkbilgin.com/</string>
+    <string name="site_baglantisi" translatable="false">[{\"include\":\"https://www.tkbilgin.com/.well-known/assetlinks.json\"},{\"include\":\"https://bilgin.tkbilgin.com/.well-known/assetlinks.json\"}]</string>
+    <color name="zemin">#212121</color>
+    <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/acilis_zemin</item>
+        <item name="android:statusBarColor">@color/zemin</item>
+        <item name="android:navigationBarColor">@color/zemin</item>
+        <item name="android:colorAccent">#2D9CDB</item>
+    </style>
+</resources>

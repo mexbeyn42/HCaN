@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class_extensions>
+  <extension from_class="XF\Admin\Controller\CategoryController" to_class="TekBilgin\Simge\XF\Admin\Controller\CategoryController" execute_order="10" active="1"/>
+  <extension from_class="XF\Admin\Controller\ForumController" to_class="TekBilgin\Simge\XF\Admin\Controller\ForumController" execute_order="10" active="1"/>
+  <extension from_class="XF\Admin\Controller\LinkForumController" to_class="TekBilgin\Simge\XF\Admin\Controller\LinkForumController" execute_order="10" active="1"/>
+  <extension from_class="XF\Admin\Controller\PageController" to_class="TekBilgin\Simge\XF\Admin\Controller\PageController" execute_order="10" active="1"/>
+  <extension from_class="XF\Admin\Controller\SearchForumController" to_class="TekBilgin\Simge\XF\Admin\Controller\SearchForumController" execute_order="10" active="1"/>
+</class_extensions>

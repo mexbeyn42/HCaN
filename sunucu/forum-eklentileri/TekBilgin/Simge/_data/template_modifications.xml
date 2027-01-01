@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="node_list_forum" modification_key="tb_simge_forum" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<span class="node-icon"[^>]*>)(.*?)(</span>)#s]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_forum" modification_key="tb_simge_alt_forum" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(class="subNodeLink[^>]*>\s*)((?:<xf:fa[^>]*>)?)(\s*\{\$node\.title\})#]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge && property('tbSmAlt')"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" arg-alt="{{ true }}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_link_forum" modification_key="tb_simge_link_forum" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<span class="node-icon"[^>]*>)(.*?)(</span>)#s]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_link_forum" modification_key="tb_simge_alt_link_forum" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(class="subNodeLink[^>]*>\s*)((?:<xf:fa[^>]*>)?)(\s*\{\$node\.title\})#]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge && property('tbSmAlt')"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" arg-alt="{{ true }}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_page" modification_key="tb_simge_page" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<span class="node-icon"[^>]*>)(.*?)(</span>)#s]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_page" modification_key="tb_simge_alt_page" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(class="subNodeLink[^>]*>\s*)((?:<xf:fa[^>]*>)?)(\s*\{\$node\.title\})#]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge && property('tbSmAlt')"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" arg-alt="{{ true }}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_search_forum" modification_key="tb_simge_search_forum" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<span class="node-icon"[^>]*>)(.*?)(</span>)#s]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_search_forum" modification_key="tb_simge_alt_search_forum" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(class="subNodeLink[^>]*>\s*)((?:<xf:fa[^>]*>)?)(\s*\{\$node\.title\})#]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge && property('tbSmAlt')"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" arg-alt="{{ true }}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_category" modification_key="tb_simge_category" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<span class="node-icon"[^>]*>)(.*?)(</span>)#s]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="public" template="node_list_category" modification_key="tb_simge_alt_category" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(class="subNodeLink[^>]*>\s*)((?:<xf:fa[^>]*>)?)(\s*\{\$node\.title\})#]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge && property('tbSmAlt')"><xf:macro id="tb_simge::kutu" arg-node="{$node}" arg-yeni="{$extras.hasNew}" arg-alt="{{ true }}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+  <modification type="admin" template="forum_edit" modification_key="tb_simge_forum_edit" description="[Tek Bölüm Simgesi]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro[^>]*id="node_edit_macros::description"[^>]*/>#]]></find>
+    <replace><![CDATA[$0
+			<xf:macro id="tb_simge_form::satir" arg-node="{$node}" />]]></replace>
+  </modification>
+  <modification type="admin" template="link_forum_edit" modification_key="tb_simge_link_forum_edit" description="[Tek Bölüm Simgesi]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro[^>]*id="node_edit_macros::description"[^>]*/>#]]></find>
+    <replace><![CDATA[$0
+			<xf:macro id="tb_simge_form::satir" arg-node="{$node}" />]]></replace>
+  </modification>
+  <modification type="admin" template="page_edit" modification_key="tb_simge_page_edit" description="[Tek Bölüm Simgesi]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro[^>]*id="node_edit_macros::description"[^>]*/>#]]></find>
+    <replace><![CDATA[$0
+			<xf:macro id="tb_simge_form::satir" arg-node="{$node}" />]]></replace>
+  </modification>
+  <modification type="admin" template="search_forum_edit" modification_key="tb_simge_search_forum_edit" description="[Tek Bölüm Simgesi]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro[^>]*id="node_edit_macros::description"[^>]*/>#]]></find>
+    <replace><![CDATA[$0
+			<xf:macro id="tb_simge_form::satir" arg-node="{$node}" />]]></replace>
+  </modification>
+  <modification type="admin" template="category_edit" modification_key="tb_simge_category_edit" description="[Tek Bölüm Simgesi]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro[^>]*id="node_edit_macros::description"[^>]*/>#]]></find>
+    <replace><![CDATA[$0
+			<xf:macro id="tb_simge_form::satir" arg-node="{$node}" />]]></replace>
+  </modification>
+  <modification type="admin" template="node_list" modification_key="tb_simge_node_list" description="[Tek Bölüm Simgesi]" execution_order="500" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:macro id="node_icon" arg-node="!">)(.*?)(</xf:macro>)#s]]></find>
+    <replace><![CDATA[$1<xf:if is="$node.tb_simge"><xf:macro id="tb_simge_form::kucuk" arg-node="{$node}" /><xf:else />$2</xf:if>$3]]></replace>
+  </modification>
+</template_modifications>

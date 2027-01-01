@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="post_macros" modification_key="tb_dil_sekme" description="[Tek Dil]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#<xf:macro id="post_user_content" arg-post="\{\$post\}" arg-thread="\{\$thread\}" />#]]></find>
+    <replace><![CDATA[<xf:if is="$post.isFirstPost()"><xf:macro id="tb_dil::sekme" arg-post="{$post}" /></xf:if>
+$0]]></replace>
+  </modification>
+</template_modifications>

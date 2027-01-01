@@ -1,0 +1,15 @@
+<xf:title>{$ad} karşılaştırması: hangisi daha iyi?</xf:title>
+<xf:h1>{$ad} karşılaştırması</xf:h1>
+<xf:description>{$ad} yan yana: ekran, işlemci, bellek, batarya ve güncel Türkiye fiyatları tek tabloda.</xf:description>
+<xf:macro id="metadata_macros::canonical_url" arg-canonicalUrl="{$adres}" />
+<xf:if is="!$dizin"><xf:head option="metaNoindex"><meta name="robots" content="noindex" /></xf:head></xf:if>
+<xf:breadcrumb href="{{ link('cihazlar') }}">Cihazlar</xf:breadcrumb>
+<xf:css src="tb_urun.less" />
+<div class="block tbu-l"><div class="block-container">
+	<xf:if is="$ozet is not empty"><h2 class="block-header">Kısaca farklar</h2><ul class="tbu-x"><xf:foreach loop="$ozet" value="$o"><li><b>{$o.kim}</b> {$o.ne}: {$o.sayi}</li></xf:foreach></ul></xf:if>
+	<div class="tbu-i" tabindex="0"><table style="--n:{{ count($l) }}"><caption class="u-srOnly">{$ad} özellikleri</caption><thead><tr><th scope="col">Özellik</th><xf:foreach loop="$l" value="$u"><th scope="col"><a href="{{ link('threads', {'thread_id': $u.thread_id, 'title': $u.title}) }}">{$u.cizim|raw}{$u.model}</a></th></xf:foreach></tr></thead>
+	<tbody><tr class="tbu-e"><th scope="row">Fiyat</th><xf:foreach loop="$l" key="$i" value="$u"><td class="{{ $iyi.{$i} ? 'is-iyi' : '' }}"><b>{{ $u.stok ? number($u.fiyat) . ' TL' : 'Stokta yok' }}</b></td></xf:foreach></tr></tbody>
+	<xf:foreach loop="$t" key="$g" value="$r"><tbody><tr class="tbu-a"><th colspan="{{ count($l) + 1 }}" scope="colgroup">{$g}</th></tr><xf:foreach loop="$r" value="$x"><tr><th scope="row">{$x.ad}</th><xf:foreach loop="$x.h" value="$h"><td class="{{ $h.iyi ? 'is-iyi' : '' }}">{$h.yazi}</td></xf:foreach></tr></xf:foreach></tbody></xf:foreach></table></div>
+	<p class="tbu-n">Yeşil hücre, o satırda daha iyi değeri gösterir. Fiyatlar mağazadan günde bir yenilenir.</p>
+	<xf:if is="$secenek is not empty"><form class="tbu-q" action="{{ link('cihaz-karsilastir') }}" method="get"><xf:foreach loop="$l" value="$u"><input type="hidden" name="c[]" value="{$u.urun_id}" /></xf:foreach><label>Üçüncü cihaz ekle<select name="c[]" class="input"><xf:foreach loop="$secenek" value="$u"><option value="{$u.urun_id}">{$u.model}</option></xf:foreach></select></label><button type="submit" class="button button--primary">Ekle</button></form></xf:if>
+</div></div>

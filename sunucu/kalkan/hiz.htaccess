@@ -1,0 +1,28 @@
+# BEGIN Tek Bilgin hiz ve guvenlik
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Tarayici WebP aciyorsa resmin yanindaki kucuk kopyasi gider (asil resim yerinde durur)
+RewriteCond %{HTTP_ACCEPT} image/webp
+RewriteCond %{REQUEST_URI} ^/(wp-content/uploads|forum/data)/.+\.(jpe?g|png)$ [NC]
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.webp -f
+RewriteRule ^(.+)$ /$1.webp [T=image/webp,E=TBWEBP:1,L]
+RewriteRule ^wp-admin/(install|setup-config)\.php$ - [F,NC,L]
+RewriteRule ^wp-admin/includes/ - [F,NC,L]
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(jpe?g|png)(\.webp)?$">
+Header append Vary Accept
+</FilesMatch>
+<FilesMatch "\.woff2$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+Header unset X-Powered-By
+Header always unset X-Powered-By
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+Header set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+# END Tek Bilgin hiz ve guvenlik
+

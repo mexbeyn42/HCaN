@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="tbOnBicim" group_name="tbOnek" title="Köşeler" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekGenel" display_order="10">
+    <value><![CDATA["2px"]]></value>
+    <value_parameters><![CDATA[0=Köşeli
+2px=Az yuvarlak
+6px=Yuvarlak
+99px=Hap]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnDolgu" group_name="tbOnek" title="Dolgu" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekGenel" display_order="20">
+    <value><![CDATA["dolu"]]></value>
+    <value_parameters><![CDATA[dolu=Dolu renk
+acik=Açık zemin, renkli yazı
+cerceve=Yalnız çerçeve]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnParlak" group_name="tbOnek" title="Hafif parlaklık ve alt gölge" description="" property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="30">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbOnBoy" group_name="tbOnek" title="Ön ek yüksekliği (piksel)" description="16 ile 30 arası." property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="40">
+    <value><![CDATA[19]]></value>
+  </style_property>
+  <style_property property_name="tbOnPunto" group_name="tbOnek" title="Ön ek yazı boyu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="50">
+    <value><![CDATA[11]]></value>
+  </style_property>
+  <style_property property_name="tbOnBuyuk" group_name="tbOnek" title="Yazı büyük harf olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="60">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbOnSimge" group_name="tbOnek" title="Simge görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="70">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbOnTek" group_name="tbOnek" title="Telefonda konu listesinde yalnız simge kalsın" description="Başlıklara daha çok yer açar." property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="80">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbOnHareket" group_name="tbOnek" title="Simgenin hareketi" description="" property_type="value" value_type="radio" has_variations="0" value_group="OnekGenel" display_order="90">
+    <value><![CDATA["salla"]]></value>
+    <value_parameters><![CDATA[salla=Sallanma
+nabiz=Büyüyüp küçülme
+zipla=Zıplama
+don=Dönme
+yok=Hareketsiz]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbOnSure" group_name="tbOnek" title="Hareketin süresi (saniyenin onda biri)" description="24 yazılırsa 2,4 saniye. Konu başlığında ve mesajda biraz daha yavaş oynar." property_type="value" value_type="number" has_variations="0" value_group="OnekGenel" display_order="100">
+    <value><![CDATA[24]]></value>
+  </style_property>
+  <style_property property_name="tbOnSurekli" group_name="tbOnek" title="Listede de sürekli oynasın" description="Kapalıyken listede iki kez oynar ve durur." property_type="value" value_type="boolean" has_variations="0" value_group="OnekGenel" display_order="110">
+    <value><![CDATA[false]]></value>
+  </style_property>
+</style_properties>

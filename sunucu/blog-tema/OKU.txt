@@ -1,0 +1,14 @@
+Blog teması "Tek Bilgin" (25.12.2026'dan beri canlıda). Kodun tamamı bizim; Pars'tan parça yok.
+tekbilgin/   Sunucuda wp-content/themes/tekbilgin. Pars temaları silinmedi, pasif.
+kaynak/      tema.css, yazi.css, tema.js burada düzenlenir; sonra: python3 derle.py (varlik/ dosyalarını üretir, elle değiştirme).
+             varlik/son.js ve bas.js, kisisel/on.js'ten gelir: forumla ortak üst kısım orada değişir.
+Reklam       inc/reklam.php (yeri baştan ayrılır, "Reklam" yazısı yok). Ölçüm: inc/olcum.php. Arama: inc/seo.php, inc/harita.php.
+Sayaç        varlik ile gelen istek say.php'ye gider; okunma bellekte birikir (WordPress açılmaz), saatte bir yazılır (tkb_okunma). Beğeni hemen yazılır (tkb_begeni), yazının sayfa önbelleği yenilenir, yeni sayı düğmeye döner.
+Önbellek     Liste ve bölümler APCu'da 30 dk; yazı değişince tkb_yenile() hepsini tazeler.
+Artık temada: eski tekbilgin-ust-kisim ve tekbilgin-seo-reklam eklentilerinin işi (ikisi kapalı, açılmamalı: çift çalışır).
+Geri dönüş   Görünüm > Temalar > Pars, ardından iki eklentiyi aç. Yedek: ~/bilgin-tasima/25aralik-blog-*, 25aralik-gecis.json
+Ölçü         Sunucuda ana sayfa 611 ms/186 sorgu -> 128 ms/15 sorgu; yazı 97 -> 20 sorgu.
+Görünüm      Forumla aynı ölçüler (forum-eklentileri/sablon/tb_tema.less, tb_vitrin.less): yol satırı .tb-iz, yazı başlığı .ty-b (13/18 piksel), bilgi satırı .ty-k, ana sayfa sekmeleri .tbt-s.
+             Bölüm ızgarası (menü yeri "serit") sayfanın altında; sabit alt çubuk yok. Ana sayfanın h1'i yalnız ekran okuyucuya görünür.
+Avatar       tkb_avatar(): forumda, blogda görünen adla aynı adlı üyenin resmi; 30 dk APCu. Giriş adı eşleşmez, görünen ad kullanılır.
+             Önceki tema: ~/bilgin-tasima/25aralik-tema-2.zip

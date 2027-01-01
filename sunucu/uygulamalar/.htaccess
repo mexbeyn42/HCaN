@@ -1,0 +1,10 @@
+AddType application/x-apple-aspen-config .mobileconfig
+AddType application/vnd.android.package-archive .apk
+DirectoryIndex index.html
+Options -Indexes
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+<FilesMatch "\.(apk|mobileconfig|webmanifest|html)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

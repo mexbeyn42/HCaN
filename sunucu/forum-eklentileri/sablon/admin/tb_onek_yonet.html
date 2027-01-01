@@ -1,0 +1,35 @@
+<xf:title>Ön Ek ve Afiş</xf:title>
+<xf:pageaction>
+	<div class="buttonGroup">
+		<xf:button href="{{ link('tb-onek/ekle') }}" icon="add" class="button--primary">Ön ek ekle</xf:button>
+		<xf:button href="{{ link('styles/style-properties/group', $tema, {'group': 'tbOnek'}) }}" icon="cog">Genel görünüm</xf:button>
+	</div>
+</xf:pageaction>
+<xf:macro id="ornek" arg-d="!" arg-yazi="!">
+	<xf:if is="$d"><span class="tboy" style="background:{{ $d.k ? 'linear-gradient(100deg,' . $d.z . ',' . $d.k . ')' : $d.z }};color:{$d.y}"><svg aria-hidden="true"><use href="{{ base_url('js/tekbilgin/onek.svg') }}#{$d.s}"></use></svg>{$yazi}</span><xf:else /><span class="u-muted">Tasarım yok</span></xf:if>
+</xf:macro>
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Konu ön ekleri</h2>
+	<div class="block-body"><xf:datalist>
+		<xf:foreach loop="$onek" value="$o">
+			<xf:datarow>
+				<xf:cell href="{{ link('tb-onek/duzenle', null, {'id': $o.p.prefix_id}) }}"><xf:macro id="ornek" arg-d="{$o.d}" arg-yazi="{$o.p.title}" /></xf:cell>
+				<xf:cell class="dataList-cell--min">{$o.say|number} konu</xf:cell>
+				<xf:action href="{{ link('thread-prefixes/edit', $o.p) }}">Kimler kullanır</xf:action>
+				<xf:delete href="{{ link('thread-prefixes/delete', $o.p) }}" />
+			</xf:datarow>
+		</xf:foreach>
+	</xf:datalist></div>
+</div></div>
+<div class="block" id="afisler"><div class="block-container">
+	<h2 class="block-header">Üye afişleri</h2>
+	<div class="block-body"><xf:datalist>
+		<xf:foreach loop="$afis" value="$a">
+			<xf:datarow>
+				<xf:cell href="{{ link('tb-onek/afis', null, {'id': $a.g.user_group_id}) }}"><xf:macro id="ornek" arg-d="{$a.d}" arg-yazi="{$a.g.banner_text}" /></xf:cell>
+				<xf:cell class="dataList-cell--min">{$a.g.title}</xf:cell>
+			</xf:datarow>
+		</xf:foreach>
+	</xf:datalist></div>
+</div></div>
+<style>.tboy{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:3px;font-size:13px;font-weight:600;line-height:1.2}.tboy svg{width:15px;height:15px}</style>

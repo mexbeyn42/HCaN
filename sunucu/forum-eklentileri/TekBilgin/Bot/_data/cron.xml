@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<cron>
+  <entry entry_id="tbBot" cron_class="TekBilgin\Bot\Cron" cron_method="bak" active="1"><![CDATA[{"day_type":"dom","dom":[-1],"hours":[-1],"minutes":[3,8,13,18,23,28,33,38,43,48,53,58]}]]></entry>
+</cron>

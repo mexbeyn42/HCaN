@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="message_macros" modification_key="tb_rozet_mini" description="[Tek Rozet]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<xf:userbanners user="\$user" tag="div" class="message-userBanner"[^\n]*/>)#]]></find>
+    <replace><![CDATA[$1
+			<xf:include template="tb_rozet_mini" />]]></replace>
+  </modification>
+  <modification type="public" template="member_view" modification_key="tb_rozet_profil" description="[Tek Rozet]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#(<h2 class="block-tabHeader block-tabHeader--memberTabs)#]]></find>
+    <replace><![CDATA[<xf:include template="tb_rozet_profil" />
+		$1]]></replace>
+  </modification>
+</template_modifications>

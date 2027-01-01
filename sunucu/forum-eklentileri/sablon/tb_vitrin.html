@@ -1,0 +1,35 @@
+<xf:macro id="kutu" arg-yer="">
+<xf:if is="$xf.options.tbVitrinSayfa == 'hepsi' || $xf.reply.template == 'forum_list'"><xf:set var="$tbV" value="{{ tb_vitrin($yer) }}" /></xf:if>
+<xf:if is="$tbV.sekme">
+<xf:css src="tb_vitrin.less" />
+<xf:set var="$o" value="{$xf.options}" />
+<xf:set var="$yenile" value="{{ $xf.visitor.user_id ? $o.tbVitrinYenile : 0 }}" />
+<xf:if is="$o.tbVitrinHatirla || $yenile"><xf:js src="tekbilgin/tek-vitrin.js" /></xf:if>
+<div class="block tbv" id="tbv" data-hatirla="{{ $o.tbVitrinHatirla ? 1 : 0 }}" data-yenile="{$yenile}">
+	<div class="block-container">
+		<xf:if is="$o.tbVitrinKapat">
+			<h2 class="block-header"><button type="button" class="collapseTrigger collapseTrigger--block{{ is_toggled('_tbVitrin') ? '' : ' is-active' }}" data-xf-click="toggle" data-target="#tbv-ic" data-xf-init="toggle-storage" data-storage-type="cookie" data-storage-expiry="31556926" data-storage-key="_tbVitrin">{{ $o.tbVitrinBaslik ?: 'Vitrin' }}</button></h2>
+		<xf:elseif is="$o.tbVitrinBaslik" />
+			<h2 class="block-header">{$o.tbVitrinBaslik}</h2>
+		</xf:if>
+		<div class="{{ $o.tbVitrinKapat ? 'block-body--collapsible' : '' }}{{ ($o.tbVitrinKapat && is_toggled('_tbVitrin')) ? '' : ' is-active' }}" id="tbv-ic">
+			<xf:if is="count($tbV.sekme) > 1">
+				<div class="tbv-s block-tabHeader tabs hScroller" data-xf-init="tabs h-scroller" role="tablist" aria-label="{{ $o.tbVitrinBaslik ?: 'Vitrin' }}">
+					<span class="hScroller-scroll" role="presentation"><xf:foreach loop="$tbV.sekme" key="$k" value="$s" i="$i"><button type="button" class="tabs-tab{{ $i == 1 ? ' is-active' : '' }}" role="tab" id="tbv-s{$k}" aria-controls="tbv-{$k}"><xf:if is="$s.simge && property('tbVSimge') != 'yok'"><xf:fa icon="{$s.simge}" /> </xf:if><span>{$s.baslik}</span></button></xf:foreach></span>
+				</div>
+			</xf:if>
+			<ul class="tabPanes tbv-p" role="presentation">
+				<xf:foreach loop="$tbV.sekme" key="$k" value="$s" i="$i">
+					<xf:set var="$adres" value="{{ link('tb-vitrin', {'sekme_id': $k, 'baslik': ''}) }}" />
+					<xf:if is="$i == 1">
+						<li id="tbv-{$k}" role="tabpanel" aria-labelledby="tbv-s{$k}" class="is-active" data-adres="{$adres}"><xf:macro id="tb_vitrin_liste::satirlar" arg-s="{$s}" arg-l="{$tbV.ilk}" /></li>
+					<xf:else />
+						<li id="tbv-{$k}" role="tabpanel" aria-labelledby="tbv-s{$k}" data-adres="{$adres}" data-href="{$adres}"><div class="tbv-bos">{{ phrase('loading...') }}</div></li>
+					</xf:if>
+				</xf:foreach>
+			</ul>
+		</div>
+	</div>
+</div>
+</xf:if>
+</xf:macro>

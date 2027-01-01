@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="style_prop_group.tbOnek" version_id="1040270" version_string="1.4.2"><![CDATA[Tek Bilgin: Ön Ek ve Afiş]]></phrase>
+  <phrase title="style_prop_group_desc.tbOnek" version_id="1040270" version_string="1.4.2"><![CDATA[Konu ön eklerinin ve üye afişlerinin (Kurucu, Moderatör, Premium) hareketli simgeli yeni tasarımı. İstediğin kadar ön ek eklenir; her birinin rengi, simgesi ve hareketi ayrı ayarlanır.]]></phrase>
+  <phrase title="style_prop.tbOnBicim" version_id="1040270" version_string="1.4.2"><![CDATA[Köşeler]]></phrase>
+  <phrase title="style_prop_desc.tbOnBicim" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnDolgu" version_id="1040270" version_string="1.4.2"><![CDATA[Dolgu]]></phrase>
+  <phrase title="style_prop_desc.tbOnDolgu" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnParlak" version_id="1040270" version_string="1.4.2"><![CDATA[Hafif parlaklık ve alt gölge]]></phrase>
+  <phrase title="style_prop_desc.tbOnParlak" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnBoy" version_id="1040270" version_string="1.4.2"><![CDATA[Ön ek yüksekliği (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbOnBoy" version_id="1040270" version_string="1.4.2"><![CDATA[16 ile 30 arası.]]></phrase>
+  <phrase title="style_prop.tbOnPunto" version_id="1040270" version_string="1.4.2"><![CDATA[Ön ek yazı boyu (piksel)]]></phrase>
+  <phrase title="style_prop_desc.tbOnPunto" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnBuyuk" version_id="1040270" version_string="1.4.2"><![CDATA[Yazı büyük harf olsun]]></phrase>
+  <phrase title="style_prop_desc.tbOnBuyuk" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSimge" version_id="1040270" version_string="1.4.2"><![CDATA[Simge görünsün]]></phrase>
+  <phrase title="style_prop_desc.tbOnSimge" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnTek" version_id="1040270" version_string="1.4.2"><![CDATA[Telefonda konu listesinde yalnız simge kalsın]]></phrase>
+  <phrase title="style_prop_desc.tbOnTek" version_id="1040270" version_string="1.4.2"><![CDATA[Başlıklara daha çok yer açar.]]></phrase>
+  <phrase title="style_prop.tbOnHareket" version_id="1040270" version_string="1.4.2"><![CDATA[Simgenin hareketi]]></phrase>
+  <phrase title="style_prop_desc.tbOnHareket" version_id="1040270" version_string="1.4.2"><![CDATA[]]></phrase>
+  <phrase title="style_prop.tbOnSure" version_id="1040270" version_string="1.4.2"><![CDATA[Hareketin süresi (saniyenin onda biri)]]></phrase>
+  <phrase title="style_prop_desc.tbOnSure" version_id="1040270" version_string="1.4.2"><![CDATA[24 yazılırsa 2,4 saniye. Konu başlığında ve mesajda biraz daha yavaş oynar.]]></phrase>
+  <phrase title="style_prop.tbOnSurekli" version_id="1040270" version_string="1.4.2"><![CDATA[Listede de sürekli oynasın]]></phrase>
+  <phrase title="style_prop_desc.tbOnSurekli" version_id="1040270" version_string="1.4.2"><![CDATA[Kapalıyken listede iki kez oynar ve durur.]]></phrase>
+  <phrase title="style_prop_vgroup.OnekGenel" version_id="1040270" version_string="1.4.2"><![CDATA[Bütün ön ek ve afişler]]></phrase>
+  <phrase title="option_group.tbOnek" version_id="1040270" version_string="1.4.2"><![CDATA[Tek Ön Ek ve Afiş]]></phrase>
+  <phrase title="option_group_description.tbOnek" version_id="1040270" version_string="1.4.2"><![CDATA[Konu ön eklerinin ve üye afişlerinin (Kurucu, Moderatör, Premium) hareketli simgeli yeni tasarımı. İstediğin kadar ön ek eklenir; her birinin rengi, simgesi ve hareketi ayrı ayarlanır.]]></phrase>
+  <phrase title="option.tbLisansOnek" version_id="1040270" version_string="1.4.2"><![CDATA[Lisans anahtarı]]></phrase>
+  <phrase title="option_explain.tbLisansOnek" version_id="1040270" version_string="1.4.2"><![CDATA[Bu ürün için size verilen, alan adınıza özel anahtardır. Boşsa ya da yanlışsa eklentinin özellikleri kapalı kalır. Yardım için satıcınıza yazın.]]></phrase>
+</phrases>

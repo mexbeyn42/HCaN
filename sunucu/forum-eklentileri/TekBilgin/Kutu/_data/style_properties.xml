@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_properties>
+  <style_property property_name="tbSpKalin" group_name="tbKutu" title="Düğme yazısı kalın olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KutuDugme" display_order="10">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbSpSimge" group_name="tbKutu" title="Varsayılan simge" description="Kutu eklerken başka simge seçilmediyse bu kullanılır." property_type="value" value_type="select" has_variations="0" value_group="KutuDugme" display_order="20">
+    <value><![CDATA["yok"]]></value>
+    <value_parameters><![CDATA[yok=Simge yok
+wrench=Anahtar (tamir)
+book-open=Açık kitap
+key-round=Anahtar
+life-buoy=Can simidi
+megaphone=Megafon
+bandage=Yara bandı
+cpu=İşlemci
+image=Resim
+rotate-ccw=Geri dön
+layers=Katmanlar
+wand-sparkles=Sihirli değnek
+lightbulb=Ampul
+git-compare=Karşılaştır
+usb=USB
+app-window=Pencere
+newspaper=Gazete
+smartphone=Telefon
+crown=Taç
+shield-check=Kalkan
+gem=Elmas
+user-check=Onaylı üye
+user=Üye
+star=Yıldız
+heart=Kalp
+flame=Alev
+zap=Şimşek
+bell=Zil
+rocket=Roket
+trophy=Kupa
+medal=Madalya
+download=İndir
+settings=Dişli
+terminal=Komut satırı
+code=Kod
+bug=Böcek
+lock=Kilit
+circle-help=Soru işareti
+circle-check=Onay
+triangle-alert=Uyarı
+info=Bilgi
+gift=Hediye
+pin=Raptiye
+package=Paket
+camera=Kamera
+music=Nota
+gamepad-2=Oyun kolu
+battery-charging=Pil
+wifi=Kablosuz ağ]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbSpoilerBicim" group_name="tbKutu" title="Varsayılan düğme" description="" property_type="value" value_type="radio" has_variations="0" value_group="KutuDugme" display_order="30">
+    <value><![CDATA["tema"]]></value>
+    <value_parameters><![CDATA[tema=Temanın düğmesi
+dolu=Aşağıdaki renk
+cerceve=Yalnız çerçeve]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbSpoilerRenk" group_name="tbKutu" title="Düğme rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="KutuDugme" display_order="40">
+    <value><![CDATA[{"default": "#1f73b7"}]]></value>
+  </style_property>
+  <style_property property_name="tbSpYazi" group_name="tbKutu" title="Düğme yazısının rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="KutuDugme" display_order="50">
+    <value><![CDATA[{"default": "#ffffff"}]]></value>
+  </style_property>
+  <style_property property_name="tbSpPunto" group_name="tbKutu" title="Yazı boyu (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="KutuDugme" display_order="60">
+    <value><![CDATA[12]]></value>
+  </style_property>
+  <style_property property_name="tbSpKose" group_name="tbKutu" title="Köşe yuvarlaklığı (piksel)" description="" property_type="value" value_type="number" has_variations="0" value_group="KutuDugme" display_order="70">
+    <value><![CDATA[4]]></value>
+  </style_property>
+  <style_property property_name="tbSpOk" group_name="tbKutu" title="Açılır oku görünsün" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KutuDugme" display_order="80">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbSpoilerTam" group_name="tbKutu" title="Düğme satır boyunca uzasın" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KutuDugme" display_order="90">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbSpoiler" group_name="tbKutu" title="Yalnız başlık yazsın" description="Kapatılırsa başına &quot;Spoiler:&quot; gelir." property_type="value" value_type="boolean" has_variations="0" value_group="KutuDugme" display_order="100">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbSpoilerYazi" group_name="tbKutu" title="Başlıksız kutunun düğme yazısı" description="Boşsa &quot;Daha fazla gör&quot; yazar." property_type="value" value_type="string" has_variations="0" value_group="KutuDugme" display_order="110">
+    <value><![CDATA[""]]></value>
+  </style_property>
+  <style_property property_name="tbSpoilerAcik" group_name="tbKutu" title="Kutular açık gelsin" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KutuAlt" display_order="120">
+    <value><![CDATA[false]]></value>
+  </style_property>
+  <style_property property_name="tbSpZemin" group_name="tbKutu" title="Alttaki kutunun rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="KutuAlt" display_order="130">
+    <value><![CDATA[{"default": "#f4f4f4", "alternate": "#1b1f25"}]]></value>
+  </style_property>
+  <style_property property_name="tbSpCizgiRenk" group_name="tbKutu" title="Yan çizginin rengi" description="" property_type="value" value_type="color" has_variations="1" value_group="KutuAlt" display_order="140">
+    <value><![CDATA[{"default": "#12c2b0"}]]></value>
+  </style_property>
+  <style_property property_name="tbSpCizgi" group_name="tbKutu" title="Yan çizginin kalınlığı (piksel)" description="0 yazılırsa çizgi kalkar." property_type="value" value_type="number" has_variations="0" value_group="KutuAlt" display_order="150">
+    <value><![CDATA[4]]></value>
+  </style_property>
+  <style_property property_name="tbSpSatirKalin" group_name="tbKutu" title="Alt satırlar kalın olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KutuAlt" display_order="160">
+    <value><![CDATA[true]]></value>
+  </style_property>
+  <style_property property_name="tbSpIm" group_name="tbKutu" title="Satır başı işareti" description="" property_type="value" value_type="radio" has_variations="0" value_group="KutuAlt" display_order="170">
+    <value><![CDATA["›"]]></value>
+    <value_parameters><![CDATA[›=Ok ›
+•=Nokta •
+–=Çizgi –
+yok=İşaret yok]]></value_parameters>
+  </style_property>
+  <style_property property_name="tbSpAyrac" group_name="tbKutu" title="Satırların arasında çizgi olsun" description="" property_type="value" value_type="boolean" has_variations="0" value_group="KutuAlt" display_order="180">
+    <value><![CDATA[true]]></value>
+  </style_property>
+</style_properties>

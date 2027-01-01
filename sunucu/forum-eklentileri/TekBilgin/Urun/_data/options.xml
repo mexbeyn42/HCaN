@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<options>
+  <option option_id="tbUrAcik" edit_format="onoff" data_type="boolean" advanced="0">
+    <default_value>1</default_value>
+    <relation group_id="tbUrun" display_order="10"/>
+  </option>
+  <option option_id="tbUrGunluk" edit_format="spinbox" data_type="unsigned_integer" advanced="0">
+    <default_value>12</default_value>
+    <edit_format_params>min=0
+max=40</edit_format_params>
+    <relation group_id="tbUrun" display_order="20"/>
+  </option>
+  <option option_id="tbUrBolum" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <edit_format_params>rows=8</edit_format_params>
+    <relation group_id="tbUrun" display_order="30"/>
+  </option>
+  <option option_id="tbUrHarf" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbUrun" display_order="40"/>
+  </option>
+  <option option_id="tbLisansUrun" edit_format="textbox" data_type="string" advanced="0">
+    <default_value></default_value>
+    <relation group_id="tbUrun" display_order="50"/>
+  </option>
+</options>

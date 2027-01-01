@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="PAGE_CONTAINER" modification_key="tb_onek" description="[Tek Ön Ek ve Afiş]" execution_order="10" enabled="1" action="preg_replace">
+    <find><![CDATA[#\A#]]></find>
+    <replace><![CDATA[<xf:css src="tb_onek.less" />]]></replace>
+  </modification>
+</template_modifications>

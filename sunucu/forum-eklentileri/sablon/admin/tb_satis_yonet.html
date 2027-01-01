@@ -1,0 +1,53 @@
+<xf:title>Satış ve Lisans</xf:title>
+<xf:pageaction><xf:button href="{{ link('tb-satis/add') }}" icon="add" overlay="true">Satış ekle</xf:button></xf:pageaction>
+
+<div class="block"><div class="block-container">
+	<h2 class="block-header">Satışlar ve lisans kodları</h2>
+	<xf:if is="$toplam or $ara != ''">
+		<xf:form action="{{ link('tb-satis') }}" class="tbs-ar"><input type="search" class="input" name="ara" value="{$ara}" placeholder="Müşteri ya da alan adı ara" aria-label="Müşteri ya da alan adı ara" /><xf:button type="submit">Ara</xf:button></xf:form>
+	</xf:if>
+	<xf:foreach loop="$satislar" value="$s">
+		<div class="tbs-s" id="s{$s.satis_id}">
+			<div class="tbs-u"><strong>{$s.musteri}</strong><span class="tbs-d tbs-d--{$s.durum}">{{ $s.durum == 'verildi' ? 'Kod verildi' : ($s.durum == 'bekliyor' ? 'Kod bekliyor' : ($s.durum == 'doldu' ? 'Süresi doldu' : 'İptal')) }}</span></div>
+			<div class="tbs-b">{$s.urun_ad} · {$s.alan} · {{ date($s.tarih, 'd.m.Y') }}<xf:if is="$s.bitis"> · bitiş {{ date($s.bitis, 'd.m.Y') }}</xf:if></div>
+			<xf:if is="$s.iletisim"><div class="tbs-b">{$s.iletisim}</div></xf:if>
+			<xf:if is="$s.notu"><div class="tbs-b">{$s.notu}</div></xf:if>
+			<xf:foreach loop="$s.kod_liste" key="$ad" value="$k"><div class="tbs-k"><span>{$ad}</span><code>{$k}</code></div></xf:foreach>
+			<div class="tbs-a">
+				<xf:if is="$s.durum == 'bekliyor'"><button type="button" class="button button--primary" data-kopya="{$s.istek}">Kod isteğini kopyala</button></xf:if>
+				<xf:if is="$s.durum == 'verildi'"><button type="button" class="button button--primary" data-kopya="{$s.mesaj}">Müşteri mesajını kopyala</button></xf:if>
+				<xf:if is="{$paketler.{$s.urun}}"><a class="button button--link" href="{{ link('tb-satis/indir', null, {'urun': $s.urun}) }}">Paketi indir</a></xf:if>
+				<xf:button href="{{ link('tb-satis/edit', $s) }}" class="button--link" overlay="true">Düzenle</xf:button>
+			</div>
+		</div>
+	</xf:foreach>
+	<xf:if is="$satislar is empty"><div class="block-row">{{ $ara != '' ? 'Aramanıza uyan satış yok.' : 'Henüz satış yok. Sağ üstteki “Satış ekle” düğmesiyle başlayın.' }}</div></xf:if>
+</div><xf:pagenav page="{$sayfa}" perpage="20" total="{$toplam}" link="tb-satis" params="{{ $ara != '' ? {'ara': $ara} : {} }}" wrapperclass="block-outer block-outer--after" /></div>
+
+<div class="block" id="paketler"><div class="block-container">
+	<h2 class="block-header">Satış paketleri</h2>
+	<xf:foreach loop="$paketler" key="$u" value="$p">
+		<div class="tbs-p"><div><strong>{$urunler.{$u}}</strong> {$p.surum}<div class="tbs-b">{$p.boyut|file_size} · {{ date($p.tarih, 'd.m.Y') }}</div></div>
+			<a class="button button--link" href="{{ link('tb-satis/indir', null, {'urun': $u}) }}">İndir</a>
+			<a class="button button--link" href="{{ link('tb-satis/paket-sil', null, {'urun': $u}) }}" data-xf-click="overlay">Sil</a></div>
+	</xf:foreach>
+	<xf:if is="$paketler is empty"><div class="block-row">Henüz paket yüklenmedi.</div></xf:if>
+	<xf:form action="{{ link('tb-satis/yukle') }}" upload="true" class="tbs-ar">
+		<input type="file" class="input" name="dosya[]" accept=".zip" multiple aria-label="Satış paketi seç" /><xf:button type="submit" class="button--primary" icon="upload">Yükle</xf:button>
+	</xf:form>
+	<div class="block-footer">Aynı ürünün yeni sürümü eskisinin yerine geçer. Lisans kilidi olmayan dosya kabul edilmez. Dosyalar dışarıdan açılamaz.</div>
+</div></div>
+<style>
+.tbs-ar{display:flex;gap:8px;padding:12px 15px}.tbs-ar .input{flex:1;min-width:0}
+.tbs-s{padding:12px 15px;border-top:1px solid rgba(128,128,128,.25)}.tbs-u{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tbs-b{font-size:13px;opacity:.8;overflow-wrap:anywhere}
+.tbs-d{font-size:12px;font-weight:700;padding:1px 8px;border-radius:4px;color:#fff;background:#5d6673}.tbs-d--verildi{background:#1b7a2b}.tbs-d--bekliyor{background:#b45309}.tbs-d--doldu{background:#b71c1c}
+.tbs-k{margin-top:6px;font-size:13px}.tbs-k span{display:block;font-weight:700}.tbs-k code{display:block;overflow-wrap:anywhere;user-select:all}.tbs-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tbs-p{display:flex;align-items:center;gap:6px;padding:8px 15px;border-top:1px solid rgba(128,128,128,.25)}.tbs-p>div{flex:1;min-width:0}
+</style>
+<script>
+document.addEventListener('click', function (e) {
+	var d = e.target.closest('[data-kopya]'); if (!d) return;
+	var y = d.textContent, bit = function (o) { d.textContent = o ? 'Kopyalandı' : 'Kopyalanamadı'; setTimeout(function () { d.textContent = y; }, 1800); };
+	navigator.clipboard.writeText(d.getAttribute('data-kopya')).then(function () { bit(1); }, function () { bit(0); });
+});
+</script>

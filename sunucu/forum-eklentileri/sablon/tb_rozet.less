@@ -1,0 +1,51 @@
+.tbr-i { --a: #1f73b7; --c: #6b7683; position: relative; flex: 0 0 auto; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-bottom: 3px solid var(--c); border-radius: 3px; background: var(--a); color: #fff; }
+.tbr-i svg { width: 58%; height: 58%; }
+// her rozetin kendi rengi, alt çizgi düzeyi gösterir
+.tbrr-k { --a: #b3470f; }
+.tbrr-o { --a: #1f73b7; }
+.tbrr-t { --a: #4c7f1f; }
+.tbrr-v { --a: #b52b55; }
+.tbrr-b { --a: #1b3558; }
+.tbrr-c { --a: #1b7a2b; }
+.tbrr-u { --a: #8a5a00; }
+.tbrr-y { --a: #3d444d; }
+.tbrr-m { --a: #0f6f93; }
+.tbrr-d { --a: #5a4a9c; }
+.tbr-d1 { --c: #c98046; }
+.tbr-d2 { --c: #b9c6d2; }
+.tbr-d3 { --c: #f5b81c; }
+.tbr-d4 { --c: #5fd0ff; }
+.tbr-g .tbr-d0 .tbr-i { --a: #8a939e; }
+.tbr-kurucu { --a: #c56a00; --c: #f0a020; }
+.tbr-moderator { --a: #1b7a2b; --c: #35a04a; }
+.tbr-premium { --a: #7424b4; --c: #a855e8; }
+.tbr-oncu { --a: #a51d1d; --c: #e2574c; }
+.tbr-m { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; margin-top: 5px; }
+.tbr-m:hover { text-decoration: none; }
+.tbr-m .tbr-i { width: 22px; height: 22px; border-bottom-width: 2px; }
+@media (max-width: 650px) { .message:not(.message--forceColumns) .tbr-m { justify-content: flex-start; } }
+// profil
+.tbr { padding: 12px; border-top: 1px solid rgba(120,130,150,.25); }
+.tbr h3:first-child { margin-top: 0; }
+.tbr h3 { margin: 16px 0 8px; font-size: 15px; font-weight: 600; }
+.tbr ul, .tbr ol { list-style: none; margin: 0; padding: 0; }
+.tbr-c { height: 6px; border-radius: 3px; overflow: hidden; background: rgba(120,130,150,.28); }
+.tbr-c i { display: block; height: 100%; border-radius: 3px; background: #1f73b7; }
+.tbr-ozel { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.tbr-ozel li { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+.tbr-ozel .tbr-i { width: 28px; height: 28px; }
+.tbr-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tbr-g li { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 6px 9px; padding: 8px 9px; border: 1px solid rgba(120,130,150,.28); border-radius: 4px; font-size: 11px; line-height: 1.35; }
+.tbr-g .tbr-i { width: 34px; height: 34px; }
+.tbr-y { min-width: 0; b, span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+.tbr-g b { font-size: 13px; font-weight: 600; }
+.tbr-g .tbr-c { grid-column: 1 / -1; height: 4px; }
+.tbr h3 small { font-size: 13px; font-weight: 400; }
+.tbr-k li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 7px 0; border-top: 1px solid rgba(120,130,150,.2); font-size: 14px; }
+.tbr-k a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 24px; }
+.tbr-k span { flex: 0 0 auto; font-size: 12px; }
+@media (max-width: 650px) {
+	.tbr-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 651px) { .message-userDetails .tbr-m { display: grid; grid-template-columns: repeat(4, 22px); justify-content: space-between; width: 112px; margin: 5px auto 0; } }

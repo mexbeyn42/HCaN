@@ -1,0 +1,24 @@
+<?php
+// Bakım betiği parçası; $P site kökü, $F forum, $H ev klasörü, $xf() forumu açar. Adımlar: a (forum), b (blog sırası), d (bir yazı dene).
+
+if(($_GET['b']??'')==='a'){ // Forum: konuları hazırla
+ $xf(); while(ob_get_level()) ob_end_clean(); $u=array_flip(json_decode(file_get_contents($H.'bilgin-tasima/kullanilan.json'),true));
+ $K=[12=>[28,65,78,67,11,13,87,77],13=>[27,88],2508=>[53,64,80,16],447=>[36,71],5=>[34,35,37,69,70,72,66,92,73],161=>[22,19,38,48,49,50,51,20]]; $L=[];
+ $g=\XF::repository('XF:User')->getGuestUser(); \XF::asVisitor($g,function() use($K,$u,&$L){ $sf=\XF::app()->stringFormatter(); foreach($K as $kat=>$dg) foreach(\XF::finder('XF:Thread')->where('node_id',$dg)->where('discussion_state','visible')->with(['FirstPost','Forum'])->fetch() as $t){
+  $id=$t->thread_id; $p=$t->FirstPost; if(isset($u[$id])||!$p||$p->message_state!=='visible'||$t->discussion_type==='redirect'||!$t->canView()) continue;
+  $m=$p->message; do { $e=$m; $m=preg_replace('~\[(reply|user|hide\w*|quote|media|gallery)\b[^\]]*\](?:(?!\[\1\b).)*?\[/\1\]~is',' ',$m); } while($m!==null&&$m!==$e); if($m===null) continue;
+  $m=preg_replace('~\[url[^\]]*\](.*?)\[/url\]~is','$1',$m); $m=preg_replace('~\[img[^\]]*\].*?\[/img\]|\[attach[^\]]*\].*?\[/attach\]~is',' ',$m);
+  $m=preg_replace('~\[\*\]~',"\n- ",$m); $m=preg_replace('~\[/?(heading|center|table|tr|list|spoiler|hr)[^\]]*\]~i',"\n",$m); $m=preg_replace('~\[/?[a-z]+(=[^\]]*)?( [^\]]*)?\]~i','',$m);
+  $m=preg_replace('~https?://\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.]+~u','',$m); $m=trim(preg_replace(['~[ \t]+~u',"~\n\s*\n+~"],[' ',"\n"],$m)); if(mb_strlen($m)<500) continue;
+  $r=[]; foreach($p->Attachments as $a) if($a->Data&&$a->Data->thumbnail_width>=300&&count($r)<2) $r[]=$a->thumbnail_url_full;
+  $L[]=['i'=>$id,'t'=>$t->title,'u'=>\XF::app()->router('public')->buildLink('canonical:threads',$t),'m'=>mb_substr($m,0,9000),'r'=>$r,'k'=>$kat,'g'=>$t->view_count]; } });
+ usort($L,fn($a,$b)=>$b['g']<=>$a['g']); file_put_contents($H.'bilgin-tasima/pilot-sira.json',json_encode($L,JSON_UNESCAPED_UNICODE)); $n=[]; foreach($L as $x) $n[$x['k']]=($n[$x['k']]??0)+1; echo count($L),' ',json_encode($n),"\n"; foreach([0,20] as $q) echo $L[$q]['t'],' | ',$L[$q]['u'],' | ',json_encode($L[$q]['r']),"\n",mb_substr($L[$q]['m'],0,500),"\n---\n"; }
+if(in_array($_GET['b']??'',['b','d','e'],true)){ $_SERVER['REMOTE_ADDR']=$_SERVER['SERVER_ADDR']; $_SERVER['HTTPS']='on'; $_SERVER['HTTP_HOST']='www.tkbilgin.com'; $_SERVER['REQUEST_URI']='/'; define('WP_USE_THEMES',false); require_once $P.'wp-load.php'; while(ob_get_level()) ob_end_clean(); global $wpdb; $t=pars_pilot_tables(); }
+if(($_GET['b']??'')==='b'){ // Blog: sıraya ekle
+ $s=get_option(PARS_PILOT_OPTION_KEY); $y=$s; unset($y['api_key']); $f=$H.'bilgin-tasima/24aralik-oncesi/pilot-ayar.json'; if(!is_file($f)) file_put_contents($f,json_encode($y));
+ $s['daily_limit']=6; $s['max_items_per_run']=1; $s['custom_prompt']="- Kaynak bir forum konusudur. Sürüm, model, dosya adı, komut ve adım bilgilerini aynen koru.\n- Kaynakta olmayan bilgi, sayı, tarih, test ya da deneyim uydurma; emin olmadığın şeyi yazma.\n- Root, ROM, TWRP gibi riskli işlemlerde önce yedek alınmasını ve garantinin bozulabileceğini hatırlat.\n- Kaynak kısaysa 400 kelimeye ulaşmak için aynı şeyi tekrarlama, kısa yaz.\n- Yazıda bağlantı verme; dosyaların ve soruların forum konusunda olduğunu son paragrafta bir cümleyle belirt."; update_option(PARS_PILOT_OPTION_KEY,$s);
+ $L=json_decode(file_get_contents($H.'bilgin-tasima/pilot-sira.json'),true); $F=[]; $n=0; $z=strtotime('2030-01-01'); // gelecekteki tarih: yeni konular hep öne geçer
+ foreach($L as $o=>$x){ $k=$x['k']; if(!isset($F[$k])){ $ad='Eski forum konuları: '.get_cat_name($k); $F[$k]=(int)$wpdb->get_var($wpdb->prepare("select id from {$t['feeds']} where title=%s",$ad)); if(!$F[$k]){ $wpdb->insert($t['feeds'],['title'=>$ad,'feed_url'=>'https://www.tkbilgin.com/forum/','target_category'=>$k,'rewrite_mode'=>'rewrite','publish_mode'=>'publish','is_active'=>0,'fetch_interval'=>60,'created_at'=>current_time('mysql')]); $F[$k]=$wpdb->insert_id; } }
+  $h=md5('forum-konu-'.$x['i']); if($wpdb->get_var($wpdb->prepare("select id from {$t['items']} where guid_hash=%s",$h))) continue; $n+=(int)$wpdb->insert($t['items'],['feed_id'=>$F[$k],'guid_hash'=>$h,'original_title'=>$x['t'],'original_url'=>$x['u'],'original_content'=>$x['m'],'original_images'=>$x['r']?wp_json_encode($x['r']):null,'status'=>'fetched','fetched_at'=>gmdate('Y-m-d H:i:s',$z+$o*60)]); }
+ echo "eklenen $n ",json_encode($F),' ',$wpdb->last_error,"\n"; }
+if(($_GET['b']??'')==='d'){ $i=(int)$wpdb->get_var("select id from {$t['items']} where status='fetched' order by fetched_at limit 1"); $r=pars_pilot_process_single_item($i); echo json_encode($r,JSON_UNESCAPED_UNICODE),"\n"; if($r['ok']){ $p=get_post($r['post_id']); echo $p->post_title,"\n",get_permalink($p),"\n",$p->post_content,"\nresim ",get_post_thumbnail_id($p->ID),"\n"; } }

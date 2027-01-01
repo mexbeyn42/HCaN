@@ -1,0 +1,48 @@
+<xf:title>Bölüm Simgeleri</xf:title>
+<xf:pageaction>
+	<xf:button href="{{ link('styles/style-properties/group', $tema, {'group': 'tbSimge'}) }}" icon="cog">Görünüm ayarları</xf:button>
+</xf:pageaction>
+<div class="block tbsy">
+	<div class="block-container">
+		<h2 class="block-header">Galeri</h2>
+		<div class="block-body block-row">
+			<p>Aşağıdan bir bölümün kutusuna tıkla, sonra buradan simgesini seç. Kutuya fa-star gibi bir ad ya da emoji de yazılabilir.</p>
+			<div class="tbsy-g"><xf:foreach loop="$galeri" value="$g"><button type="button" data-d="{$g}" title="{$g|split('/')|last}"><img src="{{ base_url($g) }}" alt="{$g|split('/')|last}" width="32" height="32" loading="lazy" /></button></xf:foreach></div>
+			<xf:if is="$galeri is empty">Klasörde simge yok.</xf:if>
+		</div>
+	</div>
+</div>
+<xf:form action="{{ link('tb-simge/kaydet') }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:datalist>
+				<xf:foreach loop="$agac.getFlattened(0)" value="$d">
+					<xf:set var="$node" value="{$d.record}" />
+					<xf:datarow>
+						<xf:cell class="dataList-cell--min tbsy-o"><xf:macro id="tb_simge_form::kucuk" arg-node="{$node}" /></xf:cell>
+						<xf:cell class="dataList-cell--main"><div class="u-depth{$d.depth}">{$node.title}</div></xf:cell>
+						<xf:cell><input type="text" class="input tbsy-k" dir="ltr" maxlength="200" name="simge[{$node.node_id}]" value="{$node.tb_simge}" aria-label="{$node.title}" /></xf:cell>
+						<xf:action href="{{ link('nodes/edit', $node) }}">Ayrıntı</xf:action>
+					</xf:datarow>
+				</xf:foreach>
+			</xf:datalist>
+		</div>
+		<div class="block-footer block-footer--split"><span class="block-footer-controls"><xf:button type="submit" icon="save" class="button--primary">Kaydet</xf:button></span></div>
+	</div>
+</xf:form>
+<style>.tbsy{position:sticky;top:0;z-index:5}.tbsy-g{display:flex;flex-wrap:wrap;gap:4px;max-height:124px;overflow:auto}.tbsy-g button{padding:3px;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer}.tbsy-g button:hover{border-color:#2f8ad0}.tbsy-k.is-secili{outline:2px solid #e8890c}</style>
+<script>
+(function () {
+	var s = null;
+	document.addEventListener('focusin', function (e) {
+		if (!e.target.classList.contains('tbsy-k')) return;
+		if (s) s.classList.remove('is-secili');
+		s = e.target; s.classList.add('is-secili');
+	});
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('.tbsy-g button'); if (!b || !s) return;
+		s.value = b.dataset.d;
+		var o = s.closest('tr').querySelector('.tbsy-o'), i = b.querySelector('img').cloneNode(); i.width = i.height = 22; o.replaceChildren(i);
+	});
+})();
+</script>

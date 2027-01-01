@@ -1,0 +1,23 @@
+link_building_callback_explanation_html
+Callback arguments: => Geri çağırma bağımsız değişkenleri:
+The route prefix for the link being built. => Oluşturulan bağlantının rota öneki.
+An array containing the configuration of this route. => Bu rotanın yapılandırmasını içeren dizi.
+The current action portion of the link being built. => Oluşturulan bağlantının geçerli işlem bölümü.
+The current data passed into the link being built. This is most likely an entity object. => Oluşturulan bağlantıya aktarılan geçerli veri. Büyük olasılıkla bir varlık nesnesidir.
+An array of URL parameters passed into the link being built. => Oluşturulan bağlantıya aktarılan URL parametrelerinin dizisi.
+
+match_urls_are_regex_explain
+Example regular expression with 'id' named sub-pattern: => 'id' adlı alt desen içeren örnek düzenli ifade:
+'kimlik' adı verilen => 'id' adı verilen
+
+member_stat_callback_explain
+This member stat entity. => Bu üye istatistiği varlığı.
+
+widget_def_desc.php_callback
+The callback should return the \XF\Widget\WidgetRenderer object, set up with the template name and params necessary to render the widget. => Geri çağırma, bileşeni göstermek için gereken şablon adı ve parametrelerle hazırlanmış \XF\Widget\WidgetRenderer nesnesini döndürmelidir.
+
+widget_def_options_php_callback_explain
+This widget. From this you can access the <code>WidgetConfig</code> object and the <code>\XF\App</code> object in order to fetch data and render a template by returning the <code>$widget->renderer()</code> object. => Bu bileşen. Buradan <code>WidgetConfig</code> ve <code>\XF\App</code> nesnelerine erişip veri alabilir, <code>$widget->renderer()</code> nesnesini döndürerek bir şablon gösterebilirsiniz.
+
+wrapper_template_html_description
+This offers greater flexibility and customization but you must use the <b>{$value}</b> placeholder for chosen field values to be displayed. Optionally, you may also use <b>{$title}</b> - the field's title, <b>{$description}</b> - the field's description, and <b>{$fieldId}</b> - the ID of this field ( => Bu, daha fazla esneklik ve özelleştirme sağlar; ancak seçilen alan değerlerinin görünmesi için <b>{$value}</b> yer tutucusunu kullanmalısınız. İsterseniz şunları da kullanabilirsiniz: <b>{$title}</b> - alanın başlığı, <b>{$description}</b> - alanın açıklaması, <b>{$fieldId}</b> - bu alanın kimliği (

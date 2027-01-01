@@ -1,0 +1,163 @@
+## s9-din-1qce8uw
+İslam düşüncesinde insan, hem bedeni hem de ruhuyla ele alınan bir varlıktır. Kur'an-ı Kerim, insanın topraktan yaratıldığını ve ona ruh verildiğini bildirir (Secde suresi, 7-9. ayetler). Topraktan yaratılış insanın maddi yönünü, ruh ise manevi yönünü anlatır.
+İnsanı öteki canlılardan ayıran başlıca özellikler şunlardır:
+- **Akıl:** Düşünme, öğrenme ve doğruyu yanlıştan ayırma yeteneğidir.
+- **İrade:** Seçenekler arasından birini tercih edebilme gücüdür.
+- **Sorumluluk:** Tercihlerinin sonuçlarını üstlenmesidir. Sorumluluğun temeli akıl ve iradedir.
+- **Fıtrat:** İnsanın yaratılıştan getirdiği özelliklerdir. İyiye ve inanmaya yatkınlık fıtratın parçası sayılır.
+Tîn suresinin 4. ayetinde insanın "en güzel biçimde" yaratıldığı bildirilir. Kur'an'da insan için **halife** ifadesi de kullanılır (Bakara suresi, 30. ayet). Bu, insanın yeryüzünü imar etme ve koruma görevi olduğu biçiminde yorumlanır. İnsan yeryüzünün sahibi değil, ona emanet gözüyle bakması gereken varlıktır.
+Kur'an, insanın zayıf yönlerinden de söz eder: aceleci, nankör ya da cimri davranabilir. İnsan bu yönlerini eğitimle, ibadetle ve ahlaki çabayla denetleyebilir.
+Örnek 1: Kimse görmediği hâlde bulduğu cüzdanı sahibine ulaştıran biri, aklıyla doğruyu ayırt etmiş, iradesiyle de onu seçmiştir.
+Örnek 2: Akıl sağlığı yerinde olmayan kişi dinen yükümlü sayılmaz. Bu, sorumluluğun akla bağlı olduğunu gösterir.
+Örnek 3: Suyu israf etmemek ve canlıları korumak, halife olmanın getirdiği sorumluluğun günlük hayattaki karşılığıdır.
+Sık yapılan yanlış: "Halife" kavramını doğaya sınırsız hükmetme hakkı gibi anlamak. Kavram ayrıcalıktan çok görev ve emanet bilincini anlatır.
+- İnsan beden ve ruhtan oluşan bir varlıktır.
+- Sorumluluğun temeli akıl ve iradedir.
+- Fıtrat, yaratılıştan gelen özelliklerdir.
+- Halife olmak yeryüzünü koruma görevini de içerir.
+! Zinciri aklında tut: akıl ayırt eder, irade seçer, sorumluluk sonucu üstlenir.
+* Bugün verdiğin bir kararı akıl, irade ve sorumluluk kavramlarıyla üç cümlede açıkla.
+e Akıl=Doğruyu yanlıştan ayırma yeteneği; İrade=Tercih edebilme gücü; Fıtrat=Yaratılıştan gelen özellikler; Sorumluluk=Tercihin sonucunu üstlenme
+b İnsanın yaratılıştan getirdiği özelliklere ___ denir. | fıtrat
+d İslam'a göre sorumluluğun temelinde akıl ve irade vardır. | D
+d "Halife" kavramı insana doğayı sınırsızca tüketme hakkı verir. | Y
+? İnsanın seçenekler arasından birini tercih edebilme gücüne ne denir? | İrade | Fıtrat | Ruh | Emanet = İrade, seçme ve karar verme gücüdür.
+? Kur'an'daki "halife" ifadesi hangi görevle ilişkilendirilir? | Yeryüzünü imar etme ve koruma | Zenginlik biriktirme | Başkalarına hükmetme | Yalnız yaşama = Kavram görev ve emanet bilincini anlatır.
+? İnsanın "en güzel biçimde" yaratıldığı hangi surede bildirilir? | Tîn | Kevser | Fil | Nasr = Tîn suresinin 4. ayetidir.
+? Aklı yerinde olmayan kişinin dinen yükümlü sayılmaması neyi gösterir? | Sorumluluğun akla bağlı olduğunu | İradenin gereksiz olduğunu | Fıtratın değiştiğini | Ruhun olmadığını = Ayırt edemeyen kişi sorumlu tutulmaz.
+? İnsanın topraktan yaratılması onun hangi yönünü anlatır? | Maddi | Manevi | Ahlaki | Zihinsel = Beden maddi, ruh manevi yöndür.
+? Kimse görmediği hâlde doğru olanı seçen kişi öncelikle neyini kullanmıştır? | Aklını ve iradesini | Yalnız bedenini | Yalnız hafızasını | Alışkanlığını = Doğruyu ayırt etmiş ve onu tercih etmiştir.
+? Hangisi insanın öteki canlılardan ayrılan özelliklerinden değildir? | Beslenme ihtiyacı duyması | Ahlaki sorumluluk taşıması | Akıl yürütmesi | İradeyle seçim yapması = Beslenme bütün canlılarda ortaktır.
+## s9-fizik-mgu3xs
+**Fizik**, madde ve enerjiyi, bunların birbiriyle etkileşimini inceleyen bilim dalıdır. Bir topun düşmesi, telefonun şarj olması, gökkuşağının oluşması fiziğin konusudur.
+Fizik bilgiye gözlem, deney ve akıl yürütmeyle ulaşır. **Nitel gözlem** duyu organlarıyla yapılır ve sayı içermez: "Su sıcak." **Nicel gözlem** ölçü aletiyle yapılır ve sayı içerir: "Suyun sıcaklığı 60 °C." Nicel gözlem kişiden kişiye değişmediği için daha güvenilirdir.
+Bilimsel bilginin bazı kavramları:
+- **Hipotez:** Bir probleme önerilen, sınanabilir geçici açıklama.
+- **Teori:** Bir olgunun nedenini açıklayan, çok sayıda kanıtla desteklenmiş kapsamlı açıklama.
+- **Yasa:** Doğadaki bir düzenliliği, çoğu zaman matematiksel bağıntıyla ifade eden genelleme.
+- **Model:** Doğrudan incelenmesi zor bir olayın basitleştirilmiş temsili.
+Bilimsel bilgi kesin ve değişmez değildir; yeni kanıtlarla gelişebilir ya da değişebilir.
+**Fiziksel nicelikler** iki türlü sınıflandırılır. SI'de yedi **temel büyüklük** vardır: uzunluk (metre), kütle (kilogram), zaman (saniye), sıcaklık (kelvin), akım şiddeti (amper), madde miktarı (mol), ışık şiddeti (kandela). Bunlardan elde edilen hız, kuvvet, enerji gibi büyüklükler **türetilmiştir**. Ayrıca yalnız sayı ve birimle anlatılanlar **skaler** (kütle, zaman, sıcaklık, enerji), yön de gerektirenler **vektörel** (kuvvet, hız, ivme, yer değiştirme) büyüklüktür.
+Örnek 1: "Araba 20 m/s ile doğuya gidiyor." cümlesinde hız vektöreldir; büyüklüğü 20 m/s, yönü doğudur.
+Örnek 2: 90 km/sa kaç m/s eder? 90.000 m ÷ 3.600 s işlemi 25 m/s verir. Kısaca km/sa değeri 3,6'ya bölünür.
+Örnek 3: Yarışı kazanan sporcunun "çok hızlı" olduğunu söylemek nitel, "100 metreyi 11 saniyede koştu" demek nicel gözlemdir.
+Sık yapılan yanlış: Teorinin kanıtlanınca yasaya dönüştüğünü sanmak. Yasa düzenliliği ifade eder, teori nedenini açıklar; biri ötekinin üst basamağı değildir.
+- Fizik madde, enerji ve etkileşimlerini inceler.
+- SI'de yedi temel büyüklük vardır.
+- Vektörel büyüklüklerde yön de belirtilir.
+- Bilimsel bilgi yeni kanıtlarla değişebilir.
+! Bir büyüklüğe "hangi yöne?" diye sorabiliyorsan büyük olasılıkla vektöreldir.
+* Evdeki bir olayı (kaynayan su, düşen anahtar) üç nitel ve üç nicel gözlemle anlat.
+e Uzunluk=metre; Kütle=kilogram; Akım şiddeti=amper; Işık şiddeti=kandela; Madde miktarı=mol
+b 72 km/sa hız ___ m/s eder. | 20
+b SI'de sıcaklığın birimi ___ olarak kabul edilir. | kelvin
+d Kuvvet türetilmiş ve vektörel bir büyüklüktür. | D
+d Bir teori yeterince kanıtlanırsa yasa olur. | Y
+? Hangisi nicel gözlemdir? | Çubuğun boyu 15 cm'dir. | Çay sıcaktır. | Çiçek güzel kokuyor. | Ses rahatsız edicidir. = Ölçme sonucu ve birim içerir.
+? Hangisi SI'de temel büyüklüktür? | Zaman | Hız | Kuvvet | Enerji = Ötekiler türetilmiştir.
+? Hangi büyüklükler vektöreldir? | Kuvvet ve ivme | Kütle ve zaman | Sıcaklık ve enerji | Zaman ve ivme = Kuvvet ve ivmenin yönü vardır.
+? Bir probleme önerilen, deneyle sınanabilen geçici açıklamaya ne denir? | Hipotez | Yasa | Birim | Nitel gözlem = Hipotez sınandıktan sonra desteklenir ya da çürütülür.
+? 108 km/sa kaç m/s'dir? | 30 | 25 | 36 | 388,8 = 108 ÷ 3,6 işlemi 30 eder.
+? Atomu anlatmak için çizilen basitleştirilmiş şekil neye örnektir? | Model | Yasa | Hipotez | Nicel gözlem = Model, karmaşık yapıyı basitleştirir.
+? Bilimsel bilgi için hangisi doğrudur? | Yeni kanıtlarla değişebilir | Hiç değişmez | Yalnız tahmine dayanır | Deneyden bağımsızdır = Bilim kendini yenileyen bir süreçtir.
+## s9-ingil-8girk8
+Bir okulda farklı ülkelerden öğrenciler olabilir. Bu konuda ülke, milliyet ve dil adlarını öğreniyor, kendimizi ve başkalarını tanıtıyoruz.
+**Country** ülke, **nationality** milliyet, **language** dil demektir.
+Ülke, milliyet ve dil:
+- Türkiye - Turkish - Turkish
+- Germany - German - German
+- France - French - French
+- Spain - Spanish - Spanish
+- Japan - Japanese - Japanese
+- Brazil - Brazilian - Portuguese
+- Egypt - Egyptian - Arabic
+- the United Kingdom - British - English
+Son üç satırda milliyet ile dilin adı farklıdır. Bu yüzden "I speak Brazilian" denmez.
+Tanışırken **to be** fiilini kullanırız: I am, you are, he/she/it is, we are, they are.
+Where are you from? - I'm from Spain. I'm Spanish.
+What languages does she speak? - She speaks Japanese and English.
+**From** sözcüğünden sonra ülke adı gelir, milliyet gelmez: "I'm from Italy." ya da "I'm Italian." deriz.
+İngilizcede ülke, milliyet ve dil adları her zaman büyük harfle başlar.
+Örnek 1: This is Kenji. He is from Japan. He is Japanese. He speaks Japanese and a little English.
+Örnek 2: Lucas and Ana are from Brazil. They are Brazilian. Their native language is Portuguese. (**Native language** ana dil demektir.)
+Olumsuz ve soru: He isn't German. / Is he German? - No, he isn't. He's French.
+Sık yapılan yanlış: "I'm from Turkish" ya da "She is from Spanish" demek. Doğrusu "I'm from Türkiye" ve "She is from Spain" olur.
+- From sözcüğünden sonra ülke adı gelir.
+- Milliyet ve dil adları büyük harfle başlar.
+- He, she, it ile speak fiili speaks olur.
+! Milliyet ekleri çoğunlukla -ish, -ese, -ian ve -an ile biter: Turkish, Chinese, Italian, German.
+* Farklı ülkelerden üç öğrenci hayal et; her birini adı, ülkesi, milliyeti ve diliyle ikişer cümlede tanıt.
+e Japan=Japanese; Spain=Spanish; France=French; Egypt=Egyptian; Brazil=Brazilian
+b Marie is from France. She is ___. | French
+b People in Brazil speak ___. | Portuguese
+d "I'm from Germany." is a correct sentence. | D
+d "Nationality" dil demektir. | Y
+? Where are you from? | I'm from Italy. | I speak Italian. | I'm fifteen. | My name is Marco. = Soru ülkeyi sorar.
+? Aiko is from Japan. She is ... . | Japanese | Japan | Japanish | Japanian = Japan sözcüğünün milliyeti Japanese'dir.
+? ... Pedro and Maria Spanish? | Are | Is | Do | Does = Özne çoğul olduğu için are kullanılır.
+? What language do people speak in Egypt? | Arabic | Egyptian | Spanish | Portuguese = Mısır'da Arapça konuşulur.
+? He ... German and English. | speaks | speak | is | are = Özne he olduğu için fiil -s alır.
+? Which sentence is correct? | She is from Spain. | She is from Spanish. | She from Spain. | She are Spanish. = From sözcüğünden sonra ülke adı gelir.
+? "Native language" ne demektir? | Ana dil | Yabancı dil | Beden dili | Resmî yazı = Kişinin doğup büyürken öğrendiği dildir.
+## s9-kimya-ncpk7e
+**Kimya**, maddenin yapısını, özelliklerini, değişimlerini ve bu değişimlere eşlik eden enerjiyi inceleyen bilimdir. Solunum, ekmeğin mayalanması, demirin paslanması, sabunun kiri çıkarması kimyasal süreçlerdir.
+Kimyanın günlük hayattaki yeri geniştir:
+- **Sağlık:** İlaçlar, aşı bileşenleri, dezenfektanlar.
+- **Gıda:** Koruyucular, mayalanma, pastörizasyon koşulları.
+- **Tarım:** Gübreler ve bitki koruma ürünleri.
+- **Temizlik:** Sabun ve deterjanlar.
+- **Enerji ve malzeme:** Piller, plastikler, alaşımlar.
+Kimyanın alt dalları vardır. **Analitik kimya** maddenin bileşenlerini ve miktarlarını belirler. **Organik kimya** karbon temelli bileşikleri, **anorganik kimya** ise genel olarak bunların dışındaki bileşikleri inceler. **Biyokimya** canlılardaki kimyasal olaylarla, **fizikokimya** kimyasal olaylardaki enerji ve hızla ilgilenir.
+Kimya bir dönemde deneme yanılmaya dayanan **simya** ile iç içeydi. Simyacılar değersiz metalleri altına çevirmeye ve ölümsüzlük iksirini bulmaya çalıştı. Sistemli bilgi birikimi ve ölçme olmadığı için simya bilim sayılmaz. Yine de damıtma, süzme gibi yöntemler ve bazı laboratuvar kapları o dönemden kaldı. 18. yüzyılda Lavoisier'nin terazi kullanarak yaptığı ölçümler modern kimyanın temellerini attı.
+Örnek 1: İçme suyundaki kurşun miktarının ölçülmesi analitik kimyanın işidir, çünkü bir bileşenin miktarı belirlenmektedir.
+Örnek 2: Sindirim enzimlerinin besinleri nasıl parçaladığını araştıran kişi biyokimya alanında çalışır.
+Örnek 3: Kimyasal maddeler yararlı oldukları kadar zararlı da olabilir. Çamaşır suyu mikropları öldürür; ama tuz ruhuyla karıştırılırsa zehirli klor gazı çıkar.
+Sık yapılan yanlış: "Doğal ürünlerde kimyasal yoktur." demek. Su da şeker de kimyasal maddedir. Önemli olan maddenin ne olduğu, miktarı ve kullanım biçimidir.
+- Kimya maddenin yapısını ve değişimini inceler.
+- Analitik kimya bileşenleri ve miktarlarını belirler.
+- Simya deneme yanılmaya dayandığı için bilim sayılmaz.
+- Çamaşır suyu ile tuz ruhu asla karıştırılmaz.
+! Alt dalı bulmak için soruya bak: "Ne kadar var?" analitik, "canlıda ne oluyor?" biyokimyadır.
+* Mutfaktan üç ambalaj seç, içindekiler bölümünü oku ve bildiğin maddelerin ne işe yaradığını araştır.
+e Analitik kimya=Bileşen ve miktar belirleme; Organik kimya=Karbon temelli bileşikler; Biyokimya=Canlılardaki kimyasal olaylar; Fizikokimya=Tepkimelerin enerjisi ve hızı
+b Değersiz metalleri altına çevirmeye çalışan uğraşa ___ denir. | simya
+d Su bir kimyasal maddedir. | D
+d Simya sistemli ölçme ve deneye dayanan bir bilimdir. | Y
+? Bir meyve suyundaki C vitamini miktarını belirleyen kimyacı hangi alt dalda çalışır? | Analitik kimya | Fizikokimya | Anorganik kimya | Simya = Bir bileşenin miktarı belirlenmektedir.
+? Simyacılardan günümüze kalan yöntem hangisidir? | Damıtma | X ışınıyla görüntüleme | Elektron mikroskobu | Gen aktarımı = Damıtma, süzme gibi yöntemler o dönemden kalmıştır.
+? Çamaşır suyu ile tuz ruhu karıştırılırsa ne olur? | Zehirli gaz çıkar | Daha iyi temizler | Su oluşur, etkisi biter | Hiçbir şey olmaz = Klor gazı solunum yollarına zarar verir.
+? Modern kimyanın temellerinin atılmasında terazi kullanarak ölçüm yapan bilim insanı kimdir? | Lavoisier | Newton | Darwin | Pasteur = Tepkimelerde kütleyi ölçerek çalışmıştır.
+? Organik kimya hangi elementin bileşikleriyle ilgilenir? | Karbon | Demir | Helyum | Altın = Organik bileşikler karbon temellidir.
+? Hangisi kimyasal bir değişimdir? | Demirin paslanması | Buzun erimesi | Camın kırılması | Kâğıdın kesilmesi = Yeni bir madde oluşur.
+? Kimyasal maddelerle ilgili hangisi doğrudur? | Yararı ve zararı kullanımına bağlıdır | Hepsi zararlıdır | Yalnız laboratuvarda bulunur | Doğada hiç bulunmaz = Miktar ve kullanım biçimi önemlidir.
+## s9-tarih-f96de0
+**Tarih**, geçmişte yaşamış insan topluluklarını, yaptıklarını ve ilişkilerini; yer ve zaman göstererek, sebep-sonuç ilişkisi içinde ve belgelere dayanarak inceleyen bilimdir.
+Tarih öğrenmek olay ve tarih ezberlemek değildir. Kazandırdıkları şunlardır:
+- **Kimlik ve ortak hafıza:** Toplumlar geçmişlerini bilerek kim olduklarını anlar.
+- **Bugünü anlama:** Güncel bir sorunun kökeni çoğu zaman geçmiştedir.
+- **Eleştirel düşünme:** Kaynakları karşılaştırmayı ve sorgulamayı öğretir.
+- **Empati:** Geçmişte yaşayanların koşullarını anlamaya çalışmayı sağlar.
+- **Kültürel mirası koruma:** Eserlerin değerini fark ettirir.
+Tarihî olaylar deneyle yinelenemez. Bu yüzden tarihçi, olaydan kalan **kaynaklardan** yararlanır. Olayın geçtiği dönemden kalanlar **birinci elden**, sonradan bunlara dayanarak hazırlananlar **ikinci elden** kaynaktır. Yazıtlar, paralar ve fermanlar birinci elden; bugün yazılmış bir tarih kitabı ikinci elden kaynaktır.
+Tarihî **olay** ile **olgu** ayrıdır. Olay kısa sürede olup biter, yeri ve zamanı bellidir: Malazgirt Savaşı. Olgu uzun sürede oluşur: Anadolu'nun Türkleşmesi.
+Örnek 1: Bir kentin neden liman çevresinde kurulduğunu araştıran kişi, eski ticaret yollarını öğrenince bugünkü yerleşmeyi de anlar.
+Örnek 2: Aynı savaşı anlatan iki devletin kaynakları farklı sayılar verebilir. Tarihçi ikisini karşılaştırır, başka belgelerle denetler. Bu, eleştirel düşünmedir.
+Örnek 3: Göçle ilgili eski mektupları okuyan öğrenci, göç eden insanların duygularını anlamaya başlar; bu da tarihsel empatidir.
+Sık yapılan yanlış: Geçmişi bugünün değerleriyle yargılamak. Buna **anakronizm** denir. Olaylar kendi döneminin koşulları içinde değerlendirilmelidir.
+- Tarih belgelere dayanır, yer ve zaman gösterir.
+- Tarihî olaylar deneyle yinelenemez.
+- Olay kısa, olgu uzun sürelidir.
+- Olaylar kendi döneminin koşullarında değerlendirilir.
+! Kaynağın türünü bulmak için sor: "Olayın yaşandığı dönemde mi yapıldı?" Evet ise birinci eldendir.
+* Ailenden kalma eski bir fotoğraf ya da belge bul; ne zaman, nerede ve neden çekildiğini büyüklerine sorup yaz.
+e Birinci elden kaynak=Dönemden kalan yazıt; İkinci elden kaynak=Bugün yazılan tarih kitabı; Olay=Malazgirt Savaşı; Olgu=Anadolu'nun Türkleşmesi
+b Geçmişi bugünün koşullarıyla değerlendirme yanlışına ___ denir. | anakronizm
+d Tarihî olaylar laboratuvarda yinelenebilir. | Y
+d Orhun Yazıtları birinci elden kaynaktır. | D
+? Hangisi tarihî olgudur? | İslamiyet'in Türkler arasında yayılması | İstanbul'un fethi | Malazgirt Savaşı | TBMM'nin açılması = Olgu uzun bir süreçte gerçekleşir.
+? Tarihçinin farklı kaynakları karşılaştırması hangi beceriyle ilgilidir? | Eleştirel düşünme | Ezberleme | Deney yapma | Tahminde bulunma = Bilgi sorgulanıp denetlenir.
+? Hangisi birinci elden kaynaktır? | Dönemin parası | Ders kitabı | Belgesel film | Tarihî roman = Olayın yaşandığı dönemden kalmıştır.
+? Tarihin deney yöntemini kullanamamasının nedeni nedir? | Olayların yinelenememesi | Belgelerin olmaması | Zamanın bilinmemesi | İnsanı incelememesi = Geçmişteki olay yeniden yaşatılamaz.
+? 11. yüzyılda yaşamış bir hükümdarı bugünün yasalarıyla yargılamak hangi yanlıştır? | Anakronizm | Empati | Sınıflandırma | Kronoloji = Olay kendi döneminin koşullarıyla değerlendirilmelidir.
+? Tarih öğrenmenin ortak hafızaya katkısı hangisidir? | Toplumun kimliğini anlamasını sağlar | Geleceği kesin bildirir | Olayları değiştirir | Belgeleri gereksiz kılar = Ortak geçmiş kimlik duygusunu güçlendirir.
+? Tarih biliminde yer ve zaman gösterilmesi neyi kolaylaştırır? | Sebep-sonuç ilişkisi kurmayı | Olayı yinelemeyi | Belgeyi değiştirmeyi | Yorumdan kaçınmayı = Olaylar sıralanıp bağlanabilir.

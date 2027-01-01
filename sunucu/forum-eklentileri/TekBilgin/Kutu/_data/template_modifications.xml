@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<template_modifications>
+  <modification type="public" template="bb_code_tag_spoiler" modification_key="tb_kutu" description="[Tek Açılır Kutu]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#^.*$#s]]></find>
+    <replace><![CDATA[<xf:include template="tb_kutu" />]]></replace>
+  </modification>
+  <modification type="public" template="editor_dialog_spoiler" modification_key="tb_kutu_pencere" description="[Tek Açılır Kutu]" execution_order="1000" enabled="1" action="preg_replace">
+    <find><![CDATA[#^.*$#s]]></find>
+    <replace><![CDATA[<xf:include template="tb_kutu_pencere" />]]></replace>
+  </modification>
+</template_modifications>

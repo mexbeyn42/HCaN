@@ -1,0 +1,14 @@
+<xf:macro id="kutu" arg-yer="">
+<xf:if is="$xf.reply.template == 'forum_list'"><xf:set var="$b" value="{{ tb_tarih($yer) }}" /></xf:if>
+<xf:if is="$b.konu">
+<xf:css src="tb_tarih.less" />
+<a class="tbgun tbgun--{{ count($b.olay) }}" href="{{ link('threads', $b.konu) }}" title="{$b.konu.title}">
+	<span class="tbgun-t" aria-hidden="true"><i>{$b.ay}</i><b>{$b.gun}</b></span>
+	<span class="tbgun-g">
+		<strong>Tarihte Bugün Ne Oldu?</strong>
+		<span class="tbgun-l"><xf:foreach loop="$b.olay" value="$o" i="$i"><span class="tbgun-o"{{ $i > 1 ? ' aria-hidden="true"' : '' }}><em>{$o.yil}</em> {$o.metin}</span></xf:foreach></span>
+	</span>
+	<span class="tbgun-d">Oku <xf:fa icon="fa-chevron-right" /></span>
+</a>
+</xf:if>
+</xf:macro>

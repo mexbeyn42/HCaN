@@ -1,0 +1,17 @@
+/* WordPress giriş sayfası, forum görünümünde */
+body.login{background:radial-gradient(circle at 12px 12px,rgba(0,0,0,.05) 2px,transparent 2.5px) 0 0/24px 24px,linear-gradient(160deg,#dee7f7,#ece4f6 55%,#e3f2eb) fixed;font-family:Poppins,system-ui,sans-serif;color:#1d263a}
+#login{width:min(400px,calc(100vw - 24px));padding:5vh 0 0}
+.login h1 a{background:url(/indir/ikon/blog-192.png?v=3) center/contain no-repeat;width:92px;height:92px;margin-bottom:14px}
+.login form{margin-top:12px;padding:20px 18px;border:0;border-top:3px solid #f2930d;border-radius:8px;box-shadow:0 2px 14px rgba(76,86,123,.18)}
+.login label{font-size:14px;font-weight:600}
+.login form .input{height:46px;padding:0 12px;font-size:16px;border:1px solid #8b93a7;border-radius:5px}
+.login .button.wp-hide-pw{height:46px}
+.wp-core-ui.login .button-primary,.login .button-primary{float:none;width:100%;height:46px;margin-top:12px;border:0;border-radius:5px;background:#1f6fb0;font-size:16px;font-weight:600}
+.login .button-primary:hover{background:#185a90}
+.login .forgetmenot{float:none}
+.login #nav,.login #backtoblog{text-align:center;font-size:14px}
+.login #nav a,.login #backtoblog a{color:#1a5f98;text-decoration:underline}
+.tb-uyelik{width:min(400px,calc(100vw - 24px));margin:18px auto 30px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.tb-uyelik p{grid-column:span 2;margin:0;font-size:14px}
+.tb-uyelik a{display:grid;place-items:center;height:44px;border-radius:5px;background:#f2930d;color:#212121;font-weight:600;font-size:14px;text-decoration:none}
+.tb-uyelik a+a{background:#fff;color:#1d263a;border:1px solid #c9ceda}

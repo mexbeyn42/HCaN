@@ -1,0 +1,29 @@
+GEREKENLER
+- XenForo 2.3.0 ve üstü (geçerli lisansınız olmalı, pakette XenForo yoktur)
+- PHP 8.0 ve üstü
+
+KURULUM
+1. Forumun ve veritabanının yedeğini alın.
+2. Yönetim paneli > Eklentiler > "Arşivden kur/güncelle" sayfasını açın.
+   Bu sayfa kapalıysa src/config.php dosyasına şu satırı ekleyin:
+   $config['enableAddOnArchiveInstaller'] = true;
+3. Bu klasördeki TekBilgin-....zip dosyasını seçip kurun.
+{sira}
+ELLE KURULUM
+Zip içindeki "upload" klasörünün İÇİNDEKİLERİ forumun ana klasörüne yükleyin,
+sonra yönetim paneli > Eklentiler sayfasında "Kur" düğmesine basın.
+
+LİSANS ANAHTARI
+Bu eklenti, satın alırken aldığınız alan adınıza özel bir lisans anahtarıyla çalışır.
+1. Yönetim paneli > Kurulum > Seçenekler sayfasında eklentinin adını açın.
+2. "Lisans anahtarı" kutusuna size verilen anahtarı yapıştırın, kaydedin.
+Anahtar yalnız kendi alan adınızda geçerlidir ve forumunuzda görünür değildir.
+Anahtar boş ya da yanlışsa forumunuz çalışmaya devam eder, yalnız bu eklentinin
+özellikleri kapalı kalır. Yeni alan adı ya da yenileme için satıcınıza yazın.
+
+AYARLAR
+Yönetim paneli > Kurulum > Seçenekler sayfasında eklentinin adını açın.
+Renk ve ölçüler: Görünüm > Tema özellikleri.
+
+KALDIRMA
+Yönetim paneli > Eklentiler > Kaldır. XenForo'nun kendi dosyaları değiştirilmez.

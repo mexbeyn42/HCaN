@@ -1,0 +1,6 @@
+# Tek Bilgin: logo tarayicida 1 yil saklanir. Logo degisirse adresine ?v=2 eklenmeli.
+<IfModule mod_headers.c>
+<Files "tek-bilgin-logo.webp">
+Header set Cache-Control "public, max-age=31536000"
+</Files>
+</IfModule>

@@ -1,0 +1,20 @@
+						<a href="{{ link('whats-new') }}" rel="nofollow" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--whatsnew" title="{{ phrase('whats_new')|for_attr }}" aria-label="{{ phrase('whats_new')|for_attr }}"><i aria-hidden="true"></i></a>
+						<button type="button" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--kis" data-kis aria-expanded="false" title="Kişiselleştirme" aria-label="Kişiselleştirme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2 0-1.2-.8-1.5-.8-2.5 0-.9.7-1.5 1.8-1.5h2a4 4 0 0 0 4-4C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.2" cy="12" r="1.7" fill="#e5484d"/><circle cx="9.3" cy="7.9" r="1.7" fill="#f5a524"/><circle cx="14" cy="7.3" r="1.7" fill="#30a46c"/><circle cx="17.3" cy="10.8" r="1.7" fill="#3b82f6"/></svg></button>
+						<xf:if is="$xf.visitor.is_moderator">
+							<xf:set var="$tbIs" value="{{ $xf.session.unapprovedCounts.total + ($xf.options.reportIntoForumId ? 0 : $xf.session.reportCounts.total) }}" />
+							<a href="{{ link('approval-queue') }}" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--mod badgeContainer{{ $tbIs ? ' badgeContainer--highlighted' : '' }}" data-badge="{$tbIs|number}" data-xf-click="menu" data-xf-key="alt+m" data-menu-pos-ref="< .p-navgroup" title="{{ phrase('moderator_tools')|for_attr }}" aria-expanded="false" aria-haspopup="true"><i aria-hidden="true"></i><span class="p-navgroup-linkText">Mod</span></a>
+							<div class="menu" data-menu="menu" aria-hidden="true">
+								<div class="menu-content">
+									<h4 class="menu-header">{{ phrase('moderator_tools') }}</h4>
+									<!--[XF:mod_tools_menu:top]-->
+									<a href="{{ link('approval-queue') }}" class="menu-linkRow">{{ phrase('approval_queue') }}<xf:if is="$xf.session.unapprovedCounts.total"> ({$xf.session.unapprovedCounts.total|number})</xf:if></a>
+									<xf:if is="!$xf.options.reportIntoForumId">
+										<a href="{{ link('reports') }}" class="menu-linkRow">{{ phrase('reports') }}<xf:if is="$xf.session.reportCounts.total"> ({$xf.session.reportCounts.total|number})</xf:if></a>
+									</xf:if>
+									<!--[XF:mod_tools_menu:bottom]-->
+								</div>
+							</div>
+						</xf:if>
+						<xf:if is="$xf.visitor.is_admin">
+							<a href="{{ base_url('admin.php') }}" target="_blank" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--yonetim" title="{{ phrase('admin_control_panel')|for_attr }}"><i aria-hidden="true"></i><span class="p-navgroup-linkText">Admin</span></a>
+						</xf:if>

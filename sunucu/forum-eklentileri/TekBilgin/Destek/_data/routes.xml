@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="public" route_prefix="tb-destek" format=":int&lt;thread_id,title&gt;/" controller="TekBilgin\Destek:Destek" context="forums"/>
+</routes>

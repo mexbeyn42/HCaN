@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_property_groups>
+  <style_property_group group_name="tbSimge" title="Tek Bilgin: Bölüm Simgeleri" description="Her bölüme kendi simgesi: resim, Font Awesome, emoji ya da harf. Yeni mesaj varken başka simge, renk ve zemin. Hepsi tek sayfadan değişir." display_order="4"/>
+</style_property_groups>

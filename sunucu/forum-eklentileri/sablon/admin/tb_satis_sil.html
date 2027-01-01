@@ -1,0 +1,4 @@
+<xf:title>Paketi sil</xf:title>
+<xf:form action="{{ link('tb-satis/paket-sil', null, {'urun': $p.urun}) }}" class="block">
+	<div class="block-container"><div class="block-body"><xf:inforow rowtype="confirm">{$p.ad} sunucudan silinsin mi?</xf:inforow></div><xf:submitrow icon="delete" rowtype="simple" /></div>
+</xf:form>

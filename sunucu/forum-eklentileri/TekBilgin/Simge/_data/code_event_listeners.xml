@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<code_event_listeners>
+  <listener event_id="templater_setup" execute_order="10" callback_class="TekBilgin\Simge\Listener" callback_method="sablon" active="1"/>
+  <listener event_id="entity_structure" execute_order="10" callback_class="TekBilgin\Simge\Listener" callback_method="dugum" hint="XF\Entity\Node" active="1"/>
+  <listener event_id="icon_usage_analyzer_steps" execute_order="10" callback_class="TekBilgin\Simge\Listener" callback_method="simge" hint="" active="1"/>
+</code_event_listeners>

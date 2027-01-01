@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="public" title="tb_urun" version_id="1010170" version_string="1.1.1"><![CDATA[<xf:macro id="harf" arg-forum="!" arg-filtre="{{ [] }}"><xf:set var="$h" value="{{ tb_urun_harf($forum.node_id) }}" />
+<xf:if is="$h is not empty"><xf:css src="tb_urun.less" /><nav class="tbu-h" aria-label="Alfabetik sıralama"><a href="{{ link('forums', $forum) }}" class="{{ (!$filtre.harf && $filtre.harf !== '0') ? 'is-acik' : '' }}">Tümü</a><xf:foreach loop="$h" key="$k" value="$n"><xf:set var="$a" value="{{ $k == '#' ? '0' : $k }}" /><xf:if is="$n"><a href="{{ link('forums', $forum, {'harf': $a}) }}" title="{{ $k == '#' ? 'Rakam ya da işaretle' : $k . ' harfiyle' }} başlayan {$n} konu" class="{{ $filtre.harf === $a ? 'is-acik' : '' }}">{{ $k == '#' ? '0-9' : $k }}</a><xf:else /><span>{{ $k == '#' ? '0-9' : $k }}</span></xf:if></xf:foreach></nav></xf:if></xf:macro>
+
+<xf:macro id="serit" arg-bolum="!"><xf:set var="$s" value="{{ tb_urun_serit($bolum) }}" />
+<xf:if is="$s is not empty"><xf:css src="tb_urun.less" />
+<section class="block tbu-s" aria-label="{{ $s.tur == 'telefon' ? 'Yeni telefonlar' : 'Yeni bilgisayarlar' }}"><div class="block-container">
+	<h3 class="block-header"><span>{{ $s.tur == 'telefon' ? 'Yeni telefonlar' : 'Yeni bilgisayarlar' }}</span><a href="{{ link('cihazlar', null, $s.tur == 'telefon' ? {'tur': 'telefon'} : {}) }}">Tümü ve karşılaştırma</a></h3>
+	<div class="tbu-k"><div class="tbu-b" style="--sn:{$s.sure}s"><xf:foreach loop="[0, 1]" value="$t"><ul{{ $t ? ' aria-hidden="true"' : '' }}><xf:foreach loop="$s.l" value="$u"><li><a href="{{ link('threads', {'thread_id': $u.thread_id, 'title': $u.title}) }}"{{ $t ? ' tabindex="-1"' : '' }}>{$u.cizim|raw}<b>{$u.kisaAd}</b><small><xf:if is="$u.stok">{$u.fiyat|number} TL<xf:else />Stokta yok</xf:if></small></a></li></xf:foreach></ul></xf:foreach></div></div>
+</div></section></xf:if></xf:macro>
+
+<xf:macro id="kisa" arg-l="!"><ul class="tbu-o"><xf:foreach loop="$l" value="$x"><li><small>{$x.2}</small><b>{$x.1}</b></li></xf:foreach></ul></xf:macro>
+
+<xf:macro id="kart" arg-konu="!"><xf:set var="$u" value="{{ tb_urun_kart($konu) }}" />
+<xf:if is="$u is not empty"><xf:css src="tb_urun.less" />
+<section class="block tbu-c" aria-label="{$u.model}"><div class="block-container">
+	<div class="tbu-r"><figure>{$u.cizim|raw}</figure>
+		<div class="tbu-g"><h2>{$u.model}</h2><xf:macro id="kisa" arg-l="{$u.kisa}" />
+		<p class="tbu-f"><xf:if is="$u.stok"><b>{$u.fiyat|number} TL</b><small><xf:if is="$u.elFiyat">Güncel satış fiyatı<xf:else />{{ $u.tur == 'telefon' ? 'En ucuz seçenek, ' : '' }}Vatan Bilgisayar, <xf:date time="{$u.fiyat_tarih}" format="d.m.Y" /></xf:if></small><xf:else /><b>Stokta yok</b><small>Son görülen fiyat {$u.fiyat|number} TL</small></xf:if></p></div></div>
+	<div class="tbu-m"><xf:if is="$u.adres"><a class="is-ana" href="{$u.adres}" target="_blank" rel="nofollow noopener">{{ $u.vatan ? 'Vatan' : 'Satın al' }}</a></xf:if><xf:foreach loop="$u.magaza" key="$ad" value="$a"><a href="{$a}" target="_blank" rel="nofollow noopener" title="{$ad}’da ara">{$ad}</a></xf:foreach></div>
+	<xf:if is="count($u.kaynak) > 1"><details class="tbu-d"><summary>Renk ve bellek seçenekleri ({{ count($u.kaynak) }})</summary><ul><xf:foreach loop="$u.kaynak" value="$k"><li><a href="{$k.adres}" target="_blank" rel="nofollow noopener">{{ $k.surum ? $k.surum : 'Standart' }}{{ $k.renk ? ' · ' . $k.renk : '' }}</a><span>{{ $k.stok ? number($k.fiyat) . ' TL' : 'Stokta yok' }}</span></li></xf:foreach></ul></details></xf:if>
+	<xf:if is="$u.cizgi"><details class="tbu-d"><summary>Fiyat geçmişi (en düşük {$u.dusuk|number} TL)</summary><div class="tbu-z">{$u.cizgi|raw}</div></details></xf:if>
+	<xf:if is="$u.rakip is not empty"><div class="tbu-v"><h3>Karşılaştır</h3><xf:foreach loop="$u.rakip" value="$r"><a href="{{ link('cihaz-karsilastir', {'cift': $r.kars}) }}" title="{$r.model}">{$r.kisaAd}</a></xf:foreach><a href="{{ link('cihazlar', null, {'sec': $u.urun_id}) }}">Başka seç</a></div></xf:if>
+</div><script type="application/ld+json">{$u.ld|raw}</script></section></xf:if></xf:macro>
+]]></template>
+  <template type="public" title="tb_urun.less" version_id="1010170" version_string="1.1.1"><![CDATA[.tbu-foto { object-fit: contain; background: #fff; border-radius: 6px; padding: 3px; box-sizing: border-box; }
+/* Tek Cihaz: harf çubuğu, kayan şerit, cihaz kartı, liste ve karşılaştırma */
+.tbu-h { flex: 1 1 0; min-width: 0; margin-right: 8px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; font-size: 13px; line-height: 24px; &::-webkit-scrollbar { display: none; }
+	a, span { flex: 1 0 auto; min-width: 22px; padding: 0 5px; border-radius: 4px; text-align: center; font-weight: 700; } span { font-weight: 400; opacity: .45; } a:hover, a.is-acik { background: #1d4f91; color: #fff; text-decoration: none; } }
+.filterBar:has(> .tbu-h) { display: flex; align-items: center; flex-wrap: nowrap; .filterBar-filters { margin: 0; } .filterBar-menuTrigger { flex: 0 0 auto; margin-left: auto; } }
+.tbu-s { .block-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; span { flex: 1 1 auto; text-align: left; } a { flex: 0 0 auto; font-size: 13px; font-weight: 400; } } svg, .tbu-foto { display: block; height: 78px; width: 74px; margin: 0 auto 5px; } }
+.tbu-k { overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+.tbu-b { display: flex; width: max-content; ul { display: flex; margin: 0; padding: 0; list-style: none; } li { width: 128px; border-right: 1px solid rgba(120,130,150,.22); } a { display: block; padding: 10px 8px 9px; text-align: center; &:hover { text-decoration: none; background: rgba(29,79,145,.09); } }
+	b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 18px; } small { color: @xf-textColorMuted; font-size: 12px; } }
+html:not([data-hareket=az]) .tbu-b { animation: tbu-kay var(--sn, 60s) linear infinite; } .tbu-k:hover .tbu-b, .tbu-k:active .tbu-b, .tbu-k:focus-within .tbu-b { animation-play-state: paused !important; }
+@keyframes tbu-kay { to { transform: translate3d(-50%, 0, 0); } }
+.tbu-r { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; figure { margin: 0; text-align: center; svg, .tbu-foto { display: block; width: 100%; height: 170px; } } figcaption { color: @xf-textColorMuted; font-size: 11px; } h2 { margin: 0 0 9px; font-size: 19px; line-height: 1.3; } }
+.tbu-o { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; li { padding: 6px 9px; border-radius: 4px; border-left: 3px solid #1d4f91; background: rgba(120,130,150,.11); } small { display: block; color: @xf-textColorMuted; font-size: 11px; line-height: 15px; } b { display: block; font-size: 14px; line-height: 19px; overflow-wrap: anywhere; } }
+.tbu-f { margin: 11px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; b { font-size: 23px; color: #1b7a2b; } small { color: @xf-textColorMuted; } }
+.tbu-m, .tbu-v { display: flex; align-items: center; gap: 6px; padding: 9px 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; &::-webkit-scrollbar { display: none; } border-top: 1px solid rgba(120,130,150,.22); a { flex: none; padding: 0 9px; border: 1px solid rgba(120,130,150,.42); border-radius: 4px; font-size: 13px; line-height: 26px; &:hover { background: rgba(29,79,145,.1); text-decoration: none; } } a.is-ana { background: #1b7a2b; border-color: #1b7a2b; color: #fff; font-weight: 700; } h3 { flex: none; margin: 0 2px 0 0; font-size: 13px; } }
+.tbu-d { border-top: 1px solid rgba(120,130,150,.22); summary { padding: 8px 14px; cursor: pointer; font-size: 14px; } ul { margin: 0; padding: 0 14px 9px; list-style: none; } li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px dashed rgba(120,130,150,.3); font-size: 13px; } }
+.tbu-z { padding: 0 14px 12px; svg { width: 100%; height: 56px; } }
+.tbu-t { display: flex; gap: 4px; padding: 10px 14px 0; overflow-x: auto; a { padding: 0 12px; border-radius: 4px; line-height: 28px; white-space: nowrap; &.is-acik { background: #1d4f91; color: #fff; font-weight: 700; } } }
+.tbu-q { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding: 11px 14px; label { flex: 1 1 150px; max-width: 300px; font-size: 13px; } .input { display: block; width: 100%; margin-top: 3px; } }
+.tbu-n { margin: 0; padding: 9px 14px; font-size: 13px; }
+.tbu-w { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1px; margin: 0; padding: 1px 0; list-style: none; background: rgba(120,130,150,.25); li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 13px 10px; background: @xf-contentBg; text-align: center; } a { display: block; width: 100%; } svg, .tbu-foto { display: block; height: 108px; width: 100%; margin-bottom: 7px; } a b { font-size: 14px; line-height: 1.35; } strong { margin-top: auto; font-size: 16px; color: #1b7a2b; } label { font-size: 13px; cursor: pointer; } }
+.tbu-y { color: @xf-textColorMuted; font-size: 12px; line-height: 1.45; }
+.tbu-p { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 14px; background: @xf-contentBg; border-top: 1px solid rgba(120,130,150,.35); small { color: @xf-textColorMuted; } }
+.tbu-x { margin: 0; padding: 10px 14px 10px 32px; line-height: 1.65; }
+.tbu-i { overflow-x: auto; table { width: 100%; min-width: calc(110px + var(--n) * 130px); border-collapse: collapse; table-layout: fixed; font-size: 14px; } th, td { padding: 7px 10px; border-top: 1px solid rgba(120,130,150,.22); text-align: left; vertical-align: top; overflow-wrap: anywhere; } thead th { vertical-align: bottom; text-align: center; } th:first-child { width: 28%; } thead svg, thead .tbu-foto { display: block; height: 96px; width: 100%; margin-bottom: 6px; } tbody th { font-weight: 400; color: @xf-textColorMuted; }
+	.tbu-a th { background: rgba(29,79,145,.12); color: inherit; font-weight: 700; } .is-iyi { background: rgba(27,122,43,.15); font-weight: 700; } }
+html[data-variation="alternate"] { .tbu-f b, .tbu-w strong { color: #7fd18d; } .tbu-o li { border-left-color: #6ea6ea; } .tbu-m a.is-ana { color: #fff; } }
+@media (max-width: 650px) { .tbu-r { grid-template-columns: 104px minmax(0, 1fr); gap: 11px; padding: 11px; figure svg, figure .tbu-foto { height: 124px; } h2 { font-size: 16px; } } .tbu-o { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; li { padding: 5px 7px; } b { font-size: 13px; line-height: 17px; } } .tbu-f b { font-size: 20px; } .tbu-w { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tbu-i { table { font-size: 13px; } th, td { padding: 6px 7px; } } .tbu-m, .tbu-v { gap: 3px; padding: 8px 6px; a { flex: 1 1 auto; min-width: 0; padding: 0 3px; font-size: 11px; text-align: center; overflow: hidden; text-overflow: ellipsis; } h3 { font-size: 11px; } } }
+]]></template>
+  <template type="public" title="tb_urun_liste" version_id="1010170" version_string="1.1.1"><![CDATA[<xf:title page="{$sayfa}">{$ad}: Özellikler, Fiyatlar ve Karşılaştırma</xf:title>
+<xf:h1>{$ad}</xf:h1>
+<xf:description>{$ad} listesi: teknik özellikler, güncel Türkiye fiyatları ve yan yana karşılaştırma.</xf:description>
+<xf:macro id="metadata_macros::canonical_url" arg-canonicalUrl="{{ link('canonical:cihazlar', null, {'tur': $g.tur, 'marka': $g.marka, 'page': ($sayfa > 1 ? $sayfa : null)}) }}" />
+<xf:if is="!$dizin"><xf:head option="metaNoindex"><meta name="robots" content="noindex" /></xf:head></xf:if>
+<xf:css src="tb_urun.less" />
+<div class="block tbu-l"><div class="block-container">
+	<nav class="tbu-t" aria-label="Tür"><a href="{{ link('cihazlar') }}" class="{{ $g.tur ? '' : 'is-acik' }}">Hepsi</a><xf:foreach loop="$turler" key="$k" value="$t"><a href="{{ link('cihazlar', null, {'tur': $k}) }}" class="{{ $g.tur == $k ? 'is-acik' : '' }}">{$t}</a></xf:foreach></nav>
+	<form class="tbu-q" action="{{ link('cihazlar') }}" method="get"><xf:if is="$sec"><input type="hidden" name="sec" value="{$g.sec}" /><xf:elseif is="$g.tur" /><input type="hidden" name="tur" value="{$g.tur}" /></xf:if>
+		<label>Marka<select name="marka" class="input"><option value="">Hepsi</option><xf:foreach loop="$marka" key="$m" value="$n"><option value="{$m}"{{ $g.marka == $m ? ' selected' : '' }}>{$m} ({$n})</option></xf:foreach></select></label>
+		<label>En çok fiyat (TL)<input class="input" type="number" name="en" min="0" step="1000" inputmode="numeric" value="{{ $g.en ? $g.en : '' }}" /></label>
+		<label>Sırala<select name="sirala" class="input"><xf:foreach loop="$sirala" key="$k" value="$t"><option value="{$k}"{{ $g.sirala == $k ? ' selected' : '' }}>{$t}</option></xf:foreach></select></label>
+		<button type="submit" class="button button--primary">Göster</button></form>
+	<xf:if is="$sec"><p class="tbu-n"><b>{$sec.model}</b> ile karşılaştırılacak bir ya da iki cihaz işaretleyin.</p></xf:if>
+	<xf:if is="$l is not empty">
+	<form action="{{ link('cihaz-karsilastir') }}" method="get"><xf:if is="$sec"><input type="hidden" name="c[]" value="{$sec.urun_id}" /></xf:if>
+		<ul class="tbu-w"><xf:foreach loop="$l" value="$u"><li><a href="{{ link('threads', {'thread_id': $u.thread_id, 'title': $u.title}) }}">{$u.cizim|raw}<b>{$u.model}</b></a><span class="tbu-y">{$u.kisa.0.1} · {$u.kisa.1.1} · {$u.kisa.2.1}</span><strong>{{ $u.stok ? number($u.fiyat) . ' TL' : 'Stokta yok' }}</strong><xf:if is="!$sec OR $sec.urun_id != $u.urun_id"><label><input type="checkbox" name="c[]" value="{$u.urun_id}" /> Karşılaştır</label></xf:if></li></xf:foreach></ul>
+		<div class="tbu-p"><button type="submit" class="button button--primary">Seçilenleri karşılaştır</button><small>Aynı türden 2 ya da 3 cihaz seçin.</small></div></form>
+	<xf:else /><div class="blockMessage">Bu seçime uyan cihaz yok. Fiyatı ya da markayı değiştirin.</div></xf:if>
+</div>
+<xf:pagenav page="{$sayfa}" perpage="{$adet}" total="{$top}" link="cihazlar" params="{$suz}" wrapperclass="block-outer block-outer--after" /></div>
+]]></template>
+  <template type="public" title="tb_urun_kars" version_id="1010170" version_string="1.1.1"><![CDATA[<xf:title>{$ad} karşılaştırması: hangisi daha iyi?</xf:title>
+<xf:h1>{$ad} karşılaştırması</xf:h1>
+<xf:description>{$ad} yan yana: ekran, işlemci, bellek, batarya ve güncel Türkiye fiyatları tek tabloda.</xf:description>
+<xf:macro id="metadata_macros::canonical_url" arg-canonicalUrl="{$adres}" />
+<xf:if is="!$dizin"><xf:head option="metaNoindex"><meta name="robots" content="noindex" /></xf:head></xf:if>
+<xf:breadcrumb href="{{ link('cihazlar') }}">Cihazlar</xf:breadcrumb>
+<xf:css src="tb_urun.less" />
+<div class="block tbu-l"><div class="block-container">
+	<xf:if is="$ozet is not empty"><h2 class="block-header">Kısaca farklar</h2><ul class="tbu-x"><xf:foreach loop="$ozet" value="$o"><li><b>{$o.kim}</b> {$o.ne}: {$o.sayi}</li></xf:foreach></ul></xf:if>
+	<div class="tbu-i" tabindex="0"><table style="--n:{{ count($l) }}"><caption class="u-srOnly">{$ad} özellikleri</caption><thead><tr><th scope="col">Özellik</th><xf:foreach loop="$l" value="$u"><th scope="col"><a href="{{ link('threads', {'thread_id': $u.thread_id, 'title': $u.title}) }}">{$u.cizim|raw}{$u.model}</a></th></xf:foreach></tr></thead>
+	<tbody><tr class="tbu-e"><th scope="row">Fiyat</th><xf:foreach loop="$l" key="$i" value="$u"><td class="{{ $iyi.{$i} ? 'is-iyi' : '' }}"><b>{{ $u.stok ? number($u.fiyat) . ' TL' : 'Stokta yok' }}</b></td></xf:foreach></tr></tbody>
+	<xf:foreach loop="$t" key="$g" value="$r"><tbody><tr class="tbu-a"><th colspan="{{ count($l) + 1 }}" scope="colgroup">{$g}</th></tr><xf:foreach loop="$r" value="$x"><tr><th scope="row">{$x.ad}</th><xf:foreach loop="$x.h" value="$h"><td class="{{ $h.iyi ? 'is-iyi' : '' }}">{$h.yazi}</td></xf:foreach></tr></xf:foreach></tbody></xf:foreach></table></div>
+	<p class="tbu-n">Yeşil hücre, o satırda daha iyi değeri gösterir. Fiyatlar mağazadan günde bir yenilenir.</p>
+	<xf:if is="$secenek is not empty"><form class="tbu-q" action="{{ link('cihaz-karsilastir') }}" method="get"><xf:foreach loop="$l" value="$u"><input type="hidden" name="c[]" value="{$u.urun_id}" /></xf:foreach><label>Üçüncü cihaz ekle<select name="c[]" class="input"><xf:foreach loop="$secenek" value="$u"><option value="{$u.urun_id}">{$u.model}</option></xf:foreach></select></label><button type="submit" class="button button--primary">Ekle</button></form></xf:if>
+</div></div>
+]]></template>
+</templates>

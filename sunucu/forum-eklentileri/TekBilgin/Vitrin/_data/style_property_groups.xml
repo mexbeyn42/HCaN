@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style_property_groups>
+  <style_property_group group_name="tbVitrin" title="Tek Bilgin: Vitrin" description="Ana sayfadaki sekmeli konu listesi: yeni konular, yeni mesajlar, gündem, öne çıkanlar, cevap bekleyenler, üyeler ve daha fazlası. Her sekmenin bölümü, ön eki, günü ve kimlere çıkacağı ayrı ayarlanır." display_order="5"/>
+</style_property_groups>

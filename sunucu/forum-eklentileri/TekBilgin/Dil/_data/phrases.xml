@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<phrases>
+  <phrase title="option_group.tbDil" version_id="1020370" version_string="1.2.3"><![CDATA[Tek Dil]]></phrase>
+  <phrase title="option_group_description.tbDil" version_id="1020370" version_string="1.2.3"><![CDATA[Her konunun üstünde Türkçe ve English sekmesi. İngilizcesi konu açılınca ücretsiz yapay zekâ servisleriyle çevrilir, kaydedilir ve hazır gelir. Konu Botu'na girilen anahtarları kullanır.]]></phrase>
+  <phrase title="option.tbDlModel" version_id="1020370" version_string="1.2.3"><![CDATA[Çeviri modelleri]]></phrase>
+  <phrase title="option_explain.tbDlModel" version_id="1020370" version_string="1.2.3"><![CDATA[Virgülle ayrılır. Biri dolunca kalan satırlar sıradakine geçer; hepsi ücretsizdir. OpenRouter modeli :free ile bitmelidir.]]></phrase>
+  <phrase title="option.tbDlOto" version_id="1020370" version_string="1.2.3"><![CDATA[Yurt dışından gelene İngilizce açılsın]]></phrase>
+  <phrase title="option_explain.tbDlOto" version_id="1020370" version_string="1.2.3"><![CDATA[Türkiye, Kıbrıs, Azerbaycan, Kazakistan, Kırgızistan, Özbekistan ve Türkmenistan ile cihaz dili Türkçe olanlarda Türkçe açılır. Botlara her zaman Türkçe gösterilir. Ziyaretçinin seçtiği dil hatırlanır.]]></phrase>
+  <phrase title="option.tbDlGunluk" version_id="1020370" version_string="1.2.3"><![CDATA[Günde en çok kaç konu çevrilsin]]></phrase>
+  <phrase title="option_explain.tbDlGunluk" version_id="1020370" version_string="1.2.3"><![CDATA[Hazır çeviriler bu sınıra girmez.]]></phrase>
+  <phrase title="option.tbDlOnce" version_id="1020370" version_string="1.2.3"><![CDATA[Saatte kaç konu önceden hazırlansın]]></phrase>
+  <phrase title="option_explain.tbDlOnce" version_id="1020370" version_string="1.2.3"><![CDATA[En çok okunan konulardan başlanır. Yeni ve düzenlenen konular ayrıca hemen hazırlanır. 0 yazılırsa yalnız istenen konular çevrilir.]]></phrase>
+  <phrase title="option.tbLisansDil" version_id="1020370" version_string="1.2.3"><![CDATA[Lisans anahtarı]]></phrase>
+  <phrase title="option_explain.tbLisansDil" version_id="1020370" version_string="1.2.3"><![CDATA[Bu ürün için size verilen, alan adınıza özel anahtardır. Boşsa ya da yanlışsa eklentinin özellikleri kapalı kalır. Yardım için satıcınıza yazın.]]></phrase>
+  <phrase title="cron_entry.tbDil" version_id="1020370" version_string="1.2.3"><![CDATA[Tek Dil: önden çeviri]]></phrase>
+</phrases>

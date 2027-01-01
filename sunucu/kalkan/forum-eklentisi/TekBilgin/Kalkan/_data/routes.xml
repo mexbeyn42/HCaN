@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="admin" route_prefix="tb-kalkan" controller="TekBilgin\Kalkan:Kalkan"/>
+  <route route_type="admin" route_prefix="tb-reklam" controller="TekBilgin\Kalkan:Reklam"/>
+  <route route_type="public" route_prefix="tb-bildirim" controller="TekBilgin\Kalkan:Bildirim"/>
+</routes>

@@ -1,0 +1,211 @@
+## s10-biyol-1fc8pry
+Canlılar büyümek, hareket etmek, madde taşımak ve onarım yapmak için sürekli enerji harcar. Hücrede gerçekleşen kimyasal tepkimelerin tümüne **metabolizma** denir. Metabolizma iki yönlüdür:
+- **Anabolizma (yapım):** Küçük moleküllerden büyük moleküller yapılır, enerji harcanır. Protein sentezi ve fotosentez örnektir.
+- **Katabolizma (yıkım):** Büyük moleküller küçük moleküllere parçalanır. Hücresel solunum bu gruptadır ve açığa çıkan enerjinin bir bölümü ATP'de tutulur.
+Hücrenin doğrudan kullandığı enerji molekülü **ATP**'dir (adenozin trifosfat). ATP'nin yapısında adenin bazı, beş karbonlu riboz şekeri ve üç fosfat grubu vardır. Adenin ile riboz birlikte **adenozin** adını alır.
+ATP'nin su ile parçalanıp ADP ve fosfata dönüşmesine **hidroliz** denir ve enerji açığa çıkar. ADP'ye fosfat eklenerek yeniden ATP yapılmasına **fosforilasyon** denir ve enerji gerekir. Hücre ATP'yi depolamaz; sürekli üretip harcar. ATP hücre zarından geçemeyecek kadar büyük ve yüklü olduğu için her hücre kendi ATP'sini üretir.
+Fosforilasyon türleri: **substrat düzeyinde** (bütün canlılarda), **oksidatif** (elektron taşıma sistemiyle, oksijenli solunumda) ve **fotofosforilasyon** (ışık enerjisiyle, fotosentezde).
+Örnek 1: Ağırlık kaldıran sporcunun kas hücrelerinde ATP hızla hidroliz edilir. Boşalan ATP, solunumla yeniden yapılır; soluğunun hızlanması bundandır.
+Örnek 2: Büyüyen bir çocukta anabolizma, uzun süre aç kalan birinde katabolizma daha baskındır.
+Örnek 3: Bitki hücresi fotosentezde ürettiği ATP'yi besin yapımında kullanır; büyüme gibi öteki işler için gereken ATP'yi solunumla sağlar. Yani bitkiler de solunum yapar.
+Sık yapılan yanlış: Glikozun hücrede doğrudan enerji kaynağı olarak harcandığını sanmak. Glikozdaki enerji önce ATP'ye aktarılır, işlerde ATP kullanılır.
+- Metabolizma, anabolizma ve katabolizmanın tümüdür.
+- ATP; adenin, riboz ve üç fosfattan oluşur.
+- Hidrolizde enerji açığa çıkar, fosforilasyonda harcanır.
+- Her hücre kendi ATP'sini üretir.
+! ATP'yi şarj edilebilir pile benzet: hidroliz boşalma, fosforilasyon şarj olmadır.
+* Bir günde yaptığın beş etkinliği yaz ve her birinde ATP'nin hangi işte kullanıldığını tahmin et.
+e Anabolizma=Yapım tepkimeleri; Katabolizma=Yıkım tepkimeleri; Fosforilasyon=ADP'ye fosfat eklenmesi; Adenozin=Adenin ve riboz
+b ATP'nin yapısındaki beş karbonlu şeker ___ şekeridir. | riboz
+b ATP'nin yapısında ___ tane fosfat grubu bulunur. | üç
+d Protein sentezi anabolik bir olaydır. | D
+d Bitkiler fotosentez yaptığı için solunum yapmaz. | Y
+? ATP'nin ADP ve fosfata dönüşmesi hangi olaydır? | Hidroliz | Fosforilasyon | Fotosentez | Anabolizma = Su ile parçalanma hidrolizdir ve enerji açığa çıkar.
+? Hangisi katabolik olaydır? | Hücresel solunum | Protein sentezi | Fotosentez | DNA eşlenmesi = Glikoz parçalanır.
+? Her hücrenin kendi ATP'sini üretmesinin nedeni hangisidir? | ATP'nin hücre zarından geçememesi | ATP'nin çok uzun süre depolanması | ATP'nin yalnız kasta bulunması | ATP'nin besinle alınması = Molekül büyük ve yüklüdür.
+? Işık enerjisiyle ATP üretilmesine ne denir? | Fotofosforilasyon | Oksidatif fosforilasyon | Hidroliz | Katabolizma = Fotosentez sırasında gerçekleşir.
+? Bütün canlılarda ortak olan fosforilasyon türü hangisidir? | Substrat düzeyinde | Fotofosforilasyon | Oksidatif | Işığa bağlı = Glikoliz bütün canlılarda gerçekleşir.
+? Adenin ve ribozdan oluşan yapıya ne denir? | Adenozin | ADP | Nükleik asit | Fosfat = Adenozine fosfat eklendikçe AMP, ADP ve ATP oluşur.
+? ATP için hangisi yanlıştır? | Hücrede uzun süre depolanır | Yapısında adenin bulunur | Hidrolizinde enerji açığa çıkar | Üç fosfat içerir = ATP depolanmaz, sürekli üretilip harcanır.
+## s10-cogra-5tf82f
+**Coğrafi bakış**, bir olayı ya da yeri coğrafyanın sorularıyla incelemektir: Nerede? Neden orada? Nasıl dağılmış? İnsan ve doğa birbirini nasıl etkilemiş? Zamanla nasıl değişmiş?
+Coğrafya doğal ortamı ve insan etkinliklerini birlikte ele alır. Çalışmalarında temel ilkelerden yararlanır:
+- **Dağılış ilkesi:** Olayın yeryüzünde nerelere yayıldığına bakar.
+- **Nedensellik (sebep-sonuç) ilkesi:** Olayın nedenini araştırır.
+- **Karşılıklı ilgi (bağlantı) ilkesi:** Olayın öteki doğal ve beşerî olaylarla ilişkisini kurar.
+Coğrafi bakış **mekânsal düşünme** ister. **Konum**, bir yerin yeryüzündeki yeridir. **Mutlak konum** enlem ve boylamla, **göreceli konum** çevresindeki yerlere göre belirtilir. **Ölçek**, incelemenin yerel, bölgesel ya da küresel yapılmasıdır; aynı olay farklı ölçeklerde farklı görünebilir.
+Çalışma adımları genellikle şöyledir: coğrafi soru sormak, veri toplamak, veriyi harita, tablo ve grafikle düzenlemek, çözümlemek, sonuca ulaşmak.
+Örnek 1: Çay Türkiye'de Doğu Karadeniz kıyısında yoğunlaşır. "Nerede yetişiyor?" sorusu dağılışı, "Neden orada?" sorusu nedenselliği verir: her mevsim yağış, yüksek nem ve ılıman kış. Yamaçların dikliğinin toplama yöntemini ve yerleşmeyi etkilemesi ise bağlantıdır.
+Örnek 2: Bir ilçede sel sık yaşanıyor. Yalnız yağışa bakan kişi eksik sonuca ulaşır. Coğrafi bakış; eğimi, bitki örtüsünün azalmasını, dere yatağındaki yapılaşmayı da hesaba katar.
+Örnek 3: "Konya Ankara'nın güneyindedir." göreceli, "39° Kuzey, 32° Doğu" ise mutlak konum bilgisidir.
+Sık yapılan yanlış: Coğrafyayı yer adı ezberi sanmak. Yer adları başlangıçtır; asıl iş, dağılışı ve nedenlerini açıklamaktır.
+- Coğrafi bakış nerede ve neden orada sorularıyla başlar.
+- Üç ilke: dağılış, nedensellik, bağlantı.
+- Mutlak konum enlem ve boylamla verilir.
+- Ölçek değişince olayın görünümü de değişir.
+! Soruda "nerelerde görülür" varsa dağılış, "neden" varsa nedensellik, "neyi etkiler" varsa bağlantı ilkesidir.
+* Mahallende bir iş yeri türü seç (fırın, eczane). Nerelerde toplandığını kabaca haritala ve nedenini yaz.
+e Dağılış ilkesi=Nerelerde görülür?; Nedensellik ilkesi=Neden orada?; Mutlak konum=Enlem ve boylam; Göreceli konum=Çevresindeki yerlere göre
+b Bir yerin enlem ve boylamla belirtilen konumuna ___ konum denir. | mutlak
+d Coğrafya yalnız doğal ortamı inceler. | Y
+d Aynı olay farklı ölçeklerde farklı görünebilir. | D
+? "Zeytin, Türkiye'de en çok Ege ve Akdeniz kıyılarında yetişir." cümlesi hangi ilkeyle ilgilidir? | Dağılış | Nedensellik | Ölçek | Görecelilik = Nerelerde yetiştiği belirtilmiştir.
+? "Zeytinin buralarda yetişmesi ılıman kışlara bağlıdır." cümlesi hangi ilkeyle ilgilidir? | Nedensellik | Dağılış | Mutlak konum | Kronoloji = Dağılışın nedeni açıklanmıştır.
+? Hangisi göreceli konum bilgisidir? | Limana yakın olması | 41° kuzey enleminde olması | 29° doğu boylamında olması | 36° enleminden geçmesi = Çevresindeki bir yere göre belirtilmiştir.
+? Sel olayını eğim, bitki örtüsü ve yapılaşmayla birlikte incelemek hangi ilkeyi yansıtır? | Bağlantı | Dağılış | Ezber | Sayım = Olay öteki olaylarla ilişkilendirilmiştir.
+? Coğrafi araştırmanın ilk adımı genellikle hangisidir? | Coğrafi soru sormak | Sonuç yazmak | Grafik çizmek | Sunum yapmak = Soru, toplanacak veriyi belirler.
+? Bir göçün tek köyde değil bütün ülkede incelenmesi neyin değiştiğini gösterir? | Ölçeğin | Enlemin | İklimin | Yükseltinin = Yerel ölçekten ülke ölçeğine geçilmiştir.
+? Verinin mekânsal dağılışını göstermek için en uygun araç hangisidir? | Harita | Sözlük | Zaman çizelgesi | Şiir = Harita, olayın nerede olduğunu gösterir.
+## s10-din-1v7p2e1
+**Bilgi**, insanın düşünme, araştırma ve gözlemle edindiği anlamlı birikimdir. İslam bilgiye büyük değer verir. İlk inen ayetler "Oku!" emriyle başlar (Alak suresi, 1-5). Zümer suresinin 9. ayetinde "Hiç bilenlerle bilmeyenler bir olur mu?" diye sorulur.
+İslam kelamına göre insanın bilgi edinme yolları üçtür:
+- **Selim akıl:** Önyargı ve yanlış etkilerden uzak, sağlıklı düşünen akıldır. Verilerden sonuç çıkarır, karşılaştırır, yargıya varır.
+- **Salim duyular:** Sağlam çalışan görme, işitme, koklama, tatma ve dokunma duyularıdır. Dış dünyayla ilgili bilgi verir.
+- **Sadık haber (doğru haber):** İkiye ayrılır. **Vahiy**, Allah'ın peygamberlerine bildirdikleridir. **Mütevatir haber** ise yalan üzerinde birleşmesi düşünülemeyecek kadar kalabalık bir topluluğun aktardığı haberdir.
+Rüya, sezgi ve ilham kişisel deneyimlerdir. Herkes için bağlayıcı, kesin bir bilgi kaynağı sayılmaz.
+Bu yollar birbirini tamamlar. Duyular veri sağlar, akıl bunu değerlendirir. Vahiy ise ahiret gibi duyularla ve deneyle ulaşılamayan konularda bilgi verir.
+Kur'an, doğruluğu araştırılmamış habere uymamayı da öğütler: "Bilmediğin şeyin ardına düşme." (İsrâ suresi, 36). Hucurât suresinin 6. ayeti, bir haber geldiğinde onun araştırılmasını ister.
+Örnek 1: Gökyüzünde duman gören kişi (duyu) orada ateş yandığı sonucunu çıkarır (akıl).
+Örnek 2: Hiç gitmediğimiz bir kıtanın varlığını biliriz; çünkü bu, sayısız kişinin aktardığı mütevatir bir haberdir.
+Örnek 3: Sosyal medyada görülen bir iddiayı kaynağına bakmadan paylaşmamak, Hucurât suresindeki öğüdün bugünkü uygulamasıdır.
+Sık yapılan yanlış: Akıl ile vahyi birbirine rakip görmek. İslam düşüncesinde vahyi anlayacak olan da akıldır.
+- Bilgi yolları selim akıl, salim duyular ve sadık haberdir.
+- Sadık haber, vahiy ve mütevatir haberden oluşur.
+- Rüya ve ilham herkesi bağlamaz.
+- Haber, doğruluğu araştırılarak kabul edilir.
+! "Selim" akıl için, "salim" duyular için, "sadık" haber için kullanılır.
+* Bugün duyduğun bir haberi seç; doğruluğunu iki ayrı güvenilir kaynaktan araştırıp sonucu yaz.
+e Selim akıl=Önyargısız düşünme; Salim duyular=Sağlam çalışan duyular; Mütevatir haber=Kalabalığın aktardığı haber; Vahiy=Peygamberlere bildirilen
+b Allah'ın peygamberlerine bildirdiklerine ___ denir. | vahiy
+d İslam'a göre rüya herkes için bağlayıcı bir bilgi kaynağıdır. | Y
+d İlk inen ayetler "Oku!" emriyle başlar. | D
+? Hangisi İslam'daki bilgi yollarından biri değildir? | Tahmin | Selim akıl | Salim duyular | Sadık haber = Üç yol akıl, duyular ve doğru haberdir.
+? Yalan üzerinde birleşmesi düşünülemeyecek kalabalığın aktardığı haber hangisidir? | Mütevatir haber | İlham | Rüya | Söylenti = Sadık haberin bir türüdür.
+? Dumanı görüp ateş olduğu sonucuna varan kişi hangi iki yolu kullanmıştır? | Duyu ve akıl | Rüya ve ilham | Vahiy ve rüya | Vahiy ve haber = Görmüş ve sonuç çıkarmıştır.
+? Ahiretle ilgili ayrıntılı bilgi hangi yolla edinilir? | Vahiy | Koklama | Deney | Ölçme = Bu konu duyularla incelenemez.
+? Hucurât suresinin 6. ayeti haberle ilgili neyi öğütler? | Araştırılmasını | Hemen yayılmasını | Gizlenmesini | Unutulmasını = Doğruluğu denetlenmeden davranılmamalıdır.
+? "Selim akıl" ne demektir? | Önyargılardan uzak, sağlıklı düşünen akıl | Çok hızlı hesap yapan akıl | Yalnız ezberleyen akıl | Duygularla karar veren akıl = Selim, sağlam ve kusursuz demektir.
+? İslam düşüncesinde akıl ile vahiy ilişkisi nasıldır? | Birbirini tamamlar | Birbirini dışlar | Hiç ilgisi yoktur | Akıl gereksizdir = Vahiy akılla anlaşılır.
+## s10-edebi-1clc3jo
+Türk edebiyatı, çok geniş bir coğrafyada ve uzun bir zamanda gelişmiştir. Bu birikimi incelemek için dönemlere ayrılır. Ayrımda **din değişikliği, dil ve coğrafya değişikliği, kültürel farklılaşma, dil anlayışı, sanat anlayışı ve ortak dünya görüşü** ölçüt alınır.
+Genel sınıflandırma üç ana dönemden oluşur:
+**1. İslamiyet Öncesi Türk Edebiyatı:** Sözlü ve yazılı dönem diye ikiye ayrılır. Sözlü dönemin ürünleri koşuk, sagu, sav ve destandır. Yazılı dönemin en önemli örnekleri Orhun Yazıtları (8. yüzyıl) ve Uygur metinleridir.
+**2. İslamiyet Etkisindeki Türk Edebiyatı:** Türklerin 10. yüzyıldan başlayarak kitleler hâlinde İslamiyet'i kabul etmesiyle doğdu. **Geçiş dönemi** eserleri Kutadgu Bilig, Divanü Lugati't-Türk, Atebetü'l-Hakayık ve Divan-ı Hikmet'tir. Ardından **halk edebiyatı** ve **divan edebiyatı** iki ayrı kolda gelişti.
+**3. Batı Etkisindeki Türk Edebiyatı:** 1839 Tanzimat Fermanı'yla başlayan yenileşmenin edebiyattaki sonucudur. Edebî başlangıcı 1860'ta yayımlanan **Tercüman-ı Ahval** gazetesi sayılır. Kolları: Tanzimat, Servetifünun, Fecriati, Millî Edebiyat ve Cumhuriyet Dönemi.
+Örnek 1: Kutadgu Bilig'de hem beyit ve aruz hem de Türk devlet geleneği görülür. İki kültürün izini birlikte taşıdığı için geçiş dönemi eseridir.
+Örnek 2: "Koşuk" İslamiyet öncesinde aşk ve doğa şiiridir. Halk edebiyatında onun yerini koşma alır. Dönem değişse de gelenek sürmüştür.
+Örnek 3: Roman, tiyatro, makale gibi türler bize Batı etkisindeki dönemde geldi. Bir metin modern anlamda romansa Tanzimat'tan önceye ait olamaz.
+Sık yapılan yanlış: Dönemlerin kesin bir tarihte bitip ötekinin başladığını sanmak. Değişim yavaştır; dönemler bir süre iç içe yaşar.
+- Üç ana dönem: İslamiyet öncesi, İslamiyet etkisinde, Batı etkisinde.
+- En önemli ölçütler din, dil ve kültür değişimidir.
+- Batı etkisindeki edebiyat 1860'ta Tercüman-ı Ahval ile başlatılır.
+- Halk ve divan edebiyatı aynı ana dönemin iki koludur.
+! Eserdeki ipuçlarına bak: aruz ve beyit İslami dönemi, gazete ve roman Batı etkisini, kopuz ve destan İslamiyet öncesini düşündürür.
+* Bir zaman şeridi çiz; üç ana dönemi, başlangıç olaylarını ve birer eseri işaretle.
+e Orhun Yazıtları=İslamiyet öncesi; Kutadgu Bilig=Geçiş dönemi; Tercüman-ı Ahval=Batı etkisi; Sagu=Sözlü dönem ağıtı
+b Batı etkisindeki Türk edebiyatının başlangıcı sayılan Tercüman-ı Ahval bir ___ idi. | gazete
+d Halk edebiyatı ile divan edebiyatı aynı ana dönemde gelişmiştir. | D
+d Koşuk, Batı etkisindeki dönemde ortaya çıkmıştır. | Y
+? Hangisi Türk edebiyatını dönemlere ayırmada ölçüt değildir? | Yazarların yaşı | Din değişikliği | Dil anlayışı | Kültürel farklılaşma = Ölçütler toplumsal ve kültürel değişimlerdir.
+? Hangisi geçiş dönemi eseridir? | Divanü Lugati't-Türk | Orhun Yazıtları | Tercüman-ı Ahval | Ergenekon Destanı = 11. yüzyılda yazılmıştır.
+? Hangisi İslamiyet öncesi sözlü dönem ürünüdür? | Sagu | Gazel | Roman | Makale = Sagu, ölen kişinin ardından söylenen şiirdir.
+? Servetifünun hangi ana dönemin içindedir? | Batı etkisindeki | İslamiyet öncesi | Geçiş | Sözlü = Tanzimat'tan sonra gelen koldur.
+? Türk edebiyatının ikinci ana döneminin doğmasındaki temel etken nedir? | İslamiyet'in kabulü | Matbaanın gelişi | Tanzimat Fermanı | Cumhuriyet'in ilanı = Din değişikliği dili ve sanatı da etkiledi.
+? Bir dergide "Halkın ağıtlarını kopuz eşliğinde söyleyen ozanlar" anlatılıyor. Hangi dönem işaret edilmektedir? | İslamiyet öncesi | Servetifünun | Tanzimat | Fecriati = Ozan ve kopuz sözlü dönemin ögeleridir.
+? Dönemler için hangisi doğrudur? | Geçişler yavaş gerçekleşir | Bir günde değişir | Aralarında hiç bağ yoktur | Yalnız savaşlara göre belirlenir = Eski ve yeni bir süre birlikte yaşar.
+## s10-kimya-nq2vr3
+Maddelerin özelliklerini yitirip yeni maddelere dönüşmesine **kimyasal tepkime** denir. Tepkimeye girenlere **girenler (reaktifler)**, oluşanlara **ürünler** denir. Tepkime denklemi okla yazılır: girenler → ürünler.
+Tepkimelerde atomlar yok olmaz, yoktan var olmaz; yalnız aralarındaki bağlar değişir. Bu nedenle:
+- **Korunur:** Toplam kütle, atom türü ve sayısı, toplam yük, toplam proton ve elektron sayısı.
+- **Değişebilir:** Molekül sayısı, mol sayısı, hacim, fiziksel hâl, renk.
+Fiziksel hâller (k) katı, (s) sıvı, (g) gaz ve (suda) biçiminde gösterilir.
+**Denkleştirme**, iki taraftaki atom sayılarını eşitlemektir. Bunun için formüllerin **önüne** katsayı yazılır; formüldeki alt indisler asla değiştirilmez. Kolay yol şudur: önce en karmaşık bileşiğin katsayısını 1 al, sonra metal ve ametalleri, ardından hidrojeni, en son oksijeni eşitle. Kesirli katsayı çıkarsa hepsini payda ile çarp.
+Örnek 1: H₂ + O₂ → H₂O. Sağda oksijen 1, solda 2'dir. Suya 2 yazılır, hidrojen de 4 olur; H₂'ye 2 yazılır: 2H₂ + O₂ → 2H₂O.
+Örnek 2: C₃H₈ + O₂ → CO₂ + H₂O. Karbon için 3CO₂, hidrojen için 4H₂O yazılır. Sağda oksijen 6 + 4, yani 10'dur; solda 5O₂ olur: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.
+Örnek 3: 12 gram karbon 32 gram oksijenle artansız tepkimeye girerse kütle korunduğu için 44 gram CO₂ oluşur.
+Tepkimenin gerçekleştiğini gaz çıkışı, çökelek oluşumu, renk değişimi, ısı ve ışık değişimi düşündürür. Bunlar kesin kanıt değildir; örneğin kaynama da gaz kabarcığı oluşturur ama fizikseldir.
+Sık yapılan yanlış: Denkleştirirken H₂O'yu H₂O₂ yapmak. İndis değişirse madde değişir; H₂O₂ su değil, hidrojen peroksittir.
+- Tepkimede atom sayısı ve toplam kütle korunur.
+- Molekül sayısı korunmak zorunda değildir.
+- Denkleştirmede yalnız katsayı değişir.
+- Yanma tepkimelerinde oksijen en son eşitlenir.
+! Bitince her elementi iki tarafta tek tek say; denetim birkaç saniye sürer.
+* CH₄ + O₂ → CO₂ + H₂O denklemini denkleştir ve atomları renkli noktalarla çizerek göster.
+e 2H₂O içindeki hidrojen atomu sayısı=4; 3CO₂ içindeki oksijen atomu sayısı=6; Girenler=Reaktifler; Çökelek=Suda çözünmeyen katı
+b N₂ + 3H₂ → ___NH₃ denkleminde boşluğa gelen katsayı budur. | 2
+d Kimyasal tepkimelerde toplam kütle korunur. | D
+d Denkleştirme yaparken formüldeki alt indisler değiştirilir. | Y
+? Kimyasal tepkimede hangisi her zaman korunur? | Atom sayısı | Molekül sayısı | Hacim | Renk = Atomlar yalnız yeniden düzenlenir.
+? CH₄ + 2O₂ → CO₂ + xH₂O denkleminde x kaçtır? | 2 | 1 | 4 | 3 = Soldaki 4 hidrojen, 2 su molekülüyle eşitlenir.
+? Al + O₂ → Al₂O₃ denklemi en küçük tam sayılarla denkleştirilirse Al'nin katsayısı kaç olur? | 4 | 2 | 3 | 1 = 4Al + 3O₂ → 2Al₂O₃.
+? 10 gram X ile 16 gram Y artansız tepkimeye girip yalnız Z oluşturuyor. Z kaç gramdır? | 26 | 6 | 16 | 160 = Kütle korunur: 10 + 16.
+? Hangisi kimyasal tepkimedir? | Kâğıdın yanması | Şekerin suda çözünmesi | Suyun donması | Naftalinin süblimleşmesi = Yeni maddeler oluşur.
+? C₂H₄ + 3O₂ → 2X + 2H₂O denkleminde X hangi maddedir? | CO₂ | CO | C | CH₄ = 2 karbon ve 4 oksijen kalır.
+? İki çözelti karıştırılınca dipte katı oluşması neyi düşündürür? | Çökelme tepkimesini | Erimeyi | Buharlaşmayı | Süzmeyi = Suda çözünmeyen yeni bir madde oluşmuştur.
+## s10-matem-7ufkho
+Bir dik üçgende dar açıya göre kenarlar ad alır. Dik açının karşısı **hipotenüs**, açının karşısındaki dik kenar **karşı kenar**, açıya komşu dik kenar **komşu kenardır**.
+Dar bir A açısı için trigonometrik oranlar:
+- sin A: karşı ÷ hipotenüs
+- cos A: komşu ÷ hipotenüs
+- tan A: karşı ÷ komşu
+- cot A: komşu ÷ karşı
+Bu oranlar üçgenin büyüklüğüne değil, yalnız açının ölçüsüne bağlıdır; çünkü aynı açıya sahip dik üçgenler benzerdir. Dar açılarda sin ve cos 0 ile 1 arasındadır.
+Temel **özdeşlikler**:
+- sin²A + cos²A toplamı 1'dir. (Pisagor bağıntısından gelir.)
+- tan A, sin A'nın cos A'ya bölümüdür; cot A, cos A'nın sin A'ya bölümüdür.
+- tan A ile cot A'nın çarpımı 1'dir.
+- Toplamı 90° olan açılardan birinin sinüsü ötekinin kosinüsüne eşittir: sin 20° ile cos 70° eşittir.
+Özel açılar: sin 30° 1/2, cos 30° √3/2, tan 45° 1, sin 60° √3/2, tan 60° √3 değerindedir.
+Örnek 1: Dik kenarları 5 ve 12 olan üçgende hipotenüs 13'tür. 5'in karşısındaki A açısı için sin A 5/13, cos A 12/13, tan A 5/12 olur.
+Örnek 2: A dar açı ve sin A 3/5 ise cos²A, 1 - 9/25 işleminden 16/25 bulunur. Dar açıda kosinüs pozitif olduğu için cos A 4/5, tan A 3/4'tür.
+Örnek 3: 10 metrelik merdiven yerle 60° açı yaparak duvara dayanıyor. Ulaştığı yükseklik 10 · sin 60°, yani 5√3 metredir (yaklaşık 8,66 m).
+Sık yapılan yanlış: sin²A yazımını sin(A²) sanmak. sin²A, sin A'nın karesidir.
+- sin A karşı/hipotenüs, cos A komşu/hipotenüstür.
+- sin²A + cos²A her açı için 1 eder.
+- Toplamı 90° olan açılarda sin ile cos yer değiştirir.
+- Dar açılarda sin ve cos 1'den küçüktür.
+! Bir oran verilmişse hemen dik üçgen çiz, iki kenarı yaz, üçüncüyü Pisagor'la bul.
+* Bir ağacın ya da direğin gölgesini ve gölgenin ucundan tepesine bakış açısını ölç; tanjantla boyunu hesapla.
+e sin 30°=1/2; tan 45°=1; tan 60°=√3; cos 30°=√3/2
+b Bir dar açının tanjantı ile kotanjantının çarpımı ___ eder. | 1
+b sin 35° değeri, cos ___° değerine eşittir. | 55
+d Bir açının sinüsü, üçgen büyütülünce büyür. | Y
+d Dar bir açının kosinüsü 1'den küçüktür. | D
+? Dik kenarları 6 ve 8 olan üçgende 6'nın karşısındaki açının sinüsü kaçtır? | 3/5 | 4/5 | 3/4 | 4/3 = Hipotenüs 10'dur, 6/10 sadeleşir.
+? A dar açı ve cos A 5/13 ise tan A kaçtır? | 12/5 | 5/12 | 12/13 | 13/5 = Karşı kenar 12, komşu kenar 5'tir.
+? sin²25° + cos²25° işleminin sonucu kaçtır? | 1 | 0 | 25 | 2 = Temel özdeşliktir.
+? sin 40° hangisine eşittir? | cos 50° | cos 40° | sin 50° | tan 50° = 40 + 50 toplamı 90 eder.
+? Boyu 20 m olan uçurtma ipi yerle 30° açı yapıyor. İp gergin ise uçurtmanın yerden yüksekliği kaç metredir? | 10 | 20 | 10√3 | 5 = 20 · sin 30° işlemi 10 eder.
+? A dar açı ve tan A 1 ise A kaç derecedir? | 45 | 30 | 60 | 90 = Karşı ve komşu kenarlar eşittir.
+? (1 - sin²A) ifadesi hangisine eşittir? | cos²A | tan²A | cos A | sin A = sin²A + cos²A toplamının 1 olmasından çıkar.
+? Hipotenüsü 12 olan 30°-60°-90° üçgeninde 60°'nin karşısındaki kenar kaçtır? | 6√3 | 6 | 12√3 | 4√3 = 12 · √3/2 işlemi 6√3 eder.
+## s10-tarih-1w6bv1h
+1040-1299 arasında Türkler Türkistan'dan İran'a, oradan Anadolu'ya yayıldı. Bu süreci birkaç büyük askerî mücadele belirledi.
+**Dandanakan Savaşı (1040):** Tuğrul ve Çağrı Beyler Gazneli Sultan Mesut'u yendi. **Büyük Selçuklu Devleti** resmen kuruldu, Gazneliler Horasan'ı yitirip Hindistan'a yöneldi.
+**Pasinler Savaşı (1048):** Büyük Selçuklular ile Bizans arasındaki ilk büyük savaştır. Selçuklular kazandı.
+**Malazgirt Savaşı (26 Ağustos 1071):** Sultan Alparslan, Bizans İmparatoru IV. Romanos Diogenes'i yendi ve esir aldı. Anadolu'nun kapıları Türklere açıldı. Ardından Anadolu'da Saltuklu, Danişmentli, Mengücekli, Artuklu gibi beylikler ve Türkiye Selçuklu Devleti kuruldu. Bu yenilgi Haçlı Seferleri'nin nedenlerinden biri oldu.
+**Katvan Savaşı (1141):** Sultan Sencer Karahitaylara yenildi. Büyük Selçuklu Devleti yıkılış sürecine girdi.
+**Miryokefalon Savaşı (1176):** Türkiye Selçuklu Sultanı II. Kılıç Arslan Bizans'ı yendi. Bizans'ın Anadolu'yu geri alma umudu sona erdi; Anadolu'nun Türk yurdu olduğu kesinleşti.
+**Yassıçemen Savaşı (1230):** I. Alaeddin Keykubad, Harzemşahları yendi. Ancak aradaki tampon devlet ortadan kalkınca Türkiye Selçukluları Moğollarla komşu oldu.
+**Kösedağ Savaşı (1243):** Türkiye Selçukluları Baycu Noyan komutasındaki Moğollara yenildi. Devlet Moğol baskısına girdi, siyasi birlik bozuldu ve ikinci beylikler dönemi başladı.
+Örnek 1: Malazgirt "yurt açan", Miryokefalon "yurt tutan" savaş diye anılır. İlki Anadolu'ya girişi, ikincisi kalıcılığı sağladı.
+Örnek 2: Yassıçemen kazanılmış bir savaştır ama sonucu olumsuzdur. Bir zaferin uzun vadede zarar getirebileceğini gösterir.
+Örnek 3: Dandanakan ile Katvan karşılaştırılırsa ilki Büyük Selçuklu'nun kuruluşunu, ikincisi yıkılış sürecini başlatır.
+Sık yapılan yanlış: Katvan'ı Türkiye Selçuklularının savaşı sanmak. Katvan'da savaşan Büyük Selçuklu Sultanı Sencer'dir.
+- Dandanakan 1040, Malazgirt 1071, Miryokefalon 1176, Kösedağ 1243.
+- Malazgirt Anadolu'nun kapılarını açtı.
+- Miryokefalon Anadolu'nun Türk yurdu olduğunu kesinleştirdi.
+- Kösedağ'dan sonra Moğol baskısı başladı.
+! Sırayı "kur - aç - tut - kaybet" diye hatırla: Dandanakan, Malazgirt, Miryokefalon, Kösedağ.
+* Yedi savaşı bir zaman şeridine diz; her birinin yanına taraflarını ve en önemli sonucunu yaz.
+e Dandanakan=1040; Malazgirt=1071; Katvan=1141; Miryokefalon=1176; Kösedağ=1243
+b Malazgirt Savaşı'nda Türk ordusunun başında Sultan ___ vardı. | Alparslan
+d Kösedağ Savaşı'nı Türkiye Selçukluları kazanmıştır. | Y
+d Dandanakan Savaşı ile Büyük Selçuklu Devleti resmen kurulmuştur. | D
+? Anadolu'nun Türk yurdu olduğunu kesinleştiren savaş hangisidir? | Miryokefalon | Katvan | Pasinler | Dandanakan = 1176'da Bizans'ın Anadolu'yu geri alma umudu bitti.
+? Büyük Selçuklu Devleti'nin yıkılış sürecini başlatan savaş hangisidir? | Katvan | Malazgirt | Yassıçemen | Miryokefalon = Sultan Sencer Karahitaylara yenildi.
+? Yassıçemen Savaşı'nın olumsuz sonucu hangisidir? | Moğollarla komşu olunması | Bizans'ın güçlenmesi | Horasan'ın yitirilmesi | Haçlı Seferleri'nin başlaması = Harzemşahlar tampon olmaktan çıktı.
+? Selçuklular ile Bizans arasındaki ilk büyük savaş hangisidir? | Pasinler | Malazgirt | Kösedağ | Katvan = 1048'de yapıldı.
+? Türkiye Selçuklu Devleti'nin Moğol baskısına girmesine yol açan savaş hangisidir? | Kösedağ | Miryokefalon | Pasinler | Dandanakan = 1243'te Moğollara yenildi.
+? Dandanakan'da yenilen devlet hangisidir? | Gazneliler | Bizans | Karahitaylar | Harzemşahlar = Sultan Mesut'un ordusu yenildi.
+? Hangisi Malazgirt Savaşı'nın sonuçlarından biridir? | Anadolu'da Türk beyliklerinin kurulması | Moğol baskısının başlaması | Gaznelilerin kurulması | Büyük Selçuklu'nun kurulması = Anadolu'nun kapıları Türklere açıldı.

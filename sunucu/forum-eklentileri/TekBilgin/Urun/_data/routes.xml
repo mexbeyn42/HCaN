@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<routes>
+  <route route_type="public" route_prefix="cihazlar" controller="TekBilgin\Urun:Urun" context="forums"/>
+  <route route_type="public" route_prefix="cihaz-karsilastir" format=":str&lt;cift&gt;/" controller="TekBilgin\Urun:Kars" context="forums"/>
+</routes>

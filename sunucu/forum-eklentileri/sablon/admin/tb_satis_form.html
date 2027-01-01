@@ -1,0 +1,17 @@
+<xf:title>{{ $s.isInsert() ? 'Satış ekle' : 'Düzenle: ' . $s.musteri }}</xf:title>
+<xf:form action="{{ link('tb-satis/save', $s) }}" class="block" ajax="true">
+	<div class="block-container">
+		<div class="block-body">
+			<xf:textboxrow name="musteri" value="{$s.musteri}" maxlength="80" label="Müşteri" required="true" />
+			<xf:textboxrow name="iletisim" value="{$s.iletisim}" maxlength="150" label="İletişim" explain="E-posta, telefon ya da üye adı. Yalnız siz görürsünüz." />
+			<xf:textboxrow name="alan" value="{$s.alan}" maxlength="150" dir="ltr" placeholder="ornek.com" label="Forumun alan adı" required="true" explain="Kod yalnız bu adreste çalışır." />
+			<xf:selectrow name="urun" value="{$s.urun}" label="Ürün"><xf:options source="$urunler" /></xf:selectrow>
+			<xf:numberboxrow name="gun" value="{$s.gun}" min="0" max="3650" units="gün" label="Süre" explain="0 yazarsanız süresizdir." />
+			<xf:textarearow name="kodlar" value="{$s.kodlar}" rows="4" dir="ltr" label="Lisans kodu" explain="Kod hazır değilse boş bırakın, sonra eklersiniz. Birden çok eklenti içeren pakette bütün kodları alt alta yapıştırın. Yanlış ya da eksik kod kaydedilmez." />
+			<xf:textarearow name="notu" value="{$s.notu}" rows="2" maxlength="500" label="Not" />
+			<xf:checkboxrow label=""><xf:option name="iptal" selected="{$s.iptal}" label="Satış iptal" hint="Yalnız kayıt içindir. Verilmiş kod müşteride çalışmayı sürdürür; bunun için süreli kod verin." /></xf:checkboxrow>
+		</div>
+		<xf:submitrow icon="save" />
+		<xf:if is="!$s.isInsert()"><div class="block-footer"><xf:button href="{{ link('tb-satis/delete', $s) }}" class="button--link" icon="delete" overlay="true">Sil</xf:button></div></xf:if>
+	</div>
+</xf:form>

@@ -1,0 +1,21 @@
+// Chrome tabanlı Blog, Forum ve Bilgin (Trusted Web Activity). Derleme: yap.sh
+// Sayfayı Chrome açar: oturum, kayıtlı şifre, reklam ve site bildirimleri Chrome'daki gibi çalışır; bildirim uygulamanın adı ve simgesiyle görünür.
+plugins { id "com.android.application" version "8.9.1" }
+android {
+    namespace "com.tkbilgin.chrome"
+    compileSdk 36
+    defaultConfig { minSdk 23; targetSdk 36; versionCode 20; versionName "2.2" }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    flavorDimensions = ["site"]
+    // kimlik, ad, açılan adres, bağlantıları uygulamada açılan yol
+    def tur = { f, k, a, u, y -> f.applicationId k; f.resValue "string", "ad", a; f.resValue "string", "adres", u; f.manifestPlaceholders = [ev: u.split("/")[2], yol: y] }
+    productFlavors {
+        blog { f -> tur(f, "com.tkbilgin.site", "Blog", "https://www.tkbilgin.com/", "/") }
+        forum { f -> tur(f, "com.tkbilgin.forum", "Forum", "https://www.tkbilgin.com/forum/", "/forum/") }
+        bilgin { f -> tur(f, "com.tkbilgin.okul", "Bilgin", "https://bilgin.tkbilgin.com/", "/") }
+    }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile("proguard-android-optimize.txt") } }
+    sourceSets { blog.res.srcDirs = ["../site/res"]; forum.res.srcDirs = ["../forum/res"]; bilgin.res.srcDirs = ["build/bilgin-res"] }
+    lint { checkReleaseBuilds false }
+}
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0" }
