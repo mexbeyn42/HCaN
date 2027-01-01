@@ -61,7 +61,7 @@ class EkranTest {
     @Test fun hakkinda() {
         ac("ayarlar"); k.onNode(hasScrollAction()).performScrollToNode(hasText("Sürüm", true)); k.waitForIdle(); k.onRoot().captureRoboImage("$kok/25-hakkinda.png"); k.onNodeWithText("HCaN").assertExists()
         val a = Shadows.shadowOf(ctx)
-        k.onNodeWithText("Gizlilik politikası").performClick(); assertEquals("https://www.tkbilgin.com/gizlilik-politikasi/", a.nextStartedActivity?.dataString)
+        k.onNodeWithText("www.tkbilgin.com/forum").performClick(); assertEquals("https://www.tkbilgin.com/forum/", a.nextStartedActivity?.dataString)
         k.onNodeWithText("can@tkbilgin.com").performClick(); assertTrue(a.nextStartedActivity.dataString!!.startsWith("mailto:can@tkbilgin.com?"))
     }
     @Test fun ad() = assertEquals(if (SatinAlma.MAGAZA) "TestTer" else "TestTer Premium", ctx.getString(R.string.app_name))
@@ -167,4 +167,22 @@ class EkranTest {
         assertEquals(1, a.size); assertEquals(android.app.AlarmManager.ELAPSED_REALTIME, a[0].type)
         DurumBileseni().onDisabled(ctx); assertEquals(0, Shadows.shadowOf(ctx.getSystemService(android.app.AlarmManager::class.java)).scheduledAlarms.size)
     }
+
+    /** Rehberdeki her satır çözülmeli, her bağlantı var olan bir ekrana gitmeli, öteki sürümün metni sızmamalı. */
+    @Test fun rehberMetni() = listOf("tr", "en").forEach { dil ->
+        Dil.sec(ctx, dil)
+        listOf("rehber", "gizlilik").forEach { ad -> val l = com.tkbilgin.rontgen.ekran.Rehber.oku(ctx, ad); assertTrue(l.size >= 6)
+            l.forEach { b -> assertTrue(b.ad, b.satirlar.isNotEmpty()); b.satirlar.forEach { assertTrue(it.yazi, it.yazi.isNotBlank() && '{' !in it.yazi && '}' !in it.yazi)
+                if (it.tur == '>') { val y = it.yazi.substringBefore('|'); assertTrue(y, y in listOf("ozet", "bilgi", "testler", "araclar", "ayarlar", "ikinciel", "bilgi/PIL") || Arac.entries.any { a -> "arac/${a.yol}" == y }) } } } }
+        assertEquals(!SatinAlma.MAGAZA, com.tkbilgin.rontgen.ekran.Rehber.oku(ctx, "rehber").flatMap { it.satirlar }.any { "APK" in it.yazi })
+    }
+    @Test fun rehber() {
+        ac("rehber", "26-rehber"); k.onNodeWithText("İkinci el telefon kontrolü").performScrollTo().performClick(); k.waitForIdle(); k.onRoot().captureRoboImage("$kok/27-rehber-bolum.png")
+        k.onNode(hasScrollAction()).performScrollToNode(hasText("Kontrolü aç")); k.onNodeWithText("Kontrolü aç").performClick(); k.waitForIdle(); k.onNodeWithText("Kontrole başla").assertExists()
+    }
+    @Test fun rehberButunBolumler() {
+        var yol by mutableStateOf("rehber/0"); k.setContent { androidx.compose.runtime.key(yol) { RontgenTema { Uygulama(yol) } } }
+        com.tkbilgin.rontgen.ekran.Rehber.oku(ctx, "rehber").forEachIndexed { i, b -> yol = "rehber/$i"; k.waitForIdle(); k.onNodeWithText(b.ad).assertExists() }
+    }
+    @Test fun gizlilik() { koyu(); ac("gizlilik", "k-gizlilik"); k.onNodeWithText("Reklamlar", true).assertExists(); k.onNode(hasScrollAction()).performScrollToNode(hasText("Web sayfasında aç")); k.onNodeWithText("Web sayfasında aç").performClick(); assertEquals("https://www.tkbilgin.com/gizlilik-politikasi/", Shadows.shadowOf(ctx).nextStartedActivity?.dataString) }
 }

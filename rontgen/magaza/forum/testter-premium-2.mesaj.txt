@@ -1,0 +1,39 @@
+[HEADING=2]İzinler[/HEADING]
+[LIST]
+[*][B]Mikrofon:[/B] yalnızca mikrofon testinde.
+[*][B]Kullanım erişimi:[/B] yalnızca ekran süresi ve depolama çözümleyicide.
+[*][B]Shizuku:[/B] yalnızca sistem temizliğinde, isterseniz.
+[*][B]İnternet:[/B] bu sürümde internet izni yoktur.
+[/LIST]
+Konum, rehber, SMS ve kamera izni istenmez.
+
+
+[HEADING=2]Premium sürüm[/HEADING]
+TestTer Premium'da bütün özellikler açıktır, reklam ve ödeme yoktur, internet izni bulunmaz.
+
+[LIST=1]
+[*]APK dosyasını telefona indirip açın.
+[*]Android sorarsa bu kaynaktan yüklemeye izin verin.
+[*]Yeni sürüm çıkınca APK'yı üstüne kurun; ayarlarınız silinmez.
+[/LIST]
+Mağaza sürümüyle aynı telefonda yan yana durabilir.
+
+
+[HEADING=2]Sık sorulan sorular[/HEADING]
+[LIST]
+[*][B]Root gerekir mi?[/B] Hayır. Bütün bölümler root olmadan çalışır.
+[*][B]İşlemci temposu neden görünmüyor?[/B] Bazı telefonlar çekirdek hızını uygulamalara kapatır.
+[*][B]Şarj değeri adaptörde yazandan neden düşük?[/B] Ölçülen, pile giren güçtür; ekran ve ısınma payı düşer.
+[*][B]Pil sağlığı neden yok?[/B] Telefon gereken ölçümü vermiyordur. Hata raporu çözümleyiciyi deneyin.
+[*][B]Gizli ayar neden açılmıyor?[/B] Üretici o ekranı kapatmış olabilir. Liste telefonunuza göre süzülür ama üretici sonradan kısıtlayabilir.
+[*][B]Bilgilerim bir yere gidiyor mu?[/B] Cihaz bilgileriniz telefonda kalır. Paylaş düğmesine siz basarsanız seçtiğiniz yere gider.
+[/LIST]
+
+[HEADING=2]İletişim ve geri bildirim[/HEADING]
+[LIST]
+[*][B]Geliştirici:[/B] HCaN
+[*][B]E-posta:[/B] can@tkbilgin.com
+[*][B]Web:[/B] www.tkbilgin.com
+[*][B]Forum:[/B] www.tkbilgin.com/forum
+[/LIST]
+Sorun bildirirken telefonun modelini, Android sürümünü ve TestTer sürümünü yazın. Sürüm numarası Ayarlar'ın en altındadır.

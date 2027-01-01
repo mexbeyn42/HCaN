@@ -28,13 +28,16 @@ import com.tkbilgin.rontgen.veri.Paketler
 
 const val SITE = "https://www.tkbilgin.com"
 const val GIZLILIK = "$SITE/gizlilik-politikasi/"
+const val FORUM = "$SITE/forum/"
 const val GELISTIRICI = "HCaN"
 const val EPOSTA = "can@tkbilgin.com"
+
+fun webAc(ctx: android.content.Context, u: String) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(u)))) ctx.bildir(t("Tarayıcı bulunamadı", "No browser found")) }
 
 @Composable
 fun AyarlarEkrani() {
     val ctx = LocalContext.current; val g = YerelGezgin.current
-    fun web(u: String) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(u)))) ctx.bildir(t("Açılamadı", "Could not open")) }
+    fun web(u: String) = webAc(ctx, u)
     Sayfa(t("Ayarlar", "Settings")) {
         item { Kart {
             if (!SatinAlma.MAGAZA) Oge("TestTer Premium", t("Bütün özellikler açık, reklam yok", "All features unlocked, no ads"), Ikon.WorkspacePremium) { g.git("premium") }
@@ -61,12 +64,14 @@ fun AyarlarEkrani() {
         } }
         item { Kart {
             Text(t("Hakkında", "About"), Modifier.padding(start = 14.dp, top = 14.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana)
+            Oge(t("Tanıtım ve kullanım", "Guide"), t("Bütün özellikler, adım adım", "Every feature, step by step"), Ikon.Description) { g.git("rehber") }
             Oge(GELISTIRICI, t("Geliştirici", "Developer"), Ikon.Person, son = {}) { web(SITE) }
             Oge(EPOSTA, t("E-posta", "Email"), Ikon.Mail) {
                 if (!Paketler.baslat(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$EPOSTA?subject=" + Uri.encode("TestTer ${BuildConfig.VERSION_NAME}"))))) ctx.bildir(t("E-posta uygulaması bulunamadı", "No email app found"))
             }
             Oge(SITE.substringAfter("//"), t("Web sitesi", "Website"), Ikon.Public) { web(SITE) }
-            Oge(t("Gizlilik politikası", "Privacy policy"), null, Ikon.PrivacyTip) { web(GIZLILIK) }
+            Oge("www.tkbilgin.com/forum", t("Forum: soru, öneri, duyuru", "Forum: questions, ideas, news"), Ikon.Layers) { web(FORUM) }
+            Oge(t("Gizlilik politikası", "Privacy policy"), null, Ikon.PrivacyTip) { g.git("gizlilik") }
             if (Reklam.rizaGerekli) Oge(t("Reklam izni tercihleri", "Ad consent choices"), null, Ikon.Tune) { ctx.etkinlik()?.let(Reklam::rizaAc) }
             if (SatinAlma.MAGAZA) Oge(t("Uygulamayı değerlendir", "Rate the app"), null, Ikon.StarRate) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))) web("https://play.google.com/store/apps/details?id=${ctx.packageName}") }
         } }

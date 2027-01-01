@@ -1,0 +1,89 @@
+[HEADING=2]Bilgin nedir?[/HEADING]
+Bilgin, ilkokul 4. sınıf öğrencileri için hazırlanmış ders uygulamasıdır. Konu anlatımı, sesli okuma, testler, oyunlar ve haritalar tek yerdedir.
+
+[LIST]
+[*][B]Adres:[/B] https://mexbeyn42.github.io/HCaN/
+[*][B]Çalıştığı yerler:[/B] Android, iPhone, tablet ve bilgisayar tarayıcısı.
+[*][B]Kimler için:[/B] öğrenciler, veliler ve öğretmenler.
+[/LIST]
+
+[HEADING=2]Kurulum[/HEADING]
+Android telefonda:
+
+[LIST=1]
+[*]Adresi Chrome ile açın.
+[*]Sağ üstteki üç noktadan "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğine dokunun.
+[/LIST]
+iPhone ve iPad'de:
+
+[LIST=1]
+[*]Adresi Safari ile açın.
+[*]Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokunun.
+[/LIST]
+Bilgisayarda kurulum gerekmez, tarayıcıdan kullanılır.
+
+
+[HEADING=2]Üyelik ve giriş[/HEADING]
+[LIST=1]
+[*]Kayıt ol bölümünden nick, e-posta ve şifre yazın.
+[*]Gelen e-postadaki bağlantıyla adresinizi doğrulayın.
+[*]Yönetici onayından sonra nick veya e-posta ile giriş yapın.
+[/LIST]
+Hesap türleri öğrenci, veli, öğretmen ve yöneticidir.
+
+
+[HEADING=2]Dersler[/HEADING]
+Türkçe, Matematik, Fen Bilimleri, Sosyal Bilgiler, İngilizce, Din Kültürü, İnsan Hakları, Trafik Güvenliği ve Sanat dersleri vardır.
+
+[LIST]
+[*][B]Konu anlatımı:[/B] 4. sınıf düzeyinde yazılmış konular.
+[*][B]Sesli okuma:[/B] konu cihazın Türkçe sesiyle okunur, okunan satır işaretlenir.
+[*][B]Testler ve denemeler:[/B] konu sonunda ve ders genelinde soru çözülür.
+[*][B]Beğeni:[/B] sevilen konular kalp düğmesiyle işaretlenir.
+[/LIST]
+
+[HEADING=2]Oyunlar[/HEADING]
+[LIST]
+[*][B]Tek kişilik:[/B] bulmaca, sayı, harita ve bilgi oyunları.
+[*][B]Oyun odası:[/B] 2-4 kişi aynı oyunu aynı anda oynar.
+[*][B]Masa oyunları:[/B] dört koltuklu ortak masa; boş koltukta robot oynar.
+[/LIST]
+
+[HEADING=2]Haritalar, sözlük ve kitaplar[/HEADING]
+[LIST]
+[*][B]Türkiye haritaları:[/B] bölgeler, iklim, bitki örtüsü, fiziki ve siyasi haritalar, il sayfaları ve ilçeler.
+[*][B]Dünya:[/B] komşularımız ve dünya ülkeleri.
+[*][B]Sözlük:[/B] Türkçe ve İngilizce sözcüklerin anlamları.
+[*][B]Kitaplarım:[/B] kitaplar bölüm bölüm okunur veya dinlenir, kalınan yer saklanır.
+[*]Tarihte bugün, hava durumu, takvim ve dinî günler.
+[/LIST]
+
+[HEADING=2]Ataç[/HEADING]
+Ataç, ekranın köşesinde ara sıra çıkan küçük yardımcıdır. Bilgi verir, bilmece sorar, yazılanlara karşılık verir. Test ve oyun sırasında çıkmaz. Ayarlardan seyrekleştirilebilir veya kapatılabilir.
+
+
+[HEADING=2]Mesaj, rozet ve profil[/HEADING]
+[LIST]
+[*][B]Mesajlar:[/B] üyeler birbirine yazabilir, yönetici denetler.
+[*][B]Rozetler:[/B] ders, test ve çalışma başarılarıyla kazanılır.
+[*][B]Profil:[/B] renk, ek bilgiler ve ilerleme.
+[*][B]Bildirimler:[/B] isteyen telefon bildirimini açabilir.
+[/LIST]
+
+[HEADING=2]Kişiselleştirme[/HEADING]
+Tema, renk, yazı, zemin ve hareket ayarları tek paneldedir. Seçimler hesaba kaydedilir ve her cihazda aynı görünür.
+
+
+[HEADING=2]Veliler için[/HEADING]
+[LIST]
+[*]Kayıtlar e-posta doğrulaması ve yönetici onayıyla açılır.
+[*]Takvim ve ezan vakti hesabı cihazda yapılır, seçilen yer gönderilmez.
+[/LIST]
+
+[HEADING=2]İletişim[/HEADING]
+[LIST]
+[*][B]Geliştirici:[/B] HCaN
+[*][B]E-posta:[/B] can@tkbilgin.com
+[*][B]Forum:[/B] www.tkbilgin.com/forum
+[/LIST]
+Soru ve önerilerinizi bu konunun altına yazabilirsiniz.

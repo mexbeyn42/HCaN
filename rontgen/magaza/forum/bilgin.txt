@@ -1,0 +1,51 @@
+# Bilgin nedir?|
+Bilgin, ilkokul 4. sınıf öğrencileri için hazırlanmış ders uygulamasıdır. Konu anlatımı, sesli okuma, testler, oyunlar ve haritalar tek yerdedir.
+- Adres: https://mexbeyn42.github.io/HCaN/
+- Çalıştığı yerler: Android, iPhone, tablet ve bilgisayar tarayıcısı.
+- Kimler için: öğrenciler, veliler ve öğretmenler.
+# Kurulum|
+Android telefonda:
+1. Adresi Chrome ile açın.
+2. Sağ üstteki üç noktadan "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğine dokunun.
+iPhone ve iPad'de:
+1. Adresi Safari ile açın.
+2. Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokunun.
+Bilgisayarda kurulum gerekmez, tarayıcıdan kullanılır.
+# Üyelik ve giriş|
+1. Kayıt ol bölümünden nick, e-posta ve şifre yazın.
+2. Gelen e-postadaki bağlantıyla adresinizi doğrulayın.
+3. Yönetici onayından sonra nick veya e-posta ile giriş yapın.
+Hesap türleri öğrenci, veli, öğretmen ve yöneticidir.
+# Dersler|
+Türkçe, Matematik, Fen Bilimleri, Sosyal Bilgiler, İngilizce, Din Kültürü, İnsan Hakları, Trafik Güvenliği ve Sanat dersleri vardır.
+- Konu anlatımı: 4. sınıf düzeyinde yazılmış konular.
+- Sesli okuma: konu cihazın Türkçe sesiyle okunur, okunan satır işaretlenir.
+- Testler ve denemeler: konu sonunda ve ders genelinde soru çözülür.
+- Beğeni: sevilen konular kalp düğmesiyle işaretlenir.
+# Oyunlar|
+- Tek kişilik: bulmaca, sayı, harita ve bilgi oyunları.
+- Oyun odası: 2-4 kişi aynı oyunu aynı anda oynar.
+- Masa oyunları: dört koltuklu ortak masa; boş koltukta robot oynar.
+# Haritalar, sözlük ve kitaplar|
+- Türkiye haritaları: bölgeler, iklim, bitki örtüsü, fiziki ve siyasi haritalar, il sayfaları ve ilçeler.
+- Dünya: komşularımız ve dünya ülkeleri.
+- Sözlük: Türkçe ve İngilizce sözcüklerin anlamları.
+- Kitaplarım: kitaplar bölüm bölüm okunur veya dinlenir, kalınan yer saklanır.
+- Tarihte bugün, hava durumu, takvim ve dinî günler.
+# Ataç|
+Ataç, ekranın köşesinde ara sıra çıkan küçük yardımcıdır. Bilgi verir, bilmece sorar, yazılanlara karşılık verir. Test ve oyun sırasında çıkmaz. Ayarlardan seyrekleştirilebilir veya kapatılabilir.
+# Mesaj, rozet ve profil|
+- Mesajlar: üyeler birbirine yazabilir, yönetici denetler.
+- Rozetler: ders, test ve çalışma başarılarıyla kazanılır.
+- Profil: renk, ek bilgiler ve ilerleme.
+- Bildirimler: isteyen telefon bildirimini açabilir.
+# Kişiselleştirme|
+Tema, renk, yazı, zemin ve hareket ayarları tek paneldedir. Seçimler hesaba kaydedilir ve her cihazda aynı görünür.
+# Veliler için|
+- Kayıtlar e-posta doğrulaması ve yönetici onayıyla açılır.
+- Takvim ve ezan vakti hesabı cihazda yapılır, seçilen yer gönderilmez.
+# İletişim|
+- Geliştirici: HCaN
+- E-posta: can@tkbilgin.com
+- Forum: www.tkbilgin.com/forum
+Soru ve önerilerinizi bu konunun altına yazabilirsiniz.

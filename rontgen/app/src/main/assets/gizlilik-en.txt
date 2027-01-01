@@ -1,0 +1,19 @@
+# In short|PrivacyTip
+Last updated: 1 January 2027
+TestTer shows hardware and software details of your phone. No account is needed. The developer runs no server and does not receive your device information.
+# Stays on your phone|PrivacyTip
+- Device, battery, network, sensor and app details are only displayed. Sharing or saving a PDF happens when you ask for it, to a place you choose.
+- Microphone: only when you start the microphone test, three seconds are recorded, played back and discarded.
+- Usage access: if granted, today's screen time and the space used by apps are computed on the phone.
+- Bug report file: read on the phone, never copied or uploaded.
+- Fingerprint and face tests are performed by Android; the app only sees the result.
+# Ads|PrivacyTip
+The free version shows Google AdMob ads. AdMob may collect and share the advertising ID, IP address, approximate location (from IP), device information, in-app interactions and diagnostics. Where required you are asked for consent first and can change it in Settings > Ad consent choices. See how Google uses data. No ads are loaded in the ad-free version.
+# Purchases|PrivacyTip
+Payments are handled by Google Play. We never see your card details.
+# Children|PrivacyTip
+The app is not directed at children under 13.
+# Deletion|PrivacyTip
+Uninstalling removes settings and test results. You can reset or delete your advertising ID in Android settings.
+# Contact|PrivacyTip
+Developer: HCaN · Email: can@tkbilgin.com · www.tkbilgin.com

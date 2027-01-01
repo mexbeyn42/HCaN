@@ -39,3 +39,6 @@ Her yüklemede `app/build.gradle.kts` içindeki `versionCode` bir artar. Paket a
 - Simgeler Google Material Symbols Rounded'dır (Apache 2.0); renkli zeminler `arayuz/Ikon.kt` sonundaki `zeminler` tablosundadır.
 - Renkler yalnızca `arayuz/Tema.kt` içindeki `Renk`'ten alınır; her rengin aydınlık ve karanlık karşılığı vardır.
 - Canlı ölçüm `oku(araMs = …)` ile yapılır: uygulama görünmüyorken durur, pil tasarrufunda üç kat seyrekleşir. Ana ekran bileşeni telefonu uyandırmaz.
+
+## Tanıtım metni
+Uygulamadaki **Tanıtım ve kullanım** ile forum konuları tek kaynaktan gelir: `app/src/main/assets/rehber-tr.txt` (İngilizcesi `rehber-en.txt`). Özellik eklenince burayı güncelleyip `python3 magaza/forum/uret.py` çalıştırın. Forum adımları: `magaza/forum/KONU-ACMA.md`. Gizlilik metni `gizlilik-*.txt` ile `magaza/gizlilik-tkbilgin.html` içinde aynı tutulur.

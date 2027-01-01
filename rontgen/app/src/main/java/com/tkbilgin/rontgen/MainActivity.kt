@@ -94,6 +94,8 @@ private fun Yonlendir(y: String) {
         "ikinciel" -> IkinciElEkrani()
         "ayarlar" -> AyarlarEkrani()
         "premium" -> PremiumEkrani()
+        "rehber" -> if (p.isEmpty()) RehberListesi() else RehberBolumu(p.toInt())
+        "gizlilik" -> GizlilikEkrani()
         else -> OzetEkrani()
     }
 }

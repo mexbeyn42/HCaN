@@ -1,0 +1,117 @@
+# What is TestTer?|Smartphone
+TestTer shows what is inside your Android phone. Watch the hardware live on one drawing, try each part with guided tests and create a report when buying or selling a used phone.
+- Works on: Android 7.0 and newer, including HyperOS, MIUI, One UI, ColorOS and stock Android.
+- Account: not needed. Your device details are not sent to the developer.
+- Languages: Turkish and English.
+Some details depend on the model. What the phone does not provide is hidden or shown as unreadable.
+# Getting started|PlayArrow
+- X-Ray: a live summary of the phone.
+- Info: every hardware and software detail.
+- Tests: screen, sound, sensors, camera and charging.
+- Tools: monitoring, clean-up, hidden settings and measuring tools.
+The gear at the top right opens Settings. No permission is requested at start; a tool asks only when it needs one.
+# X-Ray screen|Home
+The drawing is live: the battery, RAM and storage boxes fill with real values. Tap a label to open its page. Below it are live monitoring, the security score, the second-hand check and shortcuts.
+> ozet|Open X-Ray
+# Phone info|Info
+There are 12 pages. Type two letters or more in the search box to search all of them, for example "Hz" or "DNS". The copy button at the top of a page copies all of it.
+- Hardware: device, processor and GPU, RAM and storage, display.
+- Power and network: battery health, cycles and live power; IP, DNS, Wi-Fi, SIM, NFC.
+- Camera, media and sensors: every lens, Widevine, video decoders, grouped sensors.
+- Software: Android, vendor UI with version code and region, security.
+> bilgi|Open phone info
+# Reading battery health|BatteryChargingFull
+The value is an estimate from the phone's own readings.
+- 85% and above: good.
+- 70% to 85%: worn.
+- Below 70%: consider a new battery.
+Charge above 50% for a better estimate. The bug report analyser gives a more exact value.
+> bilgi/PIL|Open battery
+# Hardware tests|CheckCircle
+Open tests one by one or run them all in order. Finish each with OK or Faulty; the result is saved.
+- Screen colours: look for dead pixels and burn-in, tap for the next colour.
+- Touch surface: paint every square with your finger.
+- Multi-touch: shows how many fingers are detected.
+- Speaker and earpiece: plays each output separately.
+- Microphone: records three seconds, plays it back, keeps nothing.
+- Vibration, sensors, side buttons, fingerprint or face, cameras, flash and charging port.
+Tests for parts your phone lacks are hidden.
+> testler|Open tests
+# Second-hand check|FactCheck
+1. Install TestTer on the phone and open the second-hand check card.
+2. Read the automatic checks: bootloader, root, battery health, cycles, security patch, sensors and Xiaomi region.
+3. Run the tests in order. You can stop and continue later.
+4. Look at the score and the list of faults.
+5. Share the report as text{m: or, in the ad-free version, save it as PDF|p: or save it as PDF}.
+The app cannot see lost or stolen records. Dial *#06# for the IMEI and check it with the official service. Make sure the seller has signed out of their accounts.
+> ikinciel|Open the check
+# Live monitor|Pulse
+Values refresh every second and charts show the last 60 seconds: processor pace, RAM, core speeds, network speed and heat. Android hides the real processor load from apps, so pace is shown instead.
+> arac/izle|Open live monitor
+# Storage and clean-up|Donut
+- Storage analyser: shows the space used by apps, photos, videos and other files. Needs Android 8 and Usage access.
+- Debloat: lists unwanted preinstalled apps with their risk.
+To remove apps:
+1. Install Shizuku from Google Play.
+2. Turn on wireless debugging in developer options and start Shizuku.
+3. Open Debloat in TestTer and grant permission.
+4. Remove or freeze an app. You can restore it from the same screen.
+Apps are removed only for your user. Critical system packages are not listed.
+> arac/depo|Open storage analyser
+> arac/debloat|Open debloat
+# Hidden settings and codes|SettingsSuggest
+Hidden settings lists only the screens that open on your phone. Secret codes lists dialler codes by brand. Note the old value before changing a setting, and do not use codes marked Caution unless you know what they do.
+> arac/gizli|Open hidden settings
+> arac/kodlar|Open secret codes
+# Bug report analyser|BugReport
+Reads the true battery capacity and crashed apps from Android's own report. The file stays on the phone.
+1. Turn on developer options: tap the build number seven times.
+2. Tap "Take bug report". On Xiaomi dial *#*#284#*#*.
+3. Wait 2-5 minutes and save the file.
+4. Choose the .zip or .txt file in TestTer.
+> arac/rapor|Open analyser
+# Measuring tools|Speed
+- Charge meter: plots the power going into the battery in watts.
+- Speed and heat test: about ten seconds; compare scores only with this app.
+- Video test: plays H.264, HEVC, VP9 4K and AV1 clips and counts frames.
+- Screen time: today's usage and unlocks. Needs Usage access.
+- App explorer: permissions, signature, version and hidden screens.
+- Full report: everything in one report. It includes the IP address, so read it before sharing.
+- Compass and spirit level: direction and tilt.
+> araclar|Open tools
+# Home screen widget|Layers
+Shows battery, temperature, RAM and free space.
+1. Press and hold an empty area of the home screen.
+2. Find TestTer under Widgets.
+3. Drag it to the home screen.
+It refreshes at most every half hour while the phone is in use and never wakes a sleeping phone. Tap the arrow to refresh now.
+# Theme, language and battery use|Palette
+- Theme: Auto, Light or Dark under Settings. Dark is true black and saves battery on OLED.
+- Language: Turkish, English or the phone language.
+- Battery: readings and sensors stop when the app is not visible.
+> ayarlar|Open settings
+# Permissions|PrivacyTip
+- Microphone: only in the microphone test.
+- Usage access: only for screen time and storage.
+- Shizuku: only for debloat, if you want it.
+{m}- Internet: for ads and the purchase.
+{p}- Internet: this version has no internet permission.
+Location, contacts, SMS and camera permissions are never requested.
+# {m:Ad-free version|p:Premium version}|WorkspacePremium
+{m}TestTer is free and shows ads. One payment removes them for life and unlocks PDF reports. There is no subscription.
+{m}1. Open Settings > Remove ads.
+{m}2. Tap Buy and complete the Google Play payment.
+{m}3. On a new phone, sign in with the same Google account and tap Restore purchase.
+{p}Everything is unlocked in TestTer Premium. It has no ads, no payments and no internet permission. Install a new APK over the old one to update; your settings are kept.
+# Questions|FactCheck
+- Is root needed?: No.
+- Why is processor pace missing?: Some phones hide core speeds from apps.
+- Why is charging power below the charger's rating?: This is the power entering the battery.
+- Why is there no battery health?: The phone does not provide the reading. Try the bug report analyser.
+- Is my data sent anywhere?: Device details stay on the phone unless you share them.
+# Contact|Mail
+- Developer: HCaN
+- Email: can@tkbilgin.com
+- Web: www.tkbilgin.com
+- Forum: www.tkbilgin.com/forum
+Please include the phone model, Android version and TestTer version when reporting a problem.

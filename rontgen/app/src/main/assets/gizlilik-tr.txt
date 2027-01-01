@@ -1,0 +1,19 @@
+# Kısaca|PrivacyTip
+Son güncelleme: 1 Ocak 2027
+TestTer, telefonunuzun donanım ve yazılım bilgilerini gösteren bir araçtır. Hesap açmanız gerekmez. Geliştiricinin sunucusu yoktur; cihaz bilgileriniz bize gönderilmez.
+# Telefonunuzda kalan bilgiler|PrivacyTip
+- Cihaz, pil, ağ, sensör ve uygulama bilgileri yalnızca ekranda gösterilir. Paylaş veya PDF düğmesine bastığınızda nereye gideceğini siz seçersiniz.
+- Mikrofon: yalnızca mikrofon testini başlattığınızda üç saniyelik kayıt alınır, size dinletilir ve silinir.
+- Kullanım erişimi: izin verirseniz bugünkü ekran süreniz ve uygulamaların kapladığı alan telefonda hesaplanır. İzni sistem ayarlarından kapatabilirsiniz.
+- Hata raporu dosyası: seçtiğiniz dosya telefonda okunur, kopyalanmaz ve gönderilmez.
+- Parmak izi ve yüz testini Android yapar; uygulama yalnızca sonucu görür.
+# Reklamlar|PrivacyTip
+Ücretsiz sürümde Google AdMob reklamları vardır. AdMob; reklam kimliği, IP adresi, yaklaşık konum (IP'den), cihaz bilgisi, uygulama içi etkileşim ve tanılama verilerini toplayabilir ve paylaşabilir. Gerekli ülkelerde önce izniniz sorulur; seçiminizi Ayarlar > Reklam izni tercihleri bölümünden değiştirebilirsiniz. Ayrıntı: Google verileri nasıl kullanır. Reklamsız sürümde reklam yüklenmez.
+# Satın alma|PrivacyTip
+Ödeme Google Play üzerinden yapılır. Kart bilgilerinizi görmeyiz; uygulama yalnızca satın almanın geçerli olup olmadığını öğrenir.
+# Çocuklar|PrivacyTip
+Uygulama 13 yaşından küçüklere yönelik değildir.
+# Verilerin silinmesi|PrivacyTip
+Uygulamayı kaldırdığınızda telefondaki ayarlar ve test sonuçları silinir. Reklam kimliğinizi Android ayarlarından sıfırlayabilir veya silebilirsiniz.
+# İletişim|PrivacyTip
+Geliştirici: HCaN · E-posta: can@tkbilgin.com · www.tkbilgin.com

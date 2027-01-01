@@ -1,0 +1,174 @@
+[HEADING=2]TestTer nedir?[/HEADING]
+TestTer, Android telefonunuzun içini gösteren bir araçtır. Donanımı tek bir çizim üzerinde canlı izlersiniz, parçaları testlerle denersiniz, ikinci el telefon alırken rapor çıkarırsınız.
+
+[LIST]
+[*][B]Kimler için:[/B] telefonunu merak edenler, ikinci el alıp satanlar, tamirciler ve yazılımla uğraşanlar.
+[*][B]Uyum:[/B] Android 7.0 ve üstü. HyperOS, MIUI, One UI, ColorOS ve saf Android.
+[*][B]Hesap:[/B] gerekmez. Cihaz bilgileriniz geliştiriciye gönderilmez.
+[*][B]Diller:[/B] Türkçe ve İngilizce.
+[/LIST]
+Bazı bilgiler telefon modeline göre değişir. Telefonun vermediği bilgi gizlenir veya "Okunamadı" yazar.
+
+
+[HEADING=2]İlk kullanım[/HEADING]
+Uygulamayı açtığınızda Röntgen ekranı gelir. Alttaki dört düğme bütün bölümleri açar.
+
+[LIST]
+[*][B]Röntgen:[/B] telefonun canlı özeti.
+[*][B]Bilgi:[/B] donanım ve yazılımın bütün ayrıntıları.
+[*][B]Testler:[/B] ekran, ses, sensör, kamera ve şarj denemeleri.
+[*][B]Araçlar:[/B] izleme, temizlik, gizli ayarlar ve ölçüm araçları.
+[/LIST]
+Sağ üstteki dişli Ayarlar'ı açar. Uygulama açılışta hiçbir izin istemez; izin yalnızca gereken araçta sorulur.
+
+
+[HEADING=2]Röntgen ekranı[/HEADING]
+Telefonun iç yapısını gösteren çizim canlıdır: pil doluluğu, RAM ve depolama kutuları gerçek değerlere göre dolar.
+
+[LIST]
+[*][B]Parçaya dokunun:[/B] pil, işlemci, RAM, kamera, ekran veya depolama yazısına dokununca o bölüm açılır.
+[*][B]Canlı izleme kartı:[/B] RAM, depolama ve telefon izin veriyorsa işlemci temposu.
+[*][B]Güvenlik durumu:[/B] bootloader, root ve yama yaşından hesaplanan puan.
+[*][B]İkinci el kontrolü:[/B] alım satımdan önceki toplu denetim.
+[*][B]Kısayollar:[/B] gizli ayarlar, şarj ölçer ve sistem temizliği.
+[/LIST]
+
+[HEADING=2]Telefon bilgisi[/HEADING]
+Bilgi bölümünde 12 başlık vardır. Üstteki kutuya en az iki harf yazınca bütün başlıklarda aranır; örneğin "Hz", "DNS" veya "yama". Bir başlığın sağ üstündeki kopyala düğmesi o sayfanın tamamını panoya alır.
+
+[LIST]
+[*][B]Cihaz:[/B] pazar adı, model, kod adı, anakart, tahmini model yılı, açık kalma süresi.
+[*][B]İşlemci ve GPU:[/B] yonga, üretim tekniği, çekirdek kümeleri, anlık frekans, önbellek, OpenGL ve Vulkan.
+[*][B]RAM ve depolama:[/B] belleğin dağılımı, takas alanı ve ek RAM, dahili alan, SD kart.
+[*][B]Ekran:[/B] çözünürlük, yenileme hızı, HDR, piksel yoğunluğu.
+[*][B]Pil:[/B] doluluk, sıcaklık, anlık güç, tahmini sağlık, şarj döngüsü.
+[*][B]Ağ ve bağlantı:[/B] IP adresleri, DNS, VPN, Wi-Fi 6 ve 7 desteği, SIM, eSIM, NFC.
+[*][B]Kameralar:[/B] her lensin çözünürlüğü, diyaframı, sensör boyutu, optik sabitlemesi.
+[*][B]Medya ve DRM:[/B] Widevine düzeyi ve donanımla çözülen video türleri.
+[*][B]Sensörler:[/B] anlaşılır gruplar halinde bütün sensörler.
+[*][B]Android sistemi:[/B] sürüm, çekirdek, bölümler, Google bileşenleri.
+[*][B]HyperOS, MIUI ve arayüz:[/B] sürüm kodunun anlamı ve bölge uyumu.
+[*][B]Güvenlik:[/B] bootloader, root, güvenlik yaması, kilit ve açık kapılar.
+[/LIST]
+
+[HEADING=2]Pil sağlığı nasıl okunur?[/HEADING]
+Pil sayfasındaki sağlık değeri telefonun verdiği ölçümlerden hesaplanan bir tahmindir.
+
+[LIST]
+[*][B]%85 ve üstü:[/B] iyi.
+[*][B]%70 ile %85 arası:[/B] yıpranmış, gün içinde çabuk bitebilir.
+[*][B]%70 altı:[/B] pil değişimi düşünülmeli.
+[*][B]Şarj döngüsü:[/B] 500'ün altı az kullanılmış, 900'ün üstü çok kullanılmış sayılır. Her telefon bu sayıyı vermez.
+[/LIST]
+En doğru sonuç için pili %50'nin üstüne şarj edip bakın. Daha kesin değer için Hata raporu çözümleyiciyi kullanın.
+
+
+[HEADING=2]Donanım testleri[/HEADING]
+Testleri tek tek açabilir veya "Hepsini sırayla test et" ile baştan sona yapabilirsiniz. Her testin sonunda Sorunsuz veya Sorunlu düğmesine basın; sonuç saklanır.
+
+[LIST]
+[*][B]Ekran renkleri:[/B] ekran tek renge boyanır. Ölü piksel, leke ve yanma izi arayın, dokundukça renk değişir.
+[*][B]Dokunmatik yüzey:[/B] parmağınızı bütün karelerde gezdirin. Boyanmayan kare arızalıdır.
+[*][B]Çoklu dokunma:[/B] birkaç parmağınızı aynı anda koyun, algılanan sayı görünür.
+[*][B]Hoparlör ve ahize:[/B] sol, sağ ve kulaklık ayrı ayrı çalınır. Cızırtı arızadır.
+[*][B]Mikrofon:[/B] üç saniye kaydeder, size dinletir, kaydı saklamaz.
+[*][B]Titreşim:[/B] kısa, uzun ve giderek artan titreşim.
+[*][B]Sensörler:[/B] telefonu çevirin, üstünü elinizle kapatın; her satır "Tepki verdi" olmalı.
+[*][B]Yan tuşlar:[/B] ses açma ve kısma tuşlarına basın.
+[*][B]Parmak izi / yüz:[/B] kayıtlı parmak izi veya yüzle doğrulama. Denemeyi Android yapar.
+[*][B]Kameralar:[/B] kamera uygulaması açılır, bütün lensleri deneyin.
+[*][B]Flaş:[/B] el fenerini açıp kapatır.
+[*][B]Şarj girişi:[/B] kabloyu takıp hafifçe oynatın, bağlantı kopmamalı.
+[/LIST]
+Telefonda bulunmayan parçanın testi listede görünmez. Sıfırla düğmesi bütün sonuçları siler.
+
+
+[HEADING=2]İkinci el telefon kontrolü[/HEADING]
+Telefon alırken veya satarken uygulanacak adımlar:
+
+[LIST=1]
+[*]Telefona TestTer'i kurup Röntgen ekranındaki "İkinci el kontrolü" kartını açın.
+[*]Otomatik kontrolleri okuyun: bootloader, root, pil sağlığı, şarj döngüsü, güvenlik yaması, temel sensörler ve Xiaomi'de bölge uyumu.
+[*]"Kontrole başla" deyin, testleri sırayla yapın. Yarıda bırakırsanız kaldığınız yerden sürer.
+[*]Sonuçtaki puana ve sorun listesine bakın.
+[*]"Paylaş" ile raporu yazı olarak gönderin veya PDF olarak kaydedin.
+[/LIST]
+Uygulama çalıntı veya kayıp kaydını göremez. *#06# ile IMEI numarasını öğrenip e-Devlet'ten sorgulayın. Satıcının Google ve üretici hesaplarından çıkış yaptığını da görün.
+
+
+[HEADING=2]Canlı izleme[/HEADING]
+Değerler saniyede bir yenilenir, grafikler son 60 saniyeyi gösterir.
+
+[LIST]
+[*][B]İşlemci temposu:[/B] çekirdeklerin en düşük ve en yüksek hızları arasındaki yeri.
+[*][B]RAM:[/B] dolu ve toplam bellek.
+[*][B]Çekirdekler:[/B] her çekirdeğin anlık hızı.
+[*][B]Ağ hızı:[/B] indirme ve yükleme.
+[*][B]Isı:[/B] ısı durumu, pil sıcaklığı ve anlık güç.
+[/LIST]
+Android gerçek işlemci yükünü uygulamalara kapatır; bu yüzden yük yerine tempo gösterilir.
+
+
+[HEADING=2]Depolama ve temizlik[/HEADING]
+[LIST]
+[*][B]Depolama çözümleyici:[/B] uygulamaların, fotoğrafların, videoların ve diğer dosyaların kapladığı yeri gösterir. Android 8 ve üstünde çalışır, Kullanım erişimi izni ister.
+[*][B]Önbellek silme:[/B] listeden uygulamaya dokunun, açılan sayfada Depolama'ya girip önbelleği silin.
+[*][B]Sistem temizliği:[/B] telefonla gelen gereksiz uygulamaları listeler ve her birinin riskini yazar.
+[/LIST]
+Sistem temizliğini kullanmak için:
+
+[LIST=1]
+[*]Google Play'den Shizuku uygulamasını kurun.
+[*]Geliştirici seçeneklerinden kablosuz hata ayıklamayı açıp Shizuku'yu başlatın.
+[*]TestTer'de Sistem temizliği'ne girip izin verin.
+[*]Uygulamayı seçip kaldırın veya dondurun. Aynı ekrandan geri yükleyebilirsiniz.
+[/LIST]
+Uygulamalar yalnızca sizin hesabınızdan kaldırılır. Kritik sistem paketleri listede yoktur. Shizuku kurmadan da uygulama bilgisini açabilir veya bilgisayar için ADB komutunu kopyalayabilirsiniz.
+
+
+[HEADING=2]Gizli ayarlar ve kodlar[/HEADING]
+[LIST]
+[*][B]Gizli ayarlar:[/B] menülerde görünmeyen ayar ekranlarından yalnızca telefonunuzda açılabilenleri listeler.
+[*][B]Gizli kodlar:[/B] Samsung, Xiaomi, Huawei, Oppo, Vivo, Sony, Motorola ve diğer markaların arama kodları. Dokununca arama ekranı açılır, kod panoya da kopyalanır.
+[/LIST]
+Bilmediğiniz bir ayarı değiştirmeden önce eski değerini not alın. "Dikkat" etiketli kodları ne yaptığını bilmeden kullanmayın.
+
+
+[HEADING=2]Hata raporu çözümleyici[/HEADING]
+Android'in kendi raporundaki gerçek pil kapasitesini ve çöken uygulamaları okur. Dosya telefonda çözülür, hiçbir yere gönderilmez.
+
+[LIST=1]
+[*]Geliştirici seçeneklerini açın: Ayarlar > Telefon hakkında > Yapım numarasına yedi kez dokunun.
+[*]"Hata raporu oluştur"a dokunun. Xiaomi'de arama ekranına *#*#284#*#* yazın.
+[*]Bildirim gelene kadar 2-5 dakika bekleyin ve dosyayı kaydedin.
+[*]TestTer'de dosyayı seçin (.zip veya .txt).
+[/LIST]
+
+[HEADING=2]Ölçüm araçları[/HEADING]
+[LIST]
+[*][B]Şarj ölçer:[/B] pile giren gücü watt olarak çizer. Kablo ve adaptörleri karşılaştırmak için ekranı açık tutup değerleri kıyaslayın.
+[*][B]Hız ve ısınma testi:[/B] yaklaşık on saniyede işlemci, bellek ve depolamayı ölçer, sıcaklık artışını yazar. Puanı yalnızca bu uygulamanın sonuçlarıyla karşılaştırın.
+[*][B]Video testi:[/B] H.264, HEVC, VP9 4K ve AV1 videolarını oynatıp ekrana gelen kareleri sayar; çözmenin donanımla mı yazılımla mı yapıldığını söyler.
+[*][B]Ekran süresi:[/B] bugünkü kullanım ve kilit açma sayısı. Kullanım erişimi izni ister.
+[*][B]Uygulama gezgini:[/B] izinler, imza, sürüm ve gizli ekranlar.
+[*][B]Cihaz dökümü:[/B] bütün bilgiler tek raporda, yazı veya PDF olarak. Rapor IP adresi de içerir, paylaşmadan önce okuyun.
+[*][B]Pusula ve su terazisi:[/B] yön ve eğim. Pusula şaşarsa telefonu havada 8 çizerek ayarlayın.
+[/LIST]
+
+[HEADING=2]Ana ekran bileşeni[/HEADING]
+Pil, sıcaklık, RAM ve boş alanı ana ekranda gösterir.
+
+[LIST=1]
+[*]Ana ekranda boş bir yere basılı tutun.
+[*]Bileşenler (Widget) bölümünden TestTer'i bulun.
+[*]Bileşeni ana ekrana sürükleyin.
+[/LIST]
+Telefon kullanılırken en çok yarım saatte bir yenilenir. Hemen yenilemek için bileşendeki oka dokunun. Uyuyan telefonu uyandırmaz.
+
+
+[HEADING=2]Görünüm, dil ve pil kullanımı[/HEADING]
+[LIST]
+[*][B]Tema:[/B] Ayarlar > Görünüm bölümünden Otomatik, Aydınlık veya Karanlık. Karanlık tema tam siyahtır, OLED ekranda pil kazandırır.
+[*][B]Dil:[/B] Türkçe, İngilizce veya telefonun dili.
+[*][B]Pil:[/B] uygulama görünmüyorken ölçümler ve sensörler durur. Pil tasarrufu açıkken canlı ölçümler seyrekleşir.
+[/LIST]
