@@ -1,0 +1,121 @@
+[HEADING=2]İndirici nedir?[/HEADING]
+İndirici; bağlantısını verdiğin müziği, videoyu, resmi ya da dosyayı telefonuna indiren bir Android uygulamasıdır. Başka bir uygulamada [B]Paylaş[/B] düğmesine dokunup listeden [B]İndir[/B]'i seçmen yeterlidir: alttan küçük bir panel açılır, türü ve kaliteyi seçersin, gerisini uygulama yapar.
+
+İndirdiklerin telefonunun kendi Müzik, Filmler, Resimler ve İndirilenler klasörlerinde durur. Üyelik yoktur, dosyaların ve bağlantıların bize gönderilmez.
+
+Uygulama ücretsizdir ve reklam gösterir. İstersen [B]tek seferlik[/B] ödemeyle Premium'a geçip reklamları kaldırabilir, ek özellikleri açabilirsin. Abonelik yoktur.
+
+Uygulamanın iki sürümü vardır: reklamlı ve ücretsiz [B]İndirici[/B] ile reklamsız, bütün özellikleri açık APK sürümü [B]İndirici Premium[/B]. Kullanımları aynıdır, farkları aşağıda yazıyor.
+
+[HEADING=2]Öne çıkan özellikler[/HEADING]
+[LIST]
+[*][B]12 ses türü:[/B] MP3, M4A, AAC, OPUS, OGG, FLAC, WAV, ALAC, AIFF, WMA, AC3 ve MKA
+[*][B]10 video türü:[/B] MP4, MKV, WEBM, MOV, AVI, FLV, 3GP, TS, MPG ve WMV
+[*][B]MP3'te 320 kbps'ye kadar[/B], videoda 360p'den 4K'ya kadar kalite seçimi
+[*][B]Resim ve dosya:[/B] PDF, ZIP, APK, fotoğraf gibi doğrudan bağlantılar olduğu gibi iner
+[*][B]Kapak ve bilgiler:[/B] MP3, M4A, OPUS, OGG, FLAC ve ALAC dosyalarına kapak resmi, şarkı adı ve sanatçı eklenir (kaynakta varsa)
+[*][B]Dosya yöneticisi:[/B] türe göre klasörler, arama, sıralama, paylaşma, yeniden adlandırma ve silme
+[*][B]Arka planda indirme:[/B] uygulamadan çıksan da sürer, ilerlemesi bildirimde görünür
+[*][B]Aydınlık ve karanlık görünüm[/B], istersen telefonunla aynı
+[*][B]Pil ve veri dostu:[/B] indirme yokken arka planda çalışan bir hizmeti yoktur, istersen yalnızca Wi-Fi ile indirir
+[/LIST]
+
+[HEADING=2]İlk indirme: paylaşarak[/HEADING]
+[LIST=1]
+[*]İndirmek istediğin video, müzik ya da sayfayı kendi uygulamasında veya tarayıcıda aç.
+[*][B]Paylaş[/B] düğmesine dokun ve listeden [B]İndir[/B]'i seç. Görünmüyorsa listenin sonundaki "Daha fazla" bölümüne bak.
+[*]Açılan panelde üstten [B]Ses[/B], [B]Video[/B] ya da [B]Resim, dosya[/B] sekmesini seç.
+[*]Dosya türünü ve kaliteyi seç, [B]İndir[/B]'e dokun. Panel kapanır, sen kaldığın yerden devam edersin.
+[*]Bildirimden ilerlemeyi izle. Bitince bildirime dokunarak dosyayı açabilirsin.
+[/LIST]
+İlk indirmede bildirim izni sorulur. Android 9 ve daha eski telefonlarda depolama izni de gerekir.
+
+%2%
+
+[HEADING=2]Bağlantı yapıştırarak indirme[/HEADING]
+[LIST=1]
+[*]Bağlantıyı kopyala ve uygulamayı aç.
+[*]Ana sayfadaki kutuya yapıştır; kutudaki [B]yapıştır[/B] simgesi panodaki bağlantıyı tek dokunuşla alır.
+[*]İndir düğmesine dokun, aynı seçim paneli açılır.
+[/LIST]
+
+%1%
+
+[HEADING=2]Hangi türü seçmeliyim?[/HEADING]
+[LIST]
+[*][B]Müzik dinlemek için:[/B] MP3, 320 kbps. Her telefonda, arabada ve hoparlörde çalar.
+[*][B]Kaynaktaki sesi bozmadan almak için:[/B] M4A, AAC, OPUS ya da MKA. Ses çoğunlukla yeniden sıkıştırılmadan alınır.
+[*][B]Arşiv ve düzenleme için:[/B] FLAC, WAV, ALAC ya da AIFF. Dosya büyük olur.
+[*][B]Video izlemek için:[/B] MP4. Her cihazda oynar.
+[*][B]En yüksek görüntü kalitesi için:[/B] MKV ya da WEBM.
+[*][B]Eski televizyon, oynatıcı ya da bilgisayar için:[/B] AVI, MPG, WMV, 3GP. Bu türlerle MOV, FLV ve TS en fazla 1080p iner; dönüştürme gerekirse işlem uzar.
+[/LIST]
+Dürüst bir not: kalite kaynaktakinden daha iyi olamaz. Kaynak ses 130 kbps ise 320 kbps MP3 o sesi korur, ama yükseltmez.
+
+[HEADING=2]İndirilen dosyalar[/HEADING]
+[B]Dosyalar[/B] sayfasında indirdiğin her şey görünür. Üstteki düğmelerle yalnızca müziği, videoyu, resmi ya da öteki dosyaları gösterebilirsin.
+
+[LIST]
+[*][B]Ara:[/B] dosya adının bir bölümünü yaz.
+[*][B]Sırala:[/B] en yeni, ada göre ya da en büyük.
+[*][B]Aç:[/B] dosyaya dokun, telefonundaki uygun uygulamada açılır.
+[*][B]Seçenekler:[/B] üç noktaya dokun ya da dosyaya basılı tut. Paylaş, yeniden adlandır ve sil burada.
+[/LIST]
+Dosyalar; Müzik, Filmler, Resimler ve İndirilenler içindeki [B]Indirici[/B] klasörlerindedir. Uygulamayı kaldırsan da silinmezler. Ana sayfada telefonunun boş alanı ve indirdiklerinin kapladığı yer yazar.
+
+%3%
+
+[HEADING=2]Ayarlar[/HEADING]
+[LIST]
+[*][B]Tema:[/B] telefonla aynı, aydınlık ya da karanlık.
+[*][B]Paylaşınca:[/B] her seferinde sorulsun ya da seçtiğin türde sormadan insin. Paneldeki "Bundan sonra sormadan böyle indir" kutusu da aynı işi yapar; geri dönmek için buradan [B]Her seferinde sor[/B]'u seç.
+[*][B]Yalnızca Wi-Fi ile indir:[/B] açıkken mobil verin harcanmaz.
+[*][B]İndirme motorunu yenile (yalnızca İndirici Premium APK):[/B] siteler değiştikçe indirme bozulabilir. Motor haftada bir Wi-Fi'deyken kendisi yenilenir, buradan hemen de yenileyebilirsin.
+[*][B]Premium:[/B] satın alma, fiyat ve "Satın almayı geri yükle" bu ekrandadır.
+[*][B]Reklam tercihleri:[/B] kişiselleştirilmiş reklam iznini değiştirir. İzin sorulan ülkelerde açılır.
+[/LIST]
+
+%4%
+
+[HEADING=2]Ücretsiz ve Premium arasındaki fark[/HEADING]
+[LIST]
+[*][B]Reklam:[/B] ücretsizde var, Premium'da hiç yok.
+[*][B]Video:[/B] ücretsizde 1080p'ye kadar, Premium'da 2K, 4K ve "En iyi" de açık.
+[*][B]Kayıpsız ses:[/B] FLAC, WAV, ALAC ve AIFF yalnızca Premium'da.
+[*][B]Listeler:[/B] tek bağlantıdan ücretsizde 3, Premium'da 50 öğeye kadar.
+[/LIST]
+Seçim panelinde yanında ★ olanlar Premium ister. Ödemeyi Google Play alır; aynı Google hesabıyla başka telefonunda da geçerlidir.
+
+%5%
+
+[HEADING=2]İndirmeyi durdurma ve yeniden deneme[/HEADING]
+İndirmeler sırayla yapılır; birden çok bağlantı verirsen ötekiler bekler. Durdurmak için bildirimdeki ya da ana sayfadaki [B]İptal[/B]'e dokun. Başarısız olanı ana sayfadaki [B]Yeniden dene[/B] ile tekrar başlatabilirsin.
+
+%6%
+
+[HEADING=2]Sorun giderme[/HEADING]
+[LIST]
+[*][B]"Bu sayfada video bulunamadı":[/B] sayfada doğrudan dosya ya da resim varsa [B]Resim, dosya[/B] sekmesini dene.
+[*][B]"Bu içerik gizli ya da giriş istiyor":[/B] uygulama hesabına girmez; yalnızca herkese açık içerikleri indirir.
+[*][B]"Bu içerik kopya korumalı":[/B] korumalı (DRM) içerikler indirilemez.
+[*][B]"Site bu ağdan indirmeye izin vermiyor":[/B] Wi-Fi ile mobil veri arasında geçiş yapıp yeniden dene.
+[*][B]"Telefonda yer kalmadı":[/B] yer aç. Video dönüştürürken geçici olarak dosyanın iki katı kadar boş alan gerekebilir.
+[*][B]"Yalnızca Wi-Fi ile indirme açık":[/B] Wi-Fi'ye bağlan ya da bu ayarı kapat.
+[*][B]İndirme arka planda kesiliyor:[/B] telefonunun pil ayarlarında uygulamanın pil kullanımını "Kısıtlamasız" yap.
+[*][B]Eskiden inen bir site artık inmiyor:[/B] uygulamanın yeni sürümünü Google Play'den yükle.
+[*][B]YouTube bağlantısı inmiyor:[/B] YouTube bu sürümde desteklenmez.
+[/LIST]
+
+[HEADING=2]İzinler ve gizlilik[/HEADING]
+[LIST]
+[*][B]İnternet ve ağ durumu:[/B] dosyayı indirmek ve mobil veriyi korumak için.
+[*][B]Bildirim:[/B] ilerlemeyi göstermek için. Vermesen de indirme yapılır.
+[*][B]Depolama:[/B] yalnızca Android 9 ve öncesinde, dosyayı kaydetmek için.
+[/LIST]
+Kişilerine, konumuna, kamerana ve mikrofonuna erişim istenmez. Ayrıntısı Ayarlar'daki gizlilik politikasındadır.
+
+[HEADING=2]Kimler kullanabilir?[/HEADING]
+Android 7.0 ve üstü telefon ve tabletlerde çalışır. Yalnızca [B]sana ait, kamuya açık lisanslı ya da sahibinin indirmene izin verdiği[/B] içerikleri indir.
+
+[HEADING=2]İletişim[/HEADING]
+Geliştirici: HCaN. Soru, öneri ve hata bildirimi için [EMAIL]can@tkbilgin.com[/EMAIL] adresine yazabilir ya da [URL='https://www.tkbilgin.com/forum/']www.tkbilgin.com/forum[/URL] adresinde konu açabilirsin. Hata bildirirken telefon modelini, Android sürümünü ve indirmek istediğin siteyi yazarsan çözüm hızlanır.

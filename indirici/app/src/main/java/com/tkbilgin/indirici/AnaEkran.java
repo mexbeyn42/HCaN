@@ -574,11 +574,13 @@ public class AnaEkran extends Ekran {
 
         k = grup(p, "Hakkında");
         satir(k, R.drawable.i_bilgi, getString(R.string.ad), null).setText("Sürüm " + surum());
+        satir(k, R.drawable.i_kitap, "Tanıtım ve kullanım kılavuzu", v -> Metin.ac(this, "tanitim", "Kullanım kılavuzu")).setText("Özellikler, adım adım kullanım, ayarlar ve sorun giderme");
+        satir(k, R.drawable.i_belge, "Forum", v -> baglan(SITE + "forum/")).setText("Soru sor, öneri yaz: www.tkbilgin.com/forum");
         satir(k, R.drawable.i_kisi, "Geliştirici", v -> baglan(SITE)).setText("HCaN\nwww.tkbilgin.com");
         satir(k, R.drawable.i_posta, "E-posta", v -> baglan("mailto:" + EPOSTA + "?subject=" + android.net.Uri.encode(getString(R.string.ad) + " " + surum()))).setText(EPOSTA);
-        satir(k, R.drawable.i_kalkan, "Gizlilik politikası", v -> baglan(SITE + "indirici/gizlilik/")).setText("Hangi bilgiler kullanılır, hangileri kullanılmaz");
-        satir(k, R.drawable.i_kosul, "Kullanım koşulları", v -> baglan(SITE + "indirici/kosullar/")).setText("Yalnızca indirme hakkın olan içerikleri indir");
-        satir(k, R.drawable.i_kod, "Açık kaynak lisansları", v -> baglan(SITE + "indirici/lisanslar/")).setText("yt-dlp, FFmpeg, youtubedl-android, Fluent Icons");
+        satir(k, R.drawable.i_kalkan, "Gizlilik politikası", v -> Metin.ac(this, "gizlilik", "Gizlilik politikası")).setText("Hangi bilgiler kullanılır, hangileri kullanılmaz");
+        satir(k, R.drawable.i_kosul, "Kullanım koşulları", v -> Metin.ac(this, "kosullar", "Kullanım koşulları")).setText("Yalnızca indirme hakkın olan içerikleri indir");
+        satir(k, R.drawable.i_kod, "Açık kaynak lisansları", v -> Metin.ac(this, "lisanslar", "Açık kaynak lisansları")).setText("yt-dlp, FFmpeg, youtubedl-android, Fluent Icons");
         return kaydir(p);
     }
 

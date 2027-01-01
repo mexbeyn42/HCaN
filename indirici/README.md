@@ -21,6 +21,7 @@ Ortak kod `app/src/main`, sürüme özel kod `app/src/premium` ve `app/src/magaz
 - `DosyaIndir.java` : doğrudan dosya bağlantısı; adres bir sayfaysa ana resmi
 - `Kayit.java` : biten dosyayı Müzik / Filmler / Resimler / İndirilenler içindeki `Indirici` klasörüne koyar
 - `magaza/.../Satis.java`, `Reklam.java`, `PremiumEkran.java` : satın alma, reklam, Premium ekranı
+- `app/src/main/assets/*.md`, `Metin.java` : uygulama içi kılavuz ve yasal metinler; değişince `python3 arac/metin.py` site sayfalarını ve forum konusunu (`magaza/forum/konu.txt`) yeniler
 - `site/` : www.tkbilgin.com köküne yüklenecek sayfalar (gizlilik, koşullar, lisanslar, `reklam.json`, `app-ads.txt`)
 - `magaza/` : mağaza metni, görseller ve Play Console adımları
 
