@@ -1,0 +1,224 @@
+KONU BAŞLIĞI:
+Dosya Yönetici: dosya, arşiv, belge, resim, müzik ve video tek uygulamada | Tanıtım ve kullanım
+
+KONU METNİ:
+Dosya Yönetici, telefonundaki, SD kartındaki, USB belleğindeki ve ağdaki bütün dosyaları tek yerden yönetir. Dosyaları açmak ve düzenlemek için başka uygulama aramazsın.
+[RESİM: one-cikan-1024x500.png]
+
+[size=5][b]Kısaca[/b][/size]
+[list]
+[*][b]Android:[/b] 7.0 ve üzeri, telefon ve tablet
+[*][b]Boyut:[/b] yaklaşık 14 MB
+[*][b]Dil:[/b] Türkçe ve İngilizce
+[*][b]Geliştirici:[/b] HCaN
+[*][b]Ücret:[/b] ücretsiz, reklamlı. Premium reklamları kaldırır ve ek özellikler açar.
+[/list]
+
+[size=5][b]Öne çıkanlar[/b][/size]
+[list]
+[*]ZIP, 7Z ve TAR oluşturur; RAR dâhil pek çok arşivi açar.
+[*]Word, Excel, PowerPoint ve CSV dosyalarını telefonda düzenler.
+[*]Resim, müzik ve video düzenleyici içindedir.
+[*]Windows bilgisayara, NAS'a, FTP, SFTP ve WebDAV sunucularına bağlanır.
+[*]Dosyanı yükleme sitesine gönderir, paylaşım bağlantısını verir.
+[*]Dosyaların telefonunda kalır. Uygulama arka planda kendiliğinden çalışmaz.
+[/list]
+[RESİM: telefon-1.png]
+[RESİM: telefon-2.png]
+[RESİM: telefon-3.png]
+
+[size=5][b]İlk açılış[/b][/size]
+[list=1]
+[*]Uygulamayı aç, [b]İzin ver[/b] düğmesine dokun.
+[*]Açılan ekranda Dosya Yönetici için dosya erişimini aç ve geri dön.
+[/list]
+[list]
+[*]İzin yalnızca dosyalarını gösterip düzenlemek içindir. Dosyaların telefonunda kalır.
+[*]Altta dört bölüm vardır: [b]Ana sayfa[/b], [b]Dosyalar[/b], [b]Temizlik[/b], [b]Ayarlar[/b].
+[/list]
+
+[size=5][b]Ana sayfa[/b][/size]
+[list]
+[*]Üstte arama, altında depolamanın doluluğu, sonra kategoriler, araçlar ve son dosyalar yer alır.
+[*][b]Kategoriler:[/b] resimler, videolar, müzik, belgeler, indirilenler, arşivler, APK ve uygulamalar.
+[*][b]Araçlar:[/b] depolama analizi, temizlik, bilgisayardan erişim, ağ ve bulut, gizli kasa, çöp kutusu.
+[*]Sağ üstteki ay veya güneş simgesi koyu ve açık tema arasında geçer.
+[/list]
+
+[size=5][b]Dosya işlemleri[/b][/size]
+[list=1]
+[*]Bir dosyaya [b]basılı tut[/b]; sonra başka dosyalara dokunarak seçimi büyüt.
+[*]Alttaki düğmelerden [b]Kopyala[/b], [b]Taşı[/b], [b]Paylaş[/b] veya [b]Sil[/b]i seç. Öteki işlemler [b]Daha fazla[/b] menüsündedir.
+[*]Kopyalama ve taşımada hedef klasöre git, [b]Buraya yapıştır[/b]a dokun.
+[/list]
+[list]
+[*]Aynı adda dosya varsa üzerine yazabilir, atlayabilir ya da ikisini de tutabilirsin.
+[*][b]+[/b] düğmesi yeni klasör, metin dosyası, Word belgesi ve Excel tablosu oluşturur.
+[*]Sağ üstten sıralamayı ve liste ya da ızgara görünümünü değiştir.
+[*]Sık kullandığın klasörü favorilere ekle ya da ana ekrana kısayol koy.
+[*][b]Özellikler[/b] dosyanın boyutunu, tarihini ve sağlama toplamlarını gösterir.
+[/list]
+
+[size=5][b]Arama[/b][/size]
+[list]
+[*]Dosya adı yaz ya da süzgeç seç: tür, tarih, boyut.
+[*][b]*[/b] ve [b]?[/b] kullanabilirsin. Örnek: [b]*.pdf[/b] bütün PDF dosyalarını bulur.
+[*]Klasör içinden arama yaparsan yalnızca o klasörde arar.
+[/list]
+
+[size=5][b]Arşivler: ZIP, 7Z, RAR[/b][/size]
+[list=1]
+[*][b]Sıkıştırmak için[/b] dosyaları seç, [b]Daha fazla > Sıkıştır[/b] de.
+[*]Ad, biçim ve sıkıştırma düzeyini seç; istersen parola yaz ya da parçalara böl.
+[*][b]Oluştur[/b]a dokun.
+[/list]
+[list]
+[*][b]Açmak için[/b] arşive dokun. İçi klasör gibi görünür; tek dosyayı açabilir ya da [b]Tümünü çıkar[/b] diyebilirsin.
+[*]ZIP içindeki dosyaları çıkarmadan ekleyebilir, silebilir ve değiştirebilirsin.
+[*]Açılan türler: ZIP, 7Z, RAR (RAR5, parolalı ve çok parçalı), TAR, GZ, XZ, BZ2, ZST, LZ4, ISO, CAB, DEB ve daha fazlası.
+[*][b]Arşivi sına[/b], arşivin sağlam olup olmadığını denetler.
+[*]RAR arşivi açılır ama oluşturulamaz; RAR oluşturma hakkı sahibinin lisansına bağlıdır. Yerine 7Z kullan.
+[/list]
+
+[size=5][b]Word, Excel ve PowerPoint[/b][/size]
+[list=1]
+[*]Belgeye dokun; uygulamanın içinde açılır.
+[*]Üstteki [b]kalem[/b] düğmesine bas, değiştirmek istediğin paragrafa veya hücreye dokun.
+[*]Yeni metni yaz, [b]Tamam[/b] de, sonra [b]Kaydet[/b]e bas.
+[/list]
+[list]
+[*]Excel'de formül [b]=[/b] ile başlar: [b]=TOPLA(A1:A5)[/b]. Sonuç hemen hesaplanır.
+[*][b]Geri al[/b] ve [b]Yinele[/b] düğmeleri üst satırdadır.
+[*]Düzenlenen türler: DOCX, XLSX, PPTX, CSV, TSV.
+[*]Yalnızca okunan türler: DOC, XLS, PPT, ODT, ODS, ODP, RTF, EPUB, FB2, MOBI, Markdown, UDF.
+[*]Menüden [b]Yazdır veya PDF yap[/b] ile belgeyi PDF'e çevir.
+[/list]
+
+[size=5][b]Metin, kod ve PDF[/b][/size]
+[list]
+[*]TXT, JSON, XML, HTML ve kod dosyaları metin düzenleyicide açılır.
+[*]Bul ve değiştir, geri al, satır kaydırma ve yazı boyutu menüdedir.
+[*]PDF dosyasında sayfaya git, metni al, paylaş ve yazdır. Parolalı PDF de açılır.
+[*]Resimleri seçip [b]Resimden PDF yap[/b] ile tek PDF'te topla.
+[/list]
+
+[size=5][b]Resim düzenleme[/b][/size]
+[list=1]
+[*]Resmi aç, [b]Resmi düzenle[/b] düğmesine dokun.
+[*]Kırp, döndür, aynala, filtre seç; parlaklık, karşıtlık, doygunluk ve sıcaklığı ayarla.
+[*]Çizim yap ya da metin ekle.
+[*][b]Kopya olarak kaydet[/b] ya da üzerine yaz.
+[/list]
+[list]
+[*][b]Metni al[/b], resimdeki yazıyı metne çevirir. İnternet gerekmez.
+[/list]
+
+[size=5][b]Müzik ve video[/b][/size]
+[list]
+[*]Müzik, başka uygulamaya geçsen de çalar. Karıştır, yinele ve hız ayarı vardır.
+[*]Videoda tam ekran, hız ve ses düzeyi denetimi bulunur.
+[/list]
+[list=1]
+[*]Düzenlemek için dosyayı seç, [b]Videoyu düzenle[/b] ya da [b]Sesi düzenle[/b] de.
+[*]Başlangıcı ve bitişi sürükle; hızı, ses düzeyini ve çözünürlüğü seç.
+[*][b]Kaydet[/b]e bas. Özgün dosyan değişmez, yeni dosya oluşur.
+[/list]
+[list]
+[*]Videodan yalnızca sesi alabilir, sesi kaldırabilir ya da birkaç dosyayı birleştirebilirsin.
+[*]Şarkıyı telefonun zil sesi yapabilirsin.
+[/list]
+
+[size=5][b]Ağ ve bulut[/b][/size]
+[list=1]
+[*][b]Ağ ve bulut[/b]u aç, bağlantı türünü seç: SMB (Windows ve NAS), FTP, FTPS, SFTP, WebDAV.
+[*]Sunucu adresini, kullanıcı adını ve parolayı yaz, [b]Bağlan[/b]a dokun.
+[*]Sunucudaki dosyaları telefondakiler gibi aç, kopyala, sil.
+[/list]
+[list]
+[*]WebDAV ile Yandex Disk, Nextcloud, Koofr ve pCloud bağlanır.
+[*]Google Drive, OneDrive ve Dropbox dosyaları [b]Buluttan dosya al[/b] ile telefondaki uygulamaları üzerinden gelir.
+[*]Parolalar telefonda şifreli saklanır.
+[/list]
+
+[size=5][b]Dosya yükleme siteleri[/b][/size]
+[list=1]
+[*]Dosyayı seç, [b]Daha fazla > Siteye yükle, bağlantı al[/b] de.
+[*]Siteyi seç ve onayla. Bitince paylaşım bağlantısını kopyala.
+[/list]
+[list]
+[*]Hazır siteler: Gofile, Catbox, Litterbox.
+[*]Kendi siteni [b]Ayarlar > Dosya yükleme siteleri[/b] bölümünden ekle. Adresi ve dosya alanının adını sitenin API sayfasında bulursun.
+[*]Bağlantıyı bilen herkes dosyayı açabilir; özel dosyalarını yükleme.
+[/list]
+
+[size=5][b]Bilgisayardan erişim[/b][/size]
+[list=1]
+[*]Telefon ve bilgisayar aynı Wi-Fi ağında olsun.
+[*][b]Bilgisayardan erişim[/b]i aç, [b]Başlat[/b]a dokun.
+[*]Ekrandaki adresi bilgisayarın tarayıcısına yaz, giriş kodunu gir.
+[/list]
+[list]
+[*]Kablo ve program gerekmez. Tarayıcıdan dosya indirip yükleyebilirsin.
+[*]Yalnızca güvendiğin ağda kullan, işin bitince [b]Durdur[/b]a bas.
+[/list]
+
+[size=5][b]Gizli kasa (Premium)[/b][/size]
+[list=1]
+[*][b]Gizli kasa[/b]yı aç, en az 6 karakterli bir parola belirle.
+[*]Saklamak istediğin dosyaları seç, [b]Daha fazla > Kasaya koy[/b] de.
+[/list]
+[list]
+[*]Dosyalar AES-256 ile şifrelenir.
+[*][b]Parolanı unutursan dosyalar kurtarılamaz.[/b] Parolanı güvenli bir yere yaz.
+[/list]
+
+[size=5][b]Temizlik ve çöp kutusu[/b][/size]
+[list]
+[*][b]Temizlik[/b] geçici, boş, büyük ve birebir aynı dosyaları bulur. Sen onaylamadan hiçbir şey silinmez.
+[*][b]Depolama analizi[/b] yer kaplayan türleri, klasörleri ve dosyaları gösterir.
+[*]Silinen dosyalar 30 gün çöp kutusunda bekler; oradan geri alabilirsin.
+[/list]
+
+[size=5][b]Uygulamalar[/b][/size]
+[list]
+[*]Kurulu uygulamaları listele, APK olarak yedekle, paylaş ya da kaldır.
+[*]APK, APKS ve XAPK dosyalarını dosya listesinden kur.
+[/list]
+
+[size=5][b]Görünüm[/b][/size]
+[list]
+[*][b]Ayarlar > Tema:[/b] sistem, açık ya da koyu.
+[*]Android 12 ve sonrasında renkleri duvar kâğıdından alabilirsin.
+[*]Premium renk temaları: Gece, Mürdüm, Kiremit, Orman.
+[*]Türkçe ve İngilizce vardır.
+[/list]
+
+[size=5][b]Premium[/b][/size]
+[list]
+[*]Reklamsız kullanım, gizli kasa, toplu yeniden adlandırma, çift panel ve renk temaları.
+[*][b]Toplu yeniden adlandırma:[/b] birden çok dosya seç, kalıp yaz. Örnek: [b]Tatil {no}[/b].
+[*][b]Çift panel:[/b] tablette ya da telefon yatayken iki klasörü yan yana gösterir.
+[*]Aylık, yıllık ya da tek ödemeyle ömür boyu alınır. Satın alımlar Google Play hesabına bağlıdır.
+[*]Telefon değiştirince [b]Satın alımları geri yükle[/b]ye dokun.
+[/list]
+
+[size=5][b]Pil ve internet[/b][/size]
+[list]
+[*]Uygulama arka planda kendiliğinden çalışmaz, eşitleme yapmaz.
+[*]Arka planda yalnızca senin başlattığın iş sürer: kopyalama, müzik, bilgisayardan erişim.
+[/list]
+
+[size=5][b]Sorun giderme[/b][/size]
+[list]
+[*][b]Dosyalar görünmüyor:[/b] telefonun Ayarlar > Uygulamalar > Dosya Yönetici bölümünden dosya iznini aç.
+[*][b]Android/data açılmıyor:[/b] Android 11 ve sonrası bu klasörü bütün uygulamalara kapatır.
+[*][b]SD karta yazılmıyor:[/b] istenince SD kartın ana klasörünü seçip izin ver.
+[*][b]Ağa bağlanmıyor:[/b] aynı ağda olduğunu, adresi ve paylaşım adını denetle.
+[*][b]Çözemediysen[/b] forumdaki konuya ya da can@tkbilgin.com adresine yaz. Telefonunun modelini ve Android sürümünü ekle.
+[/list]
+
+[size=5][b]Gizlilik[/b][/size]
+Dosyaların ve adları toplanmaz. Ayrıntı uygulamada [b]Hakkında > Gizlilik politikası[/b] bölümündedir.
+
+[size=5][b]Soru ve öneri[/b][/size]
+Takıldığın yeri, telefonunun modelini ve Android sürümünü bu konunun altına yaz. E-posta: can@tkbilgin.com
