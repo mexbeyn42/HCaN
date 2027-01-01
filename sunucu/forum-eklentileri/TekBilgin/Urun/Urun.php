@@ -98,7 +98,7 @@ class Urun
 	{
 		$v = json_decode($u['veri'], true) ?: [];
 		unset($u['veri']);
-		$u += ['grup' => $v['grup'] ?? [], 's' => $v['s'] ?? [], 'gecmis' => $v['gecmis'] ?? [], 'el' => $v['el'] ?? []];
+		$u += ['grup' => $v['grup'] ?? [], 's' => $v['s'] ?? [], 'gecmis' => $v['gecmis'] ?? [], 'el' => $v['el'] ?? [], 'kaynakca' => $v['kaynakca'] ?? []];
 		return Alan::uygula($u);
 	}
 
@@ -211,7 +211,8 @@ class Urun
 	public static function rakip(array $u, int $adet): array
 	{
 		$l = array_filter(self::liste($u['tur']), fn($x) => (int) $x['urun_id'] !== (int) $u['urun_id'] && $x['fiyat']);
-		usort($l, fn($a, $b) => abs($a['fiyat'] - $u['fiyat']) <=> abs($b['fiyat'] - $u['fiyat']));
+		// Fiyatı bilinmeyen cihaza aynı markanın modelleri önerilir
+		usort($l, $u['fiyat'] ? fn($a, $b) => abs($a['fiyat'] - $u['fiyat']) <=> abs($b['fiyat'] - $u['fiyat']) : fn($a, $b) => ($b['marka'] === $u['marka']) <=> ($a['marka'] === $u['marka']));
 		return array_slice($l, 0, $adet);
 	}
 

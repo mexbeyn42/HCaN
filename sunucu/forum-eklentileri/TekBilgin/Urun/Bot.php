@@ -138,10 +138,11 @@ class Bot
 		return true;
 	}
 
-	public static function yayinla(string $tur = ''): int
+	/** $kimlik verilirse sıradaki yerine o cihazın konusu açılır (ör. artık satılmayan, fiyatı olmayan model) */
+	public static function yayinla(string $tur = '', int $kimlik = 0): int
 	{
 		$db = \XF::db();
-		for ($n = 0; $n < 3 && ($u = self::aday($tur)); $n++)
+		for ($n = 0; $n < ($kimlik ? 1 : 3) && ($u = $kimlik ? Urun::bir($kimlik) : self::aday($tur)); $n++)
 		{
 			$y = new Yazi($u);
 			$b = $y->baslik();
@@ -175,7 +176,7 @@ class Bot
 			}
 			$ad = \XF::app()->router('public')->prepareStringForUrl($u['model'], true);
 			$id = Islem::ekleyici($k, $hash)(Kapak::ciz($u, Urun::renk($u), (int) $u['urun_id']), mb_substr($ad, 0, 80) . '-ozellikleri.webp');
-			$m = $y->metin("[ATTACH=full alt=\"" . $u['model'] . " özellikleri ve fiyatı\"]{$id}[/ATTACH]");
+			$m = $y->metin("[ATTACH=full alt=\"" . $u['model'] . " özellikleri\"]{$id}[/ATTACH]");
 			$kisa = preg_replace('~\s*\(.*$~', '', $u['model']);
 			// Günde onlarca cihaz konusu sosyal hesaplara yağmasın
 			$o = \XF::options();
@@ -183,7 +184,7 @@ class Bot
 			$o->tbKbPaylas = false;
 			try
 			{
-				$t = Islem::konuAc($f, $k, $b, $m, 0, $hash, [$kisa . ' özellikleri', $kisa . ' fiyatı', $kisa . ' inceleme', $u['tur'] === 'telefon' ? $kisa . ' batarya' : $kisa . ' ekran kartı']);
+				$t = Islem::konuAc($f, $k, $b, $m, 0, $hash, [$kisa . ' özellikleri', $kisa . ($u['fiyat'] ? ' fiyatı' : ' kaç mAh'), $kisa . ' inceleme', $u['tur'] === 'telefon' ? $kisa . ' batarya' : $kisa . ' ekran kartı']);
 			}
 			finally
 			{

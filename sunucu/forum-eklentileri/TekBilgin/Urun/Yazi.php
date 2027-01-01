@@ -17,7 +17,8 @@ class Yazi
 		$this->s = $u['s'];
 		$this->ad = preg_replace('~\s*\(.*$~', '', $u['model']);
 		$this->tur = ['telefon' => 'telefon', 'laptop' => 'dizüstü bilgisayar', 'masaustu' => 'masaüstü bilgisayar'][$u['tur']];
-		foreach (\XF::db()->fetchAll('SELECT urun_id, model, fiyat, thread_id, veri FROM xf_tb_urun WHERE tur = ? AND urun_id <> ? AND fiyat BETWEEN ? AND ?', [$u['tur'], $u['urun_id'], (int) ($u['fiyat'] * .72), (int) ($u['fiyat'] * 1.35)]) AS $x)
+		// Fiyatı bilinmeyen cihaz fiyatla karşılaştırılmaz
+		foreach (!$u['fiyat'] ? [] : \XF::db()->fetchAll('SELECT urun_id, model, fiyat, thread_id, veri FROM xf_tb_urun WHERE tur = ? AND urun_id <> ? AND fiyat BETWEEN ? AND ?', [$u['tur'], $u['urun_id'], (int) ($u['fiyat'] * .72), (int) ($u['fiyat'] * 1.35)]) AS $x)
 		{
 			$x['s'] = json_decode($x['veri'], true)['s'] ?? [];
 			unset($x['veri']);
@@ -33,7 +34,7 @@ class Yazi
 
 	public function baslik(): string
 	{
-		return mb_substr($this->u['model'] . ' Özellikleri ve Fiyatı', 0, 150);
+		return mb_substr($this->u['model'] . ($this->u['fiyat'] ? ' Özellikleri ve Fiyatı' : ' Özellikleri'), 0, 150);
 	}
 
 	/** Benzer fiyatlı cihazların ortanca değeri; en az beş cihaz yoksa 0 */
@@ -93,6 +94,9 @@ class Yazi
 	public function metin(string $resim): string
 	{
 		$t = $this->u['tur'] === 'telefon' ? $this->telefon($resim) : $this->bilgisayar($resim);
+		// Özellikleri mağazadan gelmeyen cihazda bilginin ve fotoğrafın kaynağı yazılır
+		$k = $this->u['kaynakca'] ?? [];
+		$t .= $k ? "\n\n[SIZE=2]" . implode("\n", $k) . '[/SIZE]' : '';
 		return trim(preg_replace("~\n{3,}~", "\n\n", $t));
 	}
 

@@ -8,6 +8,7 @@ class Kapak extends \TekBilgin\Bot\Gorsel
 	public static function ciz(array $u, string $renk, int $r): string
 	{
 		[$w, $h] = [2400, 1400];
+		$rozet = empty($u['fiyat']) ? 'Teknik Özellikler' : 'Özellikler ve Fiyat';
 		[$a, $b] = array_map([self::class, 'rgb'], self::VURGU[$r % 8]);
 		$koyu = (bool) (intdiv($r, 4) % 2);
 		$c = $koyu ? [255, 255, 255] : [17, 24, 48];
@@ -15,8 +16,8 @@ class Kapak extends \TekBilgin\Bot\Gorsel
 		$i = self::zemin($w, $h, $koyu, $a, $b, $r);
 		$ad = preg_replace('~\s*\(.*$~', '', $u['model']);
 		$y = self::baslik($i, $ad, (string) substr(strrchr(' ' . $ad, ' '), 1), 110, 110, 1300, 470, 138, $c, $va);
-		self::yuvarlak($i, 110, $y + 30, 110 + self::en('Özellikler ve Fiyat', 44, true) + 90, $y + 130, 28, self::renk($i, $b));
-		self::yaz($i, 'Özellikler ve Fiyat', 44, 155, $y + 98, [255, 255, 255], true);
+		self::yuvarlak($i, 110, $y + 30, 110 + self::en($rozet, 44, true) + 90, $y + 130, 28, self::renk($i, $b));
+		self::yaz($i, $rozet, 44, 155, $y + 98, [255, 255, 255], true);
 		$ust = max($y + 190, 720);
 		foreach (array_slice($u['kisa'], 0, 4) AS $n => [$simge, $yazi, $ac])
 		{
