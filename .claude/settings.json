@@ -20,6 +20,38 @@
     }
   },
   "enabledPlugins": {
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "impeccable@impeccable": false,
+    "claude-code-setup@claude-plugins-official": false,
+    "find-skills@synced": false,
+    "frontend-design@synced": false,
+    "telegram@synced": false
+  },
+  "skillOverrides": {
+    "seo": "user-invocable-only",
+    "web-quality-audit": "user-invocable-only",
+    "core-web-vitals": "user-invocable-only",
+    "performance": "user-invocable-only",
+    "best-practices": "user-invocable-only",
+    "agent-browser": "user-invocable-only",
+    "find-skills": "user-invocable-only",
+    "grilling": "user-invocable-only",
+    "anthropic-skills:android-widget-builder": "user-invocable-only",
+    "anthropic-skills:iphone-widget-builder": "user-invocable-only",
+    "anthropic-skills:skill-creator": "user-invocable-only",
+    "anthropic-skills:pptx": "user-invocable-only",
+    "anthropic-skills:artifact-emulator": "user-invocable-only",
+    "anthropic-skills:morning": "user-invocable-only",
+    "anthropic-skills:google-workspace": "user-invocable-only",
+    "anthropic-skills:computer-use": "user-invocable-only",
+    "anthropic-skills:import-memory": "user-invocable-only",
+    "anthropic-skills:built-in-browser": "user-invocable-only",
+    "anthropic-skills:chrome-browser": "user-invocable-only",
+    "anthropic-skills:deep-research": "user-invocable-only",
+    "anthropic-skills:docx": "user-invocable-only",
+    "anthropic-skills:xlsx": "user-invocable-only",
+    "anthropic-skills:pdf": "user-invocable-only",
+    "anthropic-skills:docs": "user-invocable-only",
+    "agent-reach": "user-invocable-only"
   }
 }
