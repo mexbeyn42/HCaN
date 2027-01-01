@@ -57,6 +57,30 @@ class EkranTest {
     @Test fun premium() { ac("premium", "7-premium"); k.onNodeWithText("Satın al").assertExists() }
     @Test fun reklamDurumu() { ac("ayarlar", "18-durum"); k.onNodeWithText("Sürüm", true).performScrollTo().performClick(); k.onNodeWithText("Reklam durumu", true).assertExists() }
     @Test fun ayarlar() { ac("ayarlar", "8-ayarlar"); k.onNodeWithText("English").performClick(); k.onNodeWithText("Settings").assertExists() }
+    @Test fun izle() {
+        val az = listOf(3_300_000L, 3_150_000L, 3_150_000L, 2_960_000L, 2_960_000L, 2_260_000L, 2_260_000L, 2_260_000L); var n = 0
+        val eski = com.tkbilgin.rontgen.arac.Izleme.olc
+        com.tkbilgin.rontgen.arac.Izleme.olc = { c -> n++; val d = (Math.sin(n / 4.0) + Math.sin(n / 1.7)) / 2
+            val h = az.mapIndexed { i, a -> com.tkbilgin.rontgen.veri.Islemci.Hizi((a * (.5 + .28 * d + .02 * i)).toLong(), 360_000, a) }
+            com.tkbilgin.rontgen.arac.Anlik(com.tkbilgin.rontgen.veri.Islemci.tempo(h), h, (4_600_000_000 + 180_000_000 * d).toLong(), 7_900_000_000, (2_400_000 * (1 + d)).toLong(), (420_000 * (1 - d)).toLong(), com.tkbilgin.rontgen.veri.Pil.oku(c), 0, listOf("İşlemci" to 46.2, "Kasa" to 34.1)) }
+        try {
+            k.setContent { RontgenTema { Uygulama("arac/izle") } }
+            repeat(64) { k.mainClock.advanceTimeBy(1000); Thread.sleep(15); k.waitForIdle() }
+            k.onRoot().captureRoboImage("build/ekranlar/19-izle.png"); k.onNodeWithText("İşlemci temposu").assertExists()
+        } finally { com.tkbilgin.rontgen.arac.Izleme.olc = eski }
+    }
+    @Test fun bellek() { ac("bilgi/BELLEK", "20-bellek"); k.onNodeWithText("Canlı izle").assertExists() }
+    @Test fun depoIzinsiz() {
+        Shadows.shadowOf(ctx.getSystemService(android.app.AppOpsManager::class.java)).setMode(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), ctx.packageName, android.app.AppOpsManager.MODE_IGNORED)
+        ac("arac/depo", "21-depo-izinsiz"); k.onNodeWithText("İzin ekranını aç").assertExists()
+    }
+    @Test fun depoAyrintili() {
+        val gb = 1_000_000_000L; val ben = ctx.packageName
+        val o = com.tkbilgin.rontgen.arac.DepoOzeti(256 * gb, 90 * gb, 62 * gb, 31 * gb, 28 * gb, 4 * gb, listOf("Mesajlaşma" to 14L, "Harita" to 6L, "Müzik" to 3L).mapIndexed { i, (a, n) -> com.tkbilgin.rontgen.arac.DepoUyg("$ben.$i", a, n * gb / 4, n * gb, gb / 3) })
+        k.setContent { RontgenTema { androidx.compose.runtime.CompositionLocalProvider(com.tkbilgin.rontgen.arayuz.YerelGezgin provides com.tkbilgin.rontgen.arayuz.Gezgin(mutableListOf("arac/depo"))) { com.tkbilgin.rontgen.arayuz.Sayfa("Depolama çözümleyici") { depoIcerik(ctx, o) } } } }
+        k.waitForIdle(); k.onNodeWithText("90,0 GB boş").assertExists(); k.onRoot().captureRoboImage("build/ekranlar/23-depo.png")
+    }
+    @Test fun islemci() = ac("bilgi/ISLEMCI", "22-islemci")
     @Test fun sarj() = ac("arac/sarj", "9-sarj")
     @Test fun debloat() = ac("arac/debloat", "10-debloat")
     @Test fun kodlar() = ac("arac/kodlar", "11-kodlar")

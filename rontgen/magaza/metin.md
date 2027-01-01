@@ -16,7 +16,7 @@ TELEFON BİLGİSİ
 • İşlemci, çekirdek kümeleri, anlık frekans, GPU
 • Pil sağlığı tahmini, şarj döngüsü, anlık watt
 • Ekran Hz ve HDR, kamera lensleri, sensörler, Widevine düzeyi
-• RAM, depolama, ağ, IP ve DNS
+• RAM dağılımı ve takas alanı, depolama, ağ, IP ve DNS
 
 GÜVENLİK
 • Donanım onaylı bootloader denetimi, root izleri, yama yaşı
@@ -26,6 +26,8 @@ ARAÇLAR
 • Telefonunuzda gerçekten açılan gizli ayarlar ve markaya göre gizli kodlar
 • Hata raporu (bugreport) çözümleyici: gerçek pil kapasitesi, çöken uygulamalar
 • Shizuku ile sistem temizliği, geri yükleme
+• Canlı izleme: çekirdek hızları, RAM, ağ hızı ve ısı grafikleri
+• Depolama çözümleyici: yeri dolduran uygulama ve dosya türleri
 • Şarj ölçer, hız ve ısınma testi, ekran süresi, uygulama gezgini, pusula, su terazisi
 • Ana ekran bileşeni
 
@@ -43,6 +45,6 @@ See inside your phone. TestTer shows your hardware live on one drawing, finds fa
 USED PHONE CHECK: up to 12 tests in order, plus automatic bootloader, root, battery and software region checks, with a score and a shareable report.
 PHONE INFO: processor and clusters, GPU, battery health estimate, cycles, live watts, display, cameras, sensors, DRM, memory, network.
 SECURITY: hardware-attested bootloader state, root traces, patch age, added certificates.
-TOOLS: hidden settings that really open on your phone, secret codes by brand, bug report analyser, debloat with Shizuku, charge meter, speed and heat test, screen time, app explorer, compass, spirit level, widget.
+TOOLS: live monitor (core speeds, RAM, network speed, heat), storage analyser, hidden settings that really open on your phone, secret codes by brand, bug report analyser, debloat with Shizuku, charge meter, speed and heat test, screen time, app explorer, compass, spirit level, widget.
 
 Some details depend on the model. No account needed; your device details are never sent to us. The free version contains ads. One payment removes them for life and unlocks PDF reports.

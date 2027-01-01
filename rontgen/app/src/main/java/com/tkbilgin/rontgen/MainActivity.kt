@@ -10,11 +10,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Build
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
@@ -59,7 +54,7 @@ private val kaydedici = listSaver<SnapshotStateList<String>, String>({ it.toList
 fun Uygulama(ilk: String = "ozet") {
     val yigin = rememberSaveable(saver = kaydedici) { mutableStateListOf(ilk) }
     val g = remember(yigin) { Gezgin(yigin) }
-    val sekmeler = listOf(Triple("ozet", t("Röntgen", "X-Ray"), Icons.Rounded.Home), Triple("bilgi", t("Bilgi", "Info"), Icons.Rounded.Smartphone), Triple("testler", t("Testler", "Tests"), Icons.Rounded.CheckCircle), Triple("araclar", t("Araçlar", "Tools"), Icons.Rounded.Build))
+    val sekmeler = listOf(Triple("ozet", t("Röntgen", "X-Ray"), Ikon.Home), Triple("bilgi", t("Bilgi", "Info"), Ikon.Smartphone), Triple("testler", t("Testler", "Tests"), Ikon.CheckCircle), Triple("araclar", t("Araçlar", "Tools"), Ikon.Build))
     val kok = sekmeler.any { it.first == g.simdi }
     BackHandler(g.yigin.size > 1 || g.simdi != "ozet") { if (!g.geri()) g.sekme("ozet") }
     CompositionLocalProvider(YerelGezgin provides g) {

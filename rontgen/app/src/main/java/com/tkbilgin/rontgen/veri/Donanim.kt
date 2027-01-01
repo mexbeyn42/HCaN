@@ -44,6 +44,10 @@ object Bellek {
         return if ("ufs" in b) "UFS" else if ("mmc" in b || "sdhci" in b) "eMMC" else null
     }
 
+    /** /proc/meminfo, bayt olarak. */
+    fun meminfo(): Map<String, Long> = memCoz(runCatching { java.io.File("/proc/meminfo").readText() }.getOrDefault(""))
+    internal fun memCoz(s: String): Map<String, Long> = Regex("(?m)^(\\S+?):\\s+(\\d+) kB").findAll(s).associate { it.groupValues[1] to it.groupValues[2].toLong() * 1024 }
+
     fun bolumler(ctx: Context): List<Bolum> = bolumler {
         val m = ram(ctx)
         bolum("RAM") {
@@ -54,19 +58,30 @@ object Bellek {
             satir(t("Düşük bellek eşiği", "Low memory threshold")) { boyut(m.threshold) }
             satir(t("Uygulama başına sınır", "Per-app heap limit")) { "${ctx.getSystemService(ActivityManager::class.java).largeMemoryClass} MB" }
         }
+        bolum(t("Belleğin dağılımı", "Memory breakdown")) {
+            val b = meminfo()
+            satir(t("Etkin kullanılan", "Active")) { b["Active"]?.let(::boyut) }
+            satir(t("Etkin olmayan", "Inactive")) { b["Inactive"]?.let(::boyut) }
+            satir(t("Dosya önbelleği", "File cache"), not = t("Gerekince hemen boşaltılır", "Freed instantly when needed")) { b["Cached"]?.let(::boyut) }
+            satir(t("Çekirdeğin kullandığı", "Used by the kernel")) { b["Slab"]?.let { boyut(it + (b["KernelStack"] ?: 0) + (b["PageTables"] ?: 0)) } }
+        }
+        bolum(t("Takas alanı (zRAM, ek RAM)", "Swap (zRAM, extended RAM)")) {
+            val b = meminfo(); val top = b["SwapTotal"] ?: 0; val bos = b["SwapFree"] ?: 0
+            if (top > 0) { satir(t("Toplam", "Total")) { boyut(top) }; satir(t("Dolu", "Used")) { "${boyut(top - bos)} (${yuzde((top - bos) * 100 / top)})" } }
+        }
         bolum(t("Dahili depolama", "Internal storage")) {
             val (top, bos) = depo()
             satir(t("Kapasite", "Capacity")) { ctx.getSystemService(android.app.usage.StorageStatsManager::class.java).getTotalBytes(StorageManager.UUID_DEFAULT).let { "${etiket((it * 1.0).toLong(), DEPO)} GB" } }
-            satir(t("Dolu", "Used")) { "${boyut(top - bos)} (${yuzde((top - bos) * 100 / top)})" }
-            satir(t("Boş", "Free"), if (bos < top / 10) Durum.UYARI else null) { boyut(bos) }
+            satir(t("Dolu", "Used")) { "${boyut(top - bos, 1000)} (${yuzde((top - bos) * 100 / top)})" }
+            satir(t("Boş", "Free"), if (bos < top / 10) Durum.UYARI else null) { boyut(bos, 1000) }
             satir(t("Bellek türü", "Storage type")) { depoTuru() }
             satir(t("Dosya sistemi", "File system")) { java.io.File("/proc/mounts").useLines { l -> l.map { it.split(' ') }.firstOrNull { it.getOrNull(1) == "/data" }?.get(2) } }
         }
         ctx.getExternalFilesDirs(null).filterNotNull().filter { Environment.isExternalStorageRemovable(it) }.forEach { f ->
             bolum(t("SD kart", "SD card")) {
                 val s = StatFs(f.path)
-                satir(t("Kapasite", "Capacity")) { boyut(s.totalBytes) }
-                satir(t("Boş", "Free")) { boyut(s.availableBytes) }
+                satir(t("Kapasite", "Capacity")) { boyut(s.totalBytes, 1000) }
+                satir(t("Boş", "Free")) { boyut(s.availableBytes, 1000) }
             }
         }
     }

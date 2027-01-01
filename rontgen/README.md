@@ -26,4 +26,4 @@ Her yüklemede `app/build.gradle.kts` içindeki `versionCode` bir artar. Paket a
 - `QUERY_ALL_PACKAGES`, konum, SMS ve kamera izni kullanılmaz. Mikrofon yalnızca testte istenir.
 - Sistem temizliği, kullanıcı Shizuku'ya izin verip her uygulama için düğmeye basmadan işlem yapmaz ve yalnızca `Debloat.kt` listesindeki paketlere dokunabilir.
 
-`magaza/`: ikon, öne çıkan görsel, örnek ekran görüntüleri ve metinler. Görüntüler örnek verilerle üretilmiştir; yayından önce gerçek telefondan alınanlarla değiştirin.
+`magaza/`: ikon (kaynağı `ikon.svg`), öne çıkan görsel, örnek ekran görüntüleri ve metinler. Görüntüler örnek verilerle üretilmiştir; yayından önce gerçek telefondan alınanlarla değiştirin.

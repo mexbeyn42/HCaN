@@ -9,8 +9,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -47,20 +45,22 @@ fun OzetEkrani() {
         OzetVeri(Pil.oku(ctx), ((m.totalMem - m.availMem) * 100 / m.totalMem.coerceAtLeast(1)).toInt(), Bellek.etiket(m.totalMem, Bellek.RAM), ((top - bos) * 100 / top.coerceAtLeast(1)).toInt(), Bellek.etiket(gercek, Bellek.DEPO),
             runCatching { Ekran.ekran(ctx).supportedModes.maxOf { it.refreshRate }.roundToInt() }.getOrDefault(60), Islemci.soc(), runCatching { ctx.getSystemService(android.hardware.camera2.CameraManager::class.java).cameraIdList.size }.getOrDefault(0))
     }
+    val tempo = oku(araMs = 2000) { Islemci.tempo(Islemci.hizlar()) }
     val guv = oku { Guvenlik.ozet(ctx) }
     Sayfa(Sistem.pazarAdi(), geri = false, eylem = {
-        if (!SatinAlma.premium) IconButton({ g.git("premium") }) { Icon(Icons.Rounded.WorkspacePremium, t("Reklamsız sürüm", "Ad-free version"), tint = Renk.mercan) }
-        IconButton({ g.git("ayarlar") }) { Icon(Icons.Rounded.Settings, t("Ayarlar", "Settings"), tint = Renk.soluk) }
+        if (!SatinAlma.premium) IconButton({ g.git("premium") }) { Icon(Ikon.WorkspacePremium, t("Reklamsız sürüm", "Ad-free version"), tint = Renk.mercan) }
+        IconButton({ g.git("ayarlar") }) { Icon(Ikon.Settings, t("Ayarlar", "Settings"), tint = Renk.soluk) }
     }) {
         item {
             Text(listOfNotNull("Android ${Build.VERSION.RELEASE}", Sistem.arayuz(), Build.MODEL.takeIf { it != Sistem.pazarAdi() }).joinToString("  ·  "), Modifier.padding(horizontal = 2.dp), style = MaterialTheme.typography.bodyMedium, color = Renk.soluk)
         }
         item { Kart { RontgenCizimi(v) { g.git("bilgi/$it") } } }
+        item { KaynakKarti(v, tempo) { g.git("arac/izle") } }
         item { GuvenlikKarti(guv) { g.git("bilgi/GUVENLIK") } }
         item {
             Kart(renk = Renk.mercanAcik, tikla = { g.git("ikinciel") }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IkonKutu(Icons.Rounded.FactCheck, Renk.mercan, Color.White, 48); Spacer(Modifier.width(14.dp))
+                    IkonKutu(Ikon.FactCheck, Renk.mercan, Color.White, 48); Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(t("İkinci el kontrolü", "Second-hand check"), style = MaterialTheme.typography.titleLarge)
                         Text(t("Telefonu almadan veya satmadan önce baştan sona test edin, raporunu paylaşın.", "Test a phone end to end before you buy or sell, and share the report."), style = MaterialTheme.typography.bodySmall)
@@ -70,15 +70,28 @@ fun OzetEkrani() {
         }
         item {
             Kart {
-                Oge(t("Gizli ayarlar", "Hidden settings"), t("Menülerde görünmeyen ekranlar", "Screens missing from the menus"), Icons.Rounded.SettingsSuggest, Renk.mor, Renk.morAcik) { g.git("arac/gizli") }
+                Oge(t("Gizli ayarlar", "Hidden settings"), t("Menülerde görünmeyen ekranlar", "Screens missing from the menus"), Ikon.SettingsSuggest, Renk.mor, Renk.morAcik) { g.git("arac/gizli") }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Renk.cizgi)
-                Oge(t("Şarj ölçer", "Charge meter"), t("Kablo ve adaptörün gerçek gücü", "Real power of your cable and charger"), Icons.Rounded.Bolt, Renk.uyari, Renk.uyariAcik) { g.git("arac/sarj") }
+                Oge(t("Şarj ölçer", "Charge meter"), t("Kablo ve adaptörün gerçek gücü", "Real power of your cable and charger"), Ikon.Bolt, Renk.uyari, Renk.uyariAcik) { g.git("arac/sarj") }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Renk.cizgi)
-                Oge(t("Sistem temizliği", "Debloat"), t("Ön yüklü gereksiz uygulamalar", "Unwanted preinstalled apps"), Icons.Rounded.CleaningServices, Renk.iyi, Renk.iyiAcik) { g.git("arac/debloat") }
+                Oge(t("Sistem temizliği", "Debloat"), t("Ön yüklü gereksiz uygulamalar", "Unwanted preinstalled apps"), Ikon.CleaningServices, Renk.iyi, Renk.iyiAcik) { g.git("arac/debloat") }
             }
         }
     }
 }
+
+@Composable
+private fun KaynakKarti(v: OzetVeri?, tempo: Int?, tikla: () -> Unit) = Kart(tikla = tikla) { Column(Modifier.padding(16.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        IkonKutu(Ikon.Pulse, boy = 36); Text(t("Canlı izleme", "Live monitor"), Modifier.weight(1f).padding(start = 11.dp), style = MaterialTheme.typography.titleMedium)
+        Icon(Ikon.KeyboardArrowRight, null, tint = Renk.soluk)
+    }
+    Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+        listOfNotNull(tempo?.let { Triple(t("İşlemci", "CPU"), it, Renk.ana) }, Triple("RAM", v?.ramYuzde ?: 0, Renk.mor), Triple(t("Depolama", "Storage"), v?.depoYuzde ?: 0, Renk.mercan)).forEach { (ad, n, r) ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) { Halka(n / 100f, r, if (v == null) "–" else yuzde(n), 82); Text(ad, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = Renk.soluk) }
+        }
+    }
+} }
 
 @Composable
 private fun GuvenlikKarti(o: GuvenlikOzeti?, tikla: () -> Unit) = Kart(tikla = tikla) {

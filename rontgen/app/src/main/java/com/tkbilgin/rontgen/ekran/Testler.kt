@@ -24,8 +24,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -62,18 +60,18 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 enum class Test(val tr: String, val en: String, val trAlt: String, val enAlt: String, val ikon: ImageVector, val tam: Boolean = false) {
-    RENK("Ekran renkleri", "Screen colours", "Ölü piksel, leke ve yanma izi için ekranı tek renge boyar. Dokundukça renk değişir.", "Fills the screen with one colour to reveal dead pixels and burn-in. Tap for the next.", Icons.Rounded.Palette, true),
-    DOKUNMA("Dokunmatik yüzey", "Touch surface", "Parmağınızı gezdirerek bütün kareleri boyayın. Boyanmayan yer arızalıdır.", "Drag your finger over every square. Squares that stay empty are faulty.", Icons.Rounded.TouchApp, true),
-    COKLU("Çoklu dokunma", "Multi-touch", "Birkaç parmağınızı aynı anda ekrana koyun.", "Put several fingers on the screen at once.", Icons.Rounded.PanTool, true),
-    HOPARLOR("Hoparlör ve ahize", "Speaker and earpiece", "Her çıkıştan ayrı ayrı ses çalar. Cızırtı veya sessizlik arızadır.", "Plays a tone on each output. Crackling or silence means a fault.", Icons.Rounded.VolumeUp),
-    MIKROFON("Mikrofon", "Microphone", "Üç saniye kaydeder, sonra size dinletir. Kayıt saklanmaz.", "Records three seconds and plays it back. Nothing is stored.", Icons.Rounded.Mic),
-    TITRESIM("Titreşim", "Vibration", "Farklı güçlerde titreşim verir.", "Vibrates with different strengths.", Icons.Rounded.Vibration),
-    SENSOR("Sensörler", "Sensors", "Telefonu çevirin, üstünü elinizle kapatın; her satır tepki vermeli.", "Turn the phone and cover the top; every row should react.", Icons.Rounded.Sensors),
-    TUSLAR("Yan tuşlar", "Side buttons", "Ses açma ve kısma tuşlarına basın.", "Press volume up and volume down.", Icons.Rounded.SmartButton),
-    BIYOMETRI("Parmak izi / yüz", "Fingerprint / face", "Kayıtlı parmak izinizle veya yüzünüzle doğrulama ister.", "Asks for your enrolled fingerprint or face.", Icons.Rounded.Fingerprint),
-    KAMERA("Kameralar", "Cameras", "Kamera uygulamasını açar. Ön ve arka lensleri, netlemeyi deneyin.", "Opens the camera app. Try front and rear lenses and focus.", Icons.Rounded.PhotoCamera),
-    FLAS("Flaş", "Flash", "El fenerini açıp kapatır.", "Turns the torch on and off.", Icons.Rounded.FlashlightOn),
-    SARJ("Şarj girişi", "Charging port", "Şarj kablosunu takıp çıkarın; kabloyu hafifçe oynatın, bağlantı kopmamalı.", "Plug and unplug the charger; wiggle it gently, it should stay connected.", Icons.Rounded.Power);
+    RENK("Ekran renkleri", "Screen colours", "Ölü piksel, leke ve yanma izi için ekranı tek renge boyar. Dokundukça renk değişir.", "Fills the screen with one colour to reveal dead pixels and burn-in. Tap for the next.", Ikon.Palette, true),
+    DOKUNMA("Dokunmatik yüzey", "Touch surface", "Parmağınızı gezdirerek bütün kareleri boyayın. Boyanmayan yer arızalıdır.", "Drag your finger over every square. Squares that stay empty are faulty.", Ikon.TouchApp, true),
+    COKLU("Çoklu dokunma", "Multi-touch", "Birkaç parmağınızı aynı anda ekrana koyun.", "Put several fingers on the screen at once.", Ikon.PanTool, true),
+    HOPARLOR("Hoparlör ve ahize", "Speaker and earpiece", "Her çıkıştan ayrı ayrı ses çalar. Cızırtı veya sessizlik arızadır.", "Plays a tone on each output. Crackling or silence means a fault.", Ikon.VolumeUp),
+    MIKROFON("Mikrofon", "Microphone", "Üç saniye kaydeder, sonra size dinletir. Kayıt saklanmaz.", "Records three seconds and plays it back. Nothing is stored.", Ikon.Mic),
+    TITRESIM("Titreşim", "Vibration", "Farklı güçlerde titreşim verir.", "Vibrates with different strengths.", Ikon.Vibration),
+    SENSOR("Sensörler", "Sensors", "Telefonu çevirin, üstünü elinizle kapatın; her satır tepki vermeli.", "Turn the phone and cover the top; every row should react.", Ikon.Sensors),
+    TUSLAR("Yan tuşlar", "Side buttons", "Ses açma ve kısma tuşlarına basın.", "Press volume up and volume down.", Ikon.SmartButton),
+    BIYOMETRI("Parmak izi / yüz", "Fingerprint / face", "Kayıtlı parmak izinizle veya yüzünüzle doğrulama ister.", "Asks for your enrolled fingerprint or face.", Ikon.Fingerprint),
+    KAMERA("Kameralar", "Cameras", "Kamera uygulamasını açar. Ön ve arka lensleri, netlemeyi deneyin.", "Opens the camera app. Try front and rear lenses and focus.", Ikon.PhotoCamera),
+    FLAS("Flaş", "Flash", "El fenerini açıp kapatır.", "Turns the torch on and off.", Ikon.FlashlightOn),
+    SARJ("Şarj girişi", "Charging port", "Şarj kablosunu takıp çıkarın; kabloyu hafifçe oynatın, bağlantı kopmamalı.", "Plug and unplug the charger; wiggle it gently, it should stay connected.", Ikon.Power);
     val ad get() = t(tr, en)
     val alt get() = t(trAlt, enAlt)
 
@@ -107,7 +105,7 @@ fun TestListesi() {
     Sayfa(t("Donanım testleri", "Hardware tests"), geri = false, eylem = {
         if (TestKayit.sonuc.isNotEmpty()) TextButton({ TestKayit.sifirla(ctx) }) { Text(t("Sıfırla", "Reset"), style = MaterialTheme.typography.labelLarge, color = Renk.ana) }
     }) {
-        item { AnaDugme(t("Hepsini sırayla test et", "Run all in order"), ikon = Icons.Rounded.PlayArrow) { Test.entries.first { it.uygun(ctx) }.let { g.git("sira/${it.name}") } } }
+        item { AnaDugme(t("Hepsini sırayla test et", "Run all in order"), ikon = Ikon.PlayArrow) { Test.entries.first { it.uygun(ctx) }.let { g.git("sira/${it.name}") } } }
         item { Kart { Test.entries.filter { it.uygun(ctx) }.forEachIndexed { i, x ->
             if (i > 0) HorizontalDivider(Modifier.padding(start = 70.dp, end = 16.dp), color = Renk.cizgi)
             Oge(x.ad, null, x.ikon, son = { SonucEtiketi(x) }) { g.git("test/${x.name}") }
@@ -144,14 +142,14 @@ fun TestEkrani(x: Test, sirali: Boolean) {
             Kart { Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 IkonKutu(x.ikon, boy = 72)
                 when (x) {
-                    Test.RENK, Test.DOKUNMA, Test.COKLU -> AnaDugme(t("Başlat", "Start"), ikon = Icons.Rounded.PlayArrow) { calisiyor = true }
+                    Test.RENK, Test.DOKUNMA, Test.COKLU -> AnaDugme(t("Başlat", "Start"), ikon = Ikon.PlayArrow) { calisiyor = true }
                     Test.HOPARLOR -> HoparlorTesti()
                     Test.MIKROFON -> MikrofonTesti()
                     Test.TITRESIM -> TitresimTesti()
                     Test.SENSOR -> SensorTesti()
                     Test.TUSLAR -> TusTesti()
                     Test.BIYOMETRI -> BiyometriTesti()
-                    Test.KAMERA -> AnaDugme(t("Kamerayı aç", "Open camera"), ikon = Icons.Rounded.PhotoCamera) { if (!Paketler.baslat(ctx, Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))) ctx.bildir(t("Kamera uygulaması bulunamadı", "No camera app found")) }
+                    Test.KAMERA -> AnaDugme(t("Kamerayı aç", "Open camera"), ikon = Ikon.PhotoCamera) { if (!Paketler.baslat(ctx, Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))) ctx.bildir(t("Kamera uygulaması bulunamadı", "No camera app found")) }
                     Test.FLAS -> FlasTesti()
                     Test.SARJ -> SarjTesti()
                 }
@@ -159,8 +157,8 @@ fun TestEkrani(x: Test, sirali: Boolean) {
         }
         item { Text(t("Sonuç nasıldı?", "How did it go?"), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleMedium) }
         item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            YanDugme(t("Sorunlu", "Faulty"), Modifier.weight(1f), Icons.Rounded.Close, Renk.kotu) { ver(false) }
-            AnaDugme(t("Sorunsuz", "OK"), Modifier.weight(1f), Icons.Rounded.Check, renk = Renk.iyi) { ver(true) }
+            YanDugme(t("Sorunlu", "Faulty"), Modifier.weight(1f), Ikon.Close, Renk.kotu) { ver(false) }
+            AnaDugme(t("Sorunsuz", "OK"), Modifier.weight(1f), Ikon.Check, renk = Renk.iyi) { ver(true) }
         } }
         if (sirali) item { TextButton({ ver(null) }, Modifier.fillMaxWidth()) { Text(t("Bu testi atla", "Skip this test"), style = MaterialTheme.typography.labelLarge, color = Renk.soluk) } }
     }
@@ -248,7 +246,7 @@ private fun cal(ctx: Context, v: ShortArray, ornek: Int, kanal: Int, ahize: Bool
 private fun HoparlorTesti() {
     val ctx = LocalContext.current; val k = rememberCoroutineScope(); var calan by remember { mutableStateOf<Int?>(null) }
     listOf(t("Sol / üst kanal", "Left / top channel"), t("Sağ / alt kanal", "Right / bottom channel"), t("İki kanal birlikte", "Both channels"), t("Ahize (kulaklık)", "Earpiece")).forEachIndexed { i, a ->
-        YanDugme(if (calan == i) t("Çalıyor…", "Playing…") else a, Modifier.fillMaxWidth(), Icons.Rounded.VolumeUp) {
+        YanDugme(if (calan == i) t("Çalıyor…", "Playing…") else a, Modifier.fillMaxWidth(), Ikon.VolumeUp) {
             if (calan == null) { calan = i; k.launch { try { withContext(Dispatchers.IO) { cal(ctx, ton(44100, 1100, if (i == 3) 1000.0 else 660.0, if (i == 3) 2 else i), 44100, AudioFormat.CHANNEL_OUT_STEREO, i == 3) } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { ctx.bildir(t("Ses çalınamadı", "Could not play")) } finally { calan = null } } }
         }
     }
@@ -263,7 +261,7 @@ private fun MikrofonTesti() {
     val izin = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) basla() else ctx.bildir(t("Test için mikrofon izni gerekli", "Microphone permission is needed")) }
     LinearProgressIndicator({ sev }, Modifier.fillMaxWidth().height(14.dp), color = Renk.mercan, trackColor = Renk.cizgi, drawStopIndicator = {})
     Text(when (d) { 1 -> t("Kaydediliyor, konuşun…", "Recording, speak…"); 2 -> t("Kaydınız çalınıyor…", "Playing your recording…"); else -> if (tepe > 0) (if (tepe > .08f) t("Ses algılandı.", "Sound detected.") else t("Çok az ses algılandı.", "Very little sound detected.")) else "" }, style = MaterialTheme.typography.titleMedium)
-    AnaDugme(t("Kaydı başlat", "Start recording"), ikon = Icons.Rounded.Mic, etkin = d == 0) { if (ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) basla() else izin.launch(Manifest.permission.RECORD_AUDIO) }
+    AnaDugme(t("Kaydı başlat", "Start recording"), ikon = Ikon.Mic, etkin = d == 0) { if (ctx.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) basla() else izin.launch(Manifest.permission.RECORD_AUDIO) }
 }
 
 @android.annotation.SuppressLint("MissingPermission") // çağıran izni denetler
@@ -279,7 +277,7 @@ private fun TitresimTesti() {
     val ctx = LocalContext.current
     @Suppress("DEPRECATION") val v = remember { ctx.getSystemService(Vibrator::class.java) }
     if (v?.hasVibrator() != true) { Text(t("Bu cihazda titreşim motoru yok.", "No vibration motor.")); return }
-    AnaDugme(t("Kısa vuruşlar", "Short pulses"), ikon = Icons.Rounded.Vibration) { v.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 60, 120, 60, 120, 60), -1)) }
+    AnaDugme(t("Kısa vuruşlar", "Short pulses"), ikon = Ikon.Vibration) { v.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 60, 120, 60, 120, 60), -1)) }
     YanDugme(t("Uzun ve güçlü", "Long and strong"), Modifier.fillMaxWidth()) { v.vibrate(VibrationEffect.createOneShot(900, 255)) }
     if (v.hasAmplitudeControl()) YanDugme(t("Giderek artan", "Ramping up"), Modifier.fillMaxWidth()) { v.vibrate(VibrationEffect.createWaveform(longArrayOf(200, 200, 200, 200, 300), intArrayOf(30, 80, 140, 200, 255), -1)) }
 }
@@ -322,7 +320,7 @@ private fun TusTesti() {
 @Composable
 private fun BiyometriTesti() {
     val ctx = LocalContext.current; var m by remember { mutableStateOf<Pair<String, Durum>?>(null) }
-    AnaDugme(t("Doğrulamayı başlat", "Start verification"), ikon = Icons.Rounded.Fingerprint) {
+    AnaDugme(t("Doğrulamayı başlat", "Start verification"), ikon = Ikon.Fingerprint) {
         if (Build.VERSION.SDK_INT >= 28) BiometricPrompt.Builder(ctx).setTitle(t("Biyometri testi", "Biometric test")).setNegativeButton(t("Vazgeç", "Cancel"), ctx.mainExecutor) { _, _ -> }.build()
             .authenticate(CancellationSignal(), ctx.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(r: BiometricPrompt.AuthenticationResult?) { m = t("Tanındı, çalışıyor.", "Recognised, working.") to Durum.IYI }
@@ -340,7 +338,7 @@ private fun FlasTesti() {
     var acik by remember { mutableStateOf(false) }
     fun yap(v: Boolean) { try { id?.let { cm.setTorchMode(it, v); acik = v } } catch (_: Exception) { ctx.bildir(t("Flaş kullanılamadı", "Flash unavailable")) } }
     DisposableEffect(Unit) { onDispose { if (acik) runCatching { cm.setTorchMode(id!!, false) } } }
-    AnaDugme(if (acik) t("Flaşı kapat", "Turn off") else t("Flaşı aç", "Turn on"), ikon = Icons.Rounded.FlashlightOn, etkin = id != null) { yap(!acik) }
+    AnaDugme(if (acik) t("Flaşı kapat", "Turn off") else t("Flaşı aç", "Turn on"), ikon = Ikon.FlashlightOn, etkin = id != null) { yap(!acik) }
 }
 
 @Composable

@@ -16,15 +16,14 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
@@ -73,7 +72,7 @@ fun Sayfa(baslik: String, aciklama: String? = null, geri: Boolean = true, eylem:
     val g = YerelGezgin.current
     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.widthIn(max = 680.dp).fillMaxWidth().padding(start = if (geri) 4.dp else 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (geri) IconButton({ g.geri() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t("Geri", "Back")) }
+            if (geri) IconButton({ g.geri() }) { Icon(Ikon.ArrowBack, t("Geri", "Back")) }
             Text(baslik, Modifier.weight(1f).semantics { heading() }, style = if (geri) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             eylem()
         }
@@ -122,8 +121,8 @@ fun SatirGor(s: Satir) {
 fun Nokta(d: Durum?) { if (d != null && d != Durum.BILGI) Box(Modifier.padding(end = 7.dp).size(8.dp).clip(CircleShape).background(Renk.durum(d))) }
 
 @Composable
-fun IkonKutu(i: ImageVector, renk: Color = Renk.ana, acik: Color = Renk.anaAcik, boy: Int = 42) =
-    Box(Modifier.size(boy.dp).clip(RoundedCornerShape((boy * .3).dp)).background(acik), Alignment.Center) { Icon(i, null, Modifier.size((boy * .55).dp), tint = renk) }
+fun IkonKutu(i: ImageVector, renk: Color = Renk.ana, acik: Color = Renk.anaAcik, boy: Int = 46) =
+    Box(Modifier.size(boy.dp).clip(RoundedCornerShape((boy * .3).dp)).background(Brush.linearGradient(listOf(lerp(acik, Color.White, .45f), acik, lerp(acik, renk, .10f)))), Alignment.Center) { Icon(i, null, Modifier.size((boy * .62).dp), tint = renk) }
 
 /** İkon, başlık, açıklama ve ok içeren liste öğesi. */
 @Composable
@@ -135,7 +134,7 @@ fun Oge(baslik: String, alt: String?, ikon: ImageVector? = null, renk: Color = R
             if (!alt.isNullOrBlank()) Text(alt, style = MaterialTheme.typography.bodySmall, color = Renk.soluk)
         }
         Spacer(Modifier.width(8.dp))
-        if (son != null) son() else Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Renk.soluk)
+        if (son != null) son() else Icon(Ikon.KeyboardArrowRight, null, tint = Renk.soluk)
     }
 
 @Composable

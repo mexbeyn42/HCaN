@@ -4,8 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,8 +29,8 @@ fun AyarlarEkrani() {
     fun web(u: String) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(u)))) ctx.bildir(t("Açılamadı", "Could not open")) }
     Sayfa(t("Ayarlar", "Settings")) {
         item { Kart {
-            if (SatinAlma.premium) Oge(t("Reklamsız sürüm etkin", "Ad-free version active"), t("Teşekkürler. Ömür boyu sizin.", "Thank you. Yours for life."), Icons.Rounded.WorkspacePremium, Renk.iyi, Renk.iyiAcik) { g.git("premium") }
-            else Oge(t("Reklamları kaldır", "Remove ads"), t("Tek ödeme, ömür boyu", "One payment, for life"), Icons.Rounded.WorkspacePremium, Renk.mercan, Renk.mercanAcik) { g.git("premium") }
+            if (SatinAlma.premium) Oge(t("Reklamsız sürüm etkin", "Ad-free version active"), t("Teşekkürler. Ömür boyu sizin.", "Thank you. Yours for life."), Ikon.WorkspacePremium, Renk.iyi, Renk.iyiAcik) { g.git("premium") }
+            else Oge(t("Reklamları kaldır", "Remove ads"), t("Tek ödeme, ömür boyu", "One payment, for life"), Ikon.WorkspacePremium, Renk.mercan, Renk.mercanAcik) { g.git("premium") }
         } }
         item { Kart {
             Text(t("Dil", "Language"), Modifier.padding(start = 16.dp, top = 14.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana)
@@ -41,9 +39,9 @@ fun AyarlarEkrani() {
             }
         } }
         item { Kart {
-            Oge(t("Gizlilik politikası", "Privacy policy"), null, Icons.Rounded.PrivacyTip) { web(GIZLILIK) }
-            if (Reklam.rizaGerekli) Oge(t("Reklam izni tercihleri", "Ad consent choices"), null, Icons.Rounded.Tune) { ctx.etkinlik()?.let(Reklam::rizaAc) }
-            Oge(t("Uygulamayı değerlendir", "Rate the app"), null, Icons.Rounded.StarRate) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))) web("https://play.google.com/store/apps/details?id=${ctx.packageName}") }
+            Oge(t("Gizlilik politikası", "Privacy policy"), null, Ikon.PrivacyTip) { web(GIZLILIK) }
+            if (Reklam.rizaGerekli) Oge(t("Reklam izni tercihleri", "Ad consent choices"), null, Ikon.Tune) { ctx.etkinlik()?.let(Reklam::rizaAc) }
+            Oge(t("Uygulamayı değerlendir", "Rate the app"), null, Ikon.StarRate) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))) web("https://play.google.com/store/apps/details?id=${ctx.packageName}") }
         } }
         item { var ac by remember { mutableStateOf(false) }
             val reklam = if (SatinAlma.premium) t("Reklamsız sürüm", "Ad-free version") else Reklam.durum.ifEmpty { t("Henüz başlamadı", "Not started") }
@@ -57,14 +55,14 @@ fun PremiumEkrani() {
     val ctx = LocalContext.current
     Sayfa(t("Reklamsız sürüm", "Ad-free version")) {
         item { Kart(renk = Renk.mercanAcik) { Column(Modifier.padding(22.dp)) {
-            IkonKutu(Icons.Rounded.WorkspacePremium, Renk.mercan, Color.White, 56); Spacer(Modifier.height(16.dp))
+            IkonKutu(Ikon.WorkspacePremium, Renk.mercan, Color.White, 56); Spacer(Modifier.height(16.dp))
             Text(t("Bir kez öde,\nömür boyu kullan.", "Pay once,\nuse it for life."), style = MaterialTheme.typography.displaySmall)
             Spacer(Modifier.height(8.dp))
             Text(t("Abonelik yok, yenileme yok. Google hesabınıza bağlıdır; telefon değiştirince geri yüklenir.", "No subscription, no renewals. Linked to your Google account and restored on a new phone."), style = MaterialTheme.typography.bodyMedium)
         } } }
-        item { Kart { listOf(Triple(Icons.Rounded.Block, t("Hiç reklam yok", "No ads at all"), t("Alt şerit ve geçiş reklamları kalkar.", "Banners and full-screen ads are gone.")),
-            Triple(Icons.Rounded.PictureAsPdf, t("PDF rapor", "PDF report"), t("Cihaz dökümü ve ikinci el raporu PDF olarak kaydedilir.", "Save the device and second-hand reports as PDF.")),
-            Triple(Icons.Rounded.AllInclusive, t("Gelecek sürümler dahil", "Future updates included"), t("Bütün güncellemelerde geçerli kalır.", "Stays valid with every update."))).forEach { (i, a, b) ->
+        item { Kart { listOf(Triple(Ikon.Block, t("Hiç reklam yok", "No ads at all"), t("Alt şerit ve geçiş reklamları kalkar.", "Banners and full-screen ads are gone.")),
+            Triple(Ikon.PictureAsPdf, t("PDF rapor", "PDF report"), t("Cihaz dökümü ve ikinci el raporu PDF olarak kaydedilir.", "Save the device and second-hand reports as PDF.")),
+            Triple(Ikon.AllInclusive, t("Gelecek sürümler dahil", "Future updates included"), t("Bütün güncellemelerde geçerli kalır.", "Stays valid with every update."))).forEach { (i, a, b) ->
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) { IkonKutu(i); Spacer(Modifier.width(14.dp)); Column { Text(a, style = MaterialTheme.typography.titleMedium); Text(b, style = MaterialTheme.typography.bodySmall, color = Renk.soluk) } }
         } } }
         if (SatinAlma.premium) item { Bilgi(t("Satın alma etkin. İyi kullanımlar!", "Purchase active. Enjoy!"), Durum.IYI) }

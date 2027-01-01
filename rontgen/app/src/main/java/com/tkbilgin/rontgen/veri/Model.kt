@@ -41,10 +41,11 @@ fun sayi(x: Double, basamak: Int = 1): String = String.format(Dil.yerel, "%.${ba
 /** Yüzde işareti Türkçede önde, İngilizcede sondadır. */
 fun yuzde(n: Number): String = if (Dil.turkce) "%$n" else "$n%"
 
-fun boyut(b: Long): String {
+/** Depolamada taban 1000 verilir: telefonun kendi ayarlarıyla aynı sayı çıkar. */
+fun boyut(b: Long, taban: Int = 1024): String {
     val birim = arrayOf("B", "KB", "MB", "GB", "TB")
     var x = b.toDouble(); var i = 0
-    while (x >= 1024 && i < birim.lastIndex) { x /= 1024; i++ }
+    while (x >= taban && i < birim.lastIndex) { x /= taban; i++ }
     return sayi(x, if (i < 2) 0 else if (x >= 100) 0 else 1) + " " + birim[i]
 }
 

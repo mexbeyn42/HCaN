@@ -1,6 +1,8 @@
 package com.tkbilgin.rontgen
 
+import com.tkbilgin.rontgen.arac.DepoOzeti
 import com.tkbilgin.rontgen.arac.HataRaporu
+import com.tkbilgin.rontgen.arac.Izleme
 import com.tkbilgin.rontgen.arac.Kullanim
 import com.tkbilgin.rontgen.arac.Yetki
 import com.tkbilgin.rontgen.ekran.IkinciEl
@@ -15,6 +17,23 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 class MantikTest {
+    @Test fun yongaAdi() {
+        assertEquals(Yonga("Snapdragon 8 Gen 2", 4), Yonga.bul("QTI SM8550-AB")); assertEquals("Exynos 2400", Yonga.bul("Samsung s5e9945")!!.ad)
+        assertEquals("Google Tensor G3", Yonga.bul("Google Tensor G3")!!.ad); assertNull(Yonga.bul("ranchu"))
+    }
+    @Test fun bellekDagilimi() {
+        val m = Bellek.memCoz("MemTotal:        7654321 kB\nActive(anon):     100 kB\nActive:             2048 kB\nHugePages_Total:       0\nSwapTotal:       4194300 kB\n")
+        assertEquals(2048L * 1024, m["Active"]); assertEquals(4194300L * 1024, m["SwapTotal"]); assertNull(m["HugePages_Total"])
+    }
+    @Test fun canliOlcum() {
+        val h = Islemci::Hizi
+        assertEquals(50, Islemci.tempo(listOf(h(1_500_000, 1_000_000, 2_000_000), h(0, 0, 0)))); assertEquals(0, Islemci.tempo(listOf(h(900, 1000, 2000)))); assertNull(Islemci.tempo(listOf(h(0, 0, 0))))
+        assertEquals(2000L, Izleme.hiz(1000, 2000, 500)); assertNull(Izleme.hiz(-1, -1, 1000)); assertNull(Izleme.hiz(5000, 10, 1000))
+        assertEquals(41.5, Izleme.derece(41500.0)!!, .01); assertEquals(36.0, Izleme.derece(360.0)!!, .01); assertNull(Izleme.derece(-40000.0)); assertNull(Izleme.bolgeAdi("pmic-tz"))
+        assertEquals(listOf("NEON", "DotProd", "AES"), Islemci.komutlar("processor : 0\nFeatures\t: fp asimd aes asimddp\n"))
+    }
+    @Test fun depoDagilimi() = assertEquals(10L, DepoOzeti(100, 40, 30, 10, 5, 5, emptyList()).diger)
+
     @Test fun getpropCozulur() {
         val m = Prop.coz("[ro.a]: [b c]\n[ro.bos]: []\nbozuk\n[ro.boot.x]: [1]")
         assertEquals(mapOf("ro.a" to "b c", "ro.bos" to "", "ro.boot.x" to "1"), m)

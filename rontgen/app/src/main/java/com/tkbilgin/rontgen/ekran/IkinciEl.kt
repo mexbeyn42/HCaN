@@ -7,8 +7,6 @@ import android.hardware.SensorManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -69,11 +67,11 @@ fun IkinciElEkrani() {
             Column { Text(if (kalan.isEmpty()) (if (bozuk.isEmpty()) t("Testler tamam, sorun yok", "All tests passed") else t("${bozuk.size} sorun bulundu", "${bozuk.size} faults found")) else t("${kalan.size} test kaldı", "${kalan.size} tests left"), style = MaterialTheme.typography.titleLarge)
                 Text(t("${yapilan.size} / ${testler.size} test yapıldı", "${yapilan.size} / ${testler.size} tests run"), style = MaterialTheme.typography.bodyMedium, color = Renk.soluk) }
         } } }
-        if (kalan.isNotEmpty()) item { AnaDugme(if (yapilan.isEmpty()) t("Kontrole başla", "Start the check") else t("Kaldığın yerden sürdür", "Continue"), ikon = Icons.Rounded.PlayArrow) { g.git("sira/${kalan.first().name}") } }
-        else item { YanDugme(t("Baştan yap", "Start over"), Modifier.fillMaxWidth(), Icons.Rounded.Refresh) { TestKayit.sifirla(ctx) } }
+        if (kalan.isNotEmpty()) item { AnaDugme(if (yapilan.isEmpty()) t("Kontrole başla", "Start the check") else t("Kaldığın yerden sürdür", "Continue"), ikon = Ikon.PlayArrow) { g.git("sira/${kalan.first().name}") } }
+        else item { YanDugme(t("Baştan yap", "Start over"), Modifier.fillMaxWidth(), Ikon.Refresh) { TestKayit.sifirla(ctx) } }
         if (yapilan.isNotEmpty()) item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            YanDugme(t("Paylaş", "Share"), Modifier.weight(1f), Icons.Rounded.Share) { paylas(ctx, t("İkinci el kontrol raporu", "Second-hand check report") + "\n${Sistem.pazarAdi()} (${android.os.Build.MODEL})\n${ozet()}\n\n" + bolumler().metin()) }
-            YanDugme("PDF", Modifier.weight(1f), if (SatinAlma.premium) Icons.Rounded.PictureAsPdf else Icons.Rounded.Lock) { if (SatinAlma.premium) pdf.launch("ikinci-el-raporu.pdf") else g.git("premium") }
+            YanDugme(t("Paylaş", "Share"), Modifier.weight(1f), Ikon.Share) { paylas(ctx, t("İkinci el kontrol raporu", "Second-hand check report") + "\n${Sistem.pazarAdi()} (${android.os.Build.MODEL})\n${ozet()}\n\n" + bolumler().metin()) }
+            YanDugme("PDF", Modifier.weight(1f), if (SatinAlma.premium) Ikon.PictureAsPdf else Ikon.Lock) { if (SatinAlma.premium) pdf.launch("ikinci-el-raporu.pdf") else g.git("premium") }
         } }
         item { Bilgi(t("Uygulama kayıp/çalıntı ve IMEI durumunu sorgulamaz. Satın almadan önce *#06# ile IMEI'yi öğrenip e-Devlet'teki IMEI sorgulamadan bakın, satıcının hesaplarından çıkış yaptığını da görün.", "This app cannot check whether a phone is lost or stolen. Get the IMEI with *#06#, check it with your national registry, and make sure the seller has signed out of their accounts.")) }
         if (oto != null) bolumler().forEach { b -> item { BolumKart(b) } }

@@ -16,9 +16,11 @@ object Islemci {
     val cekirdekSayisi: Int get() = Runtime.getRuntime().availableProcessors()
 
     private fun oku(yol: String): String? = try { File(yol).readText().trim().ifEmpty { null } } catch (_: Throwable) { null }
-    private fun frekans(i: Int, ad: String) = oku("/sys/devices/system/cpu/cpu$i/cpufreq/$ad")?.toLongOrNull()
+    private fun frekans(i: Int, ad: String) = oku("/sys/devices/system/cpu/cpu$i/cpufreq/$ad")?.toLongOrNull()?.takeIf { it >= 10_000 } // sanal cihazlar anlamsız küçük değer verir
 
-    fun soc(): String {
+    fun soc(): String = Yonga.bul(socHam())?.ad ?: socHam()
+
+    private fun socHam(): String {
         val m = if (Build.VERSION.SDK_INT >= 31) listOf(Build.SOC_MANUFACTURER, Build.SOC_MODEL)
             .filter { it != Build.UNKNOWN }.joinToString(" ") else ""
         return m.ifBlank { Prop.ilk("ro.soc.model", "ro.board.platform").ifBlank { Build.HARDWARE } }
@@ -39,6 +41,22 @@ object Islemci {
     }
 
     fun anlikFrekanslar(): List<Pair<Long, Long>> = (0 until cekirdekSayisi).map { (frekans(it, "scaling_cur_freq") ?: 0L) to (frekans(it, "cpuinfo_max_freq") ?: 0L) }
+
+    /** kHz; okunamayan değer 0. */
+    data class Hizi(val simdi: Long, val asgari: Long, val azami: Long)
+    fun hizlar(): List<Hizi> = (0 until cekirdekSayisi).map { Hizi(frekans(it, "scaling_cur_freq") ?: 0, frekans(it, "cpuinfo_min_freq") ?: 0, frekans(it, "cpuinfo_max_freq") ?: 0) }
+
+    /** Hızlı çekirdek daha çok iş yaptığı için frekans aralığıyla ağırlıklı ortalama. */
+    internal fun tempo(l: List<Hizi>): Int? = l.filter { it.simdi > 0 && it.azami > it.asgari }.ifEmpty { null }
+        ?.let { x -> (x.sumOf { (it.simdi - it.asgari).coerceIn(0, it.azami - it.asgari) } * 100 / x.sumOf { it.azami - it.asgari }).toInt() }
+
+    private fun onbellekler(): List<Pair<String, String>> = (0 until cekirdekSayisi).flatMap { c -> (0..4).mapNotNull { i ->
+        val k = "/sys/devices/system/cpu/cpu$c/cache/index$i"; val s = oku("$k/size") ?: return@mapNotNull null
+        "L${oku("$k/level") ?: return@mapNotNull null}" + when (oku("$k/type")) { "Data" -> t(" veri", " data"); "Instruction" -> t(" komut", " instruction"); else -> "" } to (s.removeSuffix("K").toLongOrNull()?.let { boyut(it * 1024) } ?: s)
+    } }.distinct().groupBy({ it.first }, { it.second }).map { (k, v) -> k to v.joinToString(", ") }
+
+    internal fun komutlar(c: String): List<String> = Regex("(?m)^(?:Features|flags)\\s*:\\s*(.+)$").find(c)?.groupValues?.get(1)?.split(' ')?.toSet().orEmpty().let { f ->
+        listOf("asimd" to "NEON", "neon" to "NEON", "asimddp" to "DotProd", "i8mm" to "I8MM", "bf16" to "BF16", "sve" to "SVE", "sve2" to "SVE2", "sme" to "SME", "aes" to "AES", "sha2" to "SHA-2", "sha512" to "SHA-512", "atomics" to "LSE", "avx2" to "AVX2", "sse4_2" to "SSE4.2").filter { it.first in f }.map { it.second }.distinct() }
 
     fun ghz(khz: Long) = sayi(khz / 1_000_000.0, 2) + " GHz"
 
@@ -65,7 +83,9 @@ object Islemci {
 
     fun bolumler(ctx: Context): List<Bolum> = bolumler {
         bolum(t("Yonga", "Chip")) {
-            satir("SoC") { soc() }
+            val y = Yonga.bul(socHam())
+            satir(t("Yonga", "Chip")) { soc() }
+            if (y != null) { satir(t("Yonga kodu", "Chip code")) { socHam() }; satir(t("Üretim tekniği", "Process")) { "${y.nm} nm" } }
             satir(t("Platform", "Platform")) { Prop["ro.board.platform"] }
             satir(t("Donanım", "Hardware")) { Build.HARDWARE }
             satir(t("Çekirdek", "Cores")) { cekirdekSayisi }
@@ -76,6 +96,10 @@ object Islemci {
         }
         bolum(t("Çekirdek kümeleri", "Core clusters")) {
             kumeler().forEach { k -> satir("${k.adet}× ${k.cekirdek ?: t("çekirdek", "cores")}") { if (k.azami > 0) "${ghz(k.asgari)} – ${ghz(k.azami)}" else null } }
+        }
+        bolum(t("Önbellek ve komutlar", "Cache and instructions")) {
+            onbellekler().forEach { (ad, b) -> satir(ad) { b } }
+            satir(t("Hızlandırıcı komutlar", "Accelerated instructions")) { komutlar(cpuinfo).joinToString(", ") }
         }
         bolum(t("Anlık frekans", "Live frequency")) {
             anlikFrekanslar().forEachIndexed { i, (f, _) -> satir(t("Çekirdek", "Core") + " $i") { if (f > 0) ghz(f) else null } }

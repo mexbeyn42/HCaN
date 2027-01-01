@@ -1,6 +1,5 @@
 <resources>
     <color name="zemin">#F1F7FA</color>
-    <color name="ikon_zemin">#DFF3F8</color>
     <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/zemin</item>
         <item name="android:colorPrimary">#00718F</item>
