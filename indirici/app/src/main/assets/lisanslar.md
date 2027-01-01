@@ -8,6 +8,6 @@ Yürürlük tarihi: 1 Ocak 2027
 - [Python](https://www.python.org/): PSF License
 - [QuickJS](https://bellard.org/quickjs/): MIT
 - [Mutagen](https://github.com/quodlibet/mutagen): GPL-2.0 veya sonrası
-- [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) (simgeler, Microsoft): MIT
+- [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) (menü simgeleri, Microsoft): MIT
 - AndroidX, Kotlin, Jackson, Commons IO: Apache-2.0
 Mağaza sürümü ayrıca Google Play Billing ve Google Mobile Ads kitaplıklarını kullanır.

@@ -24,6 +24,19 @@
 5. Bildirimden ilerlemeyi izle. Bitince bildirime dokunarak dosyayı açabilirsin.
 İlk indirmede bildirim izni sorulur. Android 9 ve daha eski telefonlarda depolama izni de gerekir.
 
+## Ana ekran
+Üstte bağlantı kutusu, altında büyük simgeler vardır:
+- **Müzik, Video, Resim, Dosya:** o türde indirdiklerini açar, altında kaç öğe olduğu yazar.
+- **Dosyalar:** indirdiklerinin tümü.
+- **Yapıştır:** panodaki bağlantıyı alır ve seçim panelini hemen açar.
+- **Paylaşınca:** paylaştığında sorulsun mu, yoksa seçtiğin türde hemen insin mi.
+- **Tema:** aydınlık ve karanlık görünüm arasında geçiş yapar.
+- **Kılavuz ve Forum:** bu sayfa ve forumdaki tanıtım konusu.
+{p}- **Motor:** indirme motorunu yeniler.
+{m}- **Premium:** ek özellikler ve satın alma.
+- **Ayarlar:** bütün seçenekler.
+Simgelerin altında telefonunun boş alanı ve son indirdiklerin görünür.
+
 ## Bağlantı yapıştırarak indirme
 1. Bağlantıyı kopyala ve uygulamayı aç.
 2. Ana sayfadaki kutuya yapıştır; kutudaki **yapıştır** simgesi panodaki bağlantıyı tek dokunuşla alır.

@@ -28,7 +28,7 @@ def sayfa(ad):
 
 def konu():
     """%1%…%6%: magaza/ekran/1.png…6.png ek olarak yüklenince [ATTACH=full] numarası gelir."""
-    resim = {'İlk indirme: paylaşarak': 2, 'Bağlantı yapıştırarak indirme': 1, 'İndirilen dosyalar': 3, 'Ayarlar': 4, 'Ücretsiz ve Premium arasındaki fark': 5, 'İndirmeyi durdurma ve yeniden deneme': 6}
+    resim = {'İlk indirme: paylaşarak': 2, 'Ana ekran': 1, 'İndirilen dosyalar': 3, 'Ayarlar': 4, 'Ücretsiz ve Premium arasındaki fark': 5, 'İndirmeyi durdurma ve yeniden deneme': 6}
     o, liste, bekleyen = [], None, None
     def kapat():
         nonlocal liste

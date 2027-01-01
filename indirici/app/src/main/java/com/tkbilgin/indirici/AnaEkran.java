@@ -195,7 +195,7 @@ public class AnaEkran extends Ekran {
         LinearLayout d = kart();
         LinearLayout db = new LinearLayout(this);
         db.setGravity(Gravity.CENTER_VERTICAL);
-        db.addView(Gor.renkli(this, R.drawable.i_depo, 30));
+        db.addView(Gor.renkli(this, R.drawable.i_depo, 42));
         db.addView(Gor.yazi(this, "Telefon depolaması", 15, R.color.yazi, true), Gor.yer(this, 0, 1, 12, 0));
         d.addView(db);
         yerCubuk = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -264,25 +264,19 @@ public class AnaEkran extends Ekran {
         long[] boy = new long[5];
         for (Dosyalar.Dosya d : dosyalar) { sayi[d.tur]++; boy[d.tur] += d.boy; sayi[0]++; boy[0] += d.boy; }
         turler.removeAllViews();
-        for (int n = 1; n < 5; n += 2) {
-            LinearLayout s = new LinearLayout(this);
-            for (int t = n; t < n + 2; t++) {
-                int hedef = t;
-                LinearLayout k = kart();
-                k.setOrientation(LinearLayout.HORIZONTAL);
-                k.setGravity(Gravity.CENTER_VERTICAL);
-                k.setBackground(Gor.basilir(this, R.color.kart, 26));
-                k.addView(Gor.renkli(this, Dosyalar.SIMGE[t], 44));
-                LinearLayout m = new LinearLayout(this);
-                m.setOrientation(LinearLayout.VERTICAL);
-                m.addView(Gor.yazi(this, Dosyalar.ADLAR[t], 16, R.color.yazi, true));
-                m.addView(Gor.yazi(this, sayi[t] == 0 ? "Boş" : sayi[t] + " öğe, " + Dosyalar.boy(boy[t]), 12, R.color.soluk, false));
-                k.addView(m, Gor.yer(this, 0, 1, 12, 0));
-                k.setOnClickListener(v -> turAc(hedef));
-                s.addView(k, Gor.yer(this, 0, 1, t == n ? 0 : 10, 0));
-            }
-            turler.addView(s, Gor.yer(this, -1, 0, 0, 10));
-        }
+        LinearLayout r = sira4();
+        for (int t = 1; t < 5; t++) { int hedef = t; karo(r, Dosyalar.SIMGE[t], Dosyalar.ADLAR[t], sayi[t] == 0 ? "Boş" : sayi[t] + " öğe", v -> turAc(hedef)); }
+        r = sira4();
+        karo(r, R.drawable.i_klasor, "Dosyalar", null, v -> turAc(0));
+        karo(r, R.drawable.i_pano, "Yapıştır", null, v -> { if (yapistir()) indir(); });
+        karo(r, R.drawable.i_paylasinca, "Paylaşınca", null, v -> secimSor());
+        karo(r, R.drawable.i_tema, "Tema", null, v -> gorunumSec(karanlik() ? ACIK : KOYU));
+        r = sira4();
+        karo(r, R.drawable.i_kitap, "Kılavuz", null, v -> Metin.ac(this, "tanitim", "Kullanım kılavuzu"));
+        karo(r, R.drawable.i_forum, "Forum", null, v -> baglan(KONU));
+        if (Surum.MAGAZA) karo(r, R.drawable.i_odul, "Premium", null, v -> Surum.premiumAc(this));
+        else karo(r, R.drawable.i_motor, "Motor", null, v -> motoruYenile());
+        karo(r, R.drawable.i_ayar, "Ayarlar", null, v -> git(2));
         yerCubuk.setProgress((int) ((tum - bosYer) * 1000 / Math.max(1, tum)));
         yerYazi.setText(Dosyalar.boy(tum) + " alanın " + Dosyalar.boy(bosYer) + " kadarı boş. İndirdiklerin: " + Dosyalar.boy(boy[0]));
         sonlar.removeAllViews();
@@ -298,6 +292,34 @@ public class AnaEkran extends Ekran {
             v.setBackground(Gor.basilir(this, R.color.kart, 22));
             sonlar.addView(v, Gor.yer(this, -1, 0, 0, n == 0 ? 2 : 8));
         }
+    }
+
+    private boolean karanlik() {
+        return (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private LinearLayout sira4() {
+        LinearLayout s = new LinearLayout(this);
+        turler.addView(s, Gor.yer(this, -1, 0, 0, 6));
+        return s;
+    }
+
+    /** Ana ekran ızgarasında büyük simge, altında adı. */
+    private void karo(LinearLayout s, int simge, String ad, String alt, View.OnClickListener t) {
+        LinearLayout k = new LinearLayout(this);
+        k.setOrientation(LinearLayout.VERTICAL);
+        k.setGravity(Gravity.CENTER_HORIZONTAL);
+        k.setPadding(0, Gor.dp(this, 8), 0, Gor.dp(this, 6));
+        k.addView(Gor.renkli(this, simge, 66));
+        TextView y = Gor.yazi(this, ad, 13, R.color.yazi, true);
+        y.setSingleLine(true);
+        y.setEllipsize(TextUtils.TruncateAt.END);
+        k.addView(y, Gor.yer(this, -2, 0, 0, 5));
+        if (alt != null) k.addView(Gor.yazi(this, alt, 12, R.color.soluk, false), new LinearLayout.LayoutParams(-2, -2));
+        k.setContentDescription(alt == null ? ad : ad + ", " + alt);
+        k.setBackground(Gor.basilir(this, R.color.zemin, 22));
+        k.setOnClickListener(t);
+        s.addView(k, new LinearLayout.LayoutParams(0, -2, 1));
     }
 
     private void surenleriCiz() {
@@ -334,11 +356,13 @@ public class AnaEkran extends Ekran {
         }
     }
 
-    private void yapistir() {
+    private boolean yapistir() {
         ClipData c = getSystemService(ClipboardManager.class).getPrimaryClip();
         String a = c == null || c.getItemCount() == 0 ? null : Is.baglanti(String.valueOf(c.getItemAt(0).coerceToText(this)));
-        if (a == null) uyar("Panoda bağlantı yok.");
-        else { kutu.setText(a); kutu.setSelection(a.length()); }
+        if (a == null) { uyar("Panoda bağlantı yok."); return false; }
+        kutu.setText(a);
+        kutu.setSelection(a.length());
+        return true;
     }
 
     private void indir() {
@@ -469,11 +493,8 @@ public class AnaEkran extends Ekran {
         t.dosya = d;
         t.ad.setText(d.ad);
         t.bilgi.setText(d.uzanti() + " · " + Dosyalar.boy(d.boy) + " · " + DateUtils.formatDateTime(this, d.zaman, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_ABBREV_MONTH));
-        ImageView ornek = Gor.karo(this, Dosyalar.simge(d), 48);
-        t.resim.setImageDrawable(ornek.getDrawable());
-        t.resim.setImageTintList(ornek.getImageTintList());
-        t.resim.setBackground(ornek.getBackground());
-        t.resim.setPadding(ornek.getPaddingLeft(), ornek.getPaddingTop(), ornek.getPaddingRight(), ornek.getPaddingBottom());
+        t.resim.setImageResource(Dosyalar.simge(d));
+        t.resim.setBackground(Gor.kutu(this, android.R.color.transparent, 12)); // kapağın köşelerini yuvarlar
         t.resim.setScaleType(ImageView.ScaleType.FIT_CENTER);
         t.resim.setClipToOutline(true);
         if (Build.VERSION.SDK_INT < 29 || d.tur == Dosyalar.DIGER) return;
@@ -576,7 +597,7 @@ public class AnaEkran extends Ekran {
         k = grup(p, "Hakkında");
         satir(k, R.drawable.i_bilgi, getString(R.string.ad), null).setText("Sürüm " + surum());
         satir(k, R.drawable.i_kitap, "Tanıtım ve kullanım kılavuzu", v -> Metin.ac(this, "tanitim", "Kullanım kılavuzu")).setText("Özellikler, adım adım kullanım, ayarlar ve sorun giderme");
-        satir(k, R.drawable.i_belge, "Forum konusu", v -> baglan(KONU)).setText("Ayrıntılı tanıtım, kullanım, soru ve öneriler");
+        satir(k, R.drawable.i_forum, "Forum konusu", v -> baglan(KONU)).setText("Ayrıntılı tanıtım, kullanım, soru ve öneriler");
         satir(k, R.drawable.i_kisi, "Geliştirici", v -> baglan(SITE)).setText("HCaN\nwww.tkbilgin.com");
         satir(k, R.drawable.i_posta, "E-posta", v -> baglan("mailto:" + EPOSTA + "?subject=" + android.net.Uri.encode(getString(R.string.ad) + " " + surum()))).setText(EPOSTA);
         satir(k, R.drawable.i_kalkan, "Gizlilik politikası", v -> Metin.ac(this, "gizlilik", "Gizlilik politikası")).setText("Hangi bilgiler kullanılır, hangileri kullanılmaz");
@@ -600,14 +621,14 @@ public class AnaEkran extends Ekran {
             View c = new View(this);
             c.setBackgroundColor(getColor(R.color.cizgi));
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, Math.max(1, Gor.dp(this, .7f)));
-            cp.setMargins(Gor.dp(this, 68), 0, Gor.dp(this, 16), 0);
+            cp.setMargins(Gor.dp(this, 74), 0, Gor.dp(this, 16), 0);
             k.addView(c, cp);
         }
         LinearLayout s = new LinearLayout(this);
         s.setGravity(Gravity.CENTER_VERTICAL);
         s.setPadding(Gor.dp(this, 16), Gor.dp(this, 11), Gor.dp(this, 16), Gor.dp(this, 11));
         s.setMinimumHeight(Gor.dp(this, 62));
-        s.addView(Gor.renkli(this, simge, 34));
+        s.addView(Gor.renkli(this, simge, 42));
         LinearLayout m = new LinearLayout(this);
         m.setOrientation(LinearLayout.VERTICAL);
         m.addView(Gor.yazi(this, baslik, 16, R.color.yazi, true));

@@ -13,7 +13,7 @@ Android uygulaması: başka uygulamada **Paylaş > İndir** denince açılır; b
 
 Ortak kod `app/src/main`, sürüme özel kod `app/src/premium` ve `app/src/magaza` içinde (`Surum.java`).
 
-- `Ekran.java` : açık/koyu görünüm seçimi; simgeler Fluent System Icons (Microsoft, MIT)
+- `Ekran.java` : açık/koyu görünüm seçimi; renkli simgeler özgün çizim (`node arac/simgeler.js`), menü simgeleri Fluent System Icons (Microsoft, MIT)
 - `Bicim.java` : dosya türleri, kaliteler, dönüştürme seçenekleri
 - `Paylas.java` : paylaşınca alttan açılan seçim paneli
 - `AnaEkran.java`, `Dosyalar.java` : ana sayfa, dosya listesi, ayarlar ve hakkında

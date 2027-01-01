@@ -32,14 +32,29 @@ Uygulamanın iki sürümü vardır: reklamlı ve ücretsiz [B]İndirici[/B] ile 
 
 %2%
 
+[HEADING=2]Ana ekran[/HEADING]
+Üstte bağlantı kutusu, altında büyük simgeler vardır:
+
+[LIST]
+[*][B]Müzik, Video, Resim, Dosya:[/B] o türde indirdiklerini açar, altında kaç öğe olduğu yazar.
+[*][B]Dosyalar:[/B] indirdiklerinin tümü.
+[*][B]Yapıştır:[/B] panodaki bağlantıyı alır ve seçim panelini hemen açar.
+[*][B]Paylaşınca:[/B] paylaştığında sorulsun mu, yoksa seçtiğin türde hemen insin mi.
+[*][B]Tema:[/B] aydınlık ve karanlık görünüm arasında geçiş yapar.
+[*][B]Kılavuz ve Forum:[/B] bu sayfa ve forumdaki tanıtım konusu.
+[*][B]Premium:[/B] ek özellikler ve satın alma.
+[*][B]Ayarlar:[/B] bütün seçenekler.
+[/LIST]
+Simgelerin altında telefonunun boş alanı ve son indirdiklerin görünür.
+
+%1%
+
 [HEADING=2]Bağlantı yapıştırarak indirme[/HEADING]
 [LIST=1]
 [*]Bağlantıyı kopyala ve uygulamayı aç.
 [*]Ana sayfadaki kutuya yapıştır; kutudaki [B]yapıştır[/B] simgesi panodaki bağlantıyı tek dokunuşla alır.
 [*]İndir düğmesine dokun, aynı seçim paneli açılır.
 [/LIST]
-
-%1%
 
 [HEADING=2]Hangi türü seçmeliyim?[/HEADING]
 [LIST]

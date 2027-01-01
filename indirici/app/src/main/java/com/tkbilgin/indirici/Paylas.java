@@ -127,7 +127,7 @@ public class Paylas extends Ekran {
     private TextView sekme(String ad, int simge, boolean secili, View.OnClickListener t) {
         TextView c = Gor.cip(this, ad, false, t);
         android.graphics.drawable.Drawable g = getDrawable(simge);
-        g.setBounds(0, 0, Gor.dp(this, 30), Gor.dp(this, 30));
+        g.setBounds(0, 0, Gor.dp(this, 42), Gor.dp(this, 42));
         c.setCompoundDrawables(null, g, null, null);
         c.setCompoundDrawablePadding(Gor.dp(this, 4));
         c.setPadding(0, Gor.dp(this, 10), 0, Gor.dp(this, 8));

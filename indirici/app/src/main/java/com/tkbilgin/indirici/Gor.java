@@ -79,13 +79,6 @@ class Gor {
     /** Kendi renkleriyle çizilen simge. */
     static ImageView renkli(Context c, int kaynak, int boy) { return simge(c, kaynak, 0, boy, 0); }
 
-    /** Dosya listesindeki kapak boyunda, yumuşak karede renkli simge. */
-    static ImageView karo(Context c, int kaynak, int boy) {
-        ImageView v = simge(c, kaynak, 0, boy, Math.round(boy * .17f));
-        v.setBackground(kutu(c, R.color.alan, boy * .3f));
-        return v;
-    }
-
     /** Seçilebilir küçük düğme. */
     static TextView cip(Context c, String s, boolean secili, View.OnClickListener t) {
         TextView d = dugme(c, s, secili, t);
