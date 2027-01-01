@@ -28,8 +28,8 @@ import com.tkbilgin.rontgen.veri.Paketler
 
 const val SITE = "https://www.tkbilgin.com"
 const val GIZLILIK = "$SITE/gizlilik-politikasi/"
-/** Uygulamanın forumdaki kaynak sayfası (gradle.properties: FORUM_KONU); açılmadıysa Kaynaklar bölümü. */
-val FORUM = com.tkbilgin.rontgen.BuildConfig.FORUM_KONU.ifEmpty { "$SITE/forum/kaynaklar/" }
+/** Uygulamanın forumdaki konusu (gradle.properties: FORUM_KONU); açılmadıysa Android Kaynaklar bölümü. */
+val FORUM = com.tkbilgin.rontgen.BuildConfig.FORUM_KONU.ifEmpty { "$SITE/forum/konular/android-kaynaklar.87/" }
 const val GELISTIRICI = "HCaN"
 const val EPOSTA = "can@tkbilgin.com"
 
