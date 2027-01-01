@@ -45,3 +45,6 @@ Uygulamadaki **Tanıtım ve kullanım** ile forum konuları tek kaynaktan gelir:
 
 ## Simgeler
 Ana ekran ve listelerdeki renkli simgeler özgün çizimdir; `python3 arac/simge.py [önizleme.html]` ile `res/drawable/s_*.xml` olarak üretilir. Yeni simge `arac/simge.py` ve `arayuz/Ikon.kt` içindeki `renkli` tablosuna eklenir.
+
+## Modele göre röntgen
+Pazar adları `assets/cihaz/` içindedir; `python3 arac/cihaz.py supported_devices.csv` Google Play listesinden yeniden üretir (adres betiğin başında). Çizim tarifleri `veri/Cihazlar.kt` içindeki `bicim` işlevindedir: yeni model için bir satır yeter.

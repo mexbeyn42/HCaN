@@ -28,7 +28,7 @@ import com.tkbilgin.rontgen.para.Reklam
 import com.tkbilgin.rontgen.para.SatinAlma
 
 class RontgenApp : Application() {
-    override fun onCreate() { super.onCreate(); Dil.yukle(this); Tema.yukle(this); TestKayit.yukle(this) }
+    override fun onCreate() { super.onCreate(); com.tkbilgin.rontgen.veri.Cihazlar.yukle(this); Dil.yukle(this); Tema.yukle(this); TestKayit.yukle(this) }
     override fun onConfigurationChanged(c: android.content.res.Configuration) { super.onConfigurationChanged(c); Dil.yukle(this); Tema.sistemDegisti(c) }
 }
 

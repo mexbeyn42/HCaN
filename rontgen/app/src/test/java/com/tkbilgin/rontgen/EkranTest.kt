@@ -18,6 +18,7 @@ import com.tkbilgin.rontgen.para.SatinAlma
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Rule
+import com.tkbilgin.rontgen.veri.Cihazlar
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -59,6 +60,23 @@ class EkranTest {
         k.setContent { RontgenTema { androidx.compose.runtime.key(an) { com.tkbilgin.rontgen.ekran.RontgenKarti(v, an) { } } } }
         listOf(.35f, .8f, 1.5f, 2.3f, 2.6f, 3.3f, 3.8f, 4.6f).forEachIndexed { i, s -> an = s; k.waitForIdle(); k.onRoot().captureRoboImage("$kok/$on-$i.png") }
     }
+    private val modeller = listOf("SM-S928B" to "Samsung", "SM-S948B" to "Samsung", "SM-S931B" to "Samsung", "SM-A566B" to "Samsung", "SM-F766B" to "Samsung", "SM-F966B" to "Samsung",
+        "Pixel 10 Pro" to "google", "Pixel 8" to "google", "Xiaomi 15 Ultra" to "Xiaomi", "Xiaomi 17 Pro" to "Xiaomi", "Xiaomi 15" to "Xiaomi", "Redmi Note 14 Pro" to "Redmi", "POCO X7 Pro" to "POCO", "OnePlus 13" to "OnePlus", "OnePlus 15" to "OnePlus", "Nothing Phone (3a)" to "Nothing", "Örnek" to "x", "motorola edge 60" to "motorola")
+    /** Yaygın telefonların çizimleri yan yana görülsün diye tek tek kaydedilir. */
+    @Test fun rontgenModelleri() {
+        val v = com.tkbilgin.rontgen.ekran.OzetVeri(com.tkbilgin.rontgen.veri.Pil.oku(ctx), 58, 12, 63, 256, 120, "Snapdragon 8 Gen 3", 5)
+        var an by mutableStateOf(0 to 4.6f)
+        k.setContent { RontgenTema { androidx.compose.runtime.key(an) { val (m, b) = modeller[an.first]; val ad = Cihazlar.ad(m, "") ?: m; com.tkbilgin.rontgen.ekran.RontgenKarti(v, an.second, ad to Cihazlar.bicim(ad, b)) { } } } }
+        modeller.indices.forEach { i -> an = i to 4.6f; k.waitForIdle(); k.onRoot().captureRoboImage("$kok/model-$i.png") }
+        listOf(0, 1, 4, 5, 6).forEach { i -> an = i to 1.5f; k.waitForIdle(); k.onRoot().captureRoboImage("$kok/model-$i-acik.png") }
+    }
+    @Test fun pazarAdlari() {
+        assertEquals("Galaxy S24 Ultra", Cihazlar.ad("SM-S928B", "e3q")); assertEquals("Galaxy A56 5G", Cihazlar.ad("SM-A566B", "")); assertNull(Cihazlar.ad("Örnek Telefon", ""))
+        assertTrue(Cihazlar.bicim("Galaxy S24 Ultra", "samsung").kalem); assertEquals(com.tkbilgin.rontgen.ekran.Kat.KAPAKLI, Cihazlar.bicim("Galaxy Z Flip7", "samsung").kat); assertFalse(Cihazlar.bicim("Galaxy S24", "samsung").kalem)
+    }
+    /** Listedeki her ad için çizim kurulabilmeli ve kamera işlemciye taşmamalı. */
+    @Test fun butunModellerCizilebilir() = ctx.assets.list("cihaz")!!.forEach { f -> ctx.assets.open("cihaz/$f").bufferedReader().forEachLine { l -> val ad = l.substringAfter('\t'); listOf("samsung", "xiaomi", "x").forEach { m -> val b = Cihazlar.bicim(ad, m); assertTrue(ad, b.alt <= .67f && b.sag <= 1f && b.kose in .02f.. .2f) } } }
+    @Test fun sizinTelefon() { ShadowBuild.setModel("SM-S928B"); ShadowBuild.setBrand("samsung"); ac("ozet", "s24u"); k.onNodeWithText("Galaxy S24 Ultra").assertExists(); k.onNodeWithText("Galaxy S24 Ultra röntgeni").assertExists() }
     @Test fun rontgenKareleri() = kareler("kare")
     @Test fun koyuRontgenKareleri() { koyu(); kareler("k-kare") }
     @Test fun rontgenYenidenOynar() { ac("ozet"); k.onNodeWithContentDescription("Canlandırmayı yeniden oynat").performClick(); k.mainClock.advanceTimeBy(6000); k.waitForIdle(); k.onNodeWithText("%78  31°C").assertIsDisplayed() }

@@ -41,7 +41,7 @@ object Sistem {
         return null
     }
 
-    fun pazarAdi(): String = Prop.ilk("ro.product.marketname", "ro.product.odm.marketname", "ro.vendor.oplus.market.name", "ro.config.marketing_name").ifBlank { Build.MODEL }
+    fun pazarAdi(): String = Prop.ilk("ro.product.marketname", "ro.product.odm.marketname", "ro.vendor.oplus.market.name", "ro.config.marketing_name").ifBlank { Cihazlar.ad() ?: Build.MODEL }
 
     fun ilkAndroid(): Int? = Prop.ilk("ro.product.first_api_level", "ro.board.first_api_level").toIntOrNull()
     private val YIL = mapOf(26 to 2017, 27 to 2018, 28 to 2018, 29 to 2019, 30 to 2020, 31 to 2021, 32 to 2022, 33 to 2022, 34 to 2023, 35 to 2024, 36 to 2025)

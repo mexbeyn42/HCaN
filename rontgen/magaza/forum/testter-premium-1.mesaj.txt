@@ -23,7 +23,7 @@ Bazı bilgiler telefon modeline göre değişir. Telefonun vermediği bilgi gizl
 
 
 [HEADING=2]İlk kullanım[/HEADING]
-Uygulama açılınca ana ekran gelir. Bütün bölümler burada simge olarak durur; birine dokunmanız yeter. En üstte telefonunuzun iç çizimi vardır: katmanlar birleşir, tarama geçer, pil, ısı, RAM ve depolama canlı yazılır. Yeniden izlemek için karttaki oynat düğmesine dokunun.
+Uygulama açılınca ana ekran gelir. Bütün bölümler burada simge olarak durur; birine dokunmanız yeter. En üstte telefonunuzun iç çizimi vardır. Çizim modelinize göre değişir: kamera dizilişi, köşeler, kalem ve menteşe yaygın modellere uyar, tanınmayan modelde genel bir çizim çıkar. katmanlar birleşir, tarama geçer, pil, ısı, RAM ve depolama canlı yazılır. Yeniden izlemek için karttaki oynat düğmesine dokunun.
 
 Alttaki dört düğme:
 
