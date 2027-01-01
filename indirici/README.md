@@ -9,10 +9,11 @@ Android uygulaması: başka uygulamada **Paylaş > İndir** denince açılır; b
 | Reklam | yok | AdMob afişi, gelmezse `reklam.json` |
 | 4K/2K, kayıpsız ses, 50 öğelik liste | açık | `premium` ürünü satın alınınca |
 | YouTube | açık | kapalı (YouTube koşulları, Play kuralları) |
-| Motor güncellemesi | uygulama içinden, günde bir | yalnız yeni uygulama sürümüyle |
+| Motor güncellemesi | uygulama içinden, haftada bir ve Wi-Fi'de | yalnız yeni uygulama sürümüyle |
 
 Ortak kod `app/src/main`, sürüme özel kod `app/src/premium` ve `app/src/magaza` içinde (`Surum.java`).
 
+- `Ekran.java` : açık/koyu görünüm seçimi; simgeler Fluent System Icons (Microsoft, MIT)
 - `Bicim.java` : dosya türleri, kaliteler, dönüştürme seçenekleri
 - `Paylas.java` : paylaşınca alttan açılan seçim paneli
 - `AnaEkran.java`, `Dosyalar.java` : ana sayfa, dosya listesi, ayarlar ve hakkında

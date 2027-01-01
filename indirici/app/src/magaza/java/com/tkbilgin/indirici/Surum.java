@@ -30,7 +30,16 @@ class Surum {
         Reklam.kur(a, reklam);
     }
 
-    static void devam(Activity a) { Satis.al(a).sorgula(); Reklam.devam(a); }
+    private static long sonSorgu;
+
+    static void devam(Activity a) {
+        Reklam.devam(a);
+        long an = android.os.SystemClock.elapsedRealtime();
+        if (sonSorgu != 0 && an - sonSorgu < 10 * 60 * 1000) return;
+        sonSorgu = an;
+        Satis.al(a).sorgula();
+    }
+    static void dur(Activity a) { Reklam.dur(a); }
     static void birak(Activity a) { Satis.al(a).birak(a); Reklam.birak(a); }
     static void premiumAc(Activity a) { a.startActivity(new Intent(a, PremiumEkran.class)); }
 

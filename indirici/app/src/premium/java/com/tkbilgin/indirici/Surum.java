@@ -12,6 +12,7 @@ class Surum {
     static boolean izinli(String adres) { return true; }
     static void kur(Activity a, FrameLayout reklam, Runnable degisti) { reklam.setVisibility(android.view.View.GONE); }
     static void devam(Activity a) { }
+    static void dur(Activity a) { }
     static void birak(Activity a) { }
     static void premiumAc(Activity a) { }
     static void reklamTercihi(Activity a) { }

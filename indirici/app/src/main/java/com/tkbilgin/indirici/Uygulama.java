@@ -13,7 +13,7 @@ import java.io.File;
 /** Ayarlar, bildirim kanalları ve indirme motorunun hazırlanması. */
 public class Uygulama extends Application {
     static final String KANAL_ILERLEME = "ilerleme", KANAL_SONUC = "sonuc";
-    private static final long GUN = 24L * 60 * 60 * 1000;
+    private static final long HAFTA = 7L * 24 * 60 * 60 * 1000;
     private static boolean hazir;
 
     @Override public void onCreate() {
@@ -26,6 +26,9 @@ public class Uygulama extends Application {
     }
 
     static SharedPreferences ayar(android.content.Context c) { return c.getSharedPreferences("ayar", MODE_PRIVATE); }
+
+    /** Mobil veri gibi kotalı bir ağda mıyız? */
+    static boolean sayacli(android.content.Context c) { return c.getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered(); }
 
     /** İlk kullanımda motoru açar (birkaç saniye sürer). Arka plan iş parçacığında çağrılır. */
     static synchronized void motoruHazirla(android.content.Context c) throws Exception {
@@ -44,11 +47,11 @@ public class Uygulama extends Application {
         hazir = true;
     }
 
-    /** Siteler sık değişir; motor günde en çok bir kez (ya da zorlanınca) yenilenir. Yenilendiyse true döner. */
+    /** Siteler sık değişir; motor haftada en çok bir kez ve yalnız ücretsiz ağda (ya da zorlanınca) yenilenir. Yenilendiyse true döner. */
     static synchronized boolean motoruYenile(android.content.Context c, boolean zorla) throws Exception {
-        motoruHazirla(c);
         SharedPreferences a = ayar(c);
-        if (!zorla && System.currentTimeMillis() - a.getLong("motorDenetim", 0) < GUN) return false;
+        if (!zorla && (System.currentTimeMillis() - a.getLong("motorDenetim", 0) < HAFTA || sayacli(c))) return false;
+        motoruHazirla(c);
         YoutubeDL.UpdateStatus s = YoutubeDL.INSTANCE.updateYoutubeDL(c, YoutubeDL.UpdateChannel._STABLE);
         a.edit().putLong("motorDenetim", System.currentTimeMillis()).apply();
         Log.i("Indirici", "motor: " + s);

@@ -16,7 +16,22 @@ class Dosyalar {
     static final int HEPSI = 0, MUZIK = 1, VIDEO = 2, RESIM = 3, DIGER = 4;
     static final String[] ADLAR = {"Tümü", "Müzik", "Video", "Resim", "Dosya"};
     static final int[] SIMGE = {R.drawable.i_klasor, R.drawable.i_muzik, R.drawable.i_video, R.drawable.i_resim, R.drawable.i_dosya};
-    static final int[] RENK = {R.color.vurgu, R.color.muzik, R.color.video, R.color.resim, R.color.dosya};
+
+
+    /** Uzantıya göre simge. */
+    static int simge(Dosya d) {
+        if (d.tur != DIGER) return SIMGE[d.tur];
+        switch (d.uzanti()) {
+            case "PDF": return R.drawable.i_pdf;
+            case "APK": case "APKS": case "XAPK": return R.drawable.i_apk;
+            case "ZIP": case "RAR": case "7Z": case "TAR": case "GZ": case "XZ": return R.drawable.i_arsiv;
+            case "EPUB": case "MOBI": case "AZW3": return R.drawable.i_kitap;
+            case "XLS": case "XLSX": case "CSV": case "ODS": return R.drawable.i_tablo;
+            case "PPT": case "PPTX": case "ODP": return R.drawable.i_sunum;
+            case "DOC": case "DOCX": case "ODT": case "TXT": case "RTF": return R.drawable.i_belge;
+            default: return SIMGE[DIGER];
+        }
+    }
 
     static class Dosya {
         Uri adres;

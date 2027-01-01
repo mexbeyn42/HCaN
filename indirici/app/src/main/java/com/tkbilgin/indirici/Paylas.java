@@ -1,6 +1,5 @@
 package com.tkbilgin.indirici;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Başka uygulamada "Paylaş" denince alttan açılan seçim paneli. */
-public class Paylas extends Activity {
+public class Paylas extends Ekran {
     private String adres, secilen;
     private CheckBox hep;
     private LinearLayout icerik;
@@ -82,7 +81,7 @@ public class Paylas extends Activity {
 
         ScrollView k = new ScrollView(this);
         android.graphics.drawable.GradientDrawable z = Gor.kutu(this, R.color.kart, 0);
-        float r = Gor.dp(this, 24);
+        float r = Gor.dp(this, 30);
         z.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         k.setBackground(z);
         k.setClickable(true);
@@ -103,9 +102,9 @@ public class Paylas extends Activity {
         Bicim b = Bicim.bul(tur);
         int k = Bicim.kalite(tur);
         LinearLayout s = new LinearLayout(this);
-        s.addView(Gor.cip(this, "Ses", b != null && !b.video, v -> degis(Bicim.VARSAYILAN)), Gor.yer(this, 0, 1, 0, 0));
-        s.addView(Gor.cip(this, "Video", b != null && b.video, v -> degis(Bicim.video(this))), Gor.yer(this, 0, 1, 6, 0));
-        s.addView(Gor.cip(this, "Resim, dosya", b == null, v -> degis(Bicim.DOSYA)), Gor.yer(this, 0, 1.3f, 6, 0));
+        s.addView(sekme("Ses", R.drawable.i_muzik, b != null && !b.video, v -> degis(Bicim.VARSAYILAN)), Gor.yer(this, 0, 1, 0, 0));
+        s.addView(sekme("Video", R.drawable.i_video, b != null && b.video, v -> degis(Bicim.video(this))), Gor.yer(this, 0, 1, 6, 0));
+        s.addView(sekme("Resim, dosya", R.drawable.i_resim, b == null, v -> degis(Bicim.DOSYA)), Gor.yer(this, 0, 1.3f, 6, 0));
         icerik.addView(s, Gor.yer(this, -1, 0, 0, 14));
         if (b == null) {
             icerik.addView(Gor.yazi(this, "Bağlantıdaki dosyayı olduğu gibi indirir. Bağlantı bir sayfaysa sayfanın ana resmini alır.", 14, R.color.soluk, false), Gor.yer(this, -1, 0, 0, 14));
@@ -123,6 +122,23 @@ public class Paylas extends Activity {
         for (int x : b.video ? Bicim.VIDEO_KALITE : Bicim.SES_KALITE)
             if (!b.sinirli() || x <= 1080) l.add(secenek(Bicim.kaliteAdi(b.video, x), x == k, kur(b, x)));
         izgara(l);
+    }
+
+    private TextView sekme(String ad, int simge, boolean secili, View.OnClickListener t) {
+        TextView c = Gor.cip(this, ad, false, t);
+        android.graphics.drawable.Drawable g = getDrawable(simge);
+        g.setBounds(0, 0, Gor.dp(this, 30), Gor.dp(this, 30));
+        c.setCompoundDrawables(null, g, null, null);
+        c.setCompoundDrawablePadding(Gor.dp(this, 4));
+        c.setPadding(0, Gor.dp(this, 10), 0, Gor.dp(this, 8));
+        c.setSelected(secili);
+        if (secili) {
+            android.graphics.drawable.GradientDrawable z = Gor.kutu(this, R.color.kart, 22);
+            z.setStroke(Gor.dp(this, 2), getColor(R.color.vurgu));
+            c.setBackground(z);
+            c.setTextColor(getColor(R.color.vurgu));
+        }
+        return c;
     }
 
     /** Premium gerektiren seçenek yıldızla görünür, dokununca Premium ekranını açar. */

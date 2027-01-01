@@ -1,3 +1,4 @@
+<!-- Fluent System Icons: arrow_download_24_filled (Microsoft, MIT) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M10.5,3h3v8h4L12,17 6.5,11h4zM5,19h14v2H5z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M13 3a1 1 0 1 0-2 0v12.09l-3.3-3.3a1 1 0 0 0-1.4 1.42l5 5a1 1 0 0 0 1.4 0l5-5a1 1 0 0 0-1.4-1.42L13 15.1zM5 20a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2z" />
 </vector>

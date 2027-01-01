@@ -39,7 +39,7 @@ import org.json.JSONObject;
  */
 class Reklam {
     private static final String ORNEK = "{\"reklamlar\":[{\"baslik\":\"Reklamları kaldır\",\"metin\":\"Premium ile 4K video ve kayıpsız ses de açılır.\",\"baglanti\":\"premium\"}]}";
-    private static final long ARA = 6L * 60 * 60 * 1000;
+    private static final long ARA = 24L * 60 * 60 * 1000;
     private static int sira;
 
     private static final Map<Activity, AdView> AFIS = new WeakHashMap<>();
@@ -83,6 +83,8 @@ class Reklam {
     }
 
     static void devam(Activity a) { AdView v = AFIS.get(a); if (v != null) v.resume(); }
+    /** Ekran görünmezken afiş yenilenmez, veri harcamaz. */
+    static void dur(Activity a) { AdView v = AFIS.get(a); if (v != null) v.pause(); }
     static void birak(Activity a) { AdView v = AFIS.remove(a); if (v != null) v.destroy(); }
     private static boolean afisVar(Activity a) { AdView v = AFIS.get(a); return v != null && v.getParent() != null; }
 
@@ -111,7 +113,7 @@ class Reklam {
         LinearLayout k = new LinearLayout(a);
         k.setGravity(Gravity.CENTER_VERTICAL);
         k.setPadding(Gor.dp(a, 12), Gor.dp(a, 6), Gor.dp(a, 12), Gor.dp(a, 6));
-        k.setBackground(Gor.basilir(a, R.color.alan, 14));
+        k.setBackground(Gor.basilir(a, R.color.kart, 22));
         k.setMinimumHeight(Gor.dp(a, 60));
         ImageView resim = new ImageView(a);
         resim.setScaleType(ImageView.ScaleType.CENTER_CROP);

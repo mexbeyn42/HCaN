@@ -1,16 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="zemin">#0F1220</color>
-    <color name="kart">#1A1F33</color>
-    <color name="yazi">#EDF0FA</color>
-    <color name="soluk">#A2ABC4</color>
-    <color name="vurgu">#A99BFF</color>
-    <color name="vurguYazi">#140B52</color>
-    <color name="hata">#F2B8B5</color>
-    <color name="alan">#262C45</color>
-    <color name="muzik">#FF8FB3</color>
-    <color name="video">#B9A5FF</color>
-    <color name="resim">#63E0B6</color>
-    <color name="dosya">#FFB866</color>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <bool name="acik">false</bool>
+    <color name="zemin">#000000</color>
+    <color name="kart">#1A1A1D</color>
+    <color name="yazi">#F4F4F6</color>
+    <color name="soluk">#A5A7AE</color>
+    <color name="vurgu">#7DB2FF</color>
+    <color name="vurguYazi">#00224F</color>
+    <color name="hata">#FFB4AB</color>
+    <color name="alan">#2A2B30</color>
+    <color name="cizgi">#2C2D32</color>
+    <style name="Ana" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/vurgu</item>
+        <item name="android:windowBackground">@color/zemin</item>
+        <item name="android:colorBackground">@color/kart</item>
+        <item name="android:statusBarColor">@color/zemin</item>
+        <item name="android:navigationBarColor">@color/kart</item>
+        <item name="android:windowLightStatusBar">@bool/acik</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/acik</item>
+        <item name="android:alertDialogTheme">@style/Pencere</item>
+        <item name="android:popupMenuStyle">@style/Menu</item>
+    </style>
+    <style name="Panel" parent="@style/Ana">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Pencere" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/vurgu</item>
+        <item name="android:windowBackground">@drawable/pencere_zemin</item>
+    </style>
+    <style name="Menu" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/menu_zemin</item>
+    </style>
 </resources>

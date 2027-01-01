@@ -1,6 +1,5 @@
 package com.tkbilgin.indirici;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
@@ -34,6 +33,7 @@ import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.yausername.youtubedl_android.YoutubeDL;
@@ -44,7 +44,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /** Dosya yöneticisi görünümlü ana ekran: Ana sayfa, Dosyalar, Ayarlar. */
-public class AnaEkran extends Activity {
+public class AnaEkran extends Ekran {
     private static final String[] SIRALAMA = {"En yeni", "Ada göre", "En büyük"};
     private static final String SITE = "https://www.tkbilgin.com/", EPOSTA = "can@tkbilgin.com";
     private static final Locale TR = new Locale("tr");
@@ -85,7 +85,7 @@ public class AnaEkran extends Activity {
         altMenu = new LinearLayout(this);
         altMenu.setBackgroundColor(getColor(R.color.kart));
         k.addView(altMenu, new LinearLayout.LayoutParams(-1, -2));
-        Gor.kenar(k, true);
+        Gor.kenar(k, true, altMenu);
         setContentView(k);
         git(sayfa);
         Surum.kur(this, reklam, this::premiumYaz);
@@ -97,8 +97,11 @@ public class AnaEkran extends Activity {
         b.putInt("sayfa", sayfa); b.putInt("tur", tur); b.putInt("sira", sira);
     }
 
-    @Override protected void onResume() { super.onResume(); secimYaz(); premiumYaz(); Surum.devam(this); yenile(); sonIz = ""; saat.post(tik); }
-    @Override protected void onPause() { super.onPause(); saat.removeCallbacks(tik); }
+    @Override protected void onResume() { super.onResume(); secimYaz(); premiumYaz(); Surum.devam(this); yenile(); sonIz = ""; Is.haber = this::izle; izle(); }
+    @Override protected void onPause() { super.onPause(); Is.haber = null; saat.removeCallbacks(tik); Surum.dur(this); }
+
+    /** Listeyi çizer; süren iş varsa bitene kadar saniyede bir yeniler. İş yokken hiçbir şey çalışmaz. */
+    private void izle() { saat.removeCallbacks(tik); saat.post(tik); }
     @Override protected void onDestroy() { Surum.birak(this); arka.shutdownNow(); super.onDestroy(); }
     @Override public void onRequestPermissionsResult(int k, String[] i, int[] s) { yenile(); }
     @Override public void onBackPressed() { if (sayfa != 0) git(0); else super.onBackPressed(); }
@@ -110,7 +113,7 @@ public class AnaEkran extends Activity {
             if (bitenSayisi >= 0 && biten != bitenSayisi) yenile();
             bitenSayisi = biten;
             surenleriCiz();
-            saat.postDelayed(this, 500);
+            for (Is i : Is.HEPSI) if (i.canli()) { saat.postDelayed(this, 1000); return; }
         }
     };
 
@@ -121,14 +124,14 @@ public class AnaEkran extends Activity {
         for (int i = 0; i < 3; i++) sayfalar[i].setVisibility(i == n ? View.VISIBLE : View.GONE);
         altMenu.removeAllViews();
         String[] ad = {"Ana sayfa", "Dosyalar", "Ayarlar"};
-        int[] s = {R.drawable.i_ev, R.drawable.i_klasor, R.drawable.i_ayar};
+        int[] s = {R.drawable.i_ev2, R.drawable.i_klasor2, R.drawable.i_ayar2}, dolu = {R.drawable.i_ev, R.drawable.i_klasor, R.drawable.i_ayar};
         for (int i = 0; i < 3; i++) {
             int hedef = i, renk = i == n ? R.color.vurgu : R.color.soluk;
             LinearLayout d = new LinearLayout(this);
             d.setOrientation(LinearLayout.VERTICAL);
             d.setGravity(Gravity.CENTER);
             d.setMinimumHeight(Gor.dp(this, 60));
-            d.addView(Gor.simge(this, s[i], renk, 26, 1));
+            d.addView(Gor.simge(this, i == n ? dolu[i] : s[i], i == n ? 0 : renk, 28, 1));
             d.addView(Gor.yazi(this, ad[i], 12, renk, i == n), new LinearLayout.LayoutParams(-2, -2));
             d.setContentDescription(ad[i]);
             d.setSelected(i == n);
@@ -158,7 +161,7 @@ public class AnaEkran extends Activity {
         k.setOrientation(LinearLayout.VERTICAL);
         int b = Gor.dp(this, 14);
         k.setPadding(b, b, b, b);
-        k.setBackground(Gor.kutu(this, R.color.kart, 18));
+        k.setBackground(Gor.kutu(this, R.color.kart, 26));
         return k;
     }
 
@@ -171,7 +174,7 @@ public class AnaEkran extends Activity {
         LinearLayout k = kart();
         LinearLayout s = new LinearLayout(this);
         s.setGravity(Gravity.CENTER_VERTICAL);
-        s.setBackground(Gor.kutu(this, R.color.alan, 12));
+        s.setBackground(Gor.kutu(this, R.color.alan, 26));
         kutu = girdi("Bağlantıyı yapıştır", InputType.TYPE_TEXT_VARIATION_URI, EditorInfo.IME_ACTION_GO);
         kutu.setOnEditorActionListener((v, n, e) -> { indir(); return true; });
         s.addView(kutu, new LinearLayout.LayoutParams(0, -2, 1));
@@ -189,7 +192,11 @@ public class AnaEkran extends Activity {
         p.addView(turler, Gor.yer(this, -1, 0, 0, 2));
 
         LinearLayout d = kart();
-        d.addView(Gor.yazi(this, "Telefon depolaması", 15, R.color.yazi, true));
+        LinearLayout db = new LinearLayout(this);
+        db.setGravity(Gravity.CENTER_VERTICAL);
+        db.addView(Gor.renkli(this, R.drawable.i_depo, 30));
+        db.addView(Gor.yazi(this, "Telefon depolaması", 15, R.color.yazi, true), Gor.yer(this, 0, 1, 12, 0));
+        d.addView(db);
         yerCubuk = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         yerCubuk.setMax(1000);
         d.addView(yerCubuk, Gor.yer(this, -1, 0, 0, 6));
@@ -263,8 +270,8 @@ public class AnaEkran extends Activity {
                 LinearLayout k = kart();
                 k.setOrientation(LinearLayout.HORIZONTAL);
                 k.setGravity(Gravity.CENTER_VERTICAL);
-                k.setBackground(Gor.basilir(this, R.color.kart, 18));
-                k.addView(Gor.karo(this, Dosyalar.SIMGE[t], Dosyalar.RENK[t], 44));
+                k.setBackground(Gor.basilir(this, R.color.kart, 26));
+                k.addView(Gor.renkli(this, Dosyalar.SIMGE[t], 44));
                 LinearLayout m = new LinearLayout(this);
                 m.setOrientation(LinearLayout.VERTICAL);
                 m.addView(Gor.yazi(this, Dosyalar.ADLAR[t], 16, R.color.yazi, true));
@@ -287,7 +294,7 @@ public class AnaEkran extends Activity {
         for (int n = 0; n < Math.min(5, dosyalar.size()); n++) {
             View v = satir(null);
             doldur(v, dosyalar.get(n));
-            v.setBackground(Gor.basilir(this, R.color.kart, 16));
+            v.setBackground(Gor.basilir(this, R.color.kart, 22));
             sonlar.addView(v, Gor.yer(this, -1, 0, 0, n == 0 ? 2 : 8));
         }
     }
@@ -321,7 +328,7 @@ public class AnaEkran extends Activity {
             k.addView(m, Gor.yer(this, 0, 1, 0, 0));
             if (hata) k.addView(Gor.simgeDugme(this, R.drawable.i_yinele, R.color.vurgu, "Yeniden dene", v -> { Is.HEPSI.remove(i); IndirmeServisi.baslat(this, i.adres, i.tur); }));
             k.addView(Gor.simgeDugme(this, R.drawable.i_kapat, R.color.soluk, hata ? "Listeden kaldır" : "İndirmeyi iptal et",
-                    v -> { if (i.canli()) IndirmeServisi.iptal(this, i); else Is.HEPSI.remove(i); }));
+                    v -> { if (i.canli()) IndirmeServisi.iptal(this, i); else Is.HEPSI.remove(i); izle(); }));
             suren.addView(k, Gor.yer(this, -1, 0, 0, 10));
         }
     }
@@ -362,7 +369,7 @@ public class AnaEkran extends Activity {
         p.addView(b);
         LinearLayout a = new LinearLayout(this);
         a.setGravity(Gravity.CENTER_VERTICAL);
-        a.setBackground(Gor.kutu(this, R.color.kart, 14));
+        a.setBackground(Gor.kutu(this, R.color.kart, 26));
         a.addView(Gor.simge(this, R.drawable.i_ara, R.color.soluk, 44, 11));
         EditText e = girdi("Dosyalarda ara", 0, EditorInfo.IME_ACTION_SEARCH);
         e.setPadding(0, 0, Gor.dp(this, 12), 0);
@@ -404,7 +411,7 @@ public class AnaEkran extends Activity {
         for (int n = 0; n < 5; n++) {
             int t = n;
             TextView c = Gor.cip(this, Dosyalar.ADLAR[n] + " " + sayi[n], n == tur, v -> { tur = t; ciplerCiz(); suz(); });
-            if (n != tur) c.setBackground(Gor.basilir(this, R.color.kart, 12));
+            if (n != tur) c.setBackground(Gor.basilir(this, R.color.kart, 22));
             cipler.addView(c, Gor.yer(this, -2, 0, n == 0 ? 0 : 8, 0));
         }
     }
@@ -461,7 +468,7 @@ public class AnaEkran extends Activity {
         t.dosya = d;
         t.ad.setText(d.ad);
         t.bilgi.setText(d.uzanti() + " · " + Dosyalar.boy(d.boy) + " · " + DateUtils.formatDateTime(this, d.zaman, DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_ABBREV_MONTH));
-        ImageView ornek = Gor.karo(this, Dosyalar.SIMGE[d.tur == 0 ? 4 : d.tur], Dosyalar.RENK[d.tur == 0 ? 4 : d.tur], 48);
+        ImageView ornek = Gor.karo(this, Dosyalar.simge(d), 48);
         t.resim.setImageDrawable(ornek.getDrawable());
         t.resim.setImageTintList(ornek.getImageTintList());
         t.resim.setBackground(ornek.getBackground());
@@ -494,7 +501,12 @@ public class AnaEkran extends Activity {
     private void menu(View v, Dosyalar.Dosya d) {
         PopupMenu m = new PopupMenu(this, v);
         String[] s = {"Aç", "Paylaş", "Yeniden adlandır", "Sil"};
-        for (int n = 0; n < s.length; n++) m.getMenu().add(0, n, n, s[n]);
+        int[] sm = {R.drawable.i_ac, R.drawable.i_paylas, R.drawable.i_adla, R.drawable.i_sil};
+        for (int n = 0; n < s.length; n++) {
+            android.view.MenuItem o = m.getMenu().add(0, n, n, s[n]).setIcon(sm[n]);
+            if (Build.VERSION.SDK_INT >= 26) o.setIconTintList(android.content.res.ColorStateList.valueOf(getColor(n == 3 ? R.color.hata : R.color.yazi)));
+        }
+        if (Build.VERSION.SDK_INT >= 29) m.setForceShowIcon(true);
         m.setOnMenuItemClickListener(o -> {
             switch (o.getItemId()) {
                 case 0: ac(d); break;
@@ -542,33 +554,95 @@ public class AnaEkran extends Activity {
     private View ayarSayfasi() {
         LinearLayout p = dikey();
         p.addView(Gor.yazi(this, "Ayarlar", 26, R.color.yazi, true));
-        secim = ayarSatiri(p, "Paylaşınca", v -> secimSor());
-        if (Surum.MAGAZA) premium = ayarSatiri(p, "Premium", v -> Surum.premiumAc(this));
-        else {
-            motor = ayarSatiri(p, "İndirme motorunu yenile", v -> motoruYenile());
+        LinearLayout k = grup(p, "Görünüm");
+        gorunumSatiri(k);
+
+        k = grup(p, "İndirme");
+        secim = satir(k, R.drawable.i_paylasinca, "Paylaşınca", v -> secimSor());
+        wifiSatiri(k);
+        if (!Surum.MAGAZA) {
+            motor = satir(k, R.drawable.i_motor, "İndirme motorunu yenile", v -> motoruYenile());
             motorYaz();
         }
-        ayarSatiri(p, "Dosyaların yeri", null).setText("Müzik, Filmler, Resimler ve İndirilenler içindeki Indirici klasörleri");
-        if (Surum.MAGAZA) ayarSatiri(p, "Reklam tercihleri", v -> Surum.reklamTercihi(this)).setText("Kişiselleştirilmiş reklam iznini değiştir");
+        satir(k, R.drawable.i_klasor, "Dosyaların yeri", null).setText("Müzik, Filmler, Resimler ve İndirilenler içindeki Indirici klasörleri");
 
-        p.addView(Gor.yazi(this, "Hakkında", 18, R.color.yazi, true), Gor.yer(this, -1, 0, 0, 24));
-        ayarSatiri(p, getString(R.string.ad), null).setText("Sürüm " + surum());
-        ayarSatiri(p, "Geliştirici", v -> baglan(SITE)).setText("HCaN\nwww.tkbilgin.com");
-        ayarSatiri(p, "E-posta", v -> baglan("mailto:" + EPOSTA + "?subject=" + android.net.Uri.encode(getString(R.string.ad) + " " + surum()))).setText(EPOSTA);
-        ayarSatiri(p, "Gizlilik politikası", v -> baglan(SITE + "indirici/gizlilik/")).setText("Hangi bilgiler kullanılır, hangileri kullanılmaz");
-        ayarSatiri(p, "Kullanım koşulları", v -> baglan(SITE + "indirici/kosullar/")).setText("Yalnızca indirme hakkın olan içerikleri indir");
-        ayarSatiri(p, "Açık kaynak lisansları", v -> baglan(SITE + "indirici/lisanslar/")).setText("yt-dlp, FFmpeg, youtubedl-android");
+        if (Surum.MAGAZA) {
+            k = grup(p, "Premium");
+            premium = satir(k, R.drawable.i_odul, "Premium", v -> Surum.premiumAc(this));
+            satir(k, R.drawable.i_reklam, "Reklam tercihleri", v -> Surum.reklamTercihi(this)).setText("Kişiselleştirilmiş reklam iznini değiştir");
+        }
+
+        k = grup(p, "Hakkında");
+        satir(k, R.drawable.i_bilgi, getString(R.string.ad), null).setText("Sürüm " + surum());
+        satir(k, R.drawable.i_kisi, "Geliştirici", v -> baglan(SITE)).setText("HCaN\nwww.tkbilgin.com");
+        satir(k, R.drawable.i_posta, "E-posta", v -> baglan("mailto:" + EPOSTA + "?subject=" + android.net.Uri.encode(getString(R.string.ad) + " " + surum()))).setText(EPOSTA);
+        satir(k, R.drawable.i_kalkan, "Gizlilik politikası", v -> baglan(SITE + "indirici/gizlilik/")).setText("Hangi bilgiler kullanılır, hangileri kullanılmaz");
+        satir(k, R.drawable.i_kosul, "Kullanım koşulları", v -> baglan(SITE + "indirici/kosullar/")).setText("Yalnızca indirme hakkın olan içerikleri indir");
+        satir(k, R.drawable.i_kod, "Açık kaynak lisansları", v -> baglan(SITE + "indirici/lisanslar/")).setText("yt-dlp, FFmpeg, youtubedl-android, Fluent Icons");
         return kaydir(p);
     }
 
-    private TextView ayarSatiri(LinearLayout p, String baslik, View.OnClickListener t) {
+    private LinearLayout grup(LinearLayout p, String baslik) {
+        p.addView(Gor.yazi(this, baslik, 14, R.color.soluk, true), Gor.yer(this, -1, 0, 8, 20));
         LinearLayout k = kart();
-        k.addView(Gor.yazi(this, baslik, 16, R.color.yazi, true));
-        TextView y = Gor.yazi(this, "", 14, R.color.soluk, false);
-        k.addView(y, Gor.yer(this, -1, 0, 0, 2));
-        if (t != null) { k.setBackground(Gor.basilir(this, R.color.kart, 18)); k.setOnClickListener(t); }
-        p.addView(k, Gor.yer(this, -1, 0, 0, 10));
+        k.setPadding(0, Gor.dp(this, 4), 0, Gor.dp(this, 4));
+        k.setClipToOutline(true);
+        p.addView(k, Gor.yer(this, -1, 0, 0, 8));
+        return k;
+    }
+
+    /** Ayar satırı: renkli simge, başlık, açıklama. */
+    private TextView satir(LinearLayout k, int simge, String baslik, View.OnClickListener t) {
+        if (k.getChildCount() > 0) {
+            View c = new View(this);
+            c.setBackgroundColor(getColor(R.color.cizgi));
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, Math.max(1, Gor.dp(this, .7f)));
+            cp.setMargins(Gor.dp(this, 68), 0, Gor.dp(this, 16), 0);
+            k.addView(c, cp);
+        }
+        LinearLayout s = new LinearLayout(this);
+        s.setGravity(Gravity.CENTER_VERTICAL);
+        s.setPadding(Gor.dp(this, 16), Gor.dp(this, 11), Gor.dp(this, 16), Gor.dp(this, 11));
+        s.setMinimumHeight(Gor.dp(this, 62));
+        s.addView(Gor.renkli(this, simge, 34));
+        LinearLayout m = new LinearLayout(this);
+        m.setOrientation(LinearLayout.VERTICAL);
+        m.addView(Gor.yazi(this, baslik, 16, R.color.yazi, true));
+        TextView y = Gor.yazi(this, "", 13, R.color.soluk, false);
+        m.addView(y);
+        s.addView(m, Gor.yer(this, 0, 1, 14, 0));
+        if (t != null) { s.setBackground(Gor.basilir(this, R.color.kart, 0)); s.setOnClickListener(t); }
+        k.addView(s);
         return y;
+    }
+
+    private void gorunumSatiri(LinearLayout k) {
+        String[] ad = {"Telefonla aynı", "Aydınlık", "Karanlık"};
+        int g = gorunum(this);
+        satir(k, R.drawable.i_tema, "Tema", null).setText(ad[g]);
+        LinearLayout s = new LinearLayout(this);
+        s.setPadding(Gor.dp(this, 16), 0, Gor.dp(this, 16), Gor.dp(this, 12));
+        for (int n = 0; n < 3; n++) {
+            int hedef = n;
+            TextView c = Gor.cip(this, ad[n], n == g, v -> { if (hedef != gorunum(this)) gorunumSec(hedef); });
+            c.setPadding(0, 0, 0, 0);
+            s.addView(c, Gor.yer(this, 0, n == 0 ? 1.3f : 1, n == 0 ? 0 : 6, 0));
+        }
+        k.addView(s);
+    }
+
+    private void wifiSatiri(LinearLayout k) {
+        TextView y = satir(k, R.drawable.i_wifi, "Yalnızca Wi-Fi ile indir", null);
+        y.setText("Mobil verin harcanmaz");
+        LinearLayout s = (LinearLayout) k.getChildAt(k.getChildCount() - 1);
+        Switch a = new Switch(this);
+        a.setChecked(Uygulama.ayar(this).getBoolean("wifi", false));
+        a.setContentDescription("Yalnızca Wi-Fi ile indir");
+        a.setMinHeight(Gor.dp(this, 48));
+        a.setOnCheckedChangeListener((v, acik) -> Uygulama.ayar(this).edit().putBoolean("wifi", acik).apply());
+        s.addView(a);
+        s.setBackground(Gor.basilir(this, R.color.kart, 0));
+        s.setOnClickListener(v -> a.toggle());
     }
 
     private String surum() {
@@ -607,7 +681,7 @@ public class AnaEkran extends Activity {
 
     private void motorYaz() {
         String v = YoutubeDL.INSTANCE.versionName(this);
-        motor.setText(v == null ? "Günde bir kez kendiliğinden yenilenir" : "Sürüm " + v + ", günde bir kez kendiliğinden yenilenir");
+        motor.setText(v == null ? "Haftada bir, yalnızca Wi-Fi'deyken yenilenir" : "Sürüm " + v + ", haftada bir Wi-Fi'deyken yenilenir");
     }
 
     private void motoruYenile() {

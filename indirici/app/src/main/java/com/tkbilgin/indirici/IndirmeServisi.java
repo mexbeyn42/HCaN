@@ -35,11 +35,14 @@ public class IndirmeServisi extends Service {
     private NotificationManager bildirimler;
     private PowerManager.WakeLock uyanik;
     private long sonBildirim;
+    private static final String WIFI = "Yalnızca Wi-Fi ile indirme açık. Wi-Fi'ye bağlanınca yeniden dene.";
     private int bekleyen, sonBaslangic; // yalnız ana iş parçacığında
 
     static void baslat(Context c, String adres, String tur) {
         Is i = new Is(adres, tur);
         Is.HEPSI.add(0, i);
+        Runnable h = Is.haber;
+        if (h != null) h.run();
         Intent n = new Intent(c, IndirmeServisi.class).putExtra("no", i.no);
         if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(n); else c.startService(n);
     }
@@ -48,6 +51,10 @@ public class IndirmeServisi extends Service {
         boolean suruyor = i.durum == Is.SURUYOR;
         i.durum = Is.IPTAL;
         i.bilgi = "İptal edildi";
+        durdur(i, suruyor);
+    }
+
+    private static void durdur(Is i, boolean suruyor) {
         Process p = i.islem;
         if (p != null) p.destroy();
         if (suruyor) new Thread(() -> YoutubeDL.INSTANCE.destroyProcessById("is" + i.no)).start();
@@ -103,16 +110,17 @@ public class IndirmeServisi extends Service {
         klasor.mkdirs();
         boolean motorluydu = true;
         try {
+            if (agYasak()) throw new java.io.IOException(WIFI);
             List<File> dosyalar;
             if (i.tur.equals(Bicim.DOSYA)) {
                 motorluydu = false;
                 durum(i, -1, "Bağlanıyor");
                 dosyalar = Arrays.asList(DosyaIndir.indir(i.adres, klasor, (y, b) -> {
-                    if (i.durum == Is.IPTAL) throw new Iptal();
+                    if (i.durum != Is.SURUYOR) throw new Iptal();
                     durum(i, y, b);
                 }));
             } else dosyalar = motorla(i, klasor);
-            if (i.durum == Is.IPTAL) return;
+            if (i.durum != Is.SURUYOR) return;
             durum(i, -1, "Telefona kaydediliyor");
             for (File f : dosyalar) {
                 i.mime = Bicim.mime(f.getName());
@@ -135,6 +143,8 @@ public class IndirmeServisi extends Service {
         if (!Surum.MAGAZA && motorluydu && bostaMi()) try { Uygulama.motoruYenile(this, false); } catch (Exception e) { Log.w("Indirici", "motor yenilenemedi", e); }
     }
 
+    private boolean agYasak() { return Uygulama.ayar(this).getBoolean("wifi", false) && Uygulama.sayacli(this); }
+
     private static boolean bostaMi() {
         for (Is i : Is.HEPSI) if (i.canli()) return false;
         return true;
@@ -149,7 +159,8 @@ public class IndirmeServisi extends Service {
             List<File> f = bitenler(klasor);
             if (!f.isEmpty()) return donustur(i, f); // listede bazı öğeler açılmadı; inenleri kaydet
             if (Surum.MAGAZA) throw e; // mağaza kuralı: kod yalnız uygulama güncellemesiyle yenilenir
-            // Site değişmiş olabilir: motoru yenileyip bir kez daha dene.
+            // Site değişmiş olabilir: motoru yenileyip bir kez daha dene. Veri harcamamak için altı saatte en çok bir kez.
+            if (System.currentTimeMillis() - Uygulama.ayar(this).getLong("motorDenetim", 0) < 6L * 60 * 60 * 1000) throw e;
             durum(i, -1, "Motor yenileniyor");
             boolean yeni;
             try { yeni = Uygulama.motoruYenile(this, true); } catch (Exception x) { throw e; }
@@ -177,7 +188,7 @@ public class IndirmeServisi extends Service {
     static YoutubeDLRequest istek(Context c, String adres, String tur, File klasor) {
         YoutubeDLRequest r = new YoutubeDLRequest(adres);
         r.addOption("--no-playlist").addOption("--playlist-end", Surum.premium(c) ? 50 : 3).addOption("--no-mtime").addOption("--newline");
-        r.addOption("--windows-filenames").addOption("--retries", 5).addOption("--embed-metadata");
+        r.addOption("--windows-filenames").addOption("--retries", 5).addOption("--socket-timeout", 20).addOption("--progress-delta", 1).addOption("--embed-metadata");
         r.addOption("-o", klasor.getPath() + "/%(playlist_index&{} - |)s%(title).120B.%(ext)s");
         if (Surum.MAGAZA) r.addOption("--use-extractors", "default,-youtube.*"); // başka sayfaya gömülü YouTube da kapalı
         Bicim b = Bicim.bul(tur);
@@ -294,8 +305,15 @@ public class IndirmeServisi extends Service {
         i.yuzde = yuzde;
         i.bilgi = bilgi;
         long an = System.currentTimeMillis();
-        if (!asama && an - sonBildirim < 700) return;
+        if (!asama && an - sonBildirim < 2000) return; // sık bildirim pil harcar
         sonBildirim = an;
+        if (!asama && i.durum == Is.SURUYOR && agYasak()) { // indirme sürerken mobil veriye geçildi
+            i.bilgi = WIFI;
+            i.durum = Is.HATA;
+            durdur(i, true);
+            sonuc(i, "İndirme durduruldu", WIFI);
+            return;
+        }
         bildirimler.notify(ON_PLAN, ilerleme(i));
     }
 

@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
 class Is {
     static final int SIRADA = 0, SURUYOR = 1, BITTI = 2, HATA = 3, IPTAL = 4;
     static final List<Is> HEPSI = new CopyOnWriteArrayList<>();
+    static volatile Runnable haber; // ekran açıkken yeni işi bildirir
     private static final AtomicInteger SAYAC = new AtomicInteger(100);
     private static final Pattern BAGLANTI = Pattern.compile("https?://[^\\s<>\"]+", Pattern.CASE_INSENSITIVE);
 

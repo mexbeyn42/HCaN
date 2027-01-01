@@ -43,7 +43,7 @@ class Gor {
         d.setGravity(Gravity.CENTER);
         d.setMinHeight(dp(c, 52));
         d.setPadding(dp(c, 14), dp(c, 8), dp(c, 14), dp(c, 8));
-        GradientDrawable z = kutu(c, ana ? R.color.vurgu : R.color.alan, 14);
+        GradientDrawable z = kutu(c, ana ? R.color.vurgu : R.color.alan, 26);
         d.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33808080), z, null));
         d.setOnClickListener(t);
         d.setAccessibilityDelegate(new View.AccessibilityDelegate() {
@@ -62,7 +62,7 @@ class Gor {
     static ImageView simge(Context c, int kaynak, int renk, int boy, int ic) {
         ImageView v = new ImageView(c);
         v.setImageResource(kaynak);
-        v.setImageTintList(ColorStateList.valueOf(c.getColor(renk)));
+        if (renk != 0) v.setImageTintList(ColorStateList.valueOf(c.getColor(renk)));
         v.setPadding(dp(c, ic), dp(c, ic), dp(c, ic), dp(c, ic));
         v.setLayoutParams(new LinearLayout.LayoutParams(dp(c, boy), dp(c, boy)));
         return v;
@@ -76,12 +76,13 @@ class Gor {
         return v;
     }
 
-    /** Rengin açık tonuyla boyanmış yuvarlak köşeli tür simgesi. */
-    static ImageView karo(Context c, int kaynak, int renk, int boy) {
-        ImageView v = simge(c, kaynak, renk, boy, boy / 4);
-        GradientDrawable g = kutu(c, renk, boy / 4f);
-        g.setColor(c.getColor(renk) & 0x00FFFFFF | 0x24000000);
-        v.setBackground(g);
+    /** Kendi renkleriyle çizilen simge. */
+    static ImageView renkli(Context c, int kaynak, int boy) { return simge(c, kaynak, 0, boy, 0); }
+
+    /** Dosya listesindeki kapak boyunda, yumuşak karede renkli simge. */
+    static ImageView karo(Context c, int kaynak, int boy) {
+        ImageView v = simge(c, kaynak, 0, boy, Math.round(boy * .17f));
+        v.setBackground(kutu(c, R.color.alan, boy * .3f));
         return v;
     }
 
@@ -90,7 +91,7 @@ class Gor {
         TextView d = dugme(c, s, secili, t);
         d.setTextSize(14);
         d.setMinHeight(dp(c, 44));
-        d.setBackground(basilir(c, secili ? R.color.vurgu : R.color.alan, 12));
+        d.setBackground(basilir(c, secili ? R.color.vurgu : R.color.alan, 22));
         d.setSelected(secili);
         return d;
     }
@@ -102,7 +103,10 @@ class Gor {
     }
 
     /** Sistem çubuklarının ve klavyenin altında kalmamak için kenar boşluğu. */
-    static void kenar(View v, boolean ustDe) {
+    static void kenar(View v, boolean ustDe) { kenar(v, ustDe, null); }
+
+    /** altta: gezinme çubuğunun altına kadar boyanacak menü. */
+    static void kenar(View v, boolean ustDe, View altta) {
         int l = v.getPaddingLeft(), t = v.getPaddingTop(), r = v.getPaddingRight(), b = v.getPaddingBottom();
         v.setOnApplyWindowInsetsListener((x, w) -> {
             int ust, alt, sol, sag;
@@ -112,6 +116,11 @@ class Gor {
             } else {
                 ust = w.getSystemWindowInsetTop(); alt = w.getSystemWindowInsetBottom();
                 sol = w.getSystemWindowInsetLeft(); sag = w.getSystemWindowInsetRight();
+            }
+            if (altta != null) {
+                int cubuk = Build.VERSION.SDK_INT >= 30 ? w.getInsets(WindowInsets.Type.systemBars()).bottom : alt;
+                altta.setPadding(0, 0, 0, Math.min(cubuk, alt));
+                alt = Math.max(0, alt - cubuk);
             }
             x.setPadding(l + sol, t + (ustDe ? ust : 0), r + sag, b + alt);
             return w;
