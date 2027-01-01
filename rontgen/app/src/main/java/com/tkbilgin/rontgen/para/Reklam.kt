@@ -62,7 +62,7 @@ object Reklam {
     fun rizaAc(a: Activity) = UserMessagingPlatform.showPrivacyOptionsForm(a) { }
 
     private fun gecisYukle(a: Activity) {
-        if (SatinAlma.premium || gecis != null) return
+        if (BuildConfig.ADMOB_GECIS.isEmpty() || SatinAlma.premium || gecis != null) return
         InterstitialAd.load(a.applicationContext, BuildConfig.ADMOB_GECIS, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
             override fun onAdLoaded(x: InterstitialAd) { gecis = x }
             override fun onAdFailedToLoad(e: LoadAdError) { gecis = null }

@@ -4,7 +4,7 @@
 
 - `uygulama/`: uygulama. Dersler `makale-*.js` ve `dersler/`, görünüm `stil.css`, üyelik `uyelik.js`, yönetim `yonetim.js`.
 - `supabase/kurulum.sql`: bütün veritabanı. `arac/yayinla.sh`: `gh-pages` dalına yayınlar.
-- `rontgen/`: ayrı Android uygulaması (Telefon Röntgeni, Kotlin). Ayrıntı `rontgen/README.md` içinde; Bilgin ile ortak kodu yoktur.
+- `rontgen/`: ayrı Android uygulaması (TestTer, Kotlin). Ayrıntı `rontgen/README.md` içinde; Bilgin ile ortak kodu yoktur.
 
 ## Token tasarrufu
 - Kısa ve Türkçe yanıt ver. Yaptığın işi uzun uzun anlatma.

@@ -1,11 +1,11 @@
 # Mağaza metinleri
 
 ## Türkçe
-**Ad (30):** Telefon Röntgeni: Cihaz Testi
+**Ad (30):** TestTer: Cihaz Testi
 **Kısa açıklama (80):** Pil sağlığı, donanım testi, gizli ayarlar ve ikinci el telefon kontrolü.
 
 **Tam açıklama:**
-Telefonunuzun içini görün. Telefon Röntgeni donanımı tek bir çizim üzerinde canlı gösterir, arızayı testlerle bulur, ikinci el alışverişte rapor çıkarır.
+Telefonunuzun içini görün. TestTer donanımı tek bir çizim üzerinde canlı gösterir, arızayı testlerle bulur, ikinci el alışverişte rapor çıkarır.
 
 İKİNCİ EL KONTROLÜ
 • Ekran, dokunmatik, hoparlör, mikrofon, kamera, sensör, tuş, şarj girişi: sırayla 12 teste kadar
@@ -34,11 +34,11 @@ HyperOS, MIUI, One UI, ColorOS ve saf Android ile çalışır. Bazı bilgiler mo
 Ücretsiz sürümde reklam vardır. Tek ödemeyle reklamlar ömür boyu kalkar, PDF rapor açılır.
 
 ## English
-**Title:** Phone X-Ray: Device Test
+**Title:** TestTer: Device Test
 **Short:** Battery health, hardware tests, hidden settings and a used phone check.
 
 **Full description:**
-See inside your phone. Phone X-Ray shows your hardware live on one drawing, finds faults with guided tests and creates a report when you buy or sell a used phone.
+See inside your phone. TestTer shows your hardware live on one drawing, finds faults with guided tests and creates a report when you buy or sell a used phone.
 
 USED PHONE CHECK: up to 12 tests in order, plus automatic bootloader, root, battery and software region checks, with a score and a shareable report.
 PHONE INFO: processor and clusters, GPU, battery health estimate, cycles, live watts, display, cameras, sensors, DRM, memory, network.

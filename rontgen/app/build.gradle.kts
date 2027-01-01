@@ -21,8 +21,8 @@ android {
         applicationId = "com.tkbilgin.rontgen"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["admobUygulama"] = ayar("ADMOB_UYGULAMA")
         buildConfigField("String", "ADMOB_BANNER", "\"${ayar("ADMOB_BANNER")}\"")
@@ -38,6 +38,12 @@ android {
         }
     }
     buildTypes {
+        // Kendi reklamına geliştirirken dokunmak AdMob hesabını kapattırabilir: debug'da Google'ın test kimlikleri.
+        debug {
+            manifestPlaceholders["admobUygulama"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "ADMOB_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
+            buildConfigField("String", "ADMOB_GECIS", "\"ca-app-pub-3940256099942544/1033173712\"")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

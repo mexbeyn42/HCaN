@@ -25,7 +25,7 @@ object Rapor {
         fun f(tf: Typeface, s: Float, c: Long) = Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = tf; textSize = s; color = c.toInt() }
         val bb = f(kalin, 22f, 0xFF0E2A3B); val kb = f(kalin, 14f, 0xFF00718F); val sb = f(kalin, 10.5f, 0xFF0E2A3B); val a = f(duz, 9.5f, 0xFF52697A); val d = f(duz, 9.5f, 0xFF0E2A3B); val cz = f(duz, 1f, 0xFFD9E6EC)
         var n = 0; var s: PdfDocument.Page? = null; var y = 0f
-        fun yeni() { s?.let(b::finishPage); n++; s = b.startPage(PdfDocument.PageInfo.Builder(en, boy, n).create()); y = kenar + 12; s!!.canvas.drawText("${t("Telefon Röntgeni", "Phone X-Ray")}  ·  $n", kenar, boy - 22f, a) }
+        fun yeni() { s?.let(b::finishPage); n++; s = b.startPage(PdfDocument.PageInfo.Builder(en, boy, n).create()); y = kenar + 12; s!!.canvas.drawText("${t("TestTer", "TestTer")}  ·  $n", kenar, boy - 22f, a) }
         fun yer(h: Float) { if (y + h > boy - 46) yeni() }
         fun bol(m: String, p: Paint, w: Float): List<String> { val r = mutableListOf<String>(); m.split('\n').forEach { var k = it; do { val c = p.breakText(k, true, w, null).coerceAtLeast(1).let { c -> if (c < k.length) k.lastIndexOf(' ', c).takeIf { i -> i > c / 2 } ?: c else c }.coerceAtMost(k.length); r += k.substring(0, c).trim(); k = k.substring(c) } while (k.isNotBlank()) }; return r }
         yeni(); y += 8
