@@ -58,6 +58,12 @@ class Motor
 		return [null, 'Sıradaki başlıklar forumda zaten var', 0];
 	}
 
+	/** Başlıkları elle verilen listeden alan kaynak mı */
+	public static function liste(string $adres): bool
+	{
+		return self::mi($adres) && preg_match('~[?&](terim|karsi)\b~', $adres);
+	}
+
 	/** Listeden gelen konunun ön eki: 6 Nedir?, 13 Farklar; listeden değilse 0 */
 	public static function listeOnek(string $adres): int
 	{
@@ -67,7 +73,7 @@ class Motor
 	/** @return array{0:?array,1:string,2:int} seçilen konu, durum yazısı, sıradaki sözün yeri */
 	public static function sec(array $k): array
 	{
-		if (preg_match('~[?&](terim|karsi)\b~', $k['adres'], $m))
+		if (self::liste($k['adres']) && preg_match('~[?&](terim|karsi)\b~', $k['adres'], $m))
 		{
 			return self::listeden($k, $m[1]);
 		}

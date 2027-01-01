@@ -28,10 +28,10 @@ class Islem
 		$gun = (new \DateTime('today', new \DateTimeZone('Europe/Istanbul')))->getTimestamp();
 		$gecti = $db->fetchPairs("SELECT kaynak_id, COUNT(*) FROM xf_tb_bot_is WHERE tarih > ? AND asama NOT IN ('atlandi', 'hata') GROUP BY kaynak_id", $gun);
 		$kay = $db->fetchAll('SELECT * FROM xf_tb_bot_kaynak WHERE ' . ($kaynakId ? 'kaynak_id = ' . $kaynakId : 'aktif = 1') . ' ORDER BY son_bakis, kaynak_id');
-		// Kaynaklar sırayla gezilince ROM günlük sayısına ulaşamaz: günün geçen kısmına göre geride kaldıysa öne alınır
+		// Kaynaklar sırayla gezilince ROM ve başlık listesi günlük sayısına ulaşamaz: günün geçen kısmına göre geride kaldıysa öne alınır
 		$pay = min(1, (\XF::$time - $gun) / 72000);
 		$suren = $db->fetchAllColumn("SELECT DISTINCT kaynak_id FROM xf_tb_bot_is WHERE asama IN ('yaz', 'denetle')");
-		$geri = fn($k) => Rom::mi($k['adres']) && $k['gunluk'] && ($gecti[$k['kaynak_id']] ?? 0) < ceil($k['gunluk'] * $pay) ? 0 : 1;
+		$geri = fn($k) => (Rom::mi($k['adres']) || Motor::liste($k['adres'])) && $k['gunluk'] && ($gecti[$k['kaynak_id']] ?? 0) < ceil($k['gunluk'] * $pay) ? 0 : 1;
 		usort($kay, fn($a, $b) => $geri($a) <=> $geri($b));
 		foreach ($kay AS $k)
 		{
