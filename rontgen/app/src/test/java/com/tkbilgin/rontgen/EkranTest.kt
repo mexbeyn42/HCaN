@@ -40,7 +40,7 @@ class EkranTest {
         org.robolectric.shadows.ShadowStatFs.registerStats(android.os.Environment.getDataDirectory(), 58_000_000, 21_000_000, 21_000_000)
         listOf("0", "1", "2", "3").forEach { Shadows.shadowOf(ctx.getSystemService(android.hardware.camera2.CameraManager::class.java)).addCamera(it, org.robolectric.shadows.ShadowCameraCharacteristics.newCameraCharacteristics()) }
         if (Build.VERSION.SDK_INT >= 26) Shadows.shadowOf(ctx.getSystemService(android.app.usage.StorageStatsManager::class.java)).setStorageDeviceFreeAndTotalBytes(android.os.storage.StorageManager.UUID_DEFAULT, 90_000_000_000, 256_000_000_000)
-        Dil.sec(ctx, "tr"); TestKayit.sifirla(ctx)
+        Dil.sec(ctx, "tr"); com.tkbilgin.rontgen.arayuz.Tema.sec(ctx, "acik"); TestKayit.sifirla(ctx)
     }
 
     private val kok = if (SatinAlma.MAGAZA) "build/ekranlar" else "build/ekranlar-premium"
@@ -70,7 +70,7 @@ class EkranTest {
         assertEquals(SatinAlma.MAGAZA, "android.permission.INTERNET" in p)
         assertEquals(!SatinAlma.MAGAZA, runCatching { Class.forName("com.google.android.gms.ads.AdView") }.isFailure)
     }
-    @Test fun reklamDurumu() { ac("ayarlar", "18-durum"); k.onNodeWithText("Sürüm", true).performScrollTo().performClick(); k.onNodeWithText("Reklam durumu", true).assertExists() }
+    @Test fun reklamDurumu() { ac("ayarlar", "18-durum"); k.onNode(hasScrollAction()).performScrollToNode(hasText("Sürüm", true)); k.onNodeWithText("Sürüm", true).performClick(); k.onNodeWithText("Reklam durumu", true).assertExists() }
     @Test fun ayarlar() { ac("ayarlar", "8-ayarlar"); k.onNodeWithText("English").performClick(); k.onNodeWithText("Settings").assertExists() }
     @Test fun izle() {
         val az = listOf(3_300_000L, 3_150_000L, 3_150_000L, 2_960_000L, 2_960_000L, 2_260_000L, 2_260_000L, 2_260_000L); var n = 0
@@ -124,4 +124,47 @@ class EkranTest {
 
     @Test fun metinRapor() { val l = Rapor.hepsi(ctx); val m = Rapor.metin(l); assertTrue(m, "Örnek Telefon" in m && "Android" in m) }
     @Test fun bilesen() { val m = android.appwidget.AppWidgetManager.getInstance(ctx); val id = Shadows.shadowOf(m).createWidget(DurumBileseni::class.java, R.layout.bilesen); val v = Shadows.shadowOf(m).getViewFor(id); assertEquals("%78", v.findViewById<android.widget.TextView>(R.id.pil).text.toString()) }
+
+    private fun koyu() = com.tkbilgin.rontgen.arayuz.Tema.sec(ctx, "koyu")
+    @Test fun koyuOzet() { koyu(); ac("ozet", "k-ozet") }
+    @Test fun koyuBilgi() { koyu(); ac("bilgi", "k-bilgi") }
+    @Test fun koyuTestler() { koyu(); TestKayit.yaz(ctx, com.tkbilgin.rontgen.ekran.Test.RENK, true); ac("testler", "k-testler") }
+    @Test fun koyuAraclar() { koyu(); ac("araclar", "k-araclar") }
+    @Test fun koyuPremium() { koyu(); ac("premium", "k-premium") }
+    @Test fun koyuPil() { koyu(); ac("bilgi/PIL", "k-pil") }
+    @Test fun koyuGuvenlik() { koyu(); ac("bilgi/GUVENLIK", "k-guvenlik") }
+    @Test fun koyuPusula() { koyu(); ac("arac/pusula", "k-pusula") }
+    @Test fun koyuTest() { koyu(); ac("sira/HOPARLOR", "k-test") }
+    @Test fun koyuButunEkranlar() { koyu(); hepsi() }
+    @Test fun temaSecimi() {
+        val tema = com.tkbilgin.rontgen.arayuz.Tema; ac("ayarlar"); assertEquals(false, tema.koyu)
+        k.onNodeWithText("Karanlık").performClick(); k.waitForIdle(); assertEquals(true, tema.koyu); k.onRoot().captureRoboImage("$kok/k-ayarlar.png")
+        tema.yukle(ctx); assertEquals("koyu", tema.secim)
+        k.onNodeWithText("Otomatik").performClick()
+        listOf(android.content.res.Configuration.UI_MODE_NIGHT_YES to true, android.content.res.Configuration.UI_MODE_NIGHT_NO to false).forEach { (m, b) -> tema.sistemDegisti(android.content.res.Configuration().apply { uiMode = m }); assertEquals(b, tema.koyu) }
+    }
+    /** Yazı ve zemin çiftleri her iki temada okunur olmalı. */
+    @Test fun karsitlik() = listOf("acik", "koyu").forEach { tm ->
+        com.tkbilgin.rontgen.arayuz.Tema.sec(ctx, tm)
+        val r = com.tkbilgin.rontgen.arayuz.Renk
+        fun o(a: androidx.compose.ui.graphics.Color, b: androidx.compose.ui.graphics.Color) = androidx.core.graphics.ColorUtils.calculateContrast(android.graphics.Color.rgb(a.red, a.green, a.blue), android.graphics.Color.rgb(b.red, b.green, b.blue))
+        listOf("yazi" to (r.yazi to r.kart), "soluk" to (r.soluk to r.kart), "soluk/zemin" to (r.soluk to r.zemin), "soluk/dugme" to (r.soluk to r.dugme), "ana" to (r.ana to r.kart), "ana/dugme" to (r.ana to r.dugme), "ana/acik" to (r.ana to r.anaAcik), "dugme" to (r.ustu to r.ana), "iyi" to (r.iyi to r.iyiAcik), "iyi dugme" to (r.ustu to r.iyi),
+            "uyari" to (r.uyari to r.uyariAcik), "kotu" to (r.kotu to r.kotuAcik), "kotu/dugme" to (r.kotu to r.dugme), "mercan" to (r.mercan to r.kart), "mercan dugme" to (r.ustu to r.mercan), "mor" to (r.mor to r.kart)).forEach { (ad, c) -> assertTrue("$tm $ad ${o(c.first, c.second)}", o(c.first, c.second) >= 4.5) }
+    }
+    /** Uygulama arka plandayken ölçüm yapılmamalı. */
+    @Test fun arkaPlandaOlcumDurur() {
+        val sahip = object : androidx.lifecycle.LifecycleOwner { val d = androidx.lifecycle.LifecycleRegistry.createUnsafe(this); override val lifecycle get() = d }
+        sahip.d.currentState = androidx.lifecycle.Lifecycle.State.RESUMED; val n = java.util.concurrent.atomic.AtomicInteger()
+        k.setContent { androidx.compose.runtime.CompositionLocalProvider(androidx.lifecycle.compose.LocalLifecycleOwner provides sahip) { com.tkbilgin.rontgen.arayuz.oku(araMs = 1000) { n.incrementAndGet() } } }
+        fun gec() = repeat(5) { k.mainClock.advanceTimeBy(1000); Thread.sleep(40); k.waitForIdle() }
+        gec(); assertTrue("${n.get()}", n.get() >= 3)
+        k.runOnUiThread { sahip.d.currentState = androidx.lifecycle.Lifecycle.State.CREATED }; k.waitForIdle(); val durdu = n.get(); gec(); assertEquals(durdu, n.get())
+        k.runOnUiThread { sahip.d.currentState = androidx.lifecycle.Lifecycle.State.RESUMED }; gec(); assertTrue(n.get() > durdu)
+    }
+    @Test fun bilesenTelefonuUyandirmaz() {
+        val m = android.appwidget.AppWidgetManager.getInstance(ctx); Shadows.shadowOf(m).createWidget(DurumBileseni::class.java, R.layout.bilesen)
+        val a = Shadows.shadowOf(ctx.getSystemService(android.app.AlarmManager::class.java)).scheduledAlarms
+        assertEquals(1, a.size); assertEquals(android.app.AlarmManager.ELAPSED_REALTIME, a[0].type)
+        DurumBileseni().onDisabled(ctx); assertEquals(0, Shadows.shadowOf(ctx.getSystemService(android.app.AlarmManager::class.java)).scheduledAlarms.size)
+    }
 }

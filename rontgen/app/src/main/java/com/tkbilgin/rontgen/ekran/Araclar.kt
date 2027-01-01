@@ -31,6 +31,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.tkbilgin.rontgen.arac.*
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.tkbilgin.rontgen.arayuz.*
 import com.tkbilgin.rontgen.para.SatinAlma
 import com.tkbilgin.rontgen.t
@@ -43,21 +46,21 @@ import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
-enum class Arac(val yol: String, val tr: String, val en: String, val trAlt: String, val enAlt: String, val ikon: ImageVector, val renk: Color, val acik: Color, val grup: Int) {
-    IZLE("izle", "Canlı izleme", "Live monitor", "İşlemci, RAM, ağ hızı, ısı", "CPU, RAM, network speed, heat", Ikon.Pulse, Renk.ana, Renk.anaAcik, 0),
-    DEPO("depo", "Depolama çözümleyici", "Storage analyser", "Yeri ne dolduruyor", "See what takes up space", Ikon.Donut, Renk.mercan, Renk.mercanAcik, 0),
-    GIZLI("gizli", "Gizli ayarlar", "Hidden settings", "Bu telefonda açılabilen ekranlar", "Screens that open on this phone", Ikon.SettingsSuggest, Renk.mor, Renk.morAcik, 0),
-    KODLAR("kodlar", "Gizli kodlar", "Secret codes", "Markaya göre arama kodları", "Dialler codes by brand", Ikon.Dialpad, Renk.mor, Renk.morAcik, 0),
-    UYGULAMA("uygulamalar", "Uygulama gezgini", "App explorer", "İzinler, imza, gizli ekranlar", "Permissions, signature, activities", Ikon.Apps, Renk.ana, Renk.anaAcik, 0),
-    DEBLOAT("debloat", "Sistem temizliği", "Debloat", "Ön yüklü uygulamaları yönetin", "Manage preinstalled apps", Ikon.CleaningServices, Renk.iyi, Renk.iyiAcik, 0),
-    RAPORCU("rapor", "Hata raporu çözümleyici", "Bug report analyser", "Gerçek pil sağlığı ve çökmeler", "True battery health and crashes", Ikon.BugReport, Renk.mercan, Renk.mercanAcik, 1),
-    SARJ("sarj", "Şarj ölçer", "Charge meter", "Anlık watt ve akım grafiği", "Live wattage and current", Ikon.Bolt, Renk.uyari, Renk.uyariAcik, 1),
-    HIZ("hiz", "Hız ve ısınma testi", "Speed and heat test", "İşlemci, bellek, depolama", "CPU, memory, storage", Ikon.Speed, Renk.mercan, Renk.mercanAcik, 1),
-    VIDEO("video", "Video testi", "Video test", "H.264, HEVC, VP9 4K, AV1 akıcılığı", "H.264, HEVC, VP9 4K, AV1 playback", Ikon.Movie, Renk.mor, Renk.morAcik, 1),
-    SURE("sure", "Ekran süresi", "Screen time", "Bugünkü kullanım ve kilit açma", "Today's usage and unlocks", Ikon.HourglassBottom, Renk.ana, Renk.anaAcik, 1),
-    DOKUM("dokum", "Cihaz dökümü", "Full report", "Bütün bilgiler tek raporda", "Every detail in one report", Ikon.Description, Renk.iyi, Renk.iyiAcik, 1),
-    PUSULA("pusula", "Pusula", "Compass", "Manyetik kuzey", "Magnetic north", Ikon.Explore, Renk.mercan, Renk.mercanAcik, 2),
-    TERAZI("terazi", "Su terazisi", "Spirit level", "Yüzey eğimi", "Surface tilt", Ikon.Straighten, Renk.iyi, Renk.iyiAcik, 2);
+enum class Arac(val yol: String, val tr: String, val en: String, val trAlt: String, val enAlt: String, val ikon: ImageVector, val grup: Int) {
+    IZLE("izle", "Canlı izleme", "Live monitor", "İşlemci, RAM, ağ hızı, ısı", "CPU, RAM, network speed, heat", Ikon.Pulse, 0),
+    DEPO("depo", "Depolama çözümleyici", "Storage analyser", "Yeri ne dolduruyor", "See what takes up space", Ikon.Donut, 0),
+    GIZLI("gizli", "Gizli ayarlar", "Hidden settings", "Bu telefonda açılabilen ekranlar", "Screens that open on this phone", Ikon.SettingsSuggest, 0),
+    KODLAR("kodlar", "Gizli kodlar", "Secret codes", "Markaya göre arama kodları", "Dialler codes by brand", Ikon.Dialpad, 0),
+    UYGULAMA("uygulamalar", "Uygulama gezgini", "App explorer", "İzinler, imza, gizli ekranlar", "Permissions, signature, activities", Ikon.Apps, 0),
+    DEBLOAT("debloat", "Sistem temizliği", "Debloat", "Ön yüklü uygulamaları yönetin", "Manage preinstalled apps", Ikon.CleaningServices, 0),
+    RAPORCU("rapor", "Hata raporu çözümleyici", "Bug report analyser", "Gerçek pil sağlığı ve çökmeler", "True battery health and crashes", Ikon.BugReport, 1),
+    SARJ("sarj", "Şarj ölçer", "Charge meter", "Anlık watt ve akım grafiği", "Live wattage and current", Ikon.Bolt, 1),
+    HIZ("hiz", "Hız ve ısınma testi", "Speed and heat test", "İşlemci, bellek, depolama", "CPU, memory, storage", Ikon.Speed, 1),
+    VIDEO("video", "Video testi", "Video test", "H.264, HEVC, VP9 4K, AV1 akıcılığı", "H.264, HEVC, VP9 4K, AV1 playback", Ikon.Movie, 1),
+    SURE("sure", "Ekran süresi", "Screen time", "Bugünkü kullanım ve kilit açma", "Today's usage and unlocks", Ikon.HourglassBottom, 1),
+    DOKUM("dokum", "Cihaz dökümü", "Full report", "Bütün bilgiler tek raporda", "Every detail in one report", Ikon.Description, 1),
+    PUSULA("pusula", "Pusula", "Compass", "Manyetik kuzey", "Magnetic north", Ikon.Explore, 2),
+    TERAZI("terazi", "Su terazisi", "Spirit level", "Yüzey eğimi", "Surface tilt", Ikon.Straighten, 2);
     val ad get() = t(tr, en)
     val alt get() = t(trAlt, enAlt)
 
@@ -70,10 +73,10 @@ fun AracListesi() {
     val g = YerelGezgin.current
     Sayfa(t("Araçlar", "Tools"), geri = false) {
         listOf(t("Sistem", "System"), t("Ölçüm ve çözümleme", "Measure and analyse"), t("Günlük", "Everyday")).forEachIndexed { n, b ->
-            item { Text(b, Modifier.padding(start = 2.dp, top = if (n > 0) 8.dp else 0.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana) }
+            item { Baslik(b) }
             item { Kart { Arac.entries.filter { it.grup == n && it.uygun }.forEachIndexed { i, a ->
-                if (i > 0) HorizontalDivider(Modifier.padding(start = 70.dp, end = 16.dp), color = Renk.cizgi)
-                Oge(a.ad, a.alt, a.ikon, a.renk, a.acik) { g.git("arac/${a.yol}") }
+                if (i > 0) Ayirici()
+                Oge(a.ad, a.alt, a.ikon) { g.git("arac/${a.yol}") }
             } } }
         }
     }
@@ -230,7 +233,8 @@ private fun RaporCoz() {
 private fun SarjOlcer() {
     val ctx = LocalContext.current; val p = oku(araMs = 1000) { Pil.oku(ctx) }; val g = remember { mutableStateListOf<Double>() }; var sayac by remember { mutableIntStateOf(0) }
     var azami by remember { mutableDoubleStateOf(0.0) }
-    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(1000); sayac++ } }
+    val yasam = LocalLifecycleOwner.current
+    LaunchedEffect(Unit) { yasam.repeatOnLifecycle(Lifecycle.State.STARTED) { while (true) { kotlinx.coroutines.delay(1000); sayac++ } } }
     LaunchedEffect(p?.sarjda) { g.clear(); azami = 0.0 }
     LaunchedEffect(sayac) { p?.watt?.let { g.kaydir(it); azami = maxOf(azami, it) } }
     Sayfa(Arac.SARJ.ad, t("Ölçülen değer pile giren veya pilden çıkan güçtür; ekran açıkken adaptörün verdiğinden düşük görünür.", "This is power going into or out of the battery; with the screen on it reads lower than the charger output.")) {
@@ -304,9 +308,9 @@ private fun Pusula() {
             item { Kart { Column(Modifier.padding(24.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Canvas(Modifier.size(250.dp)) { val c = center; val r = size.minDimension / 2
                     drawCircle(Renk.zemin, r); drawCircle(Renk.cizgi, r, style = Stroke(2.dp.toPx()))
-                    rotate(-aci) { for (i in 0 until 72) { val b = i % 18 == 0; rotate(i * 5f) { drawLine(if (b) Renk.yazi else Color(0xFFA9BECA), Offset(c.x, c.y - r + 8.dp.toPx()), Offset(c.x, c.y - r + (if (b) 24 else 16).dp.toPx()), (if (b) 3 else 1.5f).let { it.toFloat() }.dp.toPx()) } }
-                        drawPath(Path().apply { moveTo(c.x, c.y - r * .66f); lineTo(c.x + r * .13f, c.y); lineTo(c.x - r * .13f, c.y); close() }, Renk.mercan); drawPath(Path().apply { moveTo(c.x, c.y + r * .66f); lineTo(c.x + r * .13f, c.y); lineTo(c.x - r * .13f, c.y); close() }, Color(0xFFA9BECA)) }
-                    drawCircle(Color.White, 7.dp.toPx()) }
+                    rotate(-aci) { for (i in 0 until 72) { val b = i % 18 == 0; rotate(i * 5f) { drawLine(if (b) Renk.yazi else Renk.ibre, Offset(c.x, c.y - r + 8.dp.toPx()), Offset(c.x, c.y - r + (if (b) 24 else 16).dp.toPx()), (if (b) 3 else 1.5f).let { it.toFloat() }.dp.toPx()) } }
+                        drawPath(Path().apply { moveTo(c.x, c.y - r * .66f); lineTo(c.x + r * .13f, c.y); lineTo(c.x - r * .13f, c.y); close() }, Renk.mercan); drawPath(Path().apply { moveTo(c.x, c.y + r * .66f); lineTo(c.x + r * .13f, c.y); lineTo(c.x - r * .13f, c.y); close() }, Renk.ibre) }
+                    drawCircle(Renk.kart, 7.dp.toPx()) }
                 Text("${aci.roundToInt() % 360}°", Modifier.padding(top = 16.dp), style = MaterialTheme.typography.displaySmall); Text(yon, style = MaterialTheme.typography.titleMedium, color = Renk.soluk)
             } } }
             m?.let { val s = hypot(hypot(it[0], it[1]), it[2]); item { BolumKart(Bolum(t("Manyetik alan", "Magnetic field"), listOf(Satir(t("Şiddet", "Strength"), "${s.roundToInt()} µT", if (s in 20f..70f) Durum.IYI else Durum.UYARI, if (s in 20f..70f) null else t("Yakında metal veya mıknatıs var, yön sapabilir. Telefonu 8 çizerek kalibre edin.", "Metal or a magnet is nearby. Move the phone in a figure 8 to calibrate."))))) } }

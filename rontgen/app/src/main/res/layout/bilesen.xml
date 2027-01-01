@@ -1,21 +1,21 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/kok" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bilesen_zemin" android:gravity="center_vertical" android:orientation="vertical" android:padding="14dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
         <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_pil" android:textColor="#52697A" android:textSize="12sp" />
-            <TextView android:id="@+id/pil" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="–" android:textColor="#0E2A3B" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_pil" android:textColor="@color/b_soluk" android:textSize="12sp" />
+            <TextView android:id="@+id/pil" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="–" android:textColor="@color/b_yazi" android:textSize="20sp" android:textStyle="bold" />
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_ram" android:textColor="#52697A" android:textSize="12sp" />
-            <TextView android:id="@+id/ram" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="–" android:textColor="#0E2A3B" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_ram" android:textColor="@color/b_soluk" android:textSize="12sp" />
+            <TextView android:id="@+id/ram" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="–" android:textColor="@color/b_yazi" android:textSize="20sp" android:textStyle="bold" />
         </LinearLayout>
         <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_depo" android:textColor="#52697A" android:textSize="12sp" />
-            <TextView android:id="@+id/depo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="–" android:textColor="#0E2A3B" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/w_depo" android:textColor="@color/b_soluk" android:textSize="12sp" />
+            <TextView android:id="@+id/depo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:text="–" android:textColor="@color/b_yazi" android:textSize="20sp" android:textStyle="bold" />
         </LinearLayout>
         <ImageView android:id="@+id/yenile" android:layout_width="44dp" android:layout_height="44dp" android:contentDescription="@string/w_yenile" android:padding="10dp" android:src="@drawable/yenile" />
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-        <ProgressBar android:id="@+id/pil_cubuk" style="@android:style/Widget.Material.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="12dp" android:progressTint="#16794C" />
-        <TextView android:id="@+id/isi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="–" android:textColor="#52697A" android:textSize="12sp" />
+        <ProgressBar android:id="@+id/pil_cubuk" style="@android:style/Widget.Material.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="12dp" android:progressTint="@color/b_iyi" />
+        <TextView android:id="@+id/isi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="–" android:textColor="@color/b_soluk" android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

@@ -33,6 +33,8 @@ ARAÇLAR
 • Video testi: H.264, HEVC, VP9 4K ve AV1 akıcılığı
 • Şarj ölçer, hız ve ısınma testi, ekran süresi, uygulama gezgini, pusula, su terazisi
 • Ana ekran bileşeni
+• Aydınlık ve karanlık tema; karanlık tema OLED ekranda pil kazandırır
+• Arka planda ölçüm yapmaz, telefonu uyandırmaz
 
 HyperOS, MIUI, One UI, ColorOS ve saf Android ile, Android 7 ve üstünde çalışır. Bazı bilgiler modele göre gösterilmeyebilir. Hesap gerekmez, cihaz bilgileriniz bize gönderilmez.
 

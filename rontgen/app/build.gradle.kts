@@ -21,8 +21,8 @@ android {
         applicationId = "com.tkbilgin.testter" // Mağazadaki paket adı; kod paketi (namespace) ayrıdır ve rontgen kalır.
         minSdk = 24
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.3.0"
+        versionCode = 8
+        versionName = "1.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     // magaza: reklam + tek seferlik satın alma, Play'e yüklenir. premium: her şey açık, elden kurulur, Play'e yüklenmez.

@@ -1,0 +1,9 @@
+<resources>
+    <color name="zemin">#000000</color><color name="vurgu">#6CCBE6</color>
+    <color name="b_zemin">#17191C</color><color name="b_yazi">#F1F4F6</color><color name="b_soluk">#A5B0B9</color><color name="b_iyi">#66D69E</color>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zemin</item>
+        <item name="android:colorPrimary">@color/vurgu</item>
+        <item name="android:colorAccent">@color/vurgu</item>
+    </style>
+</resources>

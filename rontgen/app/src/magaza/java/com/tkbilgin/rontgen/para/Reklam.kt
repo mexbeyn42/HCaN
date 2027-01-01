@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
@@ -102,7 +103,10 @@ fun BannerAlani(m: Modifier = Modifier) {
         val olcu = remember { AdSize.getLargeAnchoredAdaptiveBannerAdSize(ctx, en) }
         // Yükseklik baştan ayrılır: reklam gelince içerik zıplamaz. Üst boşluk yanlış dokunmayı önler.
         Box(m.fillMaxWidth().background(Renk.zemin).padding(vertical = 6.dp).height(olcu.height.dp), Alignment.Center) {
-            AndroidView(factory = { AdView(it).apply { setAdSize(olcu); adUnitId = BuildConfig.ADMOB_BANNER; adListener = bannerDinle; Reklam.durum = t("Reklam isteniyor", "Requesting ad"); loadAd(AdRequest.Builder().build()) } }, onRelease = { it.destroy() })
+            var v by remember { mutableStateOf<AdView?>(null) }
+            // Uygulama görünmüyorken reklam yenilenmez: veri ve pil harcamaz.
+            LifecycleResumeEffect(v) { v?.resume(); onPauseOrDispose { v?.pause() } }
+            AndroidView(factory = { AdView(it).apply { v = this; setAdSize(olcu); adUnitId = BuildConfig.ADMOB_BANNER; adListener = bannerDinle; Reklam.durum = t("Reklam isteniyor", "Requesting ad"); loadAd(AdRequest.Builder().build()) } }, onRelease = { it.destroy() })
         }
     }
 }

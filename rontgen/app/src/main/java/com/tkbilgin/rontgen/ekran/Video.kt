@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -39,10 +40,10 @@ internal fun VideoTesti() {
         } } }
         item { AnaDugme(if (simdi != null) t("Oynatılıyor…", "Playing…") else t("Hepsini sırayla oynat", "Play all in turn"), ikon = Ikon.PlayArrow, etkin = simdi == null) { sonuc.clear(); hepsi = true; simdi = Klip.entries.first() } }
         item { Kart { Klip.entries.forEachIndexed { i, k ->
-            if (i > 0) HorizontalDivider(Modifier.padding(start = 76.dp, end = 16.dp), color = Renk.cizgi)
+            if (i > 0) Ayirici()
             val c = cozucu?.get(k)
             val alt = k.nitelik + when { cozucu == null -> ""; c == null -> "\n" + t("Çözücü yok; oynamayabilir", "No decoder; may not play"); c.second -> "\n" + t("Donanımla çözülür, az pil harcar", "Hardware decoding, saves battery"); else -> "\n" + t("Yazılımla çözülür, çok pil harcar", "Software decoding, uses more battery") }
-            Oge(k.ad, alt, Ikon.Movie, Renk.mor, Renk.morAcik, son = {
+            Oge(k.ad, alt, Ikon.Movie, son = {
                 val s = sonuc[k]
                 if (s == null) Icon(Ikon.PlayArrow, t("Oynat", "Play"), tint = Renk.soluk)
                 else { val (m, d) = s.hiz?.let { VideoOlcum.yorum(it, k.kare) } ?: (t("Oynamadı", "Did not play") to Durum.UYARI)
@@ -55,7 +56,7 @@ internal fun VideoTesti() {
 @Composable
 private fun Oynatici(k: Klip, bitti: (Int?) -> Unit) {
     val ctx = LocalContext.current; val son by rememberUpdatedState(bitti)
-    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Renk.yazi).aspectRatio(16 / 9f)) {
+    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color.Black).aspectRatio(16 / 9f)) {
         key(k) {
             AndroidView(modifier = Modifier.fillMaxSize(), factory = { c -> TextureView(c).apply {
                 surfaceTextureListener = object : TextureView.SurfaceTextureListener {

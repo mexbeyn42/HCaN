@@ -6,9 +6,10 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.Build
+import android.os.PowerManager
 import android.widget.Toast
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -31,6 +32,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.tkbilgin.rontgen.t
 import com.tkbilgin.rontgen.veri.Bolum
 import com.tkbilgin.rontgen.veri.Durum
@@ -56,11 +60,16 @@ fun Context.kopyala(m: String) {
     if (Build.VERSION.SDK_INT < 33) bildir(t("Kopyalandı", "Copied"))
 }
 
-/** Arka planda okur; araMs > 0 ise ekranda kaldıkça yeniler. */
+/** Pil tasarrufu açıkken canlı ölçümler üç kat seyrekleşir. */
+fun Context.olcumAra(ms: Long) = if (getSystemService(PowerManager::class.java)?.isPowerSaveMode == true) ms * 3 else ms
+
+/** Yan iş parçacığında okur; araMs > 0 ise yeniler. Uygulama görünmüyorken veya ekran kapalıyken ölçüm durur. */
 @Composable
 fun <T> oku(vararg anahtar: Any?, araMs: Long = 0, f: suspend () -> T): T? {
+    val yasam = LocalLifecycleOwner.current; val ctx = LocalContext.current
     val v by produceState<T?>(null, *anahtar) {
-        while (true) { value = withContext(Dispatchers.Default) { f() }; if (araMs <= 0) break; delay(araMs) }
+        if (araMs <= 0) value = withContext(Dispatchers.Default) { f() }
+        else yasam.repeatOnLifecycle(Lifecycle.State.STARTED) { while (true) { value = withContext(Dispatchers.Default) { f() }; delay(ctx.olcumAra(araMs)) } }
     }
     return v
 }
@@ -85,10 +94,16 @@ fun Sayfa(baslik: String, aciklama: String? = null, geri: Boolean = true, eylem:
 
 @Composable
 fun Kart(m: Modifier = Modifier, renk: Color = Renk.kart, tikla: (() -> Unit)? = null, icerik: @Composable ColumnScope.() -> Unit) {
-    val b = if (renk == Renk.kart) BorderStroke(1.dp, Renk.cizgi) else null
-    if (tikla != null) Surface(tikla, m.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = renk, border = b) { Column(content = icerik) }
-    else Surface(m.fillMaxWidth(), shape = RoundedCornerShape(18.dp), color = renk, border = b) { Column(content = icerik) }
+    if (tikla != null) Surface(tikla, m.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = renk, contentColor = Renk.yazi) { Column(content = icerik) }
+    else Surface(m.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = renk, contentColor = Renk.yazi) { Column(content = icerik) }
 }
+
+/** Liste bölümü başlığı. */
+@Composable
+fun Baslik(m: String) = Text(m, Modifier.padding(start = 14.dp, top = 8.dp).semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = Renk.soluk)
+
+@Composable
+fun Ayirici() = HorizontalDivider(Modifier.padding(start = 70.dp, end = 18.dp), color = Renk.cizgi)
 
 @Composable
 fun BolumKart(b: Bolum) = Kart {
@@ -120,21 +135,26 @@ fun SatirGor(s: Satir) {
 @Composable
 fun Nokta(d: Durum?) { if (d != null && d != Durum.BILGI) Box(Modifier.padding(end = 7.dp).size(8.dp).clip(CircleShape).background(Renk.durum(d))) }
 
+/** Canlı renk geçişli yuvarlak kare; üst kenarda ince ışık, simgenin altında yumuşak gölge. */
 @Composable
-fun IkonKutu(i: ImageVector, renk: Color = Renk.ana, acik: Color = Renk.anaAcik, boy: Int = 46) =
-    Box(Modifier.size(boy.dp).clip(RoundedCornerShape((boy * .3).dp)).background(Brush.linearGradient(listOf(lerp(acik, Color.White, .45f), acik, lerp(acik, renk, .10f)))), Alignment.Center) { Icon(i, null, Modifier.size((boy * .62).dp), tint = renk) }
+fun IkonKutu(i: ImageVector, boy: Int = 44) {
+    val (ust, alt) = simgeZemini(i); val kose = RoundedCornerShape((boy * .34f).dp); val ic = Modifier.size((boy * .64f).dp)
+    Box(Modifier.size(boy.dp).clip(kose).background(Brush.linearGradient(listOf(ust, alt))).border(1.dp, Brush.verticalGradient(listOf(Color.White.copy(.45f), Color.Transparent)), kose), Alignment.Center) {
+        Icon(i, null, ic.offset(y = (boy * .03f).dp), tint = lerp(alt, Color.Black, .35f).copy(.45f)); Icon(i, null, ic, tint = Color.White)
+    }
+}
 
 /** İkon, başlık, açıklama ve ok içeren liste öğesi. */
 @Composable
-fun Oge(baslik: String, alt: String?, ikon: ImageVector? = null, renk: Color = Renk.ana, acik: Color = Renk.anaAcik, son: (@Composable () -> Unit)? = null, tikla: () -> Unit) =
+fun Oge(baslik: String, alt: String?, ikon: ImageVector? = null, son: (@Composable () -> Unit)? = null, tikla: () -> Unit) =
     Row(Modifier.fillMaxWidth().clickable(onClick = tikla).padding(horizontal = 14.dp, vertical = 12.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (ikon != null) { IkonKutu(ikon, renk, acik); Spacer(Modifier.width(13.dp)) }
+        if (ikon != null) { IkonKutu(ikon); Spacer(Modifier.width(14.dp)) }
         Column(Modifier.weight(1f)) {
             Text(baslik, style = MaterialTheme.typography.titleMedium)
             if (!alt.isNullOrBlank()) Text(alt, style = MaterialTheme.typography.bodySmall, color = Renk.soluk)
         }
         Spacer(Modifier.width(8.dp))
-        if (son != null) son() else Icon(Ikon.KeyboardArrowRight, null, tint = Renk.soluk)
+        if (son != null) son() else Icon(Ikon.KeyboardArrowRight, null, Modifier.size(20.dp), tint = Renk.soluk.copy(.7f))
     }
 
 @Composable
@@ -142,21 +162,21 @@ fun Etiket(m: String, renk: Color, acik: Color) = Text(m, Modifier.clip(RoundedC
 
 @Composable
 fun AnaDugme(m: String, mod: Modifier = Modifier, ikon: ImageVector? = null, etkin: Boolean = true, renk: Color = Renk.ana, tikla: () -> Unit) =
-    Button(tikla, mod.fillMaxWidth().heightIn(min = 52.dp), enabled = etkin, shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = renk)) {
+    Button(tikla, mod.fillMaxWidth().heightIn(min = 52.dp), enabled = etkin, shape = RoundedCornerShape(26.dp), colors = ButtonDefaults.buttonColors(containerColor = renk, contentColor = Renk.ustu, disabledContainerColor = Renk.dugme, disabledContentColor = Renk.soluk)) {
         if (ikon != null) { Icon(ikon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
         Text(m, style = MaterialTheme.typography.labelLarge, color = LocalContentColor.current)
     }
 
 @Composable
 fun YanDugme(m: String, mod: Modifier = Modifier, ikon: ImageVector? = null, renk: Color = Renk.ana, tikla: () -> Unit) =
-    OutlinedButton(tikla, mod.heightIn(min = 52.dp), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, Renk.cizgi), colors = ButtonDefaults.outlinedButtonColors(containerColor = Renk.kart, contentColor = renk)) {
+    Button(tikla, mod.heightIn(min = 52.dp), shape = RoundedCornerShape(26.dp), colors = ButtonDefaults.buttonColors(containerColor = Renk.dugme, contentColor = renk)) {
         if (ikon != null) { Icon(ikon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
         Text(m, style = MaterialTheme.typography.labelLarge, color = renk, textAlign = TextAlign.Center)
     }
 
 @Composable
 fun Arama(deger: String, ipucu: String, degis: (String) -> Unit) = OutlinedTextField(deger, degis, Modifier.fillMaxWidth(), placeholder = { Text(ipucu, style = MaterialTheme.typography.bodyLarge, color = Renk.soluk) }, singleLine = true,
-    shape = RoundedCornerShape(16.dp), textStyle = MaterialTheme.typography.bodyLarge, colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = Renk.kart, focusedContainerColor = Renk.kart, unfocusedBorderColor = Renk.cizgi))
+    shape = RoundedCornerShape(26.dp), textStyle = MaterialTheme.typography.bodyLarge, colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = Renk.kart, focusedContainerColor = Renk.kart, unfocusedBorderColor = Renk.kart))
 
 fun LazyListScope.bolumListesi(l: List<Bolum>?) {
     if (l == null) item { Box(Modifier.fillMaxWidth().padding(40.dp), Alignment.Center) { CircularProgressIndicator() } }

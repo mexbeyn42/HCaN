@@ -1,8 +1,9 @@
 <resources>
-    <color name="zemin">#F1F7FA</color>
+    <color name="zemin">#F2F5F8</color><color name="vurgu">#00718F</color>
+    <color name="b_zemin">#FFFFFF</color><color name="b_yazi">#0E2230</color><color name="b_soluk">#526575</color><color name="b_iyi">#16794C</color>
     <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/zemin</item>
-        <item name="android:colorPrimary">#00718F</item>
-        <item name="android:colorAccent">#00718F</item>
+        <item name="android:colorPrimary">@color/vurgu</item>
+        <item name="android:colorAccent">@color/vurgu</item>
     </style>
 </resources>

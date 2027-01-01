@@ -42,6 +42,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.tkbilgin.rontgen.Kayit
+import androidx.lifecycle.compose.LifecycleStartEffect
 import com.tkbilgin.rontgen.arayuz.*
 import com.tkbilgin.rontgen.para.Reklam
 import com.tkbilgin.rontgen.t
@@ -106,10 +107,11 @@ fun TestListesi() {
         if (TestKayit.sonuc.isNotEmpty()) TextButton({ TestKayit.sifirla(ctx) }) { Text(t("Sıfırla", "Reset"), style = MaterialTheme.typography.labelLarge, color = Renk.ana) }
     }) {
         item { AnaDugme(t("Hepsini sırayla test et", "Run all in order"), ikon = Ikon.PlayArrow) { Test.entries.first { it.uygun(ctx) }.let { g.git("sira/${it.name}") } } }
-        item { Kart { Test.entries.filter { it.uygun(ctx) }.forEachIndexed { i, x ->
-            if (i > 0) HorizontalDivider(Modifier.padding(start = 70.dp, end = 16.dp), color = Renk.cizgi)
-            Oge(x.ad, null, x.ikon, son = { SonucEtiketi(x) }) { g.git("test/${x.name}") }
-        } } }
+        listOf(t("Ekran", "Screen") to listOf(Test.RENK, Test.DOKUNMA, Test.COKLU), t("Ses ve titreşim", "Sound and vibration") to listOf(Test.HOPARLOR, Test.MIKROFON, Test.TITRESIM),
+            t("Sensör ve tuşlar", "Sensors and buttons") to listOf(Test.SENSOR, Test.TUSLAR, Test.BIYOMETRI), t("Kamera ve şarj", "Camera and charging") to listOf(Test.KAMERA, Test.FLAS, Test.SARJ)).forEach { (b, l) ->
+            item { Baslik(b) }
+            item { Kart { l.filter { it.uygun(ctx) }.forEachIndexed { i, x -> if (i > 0) Ayirici(); Oge(x.ad, null, x.ikon, son = { SonucEtiketi(x) }) { g.git("test/${x.name}") } } } }
+        }
     }
 }
 
@@ -183,7 +185,7 @@ private fun RenkTesti(bitti: () -> Unit) {
     val r = listOf(Color.White, Color.Black, Color.Red, Color.Green, Color.Blue, Color(0xFF808080))
     var i by remember { mutableIntStateOf(0) }
     Box(Modifier.fillMaxSize().background(r[i]).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClickLabel = t("Sonraki renk", "Next colour")) { if (i < r.lastIndex) i++ else bitti() }, Alignment.BottomCenter) {
-        if (i == 0) Text(t("Dokunarak ilerleyin", "Tap to continue"), Modifier.padding(48.dp), color = Renk.soluk, style = MaterialTheme.typography.titleMedium)
+        if (i == 0) Text(t("Dokunarak ilerleyin", "Tap to continue"), Modifier.padding(48.dp), color = Color(0xFF526575), style = MaterialTheme.typography.titleMedium)
     }
 }
 
@@ -201,7 +203,7 @@ private fun DokunmaTesti(bitti: () -> Unit) {
     }, Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val w = size.width / sut; val h = size.height / sat
-            for (i in 0 until sut * sat) { val o = Offset(i % sut * w, i / sut * h); if (dolu[i] == true) drawRect(Color(0xFF7CCFA0), o, Size(w, h)); drawRect(Renk.cizgi, o, Size(w, h), style = Stroke(1.dp.toPx())) }
+            for (i in 0 until sut * sat) { val o = Offset(i % sut * w, i / sut * h); if (dolu[i] == true) drawRect(if (Tema.koyu) Color(0xFF1F6E49) else Color(0xFF7CCFA0), o, Size(w, h)); drawRect(Renk.cizgi, o, Size(w, h), style = Stroke(1.dp.toPx())) }
         }
         Text("${dolu.size} / ${sut * sat}\n" + t("Çıkmak için geri gidin", "Go back to exit"), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     }
@@ -288,11 +290,12 @@ private fun TitresimTesti() {
 @Composable
 fun sensor(tur: Int): FloatArray? {
     val ctx = LocalContext.current; var v by remember { mutableStateOf<FloatArray?>(null) }
-    DisposableEffect(tur) {
+    // Uygulama arka plana geçince sensör bırakılır.
+    LifecycleStartEffect(tur) {
         val sm = ctx.getSystemService(SensorManager::class.java)
         val d = object : SensorEventListener { override fun onSensorChanged(e: SensorEvent) { v = e.values.clone() }; override fun onAccuracyChanged(s: Sensor?, a: Int) {} }
         sm.getDefaultSensor(tur)?.let { sm.registerListener(d, it, SensorManager.SENSOR_DELAY_UI) }
-        onDispose { sm.unregisterListener(d) }
+        onStopOrDispose { sm.unregisterListener(d) }
     }
     return v
 }
@@ -339,7 +342,7 @@ private fun FlasTesti() {
     val id = remember { runCatching { cm.cameraIdList.firstOrNull { cm.getCameraCharacteristics(it)[CameraCharacteristics.FLASH_INFO_AVAILABLE] == true } }.getOrNull() }
     var acik by remember { mutableStateOf(false) }
     fun yap(v: Boolean) { try { id?.let { cm.setTorchMode(it, v); acik = v } } catch (_: Exception) { ctx.bildir(t("Flaş kullanılamadı", "Flash unavailable")) } }
-    DisposableEffect(Unit) { onDispose { if (acik) runCatching { cm.setTorchMode(id!!, false) } } }
+    LifecycleStartEffect(Unit) { onStopOrDispose { if (acik) { runCatching { cm.setTorchMode(id!!, false) }; acik = false } } }
     AnaDugme(if (acik) t("Flaşı kapat", "Turn off") else t("Flaşı aç", "Turn on"), ikon = Ikon.FlashlightOn, etkin = id != null) { yap(!acik) }
 }
 

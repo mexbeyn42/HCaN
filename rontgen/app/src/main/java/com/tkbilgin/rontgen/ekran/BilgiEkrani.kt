@@ -14,19 +14,19 @@ import com.tkbilgin.rontgen.arayuz.*
 import com.tkbilgin.rontgen.t
 import com.tkbilgin.rontgen.veri.*
 
-enum class Kategori(val tr: String, val en: String, val trAlt: String, val enAlt: String, val ikon: ImageVector, val renk: Color, val acik: Color, val araMs: Long, val oku: (Context) -> List<Bolum>) {
-    CIHAZ("Cihaz", "Device", "Model, kod adı, yaş", "Model, codename, age", Ikon.Smartphone, Renk.ana, Renk.anaAcik, 0, Sistem::cihazBolumleri),
-    ISLEMCI("İşlemci ve GPU", "Processor and GPU", "Yonga, çekirdekler, önbellek, grafik", "Chip, cores, cache, graphics", Ikon.Memory, Renk.mor, Renk.morAcik, 2000, Islemci::bolumler),
-    EKRAN("Ekran", "Display", "Çözünürlük, Hz, HDR", "Resolution, Hz, HDR", Ikon.AspectRatio, Renk.ana, Renk.anaAcik, 0, Ekran::bolumler),
-    PIL("Pil", "Battery", "Sağlık, döngü, anlık güç", "Health, cycles, live power", Ikon.BatteryChargingFull, Renk.iyi, Renk.iyiAcik, 2000, Pil::bolumler),
-    BELLEK("RAM ve depolama", "RAM and storage", "RAM, takas, dahili alan, SD kart", "RAM, swap, internal space, SD card", Ikon.Ram, Renk.mor, Renk.morAcik, 4000, Bellek::bolumler),
-    KAMERA("Kameralar", "Cameras", "Her lensin ayrıntısı", "Details of every lens", Ikon.PhotoCamera, Renk.mercan, Renk.mercanAcik, 0, Kamera::bolumler),
-    AG("Ağ ve bağlantı", "Network", "IP, DNS, Wi-Fi, SIM, NFC", "IP, DNS, Wi-Fi, SIM, NFC", Ikon.Wifi, Renk.ana, Renk.anaAcik, 4000, Ag::bolumler),
-    SENSOR("Sensörler", "Sensors", "Anlaşılır gruplar halinde", "Grouped by purpose", Ikon.Sensors, Renk.uyari, Renk.uyariAcik, 0, Sensorler::bolumler),
-    MEDYA("Medya ve DRM", "Media and DRM", "Widevine, video çözücüler", "Widevine, video decoders", Ikon.Movie, Renk.mercan, Renk.mercanAcik, 0, Medya::bolumler),
-    SISTEM("Android sistemi", "Android system", "Sürüm, çekirdek, bileşenler", "Version, kernel, components", Ikon.Android, Renk.iyi, Renk.iyiAcik, 0, Sistem::bolumler),
-    GUVENLIK("Güvenlik", "Security", "Bootloader, root, yama", "Bootloader, root, patch", Ikon.Shield, Renk.iyi, Renk.iyiAcik, 0, Guvenlik::bolumler),
-    ROM("HyperOS, MIUI ve arayüz", "HyperOS, MIUI and vendor UI", "Sürüm kodu ve bölge çözümü", "Version code and region", Ikon.Layers, Renk.uyari, Renk.uyariAcik, 0, Sistem::romBolumleri);
+enum class Kategori(val tr: String, val en: String, val trAlt: String, val enAlt: String, val ikon: ImageVector, val araMs: Long, val oku: (Context) -> List<Bolum>) {
+    CIHAZ("Cihaz", "Device", "Model, kod adı, yaş", "Model, codename, age", Ikon.Smartphone, 0, Sistem::cihazBolumleri),
+    ISLEMCI("İşlemci ve GPU", "Processor and GPU", "Yonga, çekirdekler, önbellek, grafik", "Chip, cores, cache, graphics", Ikon.Memory, 3000, Islemci::bolumler),
+    EKRAN("Ekran", "Display", "Çözünürlük, Hz, HDR", "Resolution, Hz, HDR", Ikon.AspectRatio, 0, Ekran::bolumler),
+    PIL("Pil", "Battery", "Sağlık, döngü, anlık güç", "Health, cycles, live power", Ikon.BatteryChargingFull, 3000, Pil::bolumler),
+    BELLEK("RAM ve depolama", "RAM and storage", "RAM, takas, dahili alan, SD kart", "RAM, swap, internal space, SD card", Ikon.Ram, 5000, Bellek::bolumler),
+    KAMERA("Kameralar", "Cameras", "Her lensin ayrıntısı", "Details of every lens", Ikon.PhotoCamera, 0, Kamera::bolumler),
+    AG("Ağ ve bağlantı", "Network", "IP, DNS, Wi-Fi, SIM, NFC", "IP, DNS, Wi-Fi, SIM, NFC", Ikon.Wifi, 6000, Ag::bolumler),
+    SENSOR("Sensörler", "Sensors", "Anlaşılır gruplar halinde", "Grouped by purpose", Ikon.Sensors, 0, Sensorler::bolumler),
+    MEDYA("Medya ve DRM", "Media and DRM", "Widevine, video çözücüler", "Widevine, video decoders", Ikon.Movie, 0, Medya::bolumler),
+    SISTEM("Android sistemi", "Android system", "Sürüm, çekirdek, bileşenler", "Version, kernel, components", Ikon.Android, 0, Sistem::bolumler),
+    GUVENLIK("Güvenlik", "Security", "Bootloader, root, yama", "Bootloader, root, patch", Ikon.Shield, 0, Guvenlik::bolumler),
+    ROM("HyperOS, MIUI ve arayüz", "HyperOS, MIUI and vendor UI", "Sürüm kodu ve bölge çözümü", "Version code and region", Ikon.Layers, 0, Sistem::romBolumleri);
     val ad get() = t(tr, en)
     val alt get() = t(trAlt, enAlt)
 }
@@ -43,11 +43,10 @@ fun BilgiListesi() {
             val b = hepsi.orEmpty().filter { (_, baslik, s) -> s.ad.contains(ara, true) || s.deger.contains(ara, true) || baslik.contains(ara, true) }.take(60)
             if (hepsi != null && b.isEmpty()) item { Text(t("\"$ara\" için sonuç yok.", "Nothing found for \"$ara\"."), color = Renk.soluk) }
             b.groupBy { it.first }.forEach { (k, l) -> item(k.name) { BolumKart(Bolum(k.ad, l.map { it.third })) } }
-        } else item {
-            Kart { Kategori.entries.forEachIndexed { i, k ->
-                if (i > 0) HorizontalDivider(Modifier.padding(start = 70.dp, end = 16.dp), color = Renk.cizgi)
-                Oge(k.ad, k.alt, k.ikon, k.renk, k.acik) { g.git("bilgi/${k.name}") }
-            } }
+        } else listOf(t("Donanım", "Hardware") to listOf(Kategori.CIHAZ, Kategori.ISLEMCI, Kategori.BELLEK, Kategori.EKRAN), t("Güç ve bağlantı", "Power and network") to listOf(Kategori.PIL, Kategori.AG),
+            t("Kamera, ses ve sensör", "Camera, media and sensors") to listOf(Kategori.KAMERA, Kategori.MEDYA, Kategori.SENSOR), t("Yazılım", "Software") to listOf(Kategori.SISTEM, Kategori.ROM, Kategori.GUVENLIK)).forEach { (b, l) ->
+            item { Baslik(b) }
+            item { Kart { l.forEachIndexed { i, k -> if (i > 0) Ayirici(); Oge(k.ad, k.alt, k.ikon) { g.git("bilgi/${k.name}") } } } }
         }
     }
 }

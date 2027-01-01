@@ -44,7 +44,7 @@ internal fun CanliIzleme() {
     LaunchedEffect(Unit) { yasam.repeatOnLifecycle(Lifecycle.State.STARTED) { while (true) {
         val x = withContext(Dispatchers.Default) { Izleme.olc(ctx) }
         a = x; x.tempo?.let { cpu.kaydir(it.toDouble()) }; ram.kaydir(x.ramDolu * 100.0 / x.ramTop.coerceAtLeast(1)); x.indirme?.let { inen.kaydir(it.toDouble()) }; x.yukleme?.let { cikan.kaydir(it.toDouble()) }
-        delay(1000)
+        delay(ctx.olcumAra(1000))
     } } }
     Sayfa(Arac.IZLE.ad, t("Değerler saniyede bir yenilenir; grafikler son 60 saniyeyi gösterir.", "Values refresh every second; charts show the last 60 seconds.")) {
         val x = a

@@ -34,3 +34,8 @@ Her yüklemede `app/build.gradle.kts` içindeki `versionCode` bir artar. Paket a
 - Sistem temizliği, kullanıcı Shizuku'ya izin verip her uygulama için düğmeye basmadan işlem yapmaz ve yalnızca `Debloat.kt` listesindeki paketlere dokunabilir.
 
 `magaza/`: ikon (kaynağı `ikon.svg`), öne çıkan görsel, örnek ekran görüntüleri ve metinler. Görüntüler örnek verilerle üretilmiştir; yayından önce gerçek telefondan alınanlarla değiştirin.
+
+## Görünüm ve pil
+- Simgeler Google Material Symbols Rounded'dır (Apache 2.0); renkli zeminler `arayuz/Ikon.kt` sonundaki `zeminler` tablosundadır.
+- Renkler yalnızca `arayuz/Tema.kt` içindeki `Renk`'ten alınır; her rengin aydınlık ve karanlık karşılığı vardır.
+- Canlı ölçüm `oku(araMs = …)` ile yapılır: uygulama görünmüyorken durur, pil tasarrufunda üç kat seyrekleşir. Ana ekran bileşeni telefonu uyandırmaz.

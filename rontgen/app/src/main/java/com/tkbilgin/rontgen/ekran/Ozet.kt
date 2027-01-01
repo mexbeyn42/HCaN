@@ -39,13 +39,15 @@ data class OzetVeri(val pil: PilOlcum, val ramYuzde: Int, val ramGb: Int, val de
 fun OzetEkrani() {
     val ctx = LocalContext.current
     val g = YerelGezgin.current
-    val v = oku(araMs = 3000) {
+    // Değişmeyen bilgiler bir kez okunur.
+    val sabit = remember { lazy { Triple(Bellek.etiket(Bellek.depoToplam(ctx), Bellek.DEPO), runCatching { Ekran.ekran(ctx).supportedModes.maxOf { it.refreshRate }.roundToInt() }.getOrDefault(60), runCatching { ctx.getSystemService(android.hardware.camera2.CameraManager::class.java).cameraIdList.size }.getOrDefault(0)) } }
+    val v = oku(araMs = 5000) {
         val m = Bellek.ram(ctx); val (top, bos) = Bellek.depo()
-        val gercek = Bellek.depoToplam(ctx)
-        OzetVeri(Pil.oku(ctx), ((m.totalMem - m.availMem) * 100 / m.totalMem.coerceAtLeast(1)).toInt(), Bellek.etiket(m.totalMem, Bellek.RAM), ((top - bos) * 100 / top.coerceAtLeast(1)).toInt(), Bellek.etiket(gercek, Bellek.DEPO),
-            runCatching { Ekran.ekran(ctx).supportedModes.maxOf { it.refreshRate }.roundToInt() }.getOrDefault(60), Islemci.soc(), runCatching { ctx.getSystemService(android.hardware.camera2.CameraManager::class.java).cameraIdList.size }.getOrDefault(0))
+        val (kapasite, hz, kamera) = sabit.value
+        OzetVeri(Pil.oku(ctx), ((m.totalMem - m.availMem) * 100 / m.totalMem.coerceAtLeast(1)).toInt(), Bellek.etiket(m.totalMem, Bellek.RAM), ((top - bos) * 100 / top.coerceAtLeast(1)).toInt(), kapasite,
+            hz, Islemci.soc(), kamera)
     }
-    val tempo = oku(araMs = 2000) { Islemci.tempo(Islemci.hizlar()) }
+    val tempo = oku(araMs = 3000) { Islemci.tempo(Islemci.hizlar()) }
     val guv = oku { Guvenlik.ozet(ctx) }
     Sayfa(Sistem.pazarAdi(), geri = false, eylem = {
         if (!SatinAlma.premium) IconButton({ g.git("premium") }) { Icon(Ikon.WorkspacePremium, t("Reklamsız sürüm", "Ad-free version"), tint = Renk.mercan) }
@@ -60,7 +62,7 @@ fun OzetEkrani() {
         item {
             Kart(renk = Renk.mercanAcik, tikla = { g.git("ikinciel") }) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IkonKutu(Ikon.FactCheck, Renk.mercan, Color.White, 48); Spacer(Modifier.width(14.dp))
+                    IkonKutu(Ikon.FactCheck, 48); Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(t("İkinci el kontrolü", "Second-hand check"), style = MaterialTheme.typography.titleLarge)
                         Text(t("Telefonu almadan veya satmadan önce baştan sona test edin, raporunu paylaşın.", "Test a phone end to end before you buy or sell, and share the report."), style = MaterialTheme.typography.bodySmall)
@@ -70,11 +72,11 @@ fun OzetEkrani() {
         }
         item {
             Kart {
-                Oge(t("Gizli ayarlar", "Hidden settings"), t("Menülerde görünmeyen ekranlar", "Screens missing from the menus"), Ikon.SettingsSuggest, Renk.mor, Renk.morAcik) { g.git("arac/gizli") }
+                Oge(t("Gizli ayarlar", "Hidden settings"), t("Menülerde görünmeyen ekranlar", "Screens missing from the menus"), Ikon.SettingsSuggest) { g.git("arac/gizli") }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Renk.cizgi)
-                Oge(t("Şarj ölçer", "Charge meter"), t("Kablo ve adaptörün gerçek gücü", "Real power of your cable and charger"), Ikon.Bolt, Renk.uyari, Renk.uyariAcik) { g.git("arac/sarj") }
+                Oge(t("Şarj ölçer", "Charge meter"), t("Kablo ve adaptörün gerçek gücü", "Real power of your cable and charger"), Ikon.Bolt) { g.git("arac/sarj") }
                 HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Renk.cizgi)
-                Oge(t("Sistem temizliği", "Debloat"), t("Ön yüklü gereksiz uygulamalar", "Unwanted preinstalled apps"), Ikon.CleaningServices, Renk.iyi, Renk.iyiAcik) { g.git("arac/debloat") }
+                Oge(t("Sistem temizliği", "Debloat"), t("Ön yüklü gereksiz uygulamalar", "Unwanted preinstalled apps"), Ikon.CleaningServices) { g.git("arac/debloat") }
             }
         }
     }
@@ -141,7 +143,7 @@ fun RontgenCizimi(v: OzetVeri?, git: (String) -> Unit) {
                 val p = Offset(s.x + w * u.hedef.x, s.y + h * u.hedef.y); val y = size.height * (i * 2 + 1) / 6f
                 val x = if (solda) s.x - 8.dp.toPx() else s.x + w + 8.dp.toPx()
                 val y0 = Path().apply { moveTo(p.x, p.y); lineTo(x, y) }
-                drawPath(y0, Renk.ana, style = Stroke(1.2.dp.toPx())); drawCircle(Color.White, 4.5.dp.toPx(), p); drawCircle(Renk.ana, 3.dp.toPx(), p)
+                drawPath(y0, Renk.ana, style = Stroke(1.2.dp.toPx())); drawCircle(Renk.bosluk, 4.5.dp.toPx(), p); drawCircle(Renk.ana, 3.dp.toPx(), p)
             }
             uc(sol, true); uc(sag, false)
             if (tara.value in .001f..0.999f) {
@@ -184,18 +186,18 @@ private fun DrawScope.telefon(s: Offset, b: Size, v: OzetVeri?) {
     fun x(o: Float) = s.x + b.width * o
     fun y(o: Float) = s.y + b.height * o
     fun kutu(r: Color, sol: Float, ust: Float, en: Float, boy: Float, kose: Float, cizgi: Float? = null) = drawRoundRect(r, Offset(x(sol), y(ust)), Size(b.width * en, b.height * boy), CornerRadius(kose.dp.toPx()), style = if (cizgi == null) androidx.compose.ui.graphics.drawscope.Fill else Stroke(cizgi.dp.toPx()))
-    val isk = Color(0xFF8CC7D8); val ic = Color(0xFFC4E4EC)
+    val isk = Renk.govdeCizgi; val ic = Renk.govdeIc
     // yan tuşlar
     kutu(isk, .985f, .20f, .035f, .09f, 2f); kutu(isk, .985f, .32f, .035f, .055f, 2f)
-    drawRoundRect(Brush.verticalGradient(listOf(Color(0xFFF3FBFD), Color(0xFFDDF1F6)), s.y, s.y + b.height), s, b, CornerRadius(22.dp.toPx()))
-    drawRoundRect(Color(0xFF3B93AC), s, b, CornerRadius(22.dp.toPx()), style = Stroke(2.2.dp.toPx()))
+    drawRoundRect(Brush.verticalGradient(listOf(Renk.govdeUst, Renk.govdeAlt), s.y, s.y + b.height), s, b, CornerRadius(22.dp.toPx()))
+    drawRoundRect(Renk.govdeKenar, s, b, CornerRadius(22.dp.toPx()), style = Stroke(2.2.dp.toPx()))
     kutu(isk, .035f, .017f, .93f, .966f, 19f, 1f)
     // anakart
     val p = Path().apply { moveTo(x(.08f), y(.045f)); lineTo(x(.92f), y(.045f)); lineTo(x(.92f), y(.51f)); lineTo(x(.5f), y(.51f)); lineTo(x(.5f), y(.46f)); lineTo(x(.08f), y(.46f)); close() }
     drawPath(p, ic.copy(.55f)); drawPath(p, isk, style = Stroke(1.dp.toPx()))
     // kameralar
-    kutu(Color.White.copy(.7f), .11f, .06f, .30f, .215f, 9f); kutu(isk, .11f, .06f, .30f, .215f, 9f, 1f)
-    listOf(Offset(.26f, .12f), Offset(.26f, .215f)).forEach { o -> val m = Offset(x(o.x), y(o.y)); drawCircle(Color(0xFF3B93AC), b.width * .088f, m, style = Stroke(1.6.dp.toPx())); drawCircle(Renk.ana.copy(.30f), b.width * .05f, m) }
+    kutu(Renk.bosluk.copy(.7f), .11f, .06f, .30f, .215f, 9f); kutu(isk, .11f, .06f, .30f, .215f, 9f, 1f)
+    listOf(Offset(.26f, .12f), Offset(.26f, .215f)).forEach { o -> val m = Offset(x(o.x), y(o.y)); drawCircle(Renk.govdeKenar, b.width * .088f, m, style = Stroke(1.6.dp.toPx())); drawCircle(Renk.ana.copy(.30f), b.width * .05f, m) }
     drawCircle(Color(0xFFFFD27A), b.width * .03f, Offset(x(.5f), y(.10f)))
     // yollar
     listOf(.40f, .44f, .48f).forEachIndexed { i, a -> drawLine(isk, Offset(x(a), y(.18f + i * .015f)), Offset(x(a), y(.315f)), 1.dp.toPx()) }
@@ -203,17 +205,17 @@ private fun DrawScope.telefon(s: Offset, b: Size, v: OzetVeri?) {
     // işlemci
     kutu(Renk.ana, .16f, .315f, .32f, .12f, 4f); kutu(Color.White.copy(.35f), .22f, .338f, .20f, .074f, 2f, 1f)
     // RAM ve depolama: dolu oran kadar boyanır
-    fun yonga(ust: Float, boy: Float, oran: Int?, r: Color) { kutu(Color.White, .62f, ust, .27f, boy, 3f); kutu(r, .62f, ust, .27f * ((oran ?: 0).coerceIn(4, 100) / 100f), boy, 3f); kutu(r, .62f, ust, .27f, boy, 3f, 1f) }
-    yonga(.295f, .085f, v?.ramYuzde, Renk.mor); yonga(.898f, .056f, v?.depoYuzde, Color(0xFF2C8FB0)); kutu(Color.White.copy(.7f), .60f, .41f, .27f, .07f, 3f); kutu(isk, .60f, .41f, .27f, .07f, 3f, 1f)
+    fun yonga(ust: Float, boy: Float, oran: Int?, r: Color) { kutu(Renk.bosluk, .62f, ust, .27f, boy, 3f); kutu(r, .62f, ust, .27f * ((oran ?: 0).coerceIn(4, 100) / 100f), boy, 3f); kutu(r, .62f, ust, .27f, boy, 3f, 1f) }
+    yonga(.295f, .085f, v?.ramYuzde, Renk.mor); yonga(.898f, .056f, v?.depoYuzde, Color(0xFF2C8FB0)); kutu(Renk.bosluk.copy(.7f), .60f, .41f, .27f, .07f, 3f); kutu(isk, .60f, .41f, .27f, .07f, 3f, 1f)
     // pil
-    kutu(Color.White, .10f, .545f, .80f, .33f, 9f)
+    kutu(Renk.bosluk, .10f, .545f, .80f, .33f, 9f)
     val d = (v?.pil?.yuzde ?: 0) / 100f
-    val pr = if (d <= .15f) Color(0xFFE5717C) else if (d <= .35f) Color(0xFFF2BE58) else Color(0xFF7CCFA0)
+    val pr = if (d <= .15f) Color(0xFFE5717C) else if (d <= .35f) Color(0xFFF2BE58) else if (Tema.koyu) Color(0xFF2F9A66) else Color(0xFF7CCFA0)
     if (d > 0) kutu(pr, .10f, .545f + .33f * (1 - d), .80f, .33f * d, 9f)
-    kutu(Color(0xFF3B93AC), .10f, .545f, .80f, .33f, 9f, 1.6f)
+    kutu(Renk.govdeKenar, .10f, .545f, .80f, .33f, 9f, 1.6f)
     // kablosuz bobin
     listOf(.25f, .19f, .13f).forEach { drawCircle(Color.White.copy(.65f), b.width * it, Offset(x(.5f), y(.71f)), style = Stroke(1.4.dp.toPx())) }
     // alt: hoparlör, USB
     (0..3).forEach { i -> drawCircle(isk, 1.6.dp.toPx(), Offset(x(.17f + i * .05f), y(.935f))) }
-    kutu(Color(0xFF3B93AC), .40f, .922f, .16f, .026f, 4f)
+    kutu(Renk.govdeKenar, .40f, .922f, .16f, .026f, 4f)
 }

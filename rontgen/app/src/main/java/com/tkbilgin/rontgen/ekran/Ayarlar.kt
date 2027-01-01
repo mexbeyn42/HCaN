@@ -2,7 +2,12 @@ package com.tkbilgin.rontgen.ekran
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -32,10 +37,22 @@ fun AyarlarEkrani() {
     fun web(u: String) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(u)))) ctx.bildir(t("Açılamadı", "Could not open")) }
     Sayfa(t("Ayarlar", "Settings")) {
         item { Kart {
-            if (!SatinAlma.MAGAZA) Oge("TestTer Premium", t("Bütün özellikler açık, reklam yok", "All features unlocked, no ads"), Ikon.WorkspacePremium, Renk.uyari, Renk.uyariAcik) { g.git("premium") }
-            else if (SatinAlma.premium) Oge(t("Reklamsız sürüm etkin", "Ad-free version active"), t("Teşekkürler. Ömür boyu sizin.", "Thank you. Yours for life."), Ikon.WorkspacePremium, Renk.iyi, Renk.iyiAcik) { g.git("premium") }
-            else Oge(t("Reklamları kaldır", "Remove ads"), t("Tek ödeme, ömür boyu", "One payment, for life"), Ikon.WorkspacePremium, Renk.mercan, Renk.mercanAcik) { g.git("premium") }
+            if (!SatinAlma.MAGAZA) Oge("TestTer Premium", t("Bütün özellikler açık, reklam yok", "All features unlocked, no ads"), Ikon.WorkspacePremium) { g.git("premium") }
+            else if (SatinAlma.premium) Oge(t("Reklamsız sürüm etkin", "Ad-free version active"), t("Teşekkürler. Ömür boyu sizin.", "Thank you. Yours for life."), Ikon.WorkspacePremium) { g.git("premium") }
+            else Oge(t("Reklamları kaldır", "Remove ads"), t("Tek ödeme, ömür boyu", "One payment, for life"), Ikon.WorkspacePremium) { g.git("premium") }
         } }
+        item { Kart { Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(t("Görünüm", "Appearance"), style = MaterialTheme.typography.titleMedium, color = Renk.ana)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(Triple("sistem", t("Otomatik", "Auto"), Ikon.Contrast), Triple("acik", t("Aydınlık", "Light"), Ikon.LightMode), Triple("koyu", t("Karanlık", "Dark"), Ikon.DarkMode)).forEach { (k, a, i) ->
+                    val sec = Tema.secim == k
+                    Column(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(if (sec) Renk.anaAcik else Renk.dugme.copy(.5f)).selectable(sec, role = Role.RadioButton) { Tema.sec(ctx, k) }.padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(i, null, tint = if (sec) Renk.ana else Renk.soluk); Text(a, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleSmall, color = if (sec) Renk.ana else Renk.yazi)
+                    }
+                }
+            }
+            Text(t("Karanlık tema tam siyahtır; OLED ekranlarda pil kazandırır.", "The dark theme is true black and saves battery on OLED screens."), style = MaterialTheme.typography.bodySmall, color = Renk.soluk)
+        } } }
         item { Kart {
             Text(t("Dil", "Language"), Modifier.padding(start = 14.dp, top = 14.dp), style = MaterialTheme.typography.titleMedium, color = Renk.ana)
             listOf("sistem" to t("Telefonun dili", "Phone language"), "tr" to "Türkçe", "en" to "English").forEach { (k, a) ->
@@ -66,7 +83,7 @@ fun PremiumEkrani() {
     val ctx = LocalContext.current; val m = SatinAlma.MAGAZA
     Sayfa(if (m) t("Reklamsız sürüm", "Ad-free version") else "TestTer Premium") {
         item { Kart(renk = if (m) Renk.mercanAcik else Renk.uyariAcik) { Column(Modifier.padding(22.dp)) {
-            IkonKutu(Ikon.WorkspacePremium, if (m) Renk.mercan else Renk.uyari, Color.White, 56); Spacer(Modifier.height(16.dp))
+            IkonKutu(Ikon.WorkspacePremium, 56); Spacer(Modifier.height(16.dp))
             Text(if (m) t("Bir kez ödeyin,\nömür boyu kullanın.", "Pay once,\nuse it for life.") else t("Her şey açık,\nreklam yok.", "Everything unlocked,\nno ads."), style = MaterialTheme.typography.displaySmall)
             Spacer(Modifier.height(8.dp))
             Text(if (!m) t("Hesap, ödeme ve internet bağlantısı gerekmez.", "No account, payment or internet connection needed.") else t("Abonelik yok, yenileme yok. Google hesabınıza bağlıdır; telefon değiştirince geri yüklenir.", "No subscription, no renewals. Linked to your Google account and restored on a new phone."), style = MaterialTheme.typography.bodyMedium)

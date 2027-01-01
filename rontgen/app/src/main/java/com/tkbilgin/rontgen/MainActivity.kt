@@ -17,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import com.tkbilgin.rontgen.arac.Yetki
 import com.tkbilgin.rontgen.arayuz.*
@@ -26,21 +27,28 @@ import com.tkbilgin.rontgen.para.Reklam
 import com.tkbilgin.rontgen.para.SatinAlma
 
 class RontgenApp : Application() {
-    override fun onCreate() { super.onCreate(); Dil.yukle(this); TestKayit.yukle(this) }
-    override fun onConfigurationChanged(c: android.content.res.Configuration) { super.onConfigurationChanged(c); Dil.yukle(this) }
+    override fun onCreate() { super.onCreate(); Dil.yukle(this); Tema.yukle(this); TestKayit.yukle(this) }
+    override fun onConfigurationChanged(c: android.content.res.Configuration) { super.onConfigurationChanged(c); Dil.yukle(this); Tema.sistemDegisti(c) }
 }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        // İkinci renk, tuşları hep beyaz çizen Android 7 içindir.
-        enableEdgeToEdge(SystemBarStyle.light(0, 0), SystemBarStyle.light(0, 0x990E2A3B.toInt()))
         SatinAlma.basla(this); Yetki.basla()
-        setContent { RontgenTema { Uygulama(); LaunchedEffect(SatinAlma.bilinen) { if (SatinAlma.bilinen && !SatinAlma.premium) Reklam.basla(this@MainActivity) } } }
+        Tema.sistemDegisti(resources.configuration)
+        setContent { LaunchedEffect(Tema.koyu) { cubuklar(Tema.koyu) }; RontgenTema { Uygulama(); LaunchedEffect(SatinAlma.bilinen) { if (SatinAlma.bilinen && !SatinAlma.premium) Reklam.basla(this@MainActivity) } } }
+    }
+
+    override fun onConfigurationChanged(c: android.content.res.Configuration) { super.onConfigurationChanged(c); Tema.sistemDegisti(c) }
+
+    private fun cubuklar(koyu: Boolean) {
+        // İkinci renk, tuşları hep beyaz çizen Android 7 içindir.
+        if (koyu) enableEdgeToEdge(SystemBarStyle.dark(0), SystemBarStyle.dark(0)) else enableEdgeToEdge(SystemBarStyle.light(0, 0), SystemBarStyle.light(0, 0x990E2A3B.toInt()))
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Renk.zemin.toArgb()))
     }
 
     // Uygulama dışında tamamlanan veya iade edilen ödeme geri dönünce görülür.
-    override fun onResume() { super.onResume(); SatinAlma.yenile(); if (SatinAlma.bilinen) Reklam.basla(this) }
+    override fun onResume() { super.onResume(); DurumBileseni.tazele(this); SatinAlma.yenile(); if (SatinAlma.bilinen) Reklam.basla(this) }
 
     override fun onKeyDown(k: Int, e: KeyEvent?): Boolean {
         val d = Tuslar.dinle
@@ -55,7 +63,7 @@ private val kaydedici = listSaver<SnapshotStateList<String>, String>({ it.toList
 fun Uygulama(ilk: String = "ozet") {
     val yigin = rememberSaveable(saver = kaydedici) { mutableStateListOf(ilk) }
     val g = remember(yigin) { Gezgin(yigin) }
-    val sekmeler = listOf(Triple("ozet", t("Röntgen", "X-Ray"), Ikon.Home), Triple("bilgi", t("Bilgi", "Info"), Ikon.Smartphone), Triple("testler", t("Testler", "Tests"), Ikon.CheckCircle), Triple("araclar", t("Araçlar", "Tools"), Ikon.Build))
+    val sekmeler = listOf(Triple("ozet", t("Röntgen", "X-Ray"), Ikon.Home to Ikon.HomeBos), Triple("bilgi", t("Bilgi", "Info"), Ikon.Smartphone to Ikon.SmartphoneBos), Triple("testler", t("Testler", "Tests"), Ikon.CheckCircle to Ikon.CheckCircleBos), Triple("araclar", t("Araçlar", "Tools"), Ikon.Build to Ikon.BuildBos))
     val kok = sekmeler.any { it.first == g.simdi }
     BackHandler(g.yigin.size > 1 || g.simdi != "ozet") { if (!g.geri()) g.sekme("ozet") }
     CompositionLocalProvider(YerelGezgin provides g) {
@@ -65,7 +73,7 @@ fun Uygulama(ilk: String = "ozet") {
             // Test ekranlarında reklam yok: yanlış dokunma olur ve dokunmatik testini bozar.
             if (!g.simdi.startsWith("test/") && !g.simdi.startsWith("sira/") && g.simdi != "premium") BannerAlani(if (kok) Modifier else Modifier.navigationBarsPadding())
             if (kok) NavigationBar(containerColor = Renk.kart, tonalElevation = 0.dp) {
-                sekmeler.forEach { (y, a, i) -> NavigationBarItem(g.simdi == y, { g.sekme(y) }, { Icon(i, null) }, label = { Text(a, style = MaterialTheme.typography.labelMedium) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = Renk.ana, selectedTextColor = Renk.ana, indicatorColor = Renk.anaAcik, unselectedIconColor = Renk.soluk, unselectedTextColor = Renk.soluk)) }
+                sekmeler.forEach { (y, a, i) -> NavigationBarItem(g.simdi == y, { g.sekme(y) }, { Icon(if (g.simdi == y) i.first else i.second, null) }, label = { Text(a, style = MaterialTheme.typography.labelMedium) }, colors = NavigationBarItemDefaults.colors(selectedIconColor = Renk.ana, selectedTextColor = Renk.ana, indicatorColor = Renk.anaAcik, unselectedIconColor = Renk.soluk, unselectedTextColor = Renk.soluk)) }
             }
         }
     }

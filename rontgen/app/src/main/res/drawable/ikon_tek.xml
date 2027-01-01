@@ -1,8 +1,4 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M66,52v-20a7,7 0,0 0,-7 -7h-14a7,7 0,0 0,-7 7v42a7,7 0,0 0,7 7h6" android:strokeColor="#FF000000" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M47.5,33.2v2.6M47.5,51.2v2.6M52,33.2v2.6M52,51.2v2.6M56.5,33.2v2.6M56.5,51.2v2.6M41.7,39h2.6M59.7,39h2.6M41.7,43.5h2.6M59.7,43.5h2.6M41.7,48h2.6M59.7,48h2.6" android:strokeColor="#FF000000" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M47.6,35.5h8.8a3.6,3.6 0,0 1,3.6 3.6v8.8a3.6,3.6 0,0 1,-3.6 3.6h-8.8a3.6,3.6 0,0 1,-3.6 -3.6v-8.8a3.6,3.6 0,0 1,3.6 -3.6z" android:fillColor="#FF000000" />
-    <path android:pathData="M43,60.5h12M43,67h7" android:strokeColor="#FF000000" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M54,69a11,11 0,1 1,22 0a11,11 0,1 1,-22 0z" android:strokeColor="#FF000000" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:pathData="M60.2,69.3l3.4,3.4l6.4,-7" android:strokeColor="#FF000000" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M46,31.4h16a4.6,4.6 0,0 1,4.6 4.6v36a4.6,4.6 0,0 1,-4.6 4.6h-16a4.6,4.6 0,0 1,-4.6 -4.6v-36a4.6,4.6 0,0 1,4.6 -4.6z" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.8" />
+    <path android:pathData="M44.8,54.5h4.2l3.2,-8.5l4.2,16l3,-7.5h3.8" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.8" android:strokeLineCap="round" android:strokeLineJoin="round" />
 </vector>
