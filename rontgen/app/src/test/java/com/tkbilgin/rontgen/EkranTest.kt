@@ -55,6 +55,7 @@ class EkranTest {
     @Test fun araclar() = ac("araclar", "5-araclar")
     @Test fun ikinciEl() { com.tkbilgin.rontgen.ekran.Test.entries.take(9).forEach { TestKayit.yaz(ctx, it, true) }; ac("ikinciel", "6-ikinciel"); k.onNodeWithText("Kaldığın yerden sürdür").assertExists() }
     @Test fun premium() { ac("premium", "7-premium"); k.onNodeWithText("Satın al").assertExists() }
+    @Test fun reklamDurumu() { ac("ayarlar", "18-durum"); k.onNodeWithText("Sürüm", true).performScrollTo().performClick(); k.onNodeWithText("Reklam durumu", true).assertExists() }
     @Test fun ayarlar() { ac("ayarlar", "8-ayarlar"); k.onNodeWithText("English").performClick(); k.onNodeWithText("Settings").assertExists() }
     @Test fun sarj() = ac("arac/sarj", "9-sarj")
     @Test fun debloat() = ac("arac/debloat", "10-debloat")

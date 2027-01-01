@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
     }
 
     // Uygulama dışında tamamlanan veya iade edilen ödeme geri dönünce görülür.
-    override fun onResume() { super.onResume(); SatinAlma.yenile() }
+    override fun onResume() { super.onResume(); SatinAlma.yenile(); if (SatinAlma.bilinen) Reklam.basla(this) }
 
     override fun onKeyDown(k: Int, e: KeyEvent?): Boolean {
         val d = Tuslar.dinle

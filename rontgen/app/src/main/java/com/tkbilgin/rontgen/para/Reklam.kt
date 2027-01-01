@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -33,6 +34,7 @@ import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.tkbilgin.rontgen.BuildConfig
 import com.tkbilgin.rontgen.arayuz.Renk
+import com.tkbilgin.rontgen.t
 
 /** AdMob. Önce rıza (GDPR/KVKK) alınır, ancak ondan sonra reklam istenir. Premium'da hiçbiri çalışmaz. */
 object Reklam {
@@ -40,23 +42,27 @@ object Reklam {
 
     var hazir by mutableStateOf(false); private set
     var rizaGerekli by mutableStateOf(false); private set
+    /** Reklamın neden gelip gelmediği; Ayarlar'da sürüm yazısına dokununca görünür. */
+    var durum by mutableStateOf(""); internal set
     private var basladi = false
     private var gecis: InterstitialAd? = null
     private var son = SystemClock.elapsedRealtime()
 
     fun basla(a: Activity) {
         if (basladi || SatinAlma.premium) return
-        basladi = true
+        basladi = true; durum = t("İzin bilgisi bekleniyor", "Waiting for consent info")
         val ci = UserMessagingPlatform.getConsentInformation(a)
-        fun dene() {
+        fun dene(hata: String? = null) {
             rizaGerekli = ci.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
             if (ci.canRequestAds() && !hazir) Thread {
                 MobileAds.initialize(a.applicationContext)
                 a.runOnUiThread { hazir = true; gecisYukle(a) }
             }.start()
+            // İnternet yokken açılmış olabilir; uygulamaya dönünce yeniden denenir.
+            if (!ci.canRequestAds()) { basladi = false; durum = t("İzin alınamadı", "No consent") + (hata?.let { ": $it" } ?: "") }
         }
         ci.requestConsentInfoUpdate(a, ConsentRequestParameters.Builder().build(),
-            { UserMessagingPlatform.loadAndShowConsentFormIfRequired(a) { dene() } }, { dene() })
+            { UserMessagingPlatform.loadAndShowConsentFormIfRequired(a) { e -> dene(e?.run { "$errorCode $message" }) } }, { e -> dene("${e.errorCode} ${e.message}") })
     }
 
     fun rizaAc(a: Activity) = UserMessagingPlatform.showPrivacyOptionsForm(a) { }
@@ -82,6 +88,11 @@ object Reklam {
     }
 }
 
+private val bannerDinle = object : AdListener() {
+    override fun onAdLoaded() { Reklam.durum = t("Reklam yüklendi", "Ad loaded") }
+    override fun onAdFailedToLoad(e: LoadAdError) { Reklam.durum = t("Reklam gelmedi", "Ad failed") + ": ${e.code} ${e.message}" }
+}
+
 @Composable
 fun BannerAlani(m: Modifier = Modifier) {
     if (!Reklam.hazir || SatinAlma.premium || !SatinAlma.bilinen) return
@@ -91,7 +102,7 @@ fun BannerAlani(m: Modifier = Modifier) {
         val olcu = remember { AdSize.getLargeAnchoredAdaptiveBannerAdSize(ctx, en) }
         // Yükseklik baştan ayrılır: reklam gelince içerik zıplamaz. Üst boşluk yanlış dokunmayı önler.
         Box(m.fillMaxWidth().background(Renk.zemin).padding(vertical = 6.dp).height(olcu.height.dp), Alignment.Center) {
-            AndroidView(factory = { AdView(it).apply { setAdSize(olcu); adUnitId = BuildConfig.ADMOB_BANNER; loadAd(AdRequest.Builder().build()) } }, onRelease = { it.destroy() })
+            AndroidView(factory = { AdView(it).apply { setAdSize(olcu); adUnitId = BuildConfig.ADMOB_BANNER; adListener = bannerDinle; Reklam.durum = t("Reklam isteniyor", "Requesting ad"); loadAd(AdRequest.Builder().build()) } }, onRelease = { it.destroy() })
         }
     }
 }

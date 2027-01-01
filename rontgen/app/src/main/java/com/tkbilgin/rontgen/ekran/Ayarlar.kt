@@ -2,6 +2,7 @@ package com.tkbilgin.rontgen.ekran
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
@@ -44,7 +45,10 @@ fun AyarlarEkrani() {
             if (Reklam.rizaGerekli) Oge(t("Reklam izni tercihleri", "Ad consent choices"), null, Icons.Rounded.Tune) { ctx.etkinlik()?.let(Reklam::rizaAc) }
             Oge(t("Uygulamayı değerlendir", "Rate the app"), null, Icons.Rounded.StarRate) { if (!Paketler.baslat(ctx, Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${ctx.packageName}")))) web("https://play.google.com/store/apps/details?id=${ctx.packageName}") }
         } }
-        item { Text(t("Sürüm", "Version") + " " + BuildConfig.VERSION_NAME, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = Renk.soluk, textAlign = TextAlign.Center) }
+        item { var ac by remember { mutableStateOf(false) }
+            val reklam = if (SatinAlma.premium) t("Reklamsız sürüm", "Ad-free version") else Reklam.durum.ifEmpty { t("Henüz başlamadı", "Not started") }
+            Text(t("Sürüm", "Version") + " " + BuildConfig.VERSION_NAME + if (ac) "\n" + t("Reklam durumu", "Ad status") + ": " + reklam else "",
+                Modifier.fillMaxWidth().clickable { ac = !ac }.padding(vertical = 14.dp), style = MaterialTheme.typography.bodySmall, color = Renk.soluk, textAlign = TextAlign.Center) }
     }
 }
 
