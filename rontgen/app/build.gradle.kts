@@ -34,8 +34,12 @@ android {
             buildConfigField("String", "ADMOB_BANNER", "\"${ayar("ADMOB_BANNER")}\"")
             buildConfigField("String", "ADMOB_GECIS", "\"${ayar("ADMOB_GECIS")}\"")
             buildConfigField("String", "PLAY_LISANS", "\"${ayar("PLAY_LISANS")}\"")
+            buildConfigField("String", "FORUM_KONU", "\"${ayar("FORUM_KONU")}\"")
         }
-        create("premium") { dimension = "surum"; applicationIdSuffix = ".premium" } // Mağaza sürümüyle yan yana kurulabilsin
+        create("premium") {
+            dimension = "surum"; applicationIdSuffix = ".premium" // Mağaza sürümüyle yan yana kurulabilsin
+            buildConfigField("String", "FORUM_KONU", "\"${ayar("FORUM_KONU_PREMIUM")}\"")
+        }
     }
     signingConfigs {
         if (!imza.isEmpty) create("yukleme") {

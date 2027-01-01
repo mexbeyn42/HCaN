@@ -1,3 +1,12 @@
+[CENTER][IMG]https://raw.githubusercontent.com/mexbeyn42/HCaN/f7608bcf3b73c30b8ec6cb19596e54a9808f63c2/rontgen/magaza/forum/gorsel/bilgin-1-kapak.jpg[/IMG][/CENTER]
+[CENTER][SIZE=7][B]Bilgin[/B][/SIZE]
+[SIZE=5]4. sınıfın bütün dersleri tek yerde.[/SIZE]
+
+📚 [B]Konu anlatımı[/B] ve sesli okuma
+✏️ [B]Testler[/B] ve denemeler
+🎲 [B]Oyunlar:[/B] tek başına veya arkadaşlarla
+🗺️ [B]Haritalar,[/B] sözlük ve kitaplar[/CENTER]
+
 [HEADING=2]Bilgin nedir?[/HEADING]
 Bilgin, ilkokul 4. sınıf öğrencileri için hazırlanmış ders uygulamasıdır. Konu anlatımı, sesli okuma, testler, oyunlar ve haritalar tek yerdedir.
 
@@ -86,4 +95,6 @@ Tema, renk, yazı, zemin ve hareket ayarları tek paneldedir. Seçimler hesaba k
 [*][B]E-posta:[/B] can@tkbilgin.com
 [*][B]Forum:[/B] www.tkbilgin.com/forum
 [/LIST]
-Soru ve önerilerinizi bu konunun altına yazabilirsiniz.
+
+[CENTER][SIZE=5][B]Denediniz mi?[/B][/SIZE]
+Sonucunuzu, sorunuzu veya önerinizi bu konunun altına yazın.[/CENTER]

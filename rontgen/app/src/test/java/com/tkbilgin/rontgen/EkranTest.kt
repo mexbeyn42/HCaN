@@ -61,7 +61,7 @@ class EkranTest {
     @Test fun hakkinda() {
         ac("ayarlar"); k.onNode(hasScrollAction()).performScrollToNode(hasText("Sürüm", true)); k.waitForIdle(); k.onRoot().captureRoboImage("$kok/25-hakkinda.png"); k.onNodeWithText("HCaN").assertExists()
         val a = Shadows.shadowOf(ctx)
-        k.onNodeWithText("www.tkbilgin.com/forum").performClick(); assertEquals("https://www.tkbilgin.com/forum/", a.nextStartedActivity?.dataString)
+        k.onNodeWithText("Forum konusu").performClick(); assertEquals(BuildConfig.FORUM_KONU.ifEmpty { "https://www.tkbilgin.com/forum/" }, a.nextStartedActivity?.dataString); assertTrue(com.tkbilgin.rontgen.ekran.FORUM.startsWith("https://www.tkbilgin.com/forum/"))
         k.onNodeWithText("can@tkbilgin.com").performClick(); assertTrue(a.nextStartedActivity.dataString!!.startsWith("mailto:can@tkbilgin.com?"))
     }
     @Test fun ad() = assertEquals(if (SatinAlma.MAGAZA) "TestTer" else "TestTer Premium", ctx.getString(R.string.app_name))

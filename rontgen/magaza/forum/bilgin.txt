@@ -48,4 +48,3 @@ Tema, renk, yazı, zemin ve hareket ayarları tek paneldedir. Seçimler hesaba k
 - Geliştirici: HCaN
 - E-posta: can@tkbilgin.com
 - Forum: www.tkbilgin.com/forum
-Soru ve önerilerinizi bu konunun altına yazabilirsiniz.

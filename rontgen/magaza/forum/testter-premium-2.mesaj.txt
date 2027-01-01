@@ -1,3 +1,34 @@
+[HEADING=2]Ölçüm araçları[/HEADING]
+[LIST]
+[*][B]Şarj ölçer:[/B] pile giren gücü watt olarak çizer. Kablo ve adaptörleri karşılaştırmak için ekranı açık tutup değerleri kıyaslayın.
+[*][B]Hız ve ısınma testi:[/B] yaklaşık on saniyede işlemci, bellek ve depolamayı ölçer, sıcaklık artışını yazar. Puanı yalnızca bu uygulamanın sonuçlarıyla karşılaştırın.
+[*][B]Video testi:[/B] H.264, HEVC, VP9 4K ve AV1 videolarını oynatıp ekrana gelen kareleri sayar; çözmenin donanımla mı yazılımla mı yapıldığını söyler.
+[*][B]Ekran süresi:[/B] bugünkü kullanım ve kilit açma sayısı. Kullanım erişimi izni ister.
+[*][B]Uygulama gezgini:[/B] izinler, imza, sürüm ve gizli ekranlar.
+[*][B]Cihaz dökümü:[/B] bütün bilgiler tek raporda, yazı veya PDF olarak. Rapor IP adresi de içerir, paylaşmadan önce okuyun.
+[*][B]Pusula ve su terazisi:[/B] yön ve eğim. Pusula şaşarsa telefonu havada 8 çizerek ayarlayın.
+[/LIST]
+
+[HEADING=2]Ana ekran bileşeni[/HEADING]
+Pil, sıcaklık, RAM ve boş alanı ana ekranda gösterir.
+
+[LIST=1]
+[*]Ana ekranda boş bir yere basılı tutun.
+[*]Bileşenler (Widget) bölümünden TestTer'i bulun.
+[*]Bileşeni ana ekrana sürükleyin.
+[/LIST]
+Telefon kullanılırken en çok yarım saatte bir yenilenir. Hemen yenilemek için bileşendeki oka dokunun. Uyuyan telefonu uyandırmaz.
+
+
+[HEADING=2]Görünüm, dil ve pil kullanımı[/HEADING]
+[CENTER][IMG]https://raw.githubusercontent.com/mexbeyn42/HCaN/f7608bcf3b73c30b8ec6cb19596e54a9808f63c2/rontgen/magaza/forum/gorsel/testter-5-karanlik.jpg[/IMG][/CENTER]
+
+[LIST]
+[*][B]Tema:[/B] Ayarlar > Görünüm bölümünden Otomatik, Aydınlık veya Karanlık. Karanlık tema tam siyahtır, OLED ekranda pil kazandırır.
+[*][B]Dil:[/B] Türkçe, İngilizce veya telefonun dili.
+[*][B]Pil:[/B] uygulama görünmüyorken ölçümler ve sensörler durur. Pil tasarrufu açıkken canlı ölçümler seyrekleşir.
+[/LIST]
+
 [HEADING=2]İzinler[/HEADING]
 [LIST]
 [*][B]Mikrofon:[/B] yalnızca mikrofon testinde.
@@ -37,3 +68,6 @@ Mağaza sürümüyle aynı telefonda yan yana durabilir.
 [*][B]Forum:[/B] www.tkbilgin.com/forum
 [/LIST]
 Sorun bildirirken telefonun modelini, Android sürümünü ve TestTer sürümünü yazın. Sürüm numarası Ayarlar'ın en altındadır.
+
+[CENTER][SIZE=5][B]Denediniz mi?[/B][/SIZE]
+Sonucunuzu, sorunuzu veya önerinizi bu konunun altına yazın.[/CENTER]

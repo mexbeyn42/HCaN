@@ -1,3 +1,14 @@
+[CENTER][IMG]https://raw.githubusercontent.com/mexbeyn42/HCaN/f7608bcf3b73c30b8ec6cb19596e54a9808f63c2/rontgen/magaza/forum/gorsel/testter-1-kapak.jpg[/IMG][/CENTER]
+[CENTER][SIZE=7][B]TestTer[/B][/SIZE]
+[SIZE=5]Telefonunuzun içini görün. Android 7 ve üstü, ücretsiz.[/SIZE]
+
+🔍 [B]12 donanım testi:[/B] ekrandan şarj girişine kadar
+🔋 [B]Pil sağlığı:[/B] tahmin, döngü ve anlık watt
+🤝 [B]İkinci el kontrolü:[/B] puan ve paylaşılabilir rapor
+📈 [B]Canlı izleme:[/B] çekirdekler, RAM, ağ ve ısı
+🧹 [B]Sistem temizliği:[/B] root gerekmeden
+🌙 [B]Aydınlık ve karanlık tema[/B] [/CENTER]
+
 [HEADING=2]TestTer nedir?[/HEADING]
 TestTer, Android telefonunuzun içini gösteren bir araçtır. Donanımı tek bir çizim üzerinde canlı izlersiniz, parçaları testlerle denersiniz, ikinci el telefon alırken rapor çıkarırsınız.
 
@@ -64,6 +75,8 @@ En doğru sonuç için pili %50'nin üstüne şarj edip bakın. Daha kesin değe
 
 
 [HEADING=2]Donanım testleri[/HEADING]
+[CENTER][IMG]https://raw.githubusercontent.com/mexbeyn42/HCaN/f7608bcf3b73c30b8ec6cb19596e54a9808f63c2/rontgen/magaza/forum/gorsel/testter-2-testler.jpg[/IMG][/CENTER]
+
 Testleri tek tek açabilir veya "Hepsini sırayla test et" ile baştan sona yapabilirsiniz. Her testin sonunda Sorunsuz veya Sorunlu düğmesine basın; sonuç saklanır.
 
 [LIST]
@@ -84,6 +97,8 @@ Telefonda bulunmayan parçanın testi listede görünmez. Sıfırla düğmesi b�
 
 
 [HEADING=2]İkinci el telefon kontrolü[/HEADING]
+[CENTER][IMG]https://raw.githubusercontent.com/mexbeyn42/HCaN/f7608bcf3b73c30b8ec6cb19596e54a9808f63c2/rontgen/magaza/forum/gorsel/testter-3-ikinciel.jpg[/IMG][/CENTER]
+
 Telefon alırken veya satarken uygulanacak adımlar:
 
 [LIST=1]
@@ -97,6 +112,8 @@ Uygulama çalıntı veya kayıp kaydını göremez. *#06# ile IMEI numarasını 
 
 
 [HEADING=2]Canlı izleme[/HEADING]
+[CENTER][IMG]https://raw.githubusercontent.com/mexbeyn42/HCaN/f7608bcf3b73c30b8ec6cb19596e54a9808f63c2/rontgen/magaza/forum/gorsel/testter-4-izleme.jpg[/IMG][/CENTER]
+
 Değerler saniyede bir yenilenir, grafikler son 60 saniyeyi gösterir.
 
 [LIST]
@@ -143,24 +160,3 @@ Android'in kendi raporundaki gerçek pil kapasitesini ve çöken uygulamaları o
 [*]Bildirim gelene kadar 2-5 dakika bekleyin ve dosyayı kaydedin.
 [*]TestTer'de dosyayı seçin (.zip veya .txt).
 [/LIST]
-
-[HEADING=2]Ölçüm araçları[/HEADING]
-[LIST]
-[*][B]Şarj ölçer:[/B] pile giren gücü watt olarak çizer. Kablo ve adaptörleri karşılaştırmak için ekranı açık tutup değerleri kıyaslayın.
-[*][B]Hız ve ısınma testi:[/B] yaklaşık on saniyede işlemci, bellek ve depolamayı ölçer, sıcaklık artışını yazar. Puanı yalnızca bu uygulamanın sonuçlarıyla karşılaştırın.
-[*][B]Video testi:[/B] H.264, HEVC, VP9 4K ve AV1 videolarını oynatıp ekrana gelen kareleri sayar; çözmenin donanımla mı yazılımla mı yapıldığını söyler.
-[*][B]Ekran süresi:[/B] bugünkü kullanım ve kilit açma sayısı. Kullanım erişimi izni ister.
-[*][B]Uygulama gezgini:[/B] izinler, imza, sürüm ve gizli ekranlar.
-[*][B]Cihaz dökümü:[/B] bütün bilgiler tek raporda; reklamsız sürümde PDF olarak da kaydedilir. Rapor IP adresi de içerir, paylaşmadan önce okuyun.
-[*][B]Pusula ve su terazisi:[/B] yön ve eğim. Pusula şaşarsa telefonu havada 8 çizerek ayarlayın.
-[/LIST]
-
-[HEADING=2]Ana ekran bileşeni[/HEADING]
-Pil, sıcaklık, RAM ve boş alanı ana ekranda gösterir.
-
-[LIST=1]
-[*]Ana ekranda boş bir yere basılı tutun.
-[*]Bileşenler (Widget) bölümünden TestTer'i bulun.
-[*]Bileşeni ana ekrana sürükleyin.
-[/LIST]
-Telefon kullanılırken en çok yarım saatte bir yenilenir. Hemen yenilemek için bileşendeki oka dokunun. Uyuyan telefonu uyandırmaz.
