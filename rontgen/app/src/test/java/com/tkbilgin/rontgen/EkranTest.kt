@@ -184,5 +184,5 @@ class EkranTest {
         var yol by mutableStateOf("rehber/0"); k.setContent { androidx.compose.runtime.key(yol) { RontgenTema { Uygulama(yol) } } }
         com.tkbilgin.rontgen.ekran.Rehber.oku(ctx, "rehber").forEachIndexed { i, b -> yol = "rehber/$i"; k.waitForIdle(); k.onNodeWithText(b.ad).assertExists() }
     }
-    @Test fun gizlilik() { koyu(); ac("gizlilik", "k-gizlilik"); k.onNodeWithText("Reklamlar", true).assertExists(); k.onNode(hasScrollAction()).performScrollToNode(hasText("Web sayfasında aç")); k.onNodeWithText("Web sayfasında aç").performClick(); assertEquals("https://www.tkbilgin.com/gizlilik-politikasi/", Shadows.shadowOf(ctx).nextStartedActivity?.dataString) }
+    @Test fun gizlilik() { koyu(); ac("gizlilik", "k-gizlilik"); k.onNodeWithText("Reklamlar", true).assertExists(); k.onNode(hasScrollAction()).performScrollToNode(hasText("Web sayfasında aç")); k.onNodeWithText("Web sayfasında aç").performClick(); assertEquals("https://www.tkbilgin.com/testter-gizlilik/", Shadows.shadowOf(ctx).nextStartedActivity?.dataString) }
 }

@@ -27,7 +27,7 @@ import com.tkbilgin.rontgen.veri.Durum
 import com.tkbilgin.rontgen.veri.Paketler
 
 const val SITE = "https://www.tkbilgin.com"
-const val GIZLILIK = "$SITE/gizlilik-politikasi/"
+const val GIZLILIK = "$SITE/testter-gizlilik/"
 /** Uygulamanın forumdaki konusu (gradle.properties: FORUM_KONU); açılmadıysa Android Kaynaklar bölümü. */
 val FORUM = com.tkbilgin.rontgen.BuildConfig.FORUM_KONU.ifEmpty { "$SITE/forum/konular/android-kaynaklar.87/" }
 const val GELISTIRICI = "HCaN"

@@ -1,6 +1,6 @@
 # Mağaza metinleri
 
-**Geliştirici adı:** HCaN · **E-posta:** can@tkbilgin.com · **Web sitesi:** https://www.tkbilgin.com · **Gizlilik politikası:** https://www.tkbilgin.com/gizlilik-politikasi/
+**Geliştirici adı:** HCaN · **E-posta:** can@tkbilgin.com · **Web sitesi:** https://www.tkbilgin.com · **Gizlilik politikası:** https://www.tkbilgin.com/testter-gizlilik/
 
 ## Türkçe
 **Ad (30):** TestTer: Cihaz Testi

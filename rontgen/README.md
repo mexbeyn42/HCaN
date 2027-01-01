@@ -17,7 +17,7 @@ Android 7.0 (API 24) ve üstü; `targetSdk` 36. Deneme videoları (`res/raw/v_*`
 İmza için bu klasöre `yukleme.jks` ve `imza.properties` (dosya, parola, takma_ad) konur. İkisi de git'e girmez; kaybetmeyin.
 
 ## Yayın sırası
-1. **Gizlilik sayfası**: https://www.tkbilgin.com/gizlilik-politikasi/ (uygulama buraya bağlanır). `magaza/gizlilik-tkbilgin.html` içeriği bu sayfaya eklenmeli, `magaza/app-ads.txt` site köküne yüklenmeli. Sitenin bot kalkanı bu iki adreste kapalı olmalı; yoksa Play ve AdMob sayfaları okuyamaz.
+1. **Gizlilik sayfası**: https://www.tkbilgin.com/testter-gizlilik/ (yayında; uygulama ve Play kaydı buraya bağlanır, kaynağı `magaza/gizlilik-tkbilgin.html`). `magaza/app-ads.txt` da sitenin ana dizininde yayında. Sitenin bot kalkanı bu iki adresi engellememeli; yoksa Play ve AdMob sayfaları okuyamaz.
 2. **AdMob** (uygulama içi reklam AdSense ile değil AdMob ile olur): uygulamayı ve iki reklam birimini (banner, geçiş) açın, kimlikleri `gradle.properties` içine yazın. Uygulama ve banner kimlikleri yazıldı. Geçiş kimliği boşken geçiş reklamı gösterilmez. Debug derlemesi hep test reklamı kullanır. Reklam görünmüyorsa: Ayarlar ekranının altındaki sürüm yazısına dokununca nedeni (AdMob hata kodu) görünür. *Privacy & messaging* bölümünden GDPR mesajını yayınlayın.
 3. Yeniden derleyin, `.aab` dosyasını Play Console'da **Dahili test** kanalına yükleyin.
 4. **Ürün**: Play Console > Para kazanma > Tek seferlik ürünler: kimlik `omur_boyu`, fiyatı siz belirleyin, etkinleştirin. Ödeme profili gerekir.
