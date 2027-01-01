@@ -1,6 +1,7 @@
 package com.tkbilgin.rontgen
 
 import android.app.Application
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
@@ -42,8 +43,8 @@ class MainActivity : ComponentActivity() {
     override fun onConfigurationChanged(c: android.content.res.Configuration) { super.onConfigurationChanged(c); Tema.sistemDegisti(c) }
 
     private fun cubuklar(koyu: Boolean) {
-        // İkinci renk, tuşları hep beyaz çizen Android 7 içindir.
-        if (koyu) enableEdgeToEdge(SystemBarStyle.dark(0), SystemBarStyle.dark(0)) else enableEdgeToEdge(SystemBarStyle.light(0, 0), SystemBarStyle.light(0, 0x990E2A3B.toInt()))
+        // "auto" üç tuşlu gezinmede sistemin yarı saydam zeminini açar. Son renk, tuşları hep beyaz çizen Android 7 içindir.
+        enableEdgeToEdge(SystemBarStyle.auto(0, 0) { koyu }, SystemBarStyle.auto(0xCCF2F5F8.toInt(), (if (koyu) 0xB3000000 else 0x990E2A3B).toInt()) { koyu })
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Renk.zemin.toArgb()))
     }
 
