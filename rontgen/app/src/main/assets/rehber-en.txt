@@ -5,7 +5,7 @@ TestTer shows what is inside your Android phone. Watch the hardware live on one 
 - Languages: Turkish and English.
 Some details depend on the model. What the phone does not provide is hidden or shown as unreadable.
 # Getting started|PlayArrow
-- Home: every section as an icon, with live battery, heat, RAM and storage on top.
+- Home: an animated drawing of the inside of your phone with live battery, heat, RAM and storage, then every section as an icon. Tap the play button to watch it again.
 - Info: every hardware and software detail.
 - Tests: screen, sound, sensors, camera and charging.
 - Tools: monitoring, clean-up, hidden settings and measuring tools.

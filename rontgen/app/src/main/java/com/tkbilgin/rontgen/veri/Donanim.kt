@@ -115,6 +115,10 @@ object Ekran {
         }
     }
 
+    /** Ekranın kısa kenarı, yaklaşık milimetre. */
+    @Suppress("DEPRECATION")
+    fun genislikMm(ctx: Context): Int? = runCatching { DisplayMetrics().also { ekran(ctx).getRealMetrics(it) }.let { minOf(it.widthPixels / it.xdpi, it.heightPixels / it.ydpi) * 25.4f }.takeIf { it in 30f..300f }?.roundToInt() }.getOrNull()
+
     @Suppress("DEPRECATION")
     private fun hdr(d: Display): List<String> = (d.hdrCapabilities?.supportedHdrTypes ?: intArrayOf()).map {
         when (it) { 1 -> "Dolby Vision"; 2 -> "HDR10"; 3 -> "HLG"; 4 -> "HDR10+"; else -> "HDR $it" }

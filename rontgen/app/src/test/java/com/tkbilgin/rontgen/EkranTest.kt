@@ -51,7 +51,17 @@ class EkranTest {
         if (ad != null) k.onRoot().captureRoboImage("$kok/$ad.png")
     }
 
-    @Test fun ozet() { ac("ozet", "1-ozet"); k.onNodeWithText("Örnek Telefon").assertExists(); k.onNodeWithText("%78").assertExists(); k.onNodeWithText("Canlı izleme").assertExists() }
+    @Test fun ozet() { ac("ozet", "1-ozet"); k.onNodeWithText("Örnek Telefon").assertExists(); k.onNodeWithText("%78  31°C").assertExists(); k.onNodeWithText("Canlı izleme").assertExists() }
+    /** Röntgen canlandırmasının belirli anları: katmanlar, ayrık görünüm, birleşme, tarama, son hal. */
+    private fun kareler(on: String) {
+        val v = com.tkbilgin.rontgen.ekran.OzetVeri(com.tkbilgin.rontgen.veri.Pil.oku(ctx), 58, 12, 63, 256, 120, "Snapdragon 8 Gen 3", 5)
+        var an by mutableStateOf(0f)
+        k.setContent { RontgenTema { androidx.compose.runtime.key(an) { com.tkbilgin.rontgen.ekran.RontgenKarti(v, an) { } } } }
+        listOf(.35f, .8f, 1.5f, 2.3f, 2.6f, 3.3f, 3.8f, 4.6f).forEachIndexed { i, s -> an = s; k.waitForIdle(); k.onRoot().captureRoboImage("$kok/$on-$i.png") }
+    }
+    @Test fun rontgenKareleri() = kareler("kare")
+    @Test fun koyuRontgenKareleri() { koyu(); kareler("k-kare") }
+    @Test fun rontgenYenidenOynar() { ac("ozet"); k.onNodeWithContentDescription("Canlandırmayı yeniden oynat").performClick(); k.mainClock.advanceTimeBy(6000); k.waitForIdle(); k.onNodeWithText("%78  31°C").assertIsDisplayed() }
     @Test fun rontgen() { ac("rontgen", "1-rontgen"); k.onNodeWithText("%78  31°C").assertExists() }
     @Test fun koyuRontgen() { koyu(); ac("rontgen", "k-rontgen") }
     /** Ana ekrandaki her simge görünür ve kendi ekranını açar. */
@@ -131,7 +141,7 @@ class EkranTest {
     @Test @Config(sdk = [26]) fun butunEkranlarEskiAndroidde() = hepsi()
     @Test @Config(sdk = [24]) fun butunEkranlarAndroid7() = hepsi()
     @Test fun video() { ac("arac/video", "24-video"); k.onNodeWithText("Hepsini sırayla oynat").assertExists() }
-    @Test fun ingilizce() { Dil.sec(ctx, "en"); ac("ozet", "16-en"); k.onNodeWithText("Second-hand check").assertExists(); k.onNodeWithText("78%").assertExists() }
+    @Test fun ingilizce() { Dil.sec(ctx, "en"); ac("ozet", "16-en"); k.onNodeWithText("Second-hand check").assertExists(); k.onNodeWithText("78%  31°C").assertExists() }
     @Test @Config(qualifiers = "tr-w320dp-h640dp-xhdpi") fun kucukEkran() { ctx.resources.configuration.fontScale = 1.3f; ac("ozet", "17-kucuk") }
 
     @Test fun metinRapor() { val l = Rapor.hepsi(ctx); val m = Rapor.metin(l); assertTrue(m, "Örnek Telefon" in m && "Android" in m) }
