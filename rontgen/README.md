@@ -1,0 +1,29 @@
+# Telefon Röntgeni (Android)
+
+Cihaz bilgisi, donanım testi, gizli ayarlar ve sistem temizliği. Kotlin + Jetpack Compose, paket adı `com.tkbilgin.rontgen`. Bütün veriler uygulamanın içindedir; internet yalnızca reklam ve satın alma için kullanılır.
+
+## Derleme
+```
+./gradlew testDebugUnitTest     # testler
+./gradlew bundleRelease         # Play'e yüklenecek .aab
+```
+İmza için bu klasöre `yukleme.jks` ve `imza.properties` (dosya, parola, takma_ad) konur. İkisi de git'e girmez; kaybetmeyin.
+
+## Yayın sırası
+1. **Gizlilik sayfası**: `mexbeyn42.github.io` deposundaki `rontgen/gizlilik.html` ana dala alınmalı (adres: https://mexbeyn42.github.io/rontgen/gizlilik.html).
+2. **AdMob** (uygulama içi reklam AdSense ile değil AdMob ile olur): uygulamayı ve iki reklam birimini (banner, geçiş) açın, kimlikleri `gradle.properties` içine yazın. Şu anki kimlikler Google'ın test kimlikleridir, kazanç getirmez. *Privacy & messaging* bölümünden GDPR mesajını yayınlayın.
+3. Yeniden derleyin, `.aab` dosyasını Play Console'da **Dahili test** kanalına yükleyin.
+4. **Ürün**: Play Console > Para kazanma > Tek seferlik ürünler: kimlik `omur_boyu`, fiyatı siz belirleyin, etkinleştirin. Ödeme profili gerekir.
+5. Lisans test kullanıcısı ekleyip satın almayı ve geri yüklemeyi deneyin.
+6. 2023 sonrası açılan kişisel geliştirici hesaplarında üretimden önce kapalı test (en az 12 kişi, 14 gün) istenir.
+
+Her yüklemede `app/build.gradle.kts` içindeki `versionCode` bir artar. Paket adı ilk yüklemeden sonra değiştirilemez.
+
+## Play Console formları
+- **Reklam içerir**: evet. **Reklam kimliği**: evet, reklam amacıyla.
+- **Veri güvenliği**: toplanan ve paylaşılan: yaklaşık konum, uygulama etkileşimleri, tanılama, cihaz kimliği (hepsi AdMob; amaç reklam ve analiz; aktarımda şifreli). Google'ın güncel AdMob tablosuyla karşılaştırın.
+- **Hedef kitle**: 13 yaş ve üstü. **Kategori**: Araçlar.
+- `QUERY_ALL_PACKAGES`, konum, SMS ve kamera izni kullanılmaz. Mikrofon yalnızca testte istenir.
+- Sistem temizliği, kullanıcı Shizuku'ya izin verip her uygulama için düğmeye basmadan işlem yapmaz ve yalnızca `Debloat.kt` listesindeki paketlere dokunabilir.
+
+`magaza/`: ikon, öne çıkan görsel, örnek ekran görüntüleri ve metinler. Görüntüler örnek verilerle üretilmiştir; yayından önce gerçek telefondan alınanlarla değiştirin.

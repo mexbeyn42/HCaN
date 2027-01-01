@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Telefon Röntgeni</string>
+    <string name="bilesen_ad">Telefon durumu</string>
+    <string name="w_pil">Pil</string><string name="w_ram">RAM</string><string name="w_depo">Boş alan</string><string name="w_yenile">Yenile</string>
+</resources>

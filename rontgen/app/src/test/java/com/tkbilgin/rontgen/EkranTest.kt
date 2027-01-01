@@ -1,0 +1,85 @@
+package com.tkbilgin.rontgen
+
+import android.app.Application
+import android.content.Intent
+import android.os.BatteryManager
+import android.os.Build
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.test.core.app.ApplicationProvider
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.tkbilgin.rontgen.arac.Rapor
+import com.tkbilgin.rontgen.arayuz.RontgenTema
+import com.tkbilgin.rontgen.ekran.*
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowBuild
+
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "tr-w411dp-h890dp-xxhdpi")
+class EkranTest {
+    @get:Rule val k = createComposeRule()
+    private val ctx get() = ApplicationProvider.getApplicationContext<Application>()
+
+    @Before fun hazirla() {
+        ShadowBuild.setModel("Örnek Telefon"); ShadowBuild.setManufacturer("Ornek"); ShadowBuild.setBrand("ornek"); ShadowBuild.setVersionSecurityPatch("2026-12-01"); if (Build.VERSION.SDK_INT >= 31) { ShadowBuild.setSystemOnChipManufacturer("Snapdragon"); ShadowBuild.setSystemOnChipModel("8 Gen 3") }
+        @Suppress("DEPRECATION") ctx.sendStickyBroadcast(Intent(Intent.ACTION_BATTERY_CHANGED).putExtra(BatteryManager.EXTRA_LEVEL, 78).putExtra(BatteryManager.EXTRA_SCALE, 100).putExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_CHARGING).putExtra(BatteryManager.EXTRA_PLUGGED, 1)
+            .putExtra(BatteryManager.EXTRA_VOLTAGE, 4120).putExtra(BatteryManager.EXTRA_TEMPERATURE, 314).putExtra(BatteryManager.EXTRA_HEALTH, 2).putExtra(BatteryManager.EXTRA_TECHNOLOGY, "Li-poly").putExtra(BatteryManager.EXTRA_CYCLE_COUNT, 214))
+        Shadows.shadowOf(ctx.getSystemService(BatteryManager::class.java)).apply { setLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW, 6_400_000); setLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER, 3_700_000) }
+        Shadows.shadowOf(ctx.getSystemService(android.app.ActivityManager::class.java)).setMemoryInfo(android.app.ActivityManager.MemoryInfo().apply { totalMem = 7_900_000_000; availMem = 3_300_000_000; threshold = 200_000_000 })
+        org.robolectric.shadows.ShadowStatFs.registerStats(android.os.Environment.getDataDirectory(), 58_000_000, 21_000_000, 21_000_000)
+        listOf("0", "1", "2", "3").forEach { Shadows.shadowOf(ctx.getSystemService(android.hardware.camera2.CameraManager::class.java)).addCamera(it, org.robolectric.shadows.ShadowCameraCharacteristics.newCameraCharacteristics()) }
+        Shadows.shadowOf(ctx.getSystemService(android.app.usage.StorageStatsManager::class.java)).setStorageDeviceFreeAndTotalBytes(android.os.storage.StorageManager.UUID_DEFAULT, 90_000_000_000, 256_000_000_000)
+        Dil.sec(ctx, "tr"); TestKayit.sifirla(ctx)
+    }
+
+    private fun ac(yol: String, ad: String? = null) {
+        k.setContent { RontgenTema { Uygulama(yol) } }
+        repeat(12) { k.mainClock.advanceTimeBy(400); Thread.sleep(60); k.waitForIdle() }
+        if (ad != null) k.onRoot().captureRoboImage("build/ekranlar/$ad.png")
+    }
+
+    @Test fun ozet() { ac("ozet", "1-ozet"); k.onNodeWithText("Örnek Telefon").assertExists(); k.onNodeWithText("%78  31°C").assertExists() }
+    @Test fun bilgi() { ac("bilgi", "2-bilgi"); k.onNodeWithText("Pil").performClick(); k.onNodeWithContentDescription("Geri").assertExists() }
+    @Test fun pil() { ac("bilgi/PIL", "3-pil"); k.onNodeWithText("Şarj döngüsü").assertExists(); k.onNodeWithText("214").assertExists() }
+    @Test fun testler() { TestKayit.yaz(ctx, com.tkbilgin.rontgen.ekran.Test.RENK, true); TestKayit.yaz(ctx, com.tkbilgin.rontgen.ekran.Test.TITRESIM, false); ac("testler", "4-testler") }
+    @Test fun araclar() = ac("araclar", "5-araclar")
+    @Test fun ikinciEl() { com.tkbilgin.rontgen.ekran.Test.entries.take(9).forEach { TestKayit.yaz(ctx, it, true) }; ac("ikinciel", "6-ikinciel"); k.onNodeWithText("Kaldığın yerden sürdür").assertExists() }
+    @Test fun premium() { ac("premium", "7-premium"); k.onNodeWithText("Satın al").assertExists() }
+    @Test fun ayarlar() { ac("ayarlar", "8-ayarlar"); k.onNodeWithText("English").performClick(); k.onNodeWithText("Settings").assertExists() }
+    @Test fun sarj() = ac("arac/sarj", "9-sarj")
+    @Test fun debloat() = ac("arac/debloat", "10-debloat")
+    @Test fun kodlar() = ac("arac/kodlar", "11-kodlar")
+    @Test fun pusula() = ac("arac/pusula", "12-pusula")
+    @Test fun terazi() = ac("arac/terazi", "13-terazi")
+    @Test fun guvenlik() = ac("bilgi/GUVENLIK", "14-guvenlik")
+    @Test fun testEkrani() { ac("sira/HOPARLOR", "15-test"); k.onNodeWithText("Sorunsuz").performScrollTo().performClick(); k.onNodeWithText("Mikrofon").assertExists(); assertEquals(true, TestKayit.sonuc[com.tkbilgin.rontgen.ekran.Test.HOPARLOR]) }
+
+    @Test fun dokunmaTestiTamamlaninca() {
+        ac("test/DOKUNMA"); k.onNodeWithText("Başlat").performClick(); k.waitForIdle()
+        k.onRoot().performTouchInput { down(topLeft + percentOffset(.02f, .01f)); for (s in 0 until 18) for (c in 0 until 9) moveTo(percentOffset((c + .5f) / 9, (s + .5f) / 18)); up() }
+        k.waitForIdle(); assertEquals(true, TestKayit.sonuc[com.tkbilgin.rontgen.ekran.Test.DOKUNMA])
+    }
+
+    private fun hepsi() {
+        var yol by mutableStateOf("ozet")
+        k.setContent { androidx.compose.runtime.key(yol) { RontgenTema { Uygulama(yol) } } }
+        (Kategori.entries.map { "bilgi/${it.name}" } + com.tkbilgin.rontgen.ekran.Test.entries.map { "test/${it.name}" } + Arac.entries.map { "arac/${it.yol}" } + listOf("uyg/${ctx.packageName}", "uyg/yok.boyle", "premium", "ikinciel")).forEach { yol = it; k.mainClock.advanceTimeBy(600); Thread.sleep(40); k.waitForIdle(); k.onRoot().assertExists() }
+    }
+    @Test fun butunEkranlarAcilir() = hepsi()
+    @Test @Config(sdk = [26]) fun butunEkranlarEskiAndroidde() = hepsi()
+    @Test fun ingilizce() { Dil.sec(ctx, "en"); ac("ozet", "16-en"); k.onNodeWithText("Second-hand check").assertExists(); k.onNodeWithText("78%  31°C").assertExists() }
+    @Test @Config(qualifiers = "tr-w320dp-h640dp-xhdpi") fun kucukEkran() { ctx.resources.configuration.fontScale = 1.3f; ac("ozet", "17-kucuk") }
+
+    @Test fun metinRapor() { val l = Rapor.hepsi(ctx); val m = Rapor.metin(l); assertTrue(m, "Örnek Telefon" in m && "Android" in m) }
+    @Test fun bilesen() { val m = android.appwidget.AppWidgetManager.getInstance(ctx); val id = Shadows.shadowOf(m).createWidget(DurumBileseni::class.java, R.layout.bilesen); val v = Shadows.shadowOf(m).getViewFor(id); assertEquals("%78", v.findViewById<android.widget.TextView>(R.id.pil).text.toString()) }
+}

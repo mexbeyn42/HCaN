@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Phone X-Ray</string>
+    <string name="bilesen_ad">Phone status</string>
+    <string name="w_pil">Battery</string><string name="w_ram">RAM</string><string name="w_depo">Free space</string><string name="w_yenile">Refresh</string>
+</resources>

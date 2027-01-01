@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Yalnızca mikrofon testinde, kullanıcı başlatınca istenir -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Ekran süresi aracı; kullanıcı sistem ayarından kendisi verir -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+
+    <!-- QUERY_ALL_PACKAGES yerine dar görünürlük: Play'in özel izin beyanını gerektirmez -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent><action android:name="android.media.action.STILL_IMAGE_CAMERA" /></intent>
+        <intent><action android:name="android.intent.action.DIAL" /></intent>
+        <package android:name="com.android.settings" />
+        <package android:name="com.android.phone" />
+        <package android:name="com.android.updater" />
+        <package android:name="com.miui.securitycenter" />
+        <package android:name="com.miui.powerkeeper" />
+        <package android:name="com.miui.cit" />
+        <package android:name="com.samsung.android.lool" />
+        <package android:name="com.samsung.android.app.cocktailbarservice" />
+        <package android:name="com.huawei.systemmanager" />
+        <package android:name="com.coloros.safecenter" />
+        <package android:name="com.oplus.safecenter" />
+        <package android:name="com.vivo.permissionmanager" />
+        <package android:name="com.oneplus.security" />
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.android.vending" />
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.topjohnwu.magisk" />
+        <package android:name="me.weishu.kernelsu" />
+        <package android:name="me.bmax.apatch" />
+        <package android:name="eu.chainfire.supersu" />
+        <package android:name="com.koushikdutta.superuser" />
+        <!-- Debloat.liste ile aynı olmalı; DebloatTest denetler -->
+        <package android:name="com.miui.analytics" />
+        <package android:name="com.miui.msa.global" />
+        <package android:name="com.miui.hybrid" />
+        <package android:name="com.miui.bugreport" />
+        <package android:name="com.miui.yellowpage" />
+        <package android:name="com.miui.videoplayer" />
+        <package android:name="com.miui.player" />
+        <package android:name="com.miui.android.fashiongallery" />
+        <package android:name="com.miui.miservice" />
+        <package android:name="com.miui.compass" />
+        <package android:name="com.miui.fm" />
+        <package android:name="com.miui.phrase" />
+        <package android:name="com.miui.touchassistant" />
+        <package android:name="com.miui.cleanmaster" />
+        <package android:name="com.miui.gallery" />
+        <package android:name="com.miui.notes" />
+        <package android:name="com.miui.weather2" />
+        <package android:name="com.miui.calculator" />
+        <package android:name="com.miui.cloudservice" />
+        <package android:name="com.miui.cloudbackup" />
+        <package android:name="com.miui.screenrecorder" />
+        <package android:name="com.mi.globalbrowser" />
+        <package android:name="com.xiaomi.glgm" />
+        <package android:name="com.xiaomi.mipicks" />
+        <package android:name="com.xiaomi.payment" />
+        <package android:name="com.mipay.wallet.in" />
+        <package android:name="com.xiaomi.midrop" />
+        <package android:name="com.xiaomi.scanner" />
+        <package android:name="com.xiaomi.joyose" />
+        <package android:name="com.xiaomi.mi_connect_service" />
+        <package android:name="com.facebook.appmanager" />
+        <package android:name="com.facebook.services" />
+        <package android:name="com.facebook.system" />
+        <package android:name="com.facebook.katana" />
+        <package android:name="com.netflix.partner.activation" />
+        <package android:name="com.netflix.mediaclient" />
+        <package android:name="com.booking" />
+        <package android:name="com.amazon.mShop.android.shopping" />
+        <package android:name="com.amazon.appmanager" />
+        <package android:name="com.linkedin.android" />
+        <package android:name="com.microsoft.skydrive" />
+        <package android:name="com.spotify.music" />
+        <package android:name="com.google.android.apps.tachyon" />
+        <package android:name="com.google.android.videos" />
+        <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.google.android.apps.magazines" />
+        <package android:name="com.google.android.apps.subscriptions.red" />
+        <package android:name="com.google.android.feedback" />
+        <package android:name="com.google.android.apps.docs" />
+        <package android:name="com.google.android.apps.wellbeing" />
+        <package android:name="com.google.android.projection.gearhead" />
+        <package android:name="com.google.android.marvin.talkback" />
+        <package android:name="com.samsung.android.bixby.agent" />
+        <package android:name="com.samsung.android.bixby.wakeup" />
+        <package android:name="com.samsung.android.visionintelligence" />
+        <package android:name="com.samsung.android.app.spage" />
+        <package android:name="com.samsung.android.game.gamehome" />
+        <package android:name="com.samsung.android.arzone" />
+        <package android:name="com.samsung.android.aremoji" />
+        <package android:name="com.samsung.android.tvplus" />
+        <package android:name="com.samsung.android.voc" />
+        <package android:name="com.samsung.android.kidsinstaller" />
+        <package android:name="com.sec.android.app.sbrowser" />
+        <package android:name="com.samsung.android.spay" />
+        <package android:name="com.samsung.android.app.tips" />
+        <package android:name="com.samsung.android.mobileservice" />
+        <package android:name="com.heytap.browser" />
+        <package android:name="com.heytap.market" />
+        <package android:name="com.heytap.cloud" />
+        <package android:name="com.coloros.video" />
+        <package android:name="com.realmecomm.app" />
+        <package android:name="com.vivo.browser" />
+        <package android:name="com.transsnet.store" />
+        <package android:name="com.huawei.browser" />
+    </queries>
+
+    <application
+        android:name=".RontgenApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ikon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Tema">
+
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="${admobUygulama}" />
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver android:name=".DurumBileseni" android:exported="false" android:label="@string/bilesen_ad">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bilesen" />
+        </receiver>
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+</manifest>
